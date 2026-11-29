@@ -4,15 +4,15 @@ recipe_id: "mustikkakukko"
 url_slug: "mustikkakukko"
 category: "jalkiruoka"
 language: "fi"
-status: "draft"
+status: "published"
 servings: 8
 time_total_min: 70
 difficulty: "keskitaso"
 main_ingredient: ["mustikka"]
-carbs_net_per_serving_g: null
+carbs_net_per_serving_g: 40.37
 carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+protein_per_serving_g: 2.87
+fat_per_serving_g: 21.29
 translation_languages: ["en","sv","th"]
 translation_status: {"en":"draft","sv":"draft","th":"draft"}
 image:
@@ -59,5 +59,6 @@ Rukiinen taikinakuori kätkee sisäänsä mehukkaan mustikkatäytteen.
 
 - Sisältää maitoa ja gluteenia sisältävää ruista.
 - Jos käytät Suomessa ulkomaisia pakastemarjoja, kuumenna ne ensin kauttaaltaan 90 °C:ssa 5 minuuttia tai keitä 2 minuuttia. Käytä myös irronnut mehu täytteeseen.
+- Laskenta perustuu koko piirakkaan ja sen jakamiseen kahdeksaan annokseen. Ravintoarvio koskee täysjyväruisjauhoista ja sokeroimattomista kotimaisista metsämustikoista tehtyä mustikkakukkoa. Käytä myös sulatusmehu. Kuvan lisuke on tarjoiluehdotus ja jää ravintoarvion ulkopuolelle. Kokonaishiilihydraattiarvoa ei ilmoiteta puutteellisen lähdetiedon vuoksi.
 - Vertailulähde: https://www.valio.fi/reseptit/mustikkakukko/
 - Vertailulähde: https://www.ruokavirasto.fi/elintarvikkeet/ohjeita-kuluttajille/turvallisen-kayton-ohjeet/ulkomaiset-pakastemarjat/

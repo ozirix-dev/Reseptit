@@ -1,0 +1,18 @@
+{
+  "batchId": "batch-33314",
+  "calculatedAt": "2026-11-25",
+  "scope": "Mustikkakukon J03-osittaishyväksynnän ehdokas kahdeksalle annokselle. Kokonaishiilihydraatti pidätetty. Tarjoilukerma laskennan ulkopuolella.",
+  "recipes": [
+    {
+      "recipeId": "mustikkakukko",
+      "partialNutrition": {
+        "evidenceSha256": "8d02ad39cc9704608e36958a15f383d15cfddc03010c0a321086574e89271f03",
+        "fields": [
+          "carbs_net_per_serving_g",
+          "protein_per_serving_g",
+          "fat_per_serving_g"
+        ]
+      }
+    }
+  ]
+}
