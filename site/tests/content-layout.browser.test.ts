@@ -173,19 +173,31 @@ test("production consent prompt does not cover keyboard focus and restores it on
   const fixture = `
 import { createElement as h } from "react";
 import { createRoot } from "react-dom/client";
-import { BrowserRouter } from "react-router-dom";
+import { BrowserRouter, Link, useLocation } from "react-router-dom";
 import { AnalyticsPrompt, PrivacyPage } from "@/features/privacy/Privacy";
+import { track } from "@/features/privacy/analytics";
 import "@/styles.css";
 const locale = new URLSearchParams(location.search).get("locale") || "fi";
 const buttons = Array.from({ length: 36 }, (_, index) =>
   h("button", { key: index, type: "button", style: { minHeight: "44px" } }, String(index + 1)));
+function Content() {
+  const { pathname } = useLocation();
+  const privacy = pathname === "/tietosuoja/";
+  return h("main", { id: "main", className: "container site-main", tabIndex: -1 },
+    privacy
+      ? [h(PrivacyPage, { key: "privacy", locale }), h(Link, { key: "home", to: "/" }, "Recipe home")]
+      : [
+        h("h1", { key: "title" }, "Recipe"),
+        h("div", { key: "buttons", style: { display: "grid", gap: "1rem" } }, buttons),
+        h(Link, { key: "privacy", to: "/tietosuoja/" }, "Privacy controls"),
+        h("button", { key: "event", onClick: () => track("Recipe Search") }, "Try analytics event")
+      ]);
+}
 createRoot(document.getElementById("fixture")).render(
   h(BrowserRouter, null, h("div", { className: "site-shell" },
     h("header", { className: "site-header" },
       h("div", { className: "container site-header__inner" }, h("a", { href: "#main" }, "Header"))),
-    h("main", { id: "main", className: "container site-main", tabIndex: -1 },
-      location.pathname === "/tietosuoja/" ? h(PrivacyPage, { locale }) :
-        [h("h1", { key: "title" }, "Recipe"), h("div", { key: "buttons", style: { display: "grid", gap: "1rem" } }, buttons)]),
+    h(Content),
     h(AnalyticsPrompt, { locale })
   )));
 `;
@@ -246,6 +258,10 @@ createRoot(document.getElementById("fixture")).render(
               await route.abort();
               return;
             }
+            if (url.pathname === "/consent-test-check") {
+              await route.fulfill({ status: 204 });
+              return;
+            }
             if (url.pathname === "/" || url.pathname === "/tietosuoja/") {
               await route.fulfill({ contentType: "text/html", body:
                 '<!doctype html><html lang="' + locale + '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="canonical" href="' + production.baseUrl + '/">' +
@@ -258,6 +274,9 @@ createRoot(document.getElementById("fixture")).render(
             else await route.fulfill({ status: 404 });
           });
           await context.addInitScript(() => {
+            if (localStorage.getItem("recipavo-analytics-choice-v2") === null) {
+              localStorage.setItem("recipavo-analytics-choice-v2", "granted:" + (Date.now() + 60_000));
+            }
             localStorage.setItem("recipavo-analytics-choice", `granted:${Date.now() + 60_000}`);
           });
           const page = await context.newPage();
@@ -292,7 +311,8 @@ createRoot(document.getElementById("fixture")).render(
           await page.keyboard.press(grant ? "Space" : "Enter");
           await prompt.waitFor({ state: "detached" });
           assert.equal(await page.evaluate(() => document.activeElement?.id), "main", `${locale} ${width}: choice focus`);
-          assert.match(await page.evaluate(() => localStorage.getItem("recipavo-analytics-choice-v2") ?? ""), grant ? /^granted:\d+$/ : /^denied:\d+$/);
+          const stored = await page.evaluate(() => localStorage.getItem("recipavo-analytics-choice-v2") ?? "");
+          assert.match(stored, grant ? /^granted:\d+$/ : /^denied:\d+$/);
           if (sent) {
             const request = await sent;
             assert.deepEqual(request.postDataJSON(), { domain: "recipavo.com", name: "pageview", url: production.baseUrl + "/" });
@@ -300,32 +320,67 @@ createRoot(document.getElementById("fixture")).render(
           await page.keyboard.press("Tab");
           assert.equal(await page.locator("#main button").first().evaluate(node => node === document.activeElement), true,
             `${locale} ${width}: Tab continues into content`);
-          await page.reload();
+          const sendsBeforeReload = sends.length;
+          await page.reload({ waitUntil: "networkidle" });
           await page.locator("#main button").first().waitFor();
-          assert.equal(await prompt.count(), 0, "persisted choice does not show prompt again");
-          if (!grant) assert.equal(sends.length, 0, "persisted denial sends nothing");
+          if (grant) await prompt.waitFor();
+          else assert.equal(await prompt.count(), 0, "a persisted denial suppresses the prompt");
+          assert.equal(sends.length, sendsBeforeReload, "a reload never inherits permission");
 
           if (locale === "fi" && grant) {
-            const withdrawalPage = await context.newPage();
-            await withdrawalPage.goto(production.baseUrl + "/tietosuoja/");
-            const deny = withdrawalPage.getByRole("button", { name: privacyCopy.fi.deny, exact: true });
-            await deny.waitFor();
-            await withdrawalPage.evaluate(`
-              Storage.prototype.setItem = Storage.prototype.removeItem = () => {
-                throw new DOMException("Storage is read-only", "SecurityError");
-              };
-            `);
-            await deny.click();
-            assert.equal(await deny.getAttribute("aria-pressed"), "true");
-            assert.match(await withdrawalPage.evaluate(() => localStorage.getItem("recipavo-analytics-choice-v2") ?? ""), /^granted:\d+$/);
-            assert.ok((await context.cookies()).some(cookie => cookie.name === "__Host-recipavo-analytics-withdrawn"));
-
-            const sendsBeforeNewTab = sends.length;
+            // Start two independently consented documents. Revoke one with
+            // both persistent write paths blocked, leaving the old grant intact.
             const otherTab = await context.newPage();
             await otherTab.goto(production.baseUrl + "/", { waitUntil: "networkidle" });
-            await otherTab.locator("#main button").first().waitFor();
-            assert.equal(await otherTab.locator(".analytics-prompt .privacy-choice").count(), 0);
-            assert.equal(sends.length, sendsBeforeNewTab, "the withdrawal blocks the readable stale grant in a fresh tab");
+            const otherPrompt = otherTab.locator(".analytics-prompt .privacy-choice");
+            await otherPrompt.waitFor();
+            assert.equal(sends.length, sendsBeforeReload, "a new tab never inherits permission");
+
+            for (const tab of [page, otherTab]) {
+              const sentInTab = tab.waitForRequest(request => request.url() === "https://plausible.io/api/event");
+              await tab.getByRole("button", { name: privacyCopy.fi.allow, exact: true }).click();
+              await sentInTab;
+              await tab.getByRole("link", { name: "Privacy controls" }).click();
+              const tabChoice = tab.getByRole("button", { name: privacyCopy.fi.allow, exact: true });
+              assert.equal(await tabChoice.getAttribute("aria-pressed"), "true", "consent survives SPA navigation");
+            }
+            await page.evaluate('(() => {' +
+              'const readonly = () => { throw new DOMException("Storage is read-only", "SecurityError"); };' +
+              'Storage.prototype.setItem = readonly;' +
+              'Storage.prototype.removeItem = readonly;' +
+              'const cookie = Object.getOwnPropertyDescriptor(Document.prototype, "cookie");' +
+              'Object.defineProperty(Document.prototype, "cookie", { ...cookie, set: readonly });' +
+              '})()');
+            const sendsBeforeWithdrawal = sends.length;
+            const deny = page.getByRole("button", { name: privacyCopy.fi.deny, exact: true });
+            await deny.click();
+            await page.getByRole("status").filter({ hasText: privacyCopy.fi.saveFailed }).waitFor();
+            assert.equal(await deny.getAttribute("aria-pressed"), "true");
+            assert.match(await page.evaluate(() => localStorage.getItem("recipavo-analytics-choice-v2") ?? ""), /^granted:\d+$/);
+            assert.equal((await context.cookies()).some(cookie => cookie.name === "__Host-recipavo-analytics-withdrawn"), false);
+
+            const siblingDeny = otherTab.getByRole("button", { name: privacyCopy.fi.deny, exact: true });
+            await siblingDeny.and(otherTab.locator('[aria-pressed="true"]')).waitFor();
+            for (const tab of [page, otherTab]) {
+              await tab.getByRole("link", { name: "Recipe home" }).click();
+              await tab.getByRole("button", { name: "Try analytics event" }).click();
+              await tab.evaluate(() => fetch("/consent-test-check").then(response => response.status));
+            }
+            assert.equal(sends.length, sendsBeforeWithdrawal, "withdrawal stops page views and events in both open tabs");
+
+            // The patched prototype belongs to the previous document. Writes
+            // now work again, but neither a reload nor a new tab may use the
+            // still-readable legacy grant.
+            await page.reload({ waitUntil: "networkidle" });
+            const newTab = await context.newPage();
+            await newTab.goto(production.baseUrl + "/", { waitUntil: "networkidle" });
+            for (const tab of [page, newTab]) {
+              await tab.locator(".analytics-prompt .privacy-choice").waitFor();
+              await tab.getByRole("button", { name: "Try analytics event" }).click();
+              await tab.evaluate(() => fetch("/consent-test-check").then(response => response.status));
+              assert.match(await tab.evaluate(() => localStorage.getItem("recipavo-analytics-choice-v2") ?? ""), /^granted:\d+$/);
+            }
+            assert.equal(sends.length, sendsBeforeWithdrawal, "failed withdrawal never resumes analytics on reload or in a new tab");
           }
         } finally {
           await context.close();

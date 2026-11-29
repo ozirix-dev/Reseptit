@@ -9,7 +9,7 @@ export const analyticsEvents = [
 type AnalyticsEvent = (typeof analyticsEvents)[number];
 type Choice = "granted" | "denied";
 
-// Require fresh consent after the analytics shutdown.
+// Stored preferences are denial-only. Earlier affirmative records are ignored.
 const storageKey = "recipavo-analytics-choice-v2";
 const withdrawalCookie = "__Host-recipavo-analytics-withdrawn";
 const choiceLifetime = 180 * 24 * 60 * 60 * 1000;
@@ -19,73 +19,104 @@ const attributionHosts = new Set([
   "bing.com", "duckduckgo.com", "facebook.com", "instagram.com", "reddit.com", "youtube.com", "t.co",
 ]);
 let attributedLanding = false;
-let storageBlocked = false;
+let documentChoice: Choice | null = null;
+let withdrawalChannel: BroadcastChannel | null | undefined;
 
 export function analyticsAvailable() {
   return siteTarget.production && typeof window !== "undefined" && window.location.origin === siteTarget.baseUrl;
 }
 
+function isStoredDenial(value: string | null) {
+  const [choice, storedExpiry, extra] = (value ?? "").split(":");
+  const expiry = Number(storedExpiry);
+  const now = Date.now();
+  return extra === undefined && choice === "denied" && Number.isSafeInteger(expiry) &&
+    expiry > now && expiry <= now + choiceLifetime;
+}
+
+function hasWithdrawalCookie() {
+  return document.cookie.split(";").some(cookie => cookie.trim() === withdrawalCookie + "=1");
+}
+
 export function getAnalyticsChoice(): Choice | null {
   if (!analyticsAvailable()) return null;
-  if (storageBlocked || hasWithdrawal()) return "denied";
+  if (documentChoice !== null) return documentChoice;
   try {
-    const [choice, storedExpiry, extra] = (window.localStorage.getItem(storageKey) ?? "").split(":");
-    const expiry = Number(storedExpiry);
-    const now = Date.now();
-    return extra === undefined && (choice === "granted" || choice === "denied") &&
-      Number.isSafeInteger(expiry) && expiry > now && expiry <= now + choiceLifetime ? choice : null;
-  } catch {
-    return null;
-  }
+    if (isStoredDenial(window.localStorage.getItem(storageKey))) return "denied";
+  } catch { /* Fall back to the denial cookie. */ }
+  try {
+    if (hasWithdrawalCookie()) return "denied";
+  } catch { /* Without an explicit grant, this document never sends. */ }
+  return null;
 }
 
-function hasWithdrawal() {
+function saveDenial() {
   try {
-    return document.cookie.split(";").some(cookie => cookie.trim() === `${withdrawalCookie}=1`);
-  } catch {
-    return true;
-  }
-}
-
-function saveWithdrawal(withdrawn: boolean) {
-  const value = withdrawn ? "1" : "";
-  const maxAge = withdrawn ? choiceLifetime / 1000 : 0;
+    const record = "denied:" + (Date.now() + choiceLifetime);
+    window.localStorage.setItem(storageKey, record);
+    if (window.localStorage.getItem(storageKey) === record) return true;
+  } catch { /* Fall back to the denial cookie. */ }
   try {
-    document.cookie = `${withdrawalCookie}=${value}; Max-Age=${maxAge}; Path=/; Secure; SameSite=Strict`;
-    return document.cookie.split(";").some(cookie => cookie.trim() === `${withdrawalCookie}=1`) === withdrawn;
+    document.cookie = withdrawalCookie + "=1; Max-Age=" + choiceLifetime / 1000 + "; Path=/; Secure; SameSite=Strict";
+    return hasWithdrawalCookie();
   } catch {
     return false;
   }
 }
 
+function notifyChoice() {
+  window.dispatchEvent(new Event(storageKey));
+}
+
+function receiveWithdrawal() {
+  documentChoice = "denied";
+  notifyChoice();
+}
+
+function monitorWithdrawals() {
+  if (withdrawalChannel !== undefined) return withdrawalChannel;
+  window.addEventListener("storage", event => {
+    if (event.key === storageKey && isStoredDenial(event.newValue)) receiveWithdrawal();
+  });
+  window.addEventListener("pagehide", () => {
+    if (documentChoice === "granted") documentChoice = null;
+  });
+  try {
+    withdrawalChannel = new window.BroadcastChannel(storageKey);
+    withdrawalChannel.addEventListener("message", event => {
+      if (event.data === "denied") receiveWithdrawal();
+    });
+  } catch {
+    withdrawalChannel = null;
+  }
+  return withdrawalChannel;
+}
+
 export function setAnalyticsChoice(choice: Choice): boolean {
   if (!analyticsAvailable()) return false;
-  let persisted = false;
-  try {
-    const record = `${choice}:${Date.now() + choiceLifetime}`;
-    window.localStorage.setItem(storageKey, record);
-    persisted = window.localStorage.getItem(storageKey) === record;
-  } catch { /* Storage is unavailable. */ }
-
-  if (choice === "granted" && persisted && hasWithdrawal()) persisted = saveWithdrawal(false);
-  if (!persisted) {
-    try { window.localStorage.removeItem(storageKey); } catch { /* Storage is unavailable. */ }
-    // Preserve an explicit withdrawal even if the existing grant could not be removed.
-    if (choice === "denied") persisted = saveWithdrawal(true);
+  const channel = monitorWithdrawals();
+  // A new document can never inherit permission, even if a withdrawal
+  // could not be written to any browser storage.
+  documentChoice = choice;
+  const recorded = choice === "granted" || saveDenial();
+  if (choice === "denied") {
+    try { channel?.postMessage("denied"); } catch { /* Other documents start without permission. */ }
   }
-  storageBlocked = !persisted;
-  window.dispatchEvent(new Event(storageKey));
-  return persisted;
+  notifyChoice();
+  return recorded;
 }
 
 export function subscribeToAnalyticsChoice(callback: () => void) {
   window.addEventListener(storageKey, callback);
   window.addEventListener("storage", callback);
+  window.addEventListener("pageshow", callback);
   return () => {
     window.removeEventListener(storageKey, callback);
     window.removeEventListener("storage", callback);
+    window.removeEventListener("pageshow", callback);
   };
 }
+
 
 function landingReferrer() {
   if (attributedLanding) return undefined;

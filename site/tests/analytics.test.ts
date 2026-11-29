@@ -10,6 +10,7 @@ test("Plausible sends only permitted production events after current consent", a
   const currentKey = "recipavo-analytics-choice-v2";
   let storageFails = false;
   let writesFail = false;
+  let cookieWritesFail = false;
   let cookie = "";
   const sends: { url: unknown; init: RequestInit | undefined }[] = [];
   const storage = {
@@ -18,10 +19,10 @@ test("Plausible sends only permitted production events after current consent", a
     removeItem: (key: string) => { if (storageFails || writesFail) throw Error("storage denied"); stored.delete(key); },
   };
   const values = {
-    window: { location: { get origin() { return pageOrigin; } }, localStorage: storage, dispatchEvent() {} },
+    window: Object.assign(new EventTarget(), { location: { get origin() { return pageOrigin; } }, localStorage: storage }),
     document: {
       get cookie() { return cookie; },
-      set cookie(value: string) { cookie = value.includes("Max-Age=0;") ? "" : value.split(";")[0]; },
+      set cookie(value: string) { if (cookieWritesFail) throw Error("cookie denied"); cookie = value.split(";")[0]; },
       referrer: "https://www.google.com/search?q=private-referrer#private-fragment",
       querySelector: () => ({ href: canonical }),
     },
@@ -79,36 +80,66 @@ test("Plausible sends only permitted production events after current consent", a
   pageOrigin = origin;
   setAnalyticsChoice("denied");
   track("Recipe Search");
-  for (const value of ["granted:1", "granted:Infinity", `granted:${Date.now() + 60_000}:invalid`]) {
-    stored.set(currentKey, value);
-    assert.equal(getAnalyticsChoice(), null);
-    track("Recipe Search");
-  }
-  storageFails = true;
-  assert.equal(getAnalyticsChoice(), null);
-  setAnalyticsChoice("granted");
+
+
+  stored.set(currentKey, "denied:1");
+  const loadDocument = async (name: string) =>
+    import(new URL("../src/features/privacy/analytics.ts?document=" + name, import.meta.url).href) as Promise<typeof analytics>;
+
+  const expired = await loadDocument("expired-denial");
+  assert.equal(expired.getAnalyticsChoice(), null);
+
+  // Both durable writes fail after an explicit grant, leaving a valid
+  // record produced by a previous app version readable in later documents.
+  const stale = "granted:" + (Date.now() + 60_000);
+  stored.set(currentKey, stale);
+  assert.equal(setAnalyticsChoice("granted"), true);
+  assert.equal(stored.get(currentKey), stale);
+  track("Recipe Search");
+  const beforeWithdrawal = sends.length;
+  writesFail = true;
+  cookieWritesFail = true;
+  assert.equal(setAnalyticsChoice("denied"), false);
+  assert.equal(getAnalyticsChoice(), "denied");
   track("Recipe Search");
   assert.equal(trackPageview(null), null);
-  assert.equal(getAnalyticsChoice(), "denied");
-  setAnalyticsChoice("denied");
-  track("Recipe Search");
-  assert.equal(sends.length, 2);
-  assert.equal(stored.get(currentKey)?.endsWith(":invalid"), true);
+  assert.equal(stored.get(currentKey), stale);
+  assert.equal(cookie, "");
 
-  storageFails = false;
-  setAnalyticsChoice("granted");
-  track("Recipe Search");
-  assert.equal(sends.length, 3);
+  const newTab = await loadDocument("new-tab");
+  assert.equal(newTab.getAnalyticsChoice(), null);
+  assert.equal(newTab.trackPageview(null), null);
+  newTab.track("Recipe Search");
+
+  // Reload after browser writes recover must still ignore the stale grant.
+  writesFail = false;
+  cookieWritesFail = false;
+  const reload = await loadDocument("reload");
+  assert.equal(reload.getAnalyticsChoice(), null);
+  assert.equal(reload.trackPageview(null), null);
+  reload.track("Recipe Search");
+  assert.equal(sends.length, beforeWithdrawal);
+
+  assert.equal(reload.setAnalyticsChoice("granted"), true);
+  reload.track("Recipe Search");
+  assert.equal(sends.length, beforeWithdrawal + 1);
+  window.dispatchEvent(new Event("pagehide"));
+  reload.track("Recipe Search");
+  assert.equal(sends.length, beforeWithdrawal + 1, "a restored document cannot resume its previous grant");
+
+  // A functioning denial fallback still suppresses the prompt on later loads.
   writesFail = true;
-  assert.equal(setAnalyticsChoice("denied"), true);
-  assert.match(stored.get(currentKey) ?? "", /^granted:\d+$/);
+  assert.equal(reload.setAnalyticsChoice("denied"), true);
   assert.equal(cookie, "__Host-recipavo-analytics-withdrawn=1");
-  track("Recipe Search");
-  assert.equal(sends.length, 3);
-  assert.equal(getAnalyticsChoice(), "denied");
+  const fallback = await loadDocument("cookie-denial");
+  assert.equal(fallback.getAnalyticsChoice(), "denied");
+  assert.equal(fallback.trackPageview(null), null);
 
   writesFail = false;
-  assert.equal(setAnalyticsChoice("granted"), true);
-  assert.equal(cookie, "");
-  assert.equal(getAnalyticsChoice(), "granted");
+  assert.equal(reload.setAnalyticsChoice("denied"), true);
+  cookie = "";
+  const persisted = await loadDocument("storage-denial");
+  assert.equal(persisted.getAnalyticsChoice(), "denied");
+  assert.equal(persisted.trackPageview(null), null);
+  assert.equal(sends.length, beforeWithdrawal + 1);
 });
