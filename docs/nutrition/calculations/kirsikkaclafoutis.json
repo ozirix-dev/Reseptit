@@ -1,0 +1,86 @@
+{
+  "recipeId": "kirsikkaclafoutis",
+  "sourceHash": "0409d5741afc657b9ede69b2e195d81d03cae951dd726cb358ac16917b769f70",
+  "calculatedAt": "2026-11-29",
+  "servings": 4,
+  "scope": "Neljän annoksen FI-ehdokas. Kaikki neljä julkista ravintokenttää pidätetty.",
+  "reviewerStatus": "AUTOMATED ONLY",
+  "carbohydrateOutput": "AVAILABLE_EXCLUDING_FIBRE",
+  "ingredients": [
+    {
+      "item": "kivettömiä kirsikoita",
+      "amount": 450,
+      "unit": "g",
+      "excludedReason": "Numeerinen kokonaislaskenta odottaa hyväksyttyä syötenäyttöä."
+    },
+    {
+      "item": "sokeria kirsikoille",
+      "amount": 50,
+      "unit": "g",
+      "excludedReason": "Numeerinen kokonaislaskenta odottaa hyväksyttyä syötenäyttöä."
+    },
+    {
+      "item": "voita vuokaan",
+      "amount": 10,
+      "unit": "g",
+      "excludedReason": "Numeerinen kokonaislaskenta odottaa hyväksyttyä syötenäyttöä."
+    },
+    {
+      "item": "sokeria vuokaan",
+      "amount": 30,
+      "unit": "g",
+      "excludedReason": "30 g on levitykseen mitattu määrä. Vuokaan jäävän sokerin massaa ei ole dokumentoitu."
+    },
+    {
+      "item": "keskikokoisia kananmunia",
+      "amount": 2,
+      "unit": "kpl",
+      "excludedReason": "Numeerinen kokonaislaskenta odottaa hyväksyttyä syötenäyttöä."
+    },
+    {
+      "item": "sokeria taikinaan",
+      "amount": 45,
+      "unit": "g",
+      "excludedReason": "Numeerinen kokonaislaskenta odottaa hyväksyttyä syötenäyttöä."
+    },
+    {
+      "item": "vaniljauutetta",
+      "amount": 0.5,
+      "unit": "tl",
+      "excludedReason": "Numeerinen kokonaislaskenta odottaa hyväksyttyä syötenäyttöä."
+    },
+    {
+      "item": "voita taikinaan",
+      "amount": 20,
+      "unit": "g",
+      "excludedReason": "Numeerinen kokonaislaskenta odottaa hyväksyttyä syötenäyttöä."
+    },
+    {
+      "item": "vehnäjauhoja",
+      "amount": 20,
+      "unit": "g",
+      "excludedReason": "Numeerinen kokonaislaskenta odottaa hyväksyttyä syötenäyttöä."
+    },
+    {
+      "item": "täysmaitoa",
+      "amount": 50,
+      "unit": "ml",
+      "excludedReason": "Numeerinen kokonaislaskenta odottaa hyväksyttyä syötenäyttöä."
+    },
+    {
+      "item": "kuohukermaa",
+      "amount": 75,
+      "unit": "ml",
+      "excludedReason": "Numeerinen kokonaislaskenta odottaa hyväksyttyä syötenäyttöä."
+    },
+    {
+      "item": "suolaa",
+      "amount": 1,
+      "unit": "ripaus",
+      "excludedReason": "Numeerinen kokonaislaskenta odottaa hyväksyttyä syötenäyttöä."
+    }
+  ],
+  "publicationStatus": "WITHHELD_SOURCE_INCOMPLETE",
+  "withholdingReason": "Vuokaan mitatusta 30 g sokerista ravistetaan ylimäärä pois, joten syötävä määrä puuttuu. Lisäksi syötävä munamassa, vaniljauutteen ja suolan massa sekä annosmuunnosten ja valittujen tuotteiden laskentanäyttö odottavat hyväksyntää.",
+  "batchId": "batch-33317"
+}
