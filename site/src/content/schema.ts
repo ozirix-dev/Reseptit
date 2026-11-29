@@ -36,7 +36,7 @@ export const recipeFrontmatterSchema = z.object({
     note: z.string().optional(),
   }).strict()).min(1),
   servings: z.number().int().positive(),
-  time_total_min: z.number().positive().nullable().optional(),
+  time_total_min: z.number().positive().refine(Number.isSafeInteger).nullable().optional(),
   difficulty: z.string().optional(),
   tags: z.array(z.string()).default([]),
   carbs_net_per_serving_g: z.number().nonnegative().nullable().optional(),
