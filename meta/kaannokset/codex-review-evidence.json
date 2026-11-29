@@ -16371,5 +16371,29 @@
     "reference": "https://github.com/ozirix-dev/ReportHub/blob/aedb4c26230725195b049bbb7458ac115b1629bd/reports/active/2026-11-29-recipavo-tuotannon-reseptimaara.md#laatikkoruokien-kielikatselmus – Misc RH261-MISC-LAATIKKORUOAT-DELTA",
     "outcome": "pass",
     "findings": []
+  },
+  "kylmasavulohilettukakku:en": {
+    "source_hash": "c530cf68919a47ee9291d5ba4bf3cd7367862d24da7674dccfd4204c1adce641",
+    "translation_hash": "ac5ba573d47cb64d2b725ade912339bef87f09c6f2b0c77fe1e5704488658cde",
+    "reviewed_at": "2026-11-29",
+    "reference": "https://github.com/ozirix-dev/ReportHub/blob/3ea8281e850f088fda9a62b54d604cf1d0cfa059/reports/active/2026-11-29-recipavo-tuotannon-reseptimaara.md#kolmannen-kielier%C3%A4n-lukukatselmus-ja-reseptijonon-uudet-p%C3%A4%C3%A4t%C3%B6kset",
+    "outcome": "pass",
+    "findings": []
+  },
+  "kylmasavulohilettukakku:sv": {
+    "source_hash": "c530cf68919a47ee9291d5ba4bf3cd7367862d24da7674dccfd4204c1adce641",
+    "translation_hash": "c29f4af1b2286262cd215d803a951a9380227a6bb320ab572207028c87e8cb5f",
+    "reviewed_at": "2026-11-29",
+    "reference": "https://github.com/ozirix-dev/ReportHub/blob/3ea8281e850f088fda9a62b54d604cf1d0cfa059/reports/active/2026-11-29-recipavo-tuotannon-reseptimaara.md#kolmannen-kielier%C3%A4n-lukukatselmus-ja-reseptijonon-uudet-p%C3%A4%C3%A4t%C3%B6kset",
+    "outcome": "pass",
+    "findings": []
+  },
+  "kylmasavulohilettukakku:th": {
+    "source_hash": "c530cf68919a47ee9291d5ba4bf3cd7367862d24da7674dccfd4204c1adce641",
+    "translation_hash": "5ef2eb18d6185560d456cb43fdcfabccce38a2a1d7fd0928959caa664f56b207",
+    "reviewed_at": "2026-11-29",
+    "reference": "https://github.com/ozirix-dev/ReportHub/blob/3ea8281e850f088fda9a62b54d604cf1d0cfa059/reports/active/2026-11-29-recipavo-tuotannon-reseptimaara.md#kolmannen-kielier%C3%A4n-lukukatselmus-ja-reseptijonon-uudet-p%C3%A4%C3%A4t%C3%B6kset",
+    "outcome": "pass",
+    "findings": []
   }
 }

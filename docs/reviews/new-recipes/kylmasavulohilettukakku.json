@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "kylmasavulohilettukakku",
   "source_path": "reseptit/alkuruoat/kylmasavulohilettukakku.md",
-  "source_sha256": "c1e1715ec8c4c59f0b767c4d67bffd0ff9c3ff210a05644bca8995c200916a10",
+  "source_sha256": "f9735711367201970cc58c8395149b52ec1f97a2990648a68b4220898e72e032",
   "decision": "approved",
   "reviewed_by": "ChatGPT Chat 4 (videohavainnot) ja Kokki-3 (toimituksellinen määräarvio)",
   "reviewed_at": "2026-11-21",
@@ -75,5 +75,12 @@
     "image_manifest": "assets/images.tracked-overlays.json",
     "old_r2_bundle": "unchanged; 396 images; SHA-256 verified separately",
     "note": "Julkaisusisältö on toimituksellisesti hyväksytty. Draft->Ready vaatii täsmä-HEADin vihreän CI:n ja Repo Guardin."
+  },
+  "source_revision_reconciliation": {
+    "previous_reviewed_source_sha256": "c1e1715ec8c4c59f0b767c4d67bffd0ff9c3ff210a05644bca8995c200916a10",
+    "current_reviewed_source_sha256": "f9735711367201970cc58c8395149b52ec1f97a2990648a68b4220898e72e032",
+    "delta": "Työvaiheessa 4 savulohiviipale täsmennettiin ainesluetteloa vastaavaksi kylmäsavulohiviipaleeksi. Alkuperäinen katselmus, turvallisuusohje ja ravinto/GK-pidätys säilyvät.",
+    "independent_delta_review": "Misc RH261-MISC-KIELIPORTIT-KOLME, PASS 4/4",
+    "reference": "https://github.com/ozirix-dev/ReportHub/blob/3ea8281e850f088fda9a62b54d604cf1d0cfa059/reports/active/2026-11-29-recipavo-tuotannon-reseptimaara.md#kolmannen-kielier%C3%A4n-lukukatselmus-ja-reseptijonon-uudet-p%C3%A4%C3%A4t%C3%B6kset"
   }
 }

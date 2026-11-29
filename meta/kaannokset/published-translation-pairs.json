@@ -2911,6 +2911,14 @@
           "th"
         ]
       }
+    },
+    {
+      "recipe_id": "kylmasavulohilettukakku",
+      "locales": [
+        "en",
+        "sv",
+        "th"
+      ]
     }
   ]
 }

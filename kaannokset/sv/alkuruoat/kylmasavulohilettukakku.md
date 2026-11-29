@@ -9,7 +9,7 @@ language: sv
 source_language: fi
 source_recipe: reseptit/alkuruoat/kylmasavulohilettukakku.md
 translation_of: kylmasavulohilettukakku
-status: draft
+status: published
 servings: 8
 time_total_min: 110
 difficulty: medel
@@ -95,7 +95,7 @@ Denna matiga pannkakstårta för festbordet byggs upp av tunna gräddade pannkak
 1. Blanda båda mjölsorterna och saltet i en skål. Vispa ihop äggen, 300 ml mjölk och det smälta smöret. Häll vätskan lite i taget i mjölblandningen och rör till en slät smet. Låt smeten vila i cirka 30 minuter.
 2. Smörj en stekpanna med non-stick-beläggning, cirka 18 cm i diameter, lätt med olja. Grädda 9–11 så tunna pannkakor som möjligt av smeten. Häll cirka 45–55 ml smet i pannan åt gången och luta pannan så att smeten fördelas. Grädda tills ytan har stelnat och kanterna lossnar. Vänd pannkakan och grädda den andra sidan snabbt. Låt alla pannkakor svalna helt.
 3. Skölj gurkan, riv den grovt och krama ur överflödig vätska med hjälp av en ren sil eller kökshandduk. Finhacka dillen. Blanda färskosten och crème fraîchen till en slät, tjock blandning. Vänd ner den rivna gurkan och dillen. Späd inte fyllningen med vatten, så att lagren håller ihop. Ställ fyllningen i kylskåpet.
-4. Lägg en avsvalnad pannkaka på ett serveringsfat eller i en löstagbar tårtring. Bred ett tunt lager gurk- och dillfyllning över pannkakan och lägg skivor av rökt lax ovanpå fyllningen. Lägg på nästa pannkaka och fortsätt tills pannkakorna, fyllningen och laxen har använts. Spara lite fyllning till den översta pannkakan för att hålla fiskrommen på plats.
+4. Lägg en avsvalnad pannkaka på ett serveringsfat eller i en löstagbar tårtring. Bred ett tunt lager gurk- och dillfyllning över pannkakan och lägg skivor av kallrökt lax ovanpå fyllningen. Lägg på nästa pannkaka och fortsätt tills pannkakorna, fyllningen och laxen har använts. Spara lite fyllning till den översta pannkakan för att hålla fiskrommen på plats.
 5. Täck tårtan och låt den stelna i kylskåpet i minst 30 minuter. Ta bort tårtringen om en sådan har använts. Bred ett tunt lager fyllning över ytan och fördela fiskrommen med en sked precis före servering. Skär tårtan i portionsbitar med en ren, vass kniv. Servera kall och ställ genast eventuella rester i kylskåpet.
 
 ## Anteckningar
