@@ -2,13 +2,12 @@
 title: "Ninja-kaurasampylat"
 recipe_id: "ninja-kaurasampylat"
 url_slug: "ninja-kaurasampylat"
-category: "raakile"
+category: "leivonnainen"
 language: "fi"
-diet_class: "vhh_valjempi"
-carbs_net_per_serving_g:
-carbs_total_per_serving_g: 21
-protein_per_serving_g: 9
-fat_per_serving_g: 5
+carbs_net_per_serving_g: null
+carbs_total_per_serving_g: null
+protein_per_serving_g: null
+fat_per_serving_g: null
 servings: 9
 main_ingredient: ["kaura", "raejuusto", "muna"]
 cooking_method: ["uuni"]
@@ -18,6 +17,43 @@ tags: ["sampyla", "leivonta", "raakile", "kaura"]
 translation_languages: []
 translation_status: {}
 status: "draft"
+ingredients:
+  - amount: 300
+    unit: "ml"
+    item: "kaurahiutaleita"
+  - amount: 100
+    unit: "ml"
+    item: "kaurajauhoa"
+  - amount: null
+    unit: "ml"
+    item: "maitoa tai vettä"
+    note: "300–350 ml, neste valitsematta"
+  - amount: 100
+    unit: "g"
+    item: "raejuustoa"
+  - amount: 1
+    unit: "kpl"
+    item: "kananmuna"
+  - amount: 1
+    unit: "rkl"
+    item: "psylliumia"
+  - amount: null
+    unit: ""
+    item: "tuore- tai kuivahiivaa"
+    note: "15 g tuorehiivaa tai 1/2 pussia kuivahiivaa; pussin paino puuttuu"
+  - amount: 0.5
+    unit: "tl"
+    item: "suolaa"
+  - amount: 1
+    unit: "tl"
+    item: "hunajaa tai siirappia"
+  - amount: 1
+    unit: "rkl"
+    item: "öljyä"
+  - amount: null
+    unit: ""
+    item: "kaurahiutaleita pinnalle"
+    note: "Määrä puuttuu valmistusohjeesta"
 ---
 
 # Ninja-kaurasampylat
@@ -53,12 +89,11 @@ Resepti tekee noin litran taikinan, josta saa 8-10 pehmeaa kaurasampylaa. Mukana
 
 ## Ravintoarvio per annos
 
-- Energia noin 160 kcal
-- Proteiini noin 9-10 g
-- Hiilihydraatit noin 20-22 g
-- Rasva noin 5 g
+- Ravintoarvio odottaa ainesvaihtoehtojen ja laskennan lähteen vahvistamista.
 
 ## Muistiinpanot
 
 - Alkuperaisessa lahteessa on myos kattilaversio.
 - Tama resepti on toistaiseksi raakile, koska menetelma on laitekohtainen.
+
+- Valmistusaika 70 min ja metadatan 9 annosta ovat luonnoksen arvioita. Ohjeen 8–10 kappaleen saantoa, Ninja-ohjelmaa ja kuumennuksen kestoa ei ole vahvistettu.

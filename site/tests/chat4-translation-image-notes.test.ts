@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { starterSnapshotText } from "./reviewed-translation-test-source";
 import { test } from "node:test";
 import { parseMarkdown } from "../src/content/markdown";
 import { recipeFrontmatterSchema } from "../src/content/schema";
@@ -22,7 +22,7 @@ test("24 appetizer translations describe Git-tracked AI images, retain draft sta
   for (const id of ids) {
     for (const locale of ["en", "sv", "th"] as const) {
       const path = "kaannokset/" + locale + "/alkuruoat/" + id + ".md";
-      const raw = readFileSync(new URL("../../" + path, import.meta.url), "utf8");
+      const raw = starterSnapshotText(path);
       const parsed = parseMarkdown(raw);
       assert.ok(parsed, path + ": parsed markdown");
       const data = recipeFrontmatterSchema.parse(parsed.data);

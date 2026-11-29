@@ -7,7 +7,7 @@ language: en
 source_language: fi
 source_recipe: reseptit/paaruoat/kesakeitto.md
 translation_of: kesakeitto
-status: draft
+status: published
 servings: 6
 time_total_min: 40
 difficulty: "easy"
@@ -78,5 +78,5 @@ New potatoes, carrots, cauliflower, peas and dill make a mild Finnish summer sou
 ## Notes
 
 - Contains milk and wheat. Serve hot. Cool leftovers promptly in shallow containers and refrigerate below +6°C.
-- This AI-generated image illustrates the recipe. Recipavo has not tested the recipe in its own kitchen. There is no approved nutrition calculation for the whole recipe. Glycemic load is undetermined, and no gluten-free claim has been approved. This translation remains a draft.
+- This AI-generated image illustrates the recipe. Recipavo has not tested the recipe in its own kitchen. There is no approved nutrition calculation for the whole recipe. Glycemic load is undetermined, and no gluten-free claim has been approved.
 - Reference: [Martat](https://www.martat.fi/reseptit/kesakeitto/). Independently adapted proportions and wording.

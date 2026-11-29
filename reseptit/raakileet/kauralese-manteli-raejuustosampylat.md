@@ -2,13 +2,12 @@
 title: "Kauralese-manteli-raejuustosampylat"
 recipe_id: "kauralese-manteli-raejuustosampylat"
 url_slug: "kauralese-manteli-raejuustosampylat"
-category: "raakile"
+category: "leivonnainen"
 language: "fi"
-diet_class: "vhh_valjempi"
-carbs_net_per_serving_g:
-carbs_total_per_serving_g:
-protein_per_serving_g:
-fat_per_serving_g:
+carbs_net_per_serving_g: null
+carbs_total_per_serving_g: null
+protein_per_serving_g: null
+fat_per_serving_g: null
 servings: 10
 main_ingredient: ["kauralese", "mantelijauho", "raejuusto"]
 cooking_method: ["uuni"]
@@ -18,6 +17,51 @@ tags: ["sampyla", "leivonta", "raakile", "gluteeni"]
 translation_languages: []
 translation_status: {}
 status: "draft"
+ingredients:
+  - amount: 6
+    unit: "kpl"
+    item: "kananmunia"
+  - amount: 400
+    unit: "g"
+    item: "raejuustoa"
+  - amount: 200
+    unit: "ml"
+    item: "kuohukermaa tai täysmaitoa"
+  - amount: null
+    unit: ""
+    item: "kuiva- tai tuorehiivaa"
+    note: "1 pussi kuivahiivaa tai 25 g tuorehiivaa; pussin paino puuttuu"
+  - amount: 3
+    unit: "tl"
+    item: "sokeria tai hunajaa"
+  - amount: 1.5
+    unit: "tl"
+    item: "suolaa"
+  - amount: 2
+    unit: "rkl"
+    item: "öljyä"
+  - amount: null
+    unit: "g"
+    item: "sulatettua voita"
+    note: "30–40 g, tarkka määrä avoin"
+  - amount: 300
+    unit: "ml"
+    item: "kauraleseita"
+  - amount: 150
+    unit: "ml"
+    item: "mantelijauhoa"
+  - amount: 150
+    unit: "ml"
+    item: "grahamjauhoja"
+  - amount: 3
+    unit: "rkl"
+    item: "psylliumia"
+  - amount: 2
+    unit: "tl"
+    item: "leivinjauhetta"
+  - amount: 25
+    unit: "g"
+    item: "vehnägluteenia"
 ---
 
 # Kauralese-manteli-raejuustosampylat
@@ -64,3 +108,5 @@ Tama resepti on selvasti testipohjainen ja sisaltaa useita saato-ohjeita taikina
 
 - Alkuperainen lahde sisalsi useita saato-ohjeita gluteenin ja kohotusajan suhteen.
 - Tama kannattaa testata kaytannossa ennen siirtoa valmiiksi reseptiksi.
+
+- Metadatan 120 min ja 10 annosta ovat luonnoksen arvioita. Lepo, kohotukset ja paisto vievät ohjeessa 93–125 min ennen muuta työtä. Menetelmä ja todellinen saanto odottavat vahvistusta.

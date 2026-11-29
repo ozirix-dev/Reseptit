@@ -4,7 +4,7 @@ recipe_id: keto-suklaapallot
 url_slug: manteliset-suklaapallot
 category: valipala
 language: sv
-status: draft
+status: published
 main_ingredient:
   - manteli
   - kaakao

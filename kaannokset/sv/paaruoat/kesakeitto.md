@@ -7,7 +7,7 @@ language: sv
 source_language: fi
 source_recipe: reseptit/paaruoat/kesakeitto.md
 translation_of: kesakeitto
-status: draft
+status: published
 servings: 6
 time_total_min: 40
 difficulty: "enkel"
@@ -48,7 +48,7 @@ ingredients:
     item: "vatten"
   - amount: 400
     unit: "g"
-    item: "lättmjölk, 1,5 % fett"
+    item: "mjölk med 1,5 % fett"
   - amount: 20
     unit: "g"
     item: "vetemjöl"
@@ -78,5 +78,5 @@ Nypotatis, morötter, blomkål, ärter och dill blir en mild finsk sommarsoppa m
 ## Anteckningar
 
 - Innehåller mjölk och vete. Servera varm. Kyl rester snabbt i grunda kärl och förvara i kylskåp under +6 °C.
-- Bilden är en AI-genererad illustration. Recipavo har inte provlagat receptet i eget kök. Det finns ingen godkänd näringsberäkning för hela receptet. Den glykemiska belastningen är inte fastställd, och inget påstående om glutenfrihet har godkänts. Översättningen är fortfarande ett utkast.
+- Bilden är en AI-genererad illustration. Recipavo har inte provlagat receptet i eget kök. Det finns ingen godkänd näringsberäkning för hela receptet. Den glykemiska belastningen är inte fastställd, och inget påstående om glutenfrihet har godkänts.
 - Jämförelsekälla: [Martat](https://www.martat.fi/reseptit/kesakeitto/). Eget bearbetat recept, ingen textkopia.

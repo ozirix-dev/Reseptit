@@ -4,7 +4,7 @@ recipe_id: pina-colada-hedelmajaatelo
 url_slug: pina-colada-hedelmajaatelo
 category: jalkiruoka
 language: sv
-status: draft
+status: published
 main_ingredient:
   - banaani
   - ananas
@@ -57,11 +57,9 @@ image:
 
 Ananas och banan mixas med kokosmjölk och lime till en tjock, krämig fruktglass utan glassmaskin. Fruktens naturliga sötma räcker, och inget socker tillsätts.
 
-Tiden är uppskattad med färdigfryst frukt. Om du använder färsk frukt behöver du räkna med ungefär två extra timmar för infrysningen.
-
 ## Tillagning
 
-1. Skala och skiva bananerna. Frys bananskivorna och ananasbitarna tills de är helt genomfrysta, vanligtvis i minst cirka två timmar. Hoppa över detta steg om du använder färdigfryst frukt.
+1. Skala och skiva bananerna. Frys bananskivorna och ananasbitarna tills de är helt genomfrysta, vanligtvis i minst cirka 2 timmar. Hoppa över detta steg om du använder färdigfryst frukt.
 2. Lägg de frysta bananskivorna och ananasbitarna i en kraftfull mixer eller matberedare. Tillsätt kokosmjölken och limejuicen.
 3. Börja med korta pulser och fortsätt sedan att mixa tills blandningen är tjock och slät. Stanna apparaten emellanåt och skrapa ner blandningen från kanterna. Överbelasta inte apparaten i strid med tillverkarens anvisningar.
 4. Servera genast som mjuk fruktglass eller för över blandningen till en grund, frystålig behållare med lock. Frys ytterligare cirka 1–2 timmar, tills glassen är tillräckligt fast för att kunna skopas till kulor.

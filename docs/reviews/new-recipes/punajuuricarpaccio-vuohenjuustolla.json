@@ -2,10 +2,10 @@
   "schema_version": 1,
   "recipe_id": "punajuuricarpaccio-vuohenjuustolla",
   "source_path": "reseptit/alkuruoat/punajuuricarpaccio-vuohenjuustolla.md",
-  "source_sha256": "9ff84e2239b7b0f94483db135ae4923bd416ac6faa6ef6fffa3363a1f5d6643a",
+  "source_sha256": "8a0a253596cab93b6aff185a879c0016155d2bead55515b36be19d59c2bc8fda",
   "decision": "approved",
-  "reviewed_by": "ChatGPT Chat 4 – lähteistetty kirjallinen toimituksellinen katselmointi",
-  "reviewed_at": "2026-11-21",
+  "reviewed_by": "Misc",
+  "reviewed_at": "2026-11-29",
   "origin": {
     "kind": "adaptation",
     "sources": [
@@ -50,6 +50,22 @@
     "image_sha256": "b41f70e45b1a82891ee406a3131464977d50e0b8a72b2d8ec93aba03153bfe4b",
     "image_review": "SHA-256-varmennettu 720 × 720 tekoälyhavainnekuva; ei valmistetun annoksen valokuva.",
     "physical_cook_test": false,
-    "translation_status": "EN/SV/TH remain draft; no publication claim for those languages."
+    "translation_status": "EN/SV/TH ovat revisiosidotusti katselmoidun kielierän piirissä. Tuotantojulkaisu käsitellään erikseen.",
+    "fi_source_review_revision": {
+      "review_decision": "pass",
+      "reference": "https://github.com/ozirix-dev/ReportHub/blob/d527544ef4b7fab79e1dcd95e09cb9de5d8c6f00/reports/active/2026-11-29-recipavo-tuotannon-reseptimaara.md#riippumattomat-fi-lähdekatselmukset",
+      "evidence_manifest_sha256": "07866bcaa3195f8145498a91106e8b86f55b59c564a9d43048dae9d630a344d1",
+      "source_git_blob": "49712f261c73a801730652b42be62b2b4321c073",
+      "summary": "Misc varmisti alkuperäisen reseptin menetelmän, määrät, 6 annosta ja 70 min arvion, ruoan turvallisuuden, maito- ja saksanpähkinäallergeenit, ravinto- ja GK-tietojen pidätyksen, WebP:n ja attribuution. Uusi delta koskee kielitiloja, vanhentuneita luonnosviittauksia ja kuvan kuvausta.",
+      "preceding_review": {
+        "reviewed_by": "ChatGPT Chat 4 – lähteistetty kirjallinen toimituksellinen katselmointi",
+        "reviewed_at": "2026-11-21",
+        "reference": "https://github.com/ozirix-dev/Reseptit/blob/57ccf2ecd7f274ad9d7f1e9d4dfcc9665fbc9719/docs/reviews/new-recipes/punajuuricarpaccio-vuohenjuustolla.json",
+        "review_git_blob": "9f3b202f93a3292b5be7fc3a30e65d802f16ef53",
+        "source_git_blob": "45b18ec0a808c980bf51f0c04b083b2587424cd3",
+        "source_sha256": "9ff84e2239b7b0f94483db135ae4923bd416ac6faa6ef6fffa3363a1f5d6643a",
+        "translation_status": "EN/SV/TH remain draft; no publication claim for those languages."
+      }
+    }
   }
 }

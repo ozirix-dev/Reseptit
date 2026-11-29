@@ -1,0 +1,282 @@
+{
+  "recipeId": "mustikkakukko",
+  "sourceHash": "1739a7ddc08d0ce94a66e9aac67887fab66200f882525757d86dd8711b8ab1ae",
+  "calculatedAt": "2026-11-25",
+  "servings": 8,
+  "scope": "8 equal portions of the entire baked pie, no serving cream or other sides; ordinary butter, wholegrain rye flour, plain unsweetened forest bilberries incl. thaw juice; recipe input estimate, not cooked-yield measurement.",
+  "reviewerStatus": "AUTOMATED ONLY",
+  "carbohydrateOutput": "AVAILABLE_EXCLUDING_FIBRE",
+  "ingredients": [
+    {
+      "item": "voita",
+      "amount": 200,
+      "unit": "g",
+      "state": "butter",
+      "matchEvidence": "Ordinary butter; Fineli 500.",
+      "edibleFraction": 1,
+      "edibleEvidence": "Recipe amount refers to the edible ingredient; any shell or other inedible material is excluded by the mass basis.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed edible ingredient input included in the served batch; no separate discarded fraction or measured losses assumed.",
+      "record": {
+        "id": "fineli-500-release-20",
+        "name": "VOI",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/500",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "butter",
+        "basis": "per100g-edible",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 0.8,
+          "FIBT": 0,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
+        "per100g": {
+          "carbohydrate": 0.8,
+          "fibre": 0,
+          "polyols": 0,
+          "protein": 1.19,
+          "fat": 81.3
+        }
+      }
+    },
+    {
+      "item": "sokeria (taikina)",
+      "amount": 75,
+      "unit": "ml",
+      "state": "granulated sugar",
+      "matchEvidence": "Granulated sugar, Fineli 1.",
+      "gramsPerUnit": 0.85,
+      "conversionEvidence": "Fineli Release 20 native food 1, foodaddunit DL = 85 g; divided by 100 for ml; pinned reference blob f68c4f3e01a45274fd192cd46a4d9cb9c37761b8.",
+      "edibleFraction": 1,
+      "edibleEvidence": "Recipe amount refers to the edible ingredient; any shell or other inedible material is excluded by the mass basis.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed edible ingredient input included in the served batch; no separate discarded fraction or measured losses assumed.",
+      "record": {
+        "id": "fineli-1-release-20",
+        "name": "SOKERI",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/1",
+        "retrievedAt": "2026-10-25",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "granulated sugar",
+        "basis": "per100g-edible",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 99.9,
+          "FIBT": 0,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli Rel20 POLYL component 2260",
+        "per100g": {
+          "carbohydrate": 99.9,
+          "fibre": 0,
+          "polyols": 0,
+          "protein": 0,
+          "fat": 0
+        }
+      }
+    },
+    {
+      "item": "ruisjauhoja",
+      "amount": 325,
+      "unit": "ml",
+      "state": "wholegrain rye flour",
+      "matchEvidence": "Wholegrain rye flour (Fineli 100) as named default for rye flour.",
+      "gramsPerUnit": 0.55,
+      "conversionEvidence": "Fineli Release 20 native food 100, foodaddunit DL = 55 g; divided by 100 for ml; pinned reference blob f68c4f3e01a45274fd192cd46a4d9cb9c37761b8.",
+      "edibleFraction": 1,
+      "edibleEvidence": "Recipe amount refers to the edible ingredient; any shell or other inedible material is excluded by the mass basis.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed edible ingredient input included in the served batch; no separate discarded fraction or measured losses assumed.",
+      "record": {
+        "id": "fineli-100-release-20",
+        "name": "JAUHO, RUISJAUHO, TÄYSJYVÄJAUHO",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/100",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "wholegrain rye flour",
+        "basis": "per100g-edible",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 59.391,
+          "FIBT": 13.6,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
+        "per100g": {
+          "carbohydrate": 59.391,
+          "fibre": 13.6,
+          "polyols": 0,
+          "protein": 9.56,
+          "fat": 1.93
+        }
+      }
+    },
+    {
+      "item": "leivinjauhetta",
+      "amount": 0.75,
+      "unit": "tl",
+      "state": "DRIE",
+      "matchEvidence": "Baking powder, Fineli 74; source polyols null, not zero.",
+      "gramsPerUnit": 5,
+      "conversionEvidence": "Fineli Release 20 native food 74, foodaddunit TL = 5 g; pinned reference blob f68c4f3e01a45274fd192cd46a4d9cb9c37761b8.",
+      "edibleFraction": 1,
+      "edibleEvidence": "Recipe amount refers to the edible ingredient; any shell or other inedible material is excluded by the mass basis.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed edible ingredient input included in the served batch; no separate discarded fraction or measured losses assumed.",
+      "record": {
+        "id": "fineli-74-2026-10-25",
+        "name": "LEIVINJAUHE",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/74?c=2034&c2=2168",
+        "retrievedAt": "2026-10-25",
+        "licence": "THL, Fineli Rel20, CC BY 4.0",
+        "state": "DRIE",
+        "basis": "per100g-edible",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "per100g": {
+          "carbohydrate": 37.8,
+          "fibre": 0.5,
+          "polyols": null,
+          "protein": 5.2,
+          "fat": 0
+        },
+        "polyolsSourceVerified": false
+      }
+    },
+    {
+      "item": "kotimaisia pakastemustikoita",
+      "amount": 400,
+      "unit": "g",
+      "state": "RAW",
+      "matchEvidence": "Domestic forest bilberry, raw composition proxy for unsweetened frozen berries; include all thawed juice. Fineli 442, source polyols null.",
+      "edibleFraction": 1,
+      "edibleEvidence": "Recipe amount refers to the edible ingredient; any shell or other inedible material is excluded by the mass basis.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed edible ingredient input included in the served batch; no separate discarded fraction or measured losses assumed.",
+      "record": {
+        "id": "fineli-442-2026-10-25",
+        "name": "MUSTIKKA, METSÄMUSTIKKA",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/442?c=2034&c2=2168",
+        "retrievedAt": "2026-10-25",
+        "licence": "THL, Fineli Rel20, CC BY 4.0",
+        "state": "RAW",
+        "basis": "per100g-edible",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "per100g": {
+          "carbohydrate": 10.182,
+          "fibre": 3.1,
+          "polyols": null,
+          "protein": 0.821,
+          "fat": 1.059
+        },
+        "polyolsSourceVerified": false
+      }
+    },
+    {
+      "item": "sokeria (täyte)",
+      "amount": 100,
+      "unit": "ml",
+      "state": "granulated sugar",
+      "matchEvidence": "Granulated sugar, Fineli 1.",
+      "gramsPerUnit": 0.85,
+      "conversionEvidence": "Fineli Release 20 native food 1, foodaddunit DL = 85 g; divided by 100 for ml; pinned reference blob f68c4f3e01a45274fd192cd46a4d9cb9c37761b8.",
+      "edibleFraction": 1,
+      "edibleEvidence": "Recipe amount refers to the edible ingredient; any shell or other inedible material is excluded by the mass basis.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed edible ingredient input included in the served batch; no separate discarded fraction or measured losses assumed.",
+      "record": {
+        "id": "fineli-1-release-20",
+        "name": "SOKERI",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/1",
+        "retrievedAt": "2026-10-25",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "granulated sugar",
+        "basis": "per100g-edible",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 99.9,
+          "FIBT": 0,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli Rel20 POLYL component 2260",
+        "per100g": {
+          "carbohydrate": 99.9,
+          "fibre": 0,
+          "polyols": 0,
+          "protein": 0,
+          "fat": 0
+        }
+      }
+    },
+    {
+      "item": "perunajauhoja",
+      "amount": 50,
+      "unit": "ml",
+      "state": "dry potato starch",
+      "matchEvidence": "Potato starch, not potato flour from whole tuber.",
+      "gramsPerUnit": 0.6,
+      "conversionEvidence": "Fineli Release 20 native food 162, foodaddunit DL = 60 g; divided by 100 for ml; pinned reference blob f68c4f3e01a45274fd192cd46a4d9cb9c37761b8.",
+      "edibleFraction": 1,
+      "edibleEvidence": "Recipe amount refers to the edible ingredient; any shell or other inedible material is excluded by the mass basis.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed edible ingredient input included in the served batch; no separate discarded fraction or measured losses assumed.",
+      "record": {
+        "id": "fineli-162-2026-10-24",
+        "name": "JAUHO, PERUNAJAUHO TAI -SUURIMO, PERUNATÄRKKELYS",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/162",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "dry potato starch",
+        "basis": "per100g-edible",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 81.6,
+          "FIBT": 1.4,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
+        "per100g": {
+          "carbohydrate": 81.6,
+          "fibre": 1.4,
+          "polyols": 0,
+          "protein": 0.06,
+          "fat": 0.05
+        }
+      }
+    }
+  ],
+  "publicationStatus": "WITHHELD_SOURCE_INCOMPLETE",
+  "withholdingReason": "Fineli Release 20 foods 74 and 442 do not report polyols. Total CHO cannot be reconstructed. Propose field-specific approval of native available CHO/net, protein and fat only.",
+  "batchId": "batch-33314"
+}

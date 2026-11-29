@@ -7,7 +7,7 @@ language: en
 source_language: fi
 source_recipe: reseptit/valipalat/jalapeno-poppers-pekonilla.md
 translation_of: jalapeno-poppers-pekonilla
-status: draft
+status: published
 servings: 6
 time_total_min: 45
 difficulty: "easy"
