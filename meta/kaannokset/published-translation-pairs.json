@@ -2807,6 +2807,14 @@
         "sv",
         "th"
       ]
+    },
+    {
+      "recipe_id": "jalapeno-poppers-pekonilla",
+      "locales": [
+        "en",
+        "sv",
+        "th"
+      ]
     }
   ]
 }

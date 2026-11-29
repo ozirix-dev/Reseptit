@@ -56,9 +56,9 @@ translation_languages:
   - sv
   - th
 translation_status:
-  en: draft
-  sv: draft
-  th: draft
+  en: published
+  sv: published
+  th: published
 ---
 
 # Pienet nokkosletut puolukoilla
@@ -74,10 +74,11 @@ Pienet nokkosletut puolukoilla on suomalainen alkuruoka. Määrät ja ajat ovat 
 
 ## Muistiinpanot
 
-- **Tila:** Suomenkielinen resepti julkaistu. Englannin-, ruotsin- ja thaikieliset versiot ovat luonnoksia.
+**Allergeenit:** Sisältää vehnää (gluteenia), maitoa ja kananmunaa. Tarkista käytettävien tuotteiden pakkausmerkinnät mahdollisten muiden allergeenien varalta.
+
 - **Lähde- ja valmistusnäyttö:** Toimituksellinen sovitus on verrattu päivättyyn lähdekatselmointiin ja testattuihin ulkoisiin valmistusohjeisiin. Mittasuhteet eivät ole Recipavon itse keittiössä mitattuja.
 - **Ruokaturva:** Luonnonkasvi on tunnistettava oikein ja kerättävä puhtaalta alueelta. Nokkoset keitetään ennen käyttöä. Kerää vain puhtaalta paikalta; noudata nitraattia koskevaa huomiota.
 - **Ravintoarvot:** Ei laskettu; numeerisia makroja ei julkaista. GK: ei määritetty.
-- **Kuva ja käännökset:** 720 × 720 WebP on tekoälyn luoma havainnekuva, ei valmistetun annoksen valokuva. Kuva on Git-versionhallinnassa ja SHA-256 kirjattu kuvamanifestiin. EN/SV/TH ovat luonnoksia; virallinen kielikohtainen julkaisuhyväksyntä puuttuu.
+- **Kuva ja käännökset:** 720 × 720 WebP on tekoälyn luoma havainnekuva, ei valmistetun annoksen valokuva. Kuva on Git-versionhallinnassa ja SHA-256 kirjattu kuvamanifestiin.
 
 - **Nitraatti ja keruu:** Nokkosen lehtiä ei suositella alle 1-vuotiaille korkean nitraattipitoisuuden vuoksi. Kerää puhtaalta alueelta ja vältä tienvarsia sekä voimakkaasti lannoitettuja paikkoja. Ryöppäys/keittäminen vähentää nitraattia. https://www.ruokavirasto.fi/elintarvikkeet/ohjeita-kuluttajille/turvallisen-kayton-ohjeet/vierasaineiden-saannin-vahentaminen/nitraatin-saannin-vahentaminen/ .
