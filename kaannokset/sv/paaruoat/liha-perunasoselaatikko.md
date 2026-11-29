@@ -7,7 +7,7 @@ language: sv
 source_language: fi
 source_recipe: reseptit/paaruoat/liha-perunasoselaatikko.md
 translation_of: liha-perunasoselaatikko
-status: draft
+status: published
 servings: 6
 time_total_min: 80
 difficulty: "enkel"
@@ -34,10 +34,10 @@ ingredients:
     item: "nötfärs, 17 % fett"
   - amount: 120
     unit: "g"
-    item: "gul lök"
+    item: "lök"
   - amount: 250
     unit: "g"
-    item: "lättmjölk, 1,5 % fett"
+    item: "mjölk med 1,5 % fett"
   - amount: 40
     unit: "g"
     item: "smör, 30 g till mos och 10 g till formen"

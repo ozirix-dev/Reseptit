@@ -7,7 +7,7 @@ language: th
 source_language: fi
 source_recipe: reseptit/paaruoat/liha-perunasoselaatikko.md
 translation_of: liha-perunasoselaatikko
-status: draft
+status: published
 servings: 6
 time_total_min: 80
 difficulty: "ง่าย"

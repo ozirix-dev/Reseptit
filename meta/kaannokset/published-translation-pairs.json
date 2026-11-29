@@ -2879,6 +2879,38 @@
         "sv",
         "th"
       ]
+    },
+    {
+      "recipe_id": "kinkkukiusaus",
+      "locales": [
+        "en",
+        "sv",
+        "th"
+      ],
+      "draftPromotion": {
+        "sourceSha256": "d699373f08baa13d21c6ef58d8cb127fe34353bb427cab28c92866599717283c",
+        "locales": [
+          "en",
+          "sv",
+          "th"
+        ]
+      }
+    },
+    {
+      "recipe_id": "liha-perunasoselaatikko",
+      "locales": [
+        "en",
+        "sv",
+        "th"
+      ],
+      "draftPromotion": {
+        "sourceSha256": "a615e6450cb0266e98d0439ea2723307ae6a23d213ee4f3cc8520578bd99f7fd",
+        "locales": [
+          "en",
+          "sv",
+          "th"
+        ]
+      }
     }
   ]
 }
