@@ -73,5 +73,6 @@ fat_per_serving_g: null
 - **Vehnä (gluteeni):** self-raising flour on tässä lähdeversiossa vehnäjauhoa; tarkista valitun tuotteen jauho- ja kohotusainekoostumus sekä pakkausmerkinnät. Älä merkitse reseptiä gluteenittomaksi.
 - **Curryjauhe ja muut maustevalmisteet:** pakkauskohtaiset ainesosat ja mahdolliset allergeenit tarkistetaan, eikä yleisestä curryjauhe-nimestä johdeta allergiavapautta.
 - Tämä tarkistus erottaa reseptin **aineksista pääteltävät allergeenit** valittujen kaupallisten tuotteiden **vielä vahvistamattomista pakkausmerkinnöistä**. Se ei ole lopullinen allergeenihyväksyntä.
+- **Hyväksyntänäytön vähimmäistiedot:** valitun kalatuotteen nimi ja pakkausohjeen suolanpoistomenetelmä, valitun vehnäjauhon koostumus sekä mausteseoksen ainesosaluettelo kirjataan samaan FI-lähdeversioon ennen lopullista allergeenikuittausta.
 
 **Jäljellä HOLD:** suolatun turskan täsmätuote, valmistajan suolanpoisto ja jäljelle jäävä natrium; öljyn syöty massa/retentio; curry-, chili-, paprika- ja kevätsipulikappaleiden **tuote- ja syötävät grammamäärät**; itse kohoavan jauhon tuote- ja ravintoarvot; neljän makrokentän riippumaton laskenta; GK, kuva, FI-julkaisupäätös ja EN/SV/TH. Lähteen valmiita arvioituja makroja **ei** kopioida Recipavon neljään makrokenttään.
