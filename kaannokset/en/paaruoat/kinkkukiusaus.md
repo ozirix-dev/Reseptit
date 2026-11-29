@@ -7,7 +7,7 @@ language: en
 source_language: fi
 source_recipe: reseptit/paaruoat/kinkkukiusaus.md
 translation_of: kinkkukiusaus
-status: draft
+status: published
 servings: 6
 time_total_min: 95
 difficulty: "easy"
@@ -59,11 +59,11 @@ A creamy Finnish oven-baked family dish of potato strips, cooked smoked ham, oni
 2. Finely chop the onion and cut the cooked smoked ham into strips. Combine the frozen potato strips, ham and onion in the dish.
 3. Sprinkle over the salt and pepper and pour the cooking cream evenly into the dish. Mix lightly to distribute the cream.
 4. Bake on the lower oven shelf at 225°C for 30 minutes. Reduce to 200°C and bake for another 35–40 minutes, until all the potatoes are tender. Cover loosely with foil if the top darkens too quickly.
-5. Rest for around 10 minutes before serving. Pickled beetroot is a traditional accompaniment.
+5. Rest for around 10 minutes before serving. Serve with pickled beetroot, if you like.
 
 ## Notes
 
-- Contains milk. Check the ham packaging for other possible allergens. No gluten-free claim has been reviewed.
+- Contains milk. Check the packaging for the ham’s ingredients and any other possible allergens. No gluten-free claim has been reviewed.
 - Cool the cooked dish promptly in shallow containers and refrigerate below +6°C.
 - Reference: [K-Ruoka ham and potato bake](https://www.k-ruoka.fi/reseptit/kinkkukiusaus). This is an independently written and proportion-adjusted Recipavo version, not a reproduction.
 - The image is an AI-generated illustration. Recipavo developed the recipe editorially and has not tested it in its own kitchen. Numerical nutrition values are omitted because no approved calculation is available. Glycemic load has not been determined.
