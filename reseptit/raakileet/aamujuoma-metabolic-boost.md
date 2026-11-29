@@ -1,32 +1,70 @@
 ---
-title: "Maksimaalinen metabolinen boost"
+title: "Mausteinen inkivääri-sitruuna-aamujuoma"
 recipe_id: "aamujuoma-metabolic-boost"
 url_slug: "aamujuoma-metabolic-boost"
-category: "raakile"
+category: "aamupala"
 language: "fi"
-diet_class: "vhh_valjempi"
-carbs_net_per_serving_g:
-carbs_total_per_serving_g:
-protein_per_serving_g:
-fat_per_serving_g:
+carbs_net_per_serving_g: null
+carbs_total_per_serving_g: null
+protein_per_serving_g: null
+fat_per_serving_g: null
 servings: 2
 main_ingredient: ["sipuli", "valkosipuli", "inkivaari", "oliivioljy"]
 cooking_method: ["blenderi"]
 time_total_min: 15
 difficulty: "helppo"
-tags: ["juoma", "raakile", "aamu", "vhh"]
+tags: ["juoma", "raakile", "aamu"]
 translation_languages: []
 translation_status: {}
 status: "draft"
+ingredients:
+  - amount: 1
+    unit: "kpl"
+    item: "sipuli"
+  - amount: 2
+    unit: "kynttä"
+    item: "valkosipulia"
+    note: "Murskattuna, seisotus 10 min"
+  - amount: null
+    unit: "g"
+    item: "tuoretta inkivääriä"
+    note: "20–30 g"
+  - amount: 0.5
+    unit: "kpl"
+    item: "sitruuna"
+    note: "Vain mehu"
+  - amount: 30
+    unit: "ml"
+    item: "extra virgin -oliiviöljyä"
+  - amount: null
+    unit: "ml"
+    item: "kylmää vettä"
+    note: "500–600 ml"
+  - amount: null
+    unit: ""
+    item: "kurkumaa"
+    note: "1–2 cm tuoretta tai 1/2 tl jauhetta"
+  - amount: null
+    unit: ""
+    item: "chiliä"
+    note: "Pieni pala tai 1–2 hyppysellistä chilijauhetta"
+  - amount: null
+    unit: ""
+    item: "mustapippuria"
+    note: "Ripaus"
+  - amount: null
+    unit: ""
+    item: "suolaa"
+    note: "Ripaus"
 ---
 
-# Maksimaalinen metabolinen boost
+# Mausteinen inkivääri-sitruuna-aamujuoma
 
 Voimakas aamujuoma, jossa yhdistyvat sipuli, valkosipuli, inkivaari, sitruuna, kurkuma, chili ja oliivioljy.
 
 ## Kuvaus
 
-Tama resepti on suunniteltu kaytettavaksi aamulla osana ruokailua. Maku on tarkoituksella vahva, ja juoma toimii enemman toiminnallisena raakileena kuin viimeisteltyna makureseptina.
+Mausteinen juoma tarjoillaan aamupalan yhteydessä.
 
 ## Ainekset
 
@@ -44,7 +82,7 @@ Tama resepti on suunniteltu kaytettavaksi aamulla osana ruokailua. Maku on tarko
 ## Valmistus
 
 1. Murskaa valkosipuli ja anna sen seista noin 10 minuuttia.
-2. Pilko sipuli, inkivaari, kurkuma ja chili.
+2. Pilko sipuli, inkivääri, kurkuma ja chili valkosipulin seistessä.
 3. Lisaa kaikki ainekset blenderiin.
 4. Sekoita 30-45 sekuntia, kunnes juoma on tasainen.
 5. Tarjoile aamupalan yhteydessa.
@@ -57,3 +95,5 @@ Tama resepti on suunniteltu kaytettavaksi aamulla osana ruokailua. Maku on tarko
 
 - Jos maku on liian voimakas, lisaa vetta tai jaata.
 - Jos vatsa on herkka, aloita pienemmalla annoksella.
+
+- 15 min on luonnoksen arvio. Se edellyttää, että muut valmistelut tehdään valkosipulin 10 minuutin seisotuksen aikana.
