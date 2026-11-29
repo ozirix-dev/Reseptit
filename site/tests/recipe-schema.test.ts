@@ -69,6 +69,30 @@ test("malformed frontmatter and unsupported fields are rejected", () => {
   }));
 });
 
+test("total time accepts only positive safe integer minutes or unknown values", () => {
+  const cases: ReadonlyArray<readonly [unknown, boolean]> = [
+    [null, true], [1, true], [30, true], [Number.MAX_SAFE_INTEGER, true],
+    [0, false], [-1, false], [30.5, false], ["30", false],
+    [Number.MAX_SAFE_INTEGER + 1, false], [NaN, false], [Infinity, false],
+  ];
+  for (const language of ["fi", "en", "sv", "th"]) {
+    for (const status of ["draft", "published"]) {
+      const base = {
+        title: "Time validation", recipe_id: "time-validation",
+        url_slug: "time-validation", category: "paaruoka", language, status,
+        servings: 1, ingredients: [{ amount: 100, unit: "g", item: "rice" }],
+      };
+      assert.equal(recipeFrontmatterSchema.safeParse(base).success, true);
+      for (const [value, valid] of cases) {
+        const result = recipeFrontmatterSchema.safeParse({ ...base, time_total_min: value });
+        assert.equal(result.success, valid, `${language}/${status}: ${String(value)}`);
+        if (result.success) assert.equal(result.data.time_total_min, value);
+      }
+    }
+  }
+  assert.throws(() => parseMarkdown("---\ntime_total_min: 30\ntime_total_min: 30\n---\nText"));
+});
+
 test("recipe images require relative WebP paths and descriptive dimensions", () => {
   const recipe = siteContent.recipes[0];
   const input = {
