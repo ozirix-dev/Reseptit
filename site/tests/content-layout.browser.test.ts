@@ -184,7 +184,8 @@ createRoot(document.getElementById("fixture")).render(
     h("header", { className: "site-header" },
       h("div", { className: "container site-header__inner" }, h("a", { href: "#main" }, "Header"))),
     h("main", { id: "main", className: "container site-main", tabIndex: -1 },
-      h("h1", null, "Recipe"), h("div", { style: { display: "grid", gap: "1rem" } }, buttons)),
+      location.pathname === "/tietosuoja/" ? h(PrivacyPage, { locale }) :
+        [h("h1", { key: "title" }, "Recipe"), h("div", { key: "buttons", style: { display: "grid", gap: "1rem" } }, buttons)]),
     h(AnalyticsPrompt, { locale })
   )));
 `;
@@ -309,11 +310,11 @@ createRoot(document.getElementById("fixture")).render(
             await withdrawalPage.goto(production.baseUrl + "/tietosuoja/");
             const deny = withdrawalPage.getByRole("button", { name: privacyCopy.fi.deny, exact: true });
             await deny.waitFor();
-            await withdrawalPage.evaluate(() => {
-              function unavailable() { throw new DOMException("Storage is read-only", "SecurityError"); }
-              Storage.prototype.setItem = unavailable;
-              Storage.prototype.removeItem = unavailable;
-            });
+            await withdrawalPage.evaluate(`
+              Storage.prototype.setItem = Storage.prototype.removeItem = () => {
+                throw new DOMException("Storage is read-only", "SecurityError");
+              };
+            `);
             await deny.click();
             assert.equal(await deny.getAttribute("aria-pressed"), "true");
             assert.match(await withdrawalPage.evaluate(() => localStorage.getItem("recipavo-analytics-choice-v2") ?? ""), /^granted:\d+$/);
