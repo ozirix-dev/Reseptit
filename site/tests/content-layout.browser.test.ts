@@ -279,6 +279,13 @@ createRoot(document.getElementById("fixture")).render(
             }
             localStorage.setItem("recipavo-analytics-choice", `granted:${Date.now() + 60_000}`);
           });
+          const messageFailure = locale === "fi" && width === 360 ? "missing" :
+            locale === "fi" && width === 430 ? "throws" : null;
+          if (messageFailure === "missing") {
+            await context.addInitScript({ content: 'Object.defineProperty(window, "BroadcastChannel", { value: undefined });' });
+          } else if (messageFailure === "throws") {
+            await context.addInitScript({ content: 'BroadcastChannel.prototype.postMessage = () => { throw new DOMException("Channel unavailable"); };' });
+          }
           const page = await context.newPage();
           await page.goto(production.baseUrl + "/?locale=" + locale);
           const prompt = page.locator(".analytics-prompt .privacy-choice");
@@ -304,7 +311,7 @@ createRoot(document.getElementById("fixture")).render(
             }
           }
           assert.equal(sends.length, 0, "no analytics before explicit consent");
-          const grant = width === 390;
+          const grant = width === 390 || messageFailure !== null;
           const button = prompt.getByRole("button", { name: grant ? privacyCopy[locale].allow : privacyCopy[locale].deny, exact: true });
           await button.focus();
           const sent = grant ? page.waitForRequest(request => request.url() === "https://plausible.io/api/event" && request.method() === "POST") : null;
@@ -342,7 +349,7 @@ createRoot(document.getElementById("fixture")).render(
               await sentInTab;
               await tab.getByRole("link", { name: "Privacy controls" }).click();
               const tabChoice = tab.getByRole("button", { name: privacyCopy.fi.allow, exact: true });
-              assert.equal(await tabChoice.getAttribute("aria-pressed"), "true", "consent survives SPA navigation");
+              await tabChoice.and(tab.locator('[aria-pressed="true"]')).waitFor();
             }
             await page.evaluate('(() => {' +
               'const readonly = () => { throw new DOMException("Storage is read-only", "SecurityError"); };' +
@@ -359,8 +366,8 @@ createRoot(document.getElementById("fixture")).render(
             assert.match(await page.evaluate(() => localStorage.getItem("recipavo-analytics-choice-v2") ?? ""), /^granted:\d+$/);
             assert.equal((await context.cookies()).some(cookie => cookie.name === "__Host-recipavo-analytics-withdrawn"), false);
 
-            const siblingDeny = otherTab.getByRole("button", { name: privacyCopy.fi.deny, exact: true });
-            await siblingDeny.and(otherTab.locator('[aria-pressed="true"]')).waitFor();
+            const siblingAllow = otherTab.getByRole("button", { name: privacyCopy.fi.allow, exact: true });
+            await siblingAllow.and(otherTab.locator('[aria-pressed="false"]')).waitFor();
             for (const tab of [page, otherTab]) {
               await tab.getByRole("link", { name: "Recipe home" }).click();
               await tab.getByRole("button", { name: "Try analytics event" }).click();

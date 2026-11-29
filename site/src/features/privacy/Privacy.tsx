@@ -20,11 +20,11 @@ function AnalyticsChoice({ locale, prompt = false }: { locale: RecipeLocale; pro
   const labels = privacyCopy[locale];
   if (!available || (prompt && choice !== null && !saveFailed)) return null;
 
-  function choose(next: "granted" | "denied") {
+  async function choose(next: "granted" | "denied") {
     // The prompt disappears after an explicit choice. Return focus to
     // the persistent main landmark.
-    const saved = setAnalyticsChoice(next);
-    setSaveFailed(!saved);
+    const saved = await setAnalyticsChoice(next);
+    setSaveFailed(next === "denied" && !saved);
     if (saved && prompt) document.getElementById("main")?.focus();
   }
 

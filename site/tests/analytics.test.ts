@@ -18,7 +18,30 @@ test("Plausible sends only permitted production events after current consent", a
     setItem: (key: string, value: string) => { if (storageFails || writesFail) throw Error("storage denied"); stored.set(key, value); },
     removeItem: (key: string) => { if (storageFails || writesFail) throw Error("storage denied"); stored.delete(key); },
   };
+  const held = new Set<{ name: string; mode: LockMode; clientId: string; reject: (reason: unknown) => void }>();
+  const locks = {
+    query: async () => ({ held: [...held] }),
+    request<T>(name: string, optionsOrCallback: LockOptions | (() => T | Promise<T>), lockCallback?: () => T | Promise<T>) {
+      const options = typeof optionsOrCallback === "function" ? {} : optionsOrCallback;
+      const callback = typeof optionsOrCallback === "function" ? optionsOrCallback : lockCallback!;
+      if (options.steal) {
+        for (const lock of held) {
+          if (lock.name === name) {
+            held.delete(lock);
+            lock.reject(new DOMException("Lock revoked", "AbortError"));
+          }
+        }
+      }
+      return new Promise<T>((resolve, reject) => {
+        const lock = { name, mode: options.mode ?? "exclusive" as const, clientId: "unit-document", reject };
+        held.add(lock);
+        void Promise.resolve().then(callback).then(resolve, reject).finally(() => held.delete(lock));
+      });
+    },
+  };
+  const flushDispatch = () => new Promise<void>(resolve => setImmediate(resolve));
   const values = {
+    navigator: { locks },
     window: Object.assign(new EventTarget(), { location: { get origin() { return pageOrigin; } }, localStorage: storage }),
     document: {
       get cookie() { return cookie; },
@@ -48,17 +71,20 @@ test("Plausible sends only permitted production events after current consent", a
   track("Recipe Search");
   assert.equal(getAnalyticsChoice(), null);
   assert.equal(trackPageview(null), null);
-  setAnalyticsChoice("denied");
+  await setAnalyticsChoice("denied");
   track("Recipe Search");
+  await flushDispatch();
   assert.equal(sends.length, 0);
 
-  setAnalyticsChoice("granted");
+  await setAnalyticsChoice("granted");
   const current = trackPageview(null);
   assert.equal(current, origin + "/");
   trackPageview(current);
   track("Recipe Search");
   track("unapproved" as Parameters<typeof track>[0]);
+  await flushDispatch();
   assert.equal(sends.length, 2);
+  await flushDispatch();
   assert.deepEqual(sends.map(({ url, init }) => ({
     url, credentials: init?.credentials, referrerPolicy: init?.referrerPolicy,
     payload: JSON.parse(String(init?.body)),
@@ -78,7 +104,7 @@ test("Plausible sends only permitted production events after current consent", a
   pageOrigin = "https://recipavo-preview.pages.dev";
   track("Recipe Search");
   pageOrigin = origin;
-  setAnalyticsChoice("denied");
+  await setAnalyticsChoice("denied");
   track("Recipe Search");
 
 
@@ -93,13 +119,13 @@ test("Plausible sends only permitted production events after current consent", a
   // record produced by a previous app version readable in later documents.
   const stale = "granted:" + (Date.now() + 60_000);
   stored.set(currentKey, stale);
-  assert.equal(setAnalyticsChoice("granted"), true);
+  assert.equal(await setAnalyticsChoice("granted"), true);
   assert.equal(stored.get(currentKey), stale);
   track("Recipe Search");
   const beforeWithdrawal = sends.length;
   writesFail = true;
   cookieWritesFail = true;
-  assert.equal(setAnalyticsChoice("denied"), false);
+  assert.equal(await setAnalyticsChoice("denied"), false);
   assert.equal(getAnalyticsChoice(), "denied");
   track("Recipe Search");
   assert.equal(trackPageview(null), null);
@@ -118,28 +144,43 @@ test("Plausible sends only permitted production events after current consent", a
   assert.equal(reload.getAnalyticsChoice(), null);
   assert.equal(reload.trackPageview(null), null);
   reload.track("Recipe Search");
+  await flushDispatch();
   assert.equal(sends.length, beforeWithdrawal);
 
-  assert.equal(reload.setAnalyticsChoice("granted"), true);
+  assert.equal(await reload.setAnalyticsChoice("granted"), true);
   reload.track("Recipe Search");
+  await flushDispatch();
   assert.equal(sends.length, beforeWithdrawal + 1);
   window.dispatchEvent(new Event("pagehide"));
   reload.track("Recipe Search");
+  await flushDispatch();
   assert.equal(sends.length, beforeWithdrawal + 1, "a restored document cannot resume its previous grant");
 
   // A functioning denial fallback still suppresses the prompt on later loads.
   writesFail = true;
-  assert.equal(reload.setAnalyticsChoice("denied"), true);
+  assert.equal(await reload.setAnalyticsChoice("denied"), true);
   assert.equal(cookie, "__Host-recipavo-analytics-withdrawn=1");
   const fallback = await loadDocument("cookie-denial");
   assert.equal(fallback.getAnalyticsChoice(), "denied");
   assert.equal(fallback.trackPageview(null), null);
 
   writesFail = false;
-  assert.equal(reload.setAnalyticsChoice("denied"), true);
+  assert.equal(await reload.setAnalyticsChoice("denied"), true);
   cookie = "";
   const persisted = await loadDocument("storage-denial");
   assert.equal(persisted.getAnalyticsChoice(), "denied");
   assert.equal(persisted.trackPageview(null), null);
+  await flushDispatch();
+  assert.equal(sends.length, beforeWithdrawal + 1);
+
+  // Without an origin-wide lock manager, even an explicit click must fail
+  // closed. A legacy affirmative record is still readable in this document.
+  stored.set(currentKey, stale);
+  Object.defineProperty(globalThis, "navigator", { configurable: true, value: {} });
+  assert.equal(persisted.analyticsAvailable(), false);
+  assert.equal(await persisted.setAnalyticsChoice("granted"), false);
+  persisted.track("Recipe Search");
+  assert.equal(persisted.trackPageview(null), null);
+  await flushDispatch();
   assert.equal(sends.length, beforeWithdrawal + 1);
 });

@@ -14,16 +14,20 @@ const storageKey = "recipavo-analytics-choice-v2";
 const withdrawalCookie = "__Host-recipavo-analytics-withdrawn";
 const choiceLifetime = 180 * 24 * 60 * 60 * 1000;
 const endpoint = "https://plausible.io/api/event";
+const decisionLock = "recipavo-analytics-decisions";
+const grantLock = "recipavo-analytics-current-grants";
 const attributionHosts = new Set([
   "google.com", "google.fi", "google.se", "google.co.uk", "google.co.th",
   "bing.com", "duckduckgo.com", "facebook.com", "instagram.com", "reddit.com", "youtube.com", "t.co",
 ]);
 let attributedLanding = false;
 let documentChoice: Choice | null = null;
-let withdrawalChannel: BroadcastChannel | null | undefined;
+let grant: { clientId: string; release: () => void } | undefined;
+let decisionVersion = 0;
 
 export function analyticsAvailable() {
-  return siteTarget.production && typeof window !== "undefined" && window.location.origin === siteTarget.baseUrl;
+  return siteTarget.production && typeof window !== "undefined" && window.location.origin === siteTarget.baseUrl &&
+    typeof navigator !== "undefined" && Boolean(navigator.locks);
 }
 
 function isStoredDenial(value: string | null) {
@@ -68,41 +72,70 @@ function notifyChoice() {
   window.dispatchEvent(new Event(storageKey));
 }
 
-function receiveWithdrawal() {
-  documentChoice = "denied";
+function clearGrant() {
+  if (!grant) return;
+  const { release } = grant;
+  grant = undefined;
+  if (documentChoice === "granted") documentChoice = null;
+  window.removeEventListener("pagehide", resetDocument);
+  release();
   notifyChoice();
 }
 
-function monitorWithdrawals() {
-  if (withdrawalChannel !== undefined) return withdrawalChannel;
-  window.addEventListener("storage", event => {
-    if (event.key === storageKey && isStoredDenial(event.newValue)) receiveWithdrawal();
-  });
-  window.addEventListener("pagehide", () => {
-    if (documentChoice === "granted") documentChoice = null;
-  });
-  try {
-    withdrawalChannel = new window.BroadcastChannel(storageKey);
-    withdrawalChannel.addEventListener("message", event => {
-      if (event.data === "denied") receiveWithdrawal();
+function resetDocument() {
+  decisionVersion++;
+  clearGrant();
+}
+
+// Take a shared, in-memory grant for this document. Acquiring or revoking
+// grants is serialized with event dispatch through a separate decision lock.
+function openGrant(version: number) {
+  return navigator.locks.request(decisionLock, () => new Promise<boolean>(resolve => {
+    let ownedGrant: typeof grant;
+    void navigator.locks.request(grantLock, { mode: "shared" }, async () => {
+      const currentLocks = await navigator.locks.query();
+      const clientId = currentLocks.held?.find(lock => lock.name === decisionLock)?.clientId;
+      if (version !== decisionVersion || !clientId) {
+        resolve(false);
+        return;
+      }
+      const held = new Promise<void>(release => {
+        ownedGrant = { clientId, release };
+        grant = ownedGrant;
+      });
+      documentChoice = "granted";
+      notifyChoice();
+      resolve(true);
+      return held;
+    }).catch(() => {
+      if (ownedGrant && grant === ownedGrant) clearGrant();
+      resolve(false);
     });
-  } catch {
-    withdrawalChannel = null;
-  }
-  return withdrawalChannel;
+  }));
 }
 
-export function setAnalyticsChoice(choice: Choice): boolean {
+export async function setAnalyticsChoice(choice: Choice): Promise<boolean> {
   if (!analyticsAvailable()) return false;
-  const channel = monitorWithdrawals();
-  // A new document can never inherit permission, even if a withdrawal
-  // could not be written to any browser storage.
-  documentChoice = choice;
-  const recorded = choice === "granted" || saveDenial();
-  if (choice === "denied") {
-    try { channel?.postMessage("denied"); } catch { /* Other documents start without permission. */ }
+  const version = ++decisionVersion;
+  clearGrant();
+  if (choice === "granted") {
+    window.addEventListener("pagehide", resetDocument);
+    try { return await openGrant(version); } catch { return false; }
   }
-  notifyChoice();
+
+  documentChoice = "denied";
+  const recorded = saveDenial();
+  try {
+    // Steal all shared grants while holding the exclusive decision lock.
+    // Losing the shared lock disables other open tabs even if storage and
+    // cross-tab messaging are unavailable.
+    await navigator.locks.request(decisionLock, () =>
+      navigator.locks.request(grantLock, { steal: true }, () => {}));
+  } catch {
+    if (version === decisionVersion) notifyChoice();
+    return false;
+  }
+  if (version === decisionVersion) notifyChoice();
   return recorded;
 }
 
@@ -128,15 +161,23 @@ function landingReferrer() {
 }
 
 function send(name: "pageview" | AnalyticsEvent, url: string) {
-  const referrer = name === "pageview" ? landingReferrer() : undefined;
-  void fetch(endpoint, {
-    method: "POST",
-    mode: "cors",
-    credentials: "omit",
-    referrerPolicy: "no-referrer",
-    keepalive: true,
-    headers: { "Content-Type": "text/plain" },
-    body: JSON.stringify({ domain: "recipavo.com", name, url, referrer }),
+  const permittedGrant = grant;
+  if (!permittedGrant) return;
+  void navigator.locks.request(decisionLock, { mode: "shared" }, async () => {
+    const state = await navigator.locks.query();
+    if (grant !== permittedGrant || !state.held?.some(lock =>
+      lock.name === grantLock && lock.mode === "shared" && lock.clientId === permittedGrant.clientId)) return;
+
+    const referrer = name === "pageview" ? landingReferrer() : undefined;
+    void fetch(endpoint, {
+      method: "POST",
+      mode: "cors",
+      credentials: "omit",
+      referrerPolicy: "no-referrer",
+      keepalive: true,
+      headers: { "Content-Type": "text/plain" },
+      body: JSON.stringify({ domain: "recipavo.com", name, url, referrer }),
+    }).catch(() => {});
   }).catch(() => {});
 }
 
