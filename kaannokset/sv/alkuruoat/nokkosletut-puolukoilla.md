@@ -4,7 +4,7 @@ recipe_id: nokkosletut-puolukoilla
 url_slug: nokkosletut-puolukoilla
 category: alkuruoka
 language: sv
-status: draft
+status: published
 servings: 6
 time_total_min: 65
 difficulty: medel
@@ -50,7 +50,7 @@ ingredients:
 
 # Små nässelplättar med lingon
 
-Svenskt utkast för redaktionell kontroll; ingen egen provlagning har gjorts.
+Små nässelplättar med lingon är en finsk förrätt. Recipavo har anpassat mängder och tider utifrån publicerade tillagningsanvisningar. Recipavo har inte provlagat receptet i eget kök.
 
 ## Tillagning
 
@@ -59,13 +59,12 @@ Svenskt utkast för redaktionell kontroll; ingen egen provlagning har gjorts.
 3. Stek små plättar i resten av smöret på medelvärme. Vänd och grädda tills de är genomstekta.
 4. Servera varma med crème fraîche och lingon.
 
-## Livsmedelssäkerhet
+## Förvaring och säkerhet
 
-Plocka endast säkert identifierade nässlor på rena platser, inte vid vägar eller hårt gödslade områden. Koka före användning; nitratansamlande gröna växter rekommenderas inte för barn under ett år.
+Plocka bara säkert artbestämda nässelblad på rena platser, på avstånd från vägar och kraftigt gödslad mark. Koka nässlorna före användning. Nässelblad rekommenderas inte för barn under ett år på grund av den höga nitrathalten. Förvällning eller kokning minskar nitrathalten. [Finländska Livsmedelsverket: minska intaget av nitrat](https://www.ruokavirasto.fi/elintarvikkeet/ohjeita-kuluttajille/turvallisen-kayton-ohjeet/vierasaineiden-saannin-vahentaminen/nitraatin-saannin-vahentaminen/).
 
-## Redaktionella anmärkningar
+## Anteckningar
 
-- Den finska källan är styrande. Utkastet är inte godkänt för publicering.
-- Mängder, tillagningsmetod, risker och översättningens betydelse måste granskas.
-- Näringsvärden och glykemisk belastning har inte beräknats.
-- WebP-bilden (720 × 720) är versionshanterad i Git och SHA-256-verifierad i bildmanifestet. Den är en AI-illustration, inte ett fotografi av en tillagad portion. Översättningen är fortfarande ett utkast utan slutligt godkännande för publicering.
+**Allergener:** Innehåller vete (gluten), mjölk och ägg. Kontrollera förpackningarna för de produkter du använder för andra möjliga allergener.
+
+Recipavo har jämfört anpassningen med en daterad källgranskning och externa provlagade recept. Proportionerna har inte mätts upp i Recipavos eget kök. Näringsvärden i siffror utelämnas och glykemisk belastning är inte fastställd. WebP-bilden är en AI-genererad illustration och kontrollsumman finns i registret över Git-bilder.

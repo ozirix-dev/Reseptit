@@ -2807,6 +2807,78 @@
         "sv",
         "th"
       ]
+    },
+    {
+      "recipe_id": "jalapeno-poppers-pekonilla",
+      "locales": [
+        "en",
+        "sv",
+        "th"
+      ]
+    },
+    {
+      "recipe_id": "keto-suklaapallot",
+      "locales": [
+        "en",
+        "sv",
+        "th"
+      ]
+    },
+    {
+      "recipe_id": "nokkosletut-puolukoilla",
+      "locales": [
+        "en",
+        "sv",
+        "th"
+      ]
+    },
+    {
+      "recipe_id": "pina-colada-hedelmajaatelo",
+      "locales": [
+        "en",
+        "sv",
+        "th"
+      ]
+    },
+    {
+      "recipe_id": "kesakeitto",
+      "locales": [
+        "en",
+        "sv",
+        "th"
+      ],
+      "draftPromotion": {
+        "sourceSha256": "5722d8fc2c3097f7bd96ec5a7a816f2df87d016e0920883661668691c144254e",
+        "locales": [
+          "en",
+          "sv",
+          "th"
+        ]
+      }
+    },
+    {
+      "recipe_id": "punajuuricarpaccio-vuohenjuustolla",
+      "locales": [
+        "en",
+        "sv",
+        "th"
+      ]
+    },
+    {
+      "recipe_id": "rapeat-kesakurpitsalastut",
+      "locales": [
+        "en",
+        "sv",
+        "th"
+      ]
+    },
+    {
+      "recipe_id": "rapeat-siemennakkarit",
+      "locales": [
+        "en",
+        "sv",
+        "th"
+      ]
     }
   ]
 }

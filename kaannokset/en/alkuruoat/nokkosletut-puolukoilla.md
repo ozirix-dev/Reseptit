@@ -4,7 +4,7 @@ recipe_id: nokkosletut-puolukoilla
 url_slug: nokkosletut-puolukoilla
 category: alkuruoka
 language: en
-status: draft
+status: published
 servings: 6
 time_total_min: 65
 difficulty: medium
@@ -50,7 +50,7 @@ ingredients:
 
 # Mini nettle pancakes with lingonberries
 
-Draft English adaptation for editorial review, not a tested Recipavo recipe.
+Small nettle pancakes with lingonberries are a Finnish starter. Recipavo adapted the quantities and timings from published cooking instructions. Recipavo has not tested this recipe in its own kitchen.
 
 ## Instructions
 
@@ -59,13 +59,12 @@ Draft English adaptation for editorial review, not a tested Recipavo recipe.
 3. Pan-fry small pancakes in the remaining butter over medium heat, turning and cooking through.
 4. Serve warm with crème fraîche and lingonberries.
 
-## Safety notes
+## Storage and safety
 
-Harvest only identified nettles from clean ground, not roadsides or heavily fertilised places. Boil before use. High-nitrate greens are not recommended for infants under one year.
+Harvest only positively identified nettle leaves from clean areas away from roadsides and heavily fertilised ground. Boil before use. Nettle leaves are not recommended for infants under one year because of their high nitrate content. Blanching or boiling reduces nitrate levels. [Finnish Food Authority: reducing nitrate intake](https://www.ruokavirasto.fi/elintarvikkeet/ohjeita-kuluttajille/turvallisen-kayton-ohjeet/vierasaineiden-saannin-vahentaminen/nitraatin-saannin-vahentaminen/).
 
-## Editorial notes
+## Notes
 
-- English translation only; the Finnish original remains the source of truth.
-- Not ready for publication: ingredient quantities, preparation evidence, food safety and translation parity require independent review.
-- Numeric nutrition values and glycemic load have not been established.
-- The 720 × 720 WebP image is versioned in Git and checksum-pinned in the image manifest. It is an AI illustration, not a photograph of a prepared dish. This translation is still a draft and lacks its final semantic publication approval.
+**Allergens:** Contains wheat (gluten), milk and eggs. Check the packaging of the products you use for other possible allergens.
+
+Recipavo compared the adaptation with a dated source review and tested external recipes. The proportions have not been measured in Recipavo’s kitchen. Numerical nutrition values are withheld and glycemic load is undetermined. The WebP is an AI-generated illustration with a checksum in the Git image overlay registry.

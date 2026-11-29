@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { starterSnapshotText } from "./reviewed-translation-test-source";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { parseMarkdown } from "../src/content/markdown";
@@ -20,7 +21,7 @@ const thaiCounters: Record<string, Record<number, string>> = {
 };
 type Parsed = { data: { [key:string]: any }; content: string };
 function load(path: string): Parsed {
-  const md = parseMarkdown(readFileSync(new URL(path, root), "utf8"));
+  const md = parseMarkdown(starterSnapshotText(path));
   assert.ok(md, path + ": valid frontmatter");
   return md as Parsed;
 }

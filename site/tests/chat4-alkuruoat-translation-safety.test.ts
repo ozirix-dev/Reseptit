@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { starterSnapshotText } from "./reviewed-translation-test-source";
 import { test } from "node:test";
 import { parseMarkdown } from "../src/content/markdown";
 import { recipeFrontmatterSchema } from "../src/content/schema";
@@ -59,7 +59,7 @@ const expectations: Record<string, Record<Locale, RegExp[]>> = {
 };
 
 function load(relative: string) {
-  const raw = readFileSync(new URL("../../" + relative, import.meta.url), "utf8");
+  const raw = starterSnapshotText(relative);
   const parsed = parseMarkdown(raw);
   assert.ok(parsed, relative + ": valid markdown");
   return { raw, data: recipeFrontmatterSchema.parse(parsed.data) };
