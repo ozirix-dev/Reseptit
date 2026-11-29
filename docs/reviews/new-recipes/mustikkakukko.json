@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "recipe_id": "mustikkakukko",
+  "source_path": "reseptit/jalkiruoat/mustikkakukko.md",
+  "source_sha256": "59b9131e756c579a9fde8d23adc0e17400bbd5748b31bdf0305ec7626eb01cac",
+  "decision": "approved",
+  "reviewed_by": "Misc",
+  "reviewed_at": "2026-11-29",
+  "origin": {
+    "kind": "adaptation",
+    "sources": [
+      "https://www.valio.fi/reseptit/mustikkakukko/",
+      "https://www.ruokavirasto.fi/elintarvikkeet/ohjeita-kuluttajille/turvallisen-kayton-ohjeet/ulkomaiset-pakastemarjat/"
+    ]
+  },
+  "nutrition_evidence": "docs/nutrition/calculations/mustikkakukko.json",
+  "checks": {
+    "duplicates": {
+      "status": "pass",
+      "notes": "Misc, RH261-MISC-MUSTIKKAKUKKO-DUPLIKAATIT-PASS. Live-puun FI/EN/SV/TH-tunniste-, slug- ja nimihaku löysi tämän FI-reseptin ja kolme siihen sidottua käännösluonnosta. Julkaistut mustikkapiirakat ja savolainen muikkukukko ovat eri valmistuksia. Julkisessa sivukartassa ei ollut vastaavaa reittiä."
+    },
+    "ingredients": {
+      "status": "pass",
+      "notes": "Misc, RH261-MISC-MUSTIKKAKUKKO-FI-JULKAISUKATSELMUS-KUITTI ja RH261-MISC-MUSTIKKAKUKKO-OMISTAJAN-DELTA-PASS-EA4C3FE8. Valion vertailulähteen seitsemän ydinaineen mittakaava vastaa sovitusta. Ravintoarvion täysjyväruisjauho, sokeroimaton kotimainen metsämustikka sulatusmehuineen ja kuvan erillinen lisuke on rajattu näkyvästi."
+    },
+    "method": {
+      "status": "pass",
+      "notes": "Misc, RH261-MISC-MUSTIKKAKUKKO-FI-JULKAISUKATSELMUS-KUITTI ja RH261-MISC-MUSTIKKAKUKKO-OMISTAJAN-DELTA-PASS-EA4C3FE8. Valion vertailulähde tukee 18–20 cm vuokaa, noin kahta kolmasosaa taikinasta pohjaan ja reunoille, jäähdytettävää kantta, mustikoiden sulatusta sekä noin 40 minuutin paistoa 200 °C:ssa."
+    },
+    "food_safety": {
+      "status": "pass",
+      "notes": "Misc, RH261-MISC-MUSTIKKAKUKKO-FI-JULKAISUKATSELMUS-KUITTI ja RH261-MISC-MUSTIKKAKUKKO-OMISTAJAN-DELTA-PASS-EA4C3FE8. Ulkomaisten pakastemarjojen vaihtoehto säilyttää Ruokaviraston kuumennusohjeen. Maito voista ja gluteenia sisältävä ruis on ilmoitettu."
+    },
+    "servings_and_time": {
+      "status": "pass",
+      "notes": "Misc, RH261-MISC-MUSTIKKAKUKKO-FI-JULKAISUKATSELMUS-KUITTI ja RH261-MISC-MUSTIKKAKUKKO-OMISTAJAN-DELTA-PASS-EA4C3FE8. Koko piirakka jaetaan kahdeksaan annokseen. Vertailulähteen kokonaisaika on 70 minuuttia ja paisto noin 40 minuuttia."
+    },
+    "nutrition": {
+      "status": "pass",
+      "notes": "Misc, RH261-MISC-MUSTIKKAKUKKO-FI-JULKAISUKATSELMUS-KUITTI ja RH261-MISC-MUSTIKKAKUKKO-OMISTAJAN-DELTA-PASS-EA4C3FE8. Riippumattomasti tarkastettu laskenta ja batch-33314 säilyivät tavuittain. Annos 40,37 g nettohiilihydraatteja, 2,87 g proteiinia ja 21,29 g rasvaa. Kokonaishiilihydraatit pidätetään lähdenäytön puuttuessa."
+    },
+    "glycemic": {
+      "status": "unavailable",
+      "notes": "Chat 3, RH261-C3-MUSTIKKAKUKKO-GK-SIDONTA: NO_RELIABLE_GK. Tälle valmiille piirakalle ei ole hyväksyttyä GI-arvoa tai validoitua GK-mallia. Viimeiset näkyvät huomautukset eivät muuta laskentasyötettä tai valmistusta."
+    }
+  }
+}
