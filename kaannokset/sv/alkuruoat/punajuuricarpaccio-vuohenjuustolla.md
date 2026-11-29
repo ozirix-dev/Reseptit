@@ -54,7 +54,7 @@ Carpaccio på rostade rödbetor med getost är en finsk förrätt. Recipavo har 
 3. Blanda olivolja, äppelcidervinäger, honung och salt. Lägg rödbetsskivorna på ett fat och ringla över dressingen.
 4. Smula över mjuk getost och lägg på valnötter och timjan. Servera svalt eller efter en kort stund i rumstemperatur.
 
-## Livsmedelssäkerhet
+## Förvaring och säkerhet
 
 Kontrollera getostens pastörisering och förvaring, särskilt för riskgrupper. Innehåller mjölk och valnötter.
 

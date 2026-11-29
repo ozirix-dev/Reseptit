@@ -54,7 +54,7 @@ Roasted beet carpaccio with goat cheese is a Finnish starter. Recipavo adapted t
 3. Mix olive oil, apple cider vinegar, honey and salt. Arrange the slices on a plate and drizzle with dressing.
 4. Crumble soft goat cheese over the beetroot, add walnuts and thyme. Serve cool or after a short rest at room temperature.
 
-## Safety notes
+## Storage and safety
 
 Check goat cheese pasteurisation and storage especially for risk groups. Contains milk and walnuts.
 
