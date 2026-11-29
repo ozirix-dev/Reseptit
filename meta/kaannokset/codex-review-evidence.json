@@ -16323,5 +16323,53 @@
     "reference": "https://github.com/ozirix-dev/ReportHub/pull/261 – RH261-C1-KIELIERÄ2-EXACT-PASS, Kokki-Codex 1",
     "outcome": "pass",
     "findings": []
+  },
+  "kinkkukiusaus:en": {
+    "source_hash": "f36bd1f2db00492c2da90a5a99f93e61f0752ae9f1a72106caef32c5f3eaeae9",
+    "translation_hash": "631df3469fb2d97058acc66bb95f2891da4eff1e4f2dbc91e7e3996cd77e81ea",
+    "reviewed_at": "2026-11-29",
+    "reference": "https://github.com/ozirix-dev/ReportHub/blob/aedb4c26230725195b049bbb7458ac115b1629bd/reports/active/2026-11-29-recipavo-tuotannon-reseptimaara.md#laatikkoruokien-kielikatselmus – Misc RH261-MISC-LAATIKKORUOAT-DELTA",
+    "outcome": "pass",
+    "findings": []
+  },
+  "kinkkukiusaus:sv": {
+    "source_hash": "f36bd1f2db00492c2da90a5a99f93e61f0752ae9f1a72106caef32c5f3eaeae9",
+    "translation_hash": "ebfdf542f4691ebb608890b86c636b6bb47761df6b5d9a8ef1b9e4e35fd9943c",
+    "reviewed_at": "2026-11-29",
+    "reference": "https://github.com/ozirix-dev/ReportHub/blob/aedb4c26230725195b049bbb7458ac115b1629bd/reports/active/2026-11-29-recipavo-tuotannon-reseptimaara.md#laatikkoruokien-kielikatselmus – Misc RH261-MISC-LAATIKKORUOAT-DELTA",
+    "outcome": "pass",
+    "findings": []
+  },
+  "kinkkukiusaus:th": {
+    "source_hash": "f36bd1f2db00492c2da90a5a99f93e61f0752ae9f1a72106caef32c5f3eaeae9",
+    "translation_hash": "f987f060f80de2a9cd600e2e704e990c525a1108196b52bdc3488e12a1de56b7",
+    "reviewed_at": "2026-11-29",
+    "reference": "https://github.com/ozirix-dev/ReportHub/blob/aedb4c26230725195b049bbb7458ac115b1629bd/reports/active/2026-11-29-recipavo-tuotannon-reseptimaara.md#laatikkoruokien-kielikatselmus – Misc RH261-MISC-LAATIKKORUOAT-DELTA",
+    "outcome": "pass",
+    "findings": []
+  },
+  "liha-perunasoselaatikko:en": {
+    "source_hash": "ecf3d6cde0c2caecaf747b40ba2bee5c04a3973552b0bbf7662b36e3c7a840cf",
+    "translation_hash": "06a15e816757db1bb0f2644f2a79561bc46c61f486a7c1a2fd1069af79d75d0a",
+    "reviewed_at": "2026-11-29",
+    "reference": "https://github.com/ozirix-dev/ReportHub/blob/aedb4c26230725195b049bbb7458ac115b1629bd/reports/active/2026-11-29-recipavo-tuotannon-reseptimaara.md#laatikkoruokien-kielikatselmus – Misc RH261-MISC-LAATIKKORUOAT-DELTA",
+    "outcome": "pass",
+    "findings": []
+  },
+  "liha-perunasoselaatikko:sv": {
+    "source_hash": "ecf3d6cde0c2caecaf747b40ba2bee5c04a3973552b0bbf7662b36e3c7a840cf",
+    "translation_hash": "818d36afe5cffe2ef1bef8f177e1d67aad22a62f568a850305a25c332b18a91c",
+    "reviewed_at": "2026-11-29",
+    "reference": "https://github.com/ozirix-dev/ReportHub/blob/aedb4c26230725195b049bbb7458ac115b1629bd/reports/active/2026-11-29-recipavo-tuotannon-reseptimaara.md#laatikkoruokien-kielikatselmus – Misc RH261-MISC-LAATIKKORUOAT-DELTA",
+    "outcome": "pass",
+    "findings": []
+  },
+  "liha-perunasoselaatikko:th": {
+    "source_hash": "ecf3d6cde0c2caecaf747b40ba2bee5c04a3973552b0bbf7662b36e3c7a840cf",
+    "translation_hash": "ce083e4da474e05d3c73aacf8459cfe2579029c05007c4561b8c4f5d8f118471",
+    "reviewed_at": "2026-11-29",
+    "reference": "https://github.com/ozirix-dev/ReportHub/blob/aedb4c26230725195b049bbb7458ac115b1629bd/reports/active/2026-11-29-recipavo-tuotannon-reseptimaara.md#laatikkoruokien-kielikatselmus – Misc RH261-MISC-LAATIKKORUOAT-DELTA",
+    "outcome": "pass",
+    "findings": []
   }
 }
