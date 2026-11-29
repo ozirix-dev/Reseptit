@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "recipe_id": "creme-caramel",
+  "source_path": "reseptit/jalkiruoat/creme-caramel.md",
+  "source_sha256": "288427b732a9c3e9ecd2771d098c93c99c3f86909a0e2a41c94c5a71a29e3140",
+  "decision": "approved",
+  "reviewed_by": "Misc",
+  "reviewed_at": "2026-11-29",
+  "origin": {
+    "kind": "adaptation",
+    "sources": [
+      "https://www.bbcgoodfood.com/recipes/creme-caramel",
+      "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures"
+    ]
+  },
+  "nutrition_evidence": "docs/nutrition/calculations/creme-caramel.json",
+  "checks": {
+    "duplicates": {
+      "status": "pass",
+      "notes": "Misc RH261-MISC-CREME-CARAMEL-FI-JULKAISUEHDOKAS: yksi FI-identiteetti, ei vastaavaa julkista reittiä. Crème brûlée on eri ruokalaji."
+    },
+    "ingredients": {
+      "status": "pass",
+      "notes": "Sama nelikielisesti katselmoitu ainesrajaus. Täysmaito, EU L -munat ja vaniljan yläraja säilyvät."
+    },
+    "method": {
+      "status": "pass",
+      "notes": "Mary Cadoganin lähde tukee karamellia, temperointia, siivilöintiä ja vesihaudetta. Ei Recipavon omaa koepaistoa."
+    },
+    "food_safety": {
+      "status": "pass",
+      "notes": "Keskusta hyytynyt ja vähintään 71 °C, nopea jäähdytys, palovammavaroitus sekä maito ja muna kuuluvat reseptiin."
+    },
+    "servings_and_time": {
+      "status": "pass",
+      "notes": "Kuusi annosta ja 300 min toimituksellisena kokonaisaika-arviona. Paistoaika on alustava, kylmässä vähintään neljä tuntia."
+    },
+    "nutrition": {
+      "status": "pass",
+      "notes": "Misc hyväksyi kaikki neljä null-kenttää, perustellun lähdetietopidätyksen ja lukijalle näkyvän huomautuksen täsmälleen tälle FI-SHA:lle. RH261-MISC-CREME-LOPPUDELTA. Ravintoarvoja ei hyväksytty numeroina."
+    },
+    "glycemic": {
+      "status": "unavailable",
+      "notes": "Misc vahvisti NO_RELIABLE_GK:n. Ei käytettävissä luotettavaa reseptikohtaista GK-lukua."
+    }
+  },
+  "prior_independent_receipt": {
+    "reviewed_source_sha256": "66ffb985ada1aa312d3ac59105d90e4c177ef6ef6527a3abd7ae477ead086227",
+    "codex_thread_id": "01a21b94-c104-7b21-8392-1900ed7c171c",
+    "turn_id": "01a22750-1901-7eb1-ba2f-b333a85c93cb",
+    "item_id": "exec-a692b0f5-f306-4f07-a607-986e0f5b01c7",
+    "publication_disclosure": "PASS"
+  },
+  "final_independent_receipt": {
+    "title": "RH261-MISC-CREME-LOPPUDELTA",
+    "thread_id": "01a21b94-c104-7b21-8392-1900ed7c171c",
+    "turn_id": "01a2275c-0291-7043-8592-00307af6d3ff",
+    "item_id": "exec-15fe3d1e-a0c5-401e-a7a6-de3cb44cc239",
+    "fi_sha256": "288427b732a9c3e9ecd2771d098c93c99c3f86909a0e2a41c94c5a71a29e3140",
+    "render_proof_sha256": "2835d5c076b8cc66ac5ed22534c84b9963f19240f1f48b76d16a9ecfa922d9e5"
+  },
+  "owner_content_receipt": {
+    "title": "RH261-C2-CREME-FI-OWNER-PASS",
+    "thread_id": "6b0baaaa-fab4-83ed-a368-9c703fa47232",
+    "message_id": "238aee49-be3f-4156-8314-1b984dbde843",
+    "live_base": "7181a2dc81f43fa66c37f38b25aee11b0f54d327",
+    "fi_sha256": "288427b732a9c3e9ecd2771d098c93c99c3f86909a0e2a41c94c5a71a29e3140"
+  }
+}

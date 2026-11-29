@@ -30,20 +30,20 @@ ingredients:
     item: "vatten"
   - amount: 500
     unit: "ml"
-    item: "mjölk"
+    item: "standardmjölk"
   - amount: 3
     unit: "st"
-    item: "stora ägg"
+    item: "ägg i storlek L"
   - amount: 2
     unit: "st"
-    item: "äggulor"
+    item: "äggulor från ägg i storlek L"
   - amount: 100
     unit: "g"
     item: "socker till krämen"
   - amount: null
     unit: ""
     item: "vaniljextrakt"
-    note: "några droppar"
+    note: "några droppar, högst 1 g"
 ---
 
 # Crème caramel, karamellpudding

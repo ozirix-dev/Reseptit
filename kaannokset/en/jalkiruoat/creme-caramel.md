@@ -30,20 +30,20 @@ ingredients:
     item: "water"
   - amount: 500
     unit: "ml"
-    item: "milk"
+    item: "whole milk"
   - amount: 3
     unit: ""
-    item: "large eggs"
+    item: "large eggs (EU size L)"
   - amount: 2
     unit: ""
-    item: "egg yolks"
+    item: "yolks from large eggs (EU size L)"
   - amount: 100
     unit: "g"
     item: "sugar for custard"
   - amount: null
     unit: ""
     item: "vanilla extract"
-    note: "a few drops"
+    note: "a few drops, no more than 1 g"
 ---
 
 # Crème caramel
