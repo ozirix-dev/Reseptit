@@ -51,9 +51,9 @@ translation_languages:
   - sv
   - th
 translation_status:
-  en: draft
-  sv: draft
-  th: draft
+  en: published
+  sv: published
+  th: published
 ---
 
 # Paahdettu punajuuricarpaccio vuohenjuustolla
@@ -69,8 +69,7 @@ Paahdettu punajuuricarpaccio vuohenjuustolla on suomalainen alkuruoka. Määrät
 
 ## Muistiinpanot
 
-- **Tila:** Suomenkielinen resepti julkaistu. Englannin-, ruotsin- ja thaikieliset versiot ovat luonnoksia.
 - **Lähde- ja valmistusnäyttö:** Toimituksellinen sovitus on verrattu päivättyyn lähdekatselmointiin ja testattuihin ulkoisiin valmistusohjeisiin. Mittasuhteet eivät ole Recipavon itse keittiössä mitattuja.
 - **Ruokaturva:** Vuohenjuuston pastörointi ja säilytys tarkistettava etenkin riskiryhmille. Pähkinä- ja maitoallergeenit.
 - **Ravintoarvot:** Ei laskettu; numeerisia makroja ei julkaista. GK: ei määritetty.
-- **Kuva ja käännökset:** 720 × 720 WebP on tekoälyn luoma havainnekuva, ei valmistetun annoksen valokuva. Kuva on Git-versionhallinnassa ja SHA-256 kirjattu kuvamanifestiin. EN/SV/TH ovat luonnoksia; virallinen kielikohtainen julkaisuhyväksyntä puuttuu.
+- **Kuva:** 720 × 720 WebP on tekoälyn luoma havainnekuva, ei valmistetun annoksen valokuva. Kuvan SHA-256 on kirjattu Git-kuvarekisteriin.

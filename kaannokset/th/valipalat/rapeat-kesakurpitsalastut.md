@@ -7,7 +7,7 @@ language: th
 source_language: fi
 source_recipe: reseptit/valipalat/rapeat-kesakurpitsalastut.md
 translation_of: rapeat-kesakurpitsalastut
-status: draft
+status: published
 servings: 3
 time_total_min: 60
 difficulty: "ง่าย"

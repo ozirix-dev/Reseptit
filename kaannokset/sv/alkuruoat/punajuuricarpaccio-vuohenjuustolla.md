@@ -4,7 +4,7 @@ recipe_id: punajuuricarpaccio-vuohenjuustolla
 url_slug: punajuuricarpaccio-vuohenjuustolla
 category: alkuruoka
 language: sv
-status: draft
+status: published
 servings: 6
 time_total_min: 70
 difficulty: medel
@@ -45,7 +45,7 @@ ingredients:
 
 # Carpaccio på rostade rödbetor med getost
 
-Svenskt utkast för redaktionell kontroll; ingen egen provlagning har gjorts.
+Carpaccio på rostade rödbetor med getost är en finsk förrätt. Recipavo har anpassat mängder och tider utifrån publicerade tillagningsanvisningar. Recipavo har inte provlagat receptet i eget kök.
 
 ## Tillagning
 
@@ -54,13 +54,12 @@ Svenskt utkast för redaktionell kontroll; ingen egen provlagning har gjorts.
 3. Blanda olivolja, äppelcidervinäger, honung och salt. Lägg rödbetsskivorna på ett fat och ringla över dressingen.
 4. Smula över mjuk getost och lägg på valnötter och timjan. Servera svalt eller efter en kort stund i rumstemperatur.
 
-## Livsmedelssäkerhet
+## Förvaring och säkerhet
 
 Kontrollera getostens pastörisering och förvaring, särskilt för riskgrupper. Innehåller mjölk och valnötter.
 
-## Redaktionella anmärkningar
+## Anteckningar
 
-- Den finska källan är styrande. Utkastet är inte godkänt för publicering.
-- Mängder, tillagningsmetod, risker och översättningens betydelse måste granskas.
-- Näringsvärden och glykemisk belastning har inte beräknats.
-- WebP-bilden (720 × 720) är versionshanterad i Git och SHA-256-verifierad i bildmanifestet. Den är en AI-illustration, inte ett fotografi av en tillagad portion. Översättningen är fortfarande ett utkast utan slutligt godkännande för publicering.
+- Recipavo har jämfört anpassningen med en daterad källgranskning och externa provlagade recept. Recipavo har inte mätt upp proportionerna i eget kök.
+- Näringsvärden har inte beräknats och numeriska makrovärden anges inte. Glykemisk belastning är inte fastställd.
+- WebP-bilden på 720 × 720 pixlar är en AI-genererad illustration. Bildens kontrollsumma finns i registret över Git-bilder.

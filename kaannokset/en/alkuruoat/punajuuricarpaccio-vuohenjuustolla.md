@@ -4,7 +4,7 @@ recipe_id: punajuuricarpaccio-vuohenjuustolla
 url_slug: punajuuricarpaccio-vuohenjuustolla
 category: alkuruoka
 language: en
-status: draft
+status: published
 servings: 6
 time_total_min: 70
 difficulty: medium
@@ -45,7 +45,7 @@ ingredients:
 
 # Roasted beet carpaccio with goat cheese
 
-Draft English adaptation for editorial review, not a tested Recipavo recipe.
+Roasted beet carpaccio with goat cheese is a Finnish starter. Recipavo adapted the quantities and timings with reference to published preparation instructions. Recipavo has not tested the recipe in its own kitchen.
 
 ## Instructions
 
@@ -54,13 +54,12 @@ Draft English adaptation for editorial review, not a tested Recipavo recipe.
 3. Mix olive oil, apple cider vinegar, honey and salt. Arrange the slices on a plate and drizzle with dressing.
 4. Crumble soft goat cheese over the beetroot, add walnuts and thyme. Serve cool or after a short rest at room temperature.
 
-## Safety notes
+## Storage and safety
 
 Check goat cheese pasteurisation and storage especially for risk groups. Contains milk and walnuts.
 
-## Editorial notes
+## Notes
 
-- English translation only; the Finnish original remains the source of truth.
-- Not ready for publication: ingredient quantities, preparation evidence, food safety and translation parity require independent review.
-- Numeric nutrition values and glycemic load have not been established.
-- The 720 × 720 WebP image is versioned in Git and checksum-pinned in the image manifest. It is an AI illustration, not a photograph of a prepared dish. This translation is still a draft and lacks its final semantic publication approval.
+- Recipavo compared the adaptation with a dated source review and tested external recipes. Recipavo has not measured the proportions in its own kitchen.
+- No nutrition calculation is available. Numerical macronutrient values are withheld and glycemic load is undetermined.
+- The 720 × 720 WebP is an AI-generated illustration. Its checksum is recorded in the Git image overlay registry.
