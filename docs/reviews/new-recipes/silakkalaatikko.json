@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "silakkalaatikko",
   "source_path": "reseptit/paaruoat/silakkalaatikko.md",
-  "source_sha256": "17cd46f51f64667b10836e1622f0be9ff6a6fec4ae2312f45412a0d3f6c916bb",
+  "source_sha256": "18523b2f9fcc53774b20d57dbcc351c76dbf115ae9b6b23ca3701647d015ea7b",
   "decision": "hold",
   "reviewed_by": "Chat 3 – rajattu reseptin lähde-, valmistus- ja kala-/allergeeniturvallisuuden tarkistus, ei riippumaton hyväksyjä",
   "reviewed_at": "2026-11-22",
@@ -29,7 +29,7 @@
     },
     "food_safety": {
       "status": "pass",
-      "notes": "Chat 3 22.11.2026: kala-, maito- ja muna-allergeenit (pekoni sisältää sianlihaa). Tarkista silakkafileen ruodot ja käytä hygieenisiä välineitä raakaa kalaa käsiteltäessä, paista kunnes kala kypsää ja munamaito kokonaan hyytynyt, jäähdytä ylijäämä nopeasti matalissa astioissa ja säilytä <+6°C. Ruokaviraston 2.1.2025 päivätty ohje koskee erityisesti perkaamattomana yli 19cm suurta Itämeren silakkaa, alle kouluikäisiä ja hedelmällisessä iässä olevia, raskaana olevia ja imettäviä naisia; heille enintään kerran kahdessa kuukaudessa. Kalan kokoluokka ja pyyntialue selvitettävä tarvittaessa myyjältä. Ei väitettä, että kaikki silakkafileet kuuluvat rajoitukseen. Lähde https://www.ruokavirasto.fi/elintarvikkeet/ohjeita-kuluttajille/turvallisen-kayton-ohjeet/kala/ Versiovertailu 22.11.2026: riippumattoman Chat-1:n #854-katselmoinnin HEAD 44299ce052c99c5a09585e0981d425fe3f14d87d jälkeen nykyiseen FI-ohjeeseen lisättiin kuumana tarjoaminen, nopea jäähdytys matalissa astioissa ja kylmäsäilytys alle +6 °C sekä silakan pyyntialueen/alkuperäisen kokoluokan tarkistus myyjältä erityistä käyttörajoitusta koskien. Näiden lisäysten riippumatonta nyky-SHA-hyväksyntää ei ole kirjattu; vanha katselmointi ei automaattisesti kata uutta lähdettä."
+      "notes": "Miscin riippumaton tarkistus kattaa uuden FI:n ja EN/SV/TH:n turvallisuus- ja allergeenimuistiinpanot. Ruokaviraston nykyiset riskiryhmärajat on esitetty kummallekin Itämeren silakan kokoluokalle. Pyyntialue ja erän lähtökalan koko ennen perkausta varmistetaan pakkauksesta tai myyjältä; fileen mitta ei vahvista kokoluokkaa. Kala, maito ja kananmuna ilmoitetaan, ja pekonin ainesosat sekä mahdolliset muut allergeenit tarkistetaan pakkauksesta. Kuumana tarjoaminen, nopea jäähdytys matalissa astioissa ja jääkaappisäilytys alle +6 °C säilyvät. Aiempi #854-katselmus jää lähdehistoriaan. Lähde https://www.ruokavirasto.fi/kalansyontisuositus."
     },
     "servings_and_time": {
       "status": "pass",
@@ -37,7 +37,7 @@
     },
     "nutrition": {
       "status": "pending",
-      "notes": "Numeeriset ravintoarvot ja GK jätetään tarkoituksella pois. Mainiin yhdistetty Chat-1:n riippumaton WITHHOLD-raportti #855 koski aiempaa FI-HEADia 44299ce052c99c5a09585e0981d425fe3f14d87d. Sen jälkeen nykyinen FI-lähde täsmensi 500 g maidon 1,5 % kevytmaidoksi ja lisäsi käsittely- ja kalankäyttöturvallisuuden ohjeita, mutta ei muuttanut ainesmääriä. Nykyisen SHA256:n 17cd46f51f64667b10836e1622f0be9ff6a6fec4ae2312f45412a0d3f6c916bb versionkohtainen riippumaton kuittaus puuttuu edelleen; nutrition:pending pysyy eikä makrojen osasummia julkaista."
+      "notes": "Misc vahvisti ravintolukujen perustellun pidättämisen lähtöversiolle ja tälle FI-SHA:lle. Valmistus ja ravintosyötteet säilyivät täsmälleen. Neljä kenttää jätetään pois: täsmällistä silakkatuotetta, pekonin tuotekohtaista rasvapitoisuutta ja munien syötävää massaa ei ole vahvistettu. Aiempi riippumaton WITHHOLD-raportti #855 säilyy lähdehistoriassa. Numeerista GK:ta ei ole käytettävissä."
     },
     "glycemic": {
       "status": "unavailable",
@@ -52,18 +52,33 @@
     "independent_review_reconciliation": {
       "review_pr": 854,
       "reviewed_head": "44299ce052c99c5a09585e0981d425fe3f14d87d",
-      "current_source_sha256": "17cd46f51f64667b10836e1622f0be9ff6a6fec4ae2312f45412a0d3f6c916bb",
+      "current_source_sha256": "18523b2f9fcc53774b20d57dbcc351c76dbf115ae9b6b23ca3701647d015ea7b",
       "source_changed_since_review": true,
       "changed_topics": [
         "500 g maitoa täsmennetty 1,5 % kevytmaidoksi",
         "kuumana tarjoaminen ja tähteiden jäähdytys/säilytys",
-        "silakan pyyntialueen ja tarvittaessa alkuperäisen koon selvitys erityisrajoituksen arviointiin"
+        "silakan pyyntialueen ja tarvittaessa alkuperäisen koon selvitys erityisrajoituksen arviointiin",
+        "Itämeren silakan ehdolliset kokoluokkaohjeet ja pekonin pakkausallergeenit"
       ],
-      "current_version_reapproval": "required",
+      "current_version_reapproval": "Rajattu turvallisuus-, allergeeni- ja ravintolukujen pidätysdeltan katselmus PASS. Lopullinen julkaisu edelleen HOLD.",
       "image_overlay_pr": 852,
       "numeric_macro_withholding_pr": 855,
-      "translation_review": "draft; formal independent semantic evidence pending",
+      "translation_review": "Neljän kielen turvallisuus- ja allergeenimuistiinpanot PASS. Kaikki versiot Draft, virallinen merkitysrekisteri odottaa.",
       "publication_decision": "HOLD"
+    },
+    "safety_and_withholding_delta_review": {
+      "reviewer": "Misc",
+      "receipt": "RH261-MISC-KAKSI-HOLDIA-DELTA",
+      "original_turn": "01a2274a-fc7e-7092-8705-c3e7e0a99700",
+      "scope": "safety and allergen notes FI/EN/SV/TH; nutritional values withheld, GK unavailable",
+      "owner_decision": "RH261-C3-KAKSI-HOLD-PÄÄTÖSTÄ / 252c570d-beee-4221-b923-57c819f129aa",
+      "base": "ac083646502267651079f47baa075fceff77c859",
+      "previous_review_blob": "8a1f76d9ba758468249d09f7025b54309d2aeb40",
+      "previous_source_git_blob": "8301a00fcacd52c640a33105b77ac0322f687d07",
+      "reviewed_source_git_blob": "c384fae9a9471ef141f902041faefd4dc2149393",
+      "reviewed_source_sha256": "18523b2f9fcc53774b20d57dbcc351c76dbf115ae9b6b23ca3701647d015ea7b",
+      "authority_guidance": "https://www.ruokavirasto.fi/kalansyontisuositus",
+      "size_class": null
     }
   }
 }
