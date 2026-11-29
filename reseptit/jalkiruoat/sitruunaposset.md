@@ -4,7 +4,7 @@ recipe_id: "sitruunaposset"
 url_slug: "sitruunaposset"
 category: "jalkiruoka"
 language: "fi"
-status: "draft"
+status: "published"
 servings: 4
 time_total_min: 250
 difficulty: "helppo"
@@ -48,5 +48,7 @@ Sitruunan happo hyydyttää makean kerman pehmeäksi, kylmänä tarjoiltavaksi j
 ## Muistiinpanot
 
 - Sisältää maitoa. Älä korvaa kuohukermaa maidolla, sillä vanukas voi jäädä juoksevaksi.
+- Käytä 38-prosenttista kuohukermaa.
+- Ravintoarvoja ei näytetä, koska laskennan lähtötietoja ei ole vielä vahvistettu. Glykeemistä kuormaa (GK) ei ole määritetty.
 - Vertailulähde: https://www.k-ruoka.fi/reseptit/sitruunaposset
 - Vertailulähde: https://www.valio.fi/reseptit/sitruuna-posset/

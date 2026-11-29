@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "recipe_id": "sitruunaposset",
+  "source_path": "reseptit/jalkiruoat/sitruunaposset.md",
+  "source_sha256": "665b7fb589a0a1f4cd088013ac8262bbe43d9e1bdf011b9ea72049f500280c79",
+  "decision": "approved",
+  "reviewed_by": "Kokki-Codex 1",
+  "reviewed_at": "2026-11-29",
+  "origin": {
+    "kind": "adaptation",
+    "sources": [
+      "https://www.k-ruoka.fi/reseptit/sitruunaposset",
+      "https://www.valio.fi/reseptit/sitruuna-posset/"
+    ]
+  },
+  "nutrition_evidence": "docs/nutrition/calculations/sitruunaposset.json",
+  "checks": {
+    "duplicates": {
+      "status": "pass",
+      "notes": "Kokki-Codex 1 varmisti d26215ab-pohjalta yhden FI-lähteen ja kolme sidottua kieliluonnosta, ei toista posset-reseptiä tai slugitörmäystä. Julkinen reitti ei ole vielä tuotannossa eikä sitemapissa."
+    },
+    "ingredients": {
+      "status": "pass",
+      "notes": "Codex 1 vertasi neljän ainesosan määrät K-Ruoan koekeittiölähteeseen. Chat 2 hyväksyi 38-prosenttisen kuohukerman. Ainesrivit eivät muuttuneet."
+    },
+    "method": {
+      "status": "pass",
+      "notes": "Codex 1 varmisti 3 minuutin keittämisen ja sitruunan temperoinnin K-Ruoasta. Valio tukee vähintään neljän tunnin kylmähyydytystä. Menetelmä säilyy."
+    },
+    "food_safety": {
+      "status": "pass",
+      "notes": "Kokki-Codex 1 hyväksyi maitoallergeenin, pienet annosastiat, viivytyksettömän jäähdytyksen, peitetyn kylmähyydytyksen ja kylmän tarjoilun.",
+      "reference": "https://www.ruokavirasto.fi/elintarvikkeet/ohjeita-kuluttajille/kasittely-ja-sailyttaminen/lampotila/tietoa-elintarvikkeiden-sailytysajoista/"
+    },
+    "servings_and_time": {
+      "status": "pass",
+      "notes": "Kokki-Codex 1 hyväksyi neljä annosta ja 250 minuutin toimituksellisen arvion, Valion vertailun 10 min aktiivinen ja vähintään 240 min jääkaapissa. Ei Recipavon mittaus.",
+      "reference": "https://www.valio.fi/reseptit/sitruuna-posset/"
+    },
+    "nutrition": {
+      "status": "pass",
+      "notes": "Kokki-Codex 1 hyväksyi täsmäehdokkaasta kaikkien neljän arvon pidätyksen, WITHHELD_SOURCE_INCOMPLETE-objektin, näkyvän FI-selosteen ja Recipe JSON-LD:n ilman nutrition-kenttää. Numeerisia ravintotietoja ei hyväksytty."
+    },
+    "glycemic": {
+      "status": "unavailable",
+      "notes": "Chat 3:n #1055-päätös NO_RELIABLE_GK. Annoksiin, ainesmääriin ja ravintosyötteeseen ei muutoksia.",
+      "reference": "https://github.com/ozirix-dev/Reseptit/pull/1055"
+    }
+  },
+  "image_receipt": {
+    "reviewer": "Kokki-Codex 1",
+    "status": "pass",
+    "image_git_blob": "90e57460b022f821c3c10b89d333faf1e8d8bd95",
+    "image_sha256": "d562507abbb6bfa0dd5c8f5e657b5fb846575d8bf50ebf22bc34a821e7bc6ea2",
+    "alt": "Sitruunaposset, tekoälykuvitus"
+  },
+  "independent_receipt": {
+    "reference": "RH261-C1-POSSET-FI-LOPPUKATSELMUS",
+    "codex_thread_id": "01a21b81-ac9b-7913-8d66-f7a222d4c0ef",
+    "verification_sha256": "dcdaa5253b0a2909afb36391ed7bbf65c3d432b63c843db2aaaabc0e59c9b5b0",
+    "fi_blob": "2fb4df1dd5718465ec8836f6303a248d969ea26c",
+    "fi_sha256": "665b7fb589a0a1f4cd088013ac8262bbe43d9e1bdf011b9ea72049f500280c79",
+    "preview_page_sha256": "80628ca436e53f16fe5e6a5cee8706caa9a66e4b1cffea95fe00ef7be66edec3",
+    "base": "d26215ab6f9e82fd7e22dcc93745f1f33eb079f0"
+  }
+}
