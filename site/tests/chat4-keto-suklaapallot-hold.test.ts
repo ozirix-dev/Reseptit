@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { reviewedTranslationLocales } from "./reviewed-translation-test-source";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import path from "node:path";
@@ -102,7 +103,8 @@ test("issue #333: separate B2 source mapping remains HOLD and cannot authorize p
 
 test("issue #333: the reviewed chocolate ball recipe publishes without a keto claim", () => {
   const release = siteContent.recipes.filter(recipe => recipe.recipeId === recipeId);
-  assert.equal(release.length, 1);
+  const reviewed = reviewedTranslationLocales(recipeId, "reseptit/valipalat/keto-suklaapallot.md");
+  assert.deepEqual(release.map(recipe => recipe.locale).sort(), ["fi", ...reviewed].sort());
   const source = readFileSync(path.join(root, "reseptit/valipalat/keto-suklaapallot.md"), "utf8");
   const parsed = parseMarkdown(source);
   assert.ok(parsed);

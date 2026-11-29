@@ -5,14 +5,6 @@ url_slug: rapeat-siemennakkarit
 category: valipala
 language: fi
 status: published
-translation_languages:
-  - en
-  - sv
-  - th
-translation_status:
-  en: published
-  sv: published
-  th: published
 servings: 24
 time_total_min: 90
 difficulty: Helppo

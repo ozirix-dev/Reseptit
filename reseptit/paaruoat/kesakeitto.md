@@ -24,9 +24,9 @@ translation_languages:
   - sv
   - th
 translation_status:
-  en: published
-  sv: published
-  th: published
+  en: draft
+  sv: draft
+  th: draft
 image:
   src: paaruoat/kesakeitto.webp
   alt: "Perinteinen kesäkeitto uusista perunoista, porkkanasta, kukkakaalista, herneistä ja tillistä"

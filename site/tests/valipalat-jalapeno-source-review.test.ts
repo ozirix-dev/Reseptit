@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { reviewedTranslationLocales } from "./reviewed-translation-test-source";
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
@@ -96,7 +97,8 @@ test("B2 jalapeno: archived HOLD remains pinned and only the approved FI source 
   if (current.data.status === "published") {
     assert.equal(review.decision, "approved");
     assert.equal(review.checks.nutrition.status, "pass");
-    assert.deepEqual(publishedLocales, ["fi"]);
+    const reviewed = reviewedTranslationLocales(recipeId, currentPath);
+    assert.deepEqual([...publishedLocales].sort(), ["fi", ...reviewed].sort());
   } else {
     assert.equal(review.decision, "hold");
     assert.deepEqual(publishedLocales, []);
@@ -105,7 +107,7 @@ test("B2 jalapeno: archived HOLD remains pinned and only the approved FI source 
     "meta/kaannokset/published-translation-pairs.json"), "utf8")) as {
       sources: Array<{ recipe_id: string }>;
     };
-  assert.equal(pairs.sources.some(x => x.recipe_id === recipeId), false);
+  assert.equal(pairs.sources.some(x => x.recipe_id === recipeId), publishedLocales.some(locale => locale !== "fi"));
 });
 
 test("B2 jalapeno: exact USDA pepper is research-only and raw bacon retention stays unmeasured", async () => {

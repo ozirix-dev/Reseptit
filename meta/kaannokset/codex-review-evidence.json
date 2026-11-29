@@ -16227,5 +16227,101 @@
     "reference": "https://github.com/ozirix-dev/ReportHub/pull/261 – RH261-kielierä 1, Codex 3:n FI–EN/SV/TH-merkitysvertailu",
     "outcome": "pass",
     "findings": []
+  },
+  "nokkosletut-puolukoilla:en": {
+    "source_hash": "b635f18d4ba3528266cab381ecad395ea013d7ad282ddcbe417c27a013e003bd",
+    "translation_hash": "a258b23ad408e9f39fa9ceaae116537a9a3fc398887c47ce3a672efbbc52a3b3",
+    "reviewed_at": "2026-11-29",
+    "reference": "https://github.com/ozirix-dev/ReportHub/pull/261 – RH261-C1-KIELIERÄ2-EXACT-PASS, Kokki-Codex 1",
+    "outcome": "pass",
+    "findings": []
+  },
+  "nokkosletut-puolukoilla:sv": {
+    "source_hash": "b635f18d4ba3528266cab381ecad395ea013d7ad282ddcbe417c27a013e003bd",
+    "translation_hash": "59c789c0601fcbba707448920a5c632c3f1fd616fb5ebe70513b8d9e43515410",
+    "reviewed_at": "2026-11-29",
+    "reference": "https://github.com/ozirix-dev/ReportHub/pull/261 – RH261-C1-KIELIERÄ2-EXACT-PASS, Kokki-Codex 1",
+    "outcome": "pass",
+    "findings": []
+  },
+  "nokkosletut-puolukoilla:th": {
+    "source_hash": "b635f18d4ba3528266cab381ecad395ea013d7ad282ddcbe417c27a013e003bd",
+    "translation_hash": "e2240a43941fd67ab95a780bbaef3ee72f8510fc9d6792647c20965fff31a1bd",
+    "reviewed_at": "2026-11-29",
+    "reference": "https://github.com/ozirix-dev/ReportHub/pull/261 – RH261-C1-KIELIERÄ2-EXACT-PASS, Kokki-Codex 1",
+    "outcome": "pass",
+    "findings": []
+  },
+  "keto-suklaapallot:en": {
+    "source_hash": "7252c3c9283cad2ff8cde519563d1faa13f243cec4d0049cbb4ee5b9d901d1ed",
+    "translation_hash": "ad13de996364373cc84ea72da5a7b1439540f5ba431b8a89b07921954e5ca9b3",
+    "reviewed_at": "2026-11-29",
+    "reference": "https://github.com/ozirix-dev/ReportHub/pull/261 – RH261-C1-KIELIERÄ2-EXACT-PASS, Kokki-Codex 1",
+    "outcome": "pass",
+    "findings": []
+  },
+  "keto-suklaapallot:sv": {
+    "source_hash": "7252c3c9283cad2ff8cde519563d1faa13f243cec4d0049cbb4ee5b9d901d1ed",
+    "translation_hash": "6513699a052fa99739de350307d7c189a6c7a2ce048b64430e046c13f32f09e9",
+    "reviewed_at": "2026-11-29",
+    "reference": "https://github.com/ozirix-dev/ReportHub/pull/261 – RH261-C1-KIELIERÄ2-EXACT-PASS, Kokki-Codex 1",
+    "outcome": "pass",
+    "findings": []
+  },
+  "keto-suklaapallot:th": {
+    "source_hash": "7252c3c9283cad2ff8cde519563d1faa13f243cec4d0049cbb4ee5b9d901d1ed",
+    "translation_hash": "75cc819295149195d632da7e2ad43fe2f3039319d6ab2e5365244856ed6be437",
+    "reviewed_at": "2026-11-29",
+    "reference": "https://github.com/ozirix-dev/ReportHub/pull/261 – RH261-C1-KIELIERÄ2-EXACT-PASS, Kokki-Codex 1",
+    "outcome": "pass",
+    "findings": []
+  },
+  "pina-colada-hedelmajaatelo:en": {
+    "source_hash": "6b556ee9312e48fd8ca8f046297674701d8ef329bc8e0eccace8f1a2a80234a1",
+    "translation_hash": "6bc84ecfe39cdb66ce7ba333ee7ecd1aa67c045f50a94b15343fc1c93ab38b9f",
+    "reviewed_at": "2026-11-29",
+    "reference": "https://github.com/ozirix-dev/ReportHub/pull/261 – RH261-C1-KIELIERÄ2-EXACT-PASS, Kokki-Codex 1; RH261-C1-PINA-NUMEROASU-EXACT-PASS",
+    "outcome": "pass",
+    "findings": []
+  },
+  "pina-colada-hedelmajaatelo:sv": {
+    "source_hash": "6b556ee9312e48fd8ca8f046297674701d8ef329bc8e0eccace8f1a2a80234a1",
+    "translation_hash": "fa7aa97d8f3344878aef64c76162562b3da028e56892a4d5026ef56f5e3b9ea6",
+    "reviewed_at": "2026-11-29",
+    "reference": "https://github.com/ozirix-dev/ReportHub/pull/261 – RH261-C1-KIELIERÄ2-EXACT-PASS, Kokki-Codex 1; RH261-C1-PINA-NUMEROASU-EXACT-PASS",
+    "outcome": "pass",
+    "findings": []
+  },
+  "pina-colada-hedelmajaatelo:th": {
+    "source_hash": "6b556ee9312e48fd8ca8f046297674701d8ef329bc8e0eccace8f1a2a80234a1",
+    "translation_hash": "5d14e9e709cd0ef298b34c6172d4a2b199c8935d2c5b5c960ad8c47a3fb4689e",
+    "reviewed_at": "2026-11-29",
+    "reference": "https://github.com/ozirix-dev/ReportHub/pull/261 – RH261-C1-KIELIERÄ2-EXACT-PASS, Kokki-Codex 1; RH261-C1-PINA-NUMEROASU-EXACT-PASS",
+    "outcome": "pass",
+    "findings": []
+  },
+  "jalapeno-poppers-pekonilla:en": {
+    "source_hash": "8fa949163667bb90f1c037c6eb89cf0c5a3c115e2d930674f99cf6cc07744903",
+    "translation_hash": "6f1c3722a46ff6528cfc6b7d8ed80912efb6474530b176e1a7a452df01bf5b0f",
+    "reviewed_at": "2026-11-29",
+    "reference": "https://github.com/ozirix-dev/ReportHub/pull/261 – RH261-C1-KIELIERÄ2-EXACT-PASS, Kokki-Codex 1",
+    "outcome": "pass",
+    "findings": []
+  },
+  "jalapeno-poppers-pekonilla:sv": {
+    "source_hash": "8fa949163667bb90f1c037c6eb89cf0c5a3c115e2d930674f99cf6cc07744903",
+    "translation_hash": "534d1416d461a2d74cc1a2f3e7f908b7b65648ec34a0144aa2aa093c9a2a235b",
+    "reviewed_at": "2026-11-29",
+    "reference": "https://github.com/ozirix-dev/ReportHub/pull/261 – RH261-C1-KIELIERÄ2-EXACT-PASS, Kokki-Codex 1",
+    "outcome": "pass",
+    "findings": []
+  },
+  "jalapeno-poppers-pekonilla:th": {
+    "source_hash": "8fa949163667bb90f1c037c6eb89cf0c5a3c115e2d930674f99cf6cc07744903",
+    "translation_hash": "78399ed502b1f12b1342e60dc5ebec989ac7c4c74f1475f7adea3598fb031fe5",
+    "reviewed_at": "2026-11-29",
+    "reference": "https://github.com/ozirix-dev/ReportHub/pull/261 – RH261-C1-KIELIERÄ2-EXACT-PASS, Kokki-Codex 1",
+    "outcome": "pass",
+    "findings": []
   }
 }
