@@ -77,4 +77,11 @@ fat_per_serving_g: null
 - [Food Standards Australia New Zealand: Bacillus cereus in food](https://www.foodstandards.gov.au/consumer/prevention-of-foodborne-illness/bacteria-foodborne-illness/bacillus-cereus) – kypsän riisin säilytyksen ja itiöiden hallinnan lähde.
 - **Toimituksellinen lisäys** ovat elintarviketurvallisuuden jäähdytys- ja kypsennysmuistutukset; ne eivät ole väite lähdekirjoittajan laboratoriomittauksista tai Recipavon koekeittiöstä.
 
+## Allergeenien ja tuotetietojen julkaisuraja
+
+- **Kananmuna:** munakerros sisältää kaksi kokonaista kananmunaa ja kaksi lisäkeltuaista. Merkitse kananmuna-allergeeni; punnitse syötävä muna ja keltuaiset erikseen ennen ravintolaskentaa.
+- **Vehnä (gluteeni):** kastikekerroksen viisi ruokalusikallista vehnäjauhoa sisältävät vehnää. Reseptiä ei saa luokitella gluteenittomaksi tämän lähdeversion perusteella.
+- **Kookosmaito ja pandan:** varmista valittujen kookostuotteiden ja pandanvalmisteiden todellinen ainesosaluettelo ja pakkausmerkinnät. Pelkkä tuotteen yleisnimi ei todista muiden allergeenien puuttumista.
+- Tarkista myös mahdollisen tuotekohtaisen kontaminaatiovaroituksen sisältö; **allergeenimerkintöjen lopullinen hyväksyntä odottaa nimettyjä tuotteita**. Munakerroksen kypsennys ja kypsän riisin nopea jäähdytys pysyvät erillisinä turvallisuusportteina.
+
 **HOLD:** 20 palan syötävä kappalepaino, kokonaisten munien ja kahden keltuaisen syötävä grammamäärä, lusikkamittojen tuotegrammat, kookosmaidon koostumus, pandanmehun uuttosaanto, neljä hyväksyttyä makroarvoa, GK, kuva ja kieliversiot. **Alkuperäisen 20 palan lähdesaanto ei ole neljä täyttä ateria-annosta.** Ei tuotantojulkaisua.
