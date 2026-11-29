@@ -109,7 +109,7 @@ Määrät on sovitettu kahdeksalle annokselle; alkuperäinen video ei kerro niit
    vedellä, jotta kerrokset pysyvät koossa. Siirrä täyte kylmään.
 4. Aseta yksi jäähtynyt lettu tarjoilulautaselle tai irrotettavaan
    kakkuvuokarenkaaseen. Levitä päälle ohut kerros kurkku-tillitäytettä
-   ja aseta täytteen päälle savulohiviipaleita. Nosta uusi lettu päälle
+   ja aseta täytteen päälle kylmäsavulohiviipaleita. Nosta uusi lettu päälle
    ja jatka, kunnes letut, täyte ja lohi on käytetty. Jätä hieman
    täytettä päällimmäiselle letulle mädin kiinnittämistä varten.
 5. Peitä kakku ja anna kiinteytyä jääkaapissa vähintään 30 minuuttia.
