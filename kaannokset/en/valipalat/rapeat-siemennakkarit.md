@@ -7,7 +7,7 @@ language: en
 source_language: fi
 source_recipe: reseptit/valipalat/rapeat-siemennakkarit.md
 translation_of: rapeat-siemennakkarit
-status: draft
+status: published
 servings: 24
 time_total_min: 90
 difficulty: "easy"

@@ -5,6 +5,14 @@ url_slug: rapeat-kesakurpitsalastut
 category: valipala
 language: fi
 status: published
+translation_languages:
+  - en
+  - sv
+  - th
+translation_status:
+  en: published
+  sv: published
+  th: published
 servings: 3
 time_total_min: 60
 difficulty: Helppo

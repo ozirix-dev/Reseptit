@@ -16095,5 +16095,137 @@
     "reference": "docs/reviews/2026-11-26-julkaistujen-reseptien-luonnossanasto.md",
     "outcome": "pass",
     "findings": []
+  },
+  "kesakeitto:en": {
+    "source_hash": "d7e80dc07e13a8df723607bd8248faf28ae8fa388efcbdc98b04e2f5ed065549",
+    "translation_hash": "cf2045a4bcc6598a992841daca09aace2e12ad1a29d2adb2f892ffc67415cd1b",
+    "reviewed_at": "2026-11-29",
+    "reference": "https://github.com/ozirix-dev/ReportHub/pull/261 – RH261-kielierä 1, Codex 3:n FI–EN/SV/TH-merkitysvertailu",
+    "outcome": "pass",
+    "findings": [
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "Poistettu vanhentunut luonnosmerkintä."
+      }
+    ]
+  },
+  "kesakeitto:sv": {
+    "source_hash": "d7e80dc07e13a8df723607bd8248faf28ae8fa388efcbdc98b04e2f5ed065549",
+    "translation_hash": "5891a3c01e889feb52ee7a584cf9fe844fde40b15d4cf01648ec4ffa5fbb606c",
+    "reviewed_at": "2026-11-29",
+    "reference": "https://github.com/ozirix-dev/ReportHub/pull/261 – RH261-kielierä 1, Codex 3:n FI–EN/SV/TH-merkitysvertailu",
+    "outcome": "pass",
+    "findings": [
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "Maidon rasvapitoisuus selkeytetty ruotsiksi ja vanhentunut luonnosmerkintä poistettu."
+      }
+    ]
+  },
+  "kesakeitto:th": {
+    "source_hash": "d7e80dc07e13a8df723607bd8248faf28ae8fa388efcbdc98b04e2f5ed065549",
+    "translation_hash": "67db605bec10c3328cf12f892dd1efc7a4e319871403a0013ed8037dd29a2185",
+    "reviewed_at": "2026-11-29",
+    "reference": "https://github.com/ozirix-dev/ReportHub/pull/261 – RH261-kielierä 1, Codex 3:n FI–EN/SV/TH-merkitysvertailu",
+    "outcome": "pass",
+    "findings": [
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "Puolitus täsmennetty ja vanhentunut luonnosmerkintä poistettu."
+      }
+    ]
+  },
+  "punajuuricarpaccio-vuohenjuustolla:en": {
+    "source_hash": "e7dd4f39d00b761f38cc52102c96b2dd6c663e5989e89ad41844cdd579dd05f9",
+    "translation_hash": "16c46ac42ee88ddf30c88f54af8876ba1cbb21b28491cc346096be7b74e391fb",
+    "reviewed_at": "2026-11-29",
+    "reference": "https://github.com/ozirix-dev/ReportHub/pull/261 – RH261-kielierä 1, Codex 3:n FI–EN/SV/TH-merkitysvertailu",
+    "outcome": "pass",
+    "findings": [
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "Ruokalajikuvaus ja lähdenäyttö palautettu ja vanhentunut luonnosteksti poistettu."
+      }
+    ]
+  },
+  "punajuuricarpaccio-vuohenjuustolla:sv": {
+    "source_hash": "e7dd4f39d00b761f38cc52102c96b2dd6c663e5989e89ad41844cdd579dd05f9",
+    "translation_hash": "bde5f9bfbe69ef1b80c52cef319f164ea8596d351799818f6fb7252595f570bf",
+    "reviewed_at": "2026-11-29",
+    "reference": "https://github.com/ozirix-dev/ReportHub/pull/261 – RH261-kielierä 1, Codex 3:n FI–EN/SV/TH-merkitysvertailu",
+    "outcome": "pass",
+    "findings": [
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "Ruokalajikuvaus ja lähdenäyttö palautettu ja vanhentunut luonnosteksti poistettu."
+      }
+    ]
+  },
+  "punajuuricarpaccio-vuohenjuustolla:th": {
+    "source_hash": "e7dd4f39d00b761f38cc52102c96b2dd6c663e5989e89ad41844cdd579dd05f9",
+    "translation_hash": "9c0fa322bc17efd66143bd66ccd6cf8f9fd838639a824a98e4ace821522c44a9",
+    "reviewed_at": "2026-11-29",
+    "reference": "https://github.com/ozirix-dev/ReportHub/pull/261 – RH261-kielierä 1, Codex 3:n FI–EN/SV/TH-merkitysvertailu",
+    "outcome": "pass",
+    "findings": [
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "Ruokalajikuvaus ja lähdenäyttö palautettu, uuninkestävä astia ja omenaviinietikka täsmennetty."
+      }
+    ]
+  },
+  "rapeat-kesakurpitsalastut:en": {
+    "source_hash": "cc5094660ca71dd4abce18062967b8fcfb26943ea46af4ddb01918cef545f50a",
+    "translation_hash": "a141c615fcb66ad7700c209c22a675855c335c9c474b0366864b16f69fe006c7",
+    "reviewed_at": "2026-11-29",
+    "reference": "https://github.com/ozirix-dev/ReportHub/pull/261 – RH261-kielierä 1, Codex 3:n FI–EN/SV/TH-merkitysvertailu",
+    "outcome": "pass",
+    "findings": []
+  },
+  "rapeat-kesakurpitsalastut:sv": {
+    "source_hash": "cc5094660ca71dd4abce18062967b8fcfb26943ea46af4ddb01918cef545f50a",
+    "translation_hash": "b163bcd99c478d7c74987c731dbb74495a28b89af0ff0bec5fa1a4ff58c6bdb9",
+    "reviewed_at": "2026-11-29",
+    "reference": "https://github.com/ozirix-dev/ReportHub/pull/261 – RH261-kielierä 1, Codex 3:n FI–EN/SV/TH-merkitysvertailu",
+    "outcome": "pass",
+    "findings": []
+  },
+  "rapeat-kesakurpitsalastut:th": {
+    "source_hash": "cc5094660ca71dd4abce18062967b8fcfb26943ea46af4ddb01918cef545f50a",
+    "translation_hash": "4a5a129fea72410c8fc428caaf57423f6cc0b9be8bf59011461f827191416e78",
+    "reviewed_at": "2026-11-29",
+    "reference": "https://github.com/ozirix-dev/ReportHub/pull/261 – RH261-kielierä 1, Codex 3:n FI–EN/SV/TH-merkitysvertailu",
+    "outcome": "pass",
+    "findings": []
+  },
+  "rapeat-siemennakkarit:en": {
+    "source_hash": "310a95e2bb17a3d2424f166d8eab3b96ee288e33ce37cf59e129476286e7f763",
+    "translation_hash": "9d6df06ea6c802afed7032ddfea23215b6dba6f54553d89e0ec9768692ba92ca",
+    "reviewed_at": "2026-11-29",
+    "reference": "https://github.com/ozirix-dev/ReportHub/pull/261 – RH261-kielierä 1, Codex 3:n FI–EN/SV/TH-merkitysvertailu",
+    "outcome": "pass",
+    "findings": []
+  },
+  "rapeat-siemennakkarit:sv": {
+    "source_hash": "310a95e2bb17a3d2424f166d8eab3b96ee288e33ce37cf59e129476286e7f763",
+    "translation_hash": "0c8ea7787f0cd84640236abefd118af4a7edcbcfbf07ef282c55a7833d464300",
+    "reviewed_at": "2026-11-29",
+    "reference": "https://github.com/ozirix-dev/ReportHub/pull/261 – RH261-kielierä 1, Codex 3:n FI–EN/SV/TH-merkitysvertailu",
+    "outcome": "pass",
+    "findings": []
+  },
+  "rapeat-siemennakkarit:th": {
+    "source_hash": "310a95e2bb17a3d2424f166d8eab3b96ee288e33ce37cf59e129476286e7f763",
+    "translation_hash": "4faee6468f806bd3f99d8696e059b476b746f2fec5de68b7898c0b17d694d97a",
+    "reviewed_at": "2026-11-29",
+    "reference": "https://github.com/ozirix-dev/ReportHub/pull/261 – RH261-kielierä 1, Codex 3:n FI–EN/SV/TH-merkitysvertailu",
+    "outcome": "pass",
+    "findings": []
   }
 }
