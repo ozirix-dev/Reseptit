@@ -76,7 +76,8 @@ En traditionell finsk låda med tunt skivad potatis, benfria strömmingsfiléer,
 
 ## Anteckningar
 
-- **Råd om fiskkonsumtion:** Finlands Livsmedelsverk (uppdaterat 2.1.2025) rekommenderar att barn under skolåldern och kvinnor i fertil ålder, inklusive gravida och ammande, äter stor Östersjöströmming (över 19 cm orensad) högst en gång varannan månad. Läs myndighetens hela råd. Innehåller fisk, mjölk, ägg och fläskkött från bacon.
-- Servera den genomgräddade lådan varm. Kyl rester snabbt i grunda kärl och förvara i kylskåp under +6 °C. Kontrollera strömmingens fångstområde och vid behov fiskens storlek före rensning med försäljaren; rådet om fisk över 19 cm gäller myndighetens angivna grupper.
+- **Konsumtion av Östersjöströmming:** Finlands Livsmedelsverk rekommenderar att barn under skolåldern, kvinnor i fertil ålder samt gravida och ammande äter stor strömming (över 19 cm före rensning) högst en gång varannan månad. Mindre strömming kan barn under skolåldern äta högst en gång i månaden och de nämnda vuxengrupperna högst två gånger i månaden. Kontrollera [Livsmedelsverkets aktuella råd](https://www.ruokavirasto.fi/kalansyontisuositus) och eventuella lokala begränsningar. Kontrollera fångstområdet på förpackningen eller med försäljaren och fråga vid behov försäljaren om storleksklassen före rensning. Filéns längd fastställer inte fiskens ursprungliga storlek.
+- **Allergener:** Innehåller fisk, mjölk och ägg. Bacon är fläskkött. Kontrollera baconets ingredienser och eventuella andra allergener på förpackningen.
+- Servera den genomgräddade lådan varm. Kyl rester snabbt i grunda kärl och förvara i kylskåp under +6 °C.
 - Bilden är AI-genererad. Detta är ett utkast utan egen provlagning, receptspecifik närings-/GK-beräkning eller verifierad glutenfrihet.
 - Jämförelsekällor: [Martat – silakkalaatikko](https://www.martat.fi/reseptit/silakkalaatikko/) · [Ruokavirasto – Kala](https://www.ruokavirasto.fi/elintarvikkeet/ohjeita-kuluttajille/turvallisen-kayton-ohjeet/kala/). Mängder och text har bearbetats självständigt.

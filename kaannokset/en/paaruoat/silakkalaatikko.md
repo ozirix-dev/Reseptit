@@ -76,7 +76,8 @@ A traditional Finnish casserole of thinly sliced potatoes, boneless Baltic herri
 
 ## Notes
 
-- **Fish intake advice:** The Finnish Food Authority (updated 2 January 2025) advises that preschool children and women of childbearing age, including those pregnant or breastfeeding, eat large Baltic herring (over 19 cm before gutting) no more than once every two months. Check the full official guidance. Contains fish, milk, eggs and pork bacon.
-- Serve the fully cooked bake hot. Cool leftovers promptly in shallow containers and refrigerate below +6°C. Check the herring catch area and, if necessary, the original ungutted fish size with the supplier; the special over-19-cm guidance applies to the groups named by the authority.
+- **Baltic herring intake:** The Finnish Food Authority advises that children below school age, women of childbearing age, and those who are pregnant or breastfeeding eat large Baltic herring (over 19 cm before gutting) at most once every two months. For smaller Baltic herring, the maximum is once a month for children below school age and twice a month for the adult groups listed above. Check the [current Finnish Food Authority guidance](https://www.ruokavirasto.fi/kalansyontisuositus) and any local restrictions. Confirm the catch area from the packaging or supplier and ask the supplier, if needed, for the size class before gutting. Fillet length does not establish the original fish size.
+- **Allergens:** Contains fish, milk and eggs. Bacon is pork. Check the bacon packaging for its ingredients and any other possible allergens.
+- Serve the fully cooked bake hot. Cool leftovers promptly in shallow containers and refrigerate below +6°C.
 - The picture is AI-generated. This is an editorial draft without an independent cooking test, recipe-specific nutrition/GK calculation or verified gluten-free status.
 - References: [Martat – silakkalaatikko](https://www.martat.fi/reseptit/silakkalaatikko/) · [Ruokavirasto – Kala](https://www.ruokavirasto.fi/elintarvikkeet/ohjeita-kuluttajille/turvallisen-kayton-ohjeet/kala/). The proportions and wording have been independently adapted.
