@@ -36,10 +36,21 @@ Omistaja Chat 2. Codex 2 varmisti laskentasyötteet projektin laskentamallilla.
   polyolitiedot puuttuvat. Laskenta kattaa kahdeksan annosta, kotimaiset
   sokeroimattomat metsämustikat sulatusmehuineen ja täysjyväruisjauhon.
   Tarjoilukerma jää laskennan ulkopuolelle.
-- Reseptin ravintokentät säilyvät nykyisinä. Ennen lukujen käyttöönottoa
-  tarvitaan riippumaton kenttäkohtainen hyväksyntä, erätunniste ja
-  lopulliseen laskentaobjektiin sidottu evidenssitiiviste. Chat 1 koordinoi
-  hyväksynnän.
+- Miscin riippumaton ravintokatselmointi läpäisi kaikki kolme kenttää ja
+  varmisti seitsemän Fineli-riviä. Katselmoitu #1055:n HEAD oli
+  `4928b3f562a4e3edbe5bf78f836c8b20deace917`, BASE yllä ja FI-blob sama.
+- Chat 1 vahvisti erätunnisteen `batch-33314`. Lukitun laskentaobjektin
+  `partialNutrition.evidenceSha256` on
+  `8d02ad39cc9704608e36958a15f383d15cfddc03010c0a321086574e89271f03`.
+  Rajaus sisältää vain nettohiilihydraatin, proteiinin ja rasvan.
+- Reseptin ravintokentät säilyvät nykyisinä. Eristetyssä kokeessa
+  kenttäkohtainen hyväksyntäreitti läpäisi. Changed-content ja ravintoauditointi
+  hylkäsivät kanonisen laskentaobjektin, koska FI-lähde on edelleen luonnos.
+  Laskenta ja erämanifesti odottavat samaan hyväksyttyyn julkaisuehdokkaaseen
+  kuuluvaa julkaistua FI-lähdettä. Chat 1 koordinoi käyttöönoton.
+
+[Chat 1:n erätunnistepäätös](https://github.com/ozirix-dev/ReportHub/pull/261#issuecomment-7253889081) ·
+[Miscin ravintokatselmointi #261-seurannassa](https://github.com/ozirix-dev/ReportHub/pull/261)
 
 [J03:n laskentasyöte ja kenttärajaus](https://github.com/ozirix-dev/Reseptit/pull/1010#issuecomment-7174691576) ·
 [Fineli 74](https://fineli.fi/fineli/api/v1/foods/74) ·
@@ -49,8 +60,8 @@ Omistaja Chat 2. Codex 2 varmisti laskentasyötteet projektin laskentamallilla.
 
 Chat 3:n päätös on molemmille `NO_RELIABLE_GK`, koska luotettava
 reseptikohtainen GI- ja GK-näyttö puuttuu. Numeerinen GK puuttuu kummaltakin.
-Chat 3 osallistui J03:n laskentaan, joten riippumaton ravintohyväksyntä on
-edelleen avoin. Julkaisun HOLD säilyy. Tässä katselmointiaineistossa ei
+Chat 3 osallistui J03:n laskentaan. Sitruunapossetin ravintohyväksyntä on
+edelleen avoin. Molempien julkaisun HOLD säilyy. Tässä katselmointiaineistossa ei
 avata laskentaerää tai käännösrekisterin kirjoitusvuoroa.
 
 [Chat 3:n päätös C3-POSSET-MUSTIKKAKUKKO-NUTRITION-GK-20261129](https://chatgpt.com/g/g-p-6ad73c78d0248191b460c5be315478a6-reseptit/c/6b0ba16b-01a0-83ed-8f9f-7f334bb73ebe) ·
