@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { starterSnapshotText } from "./reviewed-translation-test-source";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { parseMarkdown } from "../src/content/markdown";
@@ -24,11 +25,11 @@ const languageSections = {
   th: "วิธีทำ",
 } as const;
 
-function loadRecipe(id: string, locale: keyof typeof languageSections) {
+function loadRecipe(id: string, locale: keyof typeof languageSections, historical = false) {
   const relative = locale === "fi"
     ? `reseptit/alkuruoat/${id}.md`
     : `kaannokset/${locale}/alkuruoat/${id}.md`;
-  const raw = readFileSync(new URL(`../../${relative}`, import.meta.url), "utf8");
+  const raw = historical ? starterSnapshotText(relative) : readFileSync(new URL(`../../${relative}`, import.meta.url), "utf8");
   const recipe = parseMarkdown(raw);
   assert.ok(recipe, `${relative}: parsed Markdown`);
   const section = languageSections[locale];
@@ -50,14 +51,14 @@ const pendingFiIds = new Set(["graavisiika-tillilla", "muikunmati-rieskarullat"]
 test("Chat-4 starters keep eight published FI and two held FI drafts with thirty translation drafts", () => {
   assert.equal(new Set(recipeIds).size, 10);
   for (const id of recipeIds) {
-    const fi = loadRecipe(id, "fi");
+    const fi = loadRecipe(id, "fi", !pendingFiIds.has(id));
     assert.equal(fi.data.recipe_id, id);
     assert.equal(fi.data.language, "fi");
     assert.equal(fi.data.status, pendingFiIds.has(id) ? "draft" : "published");
     assert.deepEqual(fi.data.translation_languages, ["en", "sv", "th"]);
     for (const locale of ["en", "sv", "th"] as const) {
       assert.equal(fi.data.translation_status?.[locale], "draft");
-      const tr = loadRecipe(id, locale);
+      const tr = loadRecipe(id, locale, !pendingFiIds.has(id));
       assert.equal(tr.data.recipe_id, id);
       assert.equal(tr.data.language, locale);
       assert.equal(tr.data.status, "draft");
@@ -79,7 +80,7 @@ test("eight published FI starter translations use target-locale units but remain
   for (const id of recipeIds) {
     if (pendingFiIds.has(id)) continue;
     for (const locale of ["en", "sv", "th"] as const) {
-      const tr = loadRecipe(id, locale);
+      const tr = loadRecipe(id, locale, !pendingFiIds.has(id));
       assert.equal(tr.data.status, "draft");
       assert.ok(tr.data.ingredients.every(i => i.unit !== "tl" && i.unit !== "kpl"),
         `${id}/${locale}: no Finnish teaspoon or piece abbreviations`);

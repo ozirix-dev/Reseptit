@@ -11,6 +11,8 @@ difficulty: helppo
 main_ingredient: [banaani, ananas, kookosmaito]
 cooking_method: [pakastus, soseutus]
 tags: [jäätelö, ananas, banaani, kookosmaito, vegaaninen, maidoton]
+translation_languages: []
+translation_status: {}
 image:
   src: jalkiruoat/pina-colada-hedelmajaatelo.webp
   alt: "Vaaleankeltaista ananas-banaanijäätelöä kulhossa, koristeena ananasta ja limeä"
@@ -35,14 +37,6 @@ ingredients:
   - amount: 15
     unit: g
     item: limetin mehua
-translation_languages:
-  - en
-  - sv
-  - th
-translation_status:
-  en: published
-  sv: published
-  th: published
 ---
 
 # Piña colada -hedelmäjäätelö

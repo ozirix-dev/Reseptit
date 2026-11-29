@@ -2,10 +2,10 @@
   "schema_version": 1,
   "recipe_id": "nokkosletut-puolukoilla",
   "source_path": "reseptit/alkuruoat/nokkosletut-puolukoilla.md",
-  "source_sha256": "0d67aa2ba382140d45985a62cfad96270359fd4417a278df39f92a3734ac3f7e",
+  "source_sha256": "f4ca9cc72e47083d02746da6b7dbb8fb47b0028b4880c4c63a64edf0ba48bebb",
   "decision": "approved",
-  "reviewed_by": "ChatGPT Chat 4 – lähteistetty kirjallinen toimituksellinen katselmointi",
-  "reviewed_at": "2026-11-21",
+  "reviewed_by": "Misc",
+  "reviewed_at": "2026-11-29",
   "origin": {
     "kind": "adaptation",
     "sources": [
@@ -50,6 +50,22 @@
     "image_sha256": "8d6f47f9d6b01b60e228f49b59bbe40600b24cb0bbf04491f5ecc6329b7c83a2",
     "image_review": "SHA-256-varmennettu 720 × 720 tekoälyhavainnekuva; ei valmistetun annoksen valokuva.",
     "physical_cook_test": false,
-    "translation_status": "EN/SV/TH remain draft; no publication claim for those languages."
+    "translation_status": "EN/SV/TH ovat revisiosidotusti katselmoidun kielierän piirissä. Tuotantojulkaisu käsitellään erikseen.",
+    "fi_source_review_revision": {
+      "review_decision": "pass",
+      "reference": "https://github.com/ozirix-dev/ReportHub/blob/d527544ef4b7fab79e1dcd95e09cb9de5d8c6f00/reports/active/2026-11-29-recipavo-tuotannon-reseptimaara.md#riippumattomat-fi-lähdekatselmukset",
+      "evidence_manifest_sha256": "07866bcaa3195f8145498a91106e8b86f55b59c564a9d43048dae9d630a344d1",
+      "source_git_blob": "439dc9dab02b938b2f914cc8a7f5901ff4c9828a",
+      "summary": "Misc varmisti menetelmän, määrät, 6 annosta ja 65 min arvion, nitraatti- ja ikärajan, ravinto- ja GK-tietojen pidätyksen sekä WebP:n. Uusi vehnä (gluteeni), maito ja kananmuna -allergeenilause ja pakkausrajaus vastaavat katselmoitua FI-ehdokasta. Kielitilat päivitettiin ja vanhentuneet viittaukset poistettiin.",
+      "preceding_review": {
+        "reviewed_by": "ChatGPT Chat 4 – lähteistetty kirjallinen toimituksellinen katselmointi",
+        "reviewed_at": "2026-11-21",
+        "reference": "https://github.com/ozirix-dev/Reseptit/blob/57ccf2ecd7f274ad9d7f1e9d4dfcc9665fbc9719/docs/reviews/new-recipes/nokkosletut-puolukoilla.json",
+        "review_git_blob": "b5c4a4e1aa5ec62b6e6095ff28b6fca401cd30b0",
+        "source_git_blob": "3995e3642d061964aca20a36097ac1aa15829621",
+        "source_sha256": "0d67aa2ba382140d45985a62cfad96270359fd4417a278df39f92a3734ac3f7e",
+        "translation_status": "EN/SV/TH remain draft; no publication claim for those languages."
+      }
+    }
   }
 }

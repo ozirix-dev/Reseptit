@@ -44,14 +44,6 @@ carbs_net_per_serving_g: 0.82
 carbs_total_per_serving_g: 5.04
 protein_per_serving_g: 2.18
 fat_per_serving_g: 10.33
-translation_languages:
-  - en
-  - sv
-  - th
-translation_status:
-  en: published
-  sv: published
-  th: published
 ---
 
 # Manteliset suklaapallot erytritolilla
