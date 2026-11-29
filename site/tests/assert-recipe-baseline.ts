@@ -298,6 +298,13 @@ export function gazpachoThaiBeforeReviewedClove(file: string, text: string): str
   return prior;
 }
 
+// PR #1059 corrected these existing FI drafts to the current schema.
+const schemaCorrectedFiDrafts = new Map<string, readonly [oldBlob: string, newBlob: string]>([
+  ["reseptit/raakileet/aamujuoma-metabolic-boost.md", ["0bfe68cb7fa0b7210355fcb5317adffe02cb6e51", "582d8382ff673df50ea594faf6d870524931cba6"]],
+  ["reseptit/raakileet/kauralese-manteli-raejuustosampylat.md", ["798bccb1022eccffad3c60b185c19fdf9e15b200", "5b681a877e4f56a6fd74654ebefbcea10fa9c370"]],
+  ["reseptit/raakileet/ninja-kaurasampylat.md", ["3075aff024c8622504c0fc114a6a01566b00bc14", "ece09dc15f32a3139ba10c76618c11e49dc4de07"]],
+]);
+
 export function assertRecipeBaseline(root: string, baseline: string, ...protectedPaths: string[]) {
   const changes = execFileSync(
     "git",
@@ -311,6 +318,30 @@ export function assertRecipeBaseline(root: string, baseline: string, ...protecte
     const readLive = () => readFileSync(path.join(root, file), "utf8");
     const readFrozen = () => beforeReviewedLocalePrecision(root, file,
       gazpachoThaiBeforeReviewedClove(file, restoreRecipeAuditSnapshot(file, predecessorForGk005History(file, readLive()))));
+    const draftTransition = schemaCorrectedFiDrafts.get(file);
+    if (status === "M" && draftTransition) {
+      const [oldBlob, newBlob] = draftTransition;
+      const baselineBlob = execFileSync("git", ["rev-parse", baseline + ":" + file], {cwd: root, encoding: "utf8"}).trim();
+      assert.equal(baselineBlob, oldBlob, "UNREVIEWED_FI_DRAFT_BASELINE: " + change);
+      const actualBlob = execFileSync("git", ["hash-object", "--no-filters", "--", file], {cwd: root, encoding: "utf8"}).trim();
+      assert.equal(actualBlob, newBlob, "UNREVIEWED_FI_DRAFT_UPDATE: " + change);
+
+      const previous = parseMarkdown(execFileSync("git", ["show", oldBlob], {cwd: root, encoding: "utf8"}))?.data;
+      const current = recipeFrontmatterSchema.parse(parseMarkdown(readLive())?.data);
+      const id = path.basename(file, ".md");
+      assert.equal(previous?.recipe_id, id, change);
+      assert.equal(current.recipe_id, id, change);
+      assert.equal(previous?.status, "draft", change);
+      assert.equal(current.status, "draft", change);
+      assert.equal(previous?.language, "fi", change);
+      assert.equal(current.language, "fi", change);
+      for (const nutrient of ["carbs_net_per_serving_g", "carbs_total_per_serving_g",
+        "protein_per_serving_g", "fat_per_serving_g"] as const) {
+        assert.equal(current[nutrient], null, change);
+      }
+      continue;
+    }
+
     if (status === "M") {
       const live = readLive();
       const prior = beforeReviewedLocalePrecision(root, file,
