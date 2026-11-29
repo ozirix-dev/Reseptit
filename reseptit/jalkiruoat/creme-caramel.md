@@ -4,7 +4,7 @@ recipe_id: "creme-caramel"
 url_slug: "creme-caramel"
 category: "jalkiruoka"
 language: "fi"
-status: "draft"
+status: "published"
 servings: 6
 time_total_min: 300
 difficulty: "keskitaso"
@@ -59,5 +59,6 @@ Kylmä munamaitovanukas kumotaan lautaselle meripihkanvärisen karamellikastikke
 ## Muistiinpanot
 
 - Sisältää maitoa ja kananmunaa. Varo kuuman karamellin ja vesihauteen aiheuttamia palovammoja. Älä kosketa karamellia ennen jäähtymistä.
+- Ravintoarvoja ei näytetä, koska laskennan lähtötietoja ei ole vielä vahvistettu. Glykeemistä kuormaa (GK) ei ole määritetty.
 - Vertailulähde: https://www.bbcgoodfood.com/recipes/creme-caramel
 - Vertailulähde: https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures

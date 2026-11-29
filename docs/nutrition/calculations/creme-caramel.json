@@ -1,0 +1,56 @@
+{
+  "recipeId": "creme-caramel",
+  "sourceHash": "8a818ba74663f75963df5b6a7312854d819e0cb069763f3b2f167ed722317aae",
+  "calculatedAt": "2026-11-29",
+  "servings": 6,
+  "scope": "Kuuden annoksen resepti. Kaikki julkaistavat ravintokentät on valmisteluvaiheessa pidätetty.",
+  "reviewerStatus": "AUTOMATED ONLY",
+  "carbohydrateOutput": "AVAILABLE_EXCLUDING_FIBRE",
+  "ingredients": [
+    {
+      "item": "sokeria karamelliin",
+      "amount": 140,
+      "unit": "g",
+      "excludedReason": "Koko annoksen laskentamallin viitemassat ja karamelliskenaario odottavat hyväksyntää."
+    },
+    {
+      "item": "vettä",
+      "amount": 45,
+      "unit": "ml",
+      "excludedReason": "Koko annoksen laskentamallin viitemassat ja karamelliskenaario odottavat hyväksyntää."
+    },
+    {
+      "item": "täysmaitoa",
+      "amount": 500,
+      "unit": "ml",
+      "excludedReason": "Koko annoksen laskentamallin viitemassat ja karamelliskenaario odottavat hyväksyntää."
+    },
+    {
+      "item": "L-kokoista kananmunaa",
+      "amount": 3,
+      "unit": "kpl",
+      "excludedReason": "Koko annoksen laskentamallin viitemassat ja karamelliskenaario odottavat hyväksyntää."
+    },
+    {
+      "item": "L-kokoisen kananmunan keltuaista",
+      "amount": 2,
+      "unit": "kpl",
+      "excludedReason": "Koko annoksen laskentamallin viitemassat ja karamelliskenaario odottavat hyväksyntää."
+    },
+    {
+      "item": "sokeria vanukkaaseen",
+      "amount": 100,
+      "unit": "g",
+      "excludedReason": "Koko annoksen laskentamallin viitemassat ja karamelliskenaario odottavat hyväksyntää."
+    },
+    {
+      "item": "vaniljauutetta",
+      "amount": null,
+      "unit": "",
+      "excludedReason": "Koko annoksen laskentamallin viitemassat ja karamelliskenaario odottavat hyväksyntää."
+    }
+  ],
+  "publicationStatus": "WITHHELD_SOURCE_INCOMPLETE",
+  "withholdingReason": "Valmistuksen 500 ml täysmaito, EU L -munat ja enintään 1 g vanilja on lukittu. Lopullinen laskentapäätös viitemassoista, täysmaidon koostumuksesta ja koko karamelliannoksen oletuksesta puuttuu. Eräkohtaista saantoa ei ole mitattu.",
+  "batchId": "batch-33315"
+}
