@@ -11,6 +11,7 @@ type Choice = "granted" | "denied";
 
 // Require fresh consent after the analytics shutdown.
 const storageKey = "recipavo-analytics-choice-v2";
+const withdrawalCookie = "__Host-recipavo-analytics-withdrawn";
 const choiceLifetime = 180 * 24 * 60 * 60 * 1000;
 const endpoint = "https://plausible.io/api/event";
 const attributionHosts = new Set([
@@ -26,7 +27,7 @@ export function analyticsAvailable() {
 
 export function getAnalyticsChoice(): Choice | null {
   if (!analyticsAvailable()) return null;
-  if (storageBlocked) return "denied";
+  if (storageBlocked || hasWithdrawal()) return "denied";
   try {
     const [choice, storedExpiry, extra] = (window.localStorage.getItem(storageKey) ?? "").split(":");
     const expiry = Number(storedExpiry);
@@ -38,19 +39,43 @@ export function getAnalyticsChoice(): Choice | null {
   }
 }
 
-export function setAnalyticsChoice(choice: Choice) {
-  if (!analyticsAvailable()) return;
+function hasWithdrawal() {
+  try {
+    return document.cookie.split(";").some(cookie => cookie.trim() === `${withdrawalCookie}=1`);
+  } catch {
+    return true;
+  }
+}
+
+function saveWithdrawal(withdrawn: boolean) {
+  const value = withdrawn ? "1" : "";
+  const maxAge = withdrawn ? choiceLifetime / 1000 : 0;
+  try {
+    document.cookie = `${withdrawalCookie}=${value}; Max-Age=${maxAge}; Path=/; Secure; SameSite=Strict`;
+    return document.cookie.split(";").some(cookie => cookie.trim() === `${withdrawalCookie}=1`) === withdrawn;
+  } catch {
+    return false;
+  }
+}
+
+export function setAnalyticsChoice(choice: Choice): boolean {
+  if (!analyticsAvailable()) return false;
+  let persisted = false;
   try {
     const record = `${choice}:${Date.now() + choiceLifetime}`;
     window.localStorage.setItem(storageKey, record);
-    storageBlocked = window.localStorage.getItem(storageKey) !== record;
-  } catch {
-    storageBlocked = true;
-  }
-  if (storageBlocked) {
+    persisted = window.localStorage.getItem(storageKey) === record;
+  } catch { /* Storage is unavailable. */ }
+
+  if (choice === "granted" && persisted && hasWithdrawal()) persisted = saveWithdrawal(false);
+  if (!persisted) {
     try { window.localStorage.removeItem(storageKey); } catch { /* Storage is unavailable. */ }
+    // Preserve an explicit withdrawal even if the existing grant could not be removed.
+    if (choice === "denied") persisted = saveWithdrawal(true);
   }
+  storageBlocked = !persisted;
   window.dispatchEvent(new Event(storageKey));
+  return persisted;
 }
 
 export function subscribeToAnalyticsChoice(callback: () => void) {

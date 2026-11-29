@@ -174,7 +174,7 @@ test("production consent prompt does not cover keyboard focus and restores it on
 import { createElement as h } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
-import { AnalyticsPrompt } from "@/features/privacy/Privacy";
+import { AnalyticsPrompt, PrivacyPage } from "@/features/privacy/Privacy";
 import "@/styles.css";
 const locale = new URLSearchParams(location.search).get("locale") || "fi";
 const buttons = Array.from({ length: 36 }, (_, index) =>
@@ -245,7 +245,7 @@ createRoot(document.getElementById("fixture")).render(
               await route.abort();
               return;
             }
-            if (url.pathname === "/") {
+            if (url.pathname === "/" || url.pathname === "/tietosuoja/") {
               await route.fulfill({ contentType: "text/html", body:
                 '<!doctype html><html lang="' + locale + '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="canonical" href="' + production.baseUrl + '/">' +
                 styles.map(href => '<link rel="stylesheet" href="' + href + '">').join("") +
@@ -303,6 +303,29 @@ createRoot(document.getElementById("fixture")).render(
           await page.locator("#main button").first().waitFor();
           assert.equal(await prompt.count(), 0, "persisted choice does not show prompt again");
           if (!grant) assert.equal(sends.length, 0, "persisted denial sends nothing");
+
+          if (locale === "fi" && grant) {
+            const withdrawalPage = await context.newPage();
+            await withdrawalPage.goto(production.baseUrl + "/tietosuoja/");
+            const deny = withdrawalPage.getByRole("button", { name: privacyCopy.fi.deny, exact: true });
+            await deny.waitFor();
+            await withdrawalPage.evaluate(() => {
+              function unavailable() { throw new DOMException("Storage is read-only", "SecurityError"); }
+              Storage.prototype.setItem = unavailable;
+              Storage.prototype.removeItem = unavailable;
+            });
+            await deny.click();
+            assert.equal(await deny.getAttribute("aria-pressed"), "true");
+            assert.match(await withdrawalPage.evaluate(() => localStorage.getItem("recipavo-analytics-choice-v2") ?? ""), /^granted:\d+$/);
+            assert.ok((await context.cookies()).some(cookie => cookie.name === "__Host-recipavo-analytics-withdrawn"));
+
+            const sendsBeforeNewTab = sends.length;
+            const otherTab = await context.newPage();
+            await otherTab.goto(production.baseUrl + "/", { waitUntil: "networkidle" });
+            await otherTab.locator("#main button").first().waitFor();
+            assert.equal(await otherTab.locator(".analytics-prompt .privacy-choice").count(), 0);
+            assert.equal(sends.length, sendsBeforeNewTab, "the withdrawal blocks the readable stale grant in a fresh tab");
+          }
         } finally {
           await context.close();
         }

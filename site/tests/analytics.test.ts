@@ -9,15 +9,19 @@ test("Plausible sends only permitted production events after current consent", a
   const oldKey = "recipavo-analytics-choice";
   const currentKey = "recipavo-analytics-choice-v2";
   let storageFails = false;
+  let writesFail = false;
+  let cookie = "";
   const sends: { url: unknown; init: RequestInit | undefined }[] = [];
   const storage = {
     getItem: (key: string) => { if (storageFails) throw Error("storage denied"); return stored.get(key) ?? null; },
-    setItem: (key: string, value: string) => { if (storageFails) throw Error("storage denied"); stored.set(key, value); },
-    removeItem: (key: string) => { if (storageFails) throw Error("storage denied"); stored.delete(key); },
+    setItem: (key: string, value: string) => { if (storageFails || writesFail) throw Error("storage denied"); stored.set(key, value); },
+    removeItem: (key: string) => { if (storageFails || writesFail) throw Error("storage denied"); stored.delete(key); },
   };
   const values = {
     window: { location: { get origin() { return pageOrigin; } }, localStorage: storage, dispatchEvent() {} },
     document: {
+      get cookie() { return cookie; },
+      set cookie(value: string) { cookie = value.includes("Max-Age=0;") ? "" : value.split(";")[0]; },
       referrer: "https://www.google.com/search?q=private-referrer#private-fragment",
       querySelector: () => ({ href: canonical }),
     },
@@ -95,8 +99,16 @@ test("Plausible sends only permitted production events after current consent", a
   setAnalyticsChoice("granted");
   track("Recipe Search");
   assert.equal(sends.length, 3);
-  setAnalyticsChoice("denied");
+  writesFail = true;
+  assert.equal(setAnalyticsChoice("denied"), true);
+  assert.match(stored.get(currentKey) ?? "", /^granted:\d+$/);
+  assert.equal(cookie, "__Host-recipavo-analytics-withdrawn=1");
   track("Recipe Search");
   assert.equal(sends.length, 3);
   assert.equal(getAnalyticsChoice(), "denied");
+
+  writesFail = false;
+  assert.equal(setAnalyticsChoice("granted"), true);
+  assert.equal(cookie, "");
+  assert.equal(getAnalyticsChoice(), "granted");
 });
