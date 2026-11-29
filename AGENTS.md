@@ -29,6 +29,12 @@
   merge and release decisions. Kokki-Codex 1 is the primary local operator.
   Only publish an approved revision through the existing release process.
   An explicit user HOLD or prohibition remains in force, including #1020.
+- Merge PRs as soon as the required reviews and CI pass for the exact HEAD
+  and current base and all other merge gates are satisfied. Follow Chat 1
+  coordination and Repo Guard.
+- Prefer smaller production release batches. Every production deployment still
+  requires separate approval for the exact revision through the protected
+  release process and its GitHub Environment approval gate.
 - Keep repository identity, one writer per branch, Repo Guard reservations,
   risk-based independent review, revision-bound evidence, required CI,
   food safety, publication approvals and production verification. Reuse
