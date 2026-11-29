@@ -29,20 +29,20 @@ ingredients:
     item: "vettä"
   - amount: 500
     unit: "ml"
-    item: "maitoa"
+    item: "täysmaitoa"
   - amount: 3
     unit: "kpl"
-    item: "isoa kananmunaa"
+    item: "L-kokoista kananmunaa"
   - amount: 2
     unit: "kpl"
-    item: "keltuaista"
+    item: "L-kokoisen kananmunan keltuaista"
   - amount: 100
     unit: "g"
     item: "sokeria vanukkaaseen"
   - amount: null
     unit: ""
     item: "vaniljauutetta"
-    note: "muutama tippa"
+    note: "muutama tippa, enintään 1 g"
 ---
 
 # Crème caramel, karamellivanukas
