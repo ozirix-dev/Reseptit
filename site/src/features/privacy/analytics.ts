@@ -1,9 +1,205 @@
+import { privacyLocaleFromPath } from "./privacy-copy";
+import { siteTarget } from "../../content/site-target";
+
 export const analyticsEvents = [
   "Recipe Search", "Search Without Results", "Filter Recipes", "Reset Filters",
   "View Instructions", "Print Recipe", "Adjust Servings", "Start Cooking",
   "Complete Recipe", "Switch Language", "Open Glycemic Evidence", "Browse More Recipes",
 ] as const;
 type AnalyticsEvent = (typeof analyticsEvents)[number];
+type Choice = "granted" | "denied";
 
-// Keep event call sites in place while visitor analytics is disabled.
-export function track(_event: AnalyticsEvent): void {}
+// Stored preferences are denial-only. Earlier affirmative records are ignored.
+const storageKey = "recipavo-analytics-choice-v2";
+const withdrawalCookie = "__Host-recipavo-analytics-withdrawn";
+const choiceLifetime = 180 * 24 * 60 * 60 * 1000;
+const endpoint = "https://plausible.io/api/event";
+const decisionLock = "recipavo-analytics-decisions";
+const grantLock = "recipavo-analytics-current-grants";
+const attributionHosts = new Set([
+  "google.com", "google.fi", "google.se", "google.co.uk", "google.co.th",
+  "bing.com", "duckduckgo.com", "facebook.com", "instagram.com", "reddit.com", "youtube.com", "t.co",
+]);
+let attributedLanding = false;
+let documentChoice: Choice | null = null;
+let grant: { clientId: string; release: () => void } | undefined;
+let decisionVersion = 0;
+
+export function analyticsAvailable() {
+  return siteTarget.production && typeof window !== "undefined" && window.location.origin === siteTarget.baseUrl &&
+    typeof navigator !== "undefined" && Boolean(navigator.locks);
+}
+
+function isStoredDenial(value: string | null) {
+  const [choice, storedExpiry, extra] = (value ?? "").split(":");
+  const expiry = Number(storedExpiry);
+  const now = Date.now();
+  return extra === undefined && choice === "denied" && Number.isSafeInteger(expiry) &&
+    expiry > now && expiry <= now + choiceLifetime;
+}
+
+function hasWithdrawalCookie() {
+  return document.cookie.split(";").some(cookie => cookie.trim() === withdrawalCookie + "=1");
+}
+
+export function getAnalyticsChoice(): Choice | null {
+  if (!analyticsAvailable()) return null;
+  if (documentChoice !== null) return documentChoice;
+  try {
+    if (isStoredDenial(window.localStorage.getItem(storageKey))) return "denied";
+  } catch { /* Fall back to the denial cookie. */ }
+  try {
+    if (hasWithdrawalCookie()) return "denied";
+  } catch { /* Without an explicit grant, this document never sends. */ }
+  return null;
+}
+
+function saveDenial() {
+  try {
+    const record = "denied:" + (Date.now() + choiceLifetime);
+    window.localStorage.setItem(storageKey, record);
+    if (window.localStorage.getItem(storageKey) === record) return true;
+  } catch { /* Fall back to the denial cookie. */ }
+  try {
+    document.cookie = withdrawalCookie + "=1; Max-Age=" + choiceLifetime / 1000 + "; Path=/; Secure; SameSite=Strict";
+    return hasWithdrawalCookie();
+  } catch {
+    return false;
+  }
+}
+
+function notifyChoice() {
+  window.dispatchEvent(new Event(storageKey));
+}
+
+function clearGrant() {
+  if (!grant) return;
+  const { release } = grant;
+  grant = undefined;
+  if (documentChoice === "granted") documentChoice = null;
+  window.removeEventListener("pagehide", resetDocument);
+  release();
+  notifyChoice();
+}
+
+function resetDocument() {
+  decisionVersion++;
+  clearGrant();
+}
+
+// Take a shared, in-memory grant for this document. Acquiring or revoking
+// grants is serialized with event dispatch through a separate decision lock.
+function openGrant(version: number) {
+  return navigator.locks.request(decisionLock, () => new Promise<boolean>(resolve => {
+    let ownedGrant: typeof grant;
+    void navigator.locks.request(grantLock, { mode: "shared" }, async () => {
+      const currentLocks = await navigator.locks.query();
+      const clientId = currentLocks.held?.find(lock => lock.name === decisionLock)?.clientId;
+      if (version !== decisionVersion || !clientId) {
+        resolve(false);
+        return;
+      }
+      const held = new Promise<void>(release => {
+        ownedGrant = { clientId, release };
+        grant = ownedGrant;
+      });
+      documentChoice = "granted";
+      notifyChoice();
+      resolve(true);
+      return held;
+    }).catch(() => {
+      if (ownedGrant && grant === ownedGrant) clearGrant();
+      resolve(false);
+    });
+  }));
+}
+
+export async function setAnalyticsChoice(choice: Choice): Promise<boolean> {
+  if (!analyticsAvailable()) return false;
+  const version = ++decisionVersion;
+  clearGrant();
+  if (choice === "granted") {
+    window.addEventListener("pagehide", resetDocument);
+    try { return await openGrant(version); } catch { return false; }
+  }
+
+  documentChoice = "denied";
+  const recorded = saveDenial();
+  try {
+    // Steal all shared grants while holding the exclusive decision lock.
+    // Losing the shared lock disables other open tabs even if storage and
+    // cross-tab messaging are unavailable.
+    await navigator.locks.request(decisionLock, () =>
+      navigator.locks.request(grantLock, { steal: true }, () => {}));
+  } catch {
+    if (version === decisionVersion) notifyChoice();
+    return false;
+  }
+  if (version === decisionVersion) notifyChoice();
+  return recorded;
+}
+
+export function subscribeToAnalyticsChoice(callback: () => void) {
+  window.addEventListener(storageKey, callback);
+  window.addEventListener("storage", callback);
+  window.addEventListener("pageshow", callback);
+  return () => {
+    window.removeEventListener(storageKey, callback);
+    window.removeEventListener("storage", callback);
+    window.removeEventListener("pageshow", callback);
+  };
+}
+
+
+function landingReferrer() {
+  if (attributedLanding) return undefined;
+  attributedLanding = true;
+  if (!document.referrer) return undefined;
+  const source = new URL(document.referrer);
+  const host = source.hostname.replace(/^(www|m|l)\./, "");
+  return attributionHosts.has(host) ? `https://${host}/` : undefined;
+}
+
+function send(name: "pageview" | AnalyticsEvent, url: string) {
+  const permittedGrant = grant;
+  if (!permittedGrant) return;
+  void navigator.locks.request(decisionLock, { mode: "shared" }, async () => {
+    const state = await navigator.locks.query();
+    if (grant !== permittedGrant || !state.held?.some(lock =>
+      lock.name === grantLock && lock.mode === "shared" && lock.clientId === permittedGrant.clientId)) return;
+
+    const referrer = name === "pageview" ? landingReferrer() : undefined;
+    void fetch(endpoint, {
+      method: "POST",
+      mode: "cors",
+      credentials: "omit",
+      referrerPolicy: "no-referrer",
+      keepalive: true,
+      headers: { "Content-Type": "text/plain" },
+      body: JSON.stringify({ domain: "recipavo.com", name, url, referrer }),
+    }).catch(() => {});
+  }).catch(() => {});
+}
+
+// The SEO code creates this URL from published routes. Query strings, fragments,
+// full referrer URLs, free text and link destinations never enter the payload.
+function currentPage() {
+  if (getAnalyticsChoice() !== "granted") return null;
+  const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+  if (!canonical) return null;
+  const url = new URL(canonical.href);
+  if (url.origin !== siteTarget.baseUrl || privacyLocaleFromPath(url.pathname)) return null;
+  return url.origin + url.pathname;
+}
+
+export function track(event: AnalyticsEvent) {
+  if (!analyticsEvents.includes(event)) return;
+  const page = currentPage();
+  if (page) send(event, page);
+}
+
+export function trackPageview(previous: string | null) {
+  const page = currentPage();
+  if (page && page !== previous) send("pageview", page);
+  return page;
+}
