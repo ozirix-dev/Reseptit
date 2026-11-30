@@ -4,7 +4,7 @@ recipe_id: "sitruuna-kapristurska"
 url_slug: "sitruuna-kapristurska"
 category: "paaruoka"
 language: "fi"
-status: "draft"
+status: "published"
 servings: 2
 time_total_min: 25
 difficulty: "helppo"
@@ -53,15 +53,17 @@ Pannulla kypsennetty turska saa seurakseen voisen sitruuna-kapriskastikkeen.
 
 ## Valmistus
 
-1. Kuivaa kala ja tarkista ruodot. Jauhota fileet kevyesti. Kuumenna öljy ja 10 g voita pannulla.
+1. Kuivaa kala ja tarkista ruodot. Jauhota fileet kevyesti. Hävitä raakaa kalaa koskettanut ylijäänyt jauho. Kuumenna öljy ja 10 g voita pannulla.
 2. Paista keskilämmöllä aluksi 2–3 min kummaltakin puolelta, jatka kunnes paksuin kohta saavuttaa 63 °C. Nosta puhtaalle lautaselle.
-3. Sulata 20 g voita pannulla, lisää kaprikset 1–2 minuutiksi. Lisää liemi, keitä kokoon noin 3 min. Sekoita sitruunamehu, persilja ja 10 g voita joukkoon. Tarjoa kalan päällä.
+3. Sulata 20 g voita pannulla, lisää kaprikset 1–2 minuutiksi. Lisää liemi, keitä kokoon noin 3 min. Sekoita sitruunamehu, persilja ja 10 g voita joukkoon. Jaa kastike tasan kahdelle annokselle ja tarjoa kalan päällä.
 
 ## Muistiinpanot
 
-- Sisältää kalaa, vehnää ja maitoa. Liemessä voi olla selleriä.
+- Tässä sovituksessa kastike tehdään kasvisliemeen. Vertailuohjeessa kastikkeessa käytetään valkoviiniä.
+- Sisältää kalaa, vehnää ja maitoa. Tarkista kasvisliemen pakkausmerkinnöistä mahdollinen selleri ja muut allergeenit.
 - Säilytä raaka kala ja äyriäiset kylmässä, sulata pakaste jääkaapissa ja pidä raa’an aineksen välineet erillään kypsästä ruoasta.
 - Jäähdytä tähteet nopeasti, siirrä jääkaappiin kahden tunnin kuluessa. Säilytä 0–5 °C:ssa, käytä viimeistään seuraavana päivänä ja kuumenna kerran kauttaaltaan 74 °C:seen.
+- Ravintoarvoja ei näytetä, koska laskennan lähtötietoja ei ole vielä vahvistettu. Glykeemistä kuormaa (GK) ei ole määritetty.
 - Vertailulähde: https://www.ocado.com/recipes/cod-with-lemon-butter-and-caper-sauce/3JhxIH4oldK986I2sawNOK
 - Vertailulähde: https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures
 - Vertailulähde: https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts

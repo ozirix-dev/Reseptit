@@ -4,7 +4,7 @@ recipe_id: savupororullat-kantarelleilla
 url_slug: savupororullat-kantarelleilla
 category: alkuruoka
 language: sv
-status: draft
+status: published
 servings: 8
 time_total_min: 30
 difficulty: medel
@@ -25,7 +25,7 @@ ingredients:
     item: "säkert artbestämda kantareller"
   - amount: 80
     unit: "g"
-    item: "gul lök"
+    item: "lök"
   - amount: 15
     unit: "g"
     item: "smör"
@@ -42,22 +42,23 @@ ingredients:
 
 # Rullar av rökt renkött med kantareller
 
-Svenskt utkast för redaktionell kontroll; ingen egen provlagning har gjorts.
+En finsk förrätt där skivor av tillagat rökt renkött rullas runt en fyllning av kantareller och färskost. Recipavo har anpassat mängder och tider genom att jämföra publicerade recept och har inte provlagat den här versionen i eget kök.
 
 ## Tillagning
 
 1. Rensa och hacka säkert artbestämda kantareller. Finhacka löken.
-2. Stek kantarellerna tills vätskan har avdunstat. Tillsätt smör och lök och fortsätt tills löken är mjuk. Låt svalna helt.
-3. Blanda den avsvalnade svampen med färskost, gräslök och svartpeppar.
+2. Stek kantarellerna i en stekpanna tills vätskan har avdunstat. Tillsätt smör och lök och fortsätt tills löken är mjuk. Låt svalna helt.
+3. Blanda den avsvalnade svampen med färskost, gräslök och svartpeppar till en fast fyllning.
 4. Bred lite fyllning på ätfärdiga skivor av tillagat rökt renkött, rulla ihop och kyl fram till serveringen.
 
-## Livsmedelssäkerhet
+## Förvaring och säkerhet
 
-Använd genomstekt, ätfärdigt rökt renkött. Artbestäm och tillaga svampen; förvara färdiga rullar kallt. Kontrollera allergenerna på produktförpackningarna.
+Använd tillagat, ätfärdigt rökt renkött och följ förvaringsanvisningen på förpackningen. Använd bara säkert artbestämda kantareller och tillaga dem före servering. Låt den tillagade svampblandningen svalna helt och förvara de färdiga rullarna i kylskåp fram till servering.
 
-## Redaktionella anmärkningar
+**Allergener:** Innehåller mjölk (smör och färskost). Kontrollera produktförpackningarna för övriga allergener.
 
-- Den finska källan är styrande. Utkastet är inte godkänt för publicering.
-- Mängder, tillagningsmetod, risker och översättningens betydelse måste granskas.
+## Anteckningar
+
+- **Källor och tillagningsunderlag:** Anpassningen har jämförts med en daterad källgranskning och provlagade publicerade recept. Recipavo har inte mätt proportionerna i eget kök.
 - Näringsvärden och glykemisk belastning har inte beräknats.
-- WebP-bilden (720 × 720) är versionshanterad i Git och SHA-256-verifierad i bildmanifestet. Den är en AI-illustration, inte ett fotografi av en tillagad portion. Översättningen är fortfarande ett utkast utan slutligt godkännande för publicering.
+- WebP-bilden (720 × 720) är versionshanterad i Git och SHA-256-verifierad i bildmanifestet. Den är en AI-illustration, inte ett fotografi av en tillagad portion.

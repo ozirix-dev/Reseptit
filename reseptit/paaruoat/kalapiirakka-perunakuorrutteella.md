@@ -4,7 +4,7 @@ recipe_id: "kalapiirakka-perunakuorrutteella"
 url_slug: "kalapiirakka-perunakuorrutteella"
 category: "paaruoka"
 language: "fi"
-status: "draft"
+status: "published"
 servings: 4
 time_total_min: 70
 difficulty: "helppo"
@@ -59,9 +59,10 @@ Kermattoman maitokastikkeen, kalan ja herneiden päälle levitetään perunamuus
 
 ## Muistiinpanot
 
-- Sisältää kalaa, vehnää ja maitoa. Levitteessä voi olla soijaa.
+- Sisältää kalaa, vehnää ja maitoa. Tarkista levitteen pakkausmerkinnöistä mahdollinen soija ja muut allergeenit.
 - Säilytä raaka kala ja äyriäiset kylmässä, sulata pakaste jääkaapissa ja pidä raa’an aineksen välineet erillään kypsästä ruoasta.
 - Jäähdytä tähteet nopeasti, siirrä jääkaappiin kahden tunnin kuluessa. Säilytä 0–5 °C:ssa, käytä viimeistään seuraavana päivänä ja kuumenna kerran kauttaaltaan 74 °C:seen.
+- Ravintoarvoja ei näytetä, koska laskennan lähtötietoja ei ole vielä vahvistettu. Glykeemistä kuormaa (GK) ei ole määritetty.
 - Vertailulähde: https://www.nhs.uk/healthier-families/recipes/fabulous-fish-pie/
 - Vertailulähde: https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures
 - Vertailulähde: https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts

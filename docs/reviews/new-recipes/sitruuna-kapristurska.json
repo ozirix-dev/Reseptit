@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "recipe_id": "sitruuna-kapristurska",
+  "source_path": "reseptit/paaruoat/sitruuna-kapristurska.md",
+  "source_sha256": "76e4d26262a8e3bab7c85c2e7fd4f6e7125ae315d3724161d5be5758bbb78c2b",
+  "decision": "approved",
+  "reviewed_by": "Misc",
+  "reviewed_at": "2026-11-29",
+  "origin": {
+    "kind": "adaptation",
+    "sources": [
+      "https://www.ocado.com/recipes/cod-with-lemon-butter-and-caper-sauce/3JhxIH4oldK986I2sawNOK"
+    ]
+  },
+  "nutrition_evidence": "docs/nutrition/calculations/sitruuna-kapristurska.json",
+  "checks": {
+    "duplicates": {
+      "status": "pass",
+      "notes": "Misc varmisti nykyisen FI-identiteetin, yhden FI-esikatselureitin ja kolmen saman reseptin kieliluonnoksen poissulun julkisilta reiteiltä.",
+      "reference": "https://github.com/ozirix-dev/Reseptit/pull/1011#issuecomment-7178219932"
+    },
+    "ingredients": {
+      "status": "pass",
+      "notes": "OcadoLife tukee kahta turskafileetä, 40 g voita ja 35 g valutettuja kapriksia. 100 ml valmista kasvislientä korvaa lähteen valkoviinin, ja sovitus kerrotaan näkyvästi.",
+      "reference": "https://www.ocado.com/recipes/cod-with-lemon-butter-and-caper-sauce/3JhxIH4oldK986I2sawNOK"
+    },
+    "method": {
+      "status": "pass",
+      "notes": "Kevyt jauhottaminen, pannukypsennys, kapristen kuumentaminen ja liemen kokoonkeitto noin kolmessa minuutissa. Kastike jaetaan tasan kahdelle.",
+      "reference": "https://www.ocado.com/recipes/cod-with-lemon-butter-and-caper-sauce/3JhxIH4oldK986I2sawNOK"
+    },
+    "food_safety": {
+      "status": "pass",
+      "notes": "Kala, vehnä ja maito ilmoitetaan. Liemen pakkauksesta tarkistetaan mahdollinen selleri ja muut allergeenit. Raakaa kalaa koskettanut jauho hävitetään. Fileen paksuin kohta saavuttaa 63 °C, jääkaappi on 0–5 °C ja tähteet jäähdytetään kahden tunnin kuluessa. Tähteet kuumennetaan 74 °C:seen.",
+      "reference": "https://www.gov.uk/government/publications/how-to-chill-freeze-and-defrost-food-safely"
+    },
+    "servings_and_time": {
+      "status": "pass",
+      "notes": "Kaksi annosta ja 25 minuutin toimituksellinen arvio. Kalan kypsyys ratkaisee paistoajan ja kastike jaetaan tasan kahdelle.",
+      "reference": "https://www.ocado.com/recipes/cod-with-lemon-butter-and-caper-sauce/3JhxIH4oldK986I2sawNOK"
+    },
+    "nutrition": {
+      "status": "pass",
+      "notes": "Misc varmisti neljä null-ravintokenttää, näkyvän pidätyksen ja Recipe JSON-LD:n ilman ravintoarvoja. Fileiden syötävä massa, ruokaan jäänyt jauho ja paistorasva sekä kasvisliemen täsmätuote ja tarjoiltu kastikesaanto ovat vahvistamatta.",
+      "reference": "https://github.com/ozirix-dev/Reseptit/pull/1011#issuecomment-7207332481"
+    },
+    "glycemic": {
+      "status": "unavailable",
+      "notes": "Numeerinen GK pidätetään näkyvästi, sillä luotettavaa laskentasyötettä ei ole.",
+      "reference": "https://github.com/ozirix-dev/Reseptit/pull/1011#issuecomment-7207332481"
+    }
+  },
+  "food_safety_temperature_reference": "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures",
+  "image_receipt": {
+    "reviewer": "Misc",
+    "status": "pass",
+    "image_git_blob": "61a2c9816227ae5117430350f57a8111679617c0",
+    "image_sha256": "c5827fd4de9d353e95ef41495ab8490ed67acfe8a4c6ac4b2d31ffdf5860891a",
+    "alt": "Ruskistettu turskafilee sitruuna-voikastikkeessa kapristen kanssa"
+  },
+  "independent_receipt": {
+    "reference": "RH261-MISC-J05-KAPRITURSKA",
+    "codex_thread_id": "01a21b94-c104-7b21-8392-1900ed7c171c",
+    "message_id": "msg_0b8adaec934badca016b0c60a3097c87d2a164153db8c8e2cb",
+    "candidate_tree": "a5a437b660939026f0ddd0b4e6e81799509d59ec",
+    "base": "a066017791f22984dcd3a3d2ee7de1dad0059fb7",
+    "fi_blob": "494f46275df18d9e643a20e3a2b9d68c50b91494",
+    "fi_sha256": "76e4d26262a8e3bab7c85c2e7fd4f6e7125ae315d3724161d5be5758bbb78c2b",
+    "preview_page_sha256": "021f6bf0412edbe418c65c2dcc794cc5989d289cac2b73a02caa0850e4aae2e0",
+    "verification_sha256": "ba009f5827d41a42955618dc52a647c7ba4ec10b6118058efa96020c5b13697c"
+  },
+  "owner_receipt": {
+    "owner": "Chat 2",
+    "reference": "https://chatgpt.com/g/g-p-6ad73c78d0248191b460c5be315478a6-reseptit/c/6b0baaaa-fab4-83eb-a368-9c703fa47232#22799946-813f-43e1-b9ce-cb2caf6d8994",
+    "receipt_id": "C2-J05-KAPRITURSKA-494F4627",
+    "candidate_tree": "a5a437b660939026f0ddd0b4e6e81799509d59ec",
+    "scope": "FI-only. Four null nutrient fields, visible nutrition/GK withholding and EN/SV/TH Draft."
+  }
+}

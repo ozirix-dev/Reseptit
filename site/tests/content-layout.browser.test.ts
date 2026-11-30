@@ -360,6 +360,8 @@ createRoot(document.getElementById("fixture")).render(
               '})()');
             const sendsBeforeWithdrawal = sends.length;
             const deny = page.getByRole("button", { name: privacyCopy.fi.deny, exact: true });
+            // Keep the initiating tab active for Playwright's animation-frame stability checks.
+            await page.bringToFront();
             await deny.click();
             await page.getByRole("status").filter({ hasText: privacyCopy.fi.saveFailed }).waitFor();
             assert.equal(await deny.getAttribute("aria-pressed"), "true");

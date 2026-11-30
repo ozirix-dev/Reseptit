@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "recipe_id": "kalasormet-ja-hernemuusi",
+  "source_path": "reseptit/paaruoat/kalasormet-ja-hernemuusi.md",
+  "source_sha256": "c87a59a1ad719d7284c08070e85a8405a39533bbe587b22862c7a056e568e8a0",
+  "decision": "approved",
+  "reviewed_by": "Misc",
+  "reviewed_at": "2026-11-29",
+  "origin": {
+    "kind": "adaptation",
+    "sources": [
+      "https://www.bbcgoodfood.com/recipes/fish-fingers-mushy-peas"
+    ]
+  },
+  "nutrition_evidence": "docs/nutrition/calculations/kalasormet-ja-hernemuusi.json",
+  "checks": {
+    "duplicates": {
+      "status": "pass",
+      "notes": "Katselmoitu FI-ehdokas säilyttää mainissa olleen reseptin identiteetin, kolme samaan lähteeseen sidottua Draftia ja yhden FI-reitin. Riippumaton reittitarkistus varmisti, että käännösreitit puuttuvat.",
+      "reference": "https://github.com/ozirix-dev/Reseptit/pull/1011#issuecomment-7178219932"
+    },
+    "ingredients": {
+      "status": "pass",
+      "notes": "Good Foodin lähteen 600 g kalaa, jauho-, muna- ja muruleivitys sekä herneet. Perunalisuke on valinnainen vertailulähteessä ja tämän reseptin ulkopuolella.",
+      "reference": "https://www.bbcgoodfood.com/recipes/fish-fingers-mushy-peas"
+    },
+    "method": {
+      "status": "pass",
+      "notes": "Misc varmisti 12 noin 3 cm:n palaa, 15 min kylmälevon, noin 8 min pannulla ja kolmen kalasormen annosjaon.",
+      "reference": "https://www.bbcgoodfood.com/recipes/fish-fingers-mushy-peas"
+    },
+    "food_safety": {
+      "status": "pass",
+      "notes": "Kala, vehnä, muna ja maito ilmoitettu. Tarkista leivänmurujen pakkauksesta muut allergeenit. Raakaa kalaa tai munaa koskettanut leivitysjäämä hävitetään. Kypsennys vähintään 63 °C ja uudelleenlämmitys 74 °C. Kylmäsäilytys 0–5 °C ja kahden tunnin jäähdytysraja perustuvat FSA:n ohjeeseen.",
+      "reference": "https://www.gov.uk/government/publications/how-to-chill-freeze-and-defrost-food-safely"
+    },
+    "servings_and_time": {
+      "status": "pass",
+      "notes": "Neljä annosta, 12 kalasormea ja kolme kappaletta annosta kohti. 45 min on toimituksellinen arvio. Lähteen valmistelu, kypsennys ja kylmälepo ovat yhteensä noin 40 min, ja arvio sisältää lisäajan.",
+      "reference": "https://www.bbcgoodfood.com/recipes/fish-fingers-mushy-peas"
+    },
+    "nutrition": {
+      "status": "pass",
+      "notes": "Misc varmisti näkyvän pidätyksen, neljä null-kenttää ja Recipe JSON-LD:n ilman ravintoarvoja. Täsmätuote, syöty leivitys ja ruokaan jäänyt paistoöljy ovat avoimia.",
+      "reference": "https://github.com/ozirix-dev/Reseptit/pull/1011#issuecomment-7207332481"
+    },
+    "glycemic": {
+      "status": "unavailable",
+      "notes": "Numeerinen GK on pidätetty ja tila näkyy lukijalle. Luotettavaa syöte- ja laskentapäätöstä ei ole.",
+      "reference": "https://github.com/ozirix-dev/Reseptit/pull/1011#issuecomment-7207332481"
+    }
+  },
+  "food_safety_temperature_reference": "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures",
+  "image_receipt": {
+    "reviewer": "Misc",
+    "status": "pass",
+    "image_git_blob": "5210aace9218e737af9706ecbeba443733f1a689",
+    "image_sha256": "90650d371978015a8197dbf1ad9c90ae39d7603706c9627ef59d1c3cec16bae8",
+    "alt": "Rapeita kalasormia, vihreää hernemuusia ja sitruunalohko"
+  },
+  "independent_receipt": {
+    "reference": "RH261-MISC-J05-KALASORMET",
+    "codex_thread_id": "01a21b94-c104-7b21-8392-1900ed7c171c",
+    "message_id": "msg_0b8adaec934badca016b0c5ec2735c87d2926a21227b4e5202",
+    "candidate_tree": "a5a437b660939026f0ddd0b4e6e81799509d59ec",
+    "base": "a066017791f22984dcd3a3d2ee7de1dad0059fb7",
+    "fi_blob": "cf5d4272a89f8e60d094a18e5ed3382786414de0",
+    "fi_sha256": "c87a59a1ad719d7284c08070e85a8405a39533bbe587b22862c7a056e568e8a0",
+    "preview_page_sha256": "06df763ae7acfdad92de5fb561ea32dc0095545e717d67927f7629f16e7ac251",
+    "verification_sha256": "ba009f5827d41a42955618dc52a647c7ba4ec10b6118058efa96020c5b13697c"
+  },
+  "owner_receipt": {
+    "owner": "Chat 2",
+    "reference": "https://chatgpt.com/g/g-p-6ad73c78d0248191b460c5be315478a6-reseptit/c/6b0baaaa-fab4-83eb-a368-9c703fa47232#f36a1145-1f6e-4421-922a-f20003f62b2a",
+    "receipt_id": "C2-J05-KALASORMET-CF5D4272",
+    "candidate_tree": "a5a437b660939026f0ddd0b4e6e81799509d59ec",
+    "scope": "FI-only. Four null nutrient fields, visible nutrition/GK withholding and EN/SV/TH Draft."
+  }
+}

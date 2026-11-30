@@ -4,7 +4,7 @@ recipe_id: savupororullat-kantarelleilla
 url_slug: savupororullat-kantarelleilla
 category: alkuruoka
 language: en
-status: draft
+status: published
 servings: 8
 time_total_min: 30
 difficulty: medium
@@ -42,22 +42,23 @@ ingredients:
 
 # Smoked reindeer rolls with chanterelles
 
-Draft English adaptation for editorial review, not a tested Recipavo recipe.
+A Finnish starter of cooked smoked reindeer slices rolled around a chanterelle and cream cheese filling. Recipavo adapted the amounts and timings by comparing published recipes and has not tested this version in its own kitchen.
 
 ## Instructions
 
 1. Clean and chop positively identified chanterelles. Finely chop the onion.
-2. Cook the mushrooms until their moisture evaporates. Add the butter and onion; continue frying until the onion softens. Cool completely.
-3. Combine the cooled mushroom mixture with the cream cheese, chives and black pepper.
+2. Cook the chanterelles in a frying pan until their liquid has evaporated. Add the butter and onion; continue frying until the onion softens. Cool completely.
+3. Combine the cooled mushroom mixture with the cream cheese, chives and black pepper to make a firm filling.
 4. Spread a small amount on ready-to-eat cooked smoked reindeer slices, roll up and refrigerate until serving.
 
-## Safety notes
+## Storage and safety
 
-Use fully cooked ready-to-eat smoked reindeer. Identify and cook all mushrooms properly; keep the finished rolls cold. Check the product packaging for allergens.
+Use cooked, ready-to-eat smoked reindeer and follow the storage instructions on the package. Use only positively identified chanterelles and cook them before serving. Cool the cooked mushroom mixture completely and refrigerate the assembled rolls until serving.
 
-## Editorial notes
+**Allergens:** Contains milk (butter and cream cheese). Check the product labels for other allergens.
 
-- English translation only; the Finnish original remains the source of truth.
-- Not ready for publication: ingredient quantities, preparation evidence, food safety and translation parity require independent review.
+## Notes
+
+- **Sources and preparation evidence:** This adaptation was compared with a dated source review and tested published recipes. Recipavo did not measure the proportions in its own kitchen.
 - Numeric nutrition values and glycemic load have not been established.
-- The 720 × 720 WebP image is versioned in Git and checksum-pinned in the image manifest. It is an AI illustration, not a photograph of a prepared dish. This translation is still a draft and lacks its final semantic publication approval.
+- The 720 × 720 WebP image is versioned in Git and checksum-pinned in the image manifest. It is an AI illustration, not a photograph of a prepared dish.
