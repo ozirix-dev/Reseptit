@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "recipe_id": "alkoholiton-tiramisu",
+  "source_path": "reseptit/jalkiruoat/alkoholiton-tiramisu.md",
+  "source_sha256": "b43a1a1fc5e2f02c450b28092e7dc47da9d0306a62b9d072d603924cbcf021e6",
+  "decision": "approved",
+  "reviewed_by": "Misc",
+  "reviewed_at": "2026-11-29",
+  "origin": {
+    "kind": "adaptation",
+    "sources": [
+      "https://buttercut.org/tiramisu",
+      "https://www.insidetherustickitchen.com/eggless-tiramisu/"
+    ]
+  },
+  "nutrition_evidence": "docs/nutrition/calculations/alkoholiton-tiramisu.json",
+  "checks": {
+    "duplicates": {
+      "status": "pass",
+      "notes": "Misc varmisti yhden FI-identiteetin, kolme siihen sidottua kieliluonnosta ja yhden FI-reitin aiemman lähdevertailun ja paikallisen koonnin perusteella.",
+      "reference": "https://github.com/ozirix-dev/ReportHub/blob/342ab867974fe373dffcb654ab23a878477fb22c/reports/active/2026-11-29-recipavo-tuotannon-reseptimaara.md#L520"
+    },
+    "ingredients": {
+      "status": "pass",
+      "notes": "Miscin katselmus: 21 savoiardia ja 25 × 18 cm:n vuoka, mascarpone-kermatäyte ja nimenomaan alkoholiton vanilja-aromi.",
+      "reference": "https://github.com/ozirix-dev/ReportHub/blob/342ab867974fe373dffcb654ab23a878477fb22c/reports/active/2026-11-29-recipavo-tuotannon-reseptimaara.md#L520"
+    },
+    "method": {
+      "status": "pass",
+      "notes": "Miscin katselmus: Matalassa astiassa nopeasti kahviin kastetut keksit, kaksi kerrosta ja vähintään neljä tuntia kylmässä.",
+      "reference": "https://github.com/ozirix-dev/ReportHub/blob/342ab867974fe373dffcb654ab23a878477fb22c/reports/active/2026-11-29-recipavo-tuotannon-reseptimaara.md#L520"
+    },
+    "food_safety": {
+      "status": "pass",
+      "notes": "Miscin katselmus: Täytteessä ei ole raakaa munaa. Maito, keksien tyypillinen muna ja vehnä sekä pakkaustarkistus. 0–5 °C ja käyttö enintään kahdessa vuorokaudessa.",
+      "reference": "https://github.com/ozirix-dev/ReportHub/blob/342ab867974fe373dffcb654ab23a878477fb22c/reports/active/2026-11-29-recipavo-tuotannon-reseptimaara.md#L520"
+    },
+    "servings_and_time": {
+      "status": "pass",
+      "notes": "Miscin katselmus: Kuusi annosta ja 255 min. 15 minuutin toimituksellinen valmisteluarvio ja vähintään neljä tuntia kylmäsäilytystä.",
+      "reference": "https://github.com/ozirix-dev/ReportHub/blob/342ab867974fe373dffcb654ab23a878477fb22c/reports/active/2026-11-29-recipavo-tuotannon-reseptimaara.md#L520"
+    },
+    "nutrition": {
+      "status": "pass",
+      "notes": "Misc hyväksyi näkyvän pidätyksen. Neljä ravintokenttää ovat null ja Recipe JSON-LD ei sisällä ravintoarvoja. 21 savoiardin tarkka tuote ja massa sekä kekseihin siirtyvän kahvin määrä ja alkoholittoman aromin täsmätuote puuttuvat.",
+      "reference": "https://github.com/ozirix-dev/ReportHub/blob/342ab867974fe373dffcb654ab23a878477fb22c/reports/active/2026-11-29-recipavo-tuotannon-reseptimaara.md#L520"
+    },
+    "glycemic": {
+      "status": "unavailable",
+      "notes": "GK-arvo on pidätetty. J03:n alkuperäinen NO_RELIABLE_GK-ehdokas säilyy. Näkyvä huomautus ja paikallisen reitin tarkistus kattavat nykyisen FI-version.",
+      "reference": "https://github.com/ozirix-dev/Reseptit/pull/1010#issuecomment-7174731057"
+    }
+  },
+  "image_receipt": {
+    "reviewer": "Misc",
+    "status": "pass",
+    "image_git_blob": "e7a26edd14257cbfc44a1239d22b32e2b9e09126",
+    "image_sha256": "7355e335beb5a5f0840075fc4ea6bf88ad5156f9cd3390beda30a0a9ff6f4f2a",
+    "alt": "Alkoholiton tiramisu, tekoälykuvitus"
+  },
+  "independent_receipt": {
+    "reference": "RH261-MISC-J03-FI-3",
+    "codex_thread_id": "01a21b94-c104-7b21-8392-1900ed7c171c",
+    "permanent_reference": "https://github.com/ozirix-dev/ReportHub/blob/342ab867974fe373dffcb654ab23a878477fb22c/reports/active/2026-11-29-recipavo-tuotannon-reseptimaara.md#L520",
+    "candidate_tree": "966b7acd8d683dcf87d27f5f10d894778d12555b",
+    "base": "a066017791f22984dcd3a3d2ee7de1dad0059fb7",
+    "fi_blob": "80913052f95162f7c1bfc98b6ddea0728f9dd27f",
+    "fi_sha256": "b43a1a1fc5e2f02c450b28092e7dc47da9d0306a62b9d072d603924cbcf021e6",
+    "preview_page_sha256": "fef6652fd511f0ae03a08f8b3abac16b881e2be65a2954fe29a4975bcf5bc88e"
+  },
+  "owner_receipt": {
+    "owner": "Chat 2",
+    "reference": "https://chatgpt.com/g/g-p-6ad73c78d0248191b460c5be315478a6-reseptit/c/6b0baaaa-fab4-83eb-a368-9c703fa47232#a2df16fc-4785-44a0-a1a2-a6a0ec67ad24",
+    "receipt_id": "C2-J03-FI-ONLY-966B7ACD",
+    "candidate_tree": "966b7acd8d683dcf87d27f5f10d894778d12555b",
+    "scope": "FI-only. Four null values and EN/SV/TH Drafts."
+  }
+}

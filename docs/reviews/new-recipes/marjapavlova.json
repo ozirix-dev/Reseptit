@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "recipe_id": "marjapavlova",
+  "source_path": "reseptit/jalkiruoat/marjapavlova.md",
+  "source_sha256": "844df9b2137e24b37a240d41756d9d428c38589d5dfa5fdd09eff4969584f0b7",
+  "decision": "approved",
+  "reviewed_by": "Misc",
+  "reviewed_at": "2026-11-29",
+  "origin": {
+    "kind": "adaptation",
+    "sources": [
+      "https://www.bbcgoodfood.com/recipes/pavlova",
+      "https://www.munax.fi/proegg/reseptipankki/keskikesan-hedelmapavlova/",
+      "https://www.munax.fi/tuotteet/muut-tuotteet/laitilan-kanatarha-valkuainen/"
+    ]
+  },
+  "nutrition_evidence": "docs/nutrition/calculations/marjapavlova.json",
+  "checks": {
+    "duplicates": {
+      "status": "pass",
+      "notes": "Misc varmisti yhden FI-identiteetin, kolme siihen sidottua kieliluonnosta ja yhden FI-reitin aiemman lähdevertailun ja paikallisen koonnin perusteella.",
+      "reference": "https://github.com/ozirix-dev/ReportHub/blob/342ab867974fe373dffcb654ab23a878477fb22c/reports/active/2026-11-29-recipavo-tuotannon-reseptimaara.md#L520"
+    },
+    "ingredients": {
+      "status": "pass",
+      "notes": "Miscin katselmus: Marenkiin sopiva pastöroitu valkuainen, 133 ml on noin neljän valkuaisen tilavuus vertailupakkauksessa. Täsmätuotetta ja massaa ei hyväksytty laskentaan.",
+      "reference": "https://github.com/ozirix-dev/ReportHub/blob/342ab867974fe373dffcb654ab23a878477fb22c/reports/active/2026-11-29-recipavo-tuotannon-reseptimaara.md#L520"
+    },
+    "method": {
+      "status": "pass",
+      "notes": "Miscin katselmus: 120 °C, noin tunti paistoa ja täydellinen jäähtyminen suljetussa uunissa. Täyttö juuri ennen tarjoilua.",
+      "reference": "https://github.com/ozirix-dev/ReportHub/blob/342ab867974fe373dffcb654ab23a878477fb22c/reports/active/2026-11-29-recipavo-tuotannon-reseptimaara.md#L520"
+    },
+    "food_safety": {
+      "status": "pass",
+      "notes": "Miscin katselmus: Pastöroitu valkuainen, maito ja muna ilmoitettu, kuivunut ja kiinteä kuori, ei juoksevaa sisusta. Täytetty pavlova kylmässä ja samana päivänä.",
+      "reference": "https://github.com/ozirix-dev/ReportHub/blob/342ab867974fe373dffcb654ab23a878477fb22c/reports/active/2026-11-29-recipavo-tuotannon-reseptimaara.md#L520"
+    },
+    "servings_and_time": {
+      "status": "pass",
+      "notes": "Miscin katselmus: Kuusi annosta ja 180 min toimituksellinen arvio. Pohjan täydellinen jäähtyminen voi pidentää aikaa ja ratkaisee täyttämisen.",
+      "reference": "https://github.com/ozirix-dev/ReportHub/blob/342ab867974fe373dffcb654ab23a878477fb22c/reports/active/2026-11-29-recipavo-tuotannon-reseptimaara.md#L520"
+    },
+    "nutrition": {
+      "status": "pass",
+      "notes": "Misc hyväksyi näkyvän pidätyksen. Neljä ravintokenttää ovat null ja Recipe JSON-LD ei sisällä ravintoarvoja. 133 ml:n pastöroidun valkuaisen tarkka tuote ja massa, crème fraîchen rasvapitoisuus sekä marjoihin lisättävän tomusokerin ruokalusikallinen grammoina puuttuvat.",
+      "reference": "https://github.com/ozirix-dev/ReportHub/blob/342ab867974fe373dffcb654ab23a878477fb22c/reports/active/2026-11-29-recipavo-tuotannon-reseptimaara.md#L520"
+    },
+    "glycemic": {
+      "status": "unavailable",
+      "notes": "GK-arvo on pidätetty. J03:n alkuperäinen NO_RELIABLE_GK-ehdokas säilyy. Näkyvä huomautus ja paikallisen reitin tarkistus kattavat nykyisen FI-version.",
+      "reference": "https://github.com/ozirix-dev/Reseptit/pull/1010#issuecomment-7174731057"
+    }
+  },
+  "image_receipt": {
+    "reviewer": "Misc",
+    "status": "pass",
+    "image_git_blob": "96a6f189d63ce96b2f64114b2e024dba767360a8",
+    "image_sha256": "3d24ccbdfc1ecc497cddea8745c61a4509e59721b73997239c7f2625f01d6933",
+    "alt": "Marjapavlova, tekoälykuvitus"
+  },
+  "independent_receipt": {
+    "reference": "RH261-MISC-J03-FI-3 + RH261-MISC-J03-FI-TIME-DELTA",
+    "codex_thread_id": "01a21b94-c104-7b21-8392-1900ed7c171c",
+    "permanent_reference": "https://github.com/ozirix-dev/ReportHub/blob/342ab867974fe373dffcb654ab23a878477fb22c/reports/active/2026-11-29-recipavo-tuotannon-reseptimaara.md#L520",
+    "candidate_tree": "966b7acd8d683dcf87d27f5f10d894778d12555b",
+    "base": "a066017791f22984dcd3a3d2ee7de1dad0059fb7",
+    "fi_blob": "4f88e451f3d4fbf45d85fdcb43d78b5094b7a11b",
+    "fi_sha256": "844df9b2137e24b37a240d41756d9d428c38589d5dfa5fdd09eff4969584f0b7",
+    "preview_page_sha256": "5a0aa45618379196bae533b96345f75696338808a6a10a19c66dbbba045b0151"
+  },
+  "owner_receipt": {
+    "owner": "Chat 2",
+    "reference": "https://chatgpt.com/g/g-p-6ad73c78d0248191b460c5be315478a6-reseptit/c/6b0baaaa-fab4-83eb-a368-9c703fa47232#a2df16fc-4785-44a0-a1a2-a6a0ec67ad24",
+    "receipt_id": "C2-J03-FI-ONLY-966B7ACD",
+    "candidate_tree": "966b7acd8d683dcf87d27f5f10d894778d12555b",
+    "scope": "FI-only. Four null values and EN/SV/TH Drafts."
+  }
+}

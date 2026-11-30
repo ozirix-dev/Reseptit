@@ -1,0 +1,56 @@
+{
+  "recipeId": "alkoholiton-tiramisu",
+  "sourceHash": "5be5f50f631adc0becc155e09fb276585b4decca35a2246b636f27777bd172bf",
+  "calculatedAt": "2026-11-29",
+  "servings": 6,
+  "scope": "Paikallinen FI-esikatselu, ravintoarvot pidätetty.",
+  "reviewerStatus": "AUTOMATED ONLY",
+  "carbohydrateOutput": "AVAILABLE_EXCLUDING_FIBRE",
+  "ingredients": [
+    {
+      "item": "kuohukermaa",
+      "amount": 225,
+      "unit": "g",
+      "excludedReason": "Koko reseptin numeerinen laskenta on pidätetty."
+    },
+    {
+      "item": "mascarponejuustoa",
+      "amount": 150,
+      "unit": "g",
+      "excludedReason": "Koko reseptin numeerinen laskenta on pidätetty."
+    },
+    {
+      "item": "sokeria",
+      "amount": 47,
+      "unit": "g",
+      "excludedReason": "Koko reseptin numeerinen laskenta on pidätetty."
+    },
+    {
+      "item": "alkoholitonta vanilja-aromia",
+      "amount": 2,
+      "unit": "g",
+      "excludedReason": "Koko reseptin numeerinen laskenta on pidätetty."
+    },
+    {
+      "item": "vahvaa, jäähdytettyä kahvia",
+      "amount": 240,
+      "unit": "ml",
+      "excludedReason": "Koko reseptin numeerinen laskenta on pidätetty."
+    },
+    {
+      "item": "savoiardikeksejä",
+      "amount": 21,
+      "unit": "kpl",
+      "excludedReason": "Koko reseptin numeerinen laskenta on pidätetty."
+    },
+    {
+      "item": "sokeroimatonta kaakaojauhetta",
+      "amount": 5,
+      "unit": "g",
+      "excludedReason": "Koko reseptin numeerinen laskenta on pidätetty."
+    }
+  ],
+  "publicationStatus": "WITHHELD_SOURCE_INCOMPLETE",
+  "withholdingReason": "21 savoiardin tarkka tuote ja massa sekä kekseihin siirtyvän kahvin määrä ja alkoholittoman aromin täsmätuote puuttuvat.",
+  "batchId": "batch-33319"
+}
