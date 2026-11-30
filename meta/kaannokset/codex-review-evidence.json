@@ -16395,5 +16395,29 @@
     "reference": "https://github.com/ozirix-dev/ReportHub/blob/3ea8281e850f088fda9a62b54d604cf1d0cfa059/reports/active/2026-11-29-recipavo-tuotannon-reseptimaara.md#kolmannen-kielier%C3%A4n-lukukatselmus-ja-reseptijonon-uudet-p%C3%A4%C3%A4t%C3%B6kset",
     "outcome": "pass",
     "findings": []
+  },
+  "savupororullat-kantarelleilla:en": {
+    "source_hash": "bc4e9fc62e76ad7159503f3c370015c2300be3c0c83d26c2119fc5b100e1f61a",
+    "translation_hash": "d4c72b956b9e33497b016923af032ca652f5dfe933775e94f865ade660c006a9",
+    "reviewed_at": "2026-11-29",
+    "reference": "https://github.com/ozirix-dev/ReportHub/pull/261#issuecomment-7258438872",
+    "outcome": "pass",
+    "findings": []
+  },
+  "savupororullat-kantarelleilla:sv": {
+    "source_hash": "bc4e9fc62e76ad7159503f3c370015c2300be3c0c83d26c2119fc5b100e1f61a",
+    "translation_hash": "62b8e4ad2a28f4c393409dd52f2ebf09ba6ca2ea7597d3dacc237c06419ac3ff",
+    "reviewed_at": "2026-11-29",
+    "reference": "https://github.com/ozirix-dev/ReportHub/pull/261#issuecomment-7258438872",
+    "outcome": "pass",
+    "findings": []
+  },
+  "savupororullat-kantarelleilla:th": {
+    "source_hash": "bc4e9fc62e76ad7159503f3c370015c2300be3c0c83d26c2119fc5b100e1f61a",
+    "translation_hash": "8c4f67fde74af57eb8056fc36e86c3d2029952e98308fb5e547fa6c3cc83ca45",
+    "reviewed_at": "2026-11-29",
+    "reference": "https://github.com/ozirix-dev/ReportHub/pull/261#issuecomment-7258438872",
+    "outcome": "pass",
+    "findings": []
   }
 }

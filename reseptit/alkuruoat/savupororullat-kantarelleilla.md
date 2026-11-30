@@ -66,8 +66,8 @@ Savupororullat kantarellitäytteellä on suomalainen alkuruoka. Määrät ja aja
 
 ## Muistiinpanot
 
-- **Tila:** Suomenkielinen resepti julkaistu. Englannin-, ruotsin- ja thaikieliset versiot ovat luonnoksia.
 - **Lähde- ja valmistusnäyttö:** Toimituksellinen sovitus on verrattu päivättyyn lähdekatselmointiin ja testattuihin ulkoisiin valmistusohjeisiin. Mittasuhteet eivät ole Recipavon itse keittiössä mitattuja.
-- **Ruokaturva:** Savuporon tulee olla syöntivalmista kypsää tuotetta; sieniä ei tarjota raakoina. Kylmäsäilytys ja tuotepakkausten allergeenit tarkistettava.
+- **Ruokaturva:** Savuporon tulee olla syöntivalmista kypsää tuotetta. Noudata savuporon pakkauksen säilytysohjetta. Käytä vain varmasti tunnistettuja kantarelleja, kypsennä ne ja jäähdytä sieniseos kokonaan. Säilytä valmiit rullat jääkaapissa tarjoiluun asti.
+- **Allergeenit:** Sisältää maitoa (voi ja tuorejuusto). Tarkista muiden allergeenien tiedot tuotepakkauksista.
 - **Ravintoarvot:** Ei laskettu; numeerisia makroja ei julkaista. GK: ei määritetty.
-- **Kuva ja käännökset:** 720 × 720 WebP on tekoälyn luoma havainnekuva, ei valmistetun annoksen valokuva. Kuva on Git-versionhallinnassa ja SHA-256 kirjattu kuvamanifestiin. EN/SV/TH ovat luonnoksia; virallinen kielikohtainen julkaisuhyväksyntä puuttuu.
+- **Kuva:** 720 × 720 WebP on tekoälyn luoma havainnekuva, ei valmistetun annoksen valokuva. Kuva on Git-versionhallinnassa ja SHA-256 kirjattu kuvamanifestiin.

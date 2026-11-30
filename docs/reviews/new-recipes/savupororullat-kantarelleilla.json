@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "savupororullat-kantarelleilla",
   "source_path": "reseptit/alkuruoat/savupororullat-kantarelleilla.md",
-  "source_sha256": "c4ecbe38cbff40b676c0cd2cd17b46b71d577c1c5b78d6310069f4a38e39c4cf",
+  "source_sha256": "fcc993994652dd27f1fc7364cb8cecbebd4f0a97abe57a5f61a583f7d6e7982e",
   "decision": "approved",
   "reviewed_by": "ChatGPT Chat 4 – lähteistetty kirjallinen toimituksellinen katselmointi",
   "reviewed_at": "2026-11-21",
@@ -51,6 +51,13 @@
     "image_sha256": "3bf0873d49b3e27a0459ab15308541330257cb29ea353d5bf8292542e910e3f0",
     "image_review": "SHA-256-varmennettu 720 × 720 tekoälyhavainnekuva; ei valmistetun annoksen valokuva.",
     "physical_cook_test": false,
-    "translation_status": "EN/SV/TH remain draft; no publication claim for those languages."
+    "translation_status": "At the time of the original FI source review, EN/SV/TH were drafts and that review made no publication claim for those languages."
+  },
+  "source_revision_reconciliation": {
+    "previous_reviewed_source_sha256": "c4ecbe38cbff40b676c0cd2cd17b46b71d577c1c5b78d6310069f4a38e39c4cf",
+    "current_reviewed_source_sha256": "fcc993994652dd27f1fc7364cb8cecbebd4f0a97abe57a5f61a583f7d6e7982e",
+    "delta": "Näkyvä maitoallergeeni, muun allergeenitiedon ja savuporon säilytyksen pakkausraja sekä vanhentuneiden julkaisutilalauseiden poisto. Alkuperäisen lähdekatselmuksen rajaus, valmistus, kuva ja ravinto/GK-pidätys säilyvät.",
+    "independent_delta_review": "Misc RH261-MISC-SAVUPORORULLAT-V2, FI ja EN/SV/TH PASS",
+    "reference": "https://github.com/ozirix-dev/ReportHub/pull/261#issuecomment-7258438872"
   }
 }

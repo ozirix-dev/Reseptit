@@ -1,0 +1,68 @@
+{
+  "recipeId": "kalasormet-ja-hernemuusi",
+  "sourceHash": "f565143d21eb307b78d1671d9d87f1658fb26d58de877151538362e90aa10089",
+  "calculatedAt": "2026-11-29",
+  "servings": 4,
+  "scope": "Paikallinen FI-esikatselu, kaikki ravintokentät pidätetty.",
+  "reviewerStatus": "AUTOMATED ONLY",
+  "carbohydrateOutput": "AVAILABLE_EXCLUDING_FIBRE",
+  "ingredients": [
+    {
+      "item": "ruodotonta nahatonta seitifileetä",
+      "amount": 600,
+      "unit": "g",
+      "excludedReason": "Reseptin numeerinen ravintolaskenta on pidätetty."
+    },
+    {
+      "item": "vehnäjauhoja",
+      "amount": 50,
+      "unit": "g",
+      "excludedReason": "Reseptin numeerinen ravintolaskenta on pidätetty."
+    },
+    {
+      "item": "isoa kananmunaa",
+      "amount": 1,
+      "unit": "kpl",
+      "excludedReason": "Reseptin numeerinen ravintolaskenta on pidätetty."
+    },
+    {
+      "item": "hienoja tuoreita leivänmuruja",
+      "amount": 200,
+      "unit": "g",
+      "excludedReason": "Reseptin numeerinen ravintolaskenta on pidätetty."
+    },
+    {
+      "item": "rypsiöljyä",
+      "amount": 2,
+      "unit": "rkl",
+      "excludedReason": "Reseptin numeerinen ravintolaskenta on pidätetty."
+    },
+    {
+      "item": "pakasteherneitä",
+      "amount": 400,
+      "unit": "g",
+      "excludedReason": "Reseptin numeerinen ravintolaskenta on pidätetty."
+    },
+    {
+      "item": "voita",
+      "amount": 15,
+      "unit": "g",
+      "excludedReason": "Reseptin numeerinen ravintolaskenta on pidätetty."
+    },
+    {
+      "item": "sitruunaa",
+      "amount": 1,
+      "unit": "kpl",
+      "excludedReason": "Reseptin numeerinen ravintolaskenta on pidätetty."
+    },
+    {
+      "item": "tuoretta minttua",
+      "amount": 5,
+      "unit": "g",
+      "excludedReason": "Reseptin numeerinen ravintolaskenta on pidätetty."
+    }
+  ],
+  "publicationStatus": "WITHHELD_SOURCE_INCOMPLETE",
+  "withholdingReason": "Leivänmurujen täsmätuote, syöty jauho-, muna- ja muruleivitys sekä pannulta ruokaan jäänyt öljy ovat vahvistamatta.",
+  "batchId": "batch-33320"
+}
