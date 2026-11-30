@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "suppilovahverokeitto",
   "source_path": "reseptit/paaruoat/suppilovahverokeitto.md",
-  "source_sha256": "1c5eacafdd87050834afa42f9f2faf616fcc17bf9a58fd76d93908ea4510c534",
+  "source_sha256": "96fba141cc42a021ad9e8a7ad4fa0a37833ea52c414d1060234b55c4216fe7cd",
   "decision": "approved",
   "reviewed_by": "Chat 3 – käyttäjän 23.11.2026 antaman poikkeuksellisen autonomisen FI-julkaisutoimeksiannon nykyversion lähde-/turvallisuuskatselmointi; aiempi riippumaton Chat-1-katselmointi #854",
   "reviewed_at": "2026-11-23",
@@ -77,5 +77,15 @@
       "glycemic": "unavailable",
       "image": "approved SHA-locked AI illustration PR #852, not a mushroom species identification image"
     }
+  },
+  "source_revision_reconciliation": {
+    "previous_reviewed_source_sha256": "1c5eacafdd87050834afa42f9f2faf616fcc17bf9a58fd76d93908ea4510c534",
+    "current_reviewed_source_sha256": "96fba141cc42a021ad9e8a7ad4fa0a37833ea52c414d1060234b55c4216fe7cd",
+    "delta": "Lisätty yksi ehdollinen kasvisliemen ainesosa- ja allergeenitarkistus, jossa selleri mainitaan. Kasvisliemen 800 g määrä, sieniturvallisuus, maito- ja vehnämerkintä, FI:n tila ja kolme luonnoskieltä säilyvät. Kasvisliemen pakkausnäyttö sekä ravintoarvot ja GK jäävät HOLDiin.",
+    "independent_delta_review": "Misc RH261-MISC-SILAKKA-KEITTO-DELTA, 29.11.2026, FI-allergeenideltan PASS",
+    "reference": "https://github.com/ozirix-dev/ReportHub/pull/261#issuecomment-7259131588",
+    "owner_scope_reference": "https://github.com/ozirix-dev/ReportHub/pull/261#issuecomment-7258449377",
+    "owner_decision_reference": "https://chatgpt.com/g/g-p-6ad73c78d0248191b460c5be315478a6-reseptit/c/6b0c2ff9-0bbc-83ed-83b0-ed183ac256c3#fbc532a3-8cac-4405-9459-31acca715bdc",
+    "owner_decision_scope": "Rajattu Draft-valmistelu. FI pysyy julkaistuna, kolme käännöstä luonnoksina. Pakkausnäyttö sekä ravinto/GK jäävät HOLDiin."
   }
 }
