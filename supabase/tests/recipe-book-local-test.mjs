@@ -72,6 +72,8 @@ assert.ok(!cursor1.items.some(item => item.id === addedBetweenPages.id));
 await rpc("write", write("delete", addedBetweenPages.id, 1, null), a);
 await rpc("cursor_page", { kind: "recipes", after_cursor: { at: "bad", id: "bad" } }, a, 400);
 await rpc("cursor_page", { kind: "recipes", after_cursor: { ...cursor0.nextCursor, extra: true } }, a, 400);
+await rpc("cursor_page", { kind: "proposals", after_cursor: cursor0.nextCursor }, a, 400);
+assert.equal(cursor0.nextCursor.kind, "recipes");
 await rpc("cursor_page", { kind: "editorial", after_cursor: null }, a, [401,403,404]);
 assert.deepEqual((await rpc("cursor_page", { kind: "recipes", after_cursor: null }, b)).result.items, []);
 
@@ -156,6 +158,7 @@ const proposalsCursor1 = (await rpc("cursor_page", {
   kind: "proposals", after_cursor: proposalsCursor0.nextCursor
 }, a)).result;
 assert.equal(proposalsCursor0.items.length, 100);
+assert.equal(proposalsCursor0.nextCursor.kind, "proposals");
 assert.equal(proposalsCursor1.items.length, 2);
 assert.equal(new Set([...proposalsCursor0.items, ...proposalsCursor1.items].map(item => item.id)).size, 102);
 const editorialCursor0 = (await rpc("cursor_page", { kind: "editorial", after_cursor: null }, b)).result;
@@ -163,6 +166,8 @@ const editorialCursor1 = (await rpc("cursor_page", {
   kind: "editorial", after_cursor: editorialCursor0.nextCursor
 }, b)).result;
 assert.equal(editorialCursor0.items.length, 100);
+assert.equal(editorialCursor0.nextCursor.kind, "editorial");
+await rpc("cursor_page", { kind: "recipes", after_cursor: editorialCursor0.nextCursor }, a, 400);
 assert.equal(editorialCursor1.items.length, 2);
 assert.equal(new Set([...editorialCursor0.items, ...editorialCursor1.items].map(item => item.id)).size, 102);
 assert.deepEqual((await rpc("cursor_page", { kind: "proposals", after_cursor: null }, b)).result.items, []);
