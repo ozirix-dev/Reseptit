@@ -1,8 +1,9 @@
 import { checkPublicRecipeSubmission, type SimilarityRecipe } from "../../src/content/recipe-similarity";
-import { siteContent } from "../../src/generated/content.generated";
 import type { RecipeContent } from "../../src/features/recipe-book/recipe-book-client";
 
 interface Environment {
+  CF_PAGES_COMMIT_SHA?: string;
+  ASSETS?: { fetch(request: Request): Promise<Response> };
   RECIPAVO_BOOK_ENABLED?: string;
   RECIPAVO_BOOK_ALLOWED_ORIGIN?: string;
   RECIPAVO_BOOK_SERVICE_KEY?: string;
@@ -12,6 +13,7 @@ interface Environment {
 interface Context { request: Request; env: Environment }
 interface Pending { id: string; snapshot: RecipeContent }
 interface CheckInput extends Pending { queueRevision: string; pending: Pending[] }
+interface Corpus { schemaVersion: 1; revision: string; recipes: SimilarityRecipe[] }
 
 const project = "https://yczkmjwbxmjzsjgevheh.supabase.co";
 const uuid = /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
@@ -27,8 +29,7 @@ function fromSnapshot({ id, snapshot }: Pending): SimilarityRecipe {
   };
 }
 
-export function classifyProposal(input: CheckInput) {
-  const published = siteContent.recipes;
+export function classifyProposal(input: CheckInput, published: readonly SimilarityRecipe[]) {
   const snapshot = fromSnapshot(input);
   const pending = input.pending.map(fromSnapshot);
   const locales = ["fi","en","sv","th"];
@@ -38,18 +39,14 @@ export function classifyProposal(input: CheckInput) {
       const prior = library.get(recipe.recipeId);
       if (!prior || recipe.locale === locale || (prior.locale !== locale && recipe.locale === "fi")) library.set(recipe.recipeId, recipe);
     }
-    return checkPublicRecipeSubmission(snapshot, [...library.values()].map(recipe => ({
-      recipeId: recipe.recipeId, title: recipe.title, locale: recipe.locale, servings: recipe.servings,
-      ingredients: recipe.kitchenIngredients ?? recipe.ingredients, instructions: recipe.instructionsText,
-      cookingMethods: recipe.cookingMethod, category: recipe.category, sourcePath: recipe.routePath,
-    })), locale === "fi" ? pending : []);
+    return checkPublicRecipeSubmission(snapshot, [...library.values()], locale === "fi" ? pending : []);
   });
   const publicMatches = new Map<string, { title: string; path: string }>();
   for (const result of all) for (const match of result.publicMatches) {
     if (publicMatches.has(match.recipeId)) continue;
     const recipe = published.find(item => item.recipeId === match.recipeId && item.locale === "fi")
       ?? published.find(item => item.recipeId === match.recipeId);
-    if (recipe) publicMatches.set(match.recipeId, { title: recipe.title, path: recipe.routePath });
+    if (recipe?.sourcePath) publicMatches.set(match.recipeId, { title: recipe.title, path: recipe.sourcePath });
   }
   const result = all.some(entry => entry.publicStatus === "MATERIAL_DUPLICATE") ? "duplicate_blocked"
     : all.some(entry => entry.publicStatus === "UNCERTAIN") ? "clarification_needed" : "owner_review_pending";
@@ -64,10 +61,30 @@ export function classifyProposal(input: CheckInput) {
   };
 }
 
+async function readCorpus(env: Environment, request: Request): Promise<Corpus> {
+  if (!env.ASSETS) throw new Error("Recipe comparison assets unavailable");
+  const url = new URL("/data/recipe-book-corpus.json", request.url);
+  const response = await env.ASSETS.fetch(new Request(url, { cache: "no-store" }));
+  if (!response.ok) throw new Error("Recipe comparison corpus unavailable");
+  const corpus = await response.json() as Corpus | null;
+  if (corpus?.schemaVersion !== 1 || corpus.revision !== env.RECIPAVO_BOOK_LIBRARY_SHA ||
+      !Array.isArray(corpus.recipes) || corpus.recipes.length === 0 ||
+      corpus.recipes.some(entry => !entry || typeof entry.recipeId !== "string" ||
+        !/^[a-z0-9-]+$/.test(entry.recipeId) || typeof entry.title !== "string" ||
+        !["fi","en","sv","th"].includes(entry.locale) || !Number.isInteger(entry.servings) || entry.servings < 1 ||
+        !Array.isArray(entry.ingredients) || !Array.isArray(entry.instructions) ||
+        typeof entry.sourcePath !== "string" || !/^\/(?:[a-z0-9-]+\/)+$/.test(entry.sourcePath)) ||
+      new Set(corpus.recipes.map(entry => entry.sourcePath)).size !== corpus.recipes.length) {
+    throw new Error("Invalid or outdated recipe comparison corpus");
+  }
+  return corpus;
+}
+
 export async function onRequest({ request, env }: Context) {
   if (env.RECIPAVO_BOOK_ENABLED !== "true" || !env.RECIPAVO_BOOK_ALLOWED_ORIGIN ||
       !env.RECIPAVO_BOOK_SERVICE_KEY?.startsWith("sb_secret_") || !env.RECIPAVO_BOOK_PUBLISHABLE_KEY?.startsWith("sb_publishable_") ||
-      !env.RECIPAVO_BOOK_LIBRARY_SHA || !/^[a-f0-9]{40}$/.test(env.RECIPAVO_BOOK_LIBRARY_SHA)) return reply(404, {});
+      !env.RECIPAVO_BOOK_LIBRARY_SHA || !/^[a-f0-9]{40}$/.test(env.RECIPAVO_BOOK_LIBRARY_SHA) ||
+      env.CF_PAGES_COMMIT_SHA !== env.RECIPAVO_BOOK_LIBRARY_SHA) return reply(404, {});
   if (request.method !== "POST") return reply(405, {});
   if (request.headers.get("Origin") !== env.RECIPAVO_BOOK_ALLOWED_ORIGIN) return reply(403, {});
   const authorization = request.headers.get("Authorization");
@@ -105,10 +122,11 @@ export async function onRequest({ request, env }: Context) {
       if (!response.ok) throw new Error("Recipe submission check failed");
       return response.json() as Promise<unknown>;
     };
+    const corpus = await readCorpus(env, request);
     for (let attempt = 0; attempt < 2; attempt++) {
       const input = await rpc("check_input", args) as CheckInput | null;
       if (!input) return reply(404, {});
-      const assessment = classifyProposal(input);
+      const assessment = classifyProposal(input, corpus.recipes);
       const saved = await rpc("check_finish", {
         ...args, queue_revision: input.queueRevision, assessment: assessment.result,
         corpus_revision: env.RECIPAVO_BOOK_LIBRARY_SHA, public_matches: assessment.publicMatches, review_detail: assessment.detail,

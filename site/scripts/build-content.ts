@@ -6,6 +6,7 @@ import { projectEggMethod, projectIngredientList } from "./public-ingredient-lis
 import { siteTarget } from "../src/content/site-target";
 import { recipeDifficultyLabel } from "../src/features/recipes/recipe-i18n";
 import { createHash } from "node:crypto";
+import { execFileSync } from "node:child_process";
 import { marked } from "marked";
 import { publicRecipeQualityHold } from "./recipe-quality-holds";
 import { projectMaterial21FiDisplay } from "./material21-fi-public-display";
@@ -412,6 +413,20 @@ async function main() {
   // This directory is exclusively generated; remove stale published payloads.
   await rm(dataDir, { recursive: true, force: true });
   await mkdir(dataDir, { recursive: true });
+  const recipeBookRevision = process.env.RECIPAVO_BOOK_LIBRARY_SHA;
+  if (recipeBookRevision !== undefined && process.env.VITE_RECIPAVO_BOOK_ENABLED === "true") {
+    const checkout = execFileSync("git", ["rev-parse", "HEAD"], { cwd: repoDir, encoding: "utf8" }).trim();
+    if (!/^[a-f0-9]{40}$/.test(recipeBookRevision) || recipeBookRevision !== checkout) {
+      throw new Error("Recipe book corpus revision must equal the source checkout");
+    }
+    const corpus = recipes.map(recipe => ({
+      recipeId: recipe.recipeId, title: recipe.title, locale: recipe.locale, servings: recipe.servings,
+      ingredients: recipe.kitchenIngredients ?? recipe.ingredients, instructions: recipe.instructionsText,
+      cookingMethods: recipe.cookingMethod, category: recipe.category, sourcePath: recipe.routePath,
+    }));
+    await writeFile(path.join(dataDir, "recipe-book-corpus.json"),
+      JSON.stringify({ schemaVersion: 1, revision: recipeBookRevision, recipes: corpus }), "utf8");
+  }
   // A1: lazily consumed, language-scoped assistant catalogs, never loaded into the main JS bundle.
   // This is published content only; no AI generation, GK estimates, drafts or private user data.
   const sha256 = (value: string) => createHash("sha256").update(value).digest("hex");
