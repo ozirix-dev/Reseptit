@@ -101,6 +101,41 @@ const { result: queue, cache } = await rpc("editorial", {}, b);
 assert.match(cache ?? "", /private.*no-store/i);
 assert.equal(queue.length, 1);
 assert.equal((await rpc("page", { kind: "editorial", page_offset: 0 }, b)).result.length, 1);
+
+ // Boundary fixture for both owner proposal pages and editorial pages.
+ // The already-approved proposal above is not in the pending editorial queue.
+const proposalFixtures = [];
+for (let index = 0; index < 101; index++) {
+  const draft = (await rpc("write", write("create", null, null,
+    { ...payload, title: "Ehdotussivutus " + String(index).padStart(3, "0") }), a)).result;
+  const submitted = (await rpc("write", write("propose", draft.id, 1, null,
+    undefined, "recipe-proposal-v1"), a)).result;
+  const input = (await privileged("check_input", {
+    proposal_id: submitted.id, submitter: a.user.id
+  })).result;
+  assert.equal((await privileged("check_finish", {
+    proposal_id: submitted.id, submitter: a.user.id, queue_revision: input.queueRevision,
+    assessment: "owner_review_pending", corpus_revision: "7".repeat(40),
+    public_matches: [], review_detail: { fixture: true }
+  })).result, true);
+  proposalFixtures.push({ recipeId: draft.id, proposalId: submitted.id });
+}
+const ownerProposals0 = (await rpc("page", { kind: "proposals", page_offset: 0 }, a)).result;
+const ownerProposals1 = (await rpc("page", { kind: "proposals", page_offset: 100 }, a)).result;
+assert.equal(ownerProposals0.length, 100);
+assert.ok(ownerProposals1.length >= 2);
+assert.equal(new Set([...ownerProposals0, ...ownerProposals1].map(item => item.id)).size,
+  ownerProposals0.length + ownerProposals1.length);
+assert.deepEqual((await rpc("page", { kind: "proposals", page_offset: 0 }, b)).result, []);
+const editorial0 = (await rpc("page", { kind: "editorial", page_offset: 0 }, b)).result;
+const editorial1 = (await rpc("page", { kind: "editorial", page_offset: 100 }, b)).result;
+assert.equal(editorial0.length, 100);
+assert.equal(editorial1.length, 1);
+assert.equal(new Set([...editorial0, ...editorial1].map(item => item.id)).size, 101);
+for (const item of proposalFixtures) {
+  await rpc("write", write("delete", item.recipeId, 1, null), a);
+}
+
 assert.equal(queue[0].id, proposal.id);
 assert.equal(queue[0].snapshot.title, changed.title);
 assert.equal("notes" in queue[0].snapshot, false);
