@@ -6,6 +6,19 @@ const api = "http://127.0.0.1:58521";
 const publishable = process.env.BOOK_TEST_PUBLISHABLE;
 const service = process.env.BOOK_TEST_SERVICE;
 assert.ok(publishable && service, "local test keys required");
+// Auth Admin endpoints require a service_role JWT in the Bearer header.
+// sb_secret_* is an API key, not a JWT; keep it usable as an apikey elsewhere.
+const adminJwt = process.env.BOOK_TEST_SERVICE_ROLE_JWT || service;
+function assertLocalServiceRoleJwt(value) {
+  assert.ok(typeof value === "string" && value.split(".").length === 3,
+    "Auth Admin requires a local service_role JWT; set BOOK_TEST_SERVICE_ROLE_JWT from local Supabase status (sb_secret_* is not a JWT)");
+  let claims;
+  try { claims = JSON.parse(Buffer.from(value.split(".")[1], "base64url").toString("utf8")); }
+  catch { assert.fail("Invalid local service_role JWT payload"); }
+  assert.equal(claims.role, "service_role", "Auth Admin requires a service_role JWT");
+}
+assertLocalServiceRoleJwt(adminJwt);
+assert.notEqual(adminJwt, publishable, "Admin Bearer token must not be the publishable key");
 
 async function request(path, body, { token, key = publishable, status = 200 } = {}) {
   const response = await fetch(api + path, {
@@ -20,7 +33,7 @@ async function request(path, body, { token, key = publishable, status = 200 } = 
 }
 async function session() {
   const email = randomUUID() + "@example.test";
-  const { result: link } = await request("/auth/v1/admin/generate_link", { type: "magiclink", email }, { key: service });
+  const { result: link } = await request("/auth/v1/admin/generate_link", { type: "magiclink", email }, { key: service, token: adminJwt });
   const { result } = await request("/auth/v1/verify", { email, token: link.email_otp ?? link.properties?.email_otp, type: "email" });
   assert.ok(result.access_token && result.user.id);
   return result;
