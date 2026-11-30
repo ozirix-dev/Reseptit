@@ -57,3 +57,12 @@
   outline: 3px solid var(--focus);
   outline-offset: 3px;
 }
+
+.recipe-search-status:empty {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}

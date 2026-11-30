@@ -7,7 +7,7 @@ import { siteTarget } from "../../content/site-target";
  */
 interface RecipavoHeroCopy {
   brand: string;
-  brandHome: string;
+  homeDestination: string;
   tagline: string;
   title: string;
   intro: string;
@@ -18,7 +18,7 @@ interface RecipavoHeroCopy {
 export const recipavoHeroCopy: Record<RecipeLocale, RecipavoHeroCopy> = {
   fi: {
     brand: "Recipavo",
-    brandHome: "Recipavo, etusivu",
+    homeDestination: "etusivu",
     tagline: "Reseptejä joka päivään",
     title: "Maailman makuja kotikeittiöön",
     intro: "Etsi reseptejä ruokalajin tai raaka-aineen mukaan. Rajaa vaihtoehtoja ruokavalion ja valmistusajan perusteella. Voit muuttaa annosmäärää reseptisivulla.",
@@ -27,7 +27,7 @@ export const recipavoHeroCopy: Record<RecipeLocale, RecipavoHeroCopy> = {
   },
   en: {
     brand: "Recipavo",
-    brandHome: "Recipavo, home",
+    homeDestination: "home",
     tagline: "Recipes for every day",
     title: "Flavours from around the world, for everyday cooking",
     intro: "Find recipes by dish or ingredient. Narrow your choices by diet and cooking time, then adjust the servings on the recipe page.",
@@ -36,7 +36,7 @@ export const recipavoHeroCopy: Record<RecipeLocale, RecipavoHeroCopy> = {
   },
   sv: {
     brand: "Recipavo",
-    brandHome: "Recipavo, startsida",
+    homeDestination: "startsida",
     tagline: "Recept för varje dag",
     title: "Smaker från hela världen, för vardagen",
     intro: "Sök efter maträtt eller ingrediens. Filtrera efter kost och tillagningstid och ändra portionsantalet på receptsidan.",
@@ -45,7 +45,7 @@ export const recipavoHeroCopy: Record<RecipeLocale, RecipavoHeroCopy> = {
   },
   th: {
     brand: "Recipavo",
-    brandHome: "Recipavo หน้าหลัก",
+    homeDestination: "หน้าหลัก",
     tagline: "สูตรอาหารสำหรับทุกวัน",
     title: "รสชาติจากทั่วโลก สำหรับทุกวัน",
     intro: "ค้นหาสูตรอาหารจากชื่อเมนูหรือวัตถุดิบ เลือกกรองตามรูปแบบอาหารและเวลาในการปรุง และปรับจำนวนที่เสิร์ฟได้ในหน้าสูตรอาหาร",

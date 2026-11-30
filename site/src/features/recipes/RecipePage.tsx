@@ -11,10 +11,10 @@ import { formatOriginalPortionGk } from "./gk80-format";
 import { recipeHeroAvifMedia, recipeHeroSizes } from "./image-layout";
 import type { RecipeImage } from "@/types/content";
 import { useEffect, useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigationType } from "react-router-dom";
 import { useContent } from "@/lib/content";
 import { glycemicLoadPath, recipeIndexPath, recipeLocaleFromPath, recipeLocaleName, recipeUi } from "./recipe-i18n";
-import { formatIngredientAmount, formatRecipeIngredient, hasFractionalEgg, ingredientNumberLocales, nextServingCount } from "./servings";
+import { formatRecipeIngredient, hasFractionalEgg, ingredientNumberLocales, nextServingCount } from "./servings";
 import { toolUi } from "./recipe-tools";
 import { recipeInstructionId } from "./instruction-metadata";
 import { publishedGlycemicLoadForRecipe } from "./glycemic-load-display";
@@ -42,17 +42,40 @@ function RecipeHeroImage({ image }: { image: RecipeImage }) {
   </picture> : fallback;
 }
 
+const cookingHistory = new Map<string, { servings: number; eatenPortion: number; completed: number[] }>();
+
 export function RecipePage() {
-  const { pathname } = useLocation();
+  const { recipe } = useContent();
+  const { key, state } = useLocation();
+  const visit = typeof state?.recipeCookingVisit === "string" ? state.recipeCookingVisit : key;
+  const entry = recipe ? visit + ":" + recipe.routePath : null;
+  return <RecipePageContent key={entry} entry={entry} visit={visit} />;
+}
+
+function RecipePageContent({ entry, visit }: { entry: string | null; visit: string }) {
+  const { pathname, search } = useLocation();
+  const navigationType = useNavigationType();
   const { recipe, translations, glycemicRecipe } = useContent();
-  const [servings, setServings] = useState(recipe?.servings ?? 1);
+  const defaults = recipe?.servings ?? 1;
+  const remembered = entry && navigationType === "POP" ? cookingHistory.get(entry) : undefined;
+  const [servings, setServings] = useState(remembered?.servings ?? defaults);
   const [hydrated, setHydrated] = useState(false);
-  const [eatenPortion, setEatenPortion] = useState(1);
-  const [completed, setCompleted] = useState<number[]>([]);
+  const [eatenPortion, setEatenPortion] = useState(remembered?.eatenPortion ?? 1);
+  const [completed, setCompleted] = useState<number[]>(remembered?.completed ?? []);
   const locale = recipe?.locale ?? recipeLocaleFromPath(pathname);
   const labels = recipeUi[locale];
   const tools = toolUi[locale];
-  useEffect(() => { setHydrated(true); setServings(recipe?.servings ?? 1); setCompleted([]); setEatenPortion(1); }, [recipe?.recipeId, recipe?.locale]);
+  useEffect(() => setHydrated(true), []);
+  useEffect(() => {
+    if (!entry) return;
+    // Keep cooking state in memory for a return to this visit only.
+    if (servings === defaults && eatenPortion === 1 && completed.length === 0) {
+      cookingHistory.delete(entry);
+      return;
+    }
+    cookingHistory.set(entry, { servings, eatenPortion, completed });
+    if (cookingHistory.size > 32) cookingHistory.delete(cookingHistory.keys().next().value!);
+  }, [completed, defaults, eatenPortion, entry, servings]);
   if (!recipe) return <section className="page-section"><div className="container container--narrow"><h1>{labels.notFound}</h1><p><Link to={recipeIndexPath(locale)}>{labels.backToRecipes}</Link></p></div></section>;
   const relatedGuides = recipe.locale === "fi"
     ? articles.filter(article => article.related.some(link => link.path === recipe.routePath))
@@ -74,6 +97,7 @@ export function RecipePage() {
   const gkResult = glycemicRecipe?.result;
   const hasGkVariant = gkVariants.length > 0;
   const numberLocale = ingredientNumberLocales[recipe.locale];
+  const nutritionNumber = new Intl.NumberFormat(numberLocale, { maximumFractionDigits: 2 });
   const ingredients = recipe.kitchenIngredients ?? recipe.ingredients;
   const nutritionItems = (withholdNutrition ? [] : Object.entries(recipe.nutrition).filter(([, value]) => value !== null)) as [keyof typeof recipe.nutrition, number][];
   const glApprox = { fi: "noin ", en: "about ", sv: "cirka ", th: "ประมาณ " }[recipe.locale];
@@ -116,12 +140,16 @@ export function RecipePage() {
     <p className="recipe-disclosure" data-f25-nutrition-status={markWithheld && withholdNutrition ? "SOURCE_REVIEW_WITHHELD" : undefined}>{withholdNutrition ? "Ravintoarvojen julkaisu on keskeytetty, koska annoksen ainesosakohtainen laskenta tai tuotematch ei ole vielä hyväksyttävä. Lähtöarvoja ei näytetä virheellisen tarkkoina. Katso reseptin lähdehuomautus." : nutritionItems.length ? tools.nutrition : tools.missing}</p>
     {nutritionItems.length > 0 && nutritionItems.length < Object.keys(recipe.nutrition).length
       ? <p className="recipe-disclosure">{tools.partialNutrition}</p> : null}
-    {nutritionItems.length ? <dl className="nutrition-list">{nutritionItems.map(([key, value]) => <div key={key}><dt>{labels.nutrients[key]}</dt><dd>{formatIngredientAmount(value, 1, 1, numberLocale)} g</dd></div>)}</dl> : null}
+    {nutritionItems.length ? <dl className="nutrition-list">{nutritionItems.map(([key, value]) => <div key={key}><dt>{labels.nutrients[key]}</dt><dd>{nutritionNumber.format(value)} g</dd></div>)}</dl> : null}
   </>;
   return <article className="page-section recipe-page"><div className="container container--narrow">
     <nav className="article-breadcrumbs" aria-label={labels.breadcrumb}><Link to={recipe.locale === "fi" ? "/" : `/${recipe.locale === "sv" ? "sv/recept" : `${recipe.locale}/recipes`}/`}>{labels.indexTitle}</Link><span aria-hidden="true">/</span><span>{recipe.title}</span></nav>
     <header className="recipe-header"><p className="eyebrow">{[recipe.category, ...(recipe.additionalCategories ?? [])].map(category => labels.category[category]).join(" · ")}</p><h1>{recipe.title}</h1><p className="article-excerpt">{recipe.description}</p>
-      <div className="recipe-actions"><a href="#recipe-instructions" onClick={() => { track("View Instructions"); document.getElementById("recipe-instructions")?.focus(); }}>{tools.jump}</a>{hydrated ? <button type="button" onClick={() => { track("Print Recipe"); window.print(); }}>{tools.print}</button> : null}<RecipeFeedbackButton locale={locale} recipeId={recipe.recipeId} pagePath={recipe.routePath} /></div>
+      <div className="recipe-actions"><Link to={{ search, hash: "#recipe-instructions" }} state={{ recipeCookingVisit: visit }} onClick={event => {
+        if (event.button !== 0 || event.metaKey || event.altKey || event.ctrlKey || event.shiftKey) return;
+        track("View Instructions");
+        document.getElementById("recipe-instructions")?.focus();
+      }}>{tools.jump}</Link>{hydrated ? <button type="button" onClick={() => { track("Print Recipe"); window.print(); }}>{tools.print}</button> : null}<RecipeFeedbackButton locale={locale} recipeId={recipe.recipeId} pagePath={recipe.routePath} /></div>
       <div className="recipe-facts">{recipe.timeTotalMin ? <span>{recipe.timeTotalMin} {labels.minutes}</span> : null}{recipe.difficulty ? <span>{labels.difficulty}: {recipe.difficulty}</span> : null}</div>
       {translations.length > 1 ? <nav className="recipe-languages" aria-label={labels.languages}>{translations.map((entry) => <Link key={entry.locale} lang={entry.locale} hrefLang={entry.locale} aria-current={entry.locale === recipe.locale ? "page" : undefined} to={entry.routePath}>{recipeLocaleName(entry.locale)}</Link>)}</nav> : null}
     </header>

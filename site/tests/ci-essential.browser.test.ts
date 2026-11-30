@@ -59,22 +59,22 @@ test("essential UI smoke: locales, search, a recipe, blog and no-JS navigation",
         locale + " only advertises published, source-reviewed carnivore recipes");
       if (locale === "fi") assert.ok(expectedCarnivore.length > 0, "FI retains reviewed carnivore recipes");
       if (expectedCarnivore.length > 0) {
-        await page.getByLabel(labels.dietFilter).selectOption("carnivore");
+        await page.getByRole("combobox", { name: labels.dietFilter, exact: true }).selectOption("carnivore");
         await page.waitForFunction(() => new URL(location.href).searchParams.get("diet") === "carnivore");
         const actualRoutes = await page.locator(".recipe-card-grid .recipe-card__link")
           .evaluateAll(links => links.map(link => (link as HTMLAnchorElement).pathname).sort());
         assert.deepEqual(actualRoutes, expectedCarnivore, locale + " lists exactly the reviewed public routes");
-        await page.getByLabel(labels.dietFilter).selectOption("vegan");
+        await page.getByRole("combobox", { name: labels.dietFilter, exact: true }).selectOption("vegan");
         await page.waitForFunction(() => new URL(location.href).searchParams.get("diet") === "vegan");
       }
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true,
         locale + " dietary search must not overflow at " + width + "px");
-      await page.getByLabel(labels.dietFilter).selectOption("pescatarian");
+      await page.getByRole("combobox", { name: labels.dietFilter, exact: true }).selectOption("pescatarian");
       await page.waitForFunction(() => new URL(location.href).searchParams.get("diet") === "pescatarian");
       const expectedPescatarian = siteContent.recipes.filter(item => item.locale === locale && item.dietTags?.includes("pescatarian")).length;
       assert.ok(expectedPescatarian >= 5, locale + " retains the five verified pescatarian recipes");
       assert.equal(await page.locator(".recipe-card-grid .recipe-card").count(), expectedPescatarian, locale + " lists only reviewed pescatarian recipes");
-      await page.getByLabel(labels.dietFilter).selectOption("vegan");
+      await page.getByRole("combobox", { name: labels.dietFilter, exact: true }).selectOption("vegan");
       const glutenFree = page.locator("#recipe-gluten-free");
       await glutenFree.focus();
       await page.keyboard.press("Space");

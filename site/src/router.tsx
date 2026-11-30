@@ -20,6 +20,8 @@ function SiteLayout() {
   const labels = recipeUi[locale];
   const previewCopy = isRecipavoHeroEnabled() ? recipavoHeroCopy[locale] : null;
   const brand = previewCopy?.brand ?? labels.brand;
+  const tagline = previewCopy?.tagline ?? labels.tagline;
+  const homeDestination = previewCopy?.homeDestination ?? labels.homeDestination;
   const { locales: availableLocales, translations } = useContent();
   return (
     <FeedbackProvider locale={locale} pagePath={pathname}>
@@ -28,7 +30,7 @@ function SiteLayout() {
       <a className="skip-link" href="#main">{labels.skipToContent}</a>
       <header className="site-header">
         <div className="container site-header__inner">
-          <Link className="site-brand" to={recipeIndexPath(locale)} aria-label={previewCopy?.brandHome ?? labels.brandHome}><span className="site-brand__mark" aria-hidden="true">{brand.slice(0, 1)}</span><span><strong>{brand}</strong><small>{previewCopy?.tagline ?? labels.tagline}</small></span></Link>
+          <Link className="site-brand" to={recipeIndexPath(locale)} aria-description={homeDestination}><span className="site-brand__mark" aria-hidden="true">{brand.slice(0, 1)}</span><span><strong>{brand}</strong><small>{tagline}</small></span></Link>
           <SiteNavigation pathname={pathname} locale={locale} availableLocales={availableLocales} translations={translations} />
         </div>
       </header>
