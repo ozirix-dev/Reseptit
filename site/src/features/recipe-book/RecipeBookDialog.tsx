@@ -145,7 +145,7 @@ export default function RecipeBookDialog({ config, onClose }: { config: BookConf
 
   return <dialog className="recipe-book-dialog" ref={dialog} aria-labelledby="recipe-book-title" onCancel={event => { event.preventDefault(); onClose(); }} lang="fi">
     <h2 id="recipe-book-title">Oma reseptikirja</h2>
-    <button type="button" onClick={onClose}>Sulje</button>
+    <button type="button" autoFocus onClick={onClose}>Sulje</button>
     <p role="status">{notice}</p>
     {!token ? <form onSubmit={authenticate}>
       <label>Sähköposti <input type="email" required autoComplete="email" value={email} disabled={sent || pending}
