@@ -1,6 +1,6 @@
 import { recipeCardAvifMedia, recipeCardSizes } from "./image-layout";
-import { useEffect, useMemo, useRef, useState } from "react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { useEffect, useId, useMemo, useRef, useState, type MouseEvent } from "react";
+import { Link, useLocation, useNavigate, useNavigation, useNavigationType } from "react-router-dom";
 import { useContent } from "@/lib/content";
 import type { RecipeLocale } from "@/types/content";
 import { glycemicLoadPath, recipeIndexPath, recipeUi } from "./recipe-i18n";
@@ -147,19 +147,21 @@ export function RecipesPage({ locale }: { locale: RecipeLocale }) {
   const homePreview = homePreviewEnabled && !hasActiveFilters;
   const homeText = homepageLabels[locale];
   const paginationText = libraryCopy[locale];
+  const searchStatus = !hasActiveFilters ? "" : !loadedSearch ? paginationText.loading :
+    !filteredRecipes ? "" : filteredRecipes.length === 0 ? labels.noResults : labels.results(filteredRecipes.length);
   const searchPageLink = (page: number) => recipeIndexPath(locale) + recipeFiltersToSearch(filters) + (page === 1 ? "" : "&page=" + page);
 
   let results;
   if (hasActiveFilters) {
     if (!loadedSearch) {
-      results = <p role="status">{paginationText.loading}</p>;
+      results = null;
     } else if (!filteredRecipes) {
       results = <div className="recipe-empty-state"><p role="alert">{paginationText.failed}</p>
         <button ref={retryButton} type="button" className="recipe-filter-reset"
           onClick={event => retrySearch(event.currentTarget)}>{paginationText.retry}</button>
       </div>;
     } else if (filteredRecipes.length === 0) {
-      results = <div className="recipe-empty-state"><p>{labels.noResults}</p>
+      results = <div className="recipe-empty-state">
         <button type="button" className="recipe-filter-reset" onClick={resetFilters}>{labels.resetFilters}</button>
       </div>;
     } else {
@@ -174,8 +176,8 @@ export function RecipesPage({ locale }: { locale: RecipeLocale }) {
     results = <>
       {homePreview ? <section className="home-preview__picks" aria-labelledby="home-preview-picks-heading">
         <h2 id="home-preview-picks-heading">{homeText.picks}</h2>
-        <RecipeGrid recipes={recipes} locale={locale} headingLevel={3} homePicks />
-      </section> : <RecipeGrid recipes={recipes} locale={locale} />}
+        <RecipeGrid recipes={recipes} locale={locale} headingLevel={3} homePicks restoreBack={hydrated} />
+      </section> : <RecipeGrid recipes={recipes} locale={locale} restoreBack={hydrated} />}
       {catalog ? <p className="recipe-library-link"><Link to={recipeLibraryPagePath(locale)} onClick={() => track("Browse More Recipes")}>{homeText.allRecipes(catalog.total)}</Link></p> : null}
     </>;
   }
@@ -222,17 +224,24 @@ export function RecipesPage({ locale }: { locale: RecipeLocale }) {
     {hydrated && filters.diet !== "all" && filters.diet !== "keto" && filters.diet !== "vhh" ? <p className="recipe-disclosure">{labels.dietaryReviewNote}</p> : null}
     {hydrated && filters.glutenFree ? <p className="recipe-disclosure">{labels.glutenFreeNote}</p> : null}
     {hydrated && filters.gl ? <p className="recipe-disclosure recipe-gl-disclosure">{tools.glNote} <Link to={glycemicLoadPath(locale)}>{labels.glycemicLoadMethod}</Link></p> : null}
-    {!homePreview && (!hasActiveFilters || filteredRecipes) ? <p className={hydrated ? "recipe-result-count" : "recipe-result-count recipe-result-placeholder"} role={hydrated ? "status" : undefined} aria-hidden={!hydrated || undefined}>
-      {labels.results(filteredRecipes?.length ?? catalog?.total ?? recipes.length)}
+    {!homePreview && !hasActiveFilters ? <p className={hydrated ? "recipe-result-count" : "recipe-result-count recipe-result-placeholder"} aria-hidden={!hydrated || undefined}>
+      {labels.results(catalog?.total ?? recipes.length)}
     </p> : null}
     {hydrated && hasActiveFilters ? <div className="recipe-active-filters" aria-label={tools.activeFilters}>{activeFilters.map((chip) => <button key={chip.key} type="button" className="recipe-filter-chip" aria-label={`${tools.removeFilter}: ${chip.label}`} onClick={(event) => removeFilter(chip.clear, event.currentTarget)}>{chip.label}<span className="recipe-filter-chip__remove" aria-hidden="true">×</span></button>)}</div> : null}
+    <p className={hasActiveFilters && hasSearchResults ? "recipe-search-status recipe-result-count" : "recipe-search-status"} role="status" aria-atomic="true">{searchStatus}</p>
     {results}
     {homePreview ? <section className="home-preview__topics" aria-labelledby="home-preview-topics-heading">
       <h2 id="home-preview-topics-heading">{homeText.topics}</h2>
       <ul className="home-preview__topic-list">{(catalog?.topics ?? []).map((topic) => {
         const search = recipeFiltersToSearch({ ...emptyRecipeFilters, ...(topic.kind === "category" ? { category: topic.value } : { diet: topic.value }) });
         const label = topic.kind === "category" ? labels.category[topic.value] : topic.value === "keto" ? labels.keto : labels.vhh;
-        return <li key={`${topic.kind}-${topic.value}`}><Link to={`${recipeIndexPath(locale)}${search}`}>{label}</Link></li>;
+        return <li key={`${topic.kind}-${topic.value}`}><Link to={`${recipeIndexPath(locale)}${search}`} onClick={event => {
+          if (!event.defaultPrevented && event.button === 0 &&
+              !event.metaKey && !event.altKey && !event.ctrlKey && !event.shiftKey &&
+              event.currentTarget === document.activeElement) {
+            searchInput.current?.focus({ preventScroll: true });
+          }
+        }}>{label}</Link></li>;
       })}</ul>
     </section> : null}
   </div></section>;
@@ -267,26 +276,66 @@ function RecipePagination({ locale, page, totalPages, previous, next }: {
   </nav>;
 }
 
-function RecipeGrid({ recipes, locale, headingLevel, homePicks, library }: {
+// The initiating card belongs to a history entry, not to the recipe URL.
+const recipeCardReturns = new Map<string, { href: string; top: number; keyboard: boolean }>();
+
+function RecipeGrid({ recipes, locale, headingLevel, homePicks, library, restoreBack = true }: {
   recipes: (RecipeSummary | SearchRecipe)[];
   locale: RecipeLocale;
   headingLevel?: 2 | 3;
   homePicks?: boolean;
   library?: boolean;
+  restoreBack?: boolean;
 }) {
-  return <div className="recipe-card-grid">{recipes.map((recipe, index) =>
+  const grid = useRef<HTMLDivElement>(null);
+  const { key } = useLocation();
+  const action = useNavigationType();
+  const { state } = useNavigation();
+
+  function rememberCard(event: MouseEvent<HTMLAnchorElement>) {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link = event.currentTarget;
+    recipeCardReturns.set(key, {
+      href: link.getAttribute("href") ?? "",
+      top: link.getBoundingClientRect().top,
+      keyboard: event.detail === 0,
+    });
+    if (recipeCardReturns.size > 32) recipeCardReturns.delete(recipeCardReturns.keys().next().value!);
+  }
+
+  useEffect(() => {
+    const entry = recipeCardReturns.get(key);
+    if (!restoreBack || action !== "POP" || state !== "idle" || !entry) return;
+    const frame = window.requestAnimationFrame(() => {
+      const link = Array.from(grid.current?.querySelectorAll<HTMLAnchorElement>(".recipe-card__link") ?? [])
+        .find(card => card.getAttribute("href") === entry.href);
+      if (!link) return;
+
+      recipeCardReturns.delete(key);
+      if (document.activeElement !== document.body && document.activeElement !== link) return;
+      // The search grid can mount after the router's initial scroll restoration.
+      window.scrollBy({ top: link.getBoundingClientRect().top - entry.top, behavior: "instant" });
+      if (entry.keyboard) link.focus({ preventScroll: true });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [action, key, recipes, restoreBack, state]);
+
+  return <div className="recipe-card-grid" ref={grid}>{recipes.map((recipe, index) =>
     <RecipeCard key={recipe.recipeId + '-' + locale} recipe={recipe} index={index} locale={locale} headingLevel={headingLevel}
-      library={library} avifSrc={homePicks || (library && index === 0) ? recipe.image?.homeAvifSrc : undefined} />
+      library={library} rememberCard={rememberCard}
+      avifSrc={homePicks || (library && index === 0) ? recipe.image?.homeAvifSrc : undefined} />
   )}</div>;
 }
 
-function RecipeCard({ recipe, index, locale, headingLevel = 2, avifSrc, library }: {
+function RecipeCard({ recipe, index, locale, headingLevel = 2, avifSrc, library, rememberCard }: {
   recipe: RecipeSummary | SearchRecipe; index: number; locale: RecipeLocale; headingLevel?: 2 | 3; avifSrc?: string; library?: boolean;
+  rememberCard: (event: MouseEvent<HTMLAnchorElement>) => void;
 }) {
   const [imageFailed, setImageFailed] = useState(false);
   const [avifFailed, setAvifFailed] = useState(false);
   const labels = recipeUi[locale];
   const Heading = headingLevel === 3 ? "h3" : "h2";
+  const titleId = useId();
   const dietLabel = recipe.dietClass === "keto" ? labels.keto : recipe.dietClass ? labels.vhh : null;
   const meta = [recipe.timeTotalMin ? `${recipe.timeTotalMin} ${labels.minutes}` : null, recipe.difficulty].filter(Boolean).join(" · ");
   const webpFallback = recipe.image && !imageFailed ? <img className="recipe-card__image"
@@ -302,7 +351,7 @@ function RecipeCard({ recipe, index, locale, headingLevel = 2, avifSrc, library 
       else setImageFailed(true);
     }} /> : null;
   return <article className="recipe-card">
-    <Link className="recipe-card__link" to={recipe.routePath}>
+    <Link className="recipe-card__link" to={recipe.routePath} aria-labelledby={titleId} onClick={rememberCard}>
       {webpFallback
         ? avifSrc && !avifFailed ? <picture>
           <source type="image/avif" media={recipeCardAvifMedia} srcSet={avifSrc} />
@@ -312,7 +361,7 @@ function RecipeCard({ recipe, index, locale, headingLevel = 2, avifSrc, library 
       <span className="recipe-card__content">
         <span className="recipe-card__badges">{[recipe.category, ...(recipe.additionalCategories ?? [])].map(category => <span key={category} className="recipe-card__category">{labels.category[category]}</span>)}{dietLabel ? <span className="recipe-card__diet">{dietLabel}</span> : null}</span>
         {meta ? <span className="recipe-card__meta">{meta}</span> : null}
-        <Heading className="recipe-card__title">{recipe.title}</Heading>
+        <Heading className="recipe-card__title" id={titleId}>{recipe.title}</Heading>
         <span className="recipe-card__description">{recipe.description}</span>
       </span>
     </Link>

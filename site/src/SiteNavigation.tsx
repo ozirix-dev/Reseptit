@@ -1,4 +1,4 @@
-import { useEffect, useRef, type MouseEvent } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { Link, useLocation, useNavigation } from "react-router-dom";
 import { glycemicLoadPath, recipeIndexPath } from "@/features/recipes/recipe-i18n";
 import { parseRecipeLibraryPagePath, recipeLibraryPagePath } from "@/features/recipes/recipe-pagination";
@@ -21,6 +21,9 @@ const copy: Record<RecipeLocale, { sections: string; menu: string; recipes: stri
   th: { sections: "ส่วนต่าง ๆ ของเว็บไซต์", menu: "เมนู", recipes: "สูตรอาหาร", blog: "คู่มืออาหารภาษาฟินแลนด์", method: "น้ำตาลในเลือดกับอาหาร", languages: "ภาษา" }
 };
 const localeNames: Record<RecipeLocale, string> = { fi: "Suomi", en: "English", sv: "Svenska", th: "ไทย" };
+const recipeIndexLabels: Record<RecipeLocale, string> = {
+  fi: "reseptihakemisto", en: "recipe index", sv: "receptöversikt", th: "หน้ารวมสูตรอาหาร",
+};
 const localeShort: Record<RecipeLocale, string> = { fi: "FI", en: "EN", sv: "SV", th: "TH" };
 const localeOrder: RecipeLocale[] = ["fi", "en", "sv", "th"];
 const isBlog = (pathname: string) => pathname === "/ruokaopas" || pathname.startsWith("/ruokaopas/");
@@ -39,6 +42,7 @@ export function SiteNavigation({ pathname, locale, availableLocales, translation
   const primary = useRef<HTMLDetailsElement>(null);
   const languages = useRef<HTMLDetailsElement>(null);
   const pendingFocus = useRef<{ from: string; path: string; summary: HTMLElement } | null>(null);
+  const [hydrated, setHydrated] = useState(false);
   const location = useLocation();
   const navigation = useNavigation();
 
@@ -81,6 +85,7 @@ export function SiteNavigation({ pathname, locale, availableLocales, translation
 
     const resize = () => sync(true);
     sync();
+    setHydrated(true);
     media.addEventListener("change", resize);
     document.addEventListener("focusin", rememberFocus);
     document.addEventListener("pointerdown", forgetOnOutsidePointer);
@@ -145,14 +150,21 @@ export function SiteNavigation({ pathname, locale, availableLocales, translation
       </nav>
     </details>
     {availableLocales.length > 1 && <details className="site-language-menu" ref={languages} open>
-      <summary aria-label={labels.languages + ": " + localeNames[locale]} onClick={() => closeOtherMobileMenu(languages.current, primary.current)}>{localeShort[locale]}<span aria-hidden="true"> ▾</span></summary>
+      <summary aria-label={localeShort[locale] + " — " + labels.languages + ": " + localeNames[locale]} onClick={() => closeOtherMobileMenu(languages.current, primary.current)}>{localeShort[locale]}<span aria-hidden="true"> ▾</span></summary>
       <nav className="site-language-nav" aria-label={labels.languages}>
-        {localeOrder.filter(code => availableLocales.includes(code)).map(code =>
-          <Link key={code} lang={code} hrefLang={code} to={languageDestination(code, pathname, translations)} onClick={event => {
-            if (code !== locale) track("Switch Language");
-            closeMobileMenus(event, languageDestination(code, pathname, translations));
-          }} aria-current={locale === code ? "page" : undefined}>{localeNames[code]}</Link>
-        )}
+        {localeOrder.filter(code => availableLocales.includes(code)).map(code => {
+          const destination = languageDestination(code, pathname, translations);
+          const recipeIndexFallback = translations.length > 0 && destination === recipeIndexPath(code) &&
+            !translations.some(translation => translation.locale === code);
+          const keepSearch = hydrated && code === locale && destination === recipeIndexPath(locale) &&
+            pathname.replace(/\/?$/, "/") === destination;
+          return <Link key={code} lang={code} hrefLang={code}
+            to={keepSearch ? destination + location.search : destination} onClick={event => {
+              if (code !== locale) track("Switch Language");
+              closeMobileMenus(event, destination);
+            }} aria-current={locale === code ? "page" : undefined}>{localeNames[code]}{recipeIndexFallback
+            ? <span lang={locale}> · {recipeIndexLabels[locale]}</span> : null}</Link>;
+        })}
       </nav>
     </details>}
   </div>;

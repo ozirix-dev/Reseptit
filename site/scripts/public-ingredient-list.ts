@@ -63,7 +63,7 @@ function fryingNutrition(locale: RecipeLocale, grams: number): string {
 function eggPart(item: string): EggPart | undefined {
   if (/^(?:kananmunan ?)?keltuai/u.test(item)) return "yolk";
   if (/^(?:kananmunan ?)?valkuai/u.test(item)) return "white";
-  if (/^(?:(?:keskikokoinen|isoa|keitettyä) )?kananmunaa?(?: |$)/u.test(item)) return "whole";
+  if (/^(?:(?:keskikokoinen|isoa|keitettyä) )?kananmun(?:aa?|ia)(?: |$)/u.test(item)) return "whole";
   return undefined;
 }
 

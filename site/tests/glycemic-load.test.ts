@@ -9,6 +9,7 @@ import test from "node:test";
 import type { FoodRecord } from "../scripts/nutrition-model";
 import { calculateGlycemicLoad, classifyGlycemicLoad, roundGlycemicLoadForDisplay, type GlycemicIndexRecord, type GlycemicLoadRecipeInput } from "../scripts/glycemic-load-model";
 import { completePublishedRecipeInputs } from "../scripts/glycemic-load-pilot-input";
+import { recipeEvidenceDisplayNames } from "../scripts/recipe-evidence-display-names";
 import { glycemicLoadEvidenceHash, glycemicLoadInputHash, recipeBindingHash, recipeBindingMatches, type GiRangeReview } from "../scripts/glycemic-load-recipe-binding";
 import { publishedGlycemicLoadForRecipe } from "../src/features/recipes/glycemic-load-display";
 import { parseMarkdown } from "../src/content/markdown";
@@ -2730,4 +2731,17 @@ test("P1 coconut milk HOLD rejects the cow-milk identity and dairy GI in both le
     assert.equal(result.glycemicLoadPerServing, null, "no unreviewed numeric GK");
     assert.ok(result.blockers.some((blocker) => blocker.includes(recipeId) && blocker.includes(name)), "source mismatch remains explicit blocker");
   }
+});
+
+test("evidence display names require the exact source and unique translated recipe row", () => {
+  const source = { name: "halloumijuustoa", giRecordId: "dairy-category-mean-gi-35", fineliRecordId: "fineli-33465-2026-10-25" };
+  const fi = [{ item: "kananmunaa", amount: 4, unit: "kpl" }, { item: "halloumia", amount: 100, unit: "g" }];
+  const english = { locale: "en" as const, ingredients: [{ item: "eggs", amount: 4, unit: "pcs" }, { item: "halloumi", amount: 100, unit: "g" }] };
+  const recipe = "halloumimunakas";
+  assert.deepEqual(recipeEvidenceDisplayNames(recipe, source, fi, [english]), { fi: source.name, en: "halloumi" });
+  assert.equal(recipeEvidenceDisplayNames(recipe, { ...source, fineliRecordId: "other" }, fi, [english]), undefined);
+  assert.deepEqual(recipeEvidenceDisplayNames(recipe, source, [...fi].reverse(), [english]), {});
+  assert.deepEqual(recipeEvidenceDisplayNames(recipe, source, fi, [english, english]), { fi: source.name });
+  const differentAmount = { ...english, ingredients: [english.ingredients[0], { ...english.ingredients[1], amount: 90 }] };
+  assert.deepEqual(recipeEvidenceDisplayNames(recipe, source, fi, [differentAmount]), { fi: source.name });
 });

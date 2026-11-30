@@ -12,7 +12,10 @@ export function scaleIngredient(ingredient: RecipeIngredient, servings: number, 
 export function formatIngredientAmount(amount: number | null, servings: number, baseServings: number, locale: string): string {
   if (amount === null) return "";
   const scaled = amount * Math.max(1, servings) / baseServings;
-  return new Intl.NumberFormat(locale, { maximumFractionDigits: 2 }).format(scaled);
+  const precision = scaled > 0 && scaled < 0.05
+    ? { maximumSignificantDigits: 2 }
+    : { maximumFractionDigits: 2 };
+  return new Intl.NumberFormat(locale, precision).format(scaled);
 }
 
 export const ingredientNumberLocales = { fi: "fi-FI", en: "en-GB", sv: "sv-SE", th: "th-TH" } as const;

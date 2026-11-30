@@ -11,7 +11,7 @@ import { formatOriginalPortionGk } from "./gk80-format";
 import { recipeHeroAvifMedia, recipeHeroSizes } from "./image-layout";
 import type { RecipeImage } from "@/types/content";
 import { useEffect, useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigationType } from "react-router-dom";
 import { useContent } from "@/lib/content";
 import { glycemicLoadPath, recipeIndexPath, recipeLocaleFromPath, recipeLocaleName, recipeUi } from "./recipe-i18n";
 import { formatIngredientAmount, formatRecipeIngredient, hasFractionalEgg, ingredientNumberLocales, nextServingCount } from "./servings";
@@ -42,17 +42,38 @@ function RecipeHeroImage({ image }: { image: RecipeImage }) {
   </picture> : fallback;
 }
 
+const cookingHistory = new Map<string, { servings: number; eatenPortion: number; completed: number[] }>();
+
 export function RecipePage() {
-  const { pathname } = useLocation();
+  const { recipe } = useContent();
+  return <RecipePageContent key={recipe?.routePath} />;
+}
+
+function RecipePageContent() {
+  const { pathname, key } = useLocation();
+  const navigationType = useNavigationType();
   const { recipe, translations, glycemicRecipe } = useContent();
-  const [servings, setServings] = useState(recipe?.servings ?? 1);
+  const entry = recipe ? key + ":" + recipe.routePath : null;
+  const defaults = recipe?.servings ?? 1;
+  const remembered = entry && navigationType === "POP" ? cookingHistory.get(entry) : undefined;
+  const [servings, setServings] = useState(remembered?.servings ?? defaults);
   const [hydrated, setHydrated] = useState(false);
-  const [eatenPortion, setEatenPortion] = useState(1);
-  const [completed, setCompleted] = useState<number[]>([]);
+  const [eatenPortion, setEatenPortion] = useState(remembered?.eatenPortion ?? 1);
+  const [completed, setCompleted] = useState<number[]>(remembered?.completed ?? []);
   const locale = recipe?.locale ?? recipeLocaleFromPath(pathname);
   const labels = recipeUi[locale];
   const tools = toolUi[locale];
-  useEffect(() => { setHydrated(true); setServings(recipe?.servings ?? 1); setCompleted([]); setEatenPortion(1); }, [recipe?.recipeId, recipe?.locale]);
+  useEffect(() => setHydrated(true), []);
+  useEffect(() => {
+    if (!entry) return;
+    // Keep cooking state in memory for a return to this visit only.
+    if (servings === defaults && eatenPortion === 1 && completed.length === 0) {
+      cookingHistory.delete(entry);
+      return;
+    }
+    cookingHistory.set(entry, { servings, eatenPortion, completed });
+    if (cookingHistory.size > 32) cookingHistory.delete(cookingHistory.keys().next().value!);
+  }, [completed, defaults, eatenPortion, entry, servings]);
   if (!recipe) return <section className="page-section"><div className="container container--narrow"><h1>{labels.notFound}</h1><p><Link to={recipeIndexPath(locale)}>{labels.backToRecipes}</Link></p></div></section>;
   const relatedGuides = recipe.locale === "fi"
     ? articles.filter(article => article.related.some(link => link.path === recipe.routePath))

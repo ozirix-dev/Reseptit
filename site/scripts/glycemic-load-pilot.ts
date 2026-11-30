@@ -47,6 +47,7 @@ import { glycemicLoadEvidenceHash, glycemicLoadInputHash, recipeBindingHash, rec
 import { siteContent } from "../src/generated/content.generated";
 import { applyCopyEdits, reviewedRecipeCopy } from "./public-recipe-copy-r2";
 import { menemenEvidenceNames } from "./menemen-evidence-names";
+import { recipeEvidenceDisplayNames } from "./recipe-evidence-display-names";
 import { isPublicRecipeQuarantined } from "./public-recipe-quarantine";
 import { parseMarkdown } from "../src/content/markdown";
 import { completePublishedRecipeInputs, type PublishedRecipeInputSource } from "./glycemic-load-pilot-input";
@@ -433,7 +434,8 @@ const legacyPublicResults = results.flatMap((result) => {
     const index = findIngredientIndex(ingredient.name);
     const ingredientNames = result.recipeId === "valimerellinen-menemen-fetalla"
       ? menemenEvidenceNames(ingredient, recipe.ingredients, translations)
-      : Object.fromEntries(translations.map((entry) => [entry.locale, index >= 0 ? entry.ingredients[index]?.item : undefined]));
+      : recipeEvidenceDisplayNames(result.recipeId, ingredient, recipe.ingredients, translations)
+        ?? Object.fromEntries(translations.map((entry) => [entry.locale, index >= 0 ? entry.ingredients[index]?.item : undefined]));
     return [{
       name: ingredient.name,
       ingredientNames,

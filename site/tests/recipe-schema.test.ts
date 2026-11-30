@@ -9,7 +9,7 @@ import { assertGlutenFreeReviewRecord } from "../scripts/gluten-free-review";
 import { siteContent } from "../src/generated/content.generated";
 import { reviewedEggCounts, weighedEggRows } from "../scripts/reviewed-egg-counts";
 import { recipeJsonLd } from "../src/features/recipes/schema";
-import { formatRecipeIngredient, ingredientNumberLocales } from "../src/features/recipes/servings";
+import { formatRecipeIngredient, hasFractionalEgg, ingredientNumberLocales } from "../src/features/recipes/servings";
 import { sourceReviewNotice, sourceReviewNotices } from "../src/features/recipes/source-review-notices";
 
 test("Recipe yield is Schema.org Text and preserves the source serving count", () => {
@@ -307,5 +307,18 @@ test("reviewed cabbage descriptions are selected in EN, SV and TH", () => {
       assert.ok(recipe?.seoDescription, recipeId + "/" + locale);
       assert.equal(recipe.description, recipe.seoDescription);
     }
+  }
+});
+
+test("lohilaatikko projects its counted eggs to kitchen fractions in all four languages", () => {
+  const recipes = siteContent.recipes.filter((recipe) => recipe.recipeId === "perinteinen-lohilaatikko");
+  assert.deepEqual(new Set(recipes.map(({ locale }) => locale)), new Set(["fi", "en", "sv", "th"]));
+  for (const recipe of recipes) {
+    const egg = recipe.kitchenIngredients?.find((ingredient) => ingredient.eggSingular);
+    assert.ok(egg, recipe.locale);
+    assert.equal(egg.amount, 3);
+    assert.ok(hasFractionalEgg(egg, 1, recipe.servings));
+    assert.match(formatRecipeIngredient(egg, 1, recipe.servings, recipe.locale), /⅗/u);
+    assert.equal(hasFractionalEgg(egg, recipe.servings, recipe.servings), false);
   }
 });

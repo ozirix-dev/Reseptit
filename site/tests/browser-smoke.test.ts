@@ -821,6 +821,43 @@ async function usePrintDisclosureFallback(page: import("playwright").Page) {
   assert.equal(removed, 1, "simulate a browser using the print fallback");
 }
 
+test("returning from the GK guide restores cooking state in every recipe language", async t => {
+  const server = await localImageServer("dist");
+  t.after(() => server.close());
+  const browser = await launchBrowser();
+  t.after(() => browser.close());
+
+  for (const locale of ["fi", "en", "sv", "th"] as const) {
+    await t.test(locale, async () => {
+      const recipe = siteContent.recipes.find(entry => entry.recipeId === "kermainen-lohipata" && entry.locale === locale);
+      assert.ok(recipe);
+      const page = await browser.newPage();
+      try {
+        const url = server.base + recipe.routePath;
+        await page.goto(url);
+        const increase = page.getByRole("button", { name: recipeUi[locale].increase, exact: true });
+        const batch = page.locator(".serving-control output");
+        const eaten = page.locator("#eaten-recipe-portion");
+        const step = page.locator(".recipe-steps input").first();
+        const method = page.locator(".recipe-glycemic-load__caption a").first();
+        await increase.click();
+        await eaten.selectOption("1.5");
+        await step.check();
+        await method.press("Enter");
+        await page.waitForURL(server.base + glycemicLoadPath(locale) + "#kermainen-lohipata");
+        await page.goBack();
+        await page.waitForURL(url);
+        await increase.waitFor();
+        assert.equal(await batch.textContent(), String(recipe.servings + 1));
+        assert.equal(await eaten.inputValue(), "1.5");
+        assert.equal(await step.isChecked(), true);
+      } finally {
+        await page.close();
+      }
+    });
+  }
+});
+
 // UX-009-002: use real published recipe routes, not a separate rendering
 // implementation. Generate an actual A4 PDF as well as inspecting print media.
 test("WP-05 four-language recipe printing preserves selections, nutrition and cooking state", async t => {

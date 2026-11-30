@@ -104,7 +104,7 @@ export function EstimateSummary({ result, locale }: { result: EvidenceResult; lo
 import { track } from "@/features/privacy/analytics";
 
 export function RecipePrintFallback({ title, children }: { title: ReactNode; children: ReactNode }) {
-  return <div className="recipe-print-fallback">
+  return <div className="recipe-print-fallback" hidden>
     <p><strong>{title}</strong></p>
     {children}
   </div>;
