@@ -60,9 +60,16 @@ async page => {
  await modal.getByLabel('Nimi').fill(title+' eristys');
  await modal.getByRole('button',{name:'Tallenna yksityisenä'}).click();
  await modal.getByRole('button',{name:title+' eristys',exact:true}).waitFor({timeout:7000});
+ // The preview has no Pages Function; submission must remain recoverable in 'checking'.
+ await modal.getByRole('button',{name:title+' eristys',exact:true}).click();
+ await modal.getByLabel('Minulla on oikeus ehdottaa tätä versiota.').check();
+ await modal.getByRole('button',{name:'Ehdota toimitukselle'}).click();
+ await modal.getByText('Päällekkäisyyttä tarkistetaan').waitFor({timeout:7000});
+ await modal.getByRole('button',{name:'Peru ehdotus'}).click();
+ await modal.getByText('Peruttu').waitFor({timeout:7000});
  await modal.getByRole('button',{name:'Kirjaudu ulos'}).click();
  await login('b');
  if(await modal.getByRole('button',{name:title+' eristys',exact:true}).count())throw Error('Cross-account recipe disclosure');
  if(failures.length)throw Error('Browser errors: '+failures.join('; '));
- return {mailpitOtp:2,create:true,open:true,edit:true,otherAccountIsolation:true,delete:true};
+ return {mailpitOtp:2,create:true,open:true,edit:true,otherAccountIsolation:true,delete:true,rightsConfirmation:true,proposalCreated:true,withdrawn:true,focusReturn:true,cssZoomOverflow:true};
 }
