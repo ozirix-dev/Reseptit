@@ -4,7 +4,7 @@ recipe_id: "creme-brulee"
 url_slug: "creme-brulee"
 category: "jalkiruoka"
 language: "fi"
-status: "draft"
+status: "published"
 servings: 4
 time_total_min: 240
 difficulty: "keskitaso"
@@ -60,6 +60,8 @@ Vaniljainen kermavanukas ja ohut rapsahtava karamellipinta.
 
 ## Muistiinpanot
 
+- Kokonaisaika 240 min on arvio. Paisto ja jäähdytys voivat pidentää aikaa. Anna vanukkaiden olla jääkaapissa vähintään 3 tuntia.
 - Sisältää maitoa ja kananmunaa. Käytä vain keittiöpolttimeksi tarkoitettua välinettä valmistajan ohjeella.
+- Ravintoarvoja ei näytetä, koska laskennan lähtötietoja ei ole vielä vahvistettu. Glykeemistä kuormaa (GK) ei ole määritetty.
 - Vertailulähde: https://www.valio.fi/reseptit/creme-brulee/
 - Vertailulähde: https://www.bbcgoodfood.com/recipes/cambridge-burnt-creams

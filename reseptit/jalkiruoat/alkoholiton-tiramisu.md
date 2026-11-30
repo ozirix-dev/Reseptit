@@ -4,7 +4,7 @@ recipe_id: "alkoholiton-tiramisu"
 url_slug: "alkoholiton-tiramisu"
 category: "jalkiruoka"
 language: "fi"
-status: "draft"
+status: "published"
 servings: 6
 time_total_min: 255
 difficulty: "helppo"
@@ -60,5 +60,6 @@ Kahvin, kaakaon ja mascarponen kerrosjälkiruoka ilman raakaa kananmunaa täytte
 ## Muistiinpanot
 
 - Sisältää maitoa, tavallisesti myös vehnää ja kananmunaa kekseissä. Ei raakaa munaa täytteessä.
+- Ravintoarvoja ei näytetä, koska laskennan lähtötietoja ei ole vielä vahvistettu. Glykeemistä kuormaa (GK) ei ole määritetty.
 - Vertailulähde: https://buttercut.org/tiramisu
 - Vertailulähde: https://www.insidetherustickitchen.com/eggless-tiramisu/

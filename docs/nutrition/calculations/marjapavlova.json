@@ -1,0 +1,80 @@
+{
+  "recipeId": "marjapavlova",
+  "sourceHash": "8e9531fa3f383e8c7c828d047bcde3cb5a7745c27f9832e5fc469d5abf82e3a5",
+  "calculatedAt": "2026-11-29",
+  "servings": 6,
+  "scope": "Paikallinen FI-esikatselu, ravintoarvot pidätetty.",
+  "reviewerStatus": "AUTOMATED ONLY",
+  "carbohydrateOutput": "AVAILABLE_EXCLUDING_FIBRE",
+  "ingredients": [
+    {
+      "item": "pastöroitua marenkiin soveltuvaa nestemäistä valkuaista",
+      "amount": 133,
+      "unit": "ml",
+      "excludedReason": "Koko reseptin numeerinen laskenta on pidätetty."
+    },
+    {
+      "item": "hienoa sokeria",
+      "amount": 200,
+      "unit": "g",
+      "excludedReason": "Koko reseptin numeerinen laskenta on pidätetty."
+    },
+    {
+      "item": "sitruunamehua marenkiin",
+      "amount": 15,
+      "unit": "ml",
+      "excludedReason": "Koko reseptin numeerinen laskenta on pidätetty."
+    },
+    {
+      "item": "maissitärkkelystä",
+      "amount": 2,
+      "unit": "tl",
+      "excludedReason": "Koko reseptin numeerinen laskenta on pidätetty."
+    },
+    {
+      "item": "tuoreita mansikoita, puhdistettu paino",
+      "amount": 400,
+      "unit": "g",
+      "excludedReason": "Koko reseptin numeerinen laskenta on pidätetty."
+    },
+    {
+      "item": "tuoreita vadelmia",
+      "amount": 200,
+      "unit": "g",
+      "excludedReason": "Koko reseptin numeerinen laskenta on pidätetty."
+    },
+    {
+      "item": "tomusokeria marjoille",
+      "amount": 1,
+      "unit": "rkl",
+      "excludedReason": "Koko reseptin numeerinen laskenta on pidätetty."
+    },
+    {
+      "item": "sitruunamehua marjoille",
+      "amount": 5,
+      "unit": "ml",
+      "excludedReason": "Koko reseptin numeerinen laskenta on pidätetty."
+    },
+    {
+      "item": "rasvaista crème fraîchea",
+      "amount": 300,
+      "unit": "g",
+      "excludedReason": "Koko reseptin numeerinen laskenta on pidätetty."
+    },
+    {
+      "item": "tomusokeria täytteeseen",
+      "amount": 25,
+      "unit": "g",
+      "excludedReason": "Koko reseptin numeerinen laskenta on pidätetty."
+    },
+    {
+      "item": "vaniljauutetta",
+      "amount": 0.25,
+      "unit": "tl",
+      "excludedReason": "Koko reseptin numeerinen laskenta on pidätetty."
+    }
+  ],
+  "publicationStatus": "WITHHELD_SOURCE_INCOMPLETE",
+  "withholdingReason": "133 ml:n pastöroidun valkuaisen tarkka tuote ja massa, crème fraîchen rasvapitoisuus sekä marjoihin lisättävän tomusokerin ruokalusikallinen grammoina puuttuvat.",
+  "batchId": "batch-33319"
+}

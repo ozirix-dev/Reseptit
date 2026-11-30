@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "recipe_id": "creme-brulee",
+  "source_path": "reseptit/jalkiruoat/creme-brulee.md",
+  "source_sha256": "8c484867744b94375051c8983b4ba2a8e9c5d7d2f54ac05c3a52aece4329bd69",
+  "decision": "approved",
+  "reviewed_by": "Misc",
+  "reviewed_at": "2026-11-29",
+  "origin": {
+    "kind": "adaptation",
+    "sources": [
+      "https://www.valio.fi/reseptit/creme-brulee/",
+      "https://www.bbcgoodfood.com/recipes/cambridge-burnt-creams"
+    ]
+  },
+  "nutrition_evidence": "docs/nutrition/calculations/creme-brulee.json",
+  "checks": {
+    "duplicates": {
+      "status": "pass",
+      "notes": "Misc varmisti yhden FI-identiteetin, kolme siihen sidottua kieliluonnosta ja yhden FI-reitin aiemman lähdevertailun ja paikallisen koonnin perusteella.",
+      "reference": "https://github.com/ozirix-dev/ReportHub/blob/342ab867974fe373dffcb654ab23a878477fb22c/reports/active/2026-11-29-recipavo-tuotannon-reseptimaara.md#L520"
+    },
+    "ingredients": {
+      "status": "pass",
+      "notes": "Miscin katselmus: Valion perusmitat, neljä keltuaista ja neljä annosvuokaa. Vesihaude jää syötävien ainesosien ulkopuolelle.",
+      "reference": "https://github.com/ozirix-dev/ReportHub/blob/342ab867974fe373dffcb654ab23a878477fb22c/reports/active/2026-11-29-recipavo-tuotannon-reseptimaara.md#L520"
+    },
+    "method": {
+      "status": "pass",
+      "notes": "Miscin katselmus: 150 °C:n vesihaude, 35–45 min kypsennys ja vähintään kolme tuntia kylmässä. Keittiöpolttimella viimeistelty sokeripinta.",
+      "reference": "https://github.com/ozirix-dev/ReportHub/blob/342ab867974fe373dffcb654ab23a878477fb22c/reports/active/2026-11-29-recipavo-tuotannon-reseptimaara.md#L520"
+    },
+    "food_safety": {
+      "status": "pass",
+      "notes": "Miscin katselmus: Maito ja muna ilmoitettu, keskusta vähintään 71 °C, kuuma vesihaude käsitellään varoen, nopea jäähdytys ja polttimen valmistajaohje.",
+      "reference": "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures"
+    },
+    "servings_and_time": {
+      "status": "pass",
+      "notes": "Miscin katselmus: Neljä annosta. 240 min on toimituksellinen arvio; paisto ja jäähdytys voivat pidentää aikaa, ja jääkaappiaika on vähintään kolme tuntia.",
+      "reference": "https://github.com/ozirix-dev/ReportHub/blob/342ab867974fe373dffcb654ab23a878477fb22c/reports/active/2026-11-29-recipavo-tuotannon-reseptimaara.md#L520"
+    },
+    "nutrition": {
+      "status": "pass",
+      "notes": "Misc hyväksyi näkyvän pidätyksen. Neljä ravintokenttää ovat null ja Recipe JSON-LD ei sisällä ravintoarvoja. Kuohukerman ja kevytmaidon tuotetiedot, sokerin ja vaniljan massasidonnat sekä neljän keltuaisen syötävä massa eivät ole lopullisesti varmennettuja. Vesihaude jää syötävien ainesosien ulkopuolelle.",
+      "reference": "https://github.com/ozirix-dev/ReportHub/blob/342ab867974fe373dffcb654ab23a878477fb22c/reports/active/2026-11-29-recipavo-tuotannon-reseptimaara.md#L520"
+    },
+    "glycemic": {
+      "status": "unavailable",
+      "notes": "GK-arvo on pidätetty. J03:n alkuperäinen NO_RELIABLE_GK-ehdokas säilyy. Näkyvä huomautus ja paikallisen reitin tarkistus kattavat nykyisen FI-version.",
+      "reference": "https://github.com/ozirix-dev/Reseptit/pull/1010#issuecomment-7174731057"
+    }
+  },
+  "image_receipt": {
+    "reviewer": "Misc",
+    "status": "pass",
+    "image_git_blob": "508495002cfabd59e108517e164354d6b18b462b",
+    "image_sha256": "60c0239c638d7e757263e28375360aee4aae925a93c5b10fb03cabea1a94fb3d",
+    "alt": "Crème brûlée eli paahtovanukas, tekoälykuvitus"
+  },
+  "independent_receipt": {
+    "reference": "RH261-MISC-J03-FI-3 + RH261-MISC-J03-FI-TIME-DELTA",
+    "codex_thread_id": "01a21b94-c104-7b21-8392-1900ed7c171c",
+    "permanent_reference": "https://github.com/ozirix-dev/ReportHub/blob/342ab867974fe373dffcb654ab23a878477fb22c/reports/active/2026-11-29-recipavo-tuotannon-reseptimaara.md#L520",
+    "candidate_tree": "966b7acd8d683dcf87d27f5f10d894778d12555b",
+    "base": "a066017791f22984dcd3a3d2ee7de1dad0059fb7",
+    "fi_blob": "c064fa50277ca5bff163b5c48fd11659f278f4f0",
+    "fi_sha256": "8c484867744b94375051c8983b4ba2a8e9c5d7d2f54ac05c3a52aece4329bd69",
+    "preview_page_sha256": "a8705a5dfc656f00e6608a397479f0b8bb5bfbb4a70eb926381e2069e028f2f6"
+  },
+  "owner_receipt": {
+    "owner": "Chat 2",
+    "reference": "https://chatgpt.com/g/g-p-6ad73c78d0248191b460c5be315478a6-reseptit/c/6b0baaaa-fab4-83eb-a368-9c703fa47232#a2df16fc-4785-44a0-a1a2-a6a0ec67ad24",
+    "receipt_id": "C2-J03-FI-ONLY-966B7ACD",
+    "candidate_tree": "966b7acd8d683dcf87d27f5f10d894778d12555b",
+    "scope": "FI-only. Four null values and EN/SV/TH Drafts."
+  }
+}

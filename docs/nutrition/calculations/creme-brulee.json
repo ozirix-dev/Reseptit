@@ -1,0 +1,56 @@
+{
+  "recipeId": "creme-brulee",
+  "sourceHash": "9b019052d5fe35338b983bb582718bed2354d9789a7e8a1154a873504705fff9",
+  "calculatedAt": "2026-11-29",
+  "servings": 4,
+  "scope": "Paikallinen FI-esikatselu, ravintoarvot pidätetty.",
+  "reviewerStatus": "AUTOMATED ONLY",
+  "carbohydrateOutput": "AVAILABLE_EXCLUDING_FIBRE",
+  "ingredients": [
+    {
+      "item": "kuohukermaa",
+      "amount": 330,
+      "unit": "ml",
+      "excludedReason": "Koko reseptin numeerinen laskenta on pidätetty."
+    },
+    {
+      "item": "kevytmaitoa",
+      "amount": 100,
+      "unit": "ml",
+      "excludedReason": "Koko reseptin numeerinen laskenta on pidätetty."
+    },
+    {
+      "item": "vaniljatankoa",
+      "amount": 0.5,
+      "unit": "kpl",
+      "excludedReason": "Koko reseptin numeerinen laskenta on pidätetty."
+    },
+    {
+      "item": "keltuaista",
+      "amount": 4,
+      "unit": "kpl",
+      "excludedReason": "Koko reseptin numeerinen laskenta on pidätetty."
+    },
+    {
+      "item": "sokeria",
+      "amount": 50,
+      "unit": "ml",
+      "excludedReason": "Koko reseptin numeerinen laskenta on pidätetty."
+    },
+    {
+      "item": "hienoa ruokokidesokeria pinnalle",
+      "amount": 4,
+      "unit": "tl",
+      "excludedReason": "Koko reseptin numeerinen laskenta on pidätetty."
+    },
+    {
+      "item": "kuumaa vettä vesihauteeseen, ei syödä",
+      "amount": null,
+      "unit": "",
+      "excludedReason": "Vesihauteeseen käytetty vesi ei ole tarjoiltava ainesosa."
+    }
+  ],
+  "publicationStatus": "WITHHELD_SOURCE_INCOMPLETE",
+  "withholdingReason": "Kuohukerman ja kevytmaidon tuotetiedot, sokerin ja vaniljan massasidonnat sekä neljän keltuaisen syötävä massa eivät ole lopullisesti varmennettuja. Vesihaude jää syötävien ainesosien ulkopuolelle.",
+  "batchId": "batch-33319"
+}
