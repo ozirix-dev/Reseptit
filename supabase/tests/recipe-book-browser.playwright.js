@@ -90,6 +90,8 @@ async page => {
  await modal.getByRole('button',{name:'Kirjaudu ulos'}).click();
  await login('b');
  if(await modal.getByRole('button',{name:title+' eristys',exact:true}).count())throw Error('Cross-account recipe disclosure');
+ if(await modal.getByText('Peruttu',{exact:true}).count())throw Error('Cross-account proposal status disclosure');
+ if(await modal.getByText(privateNote,{exact:true}).count())throw Error('Cross-account private note disclosure');
  if(failures.length)throw Error('Browser errors: '+failures.join('; '));
- return {mailpitOtp:2,create:true,open:true,edit:true,otherAccountIsolation:true,delete:true,rightsConfirmation:true,proposalCreated:true,withdrawn:true,focusReturn:true,defaultZoomOverflow:true,nativeZoom200Verified:false};
+ return {mailpitOtp:2,create:true,open:true,edit:true,otherAccountIsolation:true,proposalIsolation:true,privateNoteIsolation:true,delete:true,rightsConfirmation:true,proposalCreated:true,withdrawn:true,focusReturn:true,defaultZoomOverflow:true,nativeZoom200Verified:false};
 }
