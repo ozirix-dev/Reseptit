@@ -51,7 +51,7 @@ export default function RecipeBookDialog({ config, onClose }: { config: BookConf
   const [token, setToken] = useState("");
   const [book, setBook] = useState<Book>(initialBook);
   const [queue, setQueue] = useState<EditorialProposal[]>([]);
-  type Cursor = { at: string; id: string } | null;
+  type Cursor = { kind: "recipes" | "proposals" | "editorial"; at: string; id: string } | null;
   const [recipeCursor, setRecipeCursor] = useState<Cursor>(null);
   const [proposalCursor, setProposalCursor] = useState<Cursor>(null);
   const [editorCursor, setEditorCursor] = useState<Cursor>(null);
