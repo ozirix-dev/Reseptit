@@ -57,8 +57,8 @@ export function makeBookClient(config: BookConfig) {
     list: (token: string) => call<Book>("/rest/v1/rpc/recipe_book_read", {}, token),
     page: <T>(token: string, kind: "recipes" | "proposals" | "editorial", offset: number) =>
       call<T[]>("/rest/v1/rpc/recipe_book_page", { kind, page_offset: offset }, token),
-    cursorPage: <T>(token: string, kind: "recipes" | "proposals" | "editorial", cursor: { at: string; id: string } | null) =>
-      call<{ items: T[]; nextCursor: { at: string; id: string } | null }>(
+    cursorPage: <T>(token: string, kind: "recipes" | "proposals" | "editorial", cursor: { kind: "recipes" | "proposals" | "editorial"; at: string; id: string } | null) =>
+      call<{ items: T[]; nextCursor: { kind: "recipes" | "proposals" | "editorial"; at: string; id: string } | null }>(
         "/rest/v1/rpc/recipe_book_cursor_page", { kind, after_cursor: cursor }, token),
     open: (token: string, id: string) => call<Recipe | null>("/rest/v1/rpc/recipe_book_read", { recipe_id: id }, token),
     write: (token: string, action: WriteAction, id: string | null, revision: number | null, content: RecipeContent | null, requestId: string) =>
