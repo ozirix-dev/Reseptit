@@ -10,8 +10,8 @@ import { GkAlternatives, originalGkClassDisclosure, portionCopy, RecipePortionSu
 import { formatOriginalPortionGk } from "./gk80-format";
 import { recipeHeroAvifMedia, recipeHeroSizes } from "./image-layout";
 import type { RecipeImage } from "@/types/content";
-import { useEffect, useState } from "react";
-import { Link, useLocation, useNavigationType } from "react-router-dom";
+import { useEffect, useRef, useState } from "react";
+import { Link, useLocation, useNavigate, useNavigationType, useOutletContext, type Location } from "react-router-dom";
 import { useContent } from "@/lib/content";
 import { glycemicLoadPath, recipeIndexPath, recipeLocaleFromPath, recipeLocaleName, recipeUi } from "./recipe-i18n";
 import { formatRecipeIngredient, hasFractionalEgg, ingredientNumberLocales, nextServingCount } from "./servings";
@@ -53,8 +53,10 @@ export function RecipePage() {
 }
 
 function RecipePageContent({ entry, visit }: { entry: string | null; visit: string }) {
-  const { pathname, search } = useLocation();
+  const { key, pathname, search } = useLocation();
+  const navigate = useNavigate();
   const navigationType = useNavigationType();
+  const previousLocation = useOutletContext<Location | null>();
   const { recipe, translations, glycemicRecipe } = useContent();
   const defaults = recipe?.servings ?? 1;
   const remembered = entry && navigationType === "POP" ? cookingHistory.get(entry) : undefined;
@@ -65,7 +67,20 @@ function RecipePageContent({ entry, visit }: { entry: string | null; visit: stri
   const locale = recipe?.locale ?? recipeLocaleFromPath(pathname);
   const labels = recipeUi[locale];
   const tools = toolUi[locale];
+  const guideLink = useRef<HTMLAnchorElement>(null);
+  const guideTarget = glycemicLoadPath(locale) + (recipe ? "#" + recipe.recipeId : "");
   useEffect(() => setHydrated(true), []);
+  useEffect(() => {
+    if (!hydrated || navigationType !== "POP" || previousLocation?.state?.recipeGuideReturnKey !== key ||
+        previousLocation.pathname + previousLocation.hash !== guideTarget) return;
+    const link = guideLink.current;
+    if (!link || document.activeElement !== document.body) return;
+    link.focus({ preventScroll: true });
+    const { top, bottom } = link.getBoundingClientRect();
+    if (top < 4 || bottom > window.innerHeight - 4) {
+      link.scrollIntoView({ block: "center", inline: "nearest", behavior: "instant" });
+    }
+  }, [guideTarget, hydrated, key, navigationType, previousLocation]);
   useEffect(() => {
     if (!entry) return;
     // Keep cooking state in memory for a return to this visit only.
@@ -115,7 +130,14 @@ function RecipePageContent({ entry, visit }: { entry: string | null; visit: stri
   const portionEvidence = glycemicRecipe?.portionEvidence;
   const ingredientGk = portionEvidence?.gkIngredientSubset;
   const gkMethodLink = <p className="recipe-glycemic-load__caption">
-    <Link to={`${glycemicLoadPath(locale)}#${recipe.recipeId}`} aria-label={`${gkCopy[locale].see} · ${recipe.title}`}>
+    <Link ref={guideLink} to={guideTarget} aria-label={`${gkCopy[locale].see} · ${recipe.title}`}
+      onClick={event => {
+        if (event.defaultPrevented || event.detail !== 0 || event.button !== 0 ||
+            event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
+            document.activeElement !== event.currentTarget) return;
+        event.preventDefault();
+        void navigate(guideTarget, { state: { recipeGuideReturnKey: key } });
+      }}>
       {gkCopy[locale].see} ↗
     </Link>
   </p>;
