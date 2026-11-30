@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "recipe_id": "kirsikkaclafoutis",
+  "source_path": "reseptit/jalkiruoat/kirsikkaclafoutis.md",
+  "source_sha256": "e2ba4ad72923b97ece6b42e0c7135a18e36a2499de87e7fcb1fd6e0d45c647cd",
+  "decision": "approved",
+  "reviewed_by": "Misc",
+  "reviewed_at": "2026-11-29",
+  "origin": {
+    "kind": "adaptation",
+    "sources": [
+      "https://raymondblanc.com/recipes/cherry-clafoutis/",
+      "https://www.everand.com/book/330653357/Kitchen-Secrets",
+      "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures",
+      "https://www.ruokavirasto.fi/elintarvikkeet/ohjeita-kuluttajille/kasittely-ja-sailyttaminen/lampotila/tietoa-elintarvikkeiden-sailytysajoista/"
+    ]
+  },
+  "nutrition_evidence": "docs/nutrition/calculations/kirsikkaclafoutis.json",
+  "checks": {
+    "duplicates": {
+      "status": "pass",
+      "notes": "Misc hyväksyi erottelun. Codex 5:n seulassa lähin koneosuma oli mehevä suklaakakku (0,585). Samat leivonta-aineet selittävät osuman; kirsikat paistetaan kaadettavassa taikinassa."
+    },
+    "ingredients": {
+      "status": "pass",
+      "notes": "Miscin täsmäkatselmus hyväksyi rajauksen. Raymond Blancin reseptin 12 ainesmäärää vastaavat luonnosta: 50 ml täysmaitoa, 75 ml kuohukermaa. Kirsikat ovat kypsiä, tuoreita ja kivettömiä; punnitusohje on toimituksellinen täsmennys."
+    },
+    "method": {
+      "status": "pass",
+      "notes": "Miscin täsmäkatselmus hyväksyi rajauksen. Blancin kirja nimeää 20 × 5 cm vuoan. 30 g on levitysmäärä, irtonainen sokeri ravistetaan pois. Kirsikat lisätään mehuineen, 180 °C ja 30–35 min alustavasti, lepo 10 min."
+    },
+    "food_safety": {
+      "status": "pass",
+      "notes": "Miscin täsmäkatselmus hyväksyi rajauksen. Maito, muna ja vehnä näkyvät. FoodSafety.govin munaruoan 71 °C on toimituksellinen kypsyysraja. Tähteiden nopea jäähdytys on Ruokaviraston kotikeittiöohjeesta."
+    },
+    "servings_and_time": {
+      "status": "pass",
+      "notes": "Miscin täsmäkatselmus hyväksyi rajauksen. Neljä annosta. 195 min on toimituksellinen arvio: 30 min valmistelua, 120 min maustumista, enintään 35 min paistoa ja noin 10 min lepoa. Todellinen paisto päättyy kypsyyskriteeriin."
+    },
+    "nutrition": {
+      "status": "pass",
+      "notes": "Miscin täsmäkatselmus hyväksyi rajauksen. Vuokaan mitatusta 30 g sokerista ravistetaan ylimäärä pois, joten syötävä määrä puuttuu. Lisäksi syötävä munamassa, vaniljauutteen ja suolan massa sekä annosmuunnosten ja valittujen tuotteiden laskentanäyttö odottavat hyväksyntää. Neljä null-arvoa ja lukijalle näkyvä pidätys hyväksytty, samoin Recipe JSON-LD ilman nutrition-kenttää. Numeeriset arvot pysyvät pidätettyinä."
+    },
+    "glycemic": {
+      "status": "unavailable",
+      "notes": "Miscin täsmäkatselmus hyväksyi rajauksen. Chat 3:n J03-kuitti NO_RELIABLE_GK. Numeerista GK:ta ei aseteta. https://github.com/ozirix-dev/ReportHub/pull/261#issuecomment-7255082313"
+    }
+  },
+  "image_preview": {
+    "status": "pass",
+    "git_blob": "cc9052827c9be40c0462c4ef383c46a3c3c4e701",
+    "sha256": "f8a1f2a6a3f1ed290ad2978267c5322009c74ee1efd3e0e93a39fddab1aab1a1",
+    "alt": "Ranskalainen kirsikkaclafoutis, tekoälykuvitus",
+    "observation": "Kuvassa on pyöreään vuokaan paistettu kirsikkaclafoutis ja nostettu pala. Nykyinen alt kertoo ruoan ja tekoälykuvituksen.",
+    "reviewer": "Misc",
+    "width": 1200,
+    "height": 800
+  },
+  "duplicate_screen": {
+    "author": "Codex 5",
+    "origin_source_blob": "39b4338dfc36a0bb5ddb7295654566c54951fa3b",
+    "report_sha256": "dd0bf3638759bb0f0b996b4d3a6b915009f58c614c431ea39ed06e7898ae32f6",
+    "nearest_recipe": "meheva-suklaakakku",
+    "similarity": 0.585
+  },
+  "independent_receipt": {
+    "reference": "RH261-MISC-CLAFOUTIS",
+    "thread_id": "01a21b94-c104-7b21-8392-1900ed7c171c",
+    "turn_id": "01a227ce-386b-7660-9a54-b4512d3b4a98",
+    "item_id": "exec-650c8397-4944-4f9a-aa06-2d7076945263",
+    "base": "5dd9803abcad49ffee35c364a725b0a3944af6d2",
+    "reviewed_tree": "61cf45aced358fde869659d1e449fa05cb12f964",
+    "fi_blob": "d5de79608dc6243a6ebef471741ff25a6725b68f",
+    "fi_sha256": "e2ba4ad72923b97ece6b42e0c7135a18e36a2499de87e7fcb1fd6e0d45c647cd",
+    "route_proof_sha256": "e4b862f4d9887b81028c9c5956020348fa71ba848a2e9c5e872f2a31d83f1782"
+  }
+}

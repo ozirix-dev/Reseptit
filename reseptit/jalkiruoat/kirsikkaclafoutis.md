@@ -4,7 +4,7 @@ recipe_id: "kirsikkaclafoutis"
 url_slug: "kirsikkaclafoutis"
 category: "jalkiruoka"
 language: "fi"
-status: "draft"
+status: "published"
 servings: 4
 time_total_min: 195
 difficulty: "keskitaso"
@@ -65,13 +65,15 @@ Kirsikat kypsyvät pehmeässä, ruskistetulla voilla maustetussa munamaitotaikin
 
 ## Valmistus
 
-1. Sekoita kivettömät kirsikat ja niille varattu sokeri, peitä ja anna maustua jääkaapissa 2 tuntia.
-2. Kuumenna uuni 180 °C:seen. Voitele matala, halkaisijaltaan noin 20–24 cm:n uunivuoka 10 g:lla voita, sokeroi 30 g:lla sokeria ja ravista ylimäärä pois.
+1. Poista kypsistä tuoreista kirsikoista kivet ja punnitse 450 g kivettömiä kirsikoita. Sekoita kirsikat ja niille varattu sokeri, peitä ja anna maustua jääkaapissa 2 tuntia.
+2. Kuumenna uuni 180 °C:seen. Voitele pyöreä, halkaisijaltaan 20 cm:n ja noin 5 cm syvä keraaminen tai valurautainen uunivuoka 10 g:lla voita, sokeroi pohja ja reunat 30 g:lla sokeria ja ravista irtonainen ylimäärä pois ennen taikinan lisäämistä.
 3. Vatkaa munat, taikinan sokeri ja vanilja. Ruskista 20 g voita pienessä kattilassa, älä polta. Sekoita munaseokseen jauhot, maito, kerma, suola ja hieman jäähtynyt voi.
 4. Lisää kirsikat mehuineen ja kaada vuokaan. Paista 30–35 minuuttia, tarvittaessa pidempään, kunnes keskiosa on hyytynyt ja vähintään 71 °C. Anna levätä 10 minuuttia.
 
 ## Muistiinpanot
 
 - Sisältää maitoa, kananmunaa ja vehnää. Tarkista myös kirsikat kivien varalta.
+- Tarjoa levännyt clafoutis lämpimänä. Jaa tähteet tarvittaessa mataliin astioihin, jäähdytä nopeasti ja siirrä jääkaappiin.
+- Ravintoarvoja ei näytetä, koska laskennan lähtötietoja ei ole vielä vahvistettu. Glykeemistä kuormaa (GK) ei ole määritetty.
 - Vertailulähde: https://raymondblanc.com/recipes/cherry-clafoutis/
 - Vertailulähde: https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures
