@@ -90,9 +90,11 @@ async page => {
  await rightsCheckbox.check();
  await page.waitForFunction(() => {
    const dialog=document.querySelector('dialog.recipe-book-dialog');
-   const rights=dialog?.querySelector('input[type="checkbox"]');
+   const rights=Array.from(dialog?.querySelectorAll('label')??[])
+     .find(label=>label.textContent?.includes('Minulla on oikeus ehdottaa tätä versiota.'))
+     ?.querySelector('input[type="checkbox"]');
    const suggest=Array.from(dialog?.querySelectorAll('button')??[]).find(button=>button.textContent?.trim()==='Ehdota toimitukselle');
-   return !!rights?.checked && !!suggest && !suggest.disabled;
+   return rights?.checked === true && !!suggest && !suggest.disabled;
  },null,{timeout:7000});
  await modal.getByRole('button',{name:'Ehdota toimitukselle'}).click();
  await modal.getByText('Päällekkäisyyttä tarkistetaan').waitFor({timeout:7000});
