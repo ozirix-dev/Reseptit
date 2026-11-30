@@ -1,0 +1,62 @@
+{
+  "recipeId": "sitruuna-kapristurska",
+  "sourceHash": "c9dfe89ade437ce644694e6aa57368a2f23d65391f692bcb9fc6965b9102b96d",
+  "calculatedAt": "2026-11-29",
+  "servings": 2,
+  "scope": "Paikallinen FI-esikatselu, kaikki ravintokentät pidätetty.",
+  "reviewerStatus": "AUTOMATED ONLY",
+  "carbohydrateOutput": "AVAILABLE_EXCLUDING_FIBRE",
+  "ingredients": [
+    {
+      "item": "ruodotonta nahatonta turskafileetä",
+      "amount": 2,
+      "unit": "kpl",
+      "excludedReason": "Reseptin numeerinen ravintolaskenta on pidätetty."
+    },
+    {
+      "item": "vehnäjauhoja",
+      "amount": 2,
+      "unit": "rkl",
+      "excludedReason": "Reseptin numeerinen ravintolaskenta on pidätetty."
+    },
+    {
+      "item": "oliiviöljyä",
+      "amount": 2,
+      "unit": "rkl",
+      "excludedReason": "Reseptin numeerinen ravintolaskenta on pidätetty."
+    },
+    {
+      "item": "voita",
+      "amount": 40,
+      "unit": "g",
+      "excludedReason": "Reseptin numeerinen ravintolaskenta on pidätetty."
+    },
+    {
+      "item": "valutettuja kapriksia",
+      "amount": 35,
+      "unit": "g",
+      "excludedReason": "Reseptin numeerinen ravintolaskenta on pidätetty."
+    },
+    {
+      "item": "valmista kasvislientä",
+      "amount": 100,
+      "unit": "ml",
+      "excludedReason": "Reseptin numeerinen ravintolaskenta on pidätetty."
+    },
+    {
+      "item": "sitruunaa",
+      "amount": 0.5,
+      "unit": "kpl",
+      "excludedReason": "Reseptin numeerinen ravintolaskenta on pidätetty."
+    },
+    {
+      "item": "hienonnettua persiljaa",
+      "amount": 1,
+      "unit": "rkl",
+      "excludedReason": "Reseptin numeerinen ravintolaskenta on pidätetty."
+    }
+  ],
+  "publicationStatus": "WITHHELD_SOURCE_INCOMPLETE",
+  "withholdingReason": "Fileiden syötävä massa, ruokaan jäänyt jauho ja paistorasva sekä kasvisliemen täsmätuote ja tarjoiltu kastikesaanto ovat vahvistamatta.",
+  "batchId": "batch-33320"
+}
