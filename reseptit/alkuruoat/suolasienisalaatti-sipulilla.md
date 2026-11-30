@@ -67,8 +67,9 @@ Suolasienisalaatti sipulilla on suomalainen alkuruoka. Määrät ja ajat ovat Re
 ## Muistiinpanot
 
 - **Tila:** Suomenkielinen resepti julkaistu. Englannin-, ruotsin- ja thaikieliset versiot ovat luonnoksia.
-- **Lähde- ja valmistusnäyttö:** Toimituksellinen sovitus on verrattu päivättyyn lähdekatselmointiin ja testattuihin ulkoisiin valmistusohjeisiin. Mittasuhteet eivät ole Recipavon itse keittiössä mitattuja.
+- **Lähde- ja valmistusnäyttö:** Valmistustavan vertailuna on [Marttojen sienisalaatti](https://www.martat.fi/reseptit/sienisalaatti/), joka on testattu Marttakeittiössä. Tämän reseptin määrät sekä smetanan ja ranskankerman suhde ovat Recipavon toimituksellinen sovitus. Mittasuhteita ei ole mitattu Recipavon omassa keittiössä.
 - **Ruokaturva:** Sienilaji ja sen vaadittu esikäsittely on varmistettava. Suolaus ei poista sienten mahdollisia myrkkyjä. Käytä vain turvallisesti käsiteltyjä ruokasieniä.
+- **Allergeenit:** Sisältää maitoa.
 - **Ravintoarvot:** Ei laskettu; numeerisia makroja ei julkaista. GK: ei määritetty.
 - **Kuva ja käännökset:** 720 × 720 WebP on tekoälyn luoma havainnekuva, ei valmistetun annoksen valokuva. Kuva on Git-versionhallinnassa ja SHA-256 kirjattu kuvamanifestiin. EN/SV/TH ovat luonnoksia; virallinen kielikohtainen julkaisuhyväksyntä puuttuu.
 
