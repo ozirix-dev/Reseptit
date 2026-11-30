@@ -4,7 +4,7 @@ recipe_id: "muhallabia-ruusuvesimaitovanukas"
 url_slug: "muhallabia-ruusuvesimaitovanukas"
 category: "jalkiruoka"
 language: "fi"
-status: "draft"
+status: "published"
 servings: 8
 time_total_min: 135
 difficulty: "helppo"
@@ -51,6 +51,7 @@ Hento ruusun tuoksu ja viileä, lusikoitava maitovanukas.
 
 ## Muistiinpanot
 
+- Ravintoarvoja ei näytetä, koska laskennan lähtötietoja ei ole vielä vahvistettu. Glykeemistä kuormaa (GK) ei ole määritetty.
 - Sisältää maitoa ja pistaasipähkinää. Käytä elintarvikelaatuista ruusuvettä.
 - Vertailulähde: https://feelgoodfoodie.net/recipe/muhallabia/
 - Vertailulähde: https://www.themediterraneandish.com/mahalabia-milk-pudding/

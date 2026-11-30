@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "recipe_id": "muhallabia-ruusuvesimaitovanukas",
+  "source_path": "reseptit/jalkiruoat/muhallabia-ruusuvesimaitovanukas.md",
+  "source_sha256": "cf217dde1073375e6c2add5b209566f4c33fc07489e40a4b0727b7fbd423409d",
+  "decision": "approved",
+  "reviewed_by": "Misc",
+  "reviewed_at": "2026-11-29",
+  "origin": {
+    "kind": "adaptation",
+    "sources": [
+      "https://feelgoodfoodie.net/recipe/muhallabia/",
+      "https://www.themediterraneandish.com/mahalabia-milk-pudding/"
+    ]
+  },
+  "nutrition_evidence": "docs/nutrition/calculations/muhallabia-ruusuvesimaitovanukas.json",
+  "checks": {
+    "duplicates": {
+      "status": "pass",
+      "notes": "Misc varmisti yhden FI-identiteetin ja kolme sidottua kieliluonnosta. Nimi- ja reseptivertailussa crème caramel, pistaasijogurtti ja gulab jamun ovat eri ruokalajeja."
+    },
+    "ingredients": {
+      "status": "pass",
+      "notes": "Misc varmisti Jawadin lähtömäärien likimääräisen metrisen vastineen 960/120/80/5 ml. Pistaasin 20 g on omistajan hyväksymä toimituksellinen määrä.",
+      "reference": "https://feelgoodfoodie.net/recipe/muhallabia/"
+    },
+    "method": {
+      "status": "pass",
+      "notes": "Misc varmisti poreilun ja 5–7 minuutin paksunnuksen Jawadilta sekä vähintään kahden tunnin kylmähyydytyksen Kakishilta.",
+      "reference": "https://www.themediterraneandish.com/mahalabia-milk-pudding/"
+    },
+    "food_safety": {
+      "status": "pass",
+      "notes": "Misc hyväksyi maito- ja pistaasimerkinnät, elintarvikelaatuisen ruusuveden, nopean jäähdytyksen pienissä astioissa sekä 0–5 °C:n säilytyksen enintään kaksi vuorokautta.",
+      "reference": "https://www.ruokavirasto.fi/elintarvikkeet/ohjeita-kuluttajille/kasittely-ja-sailyttaminen/lampotila/tietoa-elintarvikkeiden-sailytysajoista/"
+    },
+    "servings_and_time": {
+      "status": "pass",
+      "notes": "Misc hyväksyi kahdeksan annosta ja toimituksellisen 135 minuutin arvion (5 min valmistelu, 10 min kypsennys, vähintään 120 min kylmähyydytys). Jäähdytys voi pidentää toteutunutta aikaa.",
+      "reference": "https://feelgoodfoodie.net/recipe/muhallabia/"
+    },
+    "nutrition": {
+      "status": "pass",
+      "notes": "Misc hyväksyi kaikkien neljän kentän pidätyksen hyväksymättömien syötetietojen vuoksi. Näkyvä pidätyslause ja ravintoarvoton Recipe JSON-LD tarkistettu paikalliselta esikatseluoriginilta."
+    },
+    "glycemic": {
+      "status": "unavailable",
+      "notes": "Misc hyväksyi GK-pidätyksen. Luotettavan annoskohtaisen laskennan lähtötiedot puuttuvat, ja näkyvä teksti kertoo, ettei GK:ta ole määritetty.",
+      "reference": "https://github.com/ozirix-dev/ReportHub/pull/261#issuecomment-7258651998"
+    }
+  },
+  "image_receipt": {
+    "reviewer": "Misc",
+    "status": "pass",
+    "image_git_blob": "a3af7216bf4ff0f2e3c793a0230064f4a94f4a60",
+    "image_sha256": "7bba8945cfd1f4a865a7a8d052be5a6bcba4fb26fbcaec916dbd4fe7216c02da",
+    "alt": "Muhallabia, ruusuvesimaitovanukas, tekoälykuvitus"
+  },
+  "independent_receipt": {
+    "reference": "RH261-MISC-MUHALLABIA",
+    "codex_thread_id": "01a21b94-c104-7b21-8392-1900ed7c171c",
+    "message_id": "msg_0b8adaec934badca016b0c50493dac87d297454c350aae2d4d",
+    "verification_sha256": "3a98d7ccc1731860de3ce4248756486a7a9f9d0aa0dbcc69687500a819e81b93",
+    "fi_blob": "496cd566ca515e949ed8da4ebc76043512150557",
+    "fi_sha256": "cf217dde1073375e6c2add5b209566f4c33fc07489e40a4b0727b7fbd423409d",
+    "preview_page_sha256": "defce813cdf7fd370c13ce0049fecc9e78069e1644e4dcd36301ded221146cf0",
+    "base": "a066017791f22984dcd3a3d2ee7de1dad0059fb7"
+  }
+}

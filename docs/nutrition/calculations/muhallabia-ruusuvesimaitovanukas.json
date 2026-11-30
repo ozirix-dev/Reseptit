@@ -1,0 +1,44 @@
+{
+  "recipeId": "muhallabia-ruusuvesimaitovanukas",
+  "sourceHash": "cc5d79e4460b05aff24d2b3409454bdca2d717476c7608a21f3f70ae599dee5c",
+  "calculatedAt": "2026-11-29",
+  "servings": 8,
+  "scope": "Kahdeksan annoksen FI-ehdokas. Kaikki julkaistavat ravintokentät pidätetään.",
+  "reviewerStatus": "AUTOMATED ONLY",
+  "carbohydrateOutput": "AVAILABLE_EXCLUDING_FIBRE",
+  "ingredients": [
+    {
+      "item": "täysmaitoa",
+      "amount": 960,
+      "unit": "ml",
+      "excludedReason": "Valitun täysmaidon ravintolähde ja massaan perustuvan lähteen vaatima tiheys puuttuvat."
+    },
+    {
+      "item": "sokeria",
+      "amount": 120,
+      "unit": "ml",
+      "excludedReason": "Hyväksytty tilavuus–massamuunnos puuttuu."
+    },
+    {
+      "item": "maissitärkkelystä",
+      "amount": 80,
+      "unit": "ml",
+      "excludedReason": "Hyväksytty tilavuus–massamuunnos puuttuu."
+    },
+    {
+      "item": "elintarvikelaatuista ruusuvettä",
+      "amount": 5,
+      "unit": "ml",
+      "excludedReason": "Tuote ja mahdolliset lisäaineet sekä tarvittaessa tiheys ovat avoimia."
+    },
+    {
+      "item": "kuorittuja suolattomia pistaaseja",
+      "amount": 20,
+      "unit": "g",
+      "excludedReason": "Määrä on vahvistettu. Koko reseptin laskenta on edelleen pidätetty."
+    }
+  ],
+  "publicationStatus": "WITHHELD_SOURCE_INCOMPLETE",
+  "withholdingReason": "Kaikki neljä arvoa pidätetään. Sokerin ja maissitärkkelyksen tilavuus–massamuunnoksia ei ole hyväksytty. Täysmaidon ja elintarvikelaatuisen ruusuveden täsmätuote ja tarvittava tiheyspohja puuttuvat.",
+  "batchId": "batch-33318"
+}
