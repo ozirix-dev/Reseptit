@@ -18,6 +18,11 @@ async page => {
  if(!await page.getByRole('button',{name:'Oma reseptikirja',exact:true}).evaluate(el=>el===document.activeElement))throw Error('Trigger focus not restored');
  await page.getByRole('button',{name:'Oma reseptikirja',exact:true}).click();
  await modal.waitFor();
+ if(!await modal.getByRole('button',{name:'Sulje'}).evaluate(el=>el===document.activeElement))throw Error('Reopened dialog focus missing');
+ await page.keyboard.press('Tab');
+ if(!await modal.evaluate(el=>el.contains(document.activeElement)))throw Error('Tab escaped modal');
+ await page.keyboard.press('Shift+Tab');
+ if(!await modal.evaluate(el=>el.contains(document.activeElement)))throw Error('Reverse Tab escaped modal');
  await page.evaluate(()=>{ document.documentElement.style.zoom='2'; });
  const overflow=await modal.evaluate(el=>({width:el.scrollWidth,client:el.clientWidth}));
  if(overflow.width>overflow.client+1)throw Error('Dialog horizontal overflow at 200% zoom');
