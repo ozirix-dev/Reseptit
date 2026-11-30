@@ -104,20 +104,32 @@ export default function RecipeBookDialog({ config, onClose }: { config: BookConf
     setMoreEditorial(firstEditorial.length === 100);
   }
 
+  function appendDistinct<T extends { id: string }>(existing: T[], incoming: T[]): T[] {
+    const seen = new Set(existing.map(item => item.id));
+    return [...existing, ...incoming.filter(item => {
+      if (seen.has(item.id)) return false;
+      seen.add(item.id);
+      return true;
+    })];
+  }
+
   function loadMore(kind: "recipes" | "proposals" | "editorial") {
     void execute(async () => {
       if (kind === "recipes") {
         const page = await client.page<Book["recipes"][number]>(token, kind, recipeOffset);
-        setBook(old => ({ ...old, recipes: [...old.recipes, ...page] }));
+        setBook(old => ({ ...old, recipes: appendDistinct(old.recipes, page) }));
         setRecipeOffset(old => old + 100); setMoreRecipes(page.length === 100);
+        if (page.some(item => book.recipes.some(previous => previous.id === item.id))) setNotice("Lista muuttui selaamisen aikana. Päivitä lista, jotta kaikki reseptit näkyvät.");
       } else if (kind === "proposals") {
         const page = await client.page<Book["proposals"][number]>(token, kind, proposalOffset);
-        setBook(old => ({ ...old, proposals: [...old.proposals, ...page] }));
+        setBook(old => ({ ...old, proposals: appendDistinct(old.proposals, page) }));
         setProposalOffset(old => old + 100); setMoreProposals(page.length === 100);
+        if (page.some(item => book.proposals.some(previous => previous.id === item.id))) setNotice("Lista muuttui selaamisen aikana. Päivitä lista, jotta kaikki ehdotukset näkyvät.");
       } else {
         const page = await client.page<EditorialProposal>(token, kind, editorOffset);
-        setQueue(old => [...old, ...page]);
+        setQueue(old => appendDistinct(old, page));
         setEditorOffset(old => old + 100); setMoreEditorial(page.length === 100);
+        if (page.some(item => queue.some(previous => previous.id === item.id))) setNotice("Toimitusjono muuttui selaamisen aikana. Päivitä lista.");
       }
     });
   }
