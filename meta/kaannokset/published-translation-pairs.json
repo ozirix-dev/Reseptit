@@ -2919,6 +2919,22 @@
         "sv",
         "th"
       ]
+    },
+    {
+      "recipe_id": "savupororullat-kantarelleilla",
+      "locales": [
+        "en",
+        "sv",
+        "th"
+      ],
+      "draftPromotion": {
+        "sourceSha256": "fcc993994652dd27f1fc7364cb8cecbebd4f0a97abe57a5f61a583f7d6e7982e",
+        "locales": [
+          "en",
+          "sv",
+          "th"
+        ]
+      }
     }
   ]
 }

@@ -3,13 +3,16 @@ import { reviewedTranslationLocales, starterSnapshotText } from "./reviewed-tran
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
+import { fileURLToPath } from "node:url";
+import { auditTranslations } from "../scripts/translation-audit";
+import { changedSemanticReviewErrors, loadSemanticEvidence } from "../scripts/translation-semantic-review";
 
 const root = new URL("../../", import.meta.url);
 const inventory = JSON.parse(readFileSync(new URL("docs/reviews/new-recipes/chat4-eight-starters-translation-snapshot.json", root), "utf8"));
 const allowedPublished = new Set(["punajuuricarpaccio-vuohenjuustolla", "nokkosletut-puolukoilla"]);
 const localeSet = ["fi", "en", "sv", "th"] as const;
 
-test("Chat-4 eight published Finnish starters retain draft translation gates and exact inventory", () => {
+test("Chat-4 eight published Finnish starters retain draft translation gates and exact inventory", async () => {
   assert.equal(inventory.inventory_purpose, "snapshot_only_not_semantic_approval");
   assert.equal(inventory.publication_authorized_for_translations, false);
   assert.equal(inventory.independent_semantic_approval, false);
@@ -19,7 +22,21 @@ test("Chat-4 eight published Finnish starters retain draft translation gates and
   assert.equal(Object.keys(inventory.files).length, 32);
   for (const id of inventory.recipes as string[]) {
     const sourcePath = "reseptit/alkuruoat/" + id + ".md";
-    const published = allowedPublished.has(id) ? reviewedTranslationLocales(id, sourcePath) : [];
+    let published: readonly string[] = allowedPublished.has(id) ? reviewedTranslationLocales(id, sourcePath) : [];
+    if (id === "savupororullat-kantarelleilla") {
+      const result = await auditTranslations([id]);
+      assert.deepEqual(result.errors, []);
+      published = result.rows.map(row => row.locale).sort();
+      if (published.length > 0) {
+        const index = JSON.parse(readFileSync(new URL("meta/kaannokset/published-translation-pairs.json", root), "utf8"));
+        const row = index.sources.find((entry: { recipe_id: string }) => entry.recipe_id === id);
+        assert.deepEqual(row?.draftPromotion?.locales.toSorted(), ["en", "sv", "th"]);
+        assert.deepEqual(published, ["en", "sv", "th"]);
+        const paths = new Set(published.map(locale => `kaannokset/${locale}/alkuruoat/${id}.md`));
+        const evidence = await loadSemanticEvidence(fileURLToPath(root));
+        assert.deepEqual(changedSemanticReviewErrors(result, paths, evidence), []);
+      }
+    }
     assert.ok(published.length === 0 || published.length === 3, id + ": complete reviewed promotion");
     for (const lang of localeSet) {
       const path = lang === "fi" ? `reseptit/alkuruoat/${id}.md` : `kaannokset/${lang}/alkuruoat/${id}.md`;

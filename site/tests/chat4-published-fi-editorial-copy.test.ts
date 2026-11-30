@@ -3,6 +3,7 @@ import { reviewedTranslationLocales, starterSnapshotText } from "./reviewed-tran
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
+import { auditTranslations } from "../scripts/translation-audit";
 import { parseMarkdown } from "../src/content/markdown";
 import { recipeFrontmatterSchema } from "../src/content/schema";
 
@@ -17,7 +18,7 @@ const ids = [
   "nokkosletut-puolukoilla",
 ] as const;
 
-test("eight published Chat-4 FI appetizers have current public copy and source approval pins", () => {
+test("eight published Chat-4 FI appetizers have current public copy and source approval pins", async () => {
   for (const id of ids) {
     const recipePath = "reseptit/alkuruoat/" + id + ".md";
     const source = starterSnapshotText(recipePath);
@@ -44,6 +45,21 @@ test("eight published Chat-4 FI appetizers have current public copy and source a
     assert.equal(currentReview.decision, "approved", id);
     assert.equal(currentReview.source_path, recipePath, id);
     assert.equal(currentReview.source_sha256, createHash("sha256").update(current.replaceAll("\r\n", "\n")).digest("hex"), id);
+
+    if (id === "savupororullat-kantarelleilla" && current !== source) {
+      const release = await auditTranslations([id]);
+      assert.deepEqual(release.errors, [], id);
+      assert.deepEqual(release.rows.map(row => row.locale).sort(), ["en", "sv", "th"], id + ": reviewed language promotion");
+
+      const bytes = Buffer.from(current.replaceAll("\r\n", "\n"), "utf8");
+      const blob = createHash("sha1").update(`blob ${bytes.length}\0`).update(bytes).digest("hex");
+      assert.equal(blob, "5ce3b487c441da49ea753e4d3cb5929a6717a94d", id + ": independently reviewed FI blob");
+      assert.equal(currentReview.source_revision_reconciliation?.previous_reviewed_source_sha256, digest, id);
+      assert.equal(currentReview.source_revision_reconciliation?.current_reviewed_source_sha256, currentReview.source_sha256, id);
+      assert.equal(currentReview.source_revision_reconciliation?.reference,
+        "https://github.com/ozirix-dev/ReportHub/pull/261#issuecomment-7258438872", id + ": permanent FI delta review");
+      continue;
+    }
 
     if (id !== "punajuuricarpaccio-vuohenjuustolla" && id !== "nokkosletut-puolukoilla") {
       assert.equal(current, source, id + ": FI approval remains exact");
