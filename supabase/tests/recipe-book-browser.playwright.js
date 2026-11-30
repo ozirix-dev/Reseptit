@@ -92,6 +92,19 @@ async page => {
  if(await modal.getByRole('button',{name:title+' eristys',exact:true}).count())throw Error('Cross-account recipe disclosure');
  if(await modal.getByText('Peruttu',{exact:true}).count())throw Error('Cross-account proposal status disclosure');
  if(await modal.getByText(privateNote,{exact:true}).count())throw Error('Cross-account private note disclosure');
+ // Mobile-width regression: the authenticated dialog must remain usable without horizontal clipping.
+ await page.setViewportSize({width:375,height:667});
+ const mobile=await modal.evaluate(el=>{
+   const rect=el.getBoundingClientRect();
+   const save=Array.from(el.querySelectorAll('button')).find(button=>button.textContent?.trim()==='Tallenna yksityisenä');
+   return {left:rect.left,right:rect.right,viewport:innerWidth,scrollWidth:el.scrollWidth,clientWidth:el.clientWidth,savePresent:!!save};
+ });
+ if(mobile.left < -1 || mobile.right > mobile.viewport+1)throw Error('Mobile dialog exceeds viewport');
+ if(mobile.scrollWidth > mobile.clientWidth+1)throw Error('Mobile dialog has horizontal overflow');
+ if(!mobile.savePresent)throw Error('Mobile authenticated form missing save control');
+ await modal.getByRole('button',{name:'Sulje'}).click();
+ await modal.waitFor({state:'detached'});
+ await page.waitForFunction(() => document.activeElement?.textContent?.trim() === 'Oma reseptikirja',null,{timeout:3000});
  if(failures.length)throw Error('Browser errors: '+failures.join('; '));
- return {mailpitOtp:2,create:true,open:true,edit:true,otherAccountIsolation:true,proposalIsolation:true,privateNoteIsolation:true,delete:true,rightsConfirmation:true,proposalCreated:true,withdrawn:true,focusReturn:true,defaultZoomOverflow:true,nativeZoom200Verified:false};
+ return {mailpitOtp:2,create:true,open:true,edit:true,otherAccountIsolation:true,proposalIsolation:true,privateNoteIsolation:true,delete:true,rightsConfirmation:true,proposalCreated:true,withdrawn:true,focusReturn:true,defaultZoomOverflow:true,mobile375Layout:true,mobileFocusReturn:true,nativeZoom200Verified:false};
 }
