@@ -130,8 +130,8 @@ assert.deepEqual((await rpc("page", { kind: "proposals", page_offset: 0 }, b)).r
 const editorial0 = (await rpc("page", { kind: "editorial", page_offset: 0 }, b)).result;
 const editorial1 = (await rpc("page", { kind: "editorial", page_offset: 100 }, b)).result;
 assert.equal(editorial0.length, 100);
-assert.equal(editorial1.length, 1);
-assert.equal(new Set([...editorial0, ...editorial1].map(item => item.id)).size, 101);
+assert.equal(editorial1.length, 2);
+assert.equal(new Set([...editorial0, ...editorial1].map(item => item.id)).size, 102);
 for (const item of proposalFixtures) {
   await rpc("write", write("delete", item.recipeId, 1, null), a);
 }
