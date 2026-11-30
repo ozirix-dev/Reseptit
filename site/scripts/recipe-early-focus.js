@@ -26,11 +26,29 @@
     }
   }
 
-  source.addEventListener("keydown", event => {
-    if (!event.isTrusted || event.defaultPrevented || event.key !== "Enter" || event.repeat ||
-        event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
-        document.querySelector(".recipe-steps input")) return;
-    nav.updateCurrentEntry({ state: { ...nav.currentEntry.getState(), recipavoEarlyGuide: source.href } });
+  let keyboardClick = null;
+  let guideNavigation = null;
+
+  source.addEventListener("click", event => {
+    keyboardClick = event.isTrusted && event.detail === 0 && !event.defaultPrevented &&
+      !event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey &&
+      document.activeElement === source && !document.querySelector(".recipe-steps input") ? event : null;
+  });
+
+  nav.addEventListener("navigate", event => {
+    guideNavigation = keyboardClick && !keyboardClick.defaultPrevented && event.userInitiated &&
+      event.sourceElement === source && !event.destination.sameDocument &&
+      event.destination.url === source.href ? event : null;
+    keyboardClick = null;
+  });
+
+  window.addEventListener("pagehide", () => {
+    if (guideNavigation && !guideNavigation.defaultPrevented && !guideNavigation.signal.aborted) {
+      nav.updateCurrentEntry({ state: {
+        ...nav.currentEntry.getState(), recipavoEarlyGuide: guideNavigation.destination.url,
+      } });
+    }
+    guideNavigation = null;
   });
 
   restore();

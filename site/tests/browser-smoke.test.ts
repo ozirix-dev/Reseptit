@@ -881,6 +881,45 @@ test("first GK guide Back restores focus before recipe hydration", async t => {
   }
 });
 
+test("a cancelled early Enter does not restore GK focus after a subsequent touch", async t => {
+  const server = await localImageServer("dist");
+  t.after(() => server.close());
+  const browser = await launchBrowser();
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  const recipeUrl = server.base + "/kermainen-lohipata/";
+  const guideUrl = server.base + glycemicLoadPath("fi") + "#kermainen-lohipata";
+  let releaseEntry!: () => void;
+  const entryGate = new Promise<void>(resolve => { releaseEntry = resolve; });
+  await page.route("**/assets/index-*.js", async route => {
+    if (route.request().frame().url() === recipeUrl) await entryGate;
+    await route.continue();
+  });
+  const source = page.locator(".recipe-glycemic-load__caption a").first();
+  try {
+    await page.goto(recipeUrl, { waitUntil: "commit" });
+    await page.locator("#recipe-early-focus").waitFor({ state: "attached" });
+    assert.equal(await page.locator(".recipe-steps input").count(), 0);
+    await page.evaluate(() => {
+      document.addEventListener("keydown", event => {
+        if (event.key === "Enter") event.preventDefault();
+      }, { once: true });
+    });
+    await source.press("Enter");
+    assert.equal(page.url(), recipeUrl);
+    await source.tap();
+    await page.waitForURL(guideUrl, { waitUntil: "commit" });
+    await page.locator("#gk-recipe-search").waitFor();
+    await page.goBack({ waitUntil: "commit" });
+    await page.locator("#recipe-early-focus").waitFor({ state: "attached" });
+    assert.equal(await page.locator(".recipe-steps input").count(), 0);
+    assert.equal(await source.evaluate(link => link === document.activeElement), false);
+  } finally {
+    releaseEntry();
+    await page.close();
+  }
+});
+
 test("returning from the GK guide restores cooking state in every recipe language", async t => {
   const server = await localImageServer("dist");
   t.after(() => server.close());
