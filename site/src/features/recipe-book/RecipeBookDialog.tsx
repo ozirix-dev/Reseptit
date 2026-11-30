@@ -51,6 +51,12 @@ export default function RecipeBookDialog({ config, onClose }: { config: BookConf
   const [token, setToken] = useState("");
   const [book, setBook] = useState<Book>(initialBook);
   const [queue, setQueue] = useState<EditorialProposal[]>([]);
+  const [recipeOffset, setRecipeOffset] = useState(100);
+  const [proposalOffset, setProposalOffset] = useState(100);
+  const [editorOffset, setEditorOffset] = useState(100);
+  const [moreRecipes, setMoreRecipes] = useState(false);
+  const [moreProposals, setMoreProposals] = useState(false);
+  const [moreEditorial, setMoreEditorial] = useState(false);
   const [recipe, setRecipe] = useState<Recipe | null>(null);
   const [fields, setFields] = useState<Fields>(() => editable());
   const [rights, setRights] = useState(false);
@@ -69,6 +75,7 @@ export default function RecipeBookDialog({ config, onClose }: { config: BookConf
 
   function resetSession() {
     setToken(""); setBook(initialBook); setQueue([]); setRecipe(null); setFields(editable());
+    setRecipeOffset(100); setProposalOffset(100); setEditorOffset(100);
     setRights(false); setDeleteConfirm(false); setSent(false); setCode(""); lastRequest.current = undefined;
   }
 
@@ -89,7 +96,30 @@ export default function RecipeBookDialog({ config, onClose }: { config: BookConf
   async function refresh(accessToken: string) {
     const current = await client.list(accessToken);
     setBook(current);
-    setQueue(current.isEditor ? await client.editorial(accessToken) : []);
+    setRecipeOffset(100); setProposalOffset(100);
+    setMoreRecipes(current.recipes.length === 100);
+    setMoreProposals(current.proposals.length === 100);
+    const firstEditorial = current.isEditor ? await client.editorial(accessToken) : [];
+    setQueue(firstEditorial); setEditorOffset(100);
+    setMoreEditorial(firstEditorial.length === 100);
+  }
+
+  function loadMore(kind: "recipes" | "proposals" | "editorial") {
+    void execute(async () => {
+      if (kind === "recipes") {
+        const page = await client.page<Book["recipes"][number]>(token, kind, recipeOffset);
+        setBook(old => ({ ...old, recipes: [...old.recipes, ...page] }));
+        setRecipeOffset(old => old + 100); setMoreRecipes(page.length === 100);
+      } else if (kind === "proposals") {
+        const page = await client.page<Book["proposals"][number]>(token, kind, proposalOffset);
+        setBook(old => ({ ...old, proposals: [...old.proposals, ...page] }));
+        setProposalOffset(old => old + 100); setMoreProposals(page.length === 100);
+      } else {
+        const page = await client.page<EditorialProposal>(token, kind, editorOffset);
+        setQueue(old => [...old, ...page]);
+        setEditorOffset(old => old + 100); setMoreEditorial(page.length === 100);
+      }
+    });
   }
 
   function open(next: Recipe | null) {
@@ -165,6 +195,7 @@ export default function RecipeBookDialog({ config, onClose }: { config: BookConf
         const opened = await client.open(token, item.id);
         if (opened) open(opened); else setNotice("Reseptiä ei löytynyt.");
       })}>{item.title}</button></li>)}</ul>
+      {moreRecipes && <button type="button" disabled={pending} onClick={() => loadMore("recipes")}>Näytä lisää reseptejä</button>}
       <form onSubmit={save}>
         <fieldset disabled={pending}>
           <legend>{recipe ? "Muokkaa reseptiä" : "Uusi yksityinen resepti"}</legend>
@@ -209,6 +240,7 @@ export default function RecipeBookDialog({ config, onClose }: { config: BookConf
             await write("withdraw", item.id, item.revision); await refresh(token);
           })}>Peru ehdotus</button>}
       </li>)}</ul>
+      {moreProposals && <button type="button" disabled={pending} onClick={() => loadMore("proposals")}>Näytä lisää ehdotuksia</button>}
       {book.isEditor && <><h3>Toimituksen arvioitavat ehdotukset</h3>
         {queue.map(item => <article key={item.id}>
           <h4>{item.snapshot.title}</h4>
@@ -222,6 +254,7 @@ export default function RecipeBookDialog({ config, onClose }: { config: BookConf
               await client.decide(token, item, decision); await refresh(token);
             })}>{label}</button>)}
         </article>)}
+        {moreEditorial && <button type="button" disabled={pending} onClick={() => loadMore("editorial")}>Näytä lisää toimituksen ehdotuksia</button>}
       </>}
     </>}
   </dialog>;
