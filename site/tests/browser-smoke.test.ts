@@ -825,6 +825,101 @@ async function usePrintDisclosureFallback(page: import("playwright").Page) {
   assert.equal(removed, 1, "simulate a browser using the print fallback");
 }
 
+test("first GK guide Back restores focus before recipe hydration", async t => {
+  const server = await localImageServer("dist");
+  t.after(() => server.close());
+  const browser = await launchBrowser();
+  t.after(() => browser.close());
+
+  for (const locale of ["fi", "en", "sv", "th"] as const) {
+    await t.test(locale, async () => {
+      const recipe = siteContent.recipes.find(item => item.recipeId === "kermainen-lohipata" && item.locale === locale);
+      assert.ok(recipe);
+      const page = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+      let releaseEntry!: () => void;
+      const entryGate = new Promise<void>(resolve => { releaseEntry = resolve; });
+      let held = 0;
+      const recipeUrl = server.base + recipe.routePath;
+      const source = ".recipe-glycemic-load__caption a";
+      await page.route("**/assets/index-*.js", async route => {
+        if (route.request().frame().url() === recipeUrl) {
+          held++;
+          await entryGate;
+        }
+        await route.continue();
+      });
+      try {
+        await page.goto(recipeUrl, { waitUntil: "commit" });
+        await page.locator("#recipe-early-focus").waitFor({ state: "attached" });
+        await page.evaluate(() => { document.documentElement.dataset.firstRecipe = "yes"; });
+        assert.equal(await page.locator(".recipe-steps input").count(), 0);
+        await page.locator(source).first().press("Enter");
+        await page.waitForURL(server.base + glycemicLoadPath(locale) + "#kermainen-lohipata", { waitUntil: "commit" });
+        await page.locator("#gk-recipe-search").waitFor();
+        assert.equal(await page.locator("html").getAttribute("data-first-recipe"), null);
+        await page.goBack({ waitUntil: "commit" });
+        await page.locator("#recipe-early-focus").waitFor({ state: "attached" });
+        assert.ok(held > 0);
+        assert.equal(await page.locator(".recipe-steps input").count(), 0);
+        const focusedAndVisible = await page.locator(source).first().evaluate(link => {
+          const rect = link.getBoundingClientRect();
+          const midpoint = document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2);
+          return document.activeElement === link && rect.top >= 0 && rect.bottom <= innerHeight &&
+            midpoint !== null && link.contains(midpoint);
+        });
+        assert.equal(focusedAndVisible, true);
+        await page.keyboard.press("Tab");
+        assert.equal(await page.evaluate(selector => {
+          const active = document.activeElement;
+          return Boolean(active?.closest("main") && !active.matches(selector) && active.getAttribute("href") !== "#main");
+        }, source), true);
+      } finally {
+        releaseEntry();
+        await page.close();
+      }
+    });
+  }
+});
+
+test("a cancelled early Enter does not restore GK focus after a subsequent touch", async t => {
+  const server = await localImageServer("dist");
+  t.after(() => server.close());
+  const browser = await launchBrowser();
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  const recipeUrl = server.base + "/kermainen-lohipata/";
+  const guideUrl = server.base + glycemicLoadPath("fi") + "#kermainen-lohipata";
+  let releaseEntry!: () => void;
+  const entryGate = new Promise<void>(resolve => { releaseEntry = resolve; });
+  await page.route("**/assets/index-*.js", async route => {
+    if (route.request().frame().url() === recipeUrl) await entryGate;
+    await route.continue();
+  });
+  const source = page.locator(".recipe-glycemic-load__caption a").first();
+  try {
+    await page.goto(recipeUrl, { waitUntil: "commit" });
+    await page.locator("#recipe-early-focus").waitFor({ state: "attached" });
+    assert.equal(await page.locator(".recipe-steps input").count(), 0);
+    await page.evaluate(() => {
+      document.addEventListener("keydown", event => {
+        if (event.key === "Enter") event.preventDefault();
+      }, { once: true });
+    });
+    await source.press("Enter");
+    assert.equal(page.url(), recipeUrl);
+    await source.tap();
+    await page.waitForURL(guideUrl, { waitUntil: "commit" });
+    await page.locator("#gk-recipe-search").waitFor();
+    await page.goBack({ waitUntil: "commit" });
+    await page.locator("#recipe-early-focus").waitFor({ state: "attached" });
+    assert.equal(await page.locator(".recipe-steps input").count(), 0);
+    assert.equal(await source.evaluate(link => link === document.activeElement), false);
+  } finally {
+    releaseEntry();
+    await page.close();
+  }
+});
+
 test("returning from the GK guide restores cooking state in every recipe language", async t => {
   const server = await localImageServer("dist");
   t.after(() => server.close());
