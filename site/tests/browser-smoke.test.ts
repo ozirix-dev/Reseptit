@@ -264,7 +264,9 @@ test("browser smoke: prerendered recipe pages, search filters, SEO, keyboard use
     assert.equal(await firstStep.isChecked(), false);
     await firstStep.check();
 
-    await page.getByRole("link", { name: "Reseptit, etusivu" }).click();
+    const brandHome = page.getByRole("link", { name: `${recipeUi.fi.brand} ${recipeUi.fi.tagline}`, exact: true });
+    assert.equal(await brandHome.getAttribute("aria-description"), recipeUi.fi.homeDestination);
+    await brandHome.click();
     await page.getByRole("heading", { name: "Reseptit" }).waitFor();
     await page.locator("#recipe-search").fill("Kermainen lohipata");
     await page.locator('.recipe-card__link[href="/kermainen-lohipata/"]').click();
@@ -277,14 +279,14 @@ test("browser smoke: prerendered recipe pages, search filters, SEO, keyboard use
     await page.waitForFunction(() => (document.querySelector<HTMLInputElement>("#recipe-search")?.value ?? "") === "lohi");
     await page.locator(".recipe-card-grid .recipe-card").first().waitFor();
     assert.ok((await page.locator('link[rel="canonical"]').getAttribute("href"))?.endsWith("/"));
-    await page.getByLabel("Kategoria").selectOption("jalkiruoka");
+    await page.getByRole("combobox", { name: "Kategoria", exact: true }).selectOption("jalkiruoka");
     await page.getByRole("status").getByText("Löytyi 0 reseptiä").waitFor();
     assert.match(page.url(), /[?&]q=lohi/);
     assert.match(page.url(), /[?&]category=jalkiruoka/);
     await page.getByRole("button", { name: "Tyhjennä haku ja suodattimet" }).click();
     await page.getByRole("searchbox", { name: "Hae reseptejä" }).fill("kukkakaali");
-    await page.getByLabel("Kategoria").selectOption("paaruoka");
-    await page.getByLabel("Ruokavalio").selectOption("vhh");
+    await page.getByRole("combobox", { name: "Kategoria", exact: true }).selectOption("paaruoka");
+    await page.getByRole("combobox", { name: "Ruokavalio", exact: true }).selectOption("vhh");
     assert.ok(await page.locator(".recipe-card-grid .recipe-card").count() > 0);
     assert.equal(await page.locator(".recipe-card__diet").count(), await page.locator(".recipe-card").count());
     await page.getByRole("searchbox", { name: "Hae reseptejä" }).fill("ei-tallaista-ainesosaa");
