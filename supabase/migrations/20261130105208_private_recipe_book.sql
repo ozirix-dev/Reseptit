@@ -199,9 +199,10 @@ end $$;
 
 create function recipe_book.editorial(proposal_id uuid, expected_revision integer, decision text) returns jsonb
 language plpgsql security definer set search_path = ''
-as $$
+as $
 declare actor uuid := recipe_book.member(); result jsonb;
 begin
+  perform recipe_book.no_store();
   perform recipe_book.no_store();
   if not exists (select from recipe_book.editorial_users e where e.user_id = actor) then
     raise exception using errcode = '42501', message = 'Editorial access required';
