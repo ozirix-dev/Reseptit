@@ -77,26 +77,30 @@ async page => {
  await modal.getByRole('button',{name:'Tallenna yksityisenä'}).click();
  await modal.getByRole('button',{name:title+' eristys',exact:true}).waitFor({timeout:7000});
  // The preview has no Pages Function; submission must remain recoverable in 'checking'.
+ // The recipe-open action is asynchronous: wait for the UI to settle before
+ // confirming rights, and report which phase failed instead of a generic timeout.
  await modal.getByRole('button',{name:title+' eristys',exact:true}).click();
- if(await modal.getByLabel('Yksityiset muistiinpanot').inputValue()!==privateNote)throw Error('Private note not retained in owner edit form');
- // Opening a recipe is asynchronous. Wait for the pending action to finish
- // before acknowledging rights; otherwise the checkbox can be reset by open().
+ const saveButton=modal.getByRole('button',{name:'Tallenna yksityisenä'});
+ const suggestButton=modal.getByRole('button',{name:'Ehdota toimitukselle'});
+ const rightsCheckbox=modal.getByLabel('Minulla on oikeus ehdottaa tätä versiota.');
  await page.waitForFunction(() => {
    const dialog=document.querySelector('dialog.recipe-book-dialog');
    const save=Array.from(dialog?.querySelectorAll('button')??[]).find(button=>button.textContent?.trim()==='Tallenna yksityisenä');
    return !!save && !save.disabled;
- },null,{timeout:7000});
- const rightsCheckbox=modal.getByLabel('Minulla on oikeus ehdottaa tätä versiota.');
+ },null,{timeout:7000}).catch(() => { throw Error('recipe-open phase: save button remained disabled'); });
+ if(await modal.getByLabel('Yksityiset muistiinpanot').inputValue()!==privateNote)
+   throw Error('recipe-open phase: private note not retained');
  await rightsCheckbox.check();
- await page.waitForFunction(() => {
-   const dialog=document.querySelector('dialog.recipe-book-dialog');
-   const rights=Array.from(dialog?.querySelectorAll('label')??[])
-     .find(label=>label.textContent?.includes('Minulla on oikeus ehdottaa tätä versiota.'))
-     ?.querySelector('input[type="checkbox"]');
-   const suggest=Array.from(dialog?.querySelectorAll('button')??[]).find(button=>button.textContent?.trim()==='Ehdota toimitukselle');
-   return rights?.checked === true && !!suggest && !suggest.disabled;
- },null,{timeout:7000});
- await modal.getByRole('button',{name:'Ehdota toimitukselle'}).click();
+ if(!await rightsCheckbox.isChecked())throw Error('rights phase: checkbox did not stay checked after check()');
+ // An asynchronous refresh can reset the confirmation after check().
+ // Do not bypass the guard: retry the user-level check once after the UI settles.
+ if(await suggestButton.isDisabled()) {
+   await saveButton.waitFor({state:'visible'});
+   if(!await rightsCheckbox.isChecked())await rightsCheckbox.check();
+ }
+ if(!await rightsCheckbox.isChecked())throw Error('rights phase: checkbox reset before proposal');
+ if(await suggestButton.isDisabled())throw Error('proposal phase: button disabled despite checked rights (content mismatch or pending action)');
+ await suggestButton.click();
  await modal.getByText('Päällekkäisyyttä tarkistetaan').waitFor({timeout:7000});
  const proposedOverflow=await modal.evaluate(el=>({width:el.scrollWidth,client:el.clientWidth}));
  if(proposedOverflow.width>proposedOverflow.client+1)throw Error('Proposal state horizontal overflow at CSS 200%');
