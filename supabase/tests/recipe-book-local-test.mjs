@@ -110,6 +110,29 @@ const decision = (await rpc("editorial", { proposal_id: proposal.id, expected_re
 assert.equal(decision.status, "approved_for_preparation");
 assert.equal((await rpc("read", {}, a)).result.proposals[0].status, decision.status);
 assert.equal((await rpc("read", {}, a)).result.proposals[0].review_detail, undefined);
+
+ // Exercise the remaining editorial decisions on distinct version-locked submissions.
+for (const editorialDecision of ["changes_requested", "rejected"]) {
+  const draft = (await rpc("write", write("create", null, null,
+    { ...payload, title: "Toimituspäätös " + editorialDecision }), a)).result;
+  const submitted = (await rpc("write", write("propose", draft.id, 1, null,
+    undefined, "recipe-proposal-v1"), a)).result;
+  const check = (await privileged("check_input", { proposal_id: submitted.id, submitter: a.user.id })).result;
+  assert.equal((await privileged("check_finish", {
+    proposal_id: submitted.id, submitter: a.user.id, queue_revision: check.queueRevision,
+    assessment: "owner_review_pending", corpus_revision: "7".repeat(40),
+    public_matches: [], review_detail: { fixture: true }
+  })).result, true);
+  const review = (await rpc("editorial", {}, b)).result;
+  assert.ok(review.some(item => item.id === submitted.id));
+  const result = (await rpc("editorial", {
+    proposal_id: submitted.id, expected_revision: 1, decision: editorialDecision
+  }, b)).result;
+  assert.equal(result.status, editorialDecision);
+  assert.equal((await rpc("read", {}, a)).result.proposals.find(item => item.id === submitted.id).status, editorialDecision);
+  await rpc("write", write("delete", draft.id, 1, null), a);
+}
+
 await rpc("write", write("withdraw", proposal.id, 2, null), a);
 assert.equal((await rpc("read", {}, a)).result.proposals[0].status, "withdrawn");
 assert.equal((await rpc("editorial", {}, b)).result.length, 0);
