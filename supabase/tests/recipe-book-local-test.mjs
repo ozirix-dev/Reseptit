@@ -43,6 +43,21 @@ assert.equal(firstPage.result.length, 1);
 assert.equal(firstPage.result[0].id, first.id);
 assert.deepEqual((await rpc("page", { kind: "recipes", page_offset: 0 }, b)).result, []);
 assert.deepEqual((await rpc("page", { kind: "recipes", page_offset: 100 }, a)).result, []);
+// Real 101+ item boundary: the oldest record must remain reachable.
+const bulkIds = [];
+for (let index = 0; index < 101; index++) {
+  const added = (await rpc("write", write("create", null, null,
+    { ...payload, title: "Sivutustesti " + String(index).padStart(3, "0") }), a)).result;
+  bulkIds.push(added.id);
+}
+const page0 = (await rpc("page", { kind: "recipes", page_offset: 0 }, a)).result;
+const page1 = (await rpc("page", { kind: "recipes", page_offset: 100 }, a)).result;
+assert.equal(page0.length, 100);
+assert.equal(page1.length, 2);
+assert.equal(new Set([...page0, ...page1].map(item => item.id)).size, 102);
+assert.ok([...page0, ...page1].some(item => item.id === first.id));
+assert.deepEqual((await rpc("page", { kind: "recipes", page_offset: 100 }, b)).result, []);
+for (const id of bulkIds) await rpc("write", write("delete", id, 1, null), a);
 await rpc("page", { kind: "recipes", page_offset: -1 }, a, 400);
 await rpc("page", { kind: "recipes", page_offset: 1 }, a, 400);
 await rpc("page", { kind: "editorial", page_offset: 0 }, a, [401,403,404]);
