@@ -76,30 +76,26 @@ async page => {
  await modal.getByLabel('Yksityiset muistiinpanot').fill(privateNote);
  await modal.getByRole('button',{name:'Tallenna yksityisenä'}).click();
  await modal.getByRole('button',{name:title+' eristys',exact:true}).waitFor({timeout:7000});
- // The preview has no Pages Function; submission must remain recoverable in 'checking'.
- // The recipe-open action is asynchronous: wait for the UI to settle before
- // confirming rights, and report which phase failed instead of a generic timeout.
+ // The preview has no Pages Function; proposal remains recoverable in 'checking'.
+ // Wait for the actual read RPC response. Merely checking an enabled save button
+ // can observe the previous recipe before the asynchronous open has completed.
+ const recipeRead=page.waitForResponse(response =>
+   response.url().includes('/rest/v1/rpc/recipe_book_read') && response.request().method()==='POST' &&
+   response.request().postData()?.includes('recipe_id'),{timeout:10000});
  await modal.getByRole('button',{name:title+' eristys',exact:true}).click();
- const saveButton=modal.getByRole('button',{name:'Tallenna yksityisenä'});
- const suggestButton=modal.getByRole('button',{name:'Ehdota toimitukselle'});
+ const openedResponse=await recipeRead;
+ if(!openedResponse.ok())throw Error('recipe-open phase: read RPC returned '+openedResponse.status());
+ const privateNotes=modal.getByLabel('Yksityiset muistiinpanot');
+ await page.waitForFunction(expected => {
+   const el=document.querySelector('dialog.recipe-book-dialog textarea[maxlength="6000"]');
+   return el?.value===expected;
+ },privateNote,{timeout:7000}).catch(() => { throw Error('recipe-open phase: private note not loaded'); });
+ if(await privateNotes.inputValue()!==privateNote)throw Error('recipe-open phase: private note mismatch');
  const rightsCheckbox=modal.getByLabel('Minulla on oikeus ehdottaa tätä versiota.');
- await page.waitForFunction(() => {
-   const dialog=document.querySelector('dialog.recipe-book-dialog');
-   const save=Array.from(dialog?.querySelectorAll('button')??[]).find(button=>button.textContent?.trim()==='Tallenna yksityisenä');
-   return !!save && !save.disabled;
- },null,{timeout:7000}).catch(() => { throw Error('recipe-open phase: save button remained disabled'); });
- if(await modal.getByLabel('Yksityiset muistiinpanot').inputValue()!==privateNote)
-   throw Error('recipe-open phase: private note not retained');
+ const suggestButton=modal.getByRole('button',{name:'Ehdota toimitukselle'});
  await rightsCheckbox.check();
- if(!await rightsCheckbox.isChecked())throw Error('rights phase: checkbox did not stay checked after check()');
- // An asynchronous refresh can reset the confirmation after check().
- // Do not bypass the guard: retry the user-level check once after the UI settles.
- if(await suggestButton.isDisabled()) {
-   await saveButton.waitFor({state:'visible'});
-   if(!await rightsCheckbox.isChecked())await rightsCheckbox.check();
- }
- if(!await rightsCheckbox.isChecked())throw Error('rights phase: checkbox reset before proposal');
- if(await suggestButton.isDisabled())throw Error('proposal phase: button disabled despite checked rights (content mismatch or pending action)');
+ if(!await rightsCheckbox.isChecked())throw Error('rights phase: confirmation not checked');
+ if(await suggestButton.isDisabled())throw Error('proposal phase: button disabled after completed recipe-open RPC and rights check');
  await suggestButton.click();
  await modal.getByText('Päällekkäisyyttä tarkistetaan').waitFor({timeout:7000});
  const proposedOverflow=await modal.evaluate(el=>({width:el.scrollWidth,client:el.clientWidth}));
