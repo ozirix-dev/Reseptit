@@ -10,7 +10,7 @@ export function RecipeBookButton() {
   function close() {
     setOpen(false);
     // The trigger remains mounted; restore keyboard focus after dismissing the modal.
-    trigger.current?.focus();
+    requestAnimationFrame(() => trigger.current?.focus());
   }
   if (!config) return null;
   return <>
