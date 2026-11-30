@@ -862,6 +862,58 @@ test("returning from the GK guide restores cooking state in every recipe languag
   }
 });
 
+test("two visits to the same recipe keep separate cooking history after instruction jumps", async t => {
+  const server = await localImageServer("dist");
+  t.after(() => server.close());
+  const browser = await launchBrowser();
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  const path = "/kermainen-lohipata/";
+  const recipe = siteContent.recipes.find(entry => entry.routePath === path);
+  assert.ok(recipe);
+  const url = server.base + path;
+  const batch = page.locator(".serving-control output");
+  const increase = page.getByRole("button", { name: recipeUi.fi.increase, exact: true });
+  const eaten = page.locator("#eaten-recipe-portion");
+  const step = page.locator(".recipe-steps input").first();
+  const jump = page.getByRole("link", { name: toolUi.fi.jump, exact: true });
+  const heading = page.locator("#recipe-instructions");
+
+  await page.goto(url);
+  await increase.click();
+  await increase.click();
+  await jump.press("Enter");
+  await page.waitForURL(url + "#recipe-instructions");
+  assert.equal(await heading.evaluate(node => node === document.activeElement), true);
+  await eaten.selectOption("1.5");
+  await step.check();
+  const firstVisit = await page.evaluate(() => window.history.state);
+
+  await page.locator(".article-breadcrumbs a").click();
+  await page.getByRole("searchbox").fill(recipe.title);
+  await page.locator(`a.recipe-card__link[href="${path}"]`).click();
+  await page.waitForURL(url);
+  await increase.waitFor();
+  assert.equal(await batch.textContent(), String(recipe.servings));
+  assert.equal(await step.isChecked(), false);
+  await increase.click();
+  await jump.press("Enter");
+  await page.waitForURL(url + "#recipe-instructions");
+  const secondVisit = await page.evaluate(() => window.history.state);
+  assert.equal(typeof firstVisit.key, "string");
+  assert.equal(typeof secondVisit.key, "string");
+  assert.notEqual(firstVisit.key, secondVisit.key);
+
+  await page.locator(".recipe-glycemic-load__caption a").first().click();
+  await page.waitForURL(server.base + glycemicLoadPath("fi") + "#kermainen-lohipata");
+  await page.evaluate(index => window.history.go(index - window.history.state.idx), firstVisit.idx);
+  await page.waitForURL(url + "#recipe-instructions");
+  await increase.waitFor();
+  assert.equal(await batch.textContent(), String(recipe.servings + 2));
+  assert.equal(await eaten.inputValue(), "1.5");
+  assert.equal(await step.isChecked(), true);
+});
+
 // UX-009-002: use real published recipe routes, not a separate rendering
 // implementation. Generate an actual A4 PDF as well as inspecting print media.
 test("WP-05 four-language recipe printing preserves selections, nutrition and cooking state", async t => {
