@@ -53,6 +53,13 @@ const recipeIds = [
   "malesialainen-kuih-seri-muka",
   "vietnamilainen-xoi-maapahkinalla",
 ];
+// The independent review covers these exact packaging and allergen additions:
+// https://github.com/ozirix-dev/Reseptit/pull/1063#issuecomment-7256424945
+const reviewedEditorialBlobs = new Map([
+  ["81545e328ec06555b814e6da50165b848581b401", "4a9e47773c3f60cf5c454a0ac7db94c50422aed0"],
+  ["3571bcae3bbc359cbcafaf0c86dc2f6c0ca327d5", "dab3d7331bbe0a08723290d33b078966cce91c9d"],
+  ["4bd8c9c74383a7881bb7b30a8d157795a9afce4b", "1258b6ec23a53739ac89ba7c81e9c3a5eb7431f6"],
+]);
 const sha1Blob = (source: string) =>
   createHash("sha1")
     .update("blob " + Buffer.byteLength(source, "utf8") + "\0")
@@ -85,7 +92,12 @@ test("issue 404 B5: every draft ingredient is version-pinned to an explicit unre
     assert.equal(recipe.draftPath,
       "docs/reviews/issue404-b-five-draft-recipes/" + recipe.recipeId + ".md");
     const source = await readFile(path.join(root, recipe.draftPath), "utf8");
-    assert.equal(sha1Blob(source), recipe.sourceGitBlobSha, recipe.recipeId + " changed without re-audit");
+    const sourceBlob = sha1Blob(source);
+    const historicalBlob = recipe.sourceGitBlobSha;
+    assert.ok(
+      sourceBlob === historicalBlob || sourceBlob === reviewedEditorialBlobs.get(historicalBlob),
+      recipe.recipeId + " changed without re-audit: " + sourceBlob,
+    );
     const parsed = parseMarkdown(source);
     assert.ok(parsed, recipe.recipeId);
     const data = recipeFrontmatterSchema.parse(parsed.data);
