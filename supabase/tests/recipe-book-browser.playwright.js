@@ -53,6 +53,8 @@ async page => {
  await modal.getByLabel('Nimi').fill(title);
  await modal.getByLabel('Ainekset, yksi per rivi.').fill('porkkana');
  await modal.getByLabel('Valmistusvaiheet, yksi per rivi').fill('Paahda.');
+ const privateNote='SALAINEN-MUISTIINPANO-'+runId;
+ await modal.getByLabel('Yksityiset muistiinpanot').fill(privateNote);
  await modal.getByRole('button',{name:'Tallenna yksityisenä'}).click();
  await modal.getByRole('button',{name:title,exact:true}).waitFor({timeout:7000});
  await modal.getByRole('button',{name:title,exact:true}).click();
@@ -67,9 +69,11 @@ async page => {
  await modal.getByRole('button',{name:title+' eristys',exact:true}).waitFor({timeout:7000});
  // The preview has no Pages Function; submission must remain recoverable in 'checking'.
  await modal.getByRole('button',{name:title+' eristys',exact:true}).click();
+ if(await modal.getByLabel('Yksityiset muistiinpanot').inputValue()!==privateNote)throw Error('Private note not retained in owner edit form');
  await modal.getByLabel('Minulla on oikeus ehdottaa tätä versiota.').check();
  await modal.getByRole('button',{name:'Ehdota toimitukselle'}).click();
  await modal.getByText('Päällekkäisyyttä tarkistetaan').waitFor({timeout:7000});
+ if(await modal.getByRole('heading',{name:'Toimituksen arvioitavat ehdotukset'}).count())throw Error('Non-editor unexpectedly has editorial queue');
  await modal.getByRole('button',{name:'Peru ehdotus'}).click();
  await modal.getByText('Peruttu').waitFor({timeout:7000});
  await modal.getByRole('button',{name:'Kirjaudu ulos'}).click();
