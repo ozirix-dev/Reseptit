@@ -55,6 +55,8 @@ export function makeBookClient(config: BookConfig) {
     verifyOtp: (email: string, otp: string) => call<{ access_token: string }>("/auth/v1/verify", { email, token: otp, type: "email" }),
     signOut: (token: string) => call("/auth/v1/logout?scope=local", {}, token),
     list: (token: string) => call<Book>("/rest/v1/rpc/recipe_book_read", {}, token),
+    page: <T>(token: string, kind: "recipes" | "proposals" | "editorial", offset: number) =>
+      call<T[]>("/rest/v1/rpc/recipe_book_page", { kind, page_offset: offset }, token),
     open: (token: string, id: string) => call<Recipe | null>("/rest/v1/rpc/recipe_book_read", { recipe_id: id }, token),
     write: (token: string, action: WriteAction, id: string | null, revision: number | null, content: RecipeContent | null, requestId: string) =>
       call<{ id: string; revision: number; status?: string }>("/rest/v1/rpc/recipe_book_write", {
