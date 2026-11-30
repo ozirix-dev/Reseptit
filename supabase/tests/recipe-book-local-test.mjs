@@ -37,6 +37,15 @@ const create = write("create", null, null, payload);
 const created = await rpc("write", create, a);
 assert.match(created.cache ?? "", /private.*no-store/i);
 const first = created.result;
+// Page API enforces ownership, aligned offsets and editorial role.
+const firstPage = await rpc("page", { kind: "recipes", page_offset: 0 }, a);
+assert.equal(firstPage.result.length, 1);
+assert.equal(firstPage.result[0].id, first.id);
+assert.deepEqual((await rpc("page", { kind: "recipes", page_offset: 0 }, b)).result, []);
+assert.deepEqual((await rpc("page", { kind: "recipes", page_offset: 100 }, a)).result, []);
+await rpc("page", { kind: "recipes", page_offset: -1 }, a, 400);
+await rpc("page", { kind: "recipes", page_offset: 1 }, a, 400);
+await rpc("page", { kind: "editorial", page_offset: 0 }, a, [401,403,404]);
 assert.deepEqual((await rpc("write", create, a)).result, first);
 await rpc("write", { ...create, value: { ...payload, title: "Toinen sisältö" } }, a, 400);
 assert.equal((await rpc("read", {}, b)).result.recipes.length, 0);
@@ -76,6 +85,7 @@ execFileSync("psql", ["-X","-v","ON_ERROR_STOP=1","-q","-c", "insert into recipe
 const { result: queue, cache } = await rpc("editorial", {}, b);
 assert.match(cache ?? "", /private.*no-store/i);
 assert.equal(queue.length, 1);
+assert.equal((await rpc("page", { kind: "editorial", page_offset: 0 }, b)).result.length, 1);
 assert.equal(queue[0].id, proposal.id);
 assert.equal(queue[0].snapshot.title, changed.title);
 assert.equal("notes" in queue[0].snapshot, false);
