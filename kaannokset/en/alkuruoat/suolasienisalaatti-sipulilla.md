@@ -42,22 +42,23 @@ ingredients:
 
 # Finnish salted mushroom salad with red onion
 
-Draft English adaptation for editorial review, not a tested Recipavo recipe.
+A Finnish starter with salted milkcaps, red onion and dill in a smetana and crème fraîche dressing. Recipavo adapted the quantities and timing and has not made the dish in its own kitchen.
 
 ## Instructions
 
-1. Use only edible salted milk-cap mushrooms positively identified and pre-treated according to their species. If too salty, soak briefly in cold water and drain well. Do not use false morels.
+1. Use only positively identified edible salted milkcaps that have been pretreated as required for their species and are ready to eat. If they are too salty, soak them in cold water and drain well. Do not use false morels.
 2. Squeeze excess liquid from the mushrooms; finely chop the mushrooms, red onion and dill.
 3. Mix the smetana, crème fraîche and lemon juice. Fold in the mushrooms, onion, dill and black pepper.
-4. Chill for about 20 minutes. Check the saltiness before serving.
+4. Refrigerate the salad for about 20 minutes to let the flavours develop. Check the saltiness, then serve cold.
 
-## Safety notes
+## Storage and safety
 
-Species-specific pre-treatment is essential; salting or soaking alone cannot make poisonous mushrooms safe.
+Follow the [Finnish Food Authority guidance on mushroom preparation](https://www.ruokavirasto.fi/elintarvikkeet/ohjeita-kuluttajille/turvallisen-kayton-ohjeet/ruokasienet/sienten-kasittely/) for the species you are using. Salting or soaking alone cannot make poisonous mushrooms safe. Keep the salad chilled.
 
-## Editorial notes
+**Allergens:** Contains milk.
 
-- English translation only; the Finnish original remains the source of truth.
-- Not ready for publication: ingredient quantities, preparation evidence, food safety and translation parity require independent review.
-- Numeric nutrition values and glycemic load have not been established.
-- The 720 × 720 WebP image is versioned in Git and checksum-pinned in the image manifest. It is an AI illustration, not a photograph of a prepared dish. This translation is still a draft and lacks its final semantic publication approval.
+## Notes
+
+- [Martat's mushroom salad](https://www.martat.fi/reseptit/sienisalaatti/), tested in the Martat kitchen, supports soaking and chopping prepared salted mushrooms and letting the salad rest in the refrigerator. The ratio of smetana to crème fraîche is Recipavo's adaptation.
+- Numerical nutrition values are withheld and glycemic load is undetermined.
+- The 720 × 720 WebP is an AI-generated illustration. The image is versioned in Git and pinned by checksum in the image manifest.

@@ -42,22 +42,23 @@ ingredients:
 
 # Saltad svampsallad med rödlök
 
-Svenskt utkast för redaktionell kontroll; ingen egen provlagning har gjorts.
+En finländsk förrätt med saltade riskor, rödlök och dill i en dressing med smetana och crème fraîche. Mängderna och tiden är Recipavos redaktionella anpassning. Recipavo har inte provlagat rätten.
 
 ## Tillagning
 
-1. Använd endast ätliga, säkert artbestämda riskor som saltats och förbehandlats enligt artens krav. Blötlägg om svampen är alltför salt och låt rinna av. Använd inte stenmurklor.
+1. Använd endast säkert artbestämda ätliga och saltade riskor som har förbehandlats enligt artens krav och är färdiga att äta. Blötlägg i kallt vatten om svampen är alltför salt och låt rinna av. Använd inte stenmurklor.
 2. Krama ur överflödig vätska och finhacka svampen, rödlöken och dillen.
 3. Blanda smetana, crème fraîche och citronsaft. Vänd ner svamp, lök, dill och svartpeppar.
-4. Låt stå kallt cirka 20 minuter. Smaka av sältan före servering.
+4. Låt stå i kylskåp i cirka 20 minuter. Smaka av sältan och servera kall.
 
-## Livsmedelssäkerhet
+## Förvaring och säkerhet
 
-Artens korrekta förbehandling är nödvändig; saltning eller blötläggning gör inte giftig svamp säker.
+Följ [Livsmedelsverkets råd om svamphantering](https://www.ruokavirasto.fi/elintarvikkeet/ohjeita-kuluttajille/turvallisen-kayton-ohjeet/ruokasienet/sienten-kasittely/) för den art du använder. Saltning eller blötläggning gör inte giftig svamp säker. Förvara salladen kallt.
 
-## Redaktionella anmärkningar
+**Allergener:** Innehåller mjölk.
 
-- Den finska källan är styrande. Utkastet är inte godkänt för publicering.
-- Mängder, tillagningsmetod, risker och översättningens betydelse måste granskas.
-- Näringsvärden och glykemisk belastning har inte beräknats.
-- WebP-bilden (720 × 720) är versionshanterad i Git och SHA-256-verifierad i bildmanifestet. Den är en AI-illustration, inte ett fotografi av en tillagad portion. Översättningen är fortfarande ett utkast utan slutligt godkännande för publicering.
+## Anteckningar
+
+- [Martats svampsallad](https://www.martat.fi/reseptit/sienisalaatti/), provlagad i Martats kök, stöder metoden att blötlägga och hacka förbehandlad saltsvamp och låta salladen stå i kylskåp. Proportionerna mellan smetana och crème fraîche är Recipavos egen anpassning.
+- Numeriska näringsvärden utelämnas och den glykemiska belastningen är inte fastställd.
+- WebP-bilden (720 × 720) är en AI-illustration. Bilden är versionshanterad i Git och kontrollsumman finns i bildmanifestet.
