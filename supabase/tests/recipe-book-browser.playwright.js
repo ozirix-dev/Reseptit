@@ -79,7 +79,21 @@ async page => {
  // The preview has no Pages Function; submission must remain recoverable in 'checking'.
  await modal.getByRole('button',{name:title+' eristys',exact:true}).click();
  if(await modal.getByLabel('Yksityiset muistiinpanot').inputValue()!==privateNote)throw Error('Private note not retained in owner edit form');
- await modal.getByLabel('Minulla on oikeus ehdottaa tätä versiota.').check();
+ // Opening a recipe is asynchronous. Wait for the pending action to finish
+ // before acknowledging rights; otherwise the checkbox can be reset by open().
+ await page.waitForFunction(() => {
+   const dialog=document.querySelector('dialog.recipe-book-dialog');
+   const save=Array.from(dialog?.querySelectorAll('button')??[]).find(button=>button.textContent?.trim()==='Tallenna yksityisenä');
+   return !!save && !save.disabled;
+ },null,{timeout:7000});
+ const rightsCheckbox=modal.getByLabel('Minulla on oikeus ehdottaa tätä versiota.');
+ await rightsCheckbox.check();
+ await page.waitForFunction(() => {
+   const dialog=document.querySelector('dialog.recipe-book-dialog');
+   const rights=dialog?.querySelector('input[type="checkbox"]');
+   const suggest=Array.from(dialog?.querySelectorAll('button')??[]).find(button=>button.textContent?.trim()==='Ehdota toimitukselle');
+   return !!rights?.checked && !!suggest && !suggest.disabled;
+ },null,{timeout:7000});
  await modal.getByRole('button',{name:'Ehdota toimitukselle'}).click();
  await modal.getByText('Päällekkäisyyttä tarkistetaan').waitFor({timeout:7000});
  const proposedOverflow=await modal.evaluate(el=>({width:el.scrollWidth,client:el.clientWidth}));
