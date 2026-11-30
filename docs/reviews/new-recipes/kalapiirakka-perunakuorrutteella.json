@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "recipe_id": "kalapiirakka-perunakuorrutteella",
+  "source_path": "reseptit/paaruoat/kalapiirakka-perunakuorrutteella.md",
+  "source_sha256": "c3bff6dd5e137685144f762ae3b6b3c683d6a880d243bb533c85bb6f6b2badd0",
+  "decision": "approved",
+  "reviewed_by": "Misc",
+  "reviewed_at": "2026-11-29",
+  "origin": {
+    "kind": "adaptation",
+    "sources": [
+      "https://www.nhs.uk/healthier-families/recipes/fabulous-fish-pie/"
+    ]
+  },
+  "nutrition_evidence": "docs/nutrition/calculations/kalapiirakka-perunakuorrutteella.json",
+  "checks": {
+    "duplicates": {
+      "status": "pass",
+      "notes": "Sama FI-reseptitunniste ja kolme olemassa olevaa kieliluonnosta. Misc varmisti yhden FI-esikatselureitin ja luonnoskielten reittien puuttumisen.",
+      "reference": "https://github.com/ozirix-dev/Reseptit/pull/1011#issuecomment-7178219932"
+    },
+    "ingredients": {
+      "status": "pass",
+      "notes": "NHS:n lähde tukee 300 g kalafileetä, kypsytettyä vähärasvaisempaa cheddaria sekä perunamuusi- ja maitokastikerakennetta. Ehdokkaan 300 g punnitaan sulatuksen ja valutuksen jälkeen.",
+      "reference": "https://www.nhs.uk/healthier-families/recipes/fabulous-fish-pie/"
+    },
+    "method": {
+      "status": "pass",
+      "notes": "Uuninkestävä vuoka, 200 °C tai kiertoilmalla 180 °C ja 25–30 min paisto. Jatka kypsentämistä tarvittaessa, kunnes täytteen kylmin kohta saavuttaa 74 °C.",
+      "reference": "https://www.nhs.uk/healthier-families/recipes/fabulous-fish-pie/"
+    },
+    "food_safety": {
+      "status": "pass",
+      "notes": "Kala, vehnä ja maito ilmoitetaan. Levitteen pakkauksesta tarkistetaan mahdollinen soija ja muut allergeenit. Vuokaruoan kylmin kohta ja uudelleen kuumennettavat tähteet vähintään 74 °C. FSA tukee 0–5 °C:n jääkaappia ja jäähdytystä kahden tunnin kuluessa.",
+      "reference": "https://www.gov.uk/government/publications/how-to-chill-freeze-and-defrost-food-safely"
+    },
+    "servings_and_time": {
+      "status": "pass",
+      "notes": "Neljä annosta ja 70 min. NHS ilmoittaa 20 minuuttia valmisteluun ja 50 minuuttia kypsennykseen.",
+      "reference": "https://www.nhs.uk/healthier-families/recipes/fabulous-fish-pie/"
+    },
+    "nutrition": {
+      "status": "pass",
+      "notes": "Misc varmisti näkyvän pidätyksen sekä neljä null-kenttää ja Recipe JSON-LD:n ilman ravintoarvoja. Maidon, levitteen ja cheddarin täsmätuotteita, kalan käsittelyhävikkiä ja tarjoiltua kokonaissaantoa ei ole vahvistettu.",
+      "reference": "https://github.com/ozirix-dev/Reseptit/pull/1011#issuecomment-7207332481"
+    },
+    "glycemic": {
+      "status": "unavailable",
+      "notes": "Numeerinen GK on pidätetty. Pidätys näkyy lukijalle, kun ravinto- ja GK-syötteitä ei ole vahvistettu.",
+      "reference": "https://github.com/ozirix-dev/Reseptit/pull/1011#issuecomment-7207332481"
+    }
+  },
+  "food_safety_temperature_reference": "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures",
+  "image_receipt": {
+    "reviewer": "Misc",
+    "status": "pass",
+    "image_git_blob": "779bafd3a80fd3f25a52d9d647583219bb53bcf2",
+    "image_sha256": "9c23ffd9dd508932d3f5bd56e1677e7a6b973342b79fd4bb0fd3116c5c378ebb",
+    "alt": "Annos kalapiirakkaa, jossa on ruskistunut perunamuusikuori ja vaalea kala-hernätäyte"
+  },
+  "independent_receipt": {
+    "reference": "RH261-MISC-J05-KALAPIIRAKKA",
+    "codex_thread_id": "01a21b94-c104-7b21-8392-1900ed7c171c",
+    "message_id": "msg_0b8adaec934badca016b0c5fa57df887d2801a8692d61ac781",
+    "candidate_tree": "a5a437b660939026f0ddd0b4e6e81799509d59ec",
+    "base": "a066017791f22984dcd3a3d2ee7de1dad0059fb7",
+    "fi_blob": "4cf306b7b9af535f81abef4006f1f19d8b2e761f",
+    "fi_sha256": "c3bff6dd5e137685144f762ae3b6b3c683d6a880d243bb533c85bb6f6b2badd0",
+    "preview_page_sha256": "e125072a7ab2f85c67af525baae0473cdcff7d16e3a509b4127d557cbd7bf78f",
+    "verification_sha256": "ba009f5827d41a42955618dc52a647c7ba4ec10b6118058efa96020c5b13697c"
+  },
+  "owner_receipt": {
+    "owner": "Chat 2",
+    "reference": "https://chatgpt.com/g/g-p-6ad73c78d0248191b460c5be315478a6-reseptit/c/6b0baaaa-fab4-83eb-a368-9c703fa47232#a3f529a8-7425-4499-aa33-dce841d5f591",
+    "receipt_id": "C2-J05-KALAPIIRAKKA-4CF306B7",
+    "candidate_tree": "a5a437b660939026f0ddd0b4e6e81799509d59ec",
+    "scope": "FI-only. Four null nutrient fields, visible nutrition/GK withholding and EN/SV/TH Draft."
+  }
+}

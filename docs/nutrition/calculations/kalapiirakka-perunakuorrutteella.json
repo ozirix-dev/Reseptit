@@ -1,0 +1,62 @@
+{
+  "recipeId": "kalapiirakka-perunakuorrutteella",
+  "sourceHash": "95727d59396d41e95de49286c9510cab70c9bf33cf9a421342a2f57ef443997c",
+  "calculatedAt": "2026-11-29",
+  "servings": 4,
+  "scope": "Paikallinen FI-esikatselu, kaikki ravintokentät pidätetty.",
+  "reviewerStatus": "AUTOMATED ONLY",
+  "carbohydrateOutput": "AVAILABLE_EXCLUDING_FIBRE",
+  "ingredients": [
+    {
+      "item": "kuorittuja perunoita",
+      "amount": 700,
+      "unit": "g",
+      "excludedReason": "Reseptin numeerinen ravintolaskenta on pidätetty."
+    },
+    {
+      "item": "noin 1-prosenttista maitoa",
+      "amount": 425,
+      "unit": "ml",
+      "excludedReason": "Reseptin numeerinen ravintolaskenta on pidätetty."
+    },
+    {
+      "item": "ruoanlaittoon sopivaa vähärasvaista levitettä",
+      "amount": 25,
+      "unit": "g",
+      "excludedReason": "Reseptin numeerinen ravintolaskenta on pidätetty."
+    },
+    {
+      "item": "vehnäjauhoja",
+      "amount": 25,
+      "unit": "g",
+      "excludedReason": "Reseptin numeerinen ravintolaskenta on pidätetty."
+    },
+    {
+      "item": "hienonnettua persiljaa",
+      "amount": 2,
+      "unit": "rkl",
+      "excludedReason": "Reseptin numeerinen ravintolaskenta on pidätetty."
+    },
+    {
+      "item": "pakasteherneitä",
+      "amount": 100,
+      "unit": "g",
+      "excludedReason": "Reseptin numeerinen ravintolaskenta on pidätetty."
+    },
+    {
+      "item": "ruodotonta nahatonta seitifileetä",
+      "amount": 300,
+      "unit": "g",
+      "excludedReason": "Reseptin numeerinen ravintolaskenta on pidätetty."
+    },
+    {
+      "item": "raastettua kypsytettyä vähärasvaisempaa cheddaria",
+      "amount": 25,
+      "unit": "g",
+      "excludedReason": "Reseptin numeerinen ravintolaskenta on pidätetty."
+    }
+  ],
+  "publicationStatus": "WITHHELD_SOURCE_INCOMPLETE",
+  "withholdingReason": "Maidon, levitteen ja cheddarin täsmätuotteita, kalan käsittelyhävikkiä ja tarjoiltua kokonaissaantoa ei ole vahvistettu.",
+  "batchId": "batch-33320"
+}
