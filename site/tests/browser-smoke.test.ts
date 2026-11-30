@@ -835,7 +835,7 @@ test("returning from the GK guide restores cooking state in every recipe languag
     await t.test(locale, async () => {
       const recipe = siteContent.recipes.find(entry => entry.recipeId === "kermainen-lohipata" && entry.locale === locale);
       assert.ok(recipe);
-      const page = await browser.newPage();
+      const page = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
       try {
         const url = server.base + recipe.routePath;
         await page.goto(url);
@@ -855,11 +855,47 @@ test("returning from the GK guide restores cooking state in every recipe languag
         assert.equal(await batch.textContent(), String(recipe.servings + 1));
         assert.equal(await eaten.inputValue(), "1.5");
         assert.equal(await step.isChecked(), true);
+        await page.waitForFunction(() => document.activeElement?.matches(".recipe-glycemic-load__caption a"));
+        assert.equal(await method.evaluate(link => {
+          const rect = link.getBoundingClientRect();
+          return rect.top >= 0 && rect.bottom <= innerHeight;
+        }), true);
+        await page.keyboard.press("Tab");
+        assert.notEqual(await page.evaluate(() => document.activeElement?.getAttribute("href")), "#main");
       } finally {
         await page.close();
       }
     });
   }
+});
+
+test("forward to a recipe after skipping over it does not restore focus from the GK guide", async t => {
+  const server = await localImageServer("dist");
+  t.after(() => server.close());
+  const browser = await launchBrowser();
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  const guide = server.base + glycemicLoadPath("fi") + "#kermainen-lohipata";
+  const recipe = server.base + "/kermainen-lohipata/";
+  await page.goto(guide, { waitUntil: "networkidle" });
+  await page.evaluate(() => { document.documentElement.dataset.historyProbe = "same-document"; });
+  const firstGuideKey = await page.evaluate(() => window.history.state?.key ?? "default");
+  await page.locator("#kermainen-lohipata h3 a").press("Enter");
+  await page.waitForURL(recipe);
+  await page.locator(".serving-control output").waitFor();
+  await page.locator(".recipe-glycemic-load__caption a").first().press("Enter");
+  await page.waitForURL(guide);
+  await page.waitForFunction(key => (window.history.state?.key ?? "default") !== key, firstGuideKey);
+  await page.locator("#gk-recipe-search").waitFor();
+  await page.evaluate(() => window.history.go(-2));
+  await page.waitForFunction(key => (window.history.state?.key ?? "default") === key, firstGuideKey);
+  await page.locator("#gk-recipe-search").waitFor();
+  await page.goForward();
+  await page.waitForURL(recipe);
+  await page.locator(".serving-control output").waitFor();
+  await page.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
+  assert.equal(await page.locator("html").getAttribute("data-history-probe"), "same-document");
+  assert.equal(await page.locator(".recipe-glycemic-load__caption a:focus").count(), 0);
 });
 
 test("two visits to the same recipe keep separate cooking history after instruction jumps", async t => {

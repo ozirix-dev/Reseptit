@@ -1,4 +1,5 @@
-import { createBrowserRouter, createMemoryRouter, Link, Outlet, ScrollRestoration, useLocation, type RouteObject } from "react-router-dom";
+import { useLayoutEffect, useRef } from "react";
+import { createBrowserRouter, createMemoryRouter, Link, Outlet, ScrollRestoration, useLocation, type Location, type RouteObject } from "react-router-dom";
 import { RecipeAbout } from "@/features/recipes/recipe-tools";
 import { RecipeLibraryPage, RecipesPage } from "@/features/recipes/RecipesPage";
 import { recipeLibraryPagePattern, recipeLibraryRoots } from "@/features/recipes/recipe-pagination";
@@ -15,7 +16,15 @@ import { privacyCopy, privacyEmail, privacyLocaleFromPath, privacyPaths } from "
 import type { RecipeLocale } from "@/types/content";
 
 function SiteLayout() {
-  const { pathname } = useLocation();
+  const location = useLocation();
+  const { pathname } = location;
+  // Keep the previous committed entry available through loader and hydration renders.
+  const committed = useRef<{ current: Location; previous: Location | null }>({ current: location, previous: null });
+  const previousLocation = committed.current.current.key === location.key
+    ? committed.current.previous : committed.current.current;
+  useLayoutEffect(() => {
+    committed.current = { current: location, previous: previousLocation };
+  }, [location, previousLocation]);
   const locale = privacyLocaleFromPath(pathname) ?? recipeLocaleFromPath(pathname);
   const labels = recipeUi[locale];
   const previewCopy = isRecipavoHeroEnabled() ? recipavoHeroCopy[locale] : null;
@@ -34,7 +43,7 @@ function SiteLayout() {
           <SiteNavigation pathname={pathname} locale={locale} availableLocales={availableLocales} translations={translations} />
         </div>
       </header>
-      <main id="main" className="site-main" tabIndex={-1}><Outlet /></main>
+      <main id="main" className="site-main" tabIndex={-1}><Outlet context={previousLocation} /></main>
       <AnalyticsPrompt locale={locale} />
       <footer className="site-footer"><div className="container"><p>{previewCopy?.footer ?? labels.footer}</p><p className="site-footer__contact"><Link to={privacyPaths[locale]}>{privacyCopy[locale].title}</Link><a href={`mailto:${privacyEmail}`}>{privacyEmail}</a><FeedbackFooterButton locale={locale} /></p><RecipeAbout locale={locale} /></div></footer>
       <ScrollRestoration />
