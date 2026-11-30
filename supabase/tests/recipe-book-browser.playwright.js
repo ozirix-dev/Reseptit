@@ -12,7 +12,6 @@ async page => {
  await page.getByRole('button',{name:'Oma reseptikirja',exact:true}).click();
  const modal=page.getByRole('dialog',{name:'Oma reseptikirja'});
  // Verify initial modal focus, Escape dismissal, and focus restoration.
- await modal.getByRole('button',{name:'Sulje'}).focus();
  if(!await modal.getByRole('button',{name:'Sulje'}).evaluate(el=>el===document.activeElement))throw Error('Dialog initial focus missing');
  await page.keyboard.press('Escape');
  await modal.waitFor({state:'detached'});
