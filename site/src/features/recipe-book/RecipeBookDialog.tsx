@@ -51,9 +51,10 @@ export default function RecipeBookDialog({ config, onClose }: { config: BookConf
   const [token, setToken] = useState("");
   const [book, setBook] = useState<Book>(initialBook);
   const [queue, setQueue] = useState<EditorialProposal[]>([]);
-  const [recipeOffset, setRecipeOffset] = useState(100);
-  const [proposalOffset, setProposalOffset] = useState(100);
-  const [editorOffset, setEditorOffset] = useState(100);
+  type Cursor = { at: string; id: string } | null;
+  const [recipeCursor, setRecipeCursor] = useState<Cursor>(null);
+  const [proposalCursor, setProposalCursor] = useState<Cursor>(null);
+  const [editorCursor, setEditorCursor] = useState<Cursor>(null);
   const [moreRecipes, setMoreRecipes] = useState(false);
   const [moreProposals, setMoreProposals] = useState(false);
   const [moreEditorial, setMoreEditorial] = useState(false);
@@ -75,7 +76,7 @@ export default function RecipeBookDialog({ config, onClose }: { config: BookConf
 
   function resetSession() {
     setToken(""); setBook(initialBook); setQueue([]); setRecipe(null); setFields(editable());
-    setRecipeOffset(100); setProposalOffset(100); setEditorOffset(100);
+    setRecipeCursor(null); setProposalCursor(null); setEditorCursor(null);
     setRights(false); setDeleteConfirm(false); setSent(false); setCode(""); lastRequest.current = undefined;
   }
 
@@ -95,13 +96,16 @@ export default function RecipeBookDialog({ config, onClose }: { config: BookConf
 
   async function refresh(accessToken: string) {
     const current = await client.list(accessToken);
-    setBook(current);
-    setRecipeOffset(100); setProposalOffset(100);
-    setMoreRecipes(current.recipes.length === 100);
-    setMoreProposals(current.proposals.length === 100);
-    const firstEditorial = current.isEditor ? await client.editorial(accessToken) : [];
-    setQueue(firstEditorial); setEditorOffset(100);
-    setMoreEditorial(firstEditorial.length === 100);
+    const recipes = await client.cursorPage<Book["recipes"][number]>(accessToken, "recipes", null);
+    const proposals = await client.cursorPage<Book["proposals"][number]>(accessToken, "proposals", null);
+    const editorial = current.isEditor
+      ? await client.cursorPage<EditorialProposal>(accessToken, "editorial", null)
+      : { items: [] as EditorialProposal[], nextCursor: null };
+    setBook({ ...current, recipes: recipes.items, proposals: proposals.items });
+    setRecipeCursor(recipes.nextCursor); setProposalCursor(proposals.nextCursor);
+    setMoreRecipes(recipes.nextCursor !== null); setMoreProposals(proposals.nextCursor !== null);
+    setQueue(editorial.items); setEditorCursor(editorial.nextCursor);
+    setMoreEditorial(editorial.nextCursor !== null);
   }
 
   function appendDistinct<T extends { id: string }>(existing: T[], incoming: T[]): T[] {
@@ -116,20 +120,20 @@ export default function RecipeBookDialog({ config, onClose }: { config: BookConf
   function loadMore(kind: "recipes" | "proposals" | "editorial") {
     void execute(async () => {
       if (kind === "recipes") {
-        const page = await client.page<Book["recipes"][number]>(token, kind, recipeOffset);
-        setBook(old => ({ ...old, recipes: appendDistinct(old.recipes, page) }));
-        setRecipeOffset(old => old + 100); setMoreRecipes(page.length === 100);
-        if (page.some(item => book.recipes.some(previous => previous.id === item.id))) setNotice("Lista muuttui selaamisen aikana. Päivitä lista, jotta kaikki reseptit näkyvät.");
+        if (!recipeCursor) return;
+        const page = await client.cursorPage<Book["recipes"][number]>(token, kind, recipeCursor);
+        setBook(old => ({ ...old, recipes: appendDistinct(old.recipes, page.items) }));
+        setRecipeCursor(page.nextCursor); setMoreRecipes(page.nextCursor !== null);
       } else if (kind === "proposals") {
-        const page = await client.page<Book["proposals"][number]>(token, kind, proposalOffset);
-        setBook(old => ({ ...old, proposals: appendDistinct(old.proposals, page) }));
-        setProposalOffset(old => old + 100); setMoreProposals(page.length === 100);
-        if (page.some(item => book.proposals.some(previous => previous.id === item.id))) setNotice("Lista muuttui selaamisen aikana. Päivitä lista, jotta kaikki ehdotukset näkyvät.");
+        if (!proposalCursor) return;
+        const page = await client.cursorPage<Book["proposals"][number]>(token, kind, proposalCursor);
+        setBook(old => ({ ...old, proposals: appendDistinct(old.proposals, page.items) }));
+        setProposalCursor(page.nextCursor); setMoreProposals(page.nextCursor !== null);
       } else {
-        const page = await client.page<EditorialProposal>(token, kind, editorOffset);
-        setQueue(old => appendDistinct(old, page));
-        setEditorOffset(old => old + 100); setMoreEditorial(page.length === 100);
-        if (page.some(item => queue.some(previous => previous.id === item.id))) setNotice("Toimitusjono muuttui selaamisen aikana. Päivitä lista.");
+        if (!editorCursor) return;
+        const page = await client.cursorPage<EditorialProposal>(token, kind, editorCursor);
+        setQueue(old => appendDistinct(old, page.items));
+        setEditorCursor(page.nextCursor); setMoreEditorial(page.nextCursor !== null);
       }
     });
   }
