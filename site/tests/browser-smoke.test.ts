@@ -264,7 +264,9 @@ test("browser smoke: prerendered recipe pages, search filters, SEO, keyboard use
     assert.equal(await firstStep.isChecked(), false);
     await firstStep.check();
 
-    const brandHome = page.getByRole("link", { name: `${recipeUi.fi.brand} ${recipeUi.fi.tagline}`, exact: true });
+    const taglineVisible = await page.locator(".site-brand small").isVisible();
+    const brandName = taglineVisible ? `${recipeUi.fi.brand} ${recipeUi.fi.tagline}` : recipeUi.fi.brand;
+    const brandHome = page.getByRole("banner").getByRole("link", { name: brandName, exact: true });
     assert.equal(await brandHome.getAttribute("aria-description"), recipeUi.fi.homeDestination);
     await brandHome.click();
     await page.getByRole("heading", { name: "Reseptit" }).waitFor();
@@ -280,7 +282,7 @@ test("browser smoke: prerendered recipe pages, search filters, SEO, keyboard use
     await page.locator(".recipe-card-grid .recipe-card").first().waitFor();
     assert.ok((await page.locator('link[rel="canonical"]').getAttribute("href"))?.endsWith("/"));
     await page.getByRole("combobox", { name: "Kategoria", exact: true }).selectOption("jalkiruoka");
-    await page.getByRole("status").getByText("Löytyi 0 reseptiä").waitFor();
+    await page.getByRole("status").and(page.locator(".recipe-search-status")).filter({ hasText: recipeUi.fi.noResults }).waitFor();
     assert.match(page.url(), /[?&]q=lohi/);
     assert.match(page.url(), /[?&]category=jalkiruoka/);
     await page.getByRole("button", { name: "Tyhjennä haku ja suodattimet" }).click();
