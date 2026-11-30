@@ -56,6 +56,20 @@ assert.equal(page0.length, 100);
 assert.equal(page1.length, 2);
 assert.equal(new Set([...page0, ...page1].map(item => item.id)).size, 102);
 assert.ok([...page0, ...page1].some(item => item.id === first.id));
+const cursor0 = (await rpc("cursor_page", { kind: "recipes", after_cursor: null }, a)).result;
+assert.equal(cursor0.items.length, 100);
+assert.ok(cursor0.nextCursor?.at && cursor0.nextCursor?.id);
+const addedBetweenPages = (await rpc("write", write("create", null, null,
+  { ...payload, title: "Concurrent insert before cursor" }), a)).result;
+const cursor1 = (await rpc("cursor_page", { kind: "recipes", after_cursor: cursor0.nextCursor }, a)).result;
+assert.equal(cursor1.items.length, 2);
+assert.equal(new Set([...cursor0.items, ...cursor1.items].map(item => item.id)).size, 102);
+assert.ok(!cursor1.items.some(item => item.id === addedBetweenPages.id));
+await rpc("write", write("delete", addedBetweenPages.id, 1, null), a);
+await rpc("cursor_page", { kind: "recipes", after_cursor: { at: "bad", id: "bad" } }, a, 400);
+await rpc("cursor_page", { kind: "editorial", after_cursor: null }, a, [401,403,404]);
+assert.deepEqual((await rpc("cursor_page", { kind: "recipes", after_cursor: null }, b)).result.items, []);
+
 assert.deepEqual((await rpc("page", { kind: "recipes", page_offset: 100 }, b)).result, []);
 for (const id of bulkIds) await rpc("write", write("delete", id, 1, null), a);
 await rpc("page", { kind: "recipes", page_offset: -1 }, a, 400);
@@ -132,6 +146,22 @@ const editorial1 = (await rpc("page", { kind: "editorial", page_offset: 100 }, b
 assert.equal(editorial0.length, 100);
 assert.equal(editorial1.length, 2);
 assert.equal(new Set([...editorial0, ...editorial1].map(item => item.id)).size, 102);
+const proposalsCursor0 = (await rpc("cursor_page", { kind: "proposals", after_cursor: null }, a)).result;
+const proposalsCursor1 = (await rpc("cursor_page", {
+  kind: "proposals", after_cursor: proposalsCursor0.nextCursor
+}, a)).result;
+assert.equal(proposalsCursor0.items.length, 100);
+assert.equal(proposalsCursor1.items.length, 2);
+assert.equal(new Set([...proposalsCursor0.items, ...proposalsCursor1.items].map(item => item.id)).size, 102);
+const editorialCursor0 = (await rpc("cursor_page", { kind: "editorial", after_cursor: null }, b)).result;
+const editorialCursor1 = (await rpc("cursor_page", {
+  kind: "editorial", after_cursor: editorialCursor0.nextCursor
+}, b)).result;
+assert.equal(editorialCursor0.items.length, 100);
+assert.equal(editorialCursor1.items.length, 2);
+assert.equal(new Set([...editorialCursor0.items, ...editorialCursor1.items].map(item => item.id)).size, 102);
+assert.deepEqual((await rpc("cursor_page", { kind: "proposals", after_cursor: null }, b)).result.items, []);
+
 for (const item of proposalFixtures) {
   await rpc("write", write("delete", item.recipeId, 1, null), a);
 }
