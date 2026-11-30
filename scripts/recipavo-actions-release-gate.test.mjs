@@ -5,7 +5,7 @@ import {join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {REPOSITORY,ENVIRONMENT,PROJECT,CONFIRMATION,assertDispatch,assertEnvironment,
   assertCiRuns,assertCloudflareProject,githubPreflight,cloudflarePreflight,
-  readLiveRevision,verifyArtifact,verifyPagesFunctions} from './recipavo-actions-release-gate.mjs';
+  FEEDBACK_PREVIEW_PROJECT,assertFeedbackPreviewProject,feedbackReleaseConfig,readLiveRevision,verifyArtifact,verifyPagesFunctions} from './recipavo-actions-release-gate.mjs';
 
 const sha='a'.repeat(40);
 const dispatch={repository:REPOSITORY,ref:'refs/heads/main',workflowSha:sha,inputSha:sha,confirmation:CONFIRMATION};
@@ -71,6 +71,84 @@ test('Cloudflare config is read-only, Direct Upload, production and feedback OFF
   ]) {const payload=structuredClone(cf);change(payload);
     assert.throws(()=>assertCloudflareProject(payload),/HOLD:/);}
 });
+test('Feedback activation requires explicit mode, exact approval and valid inputs',()=>{
+  const databaseId='11111111-1111-1111-1111-111111111111';
+  const valid={RELEASE_FEEDBACK_MODE:'on',FEEDBACK_APPROVED_SHA:sha,
+    FEEDBACK_PUBLIC_SITE_KEY:'public_key_123',FEEDBACK_PRODUCTION_DB_ID:databaseId,
+    FEEDBACK_PREVIEW_DB_ID:'22222222-2222-2222-2222-222222222222'};
+  assert.deepEqual(feedbackReleaseConfig({sha,env:{...valid,RELEASE_FEEDBACK_MODE:'off'}}),{mode:'off'});
+  assert.deepEqual(feedbackReleaseConfig({sha,env:{}}),{mode:'off'});
+  assert.deepEqual(feedbackReleaseConfig({sha,env:valid}),{mode:'on',databaseId,previewId:valid.FEEDBACK_PREVIEW_DB_ID});
+  for (const change of [
+    {RELEASE_FEEDBACK_MODE:''},{RELEASE_FEEDBACK_MODE:'true'},{FEEDBACK_APPROVED_SHA:'b'.repeat(40)},
+    {FEEDBACK_PUBLIC_SITE_KEY:'bad key'},{FEEDBACK_PRODUCTION_DB_ID:'not-a-uuid'},
+    {FEEDBACK_PREVIEW_DB_ID:''},{FEEDBACK_PREVIEW_DB_ID:databaseId}
+  ]) assert.throws(()=>feedbackReleaseConfig({sha,env:{...valid,...change}}),/HOLD:/);
+});
+
+test('Feedback activation pins Cloudflare bindings and keeps preview D1 separate',()=>{
+  const databaseId='11111111-1111-1111-1111-111111111111';
+  const previewId='22222222-2222-2222-2222-222222222222';
+  const payload=structuredClone(cf);
+  const configs=payload.result.deployment_configs;
+  const production=configs.production;
+  const plain=value=>({type:'plain_text',value});
+  production.d1_databases.FEEDBACK_DB={id:databaseId};
+  production.env_vars.FEEDBACK_ENABLED=plain('false');
+  assert.equal(assertCloudflareProject(payload).feedbackDisabled,true);
+  production.env_vars.FEEDBACK_ENABLED=plain('true');
+  production.env_vars.FEEDBACK_ALLOWED_ORIGIN=plain('https://www.recipavo.com');
+  production.env_vars.TURNSTILE_SECRET={type:'secret_text'};
+  assert.throws(()=>assertCloudflareProject(payload),/OFF release/);
+  assert.equal(assertCloudflareProject(payload,{mode:'on',databaseId}).feedbackDisabled,false);
+  for (const mutate of [
+    c=>delete c.production.env_vars.FEEDBACK_ENABLED,
+    c=>c.production.env_vars.FEEDBACK_ALLOWED_ORIGIN=plain('https://preview.pages.dev'),
+    c=>c.production.env_vars.TURNSTILE_SECRET=plain('invalid'),
+    c=>c.production.d1_databases.FEEDBACK_DB={id:previewId},
+  ]) {
+    const copy=structuredClone(payload);
+    mutate(copy.result.deployment_configs);
+    assert.throws(()=>assertCloudflareProject(copy,{mode:'on',databaseId}),/HOLD:/);
+  }
+});
+
+test('Activation reads and pins the separately named Pages preview project',async()=>{
+  const databaseId='11111111-1111-1111-1111-111111111111';
+  const previewId='22222222-2222-2222-2222-222222222222';
+  const production=structuredClone(cf);
+  const cfg=production.result.deployment_configs.production;
+  cfg.env_vars={FEEDBACK_ENABLED:{type:'plain_text',value:'true'},
+    FEEDBACK_ALLOWED_ORIGIN:{type:'plain_text',value:'https://www.recipavo.com'},
+    TURNSTILE_SECRET:{type:'secret_text'}};
+  cfg.d1_databases={FEEDBACK_DB:{id:databaseId}};
+  const preview={success:true,result:{name:FEEDBACK_PREVIEW_PROJECT,production_branch:'preview',source:null,
+    domains:[FEEDBACK_PREVIEW_PROJECT+'.pages.dev'],deployment_configs:{
+      preview:{d1_databases:{FEEDBACK_DB:{id:previewId}}},production:{}
+    }}};
+  for(const mutate of [
+    p=>p.name=PROJECT, p=>p.production_branch='production', p=>p.domains.push('www.recipavo.com'),
+    p=>delete p.deployment_configs.preview, p=>p.deployment_configs.preview.d1_databases.FEEDBACK_DB.id=databaseId,
+    p=>p.deployment_configs.production.env_vars={FEEDBACK_ENABLED:{type:'plain_text',value:'true'}},
+    p=>p.deployment_configs.production.d1_databases={FEEDBACK_DB:{id:databaseId}}
+  ]) {
+    const copy=structuredClone(preview);mutate(copy.result);
+    assert.throws(()=>assertFeedbackPreviewProject(copy,{databaseId,previewId}),/HOLD:/);
+  }
+  const env={CLOUDFLARE_ACCOUNT_ID:'a'.repeat(32),CLOUDFLARE_API_TOKEN:'mock',
+    RELEASE_FEEDBACK_MODE:'on',FEEDBACK_APPROVED_SHA:sha,FEEDBACK_PUBLIC_SITE_KEY:'public_key_123',
+    FEEDBACK_PRODUCTION_DB_ID:databaseId,FEEDBACK_PREVIEW_DB_ID:previewId};
+  const projects=[];
+  const fetcher=async url=>{
+    const name=url.split('/').at(-1);projects.push(name);
+    return response(name===PROJECT ? production : preview);
+  };
+  assert.equal((await cloudflarePreflight({sha,env,fetcher})).feedbackDisabled,false);
+  assert.deepEqual(projects,[PROJECT,FEEDBACK_PREVIEW_PROJECT]);
+  await assert.rejects(()=>cloudflarePreflight({sha,env,fetcher:async url=>
+    url.endsWith('/'+PROJECT) ? response(production) : response({},403)}),/HOLD:/);
+});
+
 test('GitHub API verifies fresh main, exact CI and protected environment policy',async()=>{
   const urls=[];
   const env={GITHUB_REPOSITORY:REPOSITORY,GITHUB_REF:'refs/heads/main',GITHUB_SHA:sha,
@@ -113,6 +191,22 @@ async function fixture(){
   await writeFile(join(folder,'assets/index.js'),'console.log(1)');
   return folder;
 }
+test('Artifact and live SHA are bound to feedback mode',async()=>{
+  const folder=await fixture();
+  try {
+    await verifyArtifact(folder,sha,{stamp:true,feedbackMode:'off'});
+    await verifyArtifact(folder,sha,{stamp:true,feedbackMode:'off'});
+    await assert.rejects(()=>verifyArtifact(folder,sha,{stamp:true,feedbackMode:'on'}),/feedback mode/);
+    await assert.rejects(()=>verifyArtifact(folder,sha,{feedbackMode:'on'}),/feedback mode/);
+    const fetcher=async()=>({status:200,headers:new Headers({
+      'x-recipavo-commit':sha,'x-recipavo-feedback-mode':'off'
+    })});
+    assert.equal((await readLiveRevision({sha,feedbackMode:'off',fetcher})).alreadyLive,true);
+    await assert.rejects(()=>readLiveRevision({sha,feedbackMode:'on',fetcher}),/fresh SHA/);
+    assert.equal((await readLiveRevision({sha:'b'.repeat(40),feedbackMode:'on',fetcher})).alreadyLive,false);
+  } finally {await rm(folder,{recursive:true,force:true});}
+});
+
 test('production artifact stamp is idempotent; wrong, duplicate, preview stamps fail',async()=>{
   const folder=await fixture();
   try{
@@ -174,6 +268,11 @@ test('release workflow can only be launched manually, with a protected environme
   assert.match(text,/^  cancel-in-progress: false$/m);
   assert.match(text,/--project-name recipavo-site --branch production --commit-hash/);
   assert.match(text,/github-recheck/);
+  assert.match(text,/feedback_mode:\n[\s\S]*?default: 'off'/);
+  assert.match(text,/FEEDBACK_APPROVED_SHA: \$\{\{ vars\.RECIPAVO_FEEDBACK_APPROVED_SHA \}\}/);
+  assert.match(text,/VITE_RECIPAVO_FEEDBACK_ENABLED: \$\{\{ steps\.feedback\.outputs\.enabled \}\}/);
+  assert.ok(text.indexOf('id: feedback') < text.indexOf('npm run build:production'));
+  assert.equal(text.split('cloudflare "$RELEASE_SHA"').length - 1,2);
   assert.match(text,/--yes wrangler@4\.165\.0 pages deploy/);
   assert.match(text,/recipavo-actions-release-gate\.mjs functions site/);
 });

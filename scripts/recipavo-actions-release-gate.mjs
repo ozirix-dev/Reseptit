@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 export const REPOSITORY = 'ozirix-dev/Reseptit';
 export const ENVIRONMENT = 'recipavo-production';
 export const PROJECT = 'recipavo-site';
+export const FEEDBACK_PREVIEW_PROJECT = 'recipavo-feedback-preview';
 export const CONFIRMATION = 'RELEASE recipavo-site production';
 const shaPattern = /^[a-f0-9]{40}$/;
 const shaHeader = /^\s*X-Recipavo-Commit:[ \t]*([a-f0-9]{40})\s*$/gim;
@@ -57,7 +58,25 @@ export function assertCiRuns(payload,inputSha) {
     'Latest Recipe site main CI for this SHA must complete successfully');
   return latest.id;
 }
-export function assertCloudflareProject(payload) {
+export function feedbackReleaseConfig({sha, env}) {
+  const mode = env.RELEASE_FEEDBACK_MODE ?? 'off';
+  must(mode === 'off' || mode === 'on', 'Invalid feedback release mode');
+  if (mode === 'off') return {mode};
+  assertSha(sha);
+  must(env.FEEDBACK_APPROVED_SHA === sha, 'Feedback approval must match this exact release SHA');
+  must(/^[A-Za-z0-9_-]{10,100}$/.test(env.FEEDBACK_PUBLIC_SITE_KEY ?? ''),
+    'Approved Turnstile public site key is missing or invalid');
+  const databaseId = env.FEEDBACK_PRODUCTION_DB_ID;
+  must(isDatabaseId(databaseId), 'Approved feedback production D1 ID is missing or invalid');
+  const previewId = env.FEEDBACK_PREVIEW_DB_ID;
+  must(isDatabaseId(previewId) && previewId !== databaseId,
+    'Approved preview feedback D1 ID must be valid and separate from production');
+  return {mode,databaseId,previewId};
+}
+const isDatabaseId = id => typeof id === 'string' &&
+  /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(id);
+
+export function assertCloudflareProject(payload, feedback={mode:'off'}) {
   must(payload?.success === true && payload.result && typeof payload.result === 'object',
     'Cloudflare project settings could not be authenticated');
   const project = payload.result;
@@ -68,11 +87,43 @@ export function assertCloudflareProject(payload) {
   must(production && typeof production === 'object', 'Cloudflare production configuration missing');
   const vars = production.env_vars ?? {};
   must(vars && typeof vars === 'object' && !Array.isArray(vars), 'Invalid Cloudflare production variables');
-  must(!Object.hasOwn(vars,'FEEDBACK_ENABLED'), 'FEEDBACK_ENABLED must be absent in production');
   const d1 = production.d1_databases ?? {};
-  must(d1 && typeof d1 === 'object' && Object.keys(d1).length === 0,
-    'D1 bindings must remain absent until feedback launch is separately approved');
-  return {project:PROJECT,productionBranch:'production',feedbackDisabled:true};
+  must(d1 && typeof d1 === 'object' && !Array.isArray(d1), 'Invalid production D1 bindings');
+  const plain = (key, value) => vars[key]?.type === 'plain_text' && vars[key].value === value;
+  if (feedback.mode === 'off') {
+    must(!Object.hasOwn(vars,'FEEDBACK_ENABLED') || plain('FEEDBACK_ENABLED','false'),
+      'FEEDBACK_ENABLED must be absent or explicitly false for an OFF release');
+    must(Object.keys(d1).length === 0 ||
+         (Object.keys(d1).length===1 && plain('FEEDBACK_ENABLED','false') && isDatabaseId(d1.FEEDBACK_DB?.id)),
+      'A staged feedback D1 binding requires an explicit server-side OFF setting');
+  } else {
+    must(feedback.mode === 'on' && isDatabaseId(feedback.databaseId), 'Feedback activation proof missing');
+    must(plain('FEEDBACK_ENABLED','true') && plain('FEEDBACK_ALLOWED_ORIGIN','https://www.recipavo.com'),
+      'Production feedback must be explicitly enabled for the canonical origin');
+    must(vars.TURNSTILE_SECRET?.type === 'secret_text', 'Production Turnstile binding must be a secret');
+    must(d1.FEEDBACK_DB?.id === feedback.databaseId, 'Production feedback D1 binding does not match approval');
+  }
+  return {project:PROJECT,productionBranch:'production',feedbackDisabled:feedback.mode==='off'};
+}
+export function assertFeedbackPreviewProject(payload,{databaseId,previewId}) {
+  must(isDatabaseId(previewId) && isDatabaseId(databaseId) && previewId !== databaseId,
+    'Feedback preview and production must use different approved databases');
+  const project=payload?.result;
+  must(payload?.success===true && project?.name===FEEDBACK_PREVIEW_PROJECT &&
+       project.production_branch==='preview' && project.source==null,
+    'Expected the isolated Direct Upload feedback preview project');
+  must(Array.isArray(project.domains) &&
+       project.domains.length===1 && project.domains[0]===FEEDBACK_PREVIEW_PROJECT+'.pages.dev',
+    'Isolated preview project must have only its Pages domain');
+  const preview=project.deployment_configs?.preview;
+  must(preview?.d1_databases?.FEEDBACK_DB?.id===previewId,
+    'Feedback preview branch binding does not match the approved preview D1');
+  const defaults=project.deployment_configs?.production;
+  must(defaults?.d1_databases?.FEEDBACK_DB?.id!==databaseId,
+    'Default branch of the preview project must not bind the production feedback database');
+  must(defaults?.env_vars?.FEEDBACK_ENABLED===undefined ||
+       (defaults.env_vars.FEEDBACK_ENABLED.type==='plain_text' && defaults.env_vars.FEEDBACK_ENABLED.value==='false'),
+    'Default branch of the preview project must keep feedback OFF');
 }
 async function apiJson(fetcher,url,headers) {
   let response;
@@ -104,16 +155,20 @@ export async function githubPreflight({sha,env,fetcher=fetch,verifyEnvironment=t
   }
   return {sha,ciRun,reviewerRequired:verifyEnvironment};
 }
-export async function cloudflarePreflight({env,fetcher=fetch}) {
+export async function cloudflarePreflight({sha,env,fetcher=fetch}) {
+  const feedback=feedbackReleaseConfig({sha,env});
   const id=env.CLOUDFLARE_ACCOUNT_ID, token=env.CLOUDFLARE_API_TOKEN;
   must(typeof id === 'string' && /^[a-f0-9]{32}$/i.test(id), 'Cloudflare account ID missing/invalid');
   must(typeof token === 'string' && token.length > 0, 'Cloudflare Pages token missing');
-  const result = await apiJson(fetcher,
-    `https://api.cloudflare.com/client/v4/accounts/${id}/pages/projects/${PROJECT}`,
-    {Authorization:`Bearer ${token}`,Accept:'application/json'});
-  return assertCloudflareProject(result);
+  const endpoint = 'https://api.cloudflare.com/client/v4/accounts/' + id + '/pages/projects/';
+  const headers = {Authorization:'Bearer '+token,Accept:'application/json'};
+  const result = assertCloudflareProject(await apiJson(fetcher,endpoint+PROJECT,headers),feedback);
+  if (feedback.mode==='on') {
+    assertFeedbackPreviewProject(await apiJson(fetcher,endpoint+FEEDBACK_PREVIEW_PROJECT,headers),feedback);
+  }
+  return result;
 }
-export async function readLiveRevision({sha,fetcher=fetch}) {
+export async function readLiveRevision({sha,feedbackMode,fetcher=fetch}) {
   assertSha(sha);
   let response;
   try { response = await fetcher('https://www.recipavo.com/',{
@@ -122,6 +177,10 @@ export async function readLiveRevision({sha,fetcher=fetch}) {
   must(response.status === 200, 'Production root did not return HTTP 200');
   const liveSha=response.headers.get('x-recipavo-commit');
   assertSha(liveSha);
+  if (liveSha===sha && feedbackMode!==undefined) {
+    must(response.headers.get('x-recipavo-feedback-mode')===feedbackMode,
+      'Live SHA already exists with a different or unknown feedback mode; select a fresh SHA');
+  }
   return {sha,liveSha,alreadyLive:liveSha===sha};
 }
 /** Fail before upload if Wrangler would not discover the required Pages Function. */
@@ -151,7 +210,7 @@ export async function verifyPagesFunctions(siteRoot) {
   return {functionsRoot:'site/functions',feedbackRoute:'GET 405; POST guarded'};
 }
 
-export async function verifyArtifact(dist,sha,{stamp=false}={}) {
+export async function verifyArtifact(dist,sha,{stamp=false,feedbackMode}={}) {
   assertSha(sha);
   const headersFile=path.join(dist,'_headers');
   let headers;
@@ -169,6 +228,16 @@ export async function verifyArtifact(dist,sha,{stamp=false}={}) {
     headers=headers.replace(/^\/\*\s*$/m,`/*\n  X-Recipavo-Commit: ${sha}`);
     await writeFile(headersFile,headers,'utf8');
   } else must(matches.length===1 && matches[0]===sha,'Release SHA header missing, duplicated or wrong');
+  if (feedbackMode!==undefined) {
+    must(feedbackMode==='off'||feedbackMode==='on','Invalid artifact feedback mode');
+    const feedbackHeaders=[...headers.matchAll(/^\s*X-Recipavo-Feedback-Mode:[ \t]*([^\r\n]*)$/gim)];
+    if (stamp && feedbackHeaders.length===0) {
+      must(/^\/\*\s*$/m.test(headers),'Expected global /* headers section');
+      headers=headers.replace(/^\/\*\s*$/m,`/*\n  X-Recipavo-Feedback-Mode: ${feedbackMode}`);
+      await writeFile(headersFile,headers,'utf8');
+    } else must(feedbackHeaders.length===1 && feedbackHeaders[0][1].trim()===feedbackMode,
+      'Artifact feedback mode missing, duplicated or wrong');
+  }
   const revisionText=await readFile(headersFile,'utf8');
   const revisions=[...revisionText.matchAll(shaHeader)].map(m=>m[1]);
   must(revisions.length===1 && revisions[0]===sha,'Artifact revision stamp mismatch');
@@ -203,17 +272,22 @@ export async function verifyArtifact(dist,sha,{stamp=false}={}) {
 }
 async function main() {
   const [mode,sha,location]=process.argv.slice(2);
-  must(['github','github-recheck','cloudflare','stamp','artifact','functions','live'].includes(mode),'Unknown release gate mode');
+  must(['github','github-recheck','cloudflare','stamp','artifact','functions','live','live-verify'].includes(mode),'Unknown release gate mode');
   let result;
   if(mode==='github'||mode==='github-recheck') result=await githubPreflight({
     sha,env:process.env,verifyEnvironment:true});
-  else if(mode==='cloudflare') result=await cloudflarePreflight({env:process.env});
-  else if(mode==='functions') result=await verifyPagesFunctions(path.resolve(sha||'site'));
-  else if(mode==='live') {
-    result=await readLiveRevision({sha});
+  else if(mode==='cloudflare') {
+    result=await cloudflarePreflight({sha,env:process.env});
     if(process.env.GITHUB_OUTPUT) await writeFile(process.env.GITHUB_OUTPUT,
+      `enabled=${!result.feedbackDisabled}\n`,{flag:'a'});
+  }
+  else if(mode==='functions') result=await verifyPagesFunctions(path.resolve(sha||'site'));
+  else if(mode==='live'||mode==='live-verify') {
+    result=await readLiveRevision({sha,feedbackMode:process.env.RELEASE_FEEDBACK_MODE});
+    if (mode==='live-verify') must(result.alreadyLive,'Production feedback mode could not be verified for the exact SHA');
+    if(mode==='live' && process.env.GITHUB_OUTPUT) await writeFile(process.env.GITHUB_OUTPUT,
       `already_live=${result.alreadyLive}\nprevious_live_sha=${result.liveSha}\n`,{flag:'a'});
-  } else result=await verifyArtifact(path.resolve(location||'site/dist'),sha,{stamp:mode==='stamp'});
+  } else result=await verifyArtifact(path.resolve(location||'site/dist'),sha,{stamp:mode==='stamp',feedbackMode:process.env.RELEASE_FEEDBACK_MODE});
   console.log('PASS: '+JSON.stringify(result));
 }
 if(process.argv[1] && fileURLToPath(import.meta.url)===path.resolve(process.argv[1])) {

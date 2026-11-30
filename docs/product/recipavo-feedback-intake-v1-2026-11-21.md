@@ -53,6 +53,16 @@ V1:n oikeaa Cloudflare Pages + D1 + Turnstile + Worker Cron + WAF -ketjua **ei o
 
 **Ei** oikean Cloudflare-tilin, D1:n, Turnstilen, DNS:n, nykyisen tuotannon tai käyttäjätietojen muutoksia tämän PR:n perusteella.
 
+## Suojattu käyttöönottoreitti
+
+**Esikatselu.** Käytä olemassa olevaa EU-esikatselukantaa ja erillistä recipavo-feedback-preview Pages-projektia. Varmenna Access-suojaus ennen feedback-smoke-haaran testiä ja pidä projektin oletushaaran vastaanotto OFFissa. Varmenna migraatiot 0001–0003. Asenna esikatselun oma Turnstile-widget ja palvelinsalaisuus ja sido Pages Functionsin sekä retention-Workerin FEEDBACK_DB esikatselukantaan. Varmenna SHA, noindex ja GET 405 ennen synteettistä 202-koetta. Tarkista yksityinen rivi, väärän originin ja tokenin hylkäykset, Cron-poisto, tuore heartbeat sekä vastaanoton sulkeutuminen vanhalla heartbeatilla.
+
+**Tuotanto.** Manuaalisen julkaisun feedback_mode on oletuksena off. Aktivointi vaatii valinnan on, täsmä-CI:n ja suojatun recipavo-production-ympäristön hyväksynnän. Aseta ympäristön RECIPAVO_FEEDBACK_APPROVED_SHA vasta, kun omistajan säilytys- ja tietosuojapäätös sekä preview-, Turnstile-, WAF- ja retention-kuittaukset on hyväksytty tälle SHA:lle. RECIPAVO_FEEDBACK_PUBLIC_SITE_KEY on tuotantowidgetin julkinen sivustoavain. RECIPAVO_FEEDBACK_PRODUCTION_DB_ID on hyväksytyn tuotanto-D1:n tunniste. RECIPAVO_FEEDBACK_PREVIEW_DB_ID sitoo erillisen esikatseluprojektin preview-ympäristön D1:n hyväksyttyyn EU-kantaan. TURNSTILE_SECRET kuuluu vain Cloudflare Pagesin salaiseksi muuttujaksi.
+
+Julkaisu tarkistaa Cloudflaren asetukset ennen buildia ja uudelleen ennen siirtoa. Aktivointi vaatii tuotannossa kanonisen originin, FEEDBACK_ENABLED=true, salaisen Turnstile-bindingin sekä hyväksytyn D1-sidonnan, joka eroaa esikatselun kannasta. Esikatselun binding tarkistetaan erillisestä projektista. Projektin oletushaaran tulee pysyä OFFissa, ja projekti saa käyttää vain omaa Pages-domainiaan. Oikeiden avainten toimivuus, migraatiot, retention, WAF ja tietosuoja varmennetaan erillisillä kuiteilla. Tavallinen off sallii valmiiksi sidotun palautekannan vain nimenomaisella FEEDBACK_ENABLED=false-asetuksella. X-Recipavo-Feedback-Mode sitoo artefaktin ja elävän julkaisun valittuun tilaan. Jos sama SHA on jo tuotannossa toisessa tai tuntemattomassa tilassa, valitse uusi katselmoitu ja testattu SHA.
+
+**Yksityinen käsittely ja sulkeminen.** Nimetyt ylläpitäjät käsittelevät tietueet vain hyväksytyssä D1-hallinnassa viitetunnuksella ja vähimmäisoikeuksilla. Rajaa sähköposti lisäkysymyksiin hyväksytyn säilytysajan puitteissa. Pidä viestisisältö ja sähköposti poissa CI:stä, julkisesta GitHubista ja Codexista. Julkista lukureittiä ei ole. Häiriössä sulje ensin palvelimen vastaanotto hyväksytyllä Cloudflare-menettelyllä ja varmista, milloin asetus tulee voimaan. Julkaise sitten suojatun prosessin kautta uusi tarkistettu off-revisio. Säilytä eristetty kanta, siivous ja poistopyyntöjen käsittely sulkemisen aikana.
+
 ## AI/Codex-vaihe – ei suora web-automaatio
 
 Palautteet käsitellään ensin turvallisesti ja yksityisesti. Tuleva ylläpitäjälle rajattu jono voi tuottaa henkilötiedoista puhdistetun aineiston AI-/Codex-katselmointiin, mutta tässä V1:ssä ei avata julkista D1-READ API:a eikä ajastettua AI-käsittelyä:
