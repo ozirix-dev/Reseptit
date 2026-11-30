@@ -49,6 +49,13 @@ async page => {
    await modal.getByRole('heading',{name:'Omat reseptit',exact:true}).waitFor({timeout:7000});
  }
  await login('a');
+ // Inspect the authenticated form at CSS 200% as well as the login dialog.
+ const loggedInOverflow=await modal.evaluate(el=>({width:el.scrollWidth,client:el.clientWidth}));
+ if(loggedInOverflow.width>loggedInOverflow.client+1)throw Error('Authenticated form horizontal overflow at CSS 200%');
+ for(const name of ['Nimi','Annosmäärä','Yksityiset muistiinpanot']) {
+   const input=modal.getByLabel(name,{exact:name!=='Yksityiset muistiinpanot'});
+   if(!await input.isVisible())throw Error('Authenticated form field hidden: '+name);
+ }
  const title='Oma koerespti '+runId;
  await modal.getByLabel('Nimi').fill(title);
  await modal.getByLabel('Ainekset, yksi per rivi.').fill('porkkana');
@@ -73,6 +80,8 @@ async page => {
  await modal.getByLabel('Minulla on oikeus ehdottaa tätä versiota.').check();
  await modal.getByRole('button',{name:'Ehdota toimitukselle'}).click();
  await modal.getByText('Päällekkäisyyttä tarkistetaan').waitFor({timeout:7000});
+ const proposedOverflow=await modal.evaluate(el=>({width:el.scrollWidth,client:el.clientWidth}));
+ if(proposedOverflow.width>proposedOverflow.client+1)throw Error('Proposal state horizontal overflow at CSS 200%');
  if(await modal.getByRole('heading',{name:'Toimituksen arvioitavat ehdotukset'}).count())throw Error('Non-editor unexpectedly has editorial queue');
  await modal.getByRole('button',{name:'Peru ehdotus'}).click();
  await modal.getByText('Peruttu').waitFor({timeout:7000});
