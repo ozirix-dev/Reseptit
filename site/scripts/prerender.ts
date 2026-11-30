@@ -181,6 +181,8 @@ try {
   const inlineStyleShell = shell.replace(stylesheet[0], () => `<style>${css}</style>`);
   const entry = /<script type="module"[^>]* src="([^"]+)"[^>]*><\/script>/.exec(shell);
   if (!entry) throw new Error("Missing Vite entry module in the HTML shell.");
+  const recipeEarlyFocus = await readFile(path.join(siteDir, "scripts", "recipe-early-focus.js"), "utf8");
+  if (/<\/script/i.test(recipeEarlyFocus)) throw new Error("Recipe focus script cannot be safely inlined.");
   const homeRoutes = new Set(Object.values(localeIndexes));
   const routes = Object.keys(contentManifest);
   for (const route of routes) {
@@ -198,9 +200,12 @@ try {
       ? replaceDocument(routeShell, metadata.head, metadata.lang, body)
         .replace("</body>", () => `    ${data}\n  </body>`)
       : replaceDocument(shell, `${metadata.head}\n${data}`, metadata.lang, body);
+    const page = body.includes('class="recipe-glycemic-load__caption"')
+      ? html.replace("</body>", () => `    <script id="recipe-early-focus">${recipeEarlyFocus}</script>\n  </body>`)
+      : html;
     for (const outputPath of outputPaths(route)) {
       await mkdir(path.dirname(outputPath), { recursive: true });
-      await writeFile(outputPath, html, "utf8");
+      await writeFile(outputPath, page, "utf8");
     }
   }
 
