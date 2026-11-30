@@ -38,10 +38,10 @@ ingredients:
     item: "bacon"
   - amount: 100
     unit: "g"
-    item: "gul lök"
+    item: "lök"
   - amount: 500
     unit: "g"
-    item: "lättmjölk, 1,5 % fett"
+    item: "mjölk med 1,5 % fett"
   - amount: 2
     unit: "st"
     item: "ägg"
@@ -68,7 +68,7 @@ En traditionell finsk låda med tunt skivad potatis, benfria strömmingsfiléer,
 
 ## Gör så här
 
-1. Värm ugnen till 175 °C. Smörj en ugnsform på cirka 3 liter. Kontrollera strömmingsfiléerna och ta bort eventuella kvarvarande ben.
+1. Värm ugnen till 175 °C. Smörj en ugnsform på cirka 3 liter med smör. Kontrollera strömmingsfiléerna och ta bort eventuella kvarvarande ben.
 2. Skiva den skalade potatisen cirka 2–3 mm tunt. Finhacka löken, dela strömmingen i bitar, strimla baconet och hacka dillen.
 3. Varva hälften av potatisen med strömming, lök, hälften av baconet och dill. Strö över kryddpeppar och vitpeppar mellan lagren. Täck med resterande potatis och bacon.
 4. Vispa ihop ägg och mjölk och blanda i saltet. Häll äggmjölken jämnt över formen så att den rinner ner mellan lagren.
