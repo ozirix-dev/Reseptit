@@ -114,7 +114,7 @@ const env = {
   } },
   RECIPAVO_BOOK_ENABLED: "true", RECIPAVO_BOOK_ALLOWED_ORIGIN: origin,
   RECIPAVO_BOOK_SERVICE_KEY: service, RECIPAVO_BOOK_PUBLISHABLE_KEY: publishable,
-  RECIPAVO_BOOK_LIBRARY_SHA: revision, CF_PAGES_COMMIT_SHA: revision,
+  RECIPAVO_BOOK_RELEASE_SHA: revision,
 };
 async function callChecker(id, session, config = env) {
   const request = new Request(origin + "/api/recipe-book-check", {
@@ -140,7 +140,7 @@ try {
   assert.equal((await callChecker(offer.id, b)).status, 404);
   assert.equal((await callChecker(offer.id, a, { ...env, RECIPAVO_BOOK_ENABLED: "false" })).status, 404);
   assert.equal((await callChecker(offer.id, a, { ...env, ASSETS: undefined })).status, 503);
-  assert.equal((await callChecker(offer.id, a, { ...env, CF_PAGES_COMMIT_SHA: "b".repeat(40) })).status, 404);
+  assert.equal((await callChecker(offer.id, a, { ...env, RECIPAVO_BOOK_RELEASE_SHA: undefined })).status, 404);
   assert.equal((await callChecker(offer.id, a, { ...env, ASSETS: { fetch: async () => Response.json({ schemaVersion: 1, revision: "b".repeat(40), recipes: corpus }) } })).status, 503);
   assert.equal((await rpc("read", {}, a)).result.proposals.find(item => item.id === offer.id).status, "checking");
   const result = await callChecker(offer.id, a);

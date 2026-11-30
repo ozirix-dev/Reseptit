@@ -413,7 +413,7 @@ async function main() {
   // This directory is exclusively generated; remove stale published payloads.
   await rm(dataDir, { recursive: true, force: true });
   await mkdir(dataDir, { recursive: true });
-  const recipeBookRevision = process.env.RECIPAVO_BOOK_LIBRARY_SHA;
+  const recipeBookRevision = process.env.RECIPAVO_BOOK_RELEASE_SHA;
   if (recipeBookRevision !== undefined && process.env.VITE_RECIPAVO_BOOK_ENABLED === "true") {
     const checkout = execFileSync("git", ["rev-parse", "HEAD"], { cwd: repoDir, encoding: "utf8" }).trim();
     if (!/^[a-f0-9]{40}$/.test(recipeBookRevision) || recipeBookRevision !== checkout) {

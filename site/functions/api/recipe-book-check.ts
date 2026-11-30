@@ -2,13 +2,12 @@ import { checkPublicRecipeSubmission, type SimilarityRecipe } from "../../src/co
 import type { RecipeContent } from "../../src/features/recipe-book/recipe-book-client";
 
 interface Environment {
-  CF_PAGES_COMMIT_SHA?: string;
   ASSETS?: { fetch(request: Request): Promise<Response> };
   RECIPAVO_BOOK_ENABLED?: string;
   RECIPAVO_BOOK_ALLOWED_ORIGIN?: string;
   RECIPAVO_BOOK_SERVICE_KEY?: string;
   RECIPAVO_BOOK_PUBLISHABLE_KEY?: string;
-  RECIPAVO_BOOK_LIBRARY_SHA?: string;
+  RECIPAVO_BOOK_RELEASE_SHA?: string;
 }
 interface Context { request: Request; env: Environment }
 interface Pending { id: string; snapshot: RecipeContent }
@@ -67,7 +66,7 @@ async function readCorpus(env: Environment, request: Request): Promise<Corpus> {
   const response = await env.ASSETS.fetch(new Request(url, { cache: "no-store" }));
   if (!response.ok) throw new Error("Recipe comparison corpus unavailable");
   const corpus = await response.json() as Corpus | null;
-  if (corpus?.schemaVersion !== 1 || corpus.revision !== env.RECIPAVO_BOOK_LIBRARY_SHA ||
+  if (corpus?.schemaVersion !== 1 || corpus.revision !== env.RECIPAVO_BOOK_RELEASE_SHA ||
       !Array.isArray(corpus.recipes) || corpus.recipes.length === 0 ||
       corpus.recipes.some(entry => !entry || typeof entry.recipeId !== "string" ||
         !/^[a-z0-9-]+$/.test(entry.recipeId) || typeof entry.title !== "string" ||
@@ -83,8 +82,7 @@ async function readCorpus(env: Environment, request: Request): Promise<Corpus> {
 export async function onRequest({ request, env }: Context) {
   if (env.RECIPAVO_BOOK_ENABLED !== "true" || !env.RECIPAVO_BOOK_ALLOWED_ORIGIN ||
       !env.RECIPAVO_BOOK_SERVICE_KEY?.startsWith("sb_secret_") || !env.RECIPAVO_BOOK_PUBLISHABLE_KEY?.startsWith("sb_publishable_") ||
-      !env.RECIPAVO_BOOK_LIBRARY_SHA || !/^[a-f0-9]{40}$/.test(env.RECIPAVO_BOOK_LIBRARY_SHA) ||
-      env.CF_PAGES_COMMIT_SHA !== env.RECIPAVO_BOOK_LIBRARY_SHA) return reply(404, {});
+      !env.RECIPAVO_BOOK_RELEASE_SHA || !/^[a-f0-9]{40}$/.test(env.RECIPAVO_BOOK_RELEASE_SHA)) return reply(404, {});
   if (request.method !== "POST") return reply(405, {});
   if (request.headers.get("Origin") !== env.RECIPAVO_BOOK_ALLOWED_ORIGIN) return reply(403, {});
   const authorization = request.headers.get("Authorization");
@@ -129,7 +127,7 @@ export async function onRequest({ request, env }: Context) {
       const assessment = classifyProposal(input, corpus.recipes);
       const saved = await rpc("check_finish", {
         ...args, queue_revision: input.queueRevision, assessment: assessment.result,
-        corpus_revision: env.RECIPAVO_BOOK_LIBRARY_SHA, public_matches: assessment.publicMatches, review_detail: assessment.detail,
+        corpus_revision: env.RECIPAVO_BOOK_RELEASE_SHA, public_matches: assessment.publicMatches, review_detail: assessment.detail,
       });
       if (saved === true) return reply(200, { status: assessment.result });
     }
