@@ -11,6 +11,17 @@ async page => {
  await page.goto(base+'/');
  await page.getByRole('button',{name:'Oma reseptikirja',exact:true}).click();
  const modal=page.getByRole('dialog',{name:'Oma reseptikirja'});
+ // Verify initial modal focus, Escape dismissal, and focus restoration.
+ await modal.getByRole('button',{name:'Sulje'}).focus();
+ if(!await modal.getByRole('button',{name:'Sulje'}).evaluate(el=>el===document.activeElement))throw Error('Dialog initial focus missing');
+ await page.keyboard.press('Escape');
+ await modal.waitFor({state:'detached'});
+ if(!await page.getByRole('button',{name:'Oma reseptikirja',exact:true}).evaluate(el=>el===document.activeElement))throw Error('Trigger focus not restored');
+ await page.getByRole('button',{name:'Oma reseptikirja',exact:true}).click();
+ await modal.waitFor();
+ await page.evaluate(()=>{ document.documentElement.style.zoom='2'; });
+ const overflow=await modal.evaluate(el=>({width:el.scrollWidth,client:el.clientWidth}));
+ if(overflow.width>overflow.client+1)throw Error('Dialog horizontal overflow at 200% zoom');
  const runId=String(Date.now());
  async function login(id) {
    const email='book-brave-'+runId+'-'+id+'@example.test';
