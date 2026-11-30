@@ -1,0 +1,58 @@
+async page => {
+ const base='http://127.0.0.1:4173';
+ const localApi='http://127.0.0.1:58521';
+ const mail='http://127.0.0.1:58524';
+ await page.route('**/*',r=>{
+  const origin=new URL(r.request().url()).origin;
+  return origin===base||origin===localApi?r.continue():r.abort();
+ });
+ const failures=[];
+ page.on('pageerror',error=>failures.push(error.message));
+ await page.goto(base+'/');
+ await page.getByRole('button',{name:'Oma reseptikirja',exact:true}).click();
+ const modal=page.getByRole('dialog',{name:'Oma reseptikirja'});
+ const runId=String(Date.now());
+ async function login(id) {
+   const email='book-brave-'+runId+'-'+id+'@example.test';
+   await modal.getByLabel('Sähköposti').fill(email);
+   await modal.getByRole('button',{name:'Lähetä kertakoodi'}).click();
+   await modal.getByLabel('Kertakoodi').waitFor({timeout:6000});
+   let message;
+   for(let i=0;i<30;i++){
+     const response=await page.request.get(mail+'/api/v1/messages');
+     const {messages}=await response.json();
+     message=messages.find(m=>m.To?.some(address=>address.Address===email));
+     if(message)break;
+     await new Promise(resolve=>setTimeout(resolve,250));
+   }
+   if(!message)throw Error('Mailpit did not receive the local fixture message');
+   const raw=await (await page.request.get(mail+'/api/v1/message/'+message.ID)).json();
+   const otp=/\b[0-9]{6}\b/.exec(raw.Text??'') ?? />\s*([0-9]{6})\s*</.exec(raw.HTML??'');
+   if(!otp)throw Error('Email did not include a six-character OTP template');
+   await modal.getByLabel('Kertakoodi').fill(otp[1]??otp[0]);
+   await modal.getByRole('button',{name:'Kirjaudu',exact:true}).click();
+   await modal.getByRole('heading',{name:'Omat reseptit',exact:true}).waitFor({timeout:7000});
+ }
+ await login('a');
+ const title='Oma koerespti '+runId;
+ await modal.getByLabel('Nimi').fill(title);
+ await modal.getByLabel('Ainekset, yksi per rivi.').fill('porkkana');
+ await modal.getByLabel('Valmistusvaiheet, yksi per rivi').fill('Paahda.');
+ await modal.getByRole('button',{name:'Tallenna yksityisenä'}).click();
+ await modal.getByRole('button',{name:title,exact:true}).waitFor({timeout:7000});
+ await modal.getByRole('button',{name:title,exact:true}).click();
+ await modal.getByLabel('Nimi').fill(title+' v2');
+ await modal.getByRole('button',{name:'Tallenna yksityisenä'}).click();
+ await modal.getByRole('button',{name:title+' v2',exact:true}).waitFor({timeout:7000});
+ await modal.getByLabel('Vahvistan reseptin ja sen ehdotusten poistamisen').check();
+ await modal.getByRole('button',{name:'Poista resepti'}).click();
+ await modal.getByRole('button',{name:title+' v2',exact:true}).waitFor({state:'detached',timeout:7000});
+ await modal.getByLabel('Nimi').fill(title+' eristys');
+ await modal.getByRole('button',{name:'Tallenna yksityisenä'}).click();
+ await modal.getByRole('button',{name:title+' eristys',exact:true}).waitFor({timeout:7000});
+ await modal.getByRole('button',{name:'Kirjaudu ulos'}).click();
+ await login('b');
+ if(await modal.getByRole('button',{name:title+' eristys',exact:true}).count())throw Error('Cross-account recipe disclosure');
+ if(failures.length)throw Error('Browser errors: '+failures.join('; '));
+ return {mailpitOtp:2,create:true,open:true,edit:true,otherAccountIsolation:true,delete:true};
+}

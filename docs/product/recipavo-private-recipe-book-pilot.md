@@ -1,0 +1,17 @@
+# Recipavon yksityinen reseptikirja
+
+Pilotin FI-käyttöliittymä. Sivuston näkymä ja ehdotusvertailun palvelinrajapinta ovat oletuksena poissa käytöstä. Kirjautuminen käyttää Supabasen sähköpostikertakoodia. Käyttöliittymä pitää kirjautumistunnuksen vain avoimen valintaikkunan muistissa.
+
+Oman reseptin tietokantatoiminnot tunnistavat omistajan todennetusta istunnosta. Tallennuksen pyyntötunniste estää uusintojen tuplaamisen ja revisio estää vanhan muokkauksen kirjoittamisen tuoreemman päälle. Julkaisuehdotus jää ensin tarkistukseen. Vain palvelin voi tallentaa samankaltaisuusarvion. Epävarma tai yksityiseen jonoon osuva vertailu ei paljasta toisen käyttäjän reseptiä. Toimitus saa nähdä vain arviointiin edenneen snapshotin ja voi hyväksyä jatkovalmisteluun, pyytää muutoksia tai hylätä. Sivuston julkaisut kulkevat aiemman prosessin kautta.
+
+## Paikallinen toisto
+
+Omassa työkopiossa suorita Supabase CLI 3.4.0:lla `npx supabase@3.4.0 start --exclude realtime,storage-api,imgproxy,postgres-meta,studio,edge-runtime,logflare,vector,supavisor`. Paikallinen projektitunnus ja portit ovat `supabase/config.jsonc`:ssa. Aja site-hakemistossa `npx tsx ../supabase/tests/recipe-book-local-test.mjs` asettamalla `BOOK_TEST_PUBLISHABLE` ja `BOOK_TEST_SERVICE` vain testiprosessiin paikallisen stackin status-tiedoista. Käytä Docker- ja psql-yhteyksiä vain tässä paikallisessa projektissa. Testi käyttää kahta synteettistä osoitetta. Paikallisen sähköpostinäkymän voi avata osoitteesta `http://127.0.0.1:58524`. Brave-mobiilitestin voi ajaa Playwright CLI:llä tiedostosta `supabase/tests/recipe-book-browser.playwright.js`, kun paikallinen Supabase ja portin 4173 esirenderöity Vite-esikatselu ovat käynnissä.
+
+Vite-kehityspalvelimessa yksityisen näkymän voi avata asettamalla `VITE_RECIPAVO_BOOK_LOCAL_TEST=true`, `VITE_RECIPAVO_BOOK_ENABLED=true`, `VITE_RECIPAVO_BOOK_URL=http://127.0.0.1:58521` ja paikallisen julkisen avaimen arvoon `VITE_RECIPAVO_BOOK_PUBLISHABLE_KEY`. Tarkistuksen palvelinraja pitää varmentaa omana integraationaan ennen pilottia.
+
+## Pilotin käyttöönoton rajat
+
+Tarkasta migraatio ja palvelinrajapinnan ympäristö ennen erillistä käyttöönottoa. Tuotantopolku on rajattu Recipavon omaan Frankfurtin Supabase-projektiin. Sekä uuden käyttäjän vahvistusviestin että palaavan käyttäjän kirjautumisviestin tulee toimittaa kertakoodi. Toimitusoikeus annetaan tietokannan `recipe_book.editorial_users`-listaan erillisen omistajapäätöksen perusteella.
+
+Cloudflare Functions tarvitsee `RECIPAVO_BOOK_ENABLED`, sovitun `RECIPAVO_BOOK_ALLOWED_ORIGIN`-originsidonnan, julkisen `RECIPAVO_BOOK_PUBLISHABLE_KEY`-avaimen, palvelinsalaisuuden `RECIPAVO_BOOK_SERVICE_KEY` sekä sisään rakennetun julkisen kirjaston commitin `RECIPAVO_BOOK_LIBRARY_SHA`. Palvelinsalaisuudelle ei ole Vite-muuttujaa. Käyttöönotto edellyttää erillistä hyväksyntää ja #969:n integraatiovuoroa.

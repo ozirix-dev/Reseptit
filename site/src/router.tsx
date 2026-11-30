@@ -10,6 +10,7 @@ import { loadContent } from "@/lib/load-content";
 import type { RouteContent } from "@/content/route-data";
 import { SeoMeta } from "@/SeoMeta";
 import { SiteNavigation } from "@/SiteNavigation";
+import { RecipeBookButton } from "@/features/recipe-book/RecipeBookButton";
 import { FeedbackFooterButton, FeedbackProvider } from "@/features/feedback/feedback-context";
 import { AnalyticsPrompt, PrivacyPage } from "@/features/privacy/Privacy";
 import { privacyCopy, privacyEmail, privacyLocaleFromPath, privacyPaths } from "@/features/privacy/privacy-copy";
@@ -45,7 +46,7 @@ function SiteLayout() {
       </header>
       <main id="main" className="site-main" tabIndex={-1}><Outlet context={previousLocation} /></main>
       <AnalyticsPrompt locale={locale} />
-      <footer className="site-footer"><div className="container"><p>{previewCopy?.footer ?? labels.footer}</p><p className="site-footer__contact"><Link to={privacyPaths[locale]}>{privacyCopy[locale].title}</Link><a href={`mailto:${privacyEmail}`}>{privacyEmail}</a><FeedbackFooterButton locale={locale} /></p><RecipeAbout locale={locale} /></div></footer>
+      <footer className="site-footer"><div className="container"><p>{previewCopy?.footer ?? labels.footer}</p><p className="site-footer__contact"><Link to={privacyPaths[locale]}>{privacyCopy[locale].title}</Link><a href={`mailto:${privacyEmail}`}>{privacyEmail}</a><FeedbackFooterButton locale={locale} /><RecipeBookButton /></p><RecipeAbout locale={locale} /></div></footer>
       <ScrollRestoration />
       </div>
     </FeedbackProvider>

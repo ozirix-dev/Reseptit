@@ -1,0 +1,122 @@
+import { checkPublicRecipeSubmission, type SimilarityRecipe } from "../../src/content/recipe-similarity";
+import { siteContent } from "../../src/generated/content.generated";
+import type { RecipeContent } from "../../src/features/recipe-book/recipe-book-client";
+
+interface Environment {
+  RECIPAVO_BOOK_ENABLED?: string;
+  RECIPAVO_BOOK_ALLOWED_ORIGIN?: string;
+  RECIPAVO_BOOK_SERVICE_KEY?: string;
+  RECIPAVO_BOOK_PUBLISHABLE_KEY?: string;
+  RECIPAVO_BOOK_LIBRARY_SHA?: string;
+}
+interface Context { request: Request; env: Environment }
+interface Pending { id: string; snapshot: RecipeContent }
+interface CheckInput extends Pending { queueRevision: string; pending: Pending[] }
+
+const project = "https://yczkmjwbxmjzsjgevheh.supabase.co";
+const uuid = /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
+
+function reply(status: number, payload: object) {
+  return Response.json(payload, { status, headers: { "Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff" } });
+}
+
+function fromSnapshot({ id, snapshot }: Pending): SimilarityRecipe {
+  return {
+    recipeId: "proposal:" + id, title: snapshot.title, locale: "fi", servings: snapshot.servings ?? 1,
+    ingredients: snapshot.ingredients, instructions: snapshot.instructions, sourceUrl: snapshot.sourceUrl ?? undefined,
+  };
+}
+
+export function classifyProposal(input: CheckInput) {
+  const published = siteContent.recipes;
+  const snapshot = fromSnapshot(input);
+  const pending = input.pending.map(fromSnapshot);
+  const locales = ["fi","en","sv","th"];
+  const all = locales.map(locale => {
+    const library = new Map<string, (typeof published)[number]>();
+    for (const recipe of published) {
+      const prior = library.get(recipe.recipeId);
+      if (!prior || recipe.locale === locale || (prior.locale !== locale && recipe.locale === "fi")) library.set(recipe.recipeId, recipe);
+    }
+    return checkPublicRecipeSubmission(snapshot, [...library.values()].map(recipe => ({
+      recipeId: recipe.recipeId, title: recipe.title, locale: recipe.locale, servings: recipe.servings,
+      ingredients: recipe.kitchenIngredients ?? recipe.ingredients, instructions: recipe.instructionsText,
+      cookingMethods: recipe.cookingMethod, category: recipe.category, sourcePath: recipe.routePath,
+    })), locale === "fi" ? pending : []);
+  });
+  const publicMatches = new Map<string, { title: string; path: string }>();
+  for (const result of all) for (const match of result.publicMatches) {
+    if (publicMatches.has(match.recipeId)) continue;
+    const recipe = published.find(item => item.recipeId === match.recipeId && item.locale === "fi")
+      ?? published.find(item => item.recipeId === match.recipeId);
+    if (recipe) publicMatches.set(match.recipeId, { title: recipe.title, path: recipe.routePath });
+  }
+  const result = all.some(entry => entry.publicStatus === "MATERIAL_DUPLICATE") ? "duplicate_blocked"
+    : all.some(entry => entry.publicStatus === "UNCERTAIN") ? "clarification_needed" : "owner_review_pending";
+  return {
+    result, publicMatches: [...publicMatches.values()].slice(0,8),
+    detail: all.map((entry, index) => ({
+      locale: locales[index], status: entry.internal.status, comparedRecipes: entry.internal.comparedRecipes,
+      warnings: entry.internal.warnings, matches: entry.internal.matches.map(match => ({
+        scope: match.scope, recipeId: match.recipeId, reasons: match.reasons,
+      })),
+    })),
+  };
+}
+
+export async function onRequest({ request, env }: Context) {
+  if (env.RECIPAVO_BOOK_ENABLED !== "true" || !env.RECIPAVO_BOOK_ALLOWED_ORIGIN ||
+      !env.RECIPAVO_BOOK_SERVICE_KEY?.startsWith("sb_secret_") || !env.RECIPAVO_BOOK_PUBLISHABLE_KEY?.startsWith("sb_publishable_") ||
+      !env.RECIPAVO_BOOK_LIBRARY_SHA || !/^[a-f0-9]{40}$/.test(env.RECIPAVO_BOOK_LIBRARY_SHA)) return reply(404, {});
+  if (request.method !== "POST") return reply(405, {});
+  if (request.headers.get("Origin") !== env.RECIPAVO_BOOK_ALLOWED_ORIGIN) return reply(403, {});
+  const authorization = request.headers.get("Authorization");
+  if (!authorization || !/^Bearer [\w.-]{20,4096}$/.test(authorization)) return reply(401, {});
+  try {
+    const reader = request.body?.getReader();
+    if (!reader) return reply(400, {});
+    const bytes = new Uint8Array(256);
+    let length = 0;
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      if (length + value.length > bytes.length) { await reader.cancel(); return reply(413, {}); }
+      bytes.set(value, length);
+      length += value.length;
+    }
+    let payload: unknown;
+    try { payload = JSON.parse(new TextDecoder().decode(bytes.subarray(0,length))); } catch { return reply(400, {}); }
+    if (!payload || typeof payload !== "object" || !("id" in payload) || typeof payload.id !== "string" ||
+        !uuid.test(payload.id) || Object.keys(payload).length !== 1) return reply(400, {});
+    const account = await fetch(project + "/auth/v1/user", {
+      headers: { apikey: env.RECIPAVO_BOOK_PUBLISHABLE_KEY, Authorization: authorization },
+      redirect: "error", cache: "no-store", signal: AbortSignal.timeout(6000),
+    });
+    if (!account.ok) return reply(account.status >= 500 ? 503 : 401, {});
+    const user = await account.json() as { id?: string; is_anonymous?: boolean };
+    if (!user.id || !uuid.test(user.id) || user.is_anonymous) return reply(401, {});
+    const args = { proposal_id: payload.id, submitter: user.id };
+    const rpc = async(path: string, body: object) => {
+      const response = await fetch(project + "/rest/v1/rpc/recipe_book_" + path, {
+        method: "POST", redirect: "error", cache: "no-store", signal: AbortSignal.timeout(6000),
+        headers: { apikey: env.RECIPAVO_BOOK_SERVICE_KEY!, "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      });
+      if (!response.ok) throw new Error("Recipe submission check failed");
+      return response.json() as Promise<unknown>;
+    };
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const input = await rpc("check_input", args) as CheckInput | null;
+      if (!input) return reply(404, {});
+      const assessment = classifyProposal(input);
+      const saved = await rpc("check_finish", {
+        ...args, queue_revision: input.queueRevision, assessment: assessment.result,
+        corpus_revision: env.RECIPAVO_BOOK_LIBRARY_SHA, public_matches: assessment.publicMatches, review_detail: assessment.detail,
+      });
+      if (saved === true) return reply(200, { status: assessment.result });
+    }
+    return reply(409, {});
+  } catch {
+    return reply(503, {});
+  }
+}
