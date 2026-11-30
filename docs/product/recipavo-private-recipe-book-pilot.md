@@ -10,6 +10,12 @@ Omassa työkopiossa suorita Supabase CLI 3.4.0:lla `npx supabase@3.4.0 start --e
 
 Vite-kehityspalvelimessa yksityisen näkymän voi avata asettamalla `VITE_RECIPAVO_BOOK_LOCAL_TEST=true`, `VITE_RECIPAVO_BOOK_ENABLED=true`, `VITE_RECIPAVO_BOOK_URL=http://127.0.0.1:58521` ja paikallisen julkisen avaimen arvoon `VITE_RECIPAVO_BOOK_PUBLISHABLE_KEY`. Tarkistuksen palvelinraja pitää varmentaa omana integraationaan ennen pilottia.
 
+## Listaus ja UX-hyväksynnän rajat
+
+Resepti-, ehdotus- ja toimituslistat avaavat 100 tietuetta kerrallaan. Näytä lisää -toiminnot hakevat seuraavan erän omistajaan tai toimitusoikeuteen sidotulla `recipe_book_page`-RPC:llä. Rajapinta hylkää virheelliset sivusiirtymät; selain ei saa palvelinavainta. Offset-pohjaisessa listassa samanaikaiset lisäykset voivat siirtää sivurajaa, joten erityisesti aktiivisen toimitusjonon pitkäkestoisen käytön keyset-sivutus tai muuttumaton snapshot tulee arvioida ennen tuotantopilottia.
+
+Paikallisen Brave-testin CSS-zoomaus ei korvaa selaimen natiivia 200 % zoomausta. Ehdotuksen käsittelypolun selainvarmennus on osittainen: oikeusvahvistus, tallennus, puuttuvan Pages Function -tarkistuksen jälkeinen odotustila ja peruminen; toimituksen kolmen päätöksen päästä päähän -selaintesti sekä oikean Cloudflare Functions -ympäristön testi puuttuvat. Ennen Ready-porttia vaaditaan nämä ja riippumaton UX-katselmointi.
+
 ## Pilotin käyttöönoton rajat
 
 Tarkasta migraatio ja palvelinrajapinnan ympäristö ennen erillistä käyttöönottoa. Tuotantopolku on rajattu Recipavon omaan Frankfurtin Supabase-projektiin. Sekä uuden käyttäjän vahvistusviestin että palaavan käyttäjän kirjautumisviestin tulee toimittaa kertakoodi. Toimitusoikeus annetaan tietokannan `recipe_book.editorial_users`-listaan erillisen omistajapäätöksen perusteella.
