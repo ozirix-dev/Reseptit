@@ -52,4 +52,11 @@ fat_per_serving_g: null
 - [UK Food Standards Agency: riisin käsittely, Home Food Fact Checker](https://www.gov.uk/government/publications/home-food-fact-checker/home-food-fact-checker) – nopea jäähdytys, kylmäsäilytys, enintään yksi uudelleenkuumennus.
 - [FSANZ: Bacillus cereus](https://www.foodstandards.gov.au/consumer/prevention-of-foodborne-illness/bacteria-foodborne-illness/bacillus-cereus) – kypsän riisin turvallinen käsittely.
 
+## Allergeenien ja tuotetietojen julkaisuraja
+
+- **Maapähkinä:** 100 g kuivia raakoja maapähkinöitä on nimenomainen maapähkinä-allergeenin lähde. Reseptiä ei saa merkitä pähkinättömäksi eikä maapähkinättömäksi.
+- **Kookosmaito:** valitun makeuttamattoman tuotteen ainesosat ja pakkausmerkinnät on tarkistettava; 20 g:n lähdeainesosa ja työohjeen 20 ml eivät ole automaattisesti sama punnittu määrä.
+- **Riisi ja muut tuotteet:** tarkista tuotekohtaiset mahdolliset allergeenivaroitukset ja pakkaustiedot ennen lopullista hyväksyntää. Suolan syötävää määrää ei voi päätellä kahdesta lähteen 1/3 tl -lisäyksestä, koska ensimmäinen lisätään pois kaadettavaan pähkinöiden keitinveteen.
+- Tämä on **aineksista pääteltävien riskien kirjallinen rajaus**, ei täsmätuotteiden tai lopullisen allergeenikokonaisuuden hyväksyntä. Riisin Bacillus cereus -jäähdytysportti säilyy erillisenä.
+
 **HOLD:** riisikeittimen todellinen ohjelma ja riisin laitekohtainen vesitarve, maapähkinän täsmätuote ja syötävä kypsä massa, kookosmaidon g/ml-ero, suolan tarkka syötävä määrä, annoksen ja kookosmaidon retentio, neljän makron hyväksytty laskenta, GK, kuva ja kieliversiot. Resepti on kuitenkin **julkaistun ensisijaisen lähteen mittoihin ja riisikeitinmenetelmään sidottu**, ei enää omasta höyrytys- ja pähkinäsuhteesta päätelty.
