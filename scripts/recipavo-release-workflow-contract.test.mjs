@@ -24,15 +24,17 @@ export function checkReleaseContract(yaml) {
   must(after.includes('recipavo-actions-release-gate.mjs github-recheck "$RELEASE_SHA"'),'post-wait CI/environment recheck');
   const steps=[
     'recipavo-actions-release-gate.mjs github-recheck "$RELEASE_SHA"',
-    'Verify Cloudflare project, branch, Direct Upload and feedback OFF',
-    'Build production-only artifact with feedback UI disabled',
+    'Verify Cloudflare project, branch, Direct Upload and approved feedback mode',
+    'recipavo-actions-release-gate.mjs cloudflare "$RELEASE_SHA"',
+    'Build production artifact with the validated feedback mode',
     'recipavo-actions-release-gate.mjs functions site',
     'recipavo-actions-release-gate.mjs stamp "$RELEASE_SHA" site/dist',
     'recipavo-actions-release-gate.mjs artifact "$RELEASE_SHA" site/dist',
     'Final main/CI and Cloudflare settings recheck immediately before upload',
     'recipavo-actions-release-gate.mjs live "$RELEASE_SHA"',
     'npx --yes wrangler@4.165.0 pages deploy dist',
-    'npm run verify:production -- "$RELEASE_SHA" https://www.recipavo.com "$PWD/dist"'
+    'npm run verify:production -- "$RELEASE_SHA" https://www.recipavo.com "$PWD/dist"',
+    'recipavo-actions-release-gate.mjs live-verify "$RELEASE_SHA"'
   ];
   let last=-1;
   for(const step of steps){
@@ -42,10 +44,26 @@ export function checkReleaseContract(yaml) {
   }
   must(after.includes('--project-name recipavo-site --branch production --commit-hash "$RELEASE_SHA"'),'locked Wrangler production target');
   must(after.includes("if: steps.live.outputs.already_live != 'true'"),'prevent duplicate upload');
-  const buildStage=after.slice(after.indexOf('Build production-only artifact with feedback UI disabled'),
+  const buildStage=after.slice(after.indexOf('Build production artifact with the validated feedback mode'),
     after.indexOf('recipavo-actions-release-gate.mjs functions site'));
   must(buildStage.includes('RECIPAVO_BUILD_TARGET: production'),'production build target');
-  must(buildStage.includes("VITE_RECIPAVO_FEEDBACK_ENABLED: 'false'"),'feedback UI default OFF');
+  must(/feedback_mode:\n(?: {8}[^\n]+\n)* {8}default: 'off'\n/.test(yaml),'feedback dispatch default OFF');
+  must(after.includes("RELEASE_FEEDBACK_MODE: ${{ inputs.feedback_mode || 'off' }}"),'feedback mode only from manual dispatch');
+  must(after.includes('FEEDBACK_APPROVED_SHA: ${{ vars.RECIPAVO_FEEDBACK_APPROVED_SHA }}'),'explicit SHA-specific feedback approval');
+  must(after.includes('FEEDBACK_PREVIEW_DB_ID: ${{ vars.RECIPAVO_FEEDBACK_PREVIEW_DB_ID }}'),'approval pins the isolated preview database');
+  const feedbackCheck=after.slice(after.indexOf('Verify Cloudflare project, branch, Direct Upload and approved feedback mode'),
+    after.indexOf('Verify or restore pinned production image inputs'));
+  must(feedbackCheck.includes('id: feedback') &&
+    feedbackCheck.includes('recipavo-actions-release-gate.mjs cloudflare "$RELEASE_SHA"'),'feedback build flag must come from Cloudflare preflight');
+  must(buildStage.includes('VITE_RECIPAVO_FEEDBACK_ENABLED: ${{ steps.feedback.outputs.enabled }}'),'build uses validated feedback flag');
+  must(buildStage.includes('unset RECIPAVO_PREVIEW_ORIGIN VITE_RECIPAVO_FEEDBACK_SITE_KEY') &&
+    buildStage.includes('true) export VITE_RECIPAVO_FEEDBACK_SITE_KEY="$FEEDBACK_PUBLIC_SITE_KEY"') &&
+    buildStage.includes('false) ;;') &&
+    buildStage.includes("*) echo 'HOLD: Missing validated feedback mode' >&2; exit 1"),'OFF strips the key and unknown modes fail closed');
+  const finalCheck=after.slice(after.indexOf('Final main/CI and Cloudflare settings recheck immediately before upload'),
+    after.indexOf('recipavo-actions-release-gate.mjs live "$RELEASE_SHA"'));
+  must(finalCheck.includes('recipavo-actions-release-gate.mjs github-recheck "$RELEASE_SHA"') &&
+    finalCheck.includes('recipavo-actions-release-gate.mjs cloudflare "$RELEASE_SHA"'),'recheck main, CI and feedback bindings before upload');
   must(buildStage.includes('unset RECIPAVO_PREVIEW_ORIGIN'),'no inherited preview in production build');
   const postflight = after.slice(after.indexOf('Verify production pages, SEO, assets, SHA and Functions GET 405'));
   must(postflight.includes('RECIPAVO_PREVIOUS_LIVE_SHA: ${{ steps.live.outputs.previous_live_sha }}'),'previous revision from pre-upload probe');
@@ -86,7 +104,13 @@ test('no preview or wrong branch/hash, feedback or unconditional deploy',()=>{
     original.replace('--branch production','--branch main'),
     original.replace('--commit-hash "$RELEASE_SHA"','--commit-hash main'),
     original.replace('RECIPAVO_BUILD_TARGET: production','RECIPAVO_BUILD_TARGET: preview'),
-    original.replace("VITE_RECIPAVO_FEEDBACK_ENABLED: 'false'","VITE_RECIPAVO_FEEDBACK_ENABLED: 'true'"),
+    original.replace("default: 'off'","default: 'on'"),
+    original.replace('vars.RECIPAVO_FEEDBACK_APPROVED_SHA','inputs.release_sha'),
+    original.replace('vars.RECIPAVO_FEEDBACK_PREVIEW_DB_ID','vars.RECIPAVO_FEEDBACK_PRODUCTION_DB_ID'),
+    original.replace('${{ steps.feedback.outputs.enabled }}',"'true'"),
+    original.replace("*) echo 'HOLD: Missing validated feedback mode' >&2; exit 1","*) ;;"),
+    original.replace('recipavo-actions-release-gate.mjs live-verify "$RELEASE_SHA"','echo skip'),
+    original.replace('          node scripts/recipavo-actions-release-gate.mjs cloudflare "$RELEASE_SHA"','          echo skip'),
     original.replace("if: steps.live.outputs.already_live != 'true'","if: always()"),
     original.replace('steps.live.outputs.previous_live_sha','inputs.release_sha'),
     original.replace('npm run verify:production --', 'pages deploy dist\n          npm run verify:production --')
