@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "suolasienisalaatti-sipulilla",
   "source_path": "reseptit/alkuruoat/suolasienisalaatti-sipulilla.md",
-  "source_sha256": "a801e0be21fc0017facd2c0f5fed179de714a5b8bd3640319340cf682fb55c38",
+  "source_sha256": "8c2d119aa9c8ee062cb2ba437d77636097d94fd0f62bf171aba93059b4bb5645",
   "decision": "approved",
   "reviewed_by": "ChatGPT Chat 4 – lähteistetty kirjallinen toimituksellinen katselmointi",
   "reviewed_at": "2026-11-21",
@@ -51,5 +51,12 @@
     "image_review": "SHA-256-varmennettu 720 × 720 tekoälyhavainnekuva; ei valmistetun annoksen valokuva.",
     "physical_cook_test": false,
     "translation_status": "EN/SV/TH remain draft; no publication claim for those languages."
+  },
+  "source_revision_reconciliation": {
+    "previous_reviewed_source_sha256": "a801e0be21fc0017facd2c0f5fed179de714a5b8bd3640319340cf682fb55c38",
+    "current_reviewed_source_sha256": "8c2d119aa9c8ee062cb2ba437d77636097d94fd0f62bf171aba93059b4bb5645",
+    "delta": "Näkyvä maitomerkintä ja Marttojen valmistustapaviite. Reseptin määrät ja smetanan sekä ranskankerman suhde ovat Recipavon toimituksellinen sovitus. Ruokaviraston sieniturvaviite, ravintopidätys ja GK-pidätys säilyvät.",
+    "independent_delta_review": "Misc RH261-MISC-SUOLASIENISALAATTI-V3, FI ja EN/SV/TH PASS",
+    "reference": "https://github.com/ozirix-dev/ReportHub/blob/2f8a886c0f1bf3302b619a8172ea9c7eb157f5a5/reports/active/2026-11-29-recipavo-tuotannon-reseptimaara.md#L497"
   }
 }
