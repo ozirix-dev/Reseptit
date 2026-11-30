@@ -53,8 +53,6 @@ async page => {
  await modal.getByLabel('Nimi').fill(title);
  await modal.getByLabel('Ainekset, yksi per rivi.').fill('porkkana');
  await modal.getByLabel('Valmistusvaiheet, yksi per rivi').fill('Paahda.');
- const privateNote='SALAINEN-MUISTIINPANO-'+runId;
- await modal.getByLabel('Yksityiset muistiinpanot').fill(privateNote);
  await modal.getByRole('button',{name:'Tallenna yksityisenä'}).click();
  await modal.getByRole('button',{name:title,exact:true}).waitFor({timeout:7000});
  await modal.getByRole('button',{name:title,exact:true}).click();
@@ -65,6 +63,8 @@ async page => {
  await modal.getByRole('button',{name:'Poista resepti'}).click();
  await modal.getByRole('button',{name:title+' v2',exact:true}).waitFor({state:'detached',timeout:7000});
  await modal.getByLabel('Nimi').fill(title+' eristys');
+ const privateNote='SALAINEN-MUISTIINPANO-'+runId;
+ await modal.getByLabel('Yksityiset muistiinpanot').fill(privateNote);
  await modal.getByRole('button',{name:'Tallenna yksityisenä'}).click();
  await modal.getByRole('button',{name:title+' eristys',exact:true}).waitFor({timeout:7000});
  // The preview has no Pages Function; submission must remain recoverable in 'checking'.
