@@ -141,7 +141,9 @@ assert.equal(queue[0].snapshot.title, changed.title);
 assert.equal("notes" in queue[0].snapshot, false);
 assert.equal("owner_id" in queue[0], false);
 await rpc("editorial", { proposal_id: proposal.id, expected_revision: 2, decision: "rejected" }, a, [401, 403, 404]);
-const decision = (await rpc("editorial", { proposal_id: proposal.id, expected_revision: 2, decision: "approved_for_preparation" }, b)).result;
+const decisionResponse = await rpc("editorial", { proposal_id: proposal.id, expected_revision: 2, decision: "approved_for_preparation" }, b);
+assert.match(decisionResponse.cache ?? "", /private.*no-store/i);
+const decision = decisionResponse.result;
 assert.equal(decision.status, "approved_for_preparation");
 assert.equal((await rpc("read", {}, a)).result.proposals[0].status, decision.status);
 assert.equal((await rpc("read", {}, a)).result.proposals[0].review_detail, undefined);
@@ -160,9 +162,11 @@ for (const editorialDecision of ["changes_requested", "rejected"]) {
   })).result, true);
   const review = (await rpc("editorial", {}, b)).result;
   assert.ok(review.some(item => item.id === submitted.id));
-  const result = (await rpc("editorial", {
+  const decisionResponse = await rpc("editorial", {
     proposal_id: submitted.id, expected_revision: 1, decision: editorialDecision
-  }, b)).result;
+  }, b);
+  assert.match(decisionResponse.cache ?? "", /private.*no-store/i);
+  const result = decisionResponse.result;
   assert.equal(result.status, editorialDecision);
   assert.equal((await rpc("read", {}, a)).result.proposals.find(item => item.id === submitted.id).status, editorialDecision);
   await rpc("write", write("delete", draft.id, 1, null), a);
