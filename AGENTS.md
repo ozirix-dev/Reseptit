@@ -8,6 +8,31 @@
   may incorrectly point there; use the verified Reseptit checkout or its worktree.
 - Keep unfinished recipes as `status: draft` and follow the README and recipe schema.
 
+## Temporary Repo Guard policy
+
+**Effective from 2026-12-01 until verified repair.**
+
+The owner has suspended Repo Guard until its repair is verified. This is the
+owner's explicit project decision, recorded in [PR #1087](https://github.com/ozirix-dev/Reseptit/pull/1087).
+While active, this section governs every Repo Guard requirement below and in
+the linked project workflow instructions.
+
+- Use the authorized GitHub connector, CLI or API within its existing permissions.
+  Before writing, verify the repository and destination, the single branch
+  owner/writer, remote HEAD and PR stage. Use the expected HEAD for branch updates
+  and merging; read back the resulting remote state.
+- Keep required CI, revision-bound independent review, food safety,
+  nutrition/GK/F25/translation approvals, user HOLDs and production release gates.
+  A Repo Guard check or reservation is not a prerequisite during this suspension.
+  Do not report a skipped or failed Repo Guard operation as PASS.
+- An explicit denial from GitHub, the execution environment or a protected
+  production environment still stops that operation. Do not change tools or
+  identities to bypass that denial.
+- Resume normal Repo Guard use when the repair has been verified and its return
+  to service recorded in GitHub. An old successful check does not prove that the
+  current fault has been repaired. This exception does not change other tools'
+  access controls or automatically remove any user HOLD.
+
 ## Autonomous Task Completion
 
 - Read the canonical workstation `AGENTS.md` at
@@ -29,13 +54,17 @@
   merge and release decisions. A named Chat or Codex operator executes the
   delegated steps within the recorded authority and available tools.
   Only publish an approved revision through the existing release process.
-  An explicit user HOLD or prohibition remains in force, including #1020.
+  An explicit user HOLD or prohibition remains in force until its documented
+  resolution. Read the current decision from the relevant PR or issue.
 - Merge PRs as soon as the required reviews and CI pass for the exact HEAD
   and current base and all other merge gates are satisfied. Follow Chat 1
   coordination and Repo Guard.
-- Prefer smaller production release batches. Every production deployment still
-  requires separate approval for the exact revision through the protected
-  release process and its GitHub Environment approval gate.
+- Prefer smaller production release batches. Chat 1 records the release
+  decision for the exact revision under the owner's existing authorization;
+  do not ask the user to repeat an authorization already given.
+  Every production deployment still uses the protected release process.
+  Any approval required by GitHub Environment must be granted by an authorized
+  environment reviewer; a Chat 1 comment does not satisfy that technical gate.
 - Keep repository identity, one writer per branch, Repo Guard reservations,
   risk-based independent review, revision-bound evidence, required CI,
   food safety, publication approvals and production verification. Reuse
