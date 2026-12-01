@@ -156,7 +156,14 @@ export async function onRequest({ request, env }: Context) {
   } catch (error) {
     if (project === "http://127.0.0.1:58521") {
       const reason = error instanceof Error && ["Recipe comparison assets unavailable", "Recipe comparison corpus unavailable", "Invalid or outdated recipe comparison corpus", "Recipe submission check failed"].includes(error.message) ? error.message : "runtime exception";
-      console.warn("BOOK_QA", stage, reason);
+      const message = error instanceof Error ? error.message : "";
+      const category = /cache|no-store/i.test(message) ? "cache-option"
+        : /private|loopback|local network|disallowed|prohibited/i.test(message) ? "network-policy"
+        : /refused|connect|socket|network/i.test(message) ? "connection"
+        : /timeout|abort/i.test(message) ? "timeout"
+        : /redirect/i.test(message) ? "redirect"
+        : "other";
+      console.warn("BOOK_QA", stage, reason, category, error instanceof TypeError ? "TypeError" : "Error");
     }
     return reply(503, {});
   }
