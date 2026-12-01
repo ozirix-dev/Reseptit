@@ -124,6 +124,7 @@ async function check(id,authorization,from=origin){
   try{
     assert.ok(!fs.existsSync(vars)&&!fs.existsSync(alternateVars),
       "Existing .dev.vars or .dev.vars.preview; refuse to overwrite local credentials");
+    assert.ok(await verifyPortReleased(),"Port 4174 already occupied; refuse to touch another process");
     const values={
       RECIPAVO_BOOK_ENABLED:"true",RECIPAVO_BOOK_ALLOWED_ORIGIN:origin,
       RECIPAVO_BOOK_LOCAL_SUPABASE_URL:api,RECIPAVO_BOOK_SERVICE_KEY:service,
