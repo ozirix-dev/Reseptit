@@ -1,5 +1,5 @@
 param(
-  [string]$ExpectedHead = "b102de8d3341c8dad4b401ce239847fed4cc4abe"
+  [Parameter(Mandatory = $true)] [string]$ExpectedHead
 )
 $ErrorActionPreference = "Stop"
 Set-Location $PSScriptRoot
