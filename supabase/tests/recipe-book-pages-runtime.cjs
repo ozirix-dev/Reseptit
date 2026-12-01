@@ -24,7 +24,7 @@ const vars=path.join(site,".dev.vars.recipavo-qa");
 const fixture="qa-pages-"+randomUUID()+"@example.test";
 let worker,recipe,token,userId;
 let workerLog="";
-const redact=text=>String(text).replace(/sb_(?:secret|publishable)_[A-Za-z0-9_-]+/g,"[REDACTED_KEY]").replace(/Bearer\\s+[A-Za-z0-9._-]+/gi,"Bearer [REDACTED]");
+const redact=text=>String(text).replace(/sb_(?:secret|publishable)_[A-Za-z0-9_-]+/g,"[REDACTED_KEY]").replace(/Bearer\s+[A-Za-z0-9._-]+/gi,"Bearer [REDACTED]");
 const report={test:"pages-supabase-runtime",head,startedAt:new Date().toISOString(),
   runtime:"BLOCKED",auth:"BLOCKED",isolation:"BLOCKED",noStore:"BLOCKED",failClosed:"BLOCKED",
   cleanup:"NOT_RUN",error:null};
@@ -65,10 +65,10 @@ async function check(id,authorization,from=origin){
       RECIPAVO_BOOK_PUBLISHABLE_KEY:publishable,RECIPAVO_BOOK_RELEASE_SHA:corpus.revision
     };
     fs.writeFileSync(vars,Object.entries(values).map(([k,v])=>k+"="+v).join("\n")+"\n",{flag:"wx",mode:0o600});
-    const npx=process.platform==="win32"?"npx.cmd":"npx";
+    const npx="npx";
     worker=spawn(npx,["--no-install","wrangler","pages","dev","dist",
       "--port","4174","--ip","127.0.0.1","--env","recipavo-qa"],
-      {cwd:site,stdio:["ignore","pipe","pipe"],windowsHide:true,env:{...process.env,NO_COLOR:"1"}});
+      {cwd:site,stdio:["ignore","pipe","pipe"],shell:process.platform==="win32",windowsHide:true,env:{...process.env,NO_COLOR:"1"}});
     for(const stream of [worker.stdout,worker.stderr])stream?.on("data",chunk=>{
       workerLog=(workerLog+chunk.toString()).slice(-8000);
     });
