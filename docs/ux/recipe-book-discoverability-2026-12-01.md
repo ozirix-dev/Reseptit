@@ -81,3 +81,19 @@ Tuotannon hakunäkymässä hakusanalla `munat` näkyi 19 tulosta, erillinen haun
 3. Arvioi hakusuodattimien pienen näytön tilankäyttö ja aikatietojen selkeys seuraavassa sopivassa UI-toimituksessa.
 
 Näitä havaintoja ei nimetä tuotannon regressioiksi ilman tarvittavaa toiminnallista näyttöä. Ei uusia PR:iä eikä muiden haarojen kirjoituksia näiden kirjaamiseksi.
+
+## Suodattimien visuaalinen UX-arvio – käyttäjän kuvakaappaus 1.12.2026 klo 17.26
+
+Lähde: paikallisen etusivun `http://127.0.0.1:4173/` käyttäjän toimittama noin 1535 × 959 px kuvakaappaus. Ei vuorovaikutustesti eikä vahvistus mobiilin toiminnasta.
+
+**Hyvää:** hakukenttä on ensimmäinen ja leveä, kategoria ja ruokavalio näkyvät heti, gluteeniton on ymmärrettävä, lisäsuodattimet muodostavat oman ryhmän ja tulosmäärä (559) on selkeä.
+
+**P1 – tilankäyttö:** kuvassa lisäsuodattimet ovat auki ja suodatinpaneeli vie suurimman osan ensimmäisestä näkymästä; reseptikorteista näkyy vasta kuvien yläosa. Kokeile oletuksena suljettua lisäsuodatinryhmää ja tiiviimpiä välejä. Älä sulje käyttäjän juuri avaamaa ryhmää automaattisesti haun päivittyessä. Jos lisäsuodattimia on valittu, näytä aktiivinen määrä tai nimet myös suljettuna.
+
+**P2 – ryhmittely:** gluteeniton-valinnan oma väljä rivi lisää paneelin korkeutta. Kokeile kompaktia perussuodatinryhmää niin, että valintaruudun nimi, osuma-alue ja saavutettavuus säilyvät.
+
+**P2 – sanasto:** `Alkuperäisen reseptin GK / annos` on täsmällinen mutta pitkä. Lyhyempi näkyvä nimi (esim. `GK / annos`) voi helpottaa silmäilyä vain, jos alkuperäiseen reseptiin viittaava merkitys selitetään samassa yhteydessä. Älä anna ymmärtää, että GK päivittyy automaattisesti annosmuuntimen mukana.
+
+**P2 – suodattimien tila:** näytä aktiiviset lisärajaukset myös suljetun ryhmän ulkopuolella, esimerkiksi poistettavina rajausmerkkeinä. Säilytä tuotannossa jo havaittu haun ja suodattimien nollaus, mutta älä näytä tarpeettomia nollauksia ilman aktiivisia valintoja.
+
+**Toteutuksen hyväksyntä:** vertaa alkuperäistä ja tiivistettyä näkymää työpöydällä sekä 320 px ja 200 % zoomilla; tarkista näppäimistö, avaa/sulje, fokus, aktiiviset rajaukset, nollaus ja tulosmäärän päivittyminen. Ei muutoksia hakulogiikkaan ilman erillistä havaittua virhettä. Näitä pidetään ehdotuksina, kunnes käyttäjä hyväksyy toteutusrajauksen.
