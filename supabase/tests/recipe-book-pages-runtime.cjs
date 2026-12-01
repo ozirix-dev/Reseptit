@@ -141,8 +141,12 @@ async function check(id,authorization,from=origin){
     const proposal=await rpc("write",write("propose",recipe.id,recipe.revision,null));
     const missing=await check(proposal.id,null);
     assert.equal(missing.status,401);
+    assert.match(missing.headers.get("cache-control")??"",/no-store/i);
+    assert.ok(!(await missing.text()).includes("PRIVATE-RUNTIME-ONLY"));
     const wrongOrigin=await check(proposal.id,token,"https://invalid.example");
     assert.equal(wrongOrigin.status,403);
+    assert.match(wrongOrigin.headers.get("cache-control")??"",/no-store/i);
+    assert.ok(!(await wrongOrigin.text()).includes("PRIVATE-RUNTIME-ONLY"));
     const otherContent={...content,title:"qa-foreign-"+randomUUID()};
     otherRecipe=await rpc("write",write("create",null,null,otherContent),publishable,otherToken);
     const otherProposal=await rpc("write",write("propose",otherRecipe.id,otherRecipe.revision,null),publishable,otherToken);
