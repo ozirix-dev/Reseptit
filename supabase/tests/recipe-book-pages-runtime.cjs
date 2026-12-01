@@ -89,6 +89,7 @@ async function assertPrivateDenied(response,label){
   assert.match(response.headers.get("cache-control")??"",/no-store/i,label+" no-store");
   const body=await response.text();
   assert.ok(!body.includes("PRIVATE-RUNTIME-ONLY"),label+" private content leak");
+  assert.ok(!body.includes(service)&&!body.includes(jwt),label+" secret leak");
 }
 const write=(action,target,expected_revision,value)=>({action,target,expected_revision,value,
   request_id:randomUUID(),rights_version:action==="propose"?"recipe-proposal-v1":null});
@@ -188,7 +189,9 @@ async function check(id,authorization,from=origin){
     const valid=await check(proposal.id,token);
     assert.equal(valid.status,200,"Real Pages classification should succeed");
     assert.match(valid.headers.get("cache-control")??"",/private.*no-store/i);
-    assert.ok(!JSON.stringify(await valid.json()).includes("PRIVATE-RUNTIME-ONLY"));
+    const validBody=JSON.stringify(await valid.json());
+    assert.ok(!validBody.includes("PRIVATE-RUNTIME-ONLY"));
+    assert.ok(!validBody.includes(service)&&!validBody.includes(jwt),"Success response leaked credentials");
     report.noStore="PASS";
     // Binding/revision/corpus/outage fault injection still requires isolated runtime cases.
     report.failClosed="BLOCKED";
