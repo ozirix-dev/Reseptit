@@ -14,7 +14,7 @@ const head = execFileSync("git", ["rev-parse","HEAD"], {encoding:"utf8"}).trim()
 assert.ok(expected && head === expected, "Expected exact RECIPAVO_QA_HEAD");
 const pub = process.env.BOOK_TEST_PUBLISHABLE;
 assert.ok(pub, "BOOK_TEST_PUBLISHABLE required (local publishable key)");
-const prefix = "QA-PAGE-"+randomUUID();
+const prefix = "qa-page-"+randomUUID();
 const created = [];
 let token, browser;
 const report = {head, test:"recipe-book-browser-pagination", startedAt:new Date().toISOString(),
@@ -36,18 +36,20 @@ async function login(page,modal) {
   await modal.getByRole("button",{name:"Lähetä kertakoodi"}).click();
   await modal.getByLabel("Kertakoodi").waitFor();
   let otp;
+  let delivered = false;
   for(let i=0;i<40;i++) {
     const response=await page.request.get(mail+"/api/v1/messages");
     const {messages}=await response.json();
-    const message=messages.find(m=>m.To?.some(a=>a.Address===email));
+    const message=messages.find(m=>m.To?.some(a=>String(a.Address||"").toLowerCase()===email.toLowerCase()));
     if(message) {
+      delivered = true;
       const raw=await (await page.request.get(mail+"/api/v1/message/"+message.ID)).json();
       const match=/\b[0-9]{6}\b/.exec(raw.Text??"") || />\s*([0-9]{6})\s*</.exec(raw.HTML??"");
       if(match){otp=match[1]||match[0];break;}
     }
     await new Promise(resolve=>setTimeout(resolve,250));
   }
-  assert.ok(otp,"Local OTP unavailable");
+  assert.ok(otp,delivered ? "Local OTP message received but code not found" : "Local OTP message not delivered to fixture address");
   const verify=page.waitForResponse(r=>r.url().startsWith(api+"/auth/v1/verify")&&r.request().method()==="POST");
   await modal.getByLabel("Kertakoodi").fill(otp);
   await modal.getByRole("button",{name:"Kirjaudu",exact:true}).click();
