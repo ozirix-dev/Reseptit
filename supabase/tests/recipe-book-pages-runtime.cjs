@@ -20,7 +20,8 @@ assert.ok(publishable?.startsWith("sb_publishable_")&&service?.startsWith("sb_se
 assert.ok(jwt?.split(".").length===3,"Local service_role JWT required");
 const claims=JSON.parse(Buffer.from(jwt.split(".")[1],"base64url").toString("utf8"));
 assert.equal(claims.role,"service_role");
-const vars=path.join(site,".dev.vars.recipavo-qa");
+const vars=path.join(site,".dev.vars");
+const alternateVars=path.join(site,".dev.vars.preview");
 const fixture="qa-pages-"+randomUUID()+"@example.test";
 let worker,recipe,token,userId;
 let workerLog="";
@@ -58,7 +59,8 @@ async function check(id,authorization,from=origin){
 }
 (async()=>{
   try{
-    assert.ok(!fs.existsSync(vars),"QA vars file already exists; refuse overwrite");
+    assert.ok(!fs.existsSync(vars)&&!fs.existsSync(alternateVars),
+      "Existing .dev.vars or .dev.vars.preview; refuse to overwrite local credentials");
     const values={
       RECIPAVO_BOOK_ENABLED:"true",RECIPAVO_BOOK_ALLOWED_ORIGIN:origin,
       RECIPAVO_BOOK_LOCAL_SUPABASE_URL:api,RECIPAVO_BOOK_SERVICE_KEY:service,
@@ -67,7 +69,7 @@ async function check(id,authorization,from=origin){
     fs.writeFileSync(vars,Object.entries(values).map(([k,v])=>k+"="+v).join("\n")+"\n",{flag:"wx",mode:0o600});
     const npx="npx";
     worker=spawn(npx,["--no-install","wrangler","pages","dev","dist",
-      "--port","4174","--ip","127.0.0.1","--env","recipavo-qa"],
+      "--port","4174","--ip","127.0.0.1"],
       {cwd:site,stdio:["ignore","pipe","pipe"],shell:process.platform==="win32",windowsHide:true,env:{...process.env,NO_COLOR:"1"}});
     for(const stream of [worker.stdout,worker.stderr])stream?.on("data",chunk=>{
       workerLog=(workerLog+chunk.toString()).slice(-8000);
