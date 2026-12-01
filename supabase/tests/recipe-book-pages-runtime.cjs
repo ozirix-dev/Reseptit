@@ -24,6 +24,7 @@ const vars=path.join(site,".dev.vars");
 const alternateVars=path.join(site,".dev.vars.preview");
 const fixture="qa-pages-"+randomUUID()+"@example.test";
 let worker,recipe,token,userId;
+let createdVars=null;
 let workerLog="";
 const redact=text=>String(text).replace(/sb_(?:secret|publishable)_[A-Za-z0-9_-]+/g,"[REDACTED_KEY]").replace(/Bearer\s+[A-Za-z0-9._-]+/gi,"Bearer [REDACTED]");
 const report={test:"pages-supabase-runtime",head,startedAt:new Date().toISOString(),
@@ -86,7 +87,13 @@ async function check(id,authorization,from=origin){
       RECIPAVO_BOOK_LOCAL_SUPABASE_URL:api,RECIPAVO_BOOK_SERVICE_KEY:service,
       RECIPAVO_BOOK_PUBLISHABLE_KEY:publishable,RECIPAVO_BOOK_RELEASE_SHA:corpus.revision
     };
-    fs.writeFileSync(vars,Object.entries(values).map(([k,v])=>k+"="+v).join("\n")+"\n",{flag:"wx",mode:0o600});
+    // Exclusive create: never overwrite an existing local credentials file.
+    // Keep identity so a file replaced during the test cannot be deleted by cleanup.
+    const fd=fs.openSync(vars,"wx",0o600);
+    try {
+      createdVars={dev:fs.fstatSync(fd).dev,ino:fs.fstatSync(fd).ino};
+      fs.writeFileSync(fd,Object.entries(values).map(([k,v])=>k+"="+v).join("\n")+"\n");
+    }finally{fs.closeSync(fd);}
     const npx="npx";
     worker=spawn(npx,["--no-install","wrangler","pages","dev","dist",
       "--port","4174","--ip","127.0.0.1"],
@@ -134,22 +141,46 @@ async function check(id,authorization,from=origin){
       try{await rpc("write",write("delete",recipe.id,recipe.revision,null));report.cleanup="PASS";}
       catch(error){report.cleanup="FAIL";report.cleanupError=String(error?.message||error);}
     }
-    if(worker){
-      // On Windows npx uses a process tree; killing only cmd.exe leaves Wrangler running.
-      if(process.platform==="win32" && worker.pid){
-        try{execFileSync("taskkill",["/PID",String(worker.pid),"/T","/F"],{stdio:"ignore",timeout:5000});}
-        catch{worker.kill();}
-      }else worker.kill();
-      await new Promise(resolve=>setTimeout(resolve,250));
+    // Stop only this run's child, and wait for its exit rather than sleeping.
+    try {
+      if(worker?.pid){
+        if(worker.exitCode===null && worker.signalCode===null){
+          const exited=new Promise((resolve,reject)=>{
+            const timeout=setTimeout(()=>{worker.removeListener("exit",onExit);worker.removeListener("error",onError);reject(Error("Owned Wrangler exit timeout"));},6000);
+            function onExit(){clearTimeout(timeout);worker.removeListener("error",onError);resolve();}
+            function onError(error){clearTimeout(timeout);worker.removeListener("exit",onExit);reject(error);}
+            worker.once("exit",onExit);worker.once("error",onError);
+          });
+          if(process.platform==="win32"){
+            execFileSync("taskkill",["/PID",String(worker.pid),"/T","/F"],{stdio:"ignore",timeout:5000});
+          }else worker.kill("SIGTERM");
+          await exited;
+        }
+        report.workerCleanup="PASS";
+      }else report.workerCleanup="NOT_STARTED";
+    }catch(error){
+      report.workerCleanup="FAIL";report.cleanup="FAIL";
+      report.workerCleanupError=redact(error?.message||error);
     }
-    if(fs.existsSync(vars))fs.unlinkSync(vars);
+    try {
+      if(createdVars){
+        const current=fs.lstatSync(vars);
+        assert.ok(current.isFile()&&!current.isSymbolicLink()&&current.dev===createdVars.dev&&current.ino===createdVars.ino,
+          "Owned .dev.vars was replaced; refuse to delete");
+        fs.unlinkSync(vars);
+        report.varsCleanup="PASS";
+      }else report.varsCleanup="NOT_CREATED";
+    }catch(error){
+      report.varsCleanup="FAIL";report.cleanup="FAIL";
+      report.varsCleanupError=redact(error?.message||error);
+    }
     if(report.error)report.runtimeDiagnostic=redact(workerLog.slice(-4000));
     report.finishedAt=new Date().toISOString();
     fs.mkdirSync("qa-results",{recursive:true});
     const file=path.resolve("qa-results","pages-runtime-"+report.finishedAt.replace(/[:.]/g,"-")+".json");
     fs.writeFileSync(file,JSON.stringify(report,null,2)+"\n");
     console.log(JSON.stringify({...report,report:file},null,2));
-    if(["runtime","auth","isolation","noStore","failClosed","cleanup"].some(k=>report[k]!=="PASS"))
+    if(["runtime","auth","isolation","noStore","failClosed","cleanup"].some(k=>report[k]!=="PASS") || report.workerCleanup==="FAIL" || report.varsCleanup==="FAIL")
       process.exitCode=1;
   }
 })();
