@@ -97,3 +97,11 @@ Lähde: paikallisen etusivun `http://127.0.0.1:4173/` käyttäjän toimittama no
 **P2 – suodattimien tila:** näytä aktiiviset lisärajaukset myös suljetun ryhmän ulkopuolella, esimerkiksi poistettavina rajausmerkkeinä. Säilytä tuotannossa jo havaittu haun ja suodattimien nollaus, mutta älä näytä tarpeettomia nollauksia ilman aktiivisia valintoja.
 
 **Toteutuksen hyväksyntä:** vertaa alkuperäistä ja tiivistettyä näkymää työpöydällä sekä 320 px ja 200 % zoomilla; tarkista näppäimistö, avaa/sulje, fokus, aktiiviset rajaukset, nollaus ja tulosmäärän päivittyminen. Ei muutoksia hakulogiikkaan ilman erillistä havaittua virhettä. Näitä pidetään ehdotuksina, kunnes käyttäjä hyväksyy toteutusrajauksen.
+
+## Vertailuhavainto: lisäsuodattimet suljettuina (kuvakaappaus 1.12.2026 klo 17.27)
+
+Käyttäjän seuraavassa paikallisen sivun kuvakaappauksessa `127.0.0.1:4173` lisäsuodattimet ovat suljettuina. Ensimmäisen näkymän alareunassa näkyy nyt selvästi kolmen reseptikortin kuvia, kun edellisessä avoimessa tilassa näkyi lähinnä niiden yläreuna. Hakukenttä, kategoria, ruokavalio, gluteeniton ja tulosten määrä (559) säilyvät löydettävinä.
+
+**Arvio:** suljettu tila on työpöydällä parempi ensivaikutelma ja riittävän selkeä. Ei tarvetta suurelle asetteluremontille. Aiemman P1-tilankäyttöhavainnon suositeltu asettelu on siis kuvassa jo olemassa; älä tee uutta koodimuutosta vain saman ulkoasun aikaansaamiseksi. Kuvista ei selviä, mikä tila avautuu ensimmäisellä latauksella tai muistetaanko käyttäjän valinta.
+
+**Pieni jatkotarkistus, ei uusi laaja projekti:** varmista oletustila ja valinnan säilyminen, aktiivisen piilotetun rajauksen näkyvyys suljettuna sekä näppäimistö- ja mobiilikäyttö. Pidä reseptikirjan näkyvä navigointi erillisenä tärkeämpänä parannuksena. Tämä on visuaalinen arvio, ei Playwright-PASS.
