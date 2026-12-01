@@ -418,10 +418,11 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
         // The shared dialog is outside the footer's print-hidden subtree.
         // Keep private form contents out of browser print without clearing them.
         const bookElement = page.locator("dialog.recipe-book-dialog");
-        const privateTitle = bookElement.getByLabel("Nimi", { exact: true });
-        const privateNotes = bookElement.getByLabel("Yksityiset muistiinpanot", { exact: true });
+        const privateTitle = bookElement.getByRole("textbox", { name: "Nimi", exact: true, includeHidden: true });
+        const privateNotes = bookElement.getByRole("textbox", { name: "Yksityiset muistiinpanot", exact: true, includeHidden: true });
         await privateTitle.fill("Synthetic private recipe title");
         await privateNotes.fill("Synthetic private notes stay in the book.");
+        assert.equal(await privateNotes.count(), 1, "controlled textarea keeps its accessible name after typing");
         assert.equal(await privateTitle.isVisible(), true);
         assert.equal(await privateNotes.isVisible(), true);
         await page.emulateMedia({ media: "print" });
