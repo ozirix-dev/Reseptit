@@ -23,7 +23,9 @@ assert.equal(claims.role,"service_role");
 const vars=path.join(site,".dev.vars");
 const alternateVars=path.join(site,".dev.vars.preview");
 const fixture="qa-pages-"+randomUUID()+"@example.test";
-let worker,recipe,token,userId;
+let worker,recipe,token,userId,otherRecipe,otherToken,otherUserId;
+const createdUsers=[];
+const cleanupFailures=[];
 let createdVars=null;
 let workerLog="";
 const redact=text=>String(text).replace(/sb_(?:secret|publishable)_[A-Za-z0-9_-]+/g,"[REDACTED_KEY]").replace(/Bearer\s+[A-Za-z0-9._-]+/gi,"Bearer [REDACTED]");
@@ -40,6 +42,29 @@ async function rpc(name,body,key=publishable,access=token){
   const data=await res.json().catch(()=>null);
   if(!res.ok)throw Error(name+" HTTP "+res.status);
   return data;
+}
+async function createSession(email){
+  // The admin API is local-only; track the generated user even if OTP verification fails.
+  const admin=await request(api+"/auth/v1/admin/generate_link",{type:"magiclink",email},
+    {apikey:service,Authorization:"Bearer "+jwt});
+  assert.equal(admin.status,200,"Local admin fixture generation");
+  const link=await admin.json();
+  const id=link.id??link.user?.id;
+  if(id)createdUsers.push(id);
+  const verify=await request(api+"/auth/v1/verify",
+    {email,token:link.email_otp??link.properties?.email_otp,type:"email"},
+    {apikey:publishable});
+  assert.equal(verify.status,200,"Local OTP verification");
+  const session=await verify.json();
+  assert.ok(session.access_token&&session.user?.id);
+  if(!createdUsers.includes(session.user.id))createdUsers.push(session.user.id);
+  return {token:session.access_token,id:session.user.id};
+}
+async function assertPrivateDenied(response,label){
+  assert.ok([403,404].includes(response.status),label+" must deny foreign owner");
+  assert.match(response.headers.get("cache-control")??"",/no-store/i,label+" no-store");
+  const body=await response.text();
+  assert.ok(!body.includes("PRIVATE-RUNTIME-ONLY"),label+" private content leak");
 }
 const write=(action,target,expected_revision,value)=>({action,target,expected_revision,value,
   request_id:randomUUID(),rights_version:action==="propose"?"recipe-proposal-v1":null});
@@ -104,17 +129,11 @@ async function check(id,authorization,from=origin){
     worker.on("error",error=>{workerLog=(workerLog+"\\n"+error.message).slice(-8000);});
     await waitReady();
     report.runtime="PASS";
-    const admin=await request(api+"/auth/v1/admin/generate_link",{type:"magiclink",email:fixture},
-      {apikey:service,Authorization:"Bearer "+jwt});
-    assert.equal(admin.status,200,"Local admin fixture generation");
-    const link=await admin.json();
-    const verify=await request(api+"/auth/v1/verify",
-      {email:fixture,token:link.email_otp??link.properties?.email_otp,type:"email"},
-      {apikey:publishable});
-    assert.equal(verify.status,200,"Local OTP verification");
-    const session=await verify.json();
-    token=session.access_token;userId=session.user.id;
-    assert.ok(token&&userId);
+    const session=await createSession(fixture);
+    token=session.token;userId=session.id;
+    const second=await createSession("qa-pages-"+randomUUID()+"@example.test");
+    otherToken=second.token;otherUserId=second.id;
+    assert.notEqual(userId,otherUserId,"Distinct real Auth users required");
     report.auth="PASS";
     const content={title:"qa-runtime-"+randomUUID(),ingredients:[{item:"porkkana",amount:null,unit:""}],
       instructions:["Kypsennä."],servings:null,sourceUrl:null,notes:"PRIVATE-RUNTIME-ONLY"};
@@ -124,23 +143,46 @@ async function check(id,authorization,from=origin){
     assert.equal(missing.status,401);
     const wrongOrigin=await check(proposal.id,token,"https://invalid.example");
     assert.equal(wrongOrigin.status,403);
-    const wrongId=await check(randomUUID(),token);
-    assert.equal(wrongId.status,404);
+    const otherContent={...content,title:"qa-foreign-"+randomUUID()};
+    otherRecipe=await rpc("write",write("create",null,null,otherContent),publishable,otherToken);
+    const otherProposal=await rpc("write",write("propose",otherRecipe.id,otherRecipe.revision,null),publishable,otherToken);
+    await assertPrivateDenied(await check(otherProposal.id,token),"A reads B");
+    await assertPrivateDenied(await check(proposal.id,otherToken),"B reads A");
     report.isolation="PASS";
     const valid=await check(proposal.id,token);
     assert.equal(valid.status,200,"Real Pages classification should succeed");
     assert.match(valid.headers.get("cache-control")??"",/private.*no-store/i);
     assert.ok(!JSON.stringify(await valid.json()).includes("PRIVATE-RUNTIME-ONLY"));
     report.noStore="PASS";
-    report.failClosed="PASS";
+    // Positive-path 200 is not evidence of fail-closed fault handling.
+    report.failClosed="BLOCKED";
   }catch(error){report.error=String(error?.message||error);
     if(report.runtime==="PASS"&&report.auth==="PASS"&&report.isolation==="PASS"&&report.noStore==="PASS")
       report.failClosed="FAIL";
   }finally{
-    if(recipe&&token){
-      try{await rpc("write",write("delete",recipe.id,recipe.revision,null));report.cleanup="PASS";}
-      catch(error){report.cleanup="FAIL";report.cleanupError=String(error?.message||error);}
+    for(const [owned,access,label] of [[otherRecipe,otherToken,"otherRecipe"],[recipe,token,"recipe"]]){
+      if(!owned||!access)continue;
+      try{await rpc("write",write("delete",owned.id,owned.revision,null),publishable,access);}
+      catch(error){cleanupFailures.push(label+": "+redact(error?.message||error));}
     }
+    // Delete only the synthetic Auth accounts created by this run.
+    for(const id of [...new Set(createdUsers)].reverse()){
+      try{
+        const res=await fetch(api+"/auth/v1/admin/users/"+encodeURIComponent(id),{
+          method:"DELETE",headers:{apikey:service,Authorization:"Bearer "+jwt},
+          signal:AbortSignal.timeout(8000)});
+        if(!res.ok)throw Error("Auth delete HTTP "+res.status);
+        const confirm=await fetch(api+"/auth/v1/admin/users/"+encodeURIComponent(id),{
+          headers:{apikey:service,Authorization:"Bearer "+jwt},
+          signal:AbortSignal.timeout(8000)});
+        if(confirm.status!==404)throw Error("Auth deletion not confirmed HTTP "+confirm.status);
+      }catch(error){cleanupFailures.push("auth: "+redact(error?.message||error));}
+    }
+    report.authCleanup=createdUsers.length>0?(cleanupFailures.some(x=>x.startsWith("auth:"))?"FAIL":"PASS"):"NOT_CREATED";
+    // Proposal cascade and port release are not independently verified yet.
+    report.proposalCleanup="NOT_VERIFIED";
+    report.cleanup=cleanupFailures.length?"FAIL":"BLOCKED";
+    if(cleanupFailures.length)report.cleanupError=cleanupFailures.join("; ");
     // Stop only this run's child, and wait for its exit rather than sleeping.
     try {
       if(worker?.pid){
