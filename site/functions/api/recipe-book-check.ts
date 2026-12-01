@@ -8,13 +8,22 @@ interface Environment {
   RECIPAVO_BOOK_SERVICE_KEY?: string;
   RECIPAVO_BOOK_PUBLISHABLE_KEY?: string;
   RECIPAVO_BOOK_RELEASE_SHA?: string;
+  RECIPAVO_BOOK_LOCAL_SUPABASE_URL?: string;
 }
 interface Context { request: Request; env: Environment }
 interface Pending { id: string; snapshot: RecipeContent }
 interface CheckInput extends Pending { queueRevision: string; pending: Pending[] }
 interface Corpus { schemaVersion: 1; revision: string; recipes: SimilarityRecipe[] }
 
-const project = "https://yczkmjwbxmjzsjgevheh.supabase.co";
+const productionProject = "https://yczkmjwbxmjzsjgevheh.supabase.co";
+// Explicit, narrowly scoped local acceptance override. Production default is unchanged.
+function supabaseOrigin(env: Environment): string | null {
+  const local = env.RECIPAVO_BOOK_LOCAL_SUPABASE_URL;
+  if (local === undefined) return productionProject;
+  if (local !== "http://127.0.0.1:58521") return null;
+  if (env.RECIPAVO_BOOK_ALLOWED_ORIGIN !== "http://127.0.0.1:4173") return null;
+  return local;
+}
 const uuid = /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
 
 function reply(status: number, payload: object) {
@@ -80,7 +89,8 @@ async function readCorpus(env: Environment, request: Request): Promise<Corpus> {
 }
 
 export async function onRequest({ request, env }: Context) {
-  if (env.RECIPAVO_BOOK_ENABLED !== "true" || !env.RECIPAVO_BOOK_ALLOWED_ORIGIN ||
+  const project = supabaseOrigin(env);
+  if (!project || env.RECIPAVO_BOOK_ENABLED !== "true" || !env.RECIPAVO_BOOK_ALLOWED_ORIGIN ||
       !env.RECIPAVO_BOOK_SERVICE_KEY?.startsWith("sb_secret_") || !env.RECIPAVO_BOOK_PUBLISHABLE_KEY?.startsWith("sb_publishable_") ||
       !env.RECIPAVO_BOOK_RELEASE_SHA || !/^[a-f0-9]{40}$/.test(env.RECIPAVO_BOOK_RELEASE_SHA)) return reply(404, {});
   if (request.method !== "POST") return reply(405, {});
