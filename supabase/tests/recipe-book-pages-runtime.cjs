@@ -28,6 +28,7 @@ const fixture="qa-pages-"+randomUUID()+"@example.test";
 let worker,recipe,token,userId,otherRecipe,otherToken,otherUserId,proposal,otherProposal;
 const createdUsers=[];
 const cleanupFailures=[];
+const fixtureEmails=new Set();
 let createdVars=null;
 let workerLog="";
 const redact=text=>String(text).replace(/sb_(?:secret|publishable)_[A-Za-z0-9_-]+/g,"[REDACTED_KEY]").replace(/Bearer\s+[A-Za-z0-9._-]+/gi,"Bearer [REDACTED]");
@@ -61,6 +62,7 @@ async function verifyPortReleased(){
   return false;
 }
 async function createSession(email){
+  fixtureEmails.add(email);
   // The admin API is local-only; track the generated user even if OTP verification fails.
   const admin=await request(api+"/auth/v1/admin/generate_link",{type:"magiclink",email},
     {apikey:service,Authorization:"Bearer "+jwt});
@@ -193,7 +195,7 @@ async function check(id,authorization,from=origin){
     assert.ok(!validBody.includes("PRIVATE-RUNTIME-ONLY"));
     assert.ok(!validBody.includes(service)&&!validBody.includes(jwt),"Success response leaked credentials");
     report.noStore="PASS";
-    // Binding/revision/corpus/outage fault injection still requires isolated runtime cases.
+    // Request-validation checks pass, but binding/revision/corpus/outage injection is pending.
     report.failClosed="BLOCKED";
   }catch(error){report.error=String(error?.message||error);
     if(report.runtime==="PASS"&&report.auth==="PASS"&&report.isolation==="PASS"&&report.noStore==="PASS")
@@ -214,7 +216,8 @@ async function check(id,authorization,from=origin){
         assert.ok(!after.proposals.some(row=>row.id===submission.id),label+" proposal still exists");
       }catch(error){cleanupFailures.push(label+" cascade: "+redact(error?.message||error));}
     }
-    report.proposalCleanup=cleanupFailures.some(x=>x.includes("cascade")||x.includes("incomplete fixture"))?"FAIL":"PASS";
+    report.proposalCleanup=recipe&&proposal&&otherRecipe&&otherProposal&&
+      !cleanupFailures.some(x=>x.includes("cascade")||x.includes("incomplete fixture")||x.includes("Recipe"))?"PASS":"FAIL";
     // Delete only the synthetic Auth accounts created by this run.
     for(const id of [...new Set(createdUsers)].reverse()){
       try{
@@ -228,8 +231,14 @@ async function check(id,authorization,from=origin){
         if(confirm.status!==404)throw Error("Auth deletion not confirmed HTTP "+confirm.status);
       }catch(error){cleanupFailures.push("auth: "+redact(error?.message||error));}
     }
-    report.authCleanup=createdUsers.length===2&&!cleanupFailures.some(x=>x.startsWith("auth:"))?"PASS":
+    report.authCleanup=new Set(createdUsers).size===2&&!cleanupFailures.some(x=>x.startsWith("auth:"))?"PASS":
       createdUsers.length===0?"NOT_CREATED":"FAIL";
+    // A generated Auth user can exist even if generate_link returned without an id.
+    // In that case do not report cleanup as complete.
+    if(fixtureEmails.size!==new Set(createdUsers).size){
+      report.authCleanup="FAIL";
+      cleanupFailures.push("Auth fixture count differs from tracked user IDs");
+    }
     report.cleanup=cleanupFailures.length?"FAIL":"BLOCKED";
     if(cleanupFailures.length)report.cleanupError=cleanupFailures.join("; ");
     // Stop only this run's child, and wait for its exit rather than sleeping.
