@@ -58,6 +58,10 @@ ja tunnisteet säilyvät; niitä ei nimetä takautuvasti Codex N:ksi tai Chat N:
 Vanhoja haaroja ei nimetä automaattisesti uudelleen. Ennen omistajuussääntöä
 avatussa omassa PR:ssä omistaja täydentää rajauksen seuraavalla päivityksellään.
 
+Käyttäjän erikseen nimeämä suorittaja ilmoittaa todellisen nimensä samalla
+omistajarivillä, esimerkiksi `Työn omistaja: Reseptit Preflight`. Tunniste ei
+muuta Chat 1–5:n vastuita eikä siirrä muiden PR:ien kirjoitusomistajuutta.
+
 Jos Chat 1 omistaa PR:n ja nimetty Codex suorittaa sille kirjoitusvaiheen,
 omistajarivi säilyy Chat 1:nä ja todellinen kirjoittaja merkitään erikseen.
 Jos myös omistajuus siirretään, merkintöjen ja nykyisen tarkistimen ehtojen on
@@ -66,7 +70,7 @@ pysyttävä johdonmukaisina. Haaranimen ristiriitaa ei peitetä väärällä omi
 ### Nykyisen metadata-tarkistimen rajat
 
 `.github/scripts/check-chat-owner.mjs` ja sen `pull_request`-työnkulku tarkistavat
-Chat-merkintöjen johdonmukaisuutta. Tämä käyttöönotto ei muuta tarkistinta.
+omistajailmoituksen ja Chat-merkintöjen johdonmukaisuutta.
 
 - PR:stä #792 alkaen Chat-otsikon, omistajarivin ja mahdollisen `chatN/`-haaran
   numeroiden pitää täsmätä. Usea omistajarivi tai ristiriitaiset Chat-numerot
@@ -74,10 +78,16 @@ Chat-merkintöjen johdonmukaisuutta. Tämä käyttöönotto ei muuta tarkistinta
 - Tarkistin sallii yhä kaikki positiiviset Chat-numerot historiallista
   yhteensopivuutta varten. Se ei myönnä lupaa perustaa uusia aktiivisia
   Chat 6–n -keskusteluja tämän käyttäjäpäätöksen vastaisesti.
-- Todellinen `Codex N` tai `Kokki-Codex` omilla merkinnöillään saa nykyisestä
-  tarkistimesta ei-estävän ”No Chat N marker” -varoituksen. Se ei ole
-  Codex-identiteetin varmennus. Chat ei saa jättää omia merkintöjään pois tämän
-  käsittelyn käyttämiseksi.
+- Yksi ei-tyhjä nimetty omistajarivi hyväksytään ilman Chat-varoitusta, kun
+  otsikossa, omistajarivillä tai haarassa ei ole Chat N -väitettä. Tämä koskee
+  esimerkiksi `Codex N`:ää, `Kokki-Codex`:ia ja `Reseptit Preflight`:ia.
+  Puuttuva tai tyhjä omistajailmoitus tuottaa yhä ei-estävän varoituksen.
+  Usea omistajailmoitus epäonnistuu myös nimettyjen omistajien tapauksessa.
+  Nimetty omistaja ei ohita otsikon tai haaran Chat N -ristiriitaa. Chat ei saa
+  jättää omia merkintöjään pois tämän käsittelyn käyttämiseksi.
+- PASS osoittaa vain ilmoitetun metatiedon tarkistuksen. Se ei todenna tekijän
+  henkilöllisyyttä tai käyttäjän antamaa valtuutusta. Nimet ja muu PR:n teksti
+  eivät päädy tarkistimen workflow-komentoihin tai yhteenvetoon.
 - Tarkistin ei muuta PR:ää, käytä salaisuuksia tai myönnä kirjoitus-, Ready-,
   merge- tai julkaisuoikeuksia. Repo Guard, SHA, CI, katselmointi sekä
   sisältö-, tietosuoja- ja julkaisuportit säilyvät erillisinä vaatimuksina.
