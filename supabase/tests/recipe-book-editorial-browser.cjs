@@ -127,12 +127,13 @@ async function login(page,dialog,role){
     ];
     for(let i=0;i<decisions.length;i++){
       const [decision,label]=decisions[i];
-      const title=prefix+"-"+String(i).padStart(3,"0");
+      const fixtureIndex=98+i;
+      const title=prefix+"-"+String(fixtureIndex).padStart(3,"0");
       const article=dialog.locator("article").filter({has:page.getByRole("heading",{name:title,exact:true})});
       await article.getByRole("button",{name:label,exact:true}).click();
       await article.waitFor({state:"detached",timeout:15000});
       const own=await rpc("read",{},ownerToken);
-      assert.equal(own.proposals.find(p=>p.id===proposals[i].id)?.status,decision,
+      assert.equal(own.proposals.find(p=>p.id===proposals[fixtureIndex].id)?.status,decision,
         "Owner status did not update for "+decision);
     }
     report.decisions="PASS";
