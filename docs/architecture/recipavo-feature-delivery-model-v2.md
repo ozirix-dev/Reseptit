@@ -117,11 +117,13 @@ Koko runkoa ei täytetä tyhjästä uudelleen jokaisessa vaiheessa. Pienessä mu
 | **Deployed** | Tunnistettu revisio on kohdeympäristössä ja julkaisun varmennus on suoritettu. | Chat 1 ja nimetty operaattori. |
 | **Enabled / valmis** | Sovittu kohderyhmä voi käyttää ominaisuutta ja hyväksymisehtojen mukainen käyttäjäpolku on todennettu. | Chat 1, toteutusomistajan ja tarvittavan arvioijan tuella. |
 
-HOLD on este tietylle siirtymälle, ei uusi pakollinen työnkulkuvaihe. Se kertoo syyn, vaikutuksen, ratkaisuehdon ja seuraavan toimijan. Riippumaton turvallinen valmistelu jatkuu. Jos tavoite on nimenomaisesti suunnitelma tai pois päältä toimitettava pilottivalmius, sitä arvioidaan sovittuun päätepisteeseen; käyttäjäominaisuutta ei väitetä käytettäväksi.
+HOLD on este tietylle siirtymälle, ei uusi pakollinen työnkulkuvaihe. Se kertoo syyn, vaikutuksen, ratkaisuehdon ja seuraavan toimijan. Nimeä tarvittaessa myös sulkemisen vahvistaja: sisällöllisen korjauksen vahvistaa alkuperäinen tai muu pätevä riippumaton arvioija, Chat 1 voi todeta jo sovitun teknisen ehdon täyttyneen ajantasaisesta alkuperäislähteestä, ja käyttäjän nimenomaisen HOLDin poistaminen säilyy käyttäjäpäätöksenä. Riippumaton turvallinen valmistelu jatkuu. Jos tavoite on nimenomaisesti suunnitelma tai pois päältä toimitettava pilottivalmius, sitä arvioidaan sovittuun päätepisteeseen; käyttäjäominaisuutta ei väitetä käytettäväksi.
 
 ### Katselmointipäätös
 
 Arvio kirjataan kerran: **tarkistettu revisio ja alue, havaittu näyttö, tulos sekä mahdolliset estävät löydökset**. Erottele toisistaan todettu vika, puuttuva tarpeellinen näyttö ja parannusehdotus. Estävä löydös sisältää vaikutuksen, perustan ja sulkemisehdon. Nykyinen pakollinen sääntö on myös mahdollinen este, mutta siihen liitetään lähde.
+
+Kerro tarvittaessa, perustuuko tulos itse tarkistettuun ajoon tai artefaktiin, toisen toimijan raporttiin vai vielä todentamattomaan väitteeseen. Yhteenveto tai näytön uudelleenkäyttö ei muuta tätä varmennustasoa. Esimerkiksi ”5/5 PASS raportoitu” ei muutu yhteenvedossa itse varmennetuksi tulokseksi. Tämä täsmennys ei edellytä uutta lomaketta tai jo kelvollisen tarkistuksen toistamista.
 
 Tarpeellinen mutta suorittamaton, tulokseltaan tuntematon tai muuttuneen sisällön vuoksi kelpaamaton tarkistus pitää sitä edellyttävän toimitusvaiheen HOLDissa. Vihreä muu CI ei korvaa puuttuvaa näyttöä. Riippumaton turvallinen valmistelu jatkuu.
 
@@ -186,7 +188,7 @@ Yhteisiin lockfileihin, workflow'hin, skeemoihin tai hyväksyntärekistereihin o
 
 ### Tämän draft-PR:n katselmointi
 
-Kaikki neljä arviota ovat **ODOTTAA**. Sisäinen valmistelupalaute tai apuagentin analyysi ei ole aktiivisen Chat 2–5:n virallinen katselmointi. PR-kuvauksessa ylläpidetään arviokohtaisten kommenttien linkit, tulos ja arvioitu revisio. Katselmoijat voivat antaa palautteen rinnakkain nykyisissä rooleissaan.
+Neljän erikseen pyydetyn arvion ajantasainen tila ylläpidetään **PR-kuvauksessa**: arvioiden linkit, tulos ja arvioitu revisio. Sisäinen valmistelupalaute tai apuagentin analyysi ei ole aktiivisen Chat 2–5:n virallinen katselmointi. Katselmoijat voivat antaa palautteen rinnakkain nykyisissä rooleissaan.
 
 | Katselmoija | Arvioitavat kysymykset |
 | --- | --- |
@@ -213,7 +215,7 @@ Arvioiden ja soveltuvan hyväksymispäätöksen jälkeen **sama draft-PR** täyd
 | `docs/architecture/pr-kasittelyluokat-ja-luovutusjono-2026-11-22.md` | Merkitse aiemmaksi ehdotukseksi ja linkitä hyväksyttyyn korvaavaan malliin. Älä jätä kahta kilpailevaa A/B/C- tai luovutusohjetta. |
 | Muut ehdotukset ja työkiertojen ohjeet | Chat 1 tarkistaa relevantit viittaukset ja hyväksytyt päätökset. Erillistä reseptijulkaisun teknistä auditointia ei julisteta toteutetuksi. Olemassa olevat ajastukset päivitetään vain hyväksytyn käyttöönoton tarpeeseen ja valtuuksien puitteissa; päällekkäisiä automaatioita ei luoda. |
 
-Ennen Ready-siirtoa lopullinen käyttöönottodiffi tarkistetaan muuttuneilta osiltaan. Suunnitelman katselmointi ei automaattisesti hyväksy vielä kirjoittamattomia AGENTS- tai omistajuusohjeiden muutoksia. Käyttöönotossa tämän dokumentin tila vaihdetaan hyväksytyksi/pilotissa olevaksi, voimaantulo kirjataan ja laatimishetken ODOTTAA-merkintä korvataan päätös- ja katselmointilinkeillä. Korvattavat ohjeet viittaavat siihen yhteisen toimitusmallin lähteenä.
+Ennen Ready-siirtoa lopullinen käyttöönottodiffi tarkistetaan muuttuneilta osiltaan. Suunnitelman katselmointi ei automaattisesti hyväksy vielä kirjoittamattomia AGENTS- tai omistajuusohjeiden muutoksia. Käyttöönotossa tämän dokumentin tila vaihdetaan hyväksytyksi/pilotissa olevaksi, voimaantulo kirjataan ja käyttöönottopäätökseen liitetään toteutuneet katselmointilinkit. Korvattavat ohjeet viittaavat siihen yhteisen toimitusmallin lähteenä.
 
 Roolien ja dokumentaation hyväksyminen ei itsessään muuta GitHub-sääntöä, Repo Guardia tai tuotannon ympäristöporttia. Näiden mahdollinen muuttaminen vaatii erillisen konkreettisen toteutuksen, testinäytön ja soveltuvan päätöksen. Epäselvää vanhan dokumentin kohtaa ei poisteta porttina ennen kuin sen todellinen nykyinen merkitys on selvitetty.
 
@@ -243,4 +245,4 @@ Valmistelun lähtö-main oli `7516617512581ccecb62e8675d4ae061538006d2`. Lähtee
 - [Mainin ruleset 27278903](https://github.com/ozirix-dev/Reseptit/rules/27278903): lukutarkistuksessa 1.12.2026 PR vaadittiin, muodollisten hyväksyntöjen vähimmäismäärä oli 0, vaadittu GitHub Actions -check `build` ja strict-ajantasaisuus pois. Tämä ei poista projektin sisällöllistä review-vaatimusta. Asetukset luetaan uudelleen oikeaa integraatiota varten.
 - [PR #1079](https://github.com/ozirix-dev/Reseptit/pull/1079), [tuotantoajo](https://github.com/ozirix-dev/Reseptit/actions/runs/46595978457) ja [pilotointiohje lähtörevisiossa](https://github.com/ozirix-dev/Reseptit/blob/7516617512581ccecb62e8675d4ae061538006d2/docs/product/recipavo-private-recipe-book-pilot.md): tapausesimerkki toimitusvaiheiden erottamisesta. Kommenttimäärä ei todista kaikkien kommenttien tai testien tarpeettomuutta.
 
-Valmistelussa luettiin GitHubin nykytila ja käyttäjän antamat aktiivisten keskustelujen roolit. Aktiivisten keskustelusivujen avaamisen esti selaimen osoiterajaus; niiden uusinta sisältöä tai katselmointeja ei ole tämän perusteella varmennettu. Arkistoituja keskusteluja ei käytetty. Repo Guardin lukevan identiteettitarkistuksen työkalu palautti sisäisen virheen; sitä ei kirjata PASSiksi eikä tämä ehdotus ratkaise tai ohita varsinaisen integraation portteja.
+Valmistelussa luettiin GitHubin nykytila ja käyttäjän antamat aktiivisten keskustelujen roolit. Aktiivisten keskustelusivujen avaamisen esti selaimen osoiterajaus; niiden uusinta keskustelusisältöä ei ole tämän perusteella varmennettu. Arkistoituja keskusteluja ei käytetty. Repo Guardin lukevan identiteettitarkistuksen työkalu palautti sisäisen virheen; sitä ei kirjata PASSiksi eikä tämä ehdotus ratkaise tai ohita varsinaisen integraation portteja.
