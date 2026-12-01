@@ -202,7 +202,7 @@ async function check(id,authorization,from=origin){
       report.failClosed="FAIL";
   }finally{
     for(const [owned,access,label] of [[otherRecipe,otherToken,"otherRecipe"],[recipe,token,"recipe"]]){
-      if(!owned||!access)continue;
+      if(!owned||!access){if(owned&&!access)cleanupFailures.push(label+": missing owner token");continue;}
       try{await rpc("write",write("delete",owned.id,owned.revision,null),publishable,access);}
       catch(error){cleanupFailures.push(label+": "+redact(error?.message||error));}
     }
@@ -216,7 +216,7 @@ async function check(id,authorization,from=origin){
         assert.ok(!after.proposals.some(row=>row.id===submission.id),label+" proposal still exists");
       }catch(error){cleanupFailures.push(label+" cascade: "+redact(error?.message||error));}
     }
-    report.proposalCleanup=recipe&&proposal&&otherRecipe&&otherProposal&&
+    report.proposalCleanup=Boolean(recipe&&proposal&&otherRecipe&&otherProposal)&&
       !cleanupFailures.some(x=>x.includes("cascade")||x.includes("incomplete fixture")||x.includes("Recipe"))?"PASS":"FAIL";
     // Delete only the synthetic Auth accounts created by this run.
     for(const id of [...new Set(createdUsers)].reverse()){
@@ -293,6 +293,11 @@ async function check(id,authorization,from=origin){
       report.cleanup="PASS";
     }else if(report.cleanup!=="FAIL")report.cleanup="BLOCKED";
     if(report.error)report.runtimeDiagnostic=redact(workerLog.slice(-4000));
+    // Keep partial test results explicit: a missing fault-injection suite is never PASS.
+    report.failClosedCases={
+      requestValidation:report.requestFailClosed==="PASS"?"PASS":"NOT_RUN",
+      bindings:"NOT_RUN",releaseRevision:"NOT_RUN",corpus:"NOT_RUN",supabaseOutage:"NOT_RUN"
+    };
     report.finishedAt=new Date().toISOString();
     fs.mkdirSync("qa-results",{recursive:true});
     const file=path.resolve("qa-results","pages-runtime-"+report.finishedAt.replace(/[:.]/g,"-")+".json");
