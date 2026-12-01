@@ -117,8 +117,12 @@ export async function onRequest({ request, env }: Context) {
     stage = "auth-fetch";
     const account = await fetch(project + "/auth/v1/user", {
       headers: { apikey: env.RECIPAVO_BOOK_PUBLISHABLE_KEY, Authorization: authorization },
-      redirect: "error", cache: "no-store", signal: AbortSignal.timeout(6000),
+      redirect: "manual", cache: "no-store", signal: AbortSignal.timeout(6000),
     });
+    if (account.status >= 300 && account.status < 400) {
+      if (project === "http://127.0.0.1:58521") console.warn("BOOK_QA auth-redirect", account.status);
+      return reply(503, {});
+    }
     if (!account.ok) {
       if (project === "http://127.0.0.1:58521" && account.status >= 500) console.warn("BOOK_QA auth-http", account.status);
       return reply(account.status >= 500 ? 503 : 401, {});
@@ -129,7 +133,7 @@ export async function onRequest({ request, env }: Context) {
     const rpc = async(path: string, body: object) => {
       stage = "rpc-" + path;
       const response = await fetch(project + "/rest/v1/rpc/recipe_book_" + path, {
-        method: "POST", redirect: "error", cache: "no-store", signal: AbortSignal.timeout(6000),
+        method: "POST", redirect: "manual", cache: "no-store", signal: AbortSignal.timeout(6000),
         headers: { apikey: env.RECIPAVO_BOOK_SERVICE_KEY!, "Content-Type": "application/json" },
         body: JSON.stringify(body),
       });
