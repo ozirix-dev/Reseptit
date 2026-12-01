@@ -89,8 +89,41 @@ async function login(page,modal) {
     assert.ok(counts.every(n=>n===1),"Missing or duplicated recipe across cursor pages");
     assert.equal(await more.count(),0,"Load-more should disappear after last page");
     report.recipes="PASS";
-    // Proposal and editorial pages need separately authorized fixture lifecycles.
-    report.proposals="BLOCKED_SEPARATE_FIXTURE_REQUIRED";
+    // Exercise the same 101 owner-owned recipes as 101 proposal fixtures.
+    // Proposals cascade-delete when their recipes are removed in finally.
+    const proposals = [];
+    for (const recipe of created) {
+      const proposed = await rpc("write",{
+        ...write("propose",recipe.id,recipe.revision,null),
+        rights_version:"recipe-proposal-v1"
+      });
+      proposals.push(proposed.id);
+    }
+    await modal.getByRole("button",{name:"Päivitä lista"}).click();
+    const proposalList=modal.getByRole("heading",{name:"Omat ehdotukset",exact:true})
+      .locator("xpath=following-sibling::ul[1]");
+    const proposalMore=modal.getByRole("button",{name:"Näytä lisää ehdotuksia"});
+    await proposalMore.waitFor({timeout:15000});
+    assert.equal(await proposalList.locator(":scope > li").count(),100,
+      "First proposal page must have 100 rows");
+    await proposalMore.focus();
+    await page.keyboard.press("Enter");
+    await page.waitForFunction(() => {
+      const heading=[...document.querySelectorAll("h3")]
+        .find(h=>h.textContent?.trim()==="Omat ehdotukset");
+      const list=heading?.nextElementSibling;
+      return list?.tagName==="UL" && list.children.length===101;
+    },null,{timeout:15000});
+    assert.equal(await proposalList.locator(":scope > li").count(),101);
+    assert.equal(await proposalMore.count(),0,"Proposal load-more should disappear");
+    const page0=await rpc("cursor_page",{kind:"proposals",after_cursor:null});
+    assert.equal(page0.items.length,100);
+    assert.ok(page0.nextCursor);
+    const page1=await rpc("cursor_page",{kind:"proposals",after_cursor:page0.nextCursor});
+    assert.equal(page1.items.length,1);
+    assert.equal(new Set([...page0.items,...page1.items].map(p=>p.id)).size,101);
+    assert.deepEqual(new Set([...page0.items,...page1.items].map(p=>p.id)),new Set(proposals));
+    report.proposals="PASS";
     report.editorial="BLOCKED_EDITOR_FIXTURE_REQUIRED";
   }catch(e){report.error=String(e.message||e);report.recipes=report.recipes==="PASS"?"PASS":"FAIL";}
   finally {
