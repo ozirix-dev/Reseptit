@@ -55,7 +55,7 @@ async function waitReady(){
       });
       last="GET /api/recipe-book-check HTTP "+response.status;
       if(response.status===405)return;
-      if(response.status===404 && /Ready on http:\\/\\/127\\.0\\.0\\.1:4174/.test(workerLog)){
+      if(response.status===404 && workerLog.includes("Ready on http://127.0.0.1:4174")){
         // Distinguish intentional fail-closed 404 from an unregistered route
         // by probing the expected no-auth POST contract with valid Origin.
         const probe=await request(runtime+"/api/recipe-book-check",{id:randomUUID()},{Origin:origin});
