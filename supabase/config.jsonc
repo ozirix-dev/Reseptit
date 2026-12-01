@@ -1,0 +1,42 @@
+{
+  "$schema": "https://supabase.com/schemas/config/v1.json",
+  "project_id": "rh261-c5-recipe-book-20261130",
+  "api": {
+    "enabled": true,
+    "port": 58521,
+    "schemas": [
+      "public"
+    ],
+    "auto_expose_new_tables": false
+  },
+  "db": {
+    "port": 58522,
+    "shadow_port": 58520,
+    "major_version": 17
+  },
+  "local_smtp": {
+    "enabled": true,
+    "port": 58524
+  },
+  "auth": {
+    "enabled": true,
+    "site_url": "http://127.0.0.1:4173",
+    "enable_signup": true,
+    "enable_anonymous_sign_ins": false,
+    "email": {
+      "enable_signup": true,
+      "enable_confirmations": true,
+      "otp_length": 6,
+      "template": {
+        "magic_link": {
+          "subject": "Recipavon kertakoodi",
+          "content_path": "./supabase/templates/recipe-book-otp.html"
+        },
+        "confirmation": {
+          "subject": "Recipavon kertakoodi",
+          "content_path": "./supabase/templates/recipe-book-otp.html"
+        }
+      }
+    }
+  }
+}

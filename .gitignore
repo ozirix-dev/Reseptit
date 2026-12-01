@@ -127,6 +127,8 @@ _secrets/
 .env
 .env.*
 !.env.example
+site/.dev.vars
+site/.dev.vars.*
 *.pem
 *.key
 *.p12
