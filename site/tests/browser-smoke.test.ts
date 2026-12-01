@@ -7,7 +7,7 @@ import assert from "node:assert/strict";
 import { spawn, type ChildProcess } from "node:child_process";
 import path from "node:path";
 import test from "node:test";
-import type { Browser } from "playwright";
+import type { Browser, Locator } from "playwright";
 import { launchBrowser } from "./launch-browser";
 import { localImageServer } from "./helpers/local-image-server";
 import { mkdir } from "node:fs/promises";
@@ -27,6 +27,19 @@ async function waitForServer() {
     await new Promise((resolve) => setTimeout(resolve, 500));
   }
   throw new Error(`Vite preview did not become ready: ${serverOutput}`);
+}
+
+async function assertVisibleSideWeightLabel(side: Locator) {
+  const label = side.locator('label[for="recipe-side-weight"]');
+  assert.equal(await label.isVisible(), true);
+  const layout = await label.evaluate(element => {
+    const rect = element.getBoundingClientRect();
+    const style = getComputedStyle(element);
+    return { width: rect.width, height: rect.height, fontSize: parseFloat(style.fontSize), clip: style.clip, clipPath: style.clipPath };
+  });
+  assert.ok(layout.width > 1 && layout.height >= layout.fontSize, "side weight has a readable visible label, not a 1px screen-reader-only label");
+  assert.equal(layout.clip, "auto", "side weight label is not clipped");
+  assert.equal(layout.clipPath, "none", "side weight label is not clipped by the eaten-portion label rule");
 }
 
 test("browser smoke: prerendered recipe pages, search filters, SEO, keyboard use and responsive layouts", async (t) => {
@@ -265,10 +278,24 @@ test("browser smoke: prerendered recipe pages, search filters, SEO, keyboard use
     assert.match(await page.locator(".ingredient-list").innerText(), /750 g lohifilee/);
     await page.emulateMedia({ media: "screen", reducedMotion: "reduce" });
     assert.equal(await page.locator("html").evaluate(element => getComputedStyle(element).scrollBehavior), "auto");
-    await resetSteps.click();
-    assert.equal(await firstStep.isChecked(), false);
-    assert.equal(await resetSteps.isDisabled(), true);
-    await firstStep.check();
+    for (const activation of ["Enter", "Space"]) {
+      await firstStep.focus();
+      await page.keyboard.press("Shift+Tab");
+      assert.equal(await resetSteps.evaluate(element => element === document.activeElement), true);
+      await page.keyboard.press(activation);
+      assert.equal(await page.locator(".recipe-steps input:checked").count(), 0);
+      assert.equal(await resetSteps.isDisabled(), true);
+      assert.equal(await firstStep.evaluate(element => element === document.activeElement && element.matches(":focus-visible")), true, `${activation}: reset returns visible focus to the first step`);
+      assert.ok(await firstStep.evaluate(element => {
+        const style = getComputedStyle(element);
+        return style.outlineStyle !== "none" && parseFloat(style.outlineWidth) >= 2;
+      }), `${activation}: first step has a visible focus outline`);
+      await page.keyboard.press("Tab");
+      assert.equal(await page.getByRole("checkbox", { name: `${toolUi.fi.completed}: 2`, exact: true }).evaluate(element => element === document.activeElement), true);
+      await firstStep.focus();
+      await page.keyboard.press("Space");
+      assert.equal(await firstStep.isChecked(), true);
+    }
 
     const taglineVisible = await page.locator(".site-brand small").isVisible();
     const brandName = taglineVisible ? `${recipeUi.fi.brand} ${recipeUi.fi.tagline}` : recipeUi.fi.brand;
@@ -720,7 +747,8 @@ test("browser smoke: prerendered recipe pages, search filters, SEO, keyboard use
     const side = page.locator("[data-side-comparison]");
     await side.locator("summary").focus();
     await page.keyboard.press("Enter");
-    const sideWeight = side.getByLabel("Lisukkeen paino");
+    const sideWeight = side.getByRole("combobox", { name: "Lisukkeen paino", exact: true });
+    await assertVisibleSideWeightLabel(side);
     assert.equal(await sideWeight.getAttribute("aria-describedby"), await side.locator("[data-side-reference]").getAttribute("id"));
     const curryCarbs = page.locator("[data-portion-carbohydrate]");
     const originalCurryCarbs = await curryCarbs.innerText();
@@ -736,7 +764,8 @@ test("browser smoke: prerendered recipe pages, search filters, SEO, keyboard use
     assert.equal(await side.locator("[data-side-combined-carbohydrate]").count(), 0);
     await page.goto(base + routeFor("kana-tagine-sitruunalla", "en"));
     await side.locator("summary").click();
-    await side.getByLabel("Side weight").selectOption("50");
+    await assertVisibleSideWeightLabel(side);
+    await side.getByRole("combobox", { name: "Side weight", exact: true }).selectOption("50");
     assert.match(await side.locator("[data-side-carbohydrate]").innerText(), /31\.8 g$/);
     assert.equal(await side.locator("[data-side-combined-carbohydrate]").count(), 0);
     await page.goto(`${base}/`);

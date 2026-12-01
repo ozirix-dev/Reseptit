@@ -68,6 +68,7 @@ function RecipePageContent({ entry, visit }: { entry: string | null; visit: stri
   const labels = recipeUi[locale];
   const tools = toolUi[locale];
   const guideLink = useRef<HTMLAnchorElement>(null);
+  const firstStep = useRef<HTMLInputElement>(null);
   const guideTarget = glycemicLoadPath(locale) + (recipe ? "#" + recipe.recipeId : "");
   useEffect(() => setHydrated(true), []);
   useEffect(() => {
@@ -186,13 +187,16 @@ function RecipePageContent({ entry, visit }: { entry: string | null; visit: stri
         {recipe.instructionStepsHtml?.length ? <>
           {hydrated ? <div className="step-controls">
             <p aria-live="polite">{tools.progress}: {completed.length}/{recipe.instructionStepsHtml.length}</p>
-            <button type="button" disabled={completed.length === 0} onClick={() => setCompleted([])}>{tools.reset}</button>
+            <button type="button" disabled={completed.length === 0} onClick={() => {
+              firstStep.current?.focus();
+              setCompleted([]);
+            }}>{tools.reset}</button>
           </div> : null}
           <div className="rich-text"><ol className={hydrated ? "recipe-steps" : undefined}>
             {recipe.instructionStepsHtml.map((step, index) => {
               const id = recipeInstructionId("step", index);
               return hydrated ? <li key={id} id={id} data-complete={completed.includes(index)}><div>
-                <label className="recipe-step-toggle"><input type="checkbox" aria-label={`${tools.completed}: ${index + 1}`} aria-describedby={`${id}-text`} checked={completed.includes(index)} onChange={(event) => {
+                <label className="recipe-step-toggle"><input ref={index === 0 ? firstStep : undefined} type="checkbox" aria-label={`${tools.completed}: ${index + 1}`} aria-describedby={`${id}-text`} checked={completed.includes(index)} onChange={(event) => {
                   const checked = event.currentTarget.checked;
                   if (checked && completed.length === 0) track("Start Cooking");
                   if (checked && completed.length + 1 === recipe.instructionStepsHtml?.length) track("Complete Recipe");

@@ -155,7 +155,7 @@ button { font: inherit; }
 .recipe-nutrition p, .recipe-nutrition ul { max-width: 72ch; }
 .recipe-nutrition__portion .recipe-portion { margin-top: 0; }
 /* The visible section heading already names the portion. Keep the select's label for assistive technology. */
-.recipe-nutrition__portion .recipe-portion__control label { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.recipe-nutrition__portion .recipe-portion__control label[for="eaten-recipe-portion"] { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .recipe-nutrition .gk-evidence__confidence strong { color: inherit; }
 .recipe-panel h2 { font-family: Georgia, "Times New Roman", serif; font-size: 1.4rem; line-height: 1.2; }
 .recipe-panel__heading { display: flex; flex-wrap: wrap; gap: .7rem 1rem; align-items: center; justify-content: space-between; }
