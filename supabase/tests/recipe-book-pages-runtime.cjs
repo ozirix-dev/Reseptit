@@ -25,7 +25,7 @@ assert.equal(claims.role,"service_role");
 const vars=path.join(site,".dev.vars");
 const alternateVars=path.join(site,".dev.vars.preview");
 const fixture="qa-pages-"+randomUUID()+"@example.test";
-let worker,recipe,token,userId,otherRecipe,otherToken,otherUserId;
+let worker,recipe,token,userId,otherRecipe,otherToken,otherUserId,proposal,otherProposal;
 const createdUsers=[];
 const cleanupFailures=[];
 let createdVars=null;
@@ -156,7 +156,7 @@ async function check(id,authorization,from=origin){
     const content={title:"qa-runtime-"+randomUUID(),ingredients:[{item:"porkkana",amount:null,unit:""}],
       instructions:["Kypsennä."],servings:null,sourceUrl:null,notes:"PRIVATE-RUNTIME-ONLY"};
     recipe=await rpc("write",write("create",null,null,content));
-    const proposal=await rpc("write",write("propose",recipe.id,recipe.revision,null));
+    proposal=await rpc("write",write("propose",recipe.id,recipe.revision,null));
     const missing=await check(proposal.id,null);
     assert.equal(missing.status,401);
     assert.match(missing.headers.get("cache-control")??"",/no-store/i);
@@ -167,7 +167,7 @@ async function check(id,authorization,from=origin){
     assert.ok(!(await wrongOrigin.text()).includes("PRIVATE-RUNTIME-ONLY"));
     const otherContent={...content,title:"qa-foreign-"+randomUUID()};
     otherRecipe=await rpc("write",write("create",null,null,otherContent),publishable,otherToken);
-    const otherProposal=await rpc("write",write("propose",otherRecipe.id,otherRecipe.revision,null),publishable,otherToken);
+    otherProposal=await rpc("write",write("propose",otherRecipe.id,otherRecipe.revision,null),publishable,otherToken);
     await assertPrivateDenied(await check(otherProposal.id,token),"A reads B");
     await assertPrivateDenied(await check(proposal.id,otherToken),"B reads A");
     report.isolation="PASS";
@@ -187,6 +187,17 @@ async function check(id,authorization,from=origin){
       try{await rpc("write",write("delete",owned.id,owned.revision,null),publishable,access);}
       catch(error){cleanupFailures.push(label+": "+redact(error?.message||error));}
     }
+    // Verify both recipe and proposal cascade deletion while the owner token still exists.
+    for(const [owned,submission,access,label] of [[recipe,proposal,token,"owner"],[otherRecipe,otherProposal,otherToken,"foreign"]]){
+      if(!owned||!submission||!access){cleanupFailures.push(label+": incomplete fixture; cascade not verified");continue;}
+      try{
+        const after=await rpc("read",{recipe_id:null},publishable,access);
+        assert.ok(Array.isArray(after?.recipes)&&Array.isArray(after?.proposals),label+" read-back shape");
+        assert.ok(!after.recipes.some(row=>row.id===owned.id),label+" recipe still exists");
+        assert.ok(!after.proposals.some(row=>row.id===submission.id),label+" proposal still exists");
+      }catch(error){cleanupFailures.push(label+" cascade: "+redact(error?.message||error));}
+    }
+    report.proposalCleanup=cleanupFailures.some(x=>x.includes("cascade")||x.includes("incomplete fixture"))?"FAIL":"PASS";
     // Delete only the synthetic Auth accounts created by this run.
     for(const id of [...new Set(createdUsers)].reverse()){
       try{
@@ -201,8 +212,6 @@ async function check(id,authorization,from=origin){
       }catch(error){cleanupFailures.push("auth: "+redact(error?.message||error));}
     }
     report.authCleanup=createdUsers.length>0?(cleanupFailures.some(x=>x.startsWith("auth:"))?"FAIL":"PASS"):"NOT_CREATED";
-    // Proposal cascade and port release are not independently verified yet.
-    report.proposalCleanup="NOT_VERIFIED";
     report.cleanup=cleanupFailures.length?"FAIL":"BLOCKED";
     if(cleanupFailures.length)report.cleanupError=cleanupFailures.join("; ");
     // Stop only this run's child, and wait for its exit rather than sleeping.
