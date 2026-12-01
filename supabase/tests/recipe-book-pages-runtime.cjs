@@ -225,7 +225,8 @@ async function check(id,authorization,from=origin){
         if(confirm.status!==404)throw Error("Auth deletion not confirmed HTTP "+confirm.status);
       }catch(error){cleanupFailures.push("auth: "+redact(error?.message||error));}
     }
-    report.authCleanup=createdUsers.length>0?(cleanupFailures.some(x=>x.startsWith("auth:"))?"FAIL":"PASS"):"NOT_CREATED";
+    report.authCleanup=createdUsers.length===2&&!cleanupFailures.some(x=>x.startsWith("auth:"))?"PASS":
+      createdUsers.length===0?"NOT_CREATED":"FAIL";
     report.cleanup=cleanupFailures.length?"FAIL":"BLOCKED";
     if(cleanupFailures.length)report.cleanupError=cleanupFailures.join("; ");
     // Stop only this run's child, and wait for its exit rather than sleeping.
@@ -275,6 +276,10 @@ async function check(id,authorization,from=origin){
       report.varsCleanupError=redact(error?.message||error);
     }
     if(cleanupFailures.length){report.cleanup="FAIL";report.cleanupError=cleanupFailures.join("; ");}
+    else if(report.authCleanup==="PASS"&&report.proposalCleanup==="PASS"&&
+      report.workerCleanup==="PASS"&&report.portCleanup==="PASS"&&report.varsCleanup==="PASS"){
+      report.cleanup="PASS";
+    }else if(report.cleanup!=="FAIL")report.cleanup="BLOCKED";
     if(report.error)report.runtimeDiagnostic=redact(workerLog.slice(-4000));
     report.finishedAt=new Date().toISOString();
     fs.mkdirSync("qa-results",{recursive:true});
