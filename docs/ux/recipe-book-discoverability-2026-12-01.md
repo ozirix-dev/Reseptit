@@ -1,8 +1,10 @@
-# Oma reseptikirja – löydettävyys ja seuraavat UX-havainnot
+# Reseptikirjan löydettävyys ja reseptisivun UX-päätökset
 
 Päiväys: 1.12.2026
-Tila: Chat 5:n UX-suunnitelma, ei vielä toteutuspäätös
+Tila: Chat 5:n tekemät suunnittelupäätökset; sovellustoteutus ja julkaisu erikseen
 Lähtö-main: c471c763f7ec5e589a8e459b94f667af5b4e8ef0
+
+Käyttäjä valtuutti 1.12.2026 Chat 5:n arvioimaan kaikki toimitetut näkymät ja tekemään UI-muutospäätökset itsenäisesti. Ajantasaiset päätökset ovat tämän muistion lopun osiossa **Reseptisivun suunnittelupäätökset**. Aiemmat kuvahavainnot säilyvät näyttönä; tätä dokumenttipäivitystä ei nimetä toteutetuksi käyttöliittymäksi.
 
 ## Havainto
 
@@ -17,12 +19,12 @@ Näissä paikallisen sivun havainnoissa keskeinen henkilökohtainen toiminto lö
 3. Säilytä footerin nykyinen toiminto toissijaisena pääsynä reseptikirjaan. Vältä turhia saman toiminnon kopioita aivan vierekkäin.
 4. Näytä kirjautumattomalle käyttäjälle selkeä kirjautumis- tai käyttöönotto-ohje. Älä esitä suljettua pilottia yleisesti käytössä olevana.
 5. Jos käyttäjällä on käyttöoikeus, avaa nykyinen oma kokoelma; säilytä paluu selaamiseen.
-6. Valitse semantiikka nykyisen toiminnan mukaan: URL-osoitteeseen siirtyminen on linkki, paneelin tai dialogin avaaminen painike. Browser-tekstiluvussa footerin toiminto esiintyi painikkeena, mutta avaamista ei testattu. Varmista soveltuva tilan ilmaisu, fokus ja ettei tallentamattomia muutoksia katoa huomaamatta.
+6. Käytä reseptikirjan avaamiseen painiketta: mainin `RecipeBookButton.tsx` avaa nykyisen `RecipeBookDialog`-dialogin. Tämä on varmistettu koodista, ei vuorovaikutustestillä. Varmista tilan ilmaisu, fokus ja ettei tallentamattomia muutoksia katoa huomaamatta. URL-osoitteeseen siirtyvät muut toiminnot säilyvät linkkeinä.
 7. Käytä olemassa olevaa avaustapaa, reittiä ja käyttöoikeusmallia. Älä muuta tietokantaoikeuksia, Supabase-asetuksia tai julkaisulippuja tämän UX-työn perusteella.
 
 ## Avoimet UI-aiheet yhteistä pohdintaa varten
 
-Nämä eivät ole vielä hyväksyttyjä muutoksia eikä niiden toteutus kuulu tähän dokumentti-PR:ään.
+Taulukko kokoaa tarkasteltavat aiheet. Alla tehdyt suunnittelupäätökset ratkaisevat niistä nyt käsitellyn osuuden; muut aiheet jäävät myöhempään työhön. Sovellustoteutus ei kuulu tähän dokumentti-PR:ään.
 
 | Aihe | Kysymys käyttäjän kannalta | Ehdotettu tarkistus |
 | --- | --- | --- |
@@ -49,7 +51,7 @@ Nämä eivät ole vielä hyväksyttyjä muutoksia eikä niiden toteutus kuulu t�
 
 Tämä on Chat 5:n omistama, yhden tiedoston suunnitelma-Draft. Se ei sisällä sovelluskoodia, UI-komponentteja, käännöksiä, Supabase-migraatioita eikä julkaisua. Muiden avoimien PR:ien kirjoitusomistajuutta ei siirretä. Chat 1 säilyttää integraatiovastuun; varsinainen toteutus voidaan osoittaa sovitulle yhdelle kirjoittajalle erillisellä päätöksellä.
 
-Toteutusta ei aloiteta ennen kuin reseptikirjan pilotin tämänhetkinen saatavuus sekä olemassa oleva avaustapa ja reitti on tarkistettu. Muut yllä luetellut UI-aiheet priorisoidaan käyttäjän kanssa ennen toteutusta.
+Toteutuksessa tarkistetaan reseptikirjan pilotin tämänhetkinen saatavuus ja säilytetään koodista vahvistettu dialogin avaustapa. Käyttäjä on delegoinut tässä muistiossa käsiteltyjen UI-asioiden suunnittelupäätökset Chat 5:lle; niitä ei jätetä uutta vaihtoehtovalintaa odottamaan.
 
 ## Chat 5:n oma rajattu UI-katselmus 1.12.2026
 
@@ -96,7 +98,7 @@ Lähde: paikallisen etusivun `http://127.0.0.1:4173/` käyttäjän toimittama no
 
 **P2 – suodattimien tila:** näytä aktiiviset lisärajaukset myös suljetun ryhmän ulkopuolella, esimerkiksi poistettavina rajausmerkkeinä. Säilytä tuotannossa jo havaittu haun ja suodattimien nollaus, mutta älä näytä tarpeettomia nollauksia ilman aktiivisia valintoja.
 
-**Toteutuksen hyväksyntä:** vertaa alkuperäistä ja tiivistettyä näkymää työpöydällä sekä 320 px ja 200 % zoomilla; tarkista näppäimistö, avaa/sulje, fokus, aktiiviset rajaukset, nollaus ja tulosmäärän päivittyminen. Ei muutoksia hakulogiikkaan ilman erillistä havaittua virhettä. Näitä pidetään ehdotuksina, kunnes käyttäjä hyväksyy toteutusrajauksen.
+**Toteutuksen hyväksyntä:** vertaa alkuperäistä ja tiivistettyä näkymää työpöydällä sekä 320 px ja 200 % zoomilla; tarkista näppäimistö, avaa/sulje, fokus, aktiiviset rajaukset, nollaus ja tulosmäärän päivittyminen. Ei muutoksia hakulogiikkaan ilman erillistä havaittua virhettä. Ajantasainen suodatinpäätös on säilyttää kuvissa osoitettu suljettu rakenne ja korjata vain kohdennetussa tarkistuksessa vahvistettu puute.
 
 ## Vertailuhavainto: lisäsuodattimet suljettuina (kuvakaappaus 1.12.2026 klo 17.27)
 
@@ -116,7 +118,7 @@ Recipavon ratkaisut sovitetaan [projektin nykyiseen ulkoasu- ja käytettävyysli
 
 | Järjestys | Ehdotus | Rajaus ja nykyinen näyttö |
 | --- | --- | --- |
-| 1 | Nosta Oma reseptikirja näkyviin pää- ja mobiilinavigaatioon. | Säilytä nykyinen avaustapa, footer-toiminto ja käyttöoikeudet. Selvitä linkki-/painikesemantiikka ennen toteutusta. |
+| 1 | Nosta Oma reseptikirja näkyviin pää- ja mobiilinavigaatioon. | Säilytä nykyinen dialogin avaava painike, footer-toiminto ja käyttöoikeudet. Avaustapa on nyt varmistettu mainin koodista. |
 | 2 | Varmista nykyisten lisäsuodattimien tilan ymmärrettävyys. | Suljettu asettelu on jo nähty kuvassa. Tarkista ensimmäinen lataus, aktiivisten rajausten näkyminen ja valintojen säilyminen avattaessa/suljettaessa. Korjaus tarvitaan vain vahvistettuun puutteeseen. |
 | 3 | Tarkista tarvittaessa paikallinen väljyys ja ryhmittely. | Kokeile pientä välistysmuutosta vain todettuun tilankäyttöongelmaan; älä pienennä luettavaa tekstiä tai käyttökelpoisia osuma-alueita tilan säästämiseksi. |
 | 4 | Vahvista erikseen GK-/ravintotekstin mahdollinen toisto. | Sisältöpuun havainto ei vielä osoita käyttäjälle näkyvää toistoa. Mahdollinen esitysmuutos säilyttää tiedon merkityksen ja kuuluu toteutusrajauksen erilliseen arvioon. |
@@ -129,3 +131,114 @@ Taulukko priorisoi jo kirjattuja ehdotuksia. Se ei avaa uutta kokonaisuudistusta
 - Täydennä puuttuvat suorat lähdelinkit tarpeen mukaan, kun kyseistä tutkimuskohtaa käytetään päätöksen perusteena; varmista täsmällinen ajantasainen standardiväite sen alkuperäislähteestä.
 
 Nämä ovat Ossin ylläpitoa varten kirjattuja ehdotuksia, eivät tämän Recipavo-PR:n toteutuksia tai ehtoja. Ne eivät edellytä tutkimusten uudelleenkirjoittamista. Tässä päivityksessä Ossi-repoon ei kirjoiteta.
+
+## Reseptisivun suunnittelupäätökset – seitsemän kuvaa 1.12.2026
+
+### Näyttö ja johtopäätös
+
+Katselmus kattaa kaikki seitsemän käyttäjän toimittamaa kuvaa paikallisesta reitistä `http://127.0.0.1:4173/vietnamilainen-banh-mi-munalla/`. Osa kuvista on selaimen koko näytön tilasta. Kuvista ei päätellä selaimen zoomia, paikallisen buildin committia, tuotannon tilaa tai saavutettavuustestien tulosta. Kuvan 2 musta Esc-ilmoitus on selaimen koko näytön ohje, ei sivuston elementti.
+
+**Päätös:** säilytä nykyinen ilme ja korjaa reseptisivun palstajako, tiedon järjestys ja toistuvat toiminnot. Ruoan valmistaminen sekä oman annoksen tietojen ymmärtäminen ohjaavat esitysjärjestystä.
+
+| Kuva | Näkymä | Vahvistettu kuvahavainto | Suunnitteluratkaisu |
+| --- | --- | --- | --- |
+| 1 – `155651` | Reseptin yläosa | Sama neljän kielen valinta näkyy kahdessa paikassa; otsikon, toimintojen ja kuvan välissä on useita rivejä. | Yksi kielivalitsin ylätunnisteeseen; tiiviimpi yläosa, selkeä päätoiminto ja rauhallinen metatietorivi. |
+| 2 – `155714` | Ainekset ja valmistus | Palstat ovat tasaleveät ja lyhyt aineskortti venyy pitkän valmistuskortin korkuiseksi. | Leveällä näytöllä noin 40/60-jako ja korttien luonnolliset korkeudet; kapealla yksi palsta. |
+| 3 – `155737` | Ravinto- ja GK-yhteenveto | Pitkä kortti käyttää vain vasenta puolikasta; oikea puoli jää tyhjäksi. | Ravintotiedoille oma koko sisältöalueen levyinen osio ruoanvalmistusalueen jälkeen. |
+| 4 – `155748` | Suljetut lisätiedot ja footer | Tavalliset ravintoarvot ovat viimeinen avattava osa; reseptikirjapainike poikkeaa muiden toimintojen tyylistä. | Ravintotaulukko näkyviin ennen lisätietoja; reseptikirjalle nykyiseen ilmeeseen sopiva painiketyyli. |
+| 5 – `155833` | Miten arvio laskettiin | Oman verensokerivasteen vaihtelua koskeva sama lause näkyy osion alussa ja lopussa; menetelmää selitetään useaan kertaan. | Yksi ymmärrettävä laskentaperustelu; olennaiset epävarmuudet näkyviin yhteenvedossa. |
+| 6 – `155844` | Tutkimuslähteet ja tekniset tiedot | Tunnisteet tulevat ennen ymmärrettäviä lähdenimiä; lähdehuomautukset ovat osin englanniksi. | Luettavat lähdenimet ja käyttötarkoitus ensin, alkuperäiset tunnisteet ja versiot viimeiseksi erilliseen avattavaan osaan. |
+| 7 – `155900` | Avattu ravintotaulukko | Netto- ja kokonaishiilihydraatit, proteiini ja rasva löytyvät vasta pitkien lisätietojen jälkeen. | Nykyiset arvot näkyvään, selvästi yhden reseptiannoksen taulukkoon. |
+
+Näyttökuvia tai niissä näkyvää selaimen muuta sisältöä ei lisätä julkiseen repoon. Taulukon kuvatunnisteet viittaavat tämän katselmuksen käyttäjäaineistoon.
+
+### Nykyisestä koodista varmistetut lähtökohdat
+
+Tarkistettu main: `c471c763f7ec5e589a8e459b94f667af5b4e8ef0`. Koodihavainnot selittävät kuvien rakennetta, mutta eivät todista paikallisen buildin revisiota.
+
+- [Reseptisivu](https://github.com/ozirix-dev/Reseptit/blob/c471c763f7ec5e589a8e459b94f667af5b4e8ef0/site/src/features/recipes/RecipePage.tsx) sijoittaa ainekset, valmistuksen ja ravintopaneelin samaan `recipe-layout`-ruudukkoon. [Tyylit](https://github.com/ozirix-dev/Reseptit/blob/c471c763f7ec5e589a8e459b94f667af5b4e8ef0/site/src/styles.css) tekevät siitä 740 CSS-pikselistä lähtien kaksi tasaleveää palstaa; korttien venymistä rivin korkeuteen ei estetä.
+- [Ylänavigaatio](https://github.com/ozirix-dev/Reseptit/blob/c471c763f7ec5e589a8e459b94f667af5b4e8ef0/site/src/SiteNavigation.tsx) osaa jo siirtyä saman reseptin käännökseen. Puuttuvan käännöksen varakohde nimetään reseptihakemistoksi. [Reseptikirjapainike](https://github.com/ozirix-dev/Reseptit/blob/c471c763f7ec5e589a8e459b94f667af5b4e8ef0/site/src/features/recipe-book/RecipeBookButton.tsx) avaa dialogin ja sisältää sulkemisen jälkeisen fokuksen palautuksen.
+- Reseptisivun `nutritionContent` käyttää suoraan `recipe.nutrition`-arvoja. [Oman annoksen yhteenveto](https://github.com/ozirix-dev/Reseptit/blob/c471c763f7ec5e589a8e459b94f667af5b4e8ef0/site/src/features/recipes/RecipePortionSummary.tsx) ja reseptisivun GK-yhteenveto käyttävät erillistä `eatenPortion`-kerrointa. Nämä eivät ole sama annossidonta.
+- [GK-perustelukomponentissa](https://github.com/ozirix-dev/Reseptit/blob/c471c763f7ec5e589a8e459b94f667af5b4e8ef0/site/src/features/glycemic-load/GlycemicLoadEvidence.tsx) on tarkoituksellinen piilotettu tulostusvastine. Sitä ei poisteta pelkän sisältöpuun toiston perusteella. Banh mi -kuvan 5 näkyvä tekstitoisto on eri havainto kuin aiemman Cajun-tekstipuun mahdollinen kaksoiskappale.
+
+### 1. Säilytettävä ilme ja reseptin yläosa
+
+Säilytä tumma vihreä, vaalea tausta, nykyiset serif-otsikot, leipätekstikoko, reseptikuva ja lukupalstan nykyinen enimmäisleveys. Kuvista ei johdeta yleistä tarvetta pienentää fontteja tai leventää koko sivustoa.
+
+Tiivistä vain reseptisivun ylätilaa: tavoite `recipe-page`-osion ylätäytteelle on 1,75 rem nykyisen 2,5 remin sijaan. Rajaa sääntö reseptisivuun. Otsikon nykyinen koko ja luonnollinen rivittyminen säilyvät; ensin poistetaan toisteinen käyttöliittymä. Reseptikuva säilyy nykyisellä kuvanhallinnalla, eikä sitä piiloteta oletuksena.
+
+Yläosan järjestys on murupolku ja kategoria → otsikko ja ingressi → aika sekä vaikeustaso yhtenä rauhallisena rivinä → toiminnot → kuva. `Siirry valmistusohjeeseen` säilyy vihreänä päätoimintona. `Tulosta resepti` säilyy toissijaisena painikkeena. `Ilmoita reseptivirhe` esitetään kevyempänä tekstipainikkeena, joka avaa nykyisen palautetoiminnon; sen nimi, näkyvä fokus ja vähintään 44 CSS-pikselin korkuinen käyttöalue säilyvät. Pelkkiä kuvakkeita ei käytetä näiden nimien korvikkeena.
+
+### 2. Yksi kielivalinta ja löydettävä reseptikirja
+
+Poista reseptin otsikkoalueen toinen kielirivi. Käytä nykyistä ylätunnisteen kielivalitsinta myös reseptisivulla. Käännöksen tulee avata sama resepti; puuttuva käännös säilyttää näkyvän reseptihakemisto-merkinnän. Mobiilivalikon, näppäimistön ja kielenvaihdon toiminta tarkistetaan tällä muutetulla polulla.
+
+Lisää `Oma reseptikirja` tekstillä nimettynä painikkeena pää- ja mobiilinavigaatioon. Säilytä footerin painike. Käytä nykyisten toissijaisten toimintojen typografiaa, reunusta, kulmia ja fokusilmaisua. Nykyinen dialogi, asetuksiin perustuva saatavuus ja käyttöoikeusrajat säilyvät. Ylävalikkoon lisääminen ei aktivoi toimintoa tuotannossa tai laajenna käyttäjäjoukkoa. Jos avaajia on useita, sama dialogi avautuu ja sulkeminen palauttaa fokuksen juuri käytettyyn avaajaan.
+
+### 3. Ainekset ja valmistus: noin 40/60, luonnolliset korkeudet
+
+Leveässä reseptinäkymässä ainekset saavat noin 40 % ja valmistus noin 60 % käytettävissä olevasta sisällön leveydestä. Ruudukon kortit kohdistetaan yläreunaan; lyhyen aineskortin taustaa ei venytetä valmistuskortin alareunaan. Nykyinen väli, otsikkotyyli ja tekstin luettavuus säilyvät.
+
+Kapeassa näkymässä järjestys on ainekset → valmistus. Kahden palstan ratkaisu sallitaan vain, kun pitkät ainesnimet ja ohjeteksti mahtuvat luettavasti; nykyinen 740 CSS-pikselin vaihtumiskohta on toteutuksen lähtökohta, ei vaatimus pitää kahta palstaa väkisin. Sama looginen järjestys säilyy myös DOMissa ja näppäimistökäytössä.
+
+Työvaiheiden numerot, valintaruudut ja etenemislaskuri säilyvät. Valintaruudun saavutettava nimi kertoo työvaiheen numeron ja sen yhteys vaiheen tekstiin varmistetaan myös ohjelmallisesti. `Nollaa työvaiheet` jää toissijaiseksi ja on poissa käytöstä, kun mitään ei ole merkitty tehdyksi. Normaalia nollausta varten ei lisätä vahvistusdialogia. Nykyistä valmistustilan säilymistä, fokuksen palautumista tai tulostusta ei muuteta asettelun sivuvaikutuksena.
+
+### 4. Ravintotiedot omaksi koko sisältöalueen levyiseksi osioksi
+
+Ruoanvalmistusalueen jälkeen tulee oma `Ravintotiedot ja GK-arvio` -osio. Se käyttää molempien ruoanvalmistuspalstojen yhteisen leveyden. Selittävän tekstin rivipituus rajataan silti noin 65–75 merkkiin; koko selaimen levyistä tekstiseinää ei tehdä.
+
+Oletuksena näkyvä järjestys:
+
+1. **Yksi reseptiannos:** nykyinen nettohiilihydraatti-, kokonaishiilihydraatti-, proteiini- ja rasvataulukko sekä lyhyt nykyinen arvioita koskeva huomautus. Tämä taulukko ei enää ole alimmaisessa suljetussa osiossa.
+2. **Oma syötävä annos:** nykyinen valitsin sekä siihen sidotut hiilihydraatti- ja GK-tiedot. Näkyvä teksti ilmaisee, että nämä luvut koskevat valittua määrää.
+3. **Arvion rajat:** GK-luokan epävarmuus, arvion luotettavuus ja kyseisen arvion olennainen kattavuusrajaus luvun yhteydessä.
+4. **Miten arvio muodostuu?** avattavana.
+5. **Lähteet** avattavana.
+6. **Tekniset tiedot** viimeisenä avattavana.
+
+### 5. Annosperusteet erotetaan, laskentaa ei yhdistetä ulkoasulla
+
+Aineksien `Valmistettavat annokset` ja ravintoyhteenvedon `Oma syötävä annos` säilyvät eri valintoina ja nykyisillä nimillään. Ensimmäinen muuttaa valmistettavaa erää, jälkimmäinen omaan syötävään määrään sidottuja arvioita.
+
+Kiinteä ravintotaulukko merkitään nimenomaisesti **yhdelle reseptiannokselle** ja sijoitetaan oman annosvalitsimen ulkopuolelle. Sitä ei esitetä valitsimen mukana skaalautuvana. Tarvittaessa käytetään lyhyttä selitettä: `Annosvalinta koskee alla olevia hiilihydraatti- ja GK-tietoja. Yllä oleva taulukko kuvaa yhtä reseptiannosta.`
+
+Kuvissa näkyviä arvoja ei pyöristetä uudelleen, lasketa yhteen tai korvata tässä UX-muutoksessa. Puuttuvia tai pidätettyjä arvoja ei muuteta nolliksi eikä lisätä näkyvään taulukkoon. Molempien annosvalintojen riippuvuudet tarkistetaan toteutuksessa; makrojen uuden annosskaalauksen lisääminen ei kuulu tähän rajaukseen.
+
+### 6. Epävarmuus näkyviin, toisteiset selitykset yhteen
+
+Näytä **Arvion luotettavuus: matala** kokonaisena nimikkeenä GK-arvion vieressä silloin, kun tämä on aineiston nykyinen luotettavuus. `GK-luokka on epävarma` ilmaisee eri asian ja säilyy tarvittaessa erikseen. Pelkkää vihreää `Matala`-merkkiä ei käytetä, koska se voisi näyttää matalalta GK-luokalta tai myönteiseltä luokitukselta.
+
+Kuvan yhden reseptiannoksen valinnalla näkyvä 0,17 g on esimerkki nykyisestä kattavuusrajauksesta. Rajaus säilyy tiiviinä GK-arvion yhteydessä ja päivittyy nykyisen annossidonnan mukaisesti; sitä ei kovakoodata eikä sen laskentaa muuteta. Tähän katselmukseen ei sisälly luvun oikeellisuuden varmentamista. Merkityksellistä epävarmuutta ei siirretä kokonaan avattavan osion taakse.
+
+Avattavassa laskentaselityksessä kukin asia kerrotaan kerran. Oman verensokerivasteen vaihtelua koskeva toistuva lause yhdistetään yhdeksi nykyisen merkityksen säilyttäväksi huomautukseksi. Yleinen vanhojen ja uusien laskentamallien historia kuuluu menetelmäsivulle; reseptillä kerrotaan oman arvion peruste ja rajaus. Historiallista tietoa tai lähdeviitteitä ei poisteta. Tulostusversiossa tarvittava huomautus säilyy myös silloin, kun näyttöesityksen kappaleita järjestellään.
+
+### 7. Ymmärrettävät lähteet ennen teknisiä tunnisteita
+
+Lähteissä esitetään ensin luettava ainesosan tai lähteen nimi, sen käyttötarkoitus ja alkuperäinen linkki. Hiilihydraattitiedon lähde ja GI-vertailuarvon lähde erotetaan; sama lähde ei saa näyttää todistavan molempia, ellei se sitä tee.
+
+Alkuperäiset lähdenimet, käyttöehdot, tunnisteet ja versiot säilyvät saatavilla. Sivuston omat selitteet kirjoitetaan käyttöliittymän kielellä; alkuperäistä lähdetekstiä ei nimetä huomaamatta omaksi käännökseksi. `CATEGORY_MEAN`-tyyppiset luokituskoodit sekä pitkät aineistotunnisteet esitetään viimeisessä teknisessä osiossa. Pitkät merkkijonot rivittyvät myös kapealla näytöllä.
+
+Nykyiset `Arvion perusteet ja lähteet` ja ruokakohtaisen huomion lähdelinkki nimetään käyttötarkoituksensa mukaisesti. Niitä ei yhdistetä pelkän samankaltaisen sanamuodon vuoksi, jos kohteet tai todistettavat asiat eroavat.
+
+### 8. Valmistustekstin toimituksellinen selkeys
+
+Työvaiheissa näkyvä `luettelon paistoöljy`, `ainesosaluettelon mukaisessa versiossa` ja valmispatongin taikinaa koskeva selitys tekevät helposta työvaiheesta raskaan. Suunnittelupäätös on käyttää lyhyttä tekemistä kuvaavaa lausetta ja sijoittaa tarpeellinen reseptikohtainen huomautus välittömästi asianomaisen vaiheen yhteyteen.
+
+Esimerkiksi `Kuumenna öljy pannulla ja paista kananmunat kypsiksi. Mausta tarvittaessa suolalla.` on tavoiteltu esitystapa. Tuoreen porkkanan, etikan ja korianterin rajaus säilytetään merkitykseltään samana, kun sen tekstiä tiivistetään. Tämä esimerkki on toimituksellinen tavoite, ei tämän PR:n reseptimuutos. Reseptin hyväksyttyyn sisältöön tai käännöksiin kohdistuva muutos tarkistetaan niiden nykyisen työnjaon mukaan.
+
+### Toteutuksen rajaus ja järjestys
+
+1. **Taitto ja löydettävyys:** 40/60-valmistusalue, luonnolliset korttikorkeudet, koko sisältöalueen levyinen ravinto-osio, yksi kielivalitsin, yläosan tiivistys sekä reseptikirjan näkyvä ja yhtenäinen painike.
+2. **Tietojen esitys:** näkyvä yhden reseptiannoksen ravintotaulukko, erillinen oman annoksen yhteenveto, näkyvät epävarmuusmerkinnät sekä menetelmän, lähteiden ja teknisten tietojen järjestys.
+3. **Sanamuodot:** toiston poisto ja rajatut käyttöliittymäselitteet. Reseptikohtainen toimitustyö ei estä ensimmäisten taittoparannusten etenemistä.
+
+Tekniset kohteet ovat nykyinen `RecipePage.tsx`, reseptiin rajatut tyylit, `SiteNavigation.tsx`, `RecipeBookButton.tsx` sekä tarpeen mukaan nykyiset annos- ja GK-esityskomponentit. Lopulliset kirjoituspolut ja yksi toteutusomistaja tarkistetaan toteutusvaiheen alussa. Tässä PR-päivityksessä muutetaan edelleen vain tätä muistiota.
+
+### Kohdennettu hyväksymisraja
+
+- Työpöydällä aineskortti ei veny tyhjänä ja ravintotiedot eivät jää yksin puolikkaaseen palstaan. Pitkät otsikot ja lähdenimet mahtuvat nykyisellä tekstikoolla.
+- Kapealla 320–360 CSS-pikselin näkymällä ja 200 % zoomilla järjestys säilyy ymmärrettävänä ilman sivusuuntaista vierityspakkoa. FI/EN/SV/TH:n muuttuneet polut tarkistetaan.
+- Päätoiminto, kielivalinta, reseptikirjadialogi, annosvalitsimet, työvaiheet ja lisätietojen avaus/sulku toimivat näppäimistöllä; fokus pysyy näkyvissä ja palautuu asianmukaisesti. Painikkeiden ja avattavien otsikoiden käyttöalueita ei pienennetä.
+- Vaihdettaessa valmistettavaa erää tai omaa syötävää annosta arvot, niiden annosperuste ja apuvälinepalaute vastaavat nykyisiä laskentasidontoja. Puuttuva tieto ja julkaisematta pidetyt arvot säilyvät oikein merkittyinä.
+- Lähteet, epävarmuus ja tulostuksen tarvittavat sisällöt säilyvät. Tulostusvastineita ei poisteta sisältöpuun perusteella, eikä aiemmin hyväksyttyä valmistustilan/fokuksen palautumista rikota.
+- Dokumentin tarkistus ja kuvakatselmus eivät ole vuorovaikutus-, ravintolaskenta- tai saavutettavuushyväksyntä. Tulevan toteutuksen testit rajataan muuttuneisiin polkuihin ja pakolliseen CI:hin.
