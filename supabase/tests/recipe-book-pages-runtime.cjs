@@ -77,6 +77,13 @@ async function createSession(email){
   if(!createdUsers.includes(session.user.id))createdUsers.push(session.user.id);
   return {token:session.access_token,id:session.user.id};
 }
+async function assertSafeFailure(response,label,expected){
+  assert.equal(response.status,expected,label+" status");
+  assert.match(response.headers.get("cache-control")??"",/no-store/i,label+" no-store");
+  const body=await response.text();
+  assert.ok(!body.includes("PRIVATE-RUNTIME-ONLY"),label+" private marker");
+  assert.ok(!body.includes(service)&&!body.includes(jwt),label+" secret leak");
+}
 async function assertPrivateDenied(response,label){
   assert.ok([403,404].includes(response.status),label+" must deny foreign owner");
   assert.match(response.headers.get("cache-control")??"",/no-store/i,label+" no-store");
@@ -165,6 +172,13 @@ async function check(id,authorization,from=origin){
     assert.equal(wrongOrigin.status,403);
     assert.match(wrongOrigin.headers.get("cache-control")??"",/no-store/i);
     assert.ok(!(await wrongOrigin.text()).includes("PRIVATE-RUNTIME-ONLY"));
+    // Request-validation fail-closed cases do not require changing shared bindings.
+    await assertSafeFailure(await check(proposal.id,"invalid"),"invalid bearer",401);
+    await assertSafeFailure(await check("not-a-uuid",token),"invalid proposal id",400);
+    await assertSafeFailure(await request(runtime+"/api/recipe-book-check",
+      {id:proposal.id,unexpected:true},{Origin:origin,Authorization:"Bearer "+token}),
+      "extra request field",400);
+    report.requestFailClosed="PASS";
     const otherContent={...content,title:"qa-foreign-"+randomUUID()};
     otherRecipe=await rpc("write",write("create",null,null,otherContent),publishable,otherToken);
     otherProposal=await rpc("write",write("propose",otherRecipe.id,otherRecipe.revision,null),publishable,otherToken);
@@ -176,7 +190,7 @@ async function check(id,authorization,from=origin){
     assert.match(valid.headers.get("cache-control")??"",/private.*no-store/i);
     assert.ok(!JSON.stringify(await valid.json()).includes("PRIVATE-RUNTIME-ONLY"));
     report.noStore="PASS";
-    // Positive-path 200 is not evidence of fail-closed fault handling.
+    // Binding/revision/corpus/outage fault injection still requires isolated runtime cases.
     report.failClosed="BLOCKED";
   }catch(error){report.error=String(error?.message||error);
     if(report.runtime==="PASS"&&report.auth==="PASS"&&report.isolation==="PASS"&&report.noStore==="PASS")
