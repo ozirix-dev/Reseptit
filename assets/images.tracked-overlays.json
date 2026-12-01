@@ -3,6 +3,13 @@
   "repository": "ozirix-dev/Reseptit",
   "files": [
     {
+      "path": "alkuruoat/cajun-taytetyt-kananmunat.webp",
+      "bytes": 413900,
+      "sha256": "fa902f714b95467a1a6f475e55e3187dc494c78c33dcdcdcd6fbe37eac46496f",
+      "source": "git-tracked",
+      "approved": true
+    },
+    {
       "path": "paaruoat/gambas-al-ajillo.webp",
       "bytes": 169516,
       "sha256": "ba3f8424ddc833b376c03219d64cd81ca12fddc47df00ae3a900222cb987b705",

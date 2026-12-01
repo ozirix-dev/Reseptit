@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "recipe_id": "cajun-taytetyt-kananmunat",
+  "source_path": "reseptit/alkuruoat/cajun-taytetyt-kananmunat.md",
+  "source_sha256": "312c5ac8fed95a8082d32f0de14144af77cd29f0e4eade6e1da6e4ea111206b3",
+  "decision": "hold",
+  "reviewed_by": "UNREVIEWED",
+  "reviewed_at": "",
+  "origin": {
+    "kind": "adaptation",
+    "sources": [
+      "https://www.recipesbykelly.com/seafood-boil-deviled-eggs-garnished-with-shrimp-cajun-seasoning-on-an-oval-serving-plate/"
+    ]
+  },
+  "nutrition_evidence": "docs/nutrition/reviews/cajun-taytetyt-kananmunat.md",
+  "checks": {
+    "duplicates": {
+      "status": "pass",
+      "notes": "Chat 1 tarkisti identiteetin ja lähisisällöt. Yrteillä täytetyt kananmunat ovat eri resepti ilman katkarapu-, makkara- ja valkosipulivoipäällystä."
+    },
+    "ingredients": {
+      "status": "pass",
+      "notes": "Chat 1 vertasi kaikki 20 ainesriviä käyttäjän alkuperäistekstiin ja Kellyn julkaistuun ohjeeseen. Määrät säilyvät; kuoritut ja pyrstöttömät ravut on täsmennetty toimituksellisesti."
+    },
+    "method": {
+      "status": "pending",
+      "notes": "Lähteen työjärjestys vastaa sovitusta, mutta varsinaisen Chat 2:n riippumaton menetelmä- ja laatupäätös tälle täsmennetylle versiolle puuttuu."
+    },
+    "food_safety": {
+      "status": "pending",
+      "notes": "FDA:n, Ruokaviraston ja Old Bayn valmistajan lähteet on varmennettu ja ohjetta täsmennetty. Tämä ei korvaa käyttäjän nimeämän Chat 2:n päätöstä."
+    },
+    "servings_and_time": {
+      "status": "pass",
+      "notes": "Chat 1 varmisti saannon: 6 munaa, 12 puolikasta, yksi rapu ja makkarakiekko per annos. Lähteen 40 minuutin arvio koskee sulatettuja raaka-aineita, eikä se ole Recipavon mittaus."
+    },
+    "nutrition": {
+      "status": "pending",
+      "notes": "Numeerisia arvoja ei ehdoteta. Ainesmassat, tuotekoostumukset ja tarjoiltu rasvaosuus ovat osin varmentamatta; todellisen Chat 3:n pidätys- ja esitystapapäätös puuttuu."
+    },
+    "glycemic": {
+      "status": "pending",
+      "notes": "Hyväksyttyä reseptikohtaista hiilihydraatti- ja GI/GK-evidenssiä ei ole. Numeerinen GK pidätetään, ja Chat 3:n päätös unavailable-tilan hyväksymisestä odottaa."
+    }
+  },
+  "supplementary_evidence": {
+    "preparation_record": "docs/reviews/cajun-taytetyt-kananmunat/valmistelu-2026-12-01.md",
+    "prepared_by": "Chat 1",
+    "prepared_at": "2026-12-01",
+    "image_path": "kuvat/alkuruoat/cajun-taytetyt-kananmunat.webp",
+    "image_sha256": "fa902f714b95467a1a6f475e55e3187dc494c78c33dcdcdcd6fbe37eac46496f",
+    "image_review": "Chat 1 tarkisti alkuperäisen ja WebP:n visuaalisesti: 12 täytettyä puolikasta, kussakin makkara ja katkarapu. AI-havainnekuva, 1672 × 941 px; ei fyysisen valmistuksen todiste.",
+    "physical_cook_test": false,
+    "translation_status": "FI-luonnos; EN/SV/TH puuttuvat. Ei käännösjulkaisua tässä PR:ssä.",
+    "publication_candidate_sha256_if_only_status_changes": "92150dc5612407bd8e0472bcdb6082996c64eb3d13ac9dd2dc76487b4cfa41cc",
+    "chat_2_decision": null,
+    "chat_3_decision": null
+  }
+}
