@@ -4,7 +4,7 @@ recipe_id: cajun-taytetyt-kananmunat
 url_slug: cajun-taytetyt-kananmunat
 category: alkuruoka
 language: fi
-status: draft
+status: published
 servings: 12
 time_total_min: 40
 main_ingredient: [kananmuna, katkarapu, makkara]
@@ -68,7 +68,7 @@ Jos käytät pakastekatkarapuja, sulata ne etukäteen jääkaapissa pakkausohjee
 - Ravintoarvoja ja glykeemistä kuormaa ei ole määritetty luotettavasti tälle reseptille. Puuttuva tieto ei tarkoita nollaa.
 - Kuva on tekoälyllä tuotettu havainnekuva.
 
-## Lähde
+## Lähteet
 
 [Recipes by Kelly – Seafood Boil Deviled Eggs](https://www.recipesbykelly.com/seafood-boil-deviled-eggs-garnished-with-shrimp-cajun-seasoning-on-an-oval-serving-plate/). Käyttäjän toimittama reseptiteksti, 1.12.2026. Mittayksiköt muunnettu ja ohje muotoiltu suomeksi. Recipavo ei ole koetestannut reseptiä.
 

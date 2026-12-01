@@ -2,10 +2,10 @@
   "schema_version": 1,
   "recipe_id": "cajun-taytetyt-kananmunat",
   "source_path": "reseptit/alkuruoat/cajun-taytetyt-kananmunat.md",
-  "source_sha256": "312c5ac8fed95a8082d32f0de14144af77cd29f0e4eade6e1da6e4ea111206b3",
-  "decision": "hold",
-  "reviewed_by": "UNREVIEWED",
-  "reviewed_at": "",
+  "source_sha256": "87dcc2d6c02906076517e317cfb817682ea11463a64ade493ded830ec9a8d146",
+  "decision": "approved",
+  "reviewed_by": "Chat 1 (kokonaisjulkaisupäätös); Chat 2 (riippumaton FI-lähde, turvallisuus ja laatu); Chat 3 (annos, ravinto ja GK)",
+  "reviewed_at": "2026-12-01",
   "origin": {
     "kind": "adaptation",
     "sources": [
@@ -20,15 +20,15 @@
     },
     "ingredients": {
       "status": "pass",
-      "notes": "Chat 1 vertasi kaikki 20 ainesriviä käyttäjän alkuperäistekstiin ja Kellyn julkaistuun ohjeeseen. Määrät säilyvät; kuoritut ja pyrstöttömät ravut on täsmennetty toimituksellisesti."
+      "notes": "Chat 2 tarkisti itsenäisesti alkuperäisen Recipes by Kelly -reseptikortin kaikki 20 ainesriviä ja määrää FI-ohjeeseen: https://github.com/ozirix-dev/Reseptit/pull/1090#issuecomment-7314132389. Määrät ja keittiömuunnokset vastaavat lähdettä; kuoritut ja pyrstöttömät ravut ovat toimituksellinen täsmennys."
     },
     "method": {
-      "status": "pending",
-      "notes": "Chat 2 kirjasi 1.12.2026 rajatun HOLD-päätöksen. Chat 1 täydensi 20 ainesrivin rinnakkaisvertailun ja menetelmäkohdistuksen; Chat 2:n lopullinen riippumaton lähde- ja menetelmäpäätös odottaa."
+      "status": "pass",
+      "notes": "Chat 2 toisti alkuperäislähteen haun ja vertasi itsenäisesti kaikki 12 valmistusvaihetta FI-ohjeen kahdeksaan kohtaan. Lopullinen PASS ja aiemman lähde-/menetelmä-HOLDin ratkaisu: https://github.com/ozirix-dev/Reseptit/pull/1090#issuecomment-7314132389. Recipavon fyysistä valmistuskoetta ei väitetä tehdyksi."
     },
     "food_safety": {
-      "status": "pending",
-      "notes": "Chat 2:n HOLD säilyy turvallisuuslisäysten lopulliseen riippumattomaan arvioon asti. Chat 1 varmisti FDA:n, Ruokaviraston ja valmistajan lähdekohdat uudelleen ja kirjasi ne valmistelumuistioon; tämä ei ole Chat 2:n hyväksyntä."
+      "status": "pass",
+      "notes": "Chat 2 hyväksyi 1.12.2026 ruokaturvallisuuden ja allergeenit, lopullinen päätös: https://github.com/ozirix-dev/Reseptit/pull/1090#issuecomment-7314132389. Päätös kattaa jääkaappisulatuksen, ristikontaminaation torjunnan, kypsyysohjeen, tarjoilu- ja säilytysrajat sekä pakkauskohtaiset allergeenihuomiot. Pakollista turvallisuusdeltaa ei todettu."
     },
     "servings_and_time": {
       "status": "pass",
@@ -51,15 +51,15 @@
     "image_sha256": "fa902f714b95467a1a6f475e55e3187dc494c78c33dcdcdcd6fbe37eac46496f",
     "image_review": "Chat 1 tarkisti alkuperäisen ja WebP:n visuaalisesti: 12 täytettyä puolikasta, kussakin makkara ja katkarapu. AI-havainnekuva, 1672 × 941 px; ei fyysisen valmistuksen todiste.",
     "physical_cook_test": false,
-    "translation_status": "FI-luonnos; EN/SV/TH puuttuvat. Ei käännösjulkaisua tässä PR:ssä.",
+    "translation_status": "FI hyväksytty julkaistavaksi; EN/SV/TH puuttuvat. Ei käännösjulkaisua tässä PR:ssä.",
     "publication_candidate_sha256_if_only_status_changes": "92150dc5612407bd8e0472bcdb6082996c64eb3d13ac9dd2dc76487b4cfa41cc",
     "chat_2_decision": {
-      "url": "https://github.com/ozirix-dev/Reseptit/pull/1088#issuecomment-7310675952",
+      "url": "https://github.com/ozirix-dev/Reseptit/pull/1090#issuecomment-7314132389",
       "reviewer": "Chat 2",
       "reviewed_at": "2026-12-01",
-      "reviewed_head_sha": "906cd26feb84c9fb18474d5231613a0a9e8eca01",
-      "decision": "hold",
-      "scope": "Rajattu FI-lähde-, ruokaturvallisuus-, allergeeni- ja laatukatselmointi. Lähdevertailun ja turvallisuuslisäysten lopullinen riippumaton arvio odottaa."
+      "reviewed_head_sha": "3f8e46c07665e02c92aaed905baf70e8a3750f6c",
+      "decision": "pass",
+      "scope": "Riippumaton alkuperäislähteen 20 ainesrivin ja 12 valmistusvaiheen vertailu, ruokaturvallisuus, allergeenit, annosjako ja sisäinen laatu. Aiempi lähde-/menetelmä-/ruokaturvallisuus-HOLD ratkaistu; tekniset integraatio- ja tuotantoportit jäävät Chat 1:lle."
     },
     "chat_3_decision": {
       "url": "https://github.com/ozirix-dev/Reseptit/pull/1088#pullrequestreview-6130911465",
@@ -71,6 +71,18 @@
     },
     "reviewed_fi_git_blob_sha": "d0cc2c55fabd3127d116541dfb9f7c4e7546d443",
     "reviewed_fi_sha256": "312c5ac8fed95a8082d32f0de14144af77cd29f0e4eade6e1da6e4ea111206b3",
-    "publication_hold": "Chat 2:n lähde- ja turvallisuusevidenssin jatkopäätös sekä kokonaisjulkaisuhyväksyntä puuttuvat. Dokumentaatiopäivitys ei muuta tarkistettuja FI-tavuja."
+    "publication_fi_git_blob_sha": "8877ef4a1d011fa13cdc7f713ce0c4c97f24400e",
+    "source_verification_receipt": "https://github.com/ozirix-dev/Reseptit/pull/1090#issuecomment-7313947288",
+    "publication_delta": "Tarkistetusta FI-luonnoksesta muuttuvat status: draft → status: published ja lähdeosion otsikko ## Lähde → ## Lähteet. Otsikko sovitetaan sivuston olemassa olevaan lähdeosioluokitukseen CI:n löydöksen perusteella. Muu FI-sisältö, myös kaikki lähdelinkit, on tavuntarkasti sama. Chat 1 laski lopullisen SHA-256:n ja Git-blobin uudelleen; otsikkodelta ei muuta hyväksyttyä ruoka-, turvallisuus- tai ravintosisältöä.",
+    "chat_2_reviewed_status_only_git_blob_sha": "2a4b4f27aa1596da6ed366beac8d2234f3113c55",
+    "previous_chat_2_decisions": [
+      "https://github.com/ozirix-dev/Reseptit/pull/1088#issuecomment-7310675952",
+      "https://github.com/ozirix-dev/Reseptit/pull/1090#issuecomment-7313875194"
+    ],
+    "chat_1_publication_decision": {
+      "reviewed_at": "2026-12-01",
+      "decision": "approved",
+      "scope": "Chat 1 hyväksyy tämän täsmällisen FI-julkaisuvariantin sisällön todellisten Chat 2:n ja Chat 3:n päätösten sekä oman lähde-, kuva- ja integraatiotarkistuksen perusteella. PR-CI, merge, uuden main-SHA:n CI ja suojattu tuotanto-Environmentin hyväksyntä sekä live-tarkistus ovat erilliset tekniset julkaisuportit."
+    }
   }
 }

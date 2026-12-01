@@ -1,16 +1,18 @@
 # Cajun-täytetyt kananmunat — Chat 1:n julkaisuvalmistelu
 
-Päiväys: 1.12.2026. Omistaja: Chat 1. [Draft-PR #1088](https://github.com/ozirix-dev/Reseptit/pull/1088).
+Päiväys: 1.12.2026. Omistaja: Chat 1. [Valmistelu-PR #1088](https://github.com/ozirix-dev/Reseptit/pull/1088) on yhdistetty luonnoksena; [julkaisu-PR #1090](https://github.com/ozirix-dev/Reseptit/pull/1090) viimeistelee julkaisun.
 
-**Tila: Chat 2 HOLD; Chat 3 PASS omassa rajauksessaan, ravinto/GK pidätetään. Ei koko reseptin julkaisuhyväksyntää.** Todelliset päätökset on luettu PR:stä ja sidottu jäljempänä samaan FI-sisältöön. Tämä päivitys lisää vertailunäytön ja päätösviitteet; reseptin, kuvan tai annosjaon tavut eivät muutu. Sisäiset apuagentit tukevat Chat 1:tä, eivät korvaa käyttäjän nimeämiä katselmoijia.
+**Sisältöpäätös: hyväksytty julkaistavaksi.** Chat 2:n lopullinen riippumaton PASS ratkaisee aiemman lähde-, menetelmä- ja turvallisuus-HOLDin. Chat 3:n annos/ravinto/GK-PASS säilyy omassa rajauksessaan; numeroarvot pidätetään. Chat 1 hyväksyy jäljempänä yksilöidyn FI-julkaisuvariantin sisällön. CI, merge ja suojattu tuotantoajo varmennetaan erikseen PR:ssä. Sisäiset apuagentit tukevat Chat 1:tä, eivät korvaa käyttäjän nimeämiä katselmoijia.
 
-## Tarkistettava versio
+## Tarkistettujen versioiden ketju
 
-- FI: `reseptit/alkuruoat/cajun-taytetyt-kananmunat.md`, edelleen `status: draft`.
-- FI SHA-256: `312c5ac8fed95a8082d32f0de14144af77cd29f0e4eade6e1da6e4ea111206b3`.
-- FI Git-blob: `d0cc2c55fabd3127d116541dfb9f7c4e7546d443`.
-- Jos ainoa myöhempi reseptimuutos on `status: draft` → `status: published`, julkaistavan tiedoston SHA-256 on `92150dc5612407bd8e0472bcdb6082996c64eb3d13ac9dd2dc76487b4cfa41cc`. Tämä on ehdokkaan tunniste, ei hyväksyntä.
-- Pohja tarkistushetkellä: `5257db5bd9a0e11137065a7dca64f5f6c09b35f5`. Lopullinen PR-HEAD ja CI kirjataan PR-kuvaukseen.
+- FI: `reseptit/alkuruoat/cajun-taytetyt-kananmunat.md`.
+- Alkuperäisten katselmointien Draft SHA-256: `312c5ac8fed95a8082d32f0de14144af77cd29f0e4eade6e1da6e4ea111206b3`; Git-blob `d0cc2c55fabd3127d116541dfb9f7c4e7546d443`.
+- Chat 2:n tarkistaman pelkän statusmuutoksen SHA-256: `92150dc5612407bd8e0472bcdb6082996c64eb3d13ac9dd2dc76487b4cfa41cc`; Git-blob `2a4b4f27aa1596da6ed366beac8d2234f3113c55`.
+- Lopullisen julkaisuvariantin SHA-256: `87dcc2d6c02906076517e317cfb817682ea11463a64ade493ded830ec9a8d146`; Git-blob `8877ef4a1d011fa13cdc7f713ce0c4c97f24400e`.
+- Chat 1 varmisti tavutasolla kaksi muutosta Draftiin: `status: draft` → `status: published` ja `## Lähde` → `## Lähteet`. Lähdeotsikko sovitettiin sivuston olemassa olevaan luokitukseen, koska [CI-ajo 46667397882](https://github.com/ozirix-dev/Reseptit/actions/runs/46667397882) hylkäsi yksikkömuotoisen otsikon. Muu sisältö ja lähdelinkit ovat tavuntarkasti samat. Kuva, ainesosat, menetelmä, turvallisuus, annosjako ja ravinto/GK-esitystapa säilyvät.
+- Chat 2:n lopullinen päätös kattaa PR #1090:n statusmuutoksen HEADissa `3f8e46c07665e02c92aaed905baf70e8a3750f6c`. Historiallista päätöstä ei nimetä jälkikäteen uuden blobin tarkistukseksi. Chat 1 käsittelee otsikkodeltan rajattuna teknisenä korjauksena ja käyttää sisältöhyväksynnät uudelleen muuttumattomalle ruokaohjeelle.
+- Alkuperäisen valmistelun pohja oli `5257db5bd9a0e11137065a7dca64f5f6c09b35f5`; julkaisuvalmistelun main on `78a9a9490d1d7c0b7f50b8f84874bfda0d617d56`. Lopullinen PR-HEAD, uusi main-SHA ja teknisten porttien tulokset kirjataan PR:ään.
 
 ## Chat 1:n lähde- ja annostarkistus
 
@@ -20,9 +22,9 @@ Kaikki 20 ainesriviä ja määrät vastaavat lähdettä. Kuusi munaa tuottaa 12 
 
 Lähteen 40 minuuttia on aika-arvio sulatetuilla raaka-aineilla. Recipavon omaa ruoanvalmistus-, punnitus- tai makukoetta ei ole tehty eikä väitetä tehdyksi. Nykyinen `taytetyt-kananmunat-yrteilla` on eri resepti ilman katkarapu-, makkara- ja valkosipulivoipäällystä.
 
-### Rinnakkaisvertailu Chat 2:n avoimeen lähdekohtaan
+### Rinnakkaisvertailu lähdekatselmointia varten
 
-Chat 1 luki 1.12.2026 uudelleen alkuperäisen URL:n hakupalvelun palauttaman tekstin, mukaan lukien Ingredients- ja Method-osiot. Suora sivunavaus ei edelleenkään onnistunut. Alla on tarkistettu määrien ja menetelmän vastaavuus; verkkohakutulos ei ole todiste Recipavon kokeesta eikä lähteen erillisestä dokumentoidusta testausprosessista. Lähteen tekijänimi on Kelly. Varsinainen Chat 2 arvioi tämän näytön riittävyyden itsenäisesti.
+Chat 1 luki 1.12.2026 uudelleen alkuperäisen URL:n hakupalvelun palauttaman tekstin, mukaan lukien Ingredients- ja Method-osiot. Suora sivunavaus ei edelleenkään onnistunut. Alla on tarkistettu määrien ja menetelmän vastaavuus; verkkohakutulos ei ole todiste Recipavon kokeesta eikä lähteen erillisestä dokumentoidusta testausprosessista. Lähteen tekijänimi on Kelly. Varsinainen Chat 2 toisti lähdehaun itse ja teki riippumattoman vertailun; hänen lopullinen päätöksensä on linkitetty alla.
 
 | Aines | Lähdemäärä | FI-määrä |
 | --- | --- | --- |
@@ -53,7 +55,7 @@ Menetelmäkohdistus: FI 1–2 ↔ lähde 1–3; FI 3 ↔ 4–5; FI 4 ↔ 6 ja ra
 
 ## Toimitukselliset täsmennykset ja niiden lähteet
 
-Nämä muutokset eivät olleet kaikki alkuperäisen reseptin ohjeita. Ne on erotettava lähteen valmistusnäytöstä, ja Chat 2 arvioi niiden riittävyyden itsenäisesti.
+Nämä muutokset eivät olleet kaikki alkuperäisen reseptin ohjeita. Ne on erotettu lähteen valmistusnäytöstä, ja Chat 2 hyväksyi niiden riittävyyden itsenäisessä turvallisuuskatselmoinnissaan.
 
 | Täsmennys | Lähdenäyttö ja rajaus |
 | --- | --- |
@@ -71,9 +73,9 @@ Viranomais- ja valmistajasivut avattiin ja yllä olevat väitteet tarkistettiin 
 - Ruokavirasto: jäähdyttämissivun aloitus ja matalia astioita / kylmää vesihaudetta käsittelevät kohdat; säilytyslämpötilasivun **ravintolaesimerkit**, rivi sulatetuista katkaravuista ja keitetyistä jäähdytetyistä ravuista; kotikeittiösivun **Tarjoile kuuma kuumana, kylmä kylmänä**, erityisesti tarjoilussa lämmenneiden tähteiden hävittäminen.
 - McCormick: **Ingredients**, jossa sellerisuola sisältää sellerinsiementä. Tämä tukee sellerin nimeämistä, ei väitettä käytetyn tuotepakkauksen kaikkien muiden allergeenien puuttumisesta.
 
-Chat 2:n mittausepävarmuutta koskeva huomio säilyy katselmoitavana: pieni rapu vaatii soveltuvan lämpömittarin ja oikean mittauskohdan. Nykyinen FI 6 ei perusta kypsyyttä pelkkään pannuaikaan; siinä edellytetään kauttaaltaan kypsää, kiinteää ja läpikuultamatonta lihaa sekä mittausta paksuimmasta kohdasta. Chat 1 ei päättele kuvasta tai aikamäärästä turvallista kypsyyttä. Mahdollinen mittausohjeen lisäys käsitellään erillisenä turvallisuusdeltana, jos Chat 2 toteaa sen tarpeelliseksi.
+Chat 2 käsitteli mittausepävarmuutta: pieni rapu vaatii soveltuvan lämpömittarin ja oikean mittauskohdan. Nykyinen FI 6 ei perusta kypsyyttä pelkkään pannuaikaan; siinä edellytetään kauttaaltaan kypsää, kiinteää ja läpikuultamatonta lihaa sekä mittausta paksuimmasta kohdasta. Chat 2 ei todennut pakollista turvallisuusdeltaa. Chat 1 ei päättele kuvasta tai aikamäärästä turvallista kypsyyttä.
 
-**Chat 1:n lähdevarmennus ja tämä rinnakkaisvertailu eivät itsessään muuta Chat 2:n HOLDia hyväksynnäksi.**
+Chat 1 toimitti [täsmällisen uusintahaun ja lähdekuitin](https://github.com/ozirix-dev/Reseptit/pull/1090#issuecomment-7313947288). Chat 2:n lopullinen hyväksyntä perustuu hänen omaan tämän jälkeen tekemäänsä alkuperäislähdenoutoon ja vertailuun.
 
 ## Kuva: Chat 1:n tekninen ja visuaalinen hyväksyntä
 
@@ -94,13 +96,13 @@ Katsoin sekä generoidun kuvan että muunnetun WebP:n. Kuvassa on 12 erillistä 
 
 Generointikehote: “Original photorealistic-natural food illustration, wide 16:9 landscape at least 1600 px. Exactly twelve separate deviled egg halves in three rows of four on an oval ceramic platter. Each has yellow yolk filling, one browned smoked beef sausage round, one fully cooked peeled tail-free shrimp and one wooden cocktail stick. Garlic butter, Cajun spice, sparse chopped parsley, small chili flakes and browned lemon slices. Natural window light, neutral linen and stone. All portions fully visible. No extra ingredients, bread, salad, cheese, corn, potatoes, shells, tails, raw shrimp, people, text, logos or watermark. AI illustration, not evidence of physical cooking.”
 
-## Todelliset päätökset ja jäljellä oleva HOLD
+## Todelliset sisältöpäätökset ja tekninen julkaisu
 
-Molemmat katselmoijat yksilöivät HEADin `906cd26feb84c9fb18474d5231613a0a9e8eca01` sekä tämän muistion alussa olevan FI-tiivisteen / Git-blobin. Päätösviitteiden ja lähdemuistion päivitys ei muuta näitä FI-tavuja.
+Alkuperäiset katselmoinnit kohdistuivat HEADiin `906cd26feb84c9fb18474d5231613a0a9e8eca01` ja tämän muistion alussa olevaan Draft-tiivisteeseen / Git-blobiin. Chat 2 yksilöi lopullisessa päätöksessään myös PR #1090:n julkaisuvariantin. Historiallisten katselmointien tunnisteet säilytetään; julkaisuvariantin status-delta on varmennettu erikseen.
 
-1. **Chat 2:** [1.12.2026 kirjattu riippumaton rajattu QA-katselmointi](https://github.com/ozirix-dev/Reseptit/pull/1088#issuecomment-7310675952) on **HOLD**. Avoinna ovat alkuperäistekstin rinnakkaisvertailun ja turvallisuuslisäysten loppuvarmennuksen itsenäinen päätös. Yllä oleva lisänäyttö on toimitettu tätä rajattua jatkokatselmointia varten. Allergeeni- ja menetelmähavaintoja ei muuteta lopullisiksi PASS-merkinnöiksi Chat 2:n puolesta.
+1. **Chat 2:** [lopullinen riippumaton FI-katselmointi 1.12.2026](https://github.com/ozirix-dev/Reseptit/pull/1090#issuecomment-7314132389) on **PASS**. Hän nouti alkuperäisen Ingredients/Method-sisällön itse ja vertasi kaikki 20 ruoka-ainesriviä ja 12 valmistusvaihetta FI-reseptiin. Ainesosat, menetelmä, turvallisuus, allergeenit ja annosjako hyväksyttiin; pakollista sisältödeltaa ei todettu. Tämä korvaa [alkuperäisen HOLDin](https://github.com/ozirix-dev/Reseptit/pull/1088#issuecomment-7310675952) ja [turvallisuuden osapäätöksen jälkeen jääneen lähde-HOLDin](https://github.com/ozirix-dev/Reseptit/pull/1090#issuecomment-7313875194).
 2. **Chat 3:** [1.12.2026 kirjattu ravinto/GK- ja annoskatselmointi](https://github.com/ozirix-dev/Reseptit/pull/1088#pullrequestreview-6130911465) on **PASS omassa rajauksessaan**: annosjako, numeroarvojen pidätys, valinnaisten makrokenttien poisjättö sekä GK:n `unavailable` hyväksyttiin. [Ravintomuistio](../../nutrition/reviews/cajun-taytetyt-kananmunat.md) ja julkaisutietue on päivitetty tähän todelliseen päätökseen. Uutta samaa ravintokatselmointia ei pyydetä muuttumattomalle FI-sisällölle.
-3. **Chat 1:** odottaa Chat 2:n päätöstä avoimesta näytöstä, sitoo mahdollisen hyväksynnän lopulliseen julkaistavaan tiedostoon ja tarkistaa lopullisen HEADin sekä nykyisen mainin portit. Kokonaistietueen `reviewed_by: UNREVIEWED` tarkoittaa puuttuvaa kokonaisjulkaisuhyväksyntää; saadut osapäätökset ovat tietueen `supplementary_evidence`-osassa.
+3. **Chat 1:** hyväksyy tässä yksilöidyn FI-julkaisuvariantin sisällön 1.12.2026 todellisten Chat 2:n ja Chat 3:n päätösten sekä oman lähde-, annos-, kuva- ja integraatiotarkistuksen perusteella. Julkaisutietueen `source_sha256` on laskettu julkaistavista tavuista, ja `decision: approved` sekä osapäätökset on sidottu yllä oleviin todellisiin päätösviitteisiin. Jäljellä ei ole tämän reseptisisällön HOLDia.
 4. Hyväksytty merge, saman main-commitin CI ja suojatun `recipavo-production`-ympäristön täsmällisen revision tuotantopäätös sekä julkisen sivun varmennus ovat erillisiä vaiheita. Facebook-lohen erillinen valmistelu ei kuulu tämän PR:n reseptimuutoksiin.
 
-Käyttäjän 1.12.2026 antaman määräyksen mukaan rikkinäinen Repo Guard on pois tästä työnkulusta korjaukseen asti. GitHubin haarasuojauksia tai tuotannon Environment-porttia ei muuteta. Keskustelujen selaimella lukeminen estyi hostin käyttöoikeusrajassa; Chat 2:n ja Chat 3:n päätöksiä ei korvata oletuksilla.
+Käyttäjän 1.12.2026 antaman määräyksen mukaan rikkinäinen Repo Guard on pois tästä työnkulusta korjaukseen asti. GitHubin haarasuojauksia tai tuotannon Environment-porttia ei muuteta. Todelliset Chat 2:n ja Chat 3:n päätökset on luettu GitHubista.
