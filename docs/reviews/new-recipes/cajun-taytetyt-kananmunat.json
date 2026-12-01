@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "cajun-taytetyt-kananmunat",
   "source_path": "reseptit/alkuruoat/cajun-taytetyt-kananmunat.md",
-  "source_sha256": "92150dc5612407bd8e0472bcdb6082996c64eb3d13ac9dd2dc76487b4cfa41cc",
+  "source_sha256": "87dcc2d6c02906076517e317cfb817682ea11463a64ade493ded830ec9a8d146",
   "decision": "approved",
   "reviewed_by": "Chat 1 (kokonaisjulkaisupäätös); Chat 2 (riippumaton FI-lähde, turvallisuus ja laatu); Chat 3 (annos, ravinto ja GK)",
   "reviewed_at": "2026-12-01",
@@ -71,9 +71,10 @@
     },
     "reviewed_fi_git_blob_sha": "d0cc2c55fabd3127d116541dfb9f7c4e7546d443",
     "reviewed_fi_sha256": "312c5ac8fed95a8082d32f0de14144af77cd29f0e4eade6e1da6e4ea111206b3",
-    "publication_fi_git_blob_sha": "2a4b4f27aa1596da6ed366beac8d2234f3113c55",
+    "publication_fi_git_blob_sha": "8877ef4a1d011fa13cdc7f713ce0c4c97f24400e",
     "source_verification_receipt": "https://github.com/ozirix-dev/Reseptit/pull/1090#issuecomment-7313947288",
-    "publication_delta": "Tarkistetusta FI-luonnoksesta muuttuu ainoastaan status: draft → status: published. Muu FI-sisältö on tavuntarkasti sama. Chat 1 ja erillinen tekninen tarkistaja laskivat julkaistavan tiedoston SHA-256:n ja Git-blobin uudelleen.",
+    "publication_delta": "Tarkistetusta FI-luonnoksesta muuttuvat status: draft → status: published ja lähdeosion otsikko ## Lähde → ## Lähteet. Otsikko sovitetaan sivuston olemassa olevaan lähdeosioluokitukseen CI:n löydöksen perusteella. Muu FI-sisältö, myös kaikki lähdelinkit, on tavuntarkasti sama. Chat 1 laski lopullisen SHA-256:n ja Git-blobin uudelleen; otsikkodelta ei muuta hyväksyttyä ruoka-, turvallisuus- tai ravintosisältöä.",
+    "chat_2_reviewed_status_only_git_blob_sha": "2a4b4f27aa1596da6ed366beac8d2234f3113c55",
     "previous_chat_2_decisions": [
       "https://github.com/ozirix-dev/Reseptit/pull/1088#issuecomment-7310675952",
       "https://github.com/ozirix-dev/Reseptit/pull/1090#issuecomment-7313875194"

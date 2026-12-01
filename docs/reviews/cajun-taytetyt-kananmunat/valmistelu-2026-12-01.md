@@ -8,9 +8,10 @@ Päiväys: 1.12.2026. Omistaja: Chat 1. [Valmistelu-PR #1088](https://github.com
 
 - FI: `reseptit/alkuruoat/cajun-taytetyt-kananmunat.md`.
 - Alkuperäisten katselmointien Draft SHA-256: `312c5ac8fed95a8082d32f0de14144af77cd29f0e4eade6e1da6e4ea111206b3`; Git-blob `d0cc2c55fabd3127d116541dfb9f7c4e7546d443`.
-- Julkaisuvariantin SHA-256: `92150dc5612407bd8e0472bcdb6082996c64eb3d13ac9dd2dc76487b4cfa41cc`; Git-blob `2a4b4f27aa1596da6ed366beac8d2234f3113c55`.
-- Chat 1 ja erillinen tekninen tarkistaja laskivat julkaisuvariantin tunnisteet uudelleen. Tavutasolla ainoa reseptimuutos on `status: draft` → `status: published`. Kuva, ainesosat, menetelmä, annosjako ja ravinto/GK-esitystapa säilyvät.
-- Chat 2:n lopullinen päätös kattaa PR #1090:n statusmuutoksen HEADissa `3f8e46c07665e02c92aaed905baf70e8a3750f6c` sekä yllä yksilöidyn FI-sisällön. Julkaisutietueen ja muistioiden viimeistely ei muuta tätä reseptiblobia.
+- Chat 2:n tarkistaman pelkän statusmuutoksen SHA-256: `92150dc5612407bd8e0472bcdb6082996c64eb3d13ac9dd2dc76487b4cfa41cc`; Git-blob `2a4b4f27aa1596da6ed366beac8d2234f3113c55`.
+- Lopullisen julkaisuvariantin SHA-256: `87dcc2d6c02906076517e317cfb817682ea11463a64ade493ded830ec9a8d146`; Git-blob `8877ef4a1d011fa13cdc7f713ce0c4c97f24400e`.
+- Chat 1 varmisti tavutasolla kaksi muutosta Draftiin: `status: draft` → `status: published` ja `## Lähde` → `## Lähteet`. Lähdeotsikko sovitettiin sivuston olemassa olevaan luokitukseen, koska [CI-ajo 46667397882](https://github.com/ozirix-dev/Reseptit/actions/runs/46667397882) hylkäsi yksikkömuotoisen otsikon. Muu sisältö ja lähdelinkit ovat tavuntarkasti samat. Kuva, ainesosat, menetelmä, turvallisuus, annosjako ja ravinto/GK-esitystapa säilyvät.
+- Chat 2:n lopullinen päätös kattaa PR #1090:n statusmuutoksen HEADissa `3f8e46c07665e02c92aaed905baf70e8a3750f6c`. Historiallista päätöstä ei nimetä jälkikäteen uuden blobin tarkistukseksi. Chat 1 käsittelee otsikkodeltan rajattuna teknisenä korjauksena ja käyttää sisältöhyväksynnät uudelleen muuttumattomalle ruokaohjeelle.
 - Alkuperäisen valmistelun pohja oli `5257db5bd9a0e11137065a7dca64f5f6c09b35f5`; julkaisuvalmistelun main on `78a9a9490d1d7c0b7f50b8f84874bfda0d617d56`. Lopullinen PR-HEAD, uusi main-SHA ja teknisten porttien tulokset kirjataan PR:ään.
 
 ## Chat 1:n lähde- ja annostarkistus
