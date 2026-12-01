@@ -1,7 +1,10 @@
 # Rinnakkaisten Codex-ajojen toimintatapa
 
-Pysyvä projektikäytäntö, kirjattu 2.11.2026. Lyhyt ennen työn aloittamista
-luettava sääntö on repon [AGENTS.md](../AGENTS.md)-tiedostossa.
+Työpuu- ja haarakäytäntö, kirjattu 2.11.2026 ja yhteensovitettu 1.12.2026.
+Yhteiset roolit, riskiperusteinen katselmointi, toimitusvaiheet ja
+voimaantuloehto ovat [ominaisuuksien toimitusmallissa](architecture/recipavo-feature-delivery-model-v2.md).
+Tämä ohje täydentää sitä paikallisen Codex-työn erityisehdoilla.
+Lyhyt toimintaohje on [AGENTS.md](../AGENTS.md)-tiedostossa.
 
 ## Yksi kirjoittaja kutakin PR-haaraa kohti
 
@@ -11,10 +14,10 @@ luettava sääntö on repon [AGENTS.md](../AGENTS.md)-tiedostossa.
 > versionlukittuina aineistoina. Ready-tilassa oleva PR ei vastaanota uusia
 > tutkimuseriä ilman erillistä sisältörajausta ja sovittua integraatiota.
 
-Rinnakkaisuus ei edellytä kahta Codex-asennusta tai eri malleja. Tarvitaan
-erilliset istunnot, työhakemistot, haarat ja vastuualueet. Codex1 ja Codex2
-ovat istuntojen tunnisteita. Työnjakoa kuvaavat nimet **Codex Julkaisu** ja
-**Codex Tutkimus** kertovat paremmin, mitä kukin tekee.
+Rinnakkaiset kirjoittajat käyttävät erillisiä istuntoja, työhakemistoja,
+haaroja ja tiedostoalueita. Käyttäjän nimeämä Codex 1–5 toteuttaa yhteisen
+mallin vastaavaa vastuualuetta. Nykyinen Kokki-Codex säilyttää tunnisteensa.
+Suorittajan nimi ei yksin anna integraatio- tai julkaisutoimivaltaa.
 
 Kaksi erillistä worktreetä ei yksin riitä, jos molemmat ajot lopulta
 kirjoittavat samaan PR-haaraan. Myöskään oikea repository tai repo_guardin
@@ -22,17 +25,14 @@ PASS ei varaa haaraa yhdelle kirjoittajalle.
 
 ## Roolit ja vastuut
 
-| Rooli | Vastuu | Kirjoituskohde |
-| --- | --- | --- |
-| Käyttäjä / työnjohtaja | Yhteinen tavoite, työnjako, sisältöpäätökset ja julkaisuvaltuudet | Päätökset ja rajaukset |
-| Codex Julkaisu | Hyväksytyn erän integraatio, käyttöliittymä, tarkistukset ja julkaisun valmistelu | Oma worktree ja nimetty PR-haara |
-| Codex Tutkimus | GI-lähteet, GK-menetelmät ja seuraavien reseptierien päätöspaketit | Oma tutkimustyöpuu ja haara |
-| Erillinen katselmoija tarvittaessa | Rajatun muutoksen riippumaton tarkistus | Lukutarkistus; korjausehdotukset luovutetaan vastuulliselle |
+Käytä yhteisen toimitusmallin viittä roolia ja
+[omistajuusohjeen GitHub-merkintöjä](rinnakkaisten-chatien-omistajuus.md).
+Chat 1 säilyttää integraatio- ja julkaisuvastuun; nimetty Codex 1 voi suorittaa
+sille valtuutetun ketjun. Käyttämätöntä Chat-paria ei tarvita kuittaamaan
+jokaista vaihetta. Sama tekijä ei katselmoi omaa osuuttaan riippumattomana.
 
-Reseptit-projektin ensimmäisessä kokeilussa Codex1 toimi julkaisijana ja
-vastasi PR #183:sta. Codex2 toimi tutkimusagenttina. Nämä numerot tai PR-numero
-eivät nimeä pysyvää omistajaa kaikkiin tuleviin tehtäviin: vastuullinen
-kirjataan jokaisen ajon alussa.
+Ensimmäisen kokeilun Codex1/julkaisu- ja Codex2/tutkimusjako sekä PR #183
+ovat historiallinen esimerkki. Ne eivät nimeä nykyisten töiden omistajia.
 
 Yhteinen tulosaineisto sisältää reseptitunnisteet, lähdeviitteet,
 syötehashit, menetelmärajaukset ja päätökset. Tuotteen varsinainen lähde- ja
@@ -44,7 +44,7 @@ repon lähdekatalogia tai hyväksyntäkirjausta.
 
 | Käsite | Merkitys |
 | --- | --- |
-| Codex1 ja Codex2 | Kahden ajon tunnisteet, eivät eri ohjelmia tai malliversioita |
+| Codex N | Käyttäjän nimeämä suorittaja ja rooli; ei ohjelma- tai malliversio |
 | Codex-istunto | Oma keskustelu, tehtävä ja työskentelykonteksti |
 | Git-worktree | Oma fyysinen työhakemisto; Gitin objektit voivat silti olla yhteisiä |
 | Git-haara | Muutosten ja committien oma kehityslinja |
@@ -56,21 +56,15 @@ Likainen tai toisen ajon omistama työpuu ei ole vapaata työtilaa.
 
 ## Ajon alussa kirjattava työrajaus
 
-Jokainen kirjoittava ajo kirjaa vähintään seuraavat tiedot omaan
-tehtävämuistioonsa tai luovutukseensa. Pelkkä projektin sivupalkkinimi ei
-varmenna oikeaa repositorya.
+Täydennä olemassa olevaan PR-kuvaukseen tai työmuistioon tarkoitettu repo,
+oma absoluuttinen worktree-polku, haara, kirjoittaja, rajatut tiedostot,
+lähtö-HEAD sekä tehtävään soveltuva valtuutus. Käytä yhteisen mallin
+kompaktia PR-kuvausta; paikalliset lisätiedot eivät vaadi toista
+luovutuslomaketta. Pelkkä projektin sivupalkkinimi ei varmista repositorya.
 
-```text
-Ajon tunniste ja rooli: Codex Tutkimus / tehtävän yksilöivä nimi
-Tarkoitettu repo: ozirix-dev/Reseptit
-Worktree: tämän ajon oma absoluuttinen hakemisto
-Git-haara: codex/tehtavan-nimi
-Kirjoitusoikeus: vain tämä worktree, haara ja sovitut tiedostot
-PR:n kirjoittava vastuullinen: nimetty ajo tai ei vielä PR:ää
-Luovutuskohde: nimetty integraatioajo tai käyttäjä
-Lähtö-HEAD ja tarkistushetki: täsmällinen commit ja ajankohta
-Hyväksytyt vaiheet ja julkaisuvaltuus: mitä käyttäjä on jo valtuuttanut
-```
+Varmista työn tarvitsema runtime, riippuvuudet, asetukset ja aineistot sekä
+tarvittavan testinäytön talteenotto. Olemassa oleva kelvollinen näyttö voidaan
+käyttää uudelleen yhteisen mallin luvun 6 mukaan.
 
 Repository varmistetaan repo_guardilla ennen muutoksia ja uudelleen
 työhakemiston, repon tai tehtävärajan vaihtuessa. Repo_guardin write-,
@@ -79,8 +73,9 @@ ohjeiden mukaan. Tämä toimintatapa ei anna poikkeusta niihin.
 
 Ennen muutosta omaan PR-haaraan ja ennen pushia tarkistetaan etä-HEAD sekä
 PR:n vaihe. Odottamaton muutos tai toinen kirjoittaja keskeyttää kyseiseen
-haaraan kirjoittamisen. Oma työ säilytetään omassa haarassa ja ristiriita
-tuodaan käyttäjälle. Toisen työn palautus tai ylimääräinen julkaisuajo ei
+haaraan kirjoittamisen. Oma työ säilytetään erillään ja ristiriita
+ratkaistaan nimetyn omistajan ja Chat 1:n kanssa. Käyttäjän päätös tarvitaan
+vain, jos soveltuva työnjako tai valtuus ei kata ratkaisua. Toisen työn palautus tai ylimääräinen julkaisuajo ei
 ole automaattinen korjauskeino.
 
 Vertaa tulevan PR:n muuttuvia polkuja ajantasaiseen mainiin ja avoimiin
@@ -167,7 +162,7 @@ Raportoi erän valmistuttua julkaistut reseptit, PR, merge-SHA, CI sekä
 todennetut julkaisukohteet. Nosta kesken työn esiin esteet, jotka muuttavat
 etenemistä tai edellyttävät päätöstä.
 
-## Kolme tai neljä rinnakkaista ajoa
+## Muiden nimettyjen Codex 1–5 -ajojen osallistuminen
 
 Sama periaate säilyy: jokaisella kirjoittavalla ajolla on oma worktree ja
 haara, ja jokaisella PR-haaralla yksi kirjoittava vastuullinen. Lisärooleja

@@ -1,47 +1,26 @@
 <!--
-Kaikki GitHub-työtä tekevät ChatGPT-keskustelut:
-vaihda N käyttäjän antamaan POSITIIVISEEN kokonaislukuun, esim. 1, 5, 12 tai 100.
-Uuden PR:n otsikkoon myös [Chat N].
-Jos PR tehdään GitHub API:n kautta, chatti täyttää tiedot itse PR-kuvaukseen:
-GitHub ei välttämättä lisää tätä pohjaa automaattisesti.
-Ohje: docs/rinnakkaisten-chatien-omistajuus.md.
-Erillinen nimetty Codex-työntekijä käyttää omissa uusissa PR:issään
-otsikkoa [Kokki-Codex], riviä "Työn omistaja: Kokki-Codex" ja
-mahdollisuuksien mukaan haaraa kokki-codex/<tehtava>-<paiva>.
-Älä anna Codexille Chat N -numeroa. Chat-1 vastaa Ready/merge-toimista.
+Käytä todellista omistajaa: Chat 1–5, nimetty Codex 1–5 tai nykyinen Kokki-Codex.
+Chat: otsikko [Chat N], omistajarivi Työn omistaja: Chat N, uusi haara mieluiten chatN/.
+Codex: otsikko [Codex N] tai [Kokki-Codex], sama todellinen nimi omistajariville.
+Säilytä olemassa olevat omistajat ja haarat. Eri kirjoittaja merkitään erikseen.
+API:n käyttäjä täyttää nämä tiedot itse. Päivitä samaa kuvausta työn edetessä.
+Ohjeet: docs/architecture/recipavo-feature-delivery-model-v2.md ja
+docs/rinnakkaisten-chatien-omistajuus.md. Poista soveltumattomat kohdat;
+olemassa olevaan tietoon saa viitata. Älä keksi PASSia tai hyväksyntää.
 -->
 
-## Työn omistajuus
+Työn omistaja: (todellinen omistaja)
 
-Työn omistaja: Chat N
+Kirjoittaja ja haara: (yksi aktiivinen kirjoittaja; branch)
 
-Tehtävä: (lyhyt kuvaus)
+Tavoite ja rajaus: (käyttäjän lopputulos; muutospolut; riippuvuudet)
 
-Kirjoitushaara: `chatN/tehtava-paiva`
+Hyväksymisehdot: (muutama havaittava tulos)
 
-Varatut / muutettavat tiedostot: (polut)
+Luokka ja katselmointi: (A/B/C; vaikutukseen perustuva syy; tarvittavat arvioijat)
 
-Rinnakkaiset PR:t ja mahdolliset riippuvuudet: (numerot tai ei)
+Näyttö: (HEAD, testattu base/yhdistelmä, ympäristö, alkuperäiset run/artifact/review-linkit)
 
-Tila: Draft / Ready (valitse toteutunut)
+Julkaisu: (tavoitevaihe; tarvittavat migraatiot, asetukset, aktivointi ja palautus)
 
-Testattu HEAD ja CI: odottaa / täsmällinen SHA ja ajolinkki
-
-## Toteutus ja tarkistukset
-
-**Mitä muutettiin:** (yhteenveto)
-
-**Mitä ei muutettu:** (rajaukset)
-
-- [ ] Tarkistin `main`-tilan, avoimet PR:t ja tiedostojen päällekkäisyydet.
-- [ ] Tämä on oman chatin haara; en kirjoita toisen chatin PR-haaraan.
-- [ ] Rajaukset ja mahdolliset HOLD-/hyväksyntäportit on dokumentoitu.
-- [ ] Väitän CI:n onnistuneeksi vain tarkistetulla HEAD-SHA:lla.
-- [ ] Repo Guard ja erillinen tuotantojulkaisun lupa säilyvät voimassa.
-
-<!--
-Huom. Numerot eivät lopu neljään. Chat N on työnjakomerkintä, ei
-GitHubin käyttäjätili, todistettu identiteetti tai oikeus ohittaa suojausta.
-Jos kirjoittaja ei ole ChatGPT-keskustelu, korvaa omistajatieto todellisella
-tekijällä ja kerro työn rajat; älä keksi Chat-numeroa.
--->
+Tilanne: (todettu vaihe; seuraava toimi ja omistaja; mahdollisen esteen sulkemisehto)

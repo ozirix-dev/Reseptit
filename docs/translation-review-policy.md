@@ -1,10 +1,12 @@
 # Käännösten tarkistuskäytäntö
 
 Reseptikäännös voidaan julkaista, kun automaattiset tarkistukset läpäisevät,
-Codex on verrannut sisällön merkitystä lähteeseen ja olennaisia virheitä ei
-ole avoinna. Riippumaton ihmistarkistus vaaditaan, jos olennainen
+pätevä ja käännöksen tekijästä riippumaton Chat- tai Codex-arvioija on
+verrannut sisällön merkitystä lähteeseen eikä olennaisia virheitä ole avoinna. Riippumaton ihmistarkistus vaaditaan, jos olennainen
 turvallisuus- tai sisältöepäselvyys jää ratkaisematta. Muut julkaisu- ja
-hyväksyntäehdot määräytyvät projektin normaalin työnkulun mukaan.
+hyväksyntäehdot määräytyvät [yhteisen toimitusmallin](architecture/recipavo-feature-delivery-model-v2.md)
+ja nykyisten sisältöporttien mukaan. Pelkkä suorittajan tai roolinumeron
+vaihto ei tee tekijän itsearviosta riippumatonta.
 
 ## Uuden reseptin kieliversiot
 
@@ -25,7 +27,8 @@ tarkistukset ja kirjaa katselmointi.
    puuttuvine arvoineen sekä yhteistä kuvaa ja sen mittoja. GK:n nykyiset
    sidontatarkistukset varmistavat hyväksyttyjen laskentaversioiden
    linkityksen resepteihin.
-2. Vertaa Codexilla muuttunutta käännöstä suomenkieliseen lähteeseen.
+2. Vertauta muuttunut käännös suomenkieliseen lähteeseen pätevällä, tekijästä
+   riippumattomalla Chat- tai Codex-arvioijalla.
    Käy ainesosien merkitys ja järjestys läpi riveittäin. Vertaa
    valmistusvaiheet, määrät, ajat, lämpötilat ja huomautukset. Tarkista
    erityisesti raaka ja kypsä, eläin- ja kasvilajit, kerma ja vaahdotettu
@@ -47,7 +50,9 @@ tarkistukset ja kirjaa katselmointi.
    Kirjaa päivätty tarkistusyhteenveto ja sen kattamat tiedostot tai
    resepti–kieli-parit PR:ään tai olemassa olevaan kierrosraporttiin.
    Merkitse tarkistettu commit, automaattiset tulokset, todella tehty
-   merkitysvertailu ja avoimet havainnot perusteluineen. Lisää löydetylle
+   merkitysvertailu, todellinen arvioija ja avoimet havainnot perusteluineen.
+   `reference` osoittaa tähän alkuperäiseen arvioon. Chat-arviota ei nimetä
+   Codexin tai ihmisen tekemäksi. Lisää löydetylle
    toistuvalle merkitysvirheelle rajattu regressiosuoja, kun se on
    toteutettavissa luotettavasti.
 
@@ -81,9 +86,17 @@ kieliparin puuttuvan tai vanhentuneen hyväksynnän, jos hyväksyntätietuetta
 muutetaan. Julkaistu käännös ilman julkaisukelpoista FI-lähdettä on virhe.
 Toimituksellisessa HOLDissa saa kirjata ajantasaisen ihmiskatselmointitarpeen.
 
-Käytä seuraavan erän polkuja ja tiivisteitä erillisessä Codex-ajossa.
-Käännösteksti, merkitysvertailu ja mahdollinen ihmispäätös tehdään siinä
-työnkulussa. CI ei kutsu käännöspalvelua.
+Käytä seuraavan erän polkuja ja tiivisteitä nimetyssä Chat- tai Codex-työssä.
+Käännöksen toteutus ja tekijästä riippumaton merkitysvertailu erotetaan
+työnjaossa. Tarvittavan ihmispäätöksen antaa todellinen ihminen.
+CI ei kutsu käännöspalvelua.
+
+Nykyinen `codex-review-evidence.json`-polku sekä raporttien `codex_review`- ja
+`codex_review_status`-kentät säilyvät yhteensopivuuden vuoksi. Nimet eivät
+todenna suorittajaa: todellinen arvioija ja kattavuus luetaan `reference`-viitteestä.
+Semanttiset tiivisteet, tilat, kriittiset havainnot ja erillinen ihmistodiste
+säilyvät ennallaan. Kelvollista aiempaa näyttöä ei kirjoiteta uudelleen
+pelkän ohje- tai suorittajanimen muutoksen vuoksi.
 
 ## Havaintojen vakavuus
 
@@ -101,8 +114,8 @@ työnkulussa. CI ei kutsu käännöspalvelua.
   Sen voi käsitellä myöhemmässä erässä.
 
 Auditoinnin `STRUCTURE PASS` kuvaa rakennetarkistusta ja `AUTOMATED SEMANTIC REVIEW`
-tunnettujen virheiden automaattista tunnistusta. Raportoi Codexin tekemä
-lähdevertailu erikseen. `HUMAN REVIEW PENDING` kertoo, ettei ihmistarkistusta
+tunnettujen virheiden automaattista tunnistusta. Raportoi Chat- tai
+Codex-arvioijan tekemä lähdevertailu erikseen. `HUMAN REVIEW PENDING` kertoo, ettei ihmistarkistusta
 ole dokumentoitu. `HUMAN REVIEW COMPLETE` edellyttää dokumentoitua
 tarkistajaa, päivämäärää, versiota ja laajuutta. Inventaarion riskitasoja
 käytetään työjonon priorisointiin.

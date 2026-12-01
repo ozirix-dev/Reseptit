@@ -1,10 +1,12 @@
 # Recipavon ominaisuuksien toimitusmalli – Chat ja Codex 1–5
 
-**Tila: EHDOTUS, ei vielä voimassa.** Päiväys 1.12.2026. Valmistelun ja integraation omistaja: Chat 1.
+**Tila: pilotin käyttöönottoversio.** Valmisteltu 1.12.2026. Valmistelun ja integraation omistaja: Chat 1.
+
+**Voimaantulo:** [PR #1087:n](https://github.com/ozirix-dev/Reseptit/pull/1087) yhdistämishetki GitHubissa, kun lopullinen käyttöönottodiffi on katselmoitu ja nykyiset integraatioportit täyttyvät. Ennen yhdistämistä tämä työhaaraversio on ehdotus. Pilotti koskee seuraavia kolmea soveltuvaa ominaisuustoimitusta.
 
 Käyttäjän toimeksianto: suunnittele joustavampi ominaisuuksien lisäämisen malli, joka toimii Chat 1–5:llä ilman Codexia sekä Codex 1–5:n kanssa. Avaa draft-PR Chat 2–5:n oman vastuualueen katselmointiin. Roolijakoa saa ehdottaa muutettavaksi.
 
-Tämä luonnos ehdottaa työnjakoa ja etenemistapaa. Voimassa olevat käyttäjäpäätökset, [AGENTS.md](../../AGENTS.md), Repo Guard ja GitHubin suojaukset ohjaavat nykyistä työtä. Luonnos ei myönnä poikkeuslupaa, siirrä olemassa olevien haarojen omistajuutta eikä käynnistä vanhoja toimeksiantoja. Käyttöönotto valmistellaan tämän saman PR:n katselmointien jälkeen luvun 10 mukaisesti.
+Tämä dokumentti kokoaa yhteisen työnjaon ja toimitusprosessin. Voimassa olevat käyttäjäpäätökset, [AGENTS.md](../../AGENTS.md), Repo Guard ja GitHubin suojaukset ohjaavat työtä. Malli ei siirrä olemassa olevien haarojen omistajuutta, käynnistä vanhoja toimeksiantoja tai myönnä poikkeusta teknisiin portteihin. Yhteensovitetut ohjeet ja käyttöönoton katselmointi on kuvattu luvussa 10.
 
 ## 1. Päivittäinen toimintamalli
 
@@ -21,7 +23,7 @@ Malli otetaan käyttöön ilman uutta palvelua, pakollista lomakejärjestelmää
 
 ## 2. Mitä nykyisestä muutetaan ja miksi
 
-Nykyinen [autonomiavaltuutus](https://github.com/ozirix-dev/Reseptit/issues/969#issuecomment-7212803624) sallii jo rutiinityön ilman toistuvia käyttäjäpäätöksiä. AGENTS.md edellyttää jo riskiperusteista katselmointia ja muuttumattoman näytön uudelleenkäyttöä. Tämä ehdotus tekee niistä yhtenäisen käytännön ja korjaa hajanaisia rooli- ja suorittajaoletuksia. Uutta yleistä lupaa kaikkeen ei tarvita.
+Nykyinen [autonomiavaltuutus](https://github.com/ozirix-dev/Reseptit/issues/969#issuecomment-7212803624) sallii jo rutiinityön ilman toistuvia käyttäjäpäätöksiä. AGENTS.md edellyttää jo riskiperusteista katselmointia ja muuttumattoman näytön uudelleenkäyttöä. Tämä malli tekee niistä yhtenäisen käytännön ja korjaa hajanaisia rooli- ja suorittajaoletuksia. Uutta yleistä lupaa kaikkeen ei tarvita.
 
 | Havaittu kitka | Ehdotettu toimintatapa |
 | --- | --- |
@@ -43,7 +45,7 @@ Myös avustajan toiminta kuuluu korjattavaan prosessiin: valtuutetun työn pysä
 | **1 – Tuote, integraatio ja julkaisu** | Rajaa käyttäjän tavoitteen, nimeää omistajan, järjestää integraation, tekee toimivaltansa mukaiset Ready-/merge-/julkaisupäätökset ja varmistaa lopputuloksen. | Chat 1:n nykyinen integraatio- ja julkaisuvastuu säilyy. Se käyttää kelvollista katselmointia eikä toista sitä. Codex 1 voi toimia nimettynä suorittajana voimassa olevan valtuuden ja porttien puitteissa. |
 | **2 – Riippumaton laatu, turvallisuus ja yksityisyys** | Tarkistaa hyväksymisehdot, vikatilanteet, testinäytön ja muutoksen riskit. Tavallisen ominaisuuden oletuskatselmoija. | Ei ole kaikkien PR:ien pakollinen välityspiste. Voi myös toteuttaa, jolloin oman muutoksen riippumaton arvio tulee toiselta pätevältä tekijältä. |
 | **3 – Sisältö, ravinto/GK ja tiedon oikeellisuus** | Vastaa resepti- ja korpustiedon merkityksestä, ravinto/GK-näytöstä sekä muutoksen koskemasta lähde- ja kielivastaavuudesta. | Tarvitaan, kun data, laskenta, väitteet, merkitys tai niiden käsittely muuttuu. Ei uutta ravintokatselmointia ominaisuuteen, jolla ei ole näihin vaikutusta. |
-| **4 – Sovellustekniikka, testit ja toimitusympäristö** | Toteuttaa sovellus- ja palvelinratkaisuja, auttaa arkkitehtuurissa ja vastaa sovitusti testiympäristöistä, migraatioista, CI:stä ja teknisestä julkaisuvalmiudesta. | Rooli laajenee teknisestä valmistelusta myös toteutusvastuuseen. Kaikki koodimuutokset eivät kuitenkaan tarvitse Chat 4:n erillistä hyväksyntää. |
+| **4 – Sovellustekniikka, testit ja toimitusympäristö** | Toteuttaa sovellus- ja palvelinratkaisuja, auttaa arkkitehtuurissa ja vastaa sovitusti testiympäristöistä, migraatioista, CI:stä ja teknisestä julkaisuvalmiudesta. | Rooli sisältää teknisen valmistelun ja toteutusvastuun. Kaikki koodimuutokset eivät kuitenkaan tarvitse Chat 4:n erillistä hyväksyntää. |
 | **5 – Käyttökokemus ja saavutettavuus** | Suunnittelee, toteuttaa ja arvioi käyttäjäpolut, mobiilikäytön, näppäimistön, fokuksen, palautteen ja virheistä toipumisen. | Osallistuu käyttäjän toimintaan tai esitystapaan vaikuttavaan muutokseen. Tekijä ja riippumaton arvioija erotetaan myös käyttöliittymätyössä. |
 
 Rooli on osaamisvastuu. PR:n kirjoitusomistajuus on työkohtainen. Toteutusomistaja on oletuksena myös kirjoittaja; eri kirjoittaja nimetään vain todellisessa työnjaossa. Toteutusomistaja voi olla mikä tahansa rooli; esimerkiksi Chat 5 voi tehdä koko rajatun käyttöliittymäominaisuuden ja Chat 4 palvelinominaisuuden. Katselmoijan pätevyys ja riippumattomuus ratkaisevat, ei pelkkä numero. Saman roolin Chat ja Codex eivät muodosta kahta pakollista hyväksyntäporrasta. Pelkkä roolinumeron tai nimikkeen vaihtaminen ei tee saman tekijän itsearviosta riippumatonta katselmointia.
@@ -54,15 +56,15 @@ Rooli on osaamisvastuu. PR:n kirjoitusomistajuus on työkohtainen. Toteutusomist
 | **Codex 1–5 käytössä** | Codex suorittaa sille nimetyn roolin työn omassa työpuussa ja haarassa. Sama PR-kuvaus, näyttö ja katselmointivaatimus kelpaavat. Käyttämätöntä Chat-työparia ei tarvitse käynnistää kuittaamaan jokaista vaihetta; Chat 1:n integraatiovastuu ja tallennettu valtuutus säilyvät. |
 | **Sekatyö tai suorittajan vaihtuminen** | Säilytä PR, rajaus ja kelvollinen näyttö. Kirjaa uusi kirjoittaja vasta, kun vanhan kirjoitukset ovat päättyneet ja haara/HEAD sekä mahdollinen varaus on varmennettu. Epäselvä omistajuus pysäyttää kyseisen haaran kirjoitukset. |
 
-Kun roolin 1 suoritus on voimassa olevalla valtuutuksella osoitettu nimetylle Codex 1:lle, tämä hoitaa saman toimitusketjun ilman erillistä Chat 1:n joka-vaiheen kuittausta. Pelkkä nimi tai keskustelun vaihtuminen ei anna tätä valtuutta. Chat 1:n projektitason vastuu ja nykyiset portit säilyvät. Nykyisen ohjeen päätösvallan ja paikallisoperaattorin erottelu yhteensovitetaan nimenomaisesti käyttöönotossa; luonnos ei siirrä sitä itsestään.
+Kun roolin 1 suoritus on voimassa olevalla valtuutuksella osoitettu nimetylle Codex 1:lle, tämä hoitaa saman toimitusketjun ilman erillistä Chat 1:n joka-vaiheen kuittausta. Pelkkä nimi tai keskustelun vaihtuminen ei anna tätä valtuutta. Chat 1:n projektitason vastuu ja nykyiset portit säilyvät. PR-kuvauksesta käyvät ilmi nimetty suorittaja, tehtävän rajaus ja soveltuva valtuutus. Pelkkä tämän mallin käyttöönotto ei delegoi yksittäistä operaatiota tai muuta autentikoituja oikeuksia.
 
 Kaikilla suorittajilla ei ole samoja työkaluja tai oikeuksia. Tee alussa tarpeeseen suhteutettu kyvykkyystarkistus: repo, kirjoitusreitti, testien suorituspaikka ja tarvittava käyttöpolun tarkistus. Jos välttämätön paikallis- tai palvelinympäristö puuttuu, Chat 4 selvittää sallitun suorituspaikan; tavallinen vihreä sivustobuild ei korvaa puuttuvaa tietokantatestiä. Käyttäjän koneesta ei tehdä oletusarvoista testipalvelinta.
 
 Varmista tarvittavan ajon runtimeversio, lukitut riippuvuudet, aineisto- ja kuvalähteet sekä tuotosta ohjaavat asetukset työn tarpeen mukaan olemassa olevilla valmistelukeinoilla. Generoidun aineiston ajantasaisuus varmennetaan erikseen; checkoutin HEAD tai puhdas Git-tila ei yksin todista sen vastaavan testattavaa revisiota ja asetuksia. Aiempi kelvollinen varmennus voidaan käyttää uudelleen, kun sen kattamat edellytykset eivät ole muuttuneet.
 
-Suorittajariippumattomuus edellyttää myös ohjeiden yhteensovitusta. Nykyinen [käännöspolitiikka](../translation-review-policy.md) vaatii nimeltä Codex-vertailun. Ehdotus on sallia vastaava pätevän, tekijästä riippumattoman Chat- tai Codex-suorittajan semanttinen arvio samalla lähde/käännös-hashien ja havaintojen näytöllä. Tämä muutos tarvitsee luvun 10 mukaisen katselmoidun politiikkapäivityksen; nykyistä vaatimusta ei pidetä tämän luonnoksen perusteella jo muutettuna.
+[Käännöspolitiikka](../translation-review-policy.md) käyttää pätevää, tekijästä riippumatonta Chat- tai Codex-merkitysvertailua samalla lähde/käännös-hashien ja havaintojen näytöllä. Rekisteripolut ja nykyiset `codex_review`-kenttänimet säilyvät yhteensopivina. Todellinen arvioija ja kattavuus luetaan alkuperäisestä `reference`-viitteestä; Chat-arviota ei nimetä Codexin tai ihmisen tekemäksi. Tarvittava ihmispäätös säilyy erillisenä.
 
-Nykyisiä `Kokki-Codex`-tunnisteita, haaroja tai omistajuuksia ei nimetä takautuvasti uudelleen. Tulevien `Codex N` -merkintöjen ohje- ja metadata-yhteensopivuus tarkistetaan käyttöönotossa. Roolimerkintä ei ole autentikoitu henkilöllisyys. Samalla GitHub-tilillä toimivat Chatit voivat kirjata sisällöllisen arvion, mutta ne eivät voi teeskennellä eri GitHub-käyttäjien muodollisia hyväksyntöjä.
+Nykyisiä `Kokki-Codex`-tunnisteita, haaroja tai omistajuuksia ei nimetä takautuvasti uudelleen. Uusien `Codex N` -töiden merkinnät ja nykyisen Chat-metadata-tarkistimen rajat on kuvattu [omistajuusohjeessa](../rinnakkaisten-chatien-omistajuus.md). Roolimerkintä ei ole autentikoitu henkilöllisyys. Samalla GitHub-tilillä toimivat Chatit voivat kirjata sisällöllisen arvion, mutta ne eivät voi teeskennellä eri GitHub-käyttäjien muodollisia hyväksyntöjä.
 
 Aktiivisia projektikeskusteluja on käyttäjän päätöksen mukaan enintään viisi. Käytetään nykyisiä Chat 1–5 -keskusteluja; 102 arkistoitua keskustelua ei haeta, lueta tai aktivoida. Keskustelun vaihtuminen ei itsessään siirrä tehtävää. `#CODEX`-viesti tulkitaan asiayhteydestään työviestiksi: se ei automaattisesti käynnistä toteutusta, rinnakkaistyötä tai GitHub-muutosta.
 
@@ -98,9 +100,9 @@ Taulukko ei määrää koko pakettia jokaiselle muutokselle. Reseptikirjan paini
 
 Työn tilanne ylläpidetään PR-kuvauksessa. Käytä olemassa olevaa issuea laajan kokonaisuuden tai riippuvuuksien ohjaamiseen, jos sellainen on; jokainen pieni ominaisuus ei tarvitse uutta issuea. Katselmointitulokseen ja alkuperäiseen CI- tai testinäyttöön linkitetään, niitä ei kopioida jokaiseen keskusteluun.
 
-Katselmointipyyntö ja aineisto kirjataan PR:ään. Aktivoituva rooli lukee sille osoitetut avoimet pyynnöt GitHubista. Saatavilla olevaa, valtuutettua viestikanavaa voidaan käyttää ilmoittamiseen, mutta vastaanottokuittaus ei ole uusi hyväksyntäporras. Jos rooli ei ole aktiivinen eikä sitä voi käynnistää käytettävissä olevilla välineillä, tämä on todellinen odotus; automaattista etenemistä ei luvata. Tavalliseen työhön voidaan nimetä toinen pätevä riippumaton arvioija. Tämän malliehdotuksen käyttäjän erikseen pyytämiä Chat 2–5 -arvioita ei korvata näin.
+Katselmointipyyntö ja aineisto kirjataan PR:ään. Aktivoituva rooli lukee sille osoitetut avoimet pyynnöt GitHubista. Saatavilla olevaa, valtuutettua viestikanavaa voidaan käyttää ilmoittamiseen, mutta vastaanottokuittaus ei ole uusi hyväksyntäporras. Jos rooli ei ole aktiivinen eikä sitä voi käynnistää käytettävissä olevilla välineillä, tämä on todellinen odotus; automaattista etenemistä ei luvata. Tavalliseen työhön voidaan nimetä toinen pätevä riippumaton arvioija. Tämän mallin valmistelussa käyttäjän erikseen pyytämät Chat 2–5 -arviot hankittiin näiltä todellisilta toimijoilta; sisäinen valmistelupalaute ei korvannut niitä.
 
-Kompakti PR-kuvauksen runko käyttöönoton jälkeen:
+Kompakti PR-kuvauksen runko:
 
 ```text
 Työn omistaja: <todellinen Chat N / nimetty Codex-toimija>
@@ -167,7 +169,7 @@ Käyttäjän uusi päätös tarvitaan [autonomiavaltuutuksen kohdan 4](https://g
 3. Käytä sallittua vaihtoehtoista lukutapaa tai tavallista työkalua, kun kyseinen toimi on sen kautta valtuutettu eikä se ohita toiminnon turvaporttia. Repo Guardin hylkäämää Ready-/merge-operaatiota ei muuteta suoraksi API-kirjoitukseksi.
 4. Kirjaa yksi täsmällinen este ja ratkaiseva seuraava toimi. Älä siirrä käyttäjälle komentorivi-, ZIP- tai kuvakaappaustyötä, jonka käytettävissä oleva valtuutettu suorittaja voi tehdä. Jos vain käyttäjä voi suorittaa tarvittavan vaiheen, anna yksi konkreettinen tehtävä perusteluineen.
 
-Repo Guardin saatavuusongelmaan tarvitaan tarvittaessa erillinen **nykyisen välineen korjaus tai etukäteen hyväksytty vastaavat tarkistukset säilyttävä suorituspolku**. Tämän luonnoksen perusteella ei oteta käyttöön automaattista ohitusta. Chat 4 arvioi ensin olemassa olevat tuetut toiminnot ja valtuudet; pysyvän ratkaisun pitää todentaa toimija, repo, oma haara/varaus, täsmärevisio, katselmointi, CI ja nykyiset suojaukset sekä torjua puuttuva tai vanhentunut näyttö. Se ei tarvitse uutta yleistä hallintapalvelua. Tällaisen teknisen muutoksen toteutus ja hyväksyntä käsitellään erikseen.
+Repo Guardin saatavuusongelmaan tarvitaan tarvittaessa erillinen **nykyisen välineen korjaus tai etukäteen hyväksytty vastaavat tarkistukset säilyttävä suorituspolku**. Malli ei ota käyttöön automaattista ohitusta. Chat 4 arvioi ensin olemassa olevat tuetut toiminnot ja valtuudet; pysyvän ratkaisun pitää todentaa toimija, repo, oma haara/varaus, täsmärevisio, katselmointi, CI ja nykyiset suojaukset sekä torjua puuttuva tai vanhentunut näyttö. Se ei tarvitse uutta yleistä hallintapalvelua. Tällaisen teknisen muutoksen toteutus ja hyväksyntä käsitellään erikseen.
 
 ## 8. Julkaisu suunnitellaan ominaisuuden mukana
 
@@ -192,42 +194,37 @@ Yhteisiin lockfileihin, workflow'hin, skeemoihin tai hyväksyntärekistereihin o
 | **Hakutulosten tyhjän tilan parannus** | Chat 5 toteuttaa. Yksi muu pätevä arvioija tarkistaa muuttuneen käyttöpolun ja saavutettavuuden. Chat 3:n ravintoarviota tai Chat 4:n erillistä luovutusta ei tarvita, jos vaikutusta ei ole. |
 | **Yksityisen reseptin tallennus ja ehdotusjono** | Yksi omistaja vastaa kokonaisuudesta. Chat 2 arvioi oikeus- ja yksityisyysriskin, Chat 4 toteuttaa tai arvioi palvelin/migraatioympäristön ja Chat 5 käyttöpolun. Chat 3 arvioi vain muuttuvan korpus- tai sisältömerkityksen. Arviot tehdään rinnakkain; kukaan ei hyväksy omaa osuuttaan riippumattomana. |
 | **Numeerisen ravinto- tai GK-tiedon muutos** | Chat 3 toimii sisällön omistajana tai asiantuntijana, ja pätevä toinen toimija tarkistaa näytön. Chat 4 osallistuu laskenta-/CI-logiikan ja Chat 5 käyttäjälle näkyvän tulkinnan muuttuessa. Nykyisiä sisältöportteja ei kevennetä nimittämällä muutosta pieneksi. |
-| **Tämän toimintamallin muuttaminen** | Luokka C. Käyttäjän pyynnöstä Chat 2, 3, 4 ja 5 arvioivat kukin oman vastuualueensa ennen käyttöönoton valmistelua. Tätä neljän arvion ehtoa ei kopioida tavallisiin ominaisuuksiin. |
+| **Tämän toimintamallin käyttöönotto** | Luokka C. Käyttäjän pyynnöstä Chat 2, 3, 4 ja 5 arvioivat suunnitelman kukin oman vastuualueensa kautta ennen käyttöönottodiffiä. Neljän arvion ehto koskee tätä toimeksiantoa; sitä ei kopioida tavallisiin ominaisuuksiin. |
 
 ## 10. Katselmointi, käyttöönotto ja onnistumisen arviointi
 
-### Tämän draft-PR:n katselmointi
+### Suunnitelma-arviot ja käyttöönottodiffin tarkistus
 
-Neljän erikseen pyydetyn arvion ajantasainen tila ylläpidetään **PR-kuvauksessa**: arvioiden linkit, tulos ja arvioitu revisio. Sisäinen valmistelupalaute tai apuagentin analyysi ei ole aktiivisen Chat 2–5:n virallinen katselmointi. Katselmoijat voivat antaa palautteen rinnakkain nykyisissä rooleissaan.
+Suunnitelma katselmoitiin käyttäjän valitsemassa järjestyksessä **Chat 2 → Chat 3 → Chat 4 → Chat 5**. Chat 1 käsitteli kunkin palautteen ennen seuraavaa arviota, jotta seuraava katselmoija näki ajantasaisen kokonaisuuden. Tämä järjestys ei ole yleinen kaikkien ominaisuuksien hyväksyntäketju.
 
-| Katselmoija | Arvioitavat kysymykset |
+Alkuperäiset suunnitelma-arviot ovat [Chat 2:n laatu- ja turvallisuusarvio](https://github.com/ozirix-dev/Reseptit/pull/1087#pullrequestreview-6127166600), [Chat 3:n sisältöarvio](https://github.com/ozirix-dev/Reseptit/pull/1087#pullrequestreview-6127320716), [Chat 4:n tekninen arvio](https://github.com/ozirix-dev/Reseptit/pull/1087#pullrequestreview-6127459841) ja [Chat 5:n UX-arvio](https://github.com/ozirix-dev/Reseptit/pull/1087#pullrequestreview-6127680524). Kukin päätös koskee siinä nimettyä revisiota ja aluetta. Ajantasainen käsittelytilanne, myöhemmät arviot ja näyttö ylläpidetään PR-kuvauksessa.
+
+Ennen Ready-siirtoa **lopullinen käyttöönottodiffi tarkistetaan muuttuneilta osiltaan**. Suunnitelman PASS ei hyväksy vielä kirjoittamattomia ohjemuutoksia. Riippumaton arvio tarkistaa, että alla olevat muutokset toteuttavat katselmoidun mallin ja säilyttävät portit; materiaaliset lisämuutokset saavat vaikutusalueensa arvion. Muuttumattomia suunnitelman osia ei kierrätetä uudelleen kaikilla. Käyttöönotonkin arviot käsitellään yksi keskustelu kerrallaan käyttäjän valitsemassa järjestyksessä.
+
+Sisäinen valmistelupalaute tai apuagentin analyysi ei ole aktiivisen Chat 2–5:n virallinen katselmointi. Yksityisten aktiivisten keskustelujen osoitteet ovat työskentelykontekstissa. GitHub-merkintä ei yksin todista viestin toimitusta toiseen keskusteluun.
+
+### Ohjeiden yhteensovitus
+
+Yhteisen toimitusmallin lähde on tämä dokumentti. Muissa ohjeissa säilyvät niiden erityisehdot ja linkki yhteiseen prosessiin.
+
+| Kohde | Yhteensovitus |
 | --- | --- |
-| **Chat 2 – riippumaton laatu** | Säilyykö todellinen riippumattomuus? Ovatko riskiluokat, näytön uudelleenkäyttö ja estävän löydöksen ehdot riittäviä? Voiko puuttuvan tarkistuksen tulkita vahingossa hyväksytyksi? |
-| **Chat 3 – ravinto ja GK** | Säilyvätkö lähde-, ravinto/GK-, F25-, kieli- ja sisältöhyväksynnät siellä missä vaikutus syntyy? Jääkö tavallinen ominaisuus tarpeettomasti koko korpuksen tarkistuksen taakse? |
-| **Chat 4 – CI ja tekninen valmistelu** | Voidaanko malli toteuttaa käytettävissä olevilla Chat-työkaluilla ilman Codexia? Ovatko SHA/base-, CI-, Repo Guard-, migraatio- ja julkaisuehdot täsmälliset? Mitkä todelliset työkalupuutteet jäävät? |
-| **Chat 5 – UX ja saavutettavuus** | Takaako valmistumisen määritelmä toimivan käyttäjäpolun? Ovatko virhetilat ja saavutettavuuden näyttö riittäviä? Vähenevätkö käyttäjän välitystehtävät ja turhat keskeytykset? |
+| `AGENTS.md` | Viisi aktiivista Chat-roolia, vastaavat Codex-suorittajat, yksi omistaja/kirjoittaja ja viittaus yhteiseen malliin. Chat 1:n vastuu, pysyvä valtuutus sekä turva- ja sisältöportit säilyvät. |
+| `docs/rinnakkaisten-chatien-omistajuus.md` | Nykyiset Chat 1–5, todelliset Chat-/Codex-merkinnät, nykyisen metadata-tarkistimen rajat, turvallinen vastuun siirto ja yksi ajantasainen PR-kuvaus. Vanhoja haaroja ei nimetä uudelleen. |
+| `docs/rinnakkaiset-codex-ajot.md` | Työpuu-, haara- ja turvallisen siirron erityisohjeet säilyvät. Vanha julkaisija/tutkija-roolijako merkitään historialliseksi, yhteinen prosessi linkitetään. |
+| `.github/pull_request_template.md` | Kompakti yhteinen työn kuvaus: todellinen omistaja ja kirjoittaja, vaikutus, näyttö sekä seuraava toimitusvaihe. Nykyinen metadata-tarkistin säilyy. |
+| `docs/translation-review-policy.md` ja `docs/translation-human-review.md` | Vastaava pätevä, tekijästä riippumaton Chat-/Codex-merkitysvertailu. Nykyiset tiivisteet, kriittisten havaintojen esto, FI-lähdearvio ja tarvittava ihmispäätös säilyvät. |
+| `site/scripts/translation-review.ts` ja `site/scripts/translation-queue.ts` | Kaksi käyttäjälle näkyvää tekstiä tunnistaa Chat-/Codex-vertailun. Rekisteripolut, kentät, skeema, hyväksyntälogiikka ja nykyiset hyväksyntätietueet säilyvät. |
+| `docs/architecture/pr-kasittelyluokat-ja-luovutusjono-2026-11-22.md` | Historiallinen ehdotus viittaa tähän korvaavaan yhteiseen malliin. Vanhaa erillistä luovutusketjua tai 10 PR:n pilottia ei aktivoida rinnalle. |
 
-Kirjaa arviossa tarkistettu HEAD, oma alue, hyväksyttävät osat, estävät löydökset ja mahdolliset ei-estävät kehitysehdotukset. Chat 1 korjaa löydökset samassa PR:ssä. Merkittävän muutoksen jälkeen uusitaan sitä koskeva arvio; muuttumattomia osia ei kierrätetä uudelleen kaikilla. Omistaja toimittaa katselmointilinkin käytettävissä olevalla valtuutetulla viestintäreitillä. Jos toimitusta ei ole varmennettu, se kirjataan odottavaksi; pelkkä arvioijarivi ei todista vastaanottoa.
+Roolien ja dokumentaation hyväksyminen ei itsessään muuta GitHub-sääntöä, Repo Guardia tai tuotannon ympäristöporttia. Niiden mahdollinen muuttaminen vaatii konkreettisen toteutuksen, testinäytön ja soveltuvan päätöksen. Epäselvää vanhan dokumentin kohtaa ei poisteta porttina ennen sen todellisen nykyisen merkityksen selvittämistä.
 
-Aktiiviset katselmointikeskustelut ovat käyttäjän tässä toimeksiannossa nimeämät Chat 2–5. Niiden osoitteet ovat työskentelykontekstissa; yksityisiä keskustelulinkkejä ei tarvitse julkaista julkiseen repositoryyn. GitHub-arvion tallentaminen ei itsessään todista viestin toimitusta tai vastaanottokuittausta toiseen keskusteluun.
-
-### Käyttöönotto tehdään korvaamalla, ei kasaamalla ohjeita
-
-Arvioiden ja soveltuvan hyväksymispäätöksen jälkeen **sama draft-PR** täydennetään seuraavilla rajatuilla ohjemuutoksilla. Uutta pelkkää hyväksyntä-PR:ää ei tarvita. Tämä ensimmäinen luonnos sisältää vasta ehdotuksen.
-
-| Nykyinen kohde | Käyttöönotossa tehtävä yhteensovitus |
-| --- | --- |
-| `AGENTS.md` | Lyhyt viittaus hyväksyttyyn yhteiseen malliin; nykyiset viisi aktiivista Chat-roolia; Chat/Codex-suorittajan, omistajuuden ja riippumattoman arvioijan ero. Turva- ja sisältöportit säilytetään. |
-| `docs/rinnakkaisten-chatien-omistajuus.md` | Yksi kirjoittaja ja viestinnän jäljitettävyys säilyvät. Rajattoman aktiivisten chattien mallin ja vanhojen Chat 2–6 -viittausten tilalle nykyinen käyttäjäpäätös. Ei uusia pakollisia vastavuoroisia kuittausketjuja normaalille työlle. |
-| `docs/rinnakkaiset-codex-ajot.md` | Säilytä työpuu-, haara- ja turvallisen siirron erityisohjeet. Yhteinen toimitusprosessi linkitetään tähän malliin sen kopioimisen sijasta. |
-| `.github/pull_request_template.md` | Lyhyt yhteinen työn kuvaus, todellinen suorittaja, vaikutus, näyttö ja seuraava toimitusvaihe. Nykyisen metadata-tarkistimen yhteensopivuus varmistetaan. |
-| `docs/translation-review-policy.md`, AGENTS.md:n käännöskohta ja käännösnäytön käsittely | Hyväksy vastaava riippumaton Chat-/Codex-merkitysvertailu työvälineen nimen sijasta. Varmenna `meta/kaannokset/codex-review-evidence.json`-rekisterin, `site/scripts/translation-semantic-review.ts`-skeeman ja kuluttajien yhteensopivuus; säilytä vanha näyttö, semanttiset hashit, kriittisten havaintojen esto ja tarvittava ihmispäätös. Nykyisen skeeman `reference` voi osoittaa todelliseen arvioon; Chat-arviota ei nimetä virheellisesti Codex- tai ihmistyöksi. Pelkkä tiedostonimen muuttaminen ei ole tavoite. Mahdollinen koodimuutos tarvitsee omat kohdennetut regressionsa. |
-| `docs/architecture/pr-kasittelyluokat-ja-luovutusjono-2026-11-22.md` | Merkitse aiemmaksi ehdotukseksi ja linkitä hyväksyttyyn korvaavaan malliin. Älä jätä kahta kilpailevaa A/B/C- tai luovutusohjetta. |
-| Muut ehdotukset ja työkiertojen ohjeet | Chat 1 tarkistaa relevantit viittaukset ja hyväksytyt päätökset. Erillistä reseptijulkaisun teknistä auditointia ei julisteta toteutetuksi. Olemassa olevat ajastukset päivitetään vain hyväksytyn käyttöönoton tarpeeseen ja valtuuksien puitteissa; päällekkäisiä automaatioita ei luoda. |
-
-Ennen Ready-siirtoa lopullinen käyttöönottodiffi tarkistetaan muuttuneilta osiltaan. Suunnitelman katselmointi ei automaattisesti hyväksy vielä kirjoittamattomia AGENTS- tai omistajuusohjeiden muutoksia. Käyttöönotossa tämän dokumentin tila vaihdetaan hyväksytyksi/pilotissa olevaksi, voimaantulo kirjataan ja käyttöönottopäätökseen liitetään toteutuneet katselmointilinkit. Korvattavat ohjeet viittaavat siihen yhteisen toimitusmallin lähteenä.
-
-Roolien ja dokumentaation hyväksyminen ei itsessään muuta GitHub-sääntöä, Repo Guardia tai tuotannon ympäristöporttia. Näiden mahdollinen muuttaminen vaatii erillisen konkreettisen toteutuksen, testinäytön ja soveltuvan päätöksen. Epäselvää vanhan dokumentin kohtaa ei poisteta porttina ennen kuin sen todellinen nykyinen merkitys on selvitetty.
+Nykyiset erilliset reseptijulkaisun tekniset suunnitelmat säilyvät omassa rajauksessaan. Käyttöönoton jälkeen Chat 1 yhteensovittaa tarvittaessa olemassa olevien työkiertojen ohjeet hyväksytyn mallin kanssa niiden valtuuksien puitteissa. Tämä PR ei muuta ajastuksia tai luo uusia automaatioita. Aktivoituva toimija lukee päivitetyt ohjeet GitHubista; mainiin yhdistäminen ei päivitä toisen keskustelun muistia automaattisesti.
 
 ### Pilotti ja mittarit
 
@@ -255,4 +252,4 @@ Valmistelun lähtö-main oli `7516617512581ccecb62e8675d4ae061538006d2`. Lähtee
 - [Mainin ruleset 27278903](https://github.com/ozirix-dev/Reseptit/rules/27278903): lukutarkistuksessa 1.12.2026 PR vaadittiin, muodollisten hyväksyntöjen vähimmäismäärä oli 0, vaadittu GitHub Actions -check `build` ja strict-ajantasaisuus pois. Tämä ei poista projektin sisällöllistä review-vaatimusta. Asetukset luetaan uudelleen oikeaa integraatiota varten.
 - [PR #1079](https://github.com/ozirix-dev/Reseptit/pull/1079), [tuotantoajo](https://github.com/ozirix-dev/Reseptit/actions/runs/46595978457) ja [pilotointiohje lähtörevisiossa](https://github.com/ozirix-dev/Reseptit/blob/7516617512581ccecb62e8675d4ae061538006d2/docs/product/recipavo-private-recipe-book-pilot.md): tapausesimerkki toimitusvaiheiden erottamisesta. Kommenttimäärä ei todista kaikkien kommenttien tai testien tarpeettomuutta.
 
-Valmistelussa luettiin GitHubin nykytila ja käyttäjän antamat aktiivisten keskustelujen roolit. Aktiivisten keskustelusivujen avaamisen esti selaimen osoiterajaus; niiden uusinta keskustelusisältöä ei ole tämän perusteella varmennettu. Arkistoituja keskusteluja ei käytetty. Repo Guardin lukevan identiteettitarkistuksen työkalu palautti sisäisen virheen; sitä ei kirjata PASSiksi eikä tämä ehdotus ratkaise tai ohita varsinaisen integraation portteja.
+Valmistelussa luettiin GitHubin nykytila ja käyttäjän antamat aktiivisten keskustelujen roolit. Aktiivisten keskustelusivujen avaamisen esti selaimen osoiterajaus; niiden uusinta keskustelusisältöä ei ole tämän perusteella varmennettu. Arkistoituja keskusteluja ei käytetty. Repo Guardin lukevan identiteettitarkistuksen työkalu palautti sisäisen virheen; sitä ei kirjata PASSiksi eikä tämä malli ratkaise tai ohita varsinaisen integraation portteja.

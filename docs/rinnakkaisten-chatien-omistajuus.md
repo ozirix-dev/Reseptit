@@ -1,153 +1,106 @@
-# Rinnakkaisten ChatGPT-keskustelujen työnomistajuus
+# Chat- ja Codex-työn omistajuus
 
-**Päiväys:** 21.11.2026
-**Soveltamisala:** Reseptit / Recipavo, GitHub-työtä tekevät ChatGPT-keskustelut.
-**Periaate:** jokainen työskentelevä chatti tunnistautuu itse GitHubissa.
+**Päivitetty:** 1.12.2026. **Soveltamisala:** Reseptit / Recipavo.
+Yhteinen toimitusprosessi, riskiluokat ja voimaantuloehto ovat
+[ominaisuuksien toimitusmallissa](architecture/recipavo-feature-delivery-model-v2.md).
+Tämä ohje täsmentää kirjoitusomistajuutta, GitHub-merkintöjä ja viestintää.
 
-## 1. Chat 1–n – ei neljän chatin ylärajaa
+## 1. Viisi aktiivista Chat-roolia ja todellinen suorittaja
 
-Käyttäjä antaa keskustelulle tunnuksen `Chat N`, jossa **N on positiivinen kokonaisluku ilman kiinteää ylärajaa**: esimerkiksi Chat 1, Chat 4, Chat 5, Chat 12 tai Chat 100. Tunnus säilyy saman keskustelun töissä käyttäjän ilmoittamaan vaihtoon saakka. Samanaikaisilla keskusteluilla tulee olla eri numerot.
+Aktiivisia projektikeskusteluja on enintään viisi: käyttäjän nimeämät Chat 1–5.
+Käytä nykyisiä aktiivisia keskusteluja. Älä hae, lue tai aktivoi 102 arkistoitua
+keskustelua. Keskustelun vaihtuminen ei siirrä PR:n tai haaran omistajuutta.
+Chat ei keksi numeroaan. Käytä jo annettua roolia; jos omistajaa ei voi
+selvittää nykyisestä toimeksiannosta ja GitHubista, selvitä se ennen kirjoitusta.
 
-Chatti ei keksi eikä vaihda numeroaan omatoimisesti. Jos tunnusta ei ole annettu tai se on epäselvä, voi tehdä vain lukevia tarkistuksia ja suunnitelmia; ennen uutta GitHub-kirjoitustyötä tunnus varmistetaan käyttäjältä.
+Chat 1–5 ja Codex 1–5 käyttävät samoja osaamisvastuita. Rooli, toteutusomistaja,
+kirjoittaja ja katselmoija ovat eri asioita; työn jako on yhteisessä mallissa.
+Toteutusomistaja on normaalisti myös kirjoittaja. Käyttämätön Chat-/Codex-pari
+ei ole ylimääräinen hyväksyntäporras. Katselmoijan on oltava pätevä ja
+riippumaton omasta toteutusosuudestaan.
 
-**GitHub-käyttäjä `ozirix-dev` on sama kaikissa chateissa.** `Chat N` on työnjako- ja jäljitettävyysmerkintä, ei GitHubin todentama käyttäjäidentiteetti tai oikeuslukko.
+Chat 1 säilyttää integraatio- ja julkaisuvastuun. Nimetty suorittaja voi hoitaa
+delegoidut vaiheet kirjattujen valtuuksien ja porttien mukaan. Pelkkä nimi tai
+roolinumeron vaihtaminen ei siirrä valtuutta eikä tee itsearviosta riippumatonta.
+GitHub-käyttäjä `ozirix-dev` on yhteinen: roolimerkintä ei todenna henkilöllisyyttä.
 
-## 2. Jokainen chatti tekee omat GitHub-merkintänsä
+## 2. Yksi kirjoittaja ja ajantasainen PR-kuvaus
 
-Kun chatti aloittaa oman GitHub-kirjoitustyönsä, se:
+1. Varmista tarkoitettu repo, nykyinen main, avoimet PR:t ja muuttuvien polkujen
+   omistajat ennen kirjoittamista. Tunnista päällekkäisyydet ja riippuvuudet.
+2. Käytä omaa haaraa. Tarkista sen etä-HEAD ja PR-vaihe ennen kirjoitusta.
+   Odottamaton muutos tai epäselvä omistajuus keskeyttää kyseisen haaran
+   kirjoitukset. Säilytä oma työ ja sovi yksi kirjoittaja; älä force-pushaa.
+3. Kirjaa todellinen omistaja, tarvittaessa erillinen kirjoittaja, haara,
+   rajaus ja näyttö samaan PR-kuvaukseen. Käytä [PR-pohjaa](../.github/pull_request_template.md)
+   tarpeen mukaan. API:n kautta luotaessa tekijä täyttää tiedot itse.
+4. Muut toimittavat katselmointinsa tai täsmärevisioon sidotun muutosehdotuksen
+   omistajalle. Oikeus lukea toisen työtä ei ole oikeus kirjoittaa siihen.
+5. Päivitä todellinen toimitusvaihe ja seuraava toimi. Alkuperäisten arvioiden
+   ja testien revisiot säilyvät niiden viitteissä; vanha PASS ei ole uuden
+   HEADin CI-tulos.
 
-1. Tarkistaa oikean repon, ajantasaisen `main`-SHA:n, avoimet PR:t ja niiden muuttamat tiedostot. Tunnistaa mahdolliset päällekkäisyydet ennen kirjoittamista.
-2. Luo **oman uuden haaran** nimellä `chat<N>/<lyhyt-tehtava>-<paiva>`, esimerkiksi `chat12/kielitestit-20261121`. Samaa haaraa ei luovuteta toiselle chatille ilman nimenomaista omistajuuden siirtoa. Vanhoja, jo toimivia haaroja ei tarvitse nimetä uudelleen.
-3. Merkitsee **uuden PR:n otsikkoon** tunnisteen `[Chat N]` ja **PR:n kuvaukseen** vähintään `Työn omistaja: Chat N`, tehtävän, rajatut tiedostot, oman haaran ja mahdolliset rinnakkaiset PR:t. Täytä myös `.github/pull_request_template.md` soveltuvin osin.
-4. Jos chatti jatkaa **ennen sääntöä avattua omaa PR:ää**, kirjoittaa ensiksi PR-kommentin `Työn omistaja: Chat N` ja muutosten rajauksen. Tämä ei ole lupa ottaa toisen omistamaa PR:ää.
-5. Päivittää omaan PR:ään todennetun HEAD-SHA:n, CI-tuloksen ja olennaiset esteet työn edetessä. CI-väite koskee vain tarkasti tarkistettua HEADia. Ei väitä Draftia julkaistuksi.
+Omistajan tai kirjoittajan siirrossa edellinen kirjoittaja lopettaa ensin.
+Kirjaa uusi vastuu ja sovittu rajaus, tarkista haara/HEAD, PR-tila ja tarvittava
+Repo Guard -varaus. Tavallinen tilannekommentti ei itsessään siirrä vastuuta.
+Yhteisiin tiedostoihin osuvat muutokset integroidaan yhden omistajan kautta.
 
-**Tärkeää:** GitHubin API:lla luotu PR ei välttämättä saa käyttöliittymän PR-pohjaa automaattisesti. Chatin on lisättävä tunnisteet **itse käyttämänsä työkalun PR-kuvaukseen** myös silloin, kun pohja ei lataudu.
+## 3. Uusien PR:ien merkinnät
 
-## 3. Yksi kirjoittaja per haara
+| Todellinen omistaja | Otsikon alku | Omistajarivi | Suositeltu uusi haara |
+| --- | --- | --- | --- |
+| Chat N, N = 1–5 | `[Chat N]` | `Työn omistaja: Chat N` | `chatN/<tehtava>-<paiva>` |
+| Nimetty Codex N, N = 1–5 | `[Codex N]` | `Työn omistaja: Codex N` | `codexN/<tehtava>-<paiva>` |
+| Nykyinen Kokki-Codex | `[Kokki-Codex]` | `Työn omistaja: Kokki-Codex` | `kokki-codex/<tehtava>-<paiva>` |
 
-- **Yksi nimetty omistaja kirjoittaa yhtä PR-haaraa.** Sama Chat N voi omistaa useita erillisiä PR:iä, mutta ei toisen chatin haaroja.
-- Tarkista ennen jokaista kirjoitusta haaran nykyinen HEAD. Jos HEAD muuttui odottamatta, toinen kirjoittaja toimii samassa haarassa tai tiedostovaraukset ovat ristiriidassa, **STOP** ja ilmoita käyttäjälle. Älä force-pushaa tai korjaa konfliktia hiljaisesti.
-- Samaa tiedostoa tai yhteistä build-/validointiskriptiä koskevat rinnakkaiset muutokset sovitetaan **yhden valitun omistajan** kautta. Muut antavat katselmoinnin tai erillisen, SHA-lukitun ehdotuksen.
-- Merkitse PR-kuvaukseen muiden PR:ien mahdolliset riippuvuudet; päällekkäinen kirjoittaminen ei muutu turvalliseksi vain siksi, että chatit ovat eri numeroilla.
-- Repo Guard, F25/GK/ravinto- ja käännöshyväksynnät, branch protection, CI, julkaisu- ja tietosuojaportit pysyvät voimassa. Tunniste ei myönnä Ready-, merge- tai tuotantojulkaisuoikeutta.
+Numero tai nimi tulee käyttäjän työnjaosta. Kokki-Codexin olemassa olevat työt
+ja tunnisteet säilyvät; niitä ei nimetä takautuvasti Codex N:ksi tai Chat N:ksi.
+Vanhoja haaroja ei nimetä automaattisesti uudelleen. Ennen omistajuussääntöä
+avatussa omassa PR:ssä omistaja täydentää rajauksen seuraavalla päivityksellään.
 
-## 4. Pieni kopioitava GitHub-ilmoitus
+Jos Chat 1 omistaa PR:n ja nimetty Codex suorittaa sille kirjoitusvaiheen,
+omistajarivi säilyy Chat 1:nä ja todellinen kirjoittaja merkitään erikseen.
+Jos myös omistajuus siirretään, merkintöjen ja nykyisen tarkistimen ehtojen on
+pysyttävä johdonmukaisina. Haaranimen ristiriitaa ei peitetä väärällä omistajalla.
 
-```markdown
-Työn omistaja: Chat 12
-Tehtävä: Rajattu monikielinen korjaus
-Kirjoitushaara: chat12/korjaus-20261121
-Muutettavat tiedostot: site/tests/oma-testi.test.ts
-Rinnakkaiset PR:t tarkistettu: kyllä; ei päällekkäisiä kirjoitusvarauksia
-Tila: Draft, julkaisematon
-Testattu HEAD / CI: odottaa
-```
+### Nykyisen metadata-tarkistimen rajat
 
-Kun työn omistaja vaihtuu, molemmat osapuolet pysäyttävät kirjoitukset ja uusi omistaja kirjaa luovutuksen PR-kommenttiin. GitHubin todellinen HEAD, CI ja PR-tila tarkistetaan uudelleen. Omistajuuden siirtoa ei päätellä pelkästä kommentista.
+`.github/scripts/check-chat-owner.mjs` ja sen `pull_request`-työnkulku tarkistavat
+Chat-merkintöjen johdonmukaisuutta. Tämä käyttöönotto ei muuta tarkistinta.
 
-## 5. Käyttöönotto
+- PR:stä #792 alkaen Chat-otsikon, omistajarivin ja mahdollisen `chatN/`-haaran
+  numeroiden pitää täsmätä. Usea omistajarivi tai ristiriitaiset Chat-numerot
+  epäonnistuvat. Aiemmat PR:t #1–#791 säilyvät teknisesti ennallaan.
+- Tarkistin sallii yhä kaikki positiiviset Chat-numerot historiallista
+  yhteensopivuutta varten. Se ei myönnä lupaa perustaa uusia aktiivisia
+  Chat 6–n -keskusteluja tämän käyttäjäpäätöksen vastaisesti.
+- Todellinen `Codex N` tai `Kokki-Codex` omilla merkinnöillään saa nykyisestä
+  tarkistimesta ei-estävän ”No Chat N marker” -varoituksen. Se ei ole
+  Codex-identiteetin varmennus. Chat ei saa jättää omia merkintöjään pois tämän
+  käsittelyn käyttämiseksi.
+- Tarkistin ei muuta PR:ää, käytä salaisuuksia tai myönnä kirjoitus-, Ready-,
+  merge- tai julkaisuoikeuksia. Repo Guard, SHA, CI, katselmointi sekä
+  sisältö-, tietosuoja- ja julkaisuportit säilyvät erillisinä vaatimuksina.
 
-Tämä ohje kannattaa säilyttää pysyvästi sekä tämän repon `AGENTS.md`-tiedostossa (linkki ja pakollinen tiivistelmä) että GitHubin PR-pohjassa. Uudet työt noudattavat ohjetta heti sen hyväksymisen jälkeen. Vanhoja PR-otsikoita tai haaroja ei ole tarpeen massamuuttaa; omistaja tunnistautuu GitHubissa seuraavalla omalla päivityskerralla.
+## 4. Viestintä ja työn jatkaminen
 
-**Rajaus:** tämä on yhteistyösääntö, ei GitHubin todentama käyttäjäidentiteetti. Alla kuvattu CI-auditointi tarkistaa merkintöjen keskinäistä johdonmukaisuutta eikä anna uusia kirjoitus-, merge- tai julkaisuoikeuksia.
+GitHubin PR-kuvaus tai olemassa oleva issue on ajantasainen työtilanne.
+ReportHub voi säilyttää sitä täydentävän kontekstin ja lähdeviitteet.
+Aktivoituva toimija lukee oman tehtävänsä, nykyisen revision ja päätökset
+GitHubista. PR:n päivitys ei automaattisesti käynnistä toista keskustelua.
 
-## 6. CI:n Chat N -merkintätarkistus
+Saatavilla olevaa, käyttäjän valtuuttamaa viestikanavaa voidaan käyttää
+ilmoittamiseen. Tarkista oikea projekti, rooli ja aktiivinen keskustelutunniste
+ennen lähetystä sekä viestin näkyminen sen jälkeen. Epäselvän vastauksen
+jälkeen etsi sama viesti ennen uutta lähetystä. Merkitse toimittamatta tai
+todentamatta jäänyt lähetys sellaiseksi. Vastaanottokuittaus ei itsessään ole
+sisältökatselmointi tai uusi pakollinen hyväksyntäporras.
 
-Erillinen `.github/workflows/chat-owner-metadata.yml` käynnistyy PR:n avaamisesta, päivittämisestä ja uudelleenavaamisesta. Sen testattu Node-ohjelma on `.github/scripts/check-chat-owner.mjs`; se lukee GitHubin `pull_request`-tapahtuman **vain paikallisesta tapahtuma-JSON:sta**, ei GitHubiin tehtävillä muutospyynnöillä.
+Viesti kertoo tehtävän, alkuperäisen PR-/näyttölinkin ja odotetun toimen.
+Älä kopioi samaa raporttia erillisiksi luovutus- ja paluukuittausketjuiksi.
+Kun alkuperä tai vastaanotto todella tarvitsee todentamista, säilytä sen
+viite; toisen raportoimaa näyttöä ei nimetä omaksi varmennukseksi.
 
-- Uusi PR (numero yli **791**), jonka otsikossa tai kuvauksessa on `Chat N` tai jonka haara alkaa `chatN/`, saa tarkistuksen: otsikon `[Chat N]`, kuvauksen `Työn omistaja: Chat N` ja mahdollisen `chatN/`-haaratunnuksen on oltava samat positiiviset kokonaisluvut.
-- Väärät tai ristiriitaiset Chat-numerot merkitsevät tämän **erillisen CI-tarkistuksen epäonnistuneeksi**. Puuttuva Chat-merkintä uudessa PR:ssä antaa **varoituksen**, ei automaattista estoa: esimerkiksi ihmisen tai Codexin työtä ei voi päätellä pelkästä PR:n otsikosta. Chatti ei saa käyttää tätä poikkeusta ohittaakseen itseilmoitusvelvollisuuttaan.
-- Ennen omistajuussäännön yhdistämistä avatut PR:t **#1–#791 jätetään takautuvasti rauhaan**; niiden omistaja ilmoittautuu seuraavalla omalla päivityksellä tämän ohjeen mukaisesti. Vanhoja haaroja ei nimetä automaattisesti uudelleen.
-- Jos uusi chatti jatkaa aiemmin nimettyä haaraa, numeroiden on täsmättävä aina, kun haarassa on `chatN/`-etuliite. Vanhoilla `recipe/`- tai muilla haaroilla johdonmukainen otsikko ja kuvaus kelpaavat; haaran nimestä annetaan vain suositus.
-- Auditointi käyttää `pull_request`-tapahtumaa ja read-only-oikeuksia, ei salaisuuksia tai `pull_request_target`-kirjoitusoikeuksia. Se ei ole identiteetti- tai Repo Guard -turvaportti, eikä sen läpäisy todista käyttäjän suostumusta tai branch-omistajuutta. Tämän lisätarkistuksen tilaa ei merkitä pakolliseksi `Recipe site / build` -portiksi tässä työssä.
-- Auditointi kirjoittaa vain staattiset virhe-/varoitusviestit ja PR-numeron: se ei tulosta PR:n vapaata tekstiä tai arkaluonteisia tietoja. Automaattiset korjaukset, kommentit, haarojen muuttaminen ja PR:n yhdistäminen eivät kuulu tarkistukseen.
-
-Testaa itsenäisesti Node 22:lla: `node --test .github/scripts/check-chat-owner.test.mjs`. PR:n täsmä-HEAD:n tuloksen varmistaminen on edelleen omistavan chatin vastuulla.
-
-## 7. Kokki-Codex – nimetty tekninen työntekijä (22.11.2026)
-
-Käyttäjän antama pysyvä työnjako- ja GitHub-merkintä on **Kokki-Codex**.
-Se on oma Codex-työntekijän roolinsa, **ei** uusi `Chat N` -numero,
-GitHub-tunnus eikä erillinen oikeuksien myöntäminen. Aiemman Codex-työn
-omistajuutta tai PR-haaroja ei vaihdeta takautuvasti.
-
-Uusissa Kokki-Codexin **nimenomaisesti valtuutetuissa** kirjoitustöissä:
-
-- PR-otsikko: `[Kokki-Codex] <tehtävä>`.
-- PR-kuvaus: `Työn omistaja: Kokki-Codex`, tehtävä, rajatut tiedostot,
-  kirjoitushaara, riippuvuudet, HEAD/base-SHA, CI-tulokset ja HOLD-ehdot.
-- Uusi kirjoitushaara mahdollisuuksien mukaan
-  `kokki-codex/<tehtava>-<paiva>`. Vanhoja haaroja ei nimetä uudelleen.
-- **Chat-1 (Pääkokki) vastaa yksin Ready-siirroista, mergeistä ja
-  integraation jälkeisistä main-CI-tarkistuksista.** Kokki-Codex
-  luovuttaa oman rajatun Draft-PR:nsä Chat-1:lle, ellei käyttäjä erikseen
-  muuta työnjakoa.
-- Chat-2–6 säilyttävät nykyiset omat PR:nsä ja muutostensa kirjoitusomistajuuden.
-  Jos tiedostovaraukset osuvat päällekkäin, työ sovitetaan omistajan kanssa
-  **ennen** kirjoittamista. Pelkkä GitHub-kommentti tai tämän ohjeen lukeminen
-  ei siirrä omistajuutta.
-- Codexin nyt käynnissä oleva **Reseptit + ReportHub -perehtymisauditointi
-  on vain luku -työ**: uusi nimi ei käynnistä toteutusta eikä muuta auditoinnin
-  käyttöoikeuksia tai rajoituksia.
-
-Nykyiset Repo Guardin paikallinen suostumus, tarkka HEAD/base-SHA, CI,
-review-, ruoka-/ravinto-/GK-, F25-, karanteeni- ja julkaisuportit säilyvät
-sellaisinaan. `Chat owner metadata`-tarkistus koskee edelleen `Chat N`
--merkintöjen johdonmukaisuutta; `Kokki-Codex` ei saa tekeytyä Chat N:ksi
-tarkistuksen läpäisemiseksi.
-
-**Tiedoksi Chat-2–6:** jokainen voi jatkaa omaa työtään ennallaan.
-Kokki-Codexin uusi tunniste koskee tulevia Codexille erikseen osoitettuja
-tehtäviä. Yhteiset ohjeet luetaan GitHubista; erillisiä chat-keskusteluja
-ei voi automaattisesti synkronoida pelkällä GitHub-päivityksellä.
-
-## 8. Codex- ja ChatGPT-keskustelujen viestintä
-
-GitHub on Reseptit-projektin työjonon ja päätösten totuuden lähde. Chat 1–n:n työjono on saatavilla myös [ReportHubissa](https://github.com/ozirix-dev/ReportHub). Kun viesti muuttaa PR:n tai työjonon tilaa, kirjaa päätös ja kuittaus sovittuun GitHub-PR:ään tai issueen. Käytä keskusteluviestissä linkkiä GitHub-merkintään.
-
-- **Codex N ↔ Chat N.** Käytä käyttäjän nimeämää Codex N:n ja Chat N:n
-  paria riippumatta numerosta. Osoita vastaus alkuperäiselle lähettäjälle.
-  Jos kuittausta ei voi välittää tai varmentaa, merkitse se odottavaksi.
-- **Kokki-Codex ↔ Chat 1–n.** Lähetä työkohtainen viesti sille Chat N:lle,
-  jonka vastuulle asia kuuluu. Chat 1 (Pääkokki) vastaanottaa Kokki-Codexin
-  Draft-PR-luovutukset ja vastaa yksin Ready-siirroista, mergeistä ja main-CI:stä.
-- **Kohteen tarkistus.** ChatGPT-kohde tarkistetaan kirjautuneessa Bravessa
-  projektin, roolin ja aktiivisen keskustelutunnisteen perusteella.
-  Codex-kohteesta tarkistetaan Reseptit-projekti ja chatin tunniste.
-  Jos keskustelu on vaihtunut, varmista ajantasainen tunniste ennen lähettämistä.
-  Käytä ChatGPT-kohteeseen Playwright-skillin viestintäohjetta ja Codex-kohteeseen
-  käytettävissä olevaa Codex-chatin viestityökalua.
-- **Lähetys ja kuittaus.** Lähetä käyttäjän valtuuttama viesti oikeaan
-  keskusteluun. Tarkista lähetyksen jälkeen, että viesti näkyy siellä.
-  Jos tulos jää epäselväksi, etsi sama viesti ennen uutta yritystä.
-  Kuittaus saadaan, kun vastaanottaja vahvistaa viestin vastaanoton.
-  Tee GitHub-toimet projektin omistajuus-, Repo Guard- ja hyväksyntäohjeiden mukaan.
-- **Kuittauksen paluureitti.** Jos Chat N vahvistaa vastaanoton Bravessa ja
-  suora lähetys Codex N:ään ei onnistu, välitä Chat N:n kuittaus käyttäjän
-  valtuuttamana sanatarkasti saman numeron Codex N:lle. Varmista Reseptit-projekti,
-  Codex-rooli ja keskustelutunniste. Kerro, mistä chatista kuittaus tuli, ja
-  pyydä Codex N:ää vahvistamaan vastaanotto samalla viestitunnisteella.
-  Tarkista Codex N:n vastaus ja merkitse paluu vahvistetuksi vasta, kun
-  tunniste täsmää. Kerro tarvittaessa, että paluu kulki välityksen kautta.
-
-### Kopioitava viestipohja
-
-```text
-Projekti: Reseptit / ozirix-dev/Reseptit
-Lähettäjä: <Kokki-Codex / Codex N / Chat N>
-Vastaanottaja: <Kokki-Codex / Codex N / Chat N>
-Asia: <tilannepäivitys, kysymys, luovutus tai kuittaus>
-Viestitunniste: <yksilöllinen tunniste>
-Tehtävä ja tulos: <lyhyt tilannekuva>
-PR tai issue: <linkki tai ei sovellu>
-Haara ja rajatut tiedostot: <haara ja tiedostot tai ei sovellu>
-HEAD/base-SHA: <täydet SHA:t tai ei sovellu>
-Testit ja CI: <tulokset ja testattu SHA; merkitse keskeneräiset>
-Esteet, HOLD-ehdot ja riippuvuudet: <olennaiset tiedot>
-Vastaanottajalta odotetaan: <täsmätoimi, vastaus, kuittaus tai tiedoksi>
-```
-
-Esimerkiksi Codex 12 lähettää Chat 12:lle työkohtaiseen kysymykseen
-liittyvän viestin, ja Chat 12 osoittaa vastauksen Codex 12:lle.
-Kokki-Codex osoittaa Draft-PR:n luovutuksen Chat 1:lle.
+`#CODEX`-alkuinen viesti on asiayhteydestään tulkittavaa työliikennettä.
+Se ei ole automaattinen käsky käynnistää työtä tai laatia uutta toimeksiantoa.
+Keskeneräiseksi ilmoitettua työtä käsitellään keskeneräisenä.

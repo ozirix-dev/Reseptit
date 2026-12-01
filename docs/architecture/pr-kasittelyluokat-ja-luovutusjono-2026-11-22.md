@@ -1,6 +1,12 @@
 # PR-käsittelyluokat ja kevyt luovutusjono – RFC (Chat-6, 22.11.2026)
 
-**Tila:** suunnitelma / ei käyttöönottoa. **Työn omistaja:** Chat 6. **Integraatio-omistaja:** Chat 1.
+**Tila:** historiallinen ehdotus, ei aktiivinen rinnakkainen toimintaohje.
+**Alkuperäinen työn omistaja:** Chat 6. **Integraatio-omistaja:** Chat 1.
+
+A/B/C-luokittelun ja toimitusketjun jatkokehitys on koottu
+[yhteiseen Chat/Codex 1–5 -malliin](recipavo-feature-delivery-model-v2.md).
+Sen voimaantuloehto on kirjattu mallin alkuun. Alla säilyy alkuperäinen
+ehdotus taustaksi; se ei käynnistä erillistä 10 PR:n pilottia tai automaatiota.
 
 ## Ongelma ja tavoite
 
