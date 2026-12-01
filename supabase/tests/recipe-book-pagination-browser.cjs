@@ -125,7 +125,7 @@ async function login(page,modal) {
     assert.deepEqual(new Set([...page0.items,...page1.items].map(p=>p.id)),new Set(proposals));
     report.proposals="PASS";
     report.editorial="BLOCKED_EDITOR_FIXTURE_REQUIRED";
-  }catch(e){report.error=String(e.message||e);report.recipes=report.recipes==="PASS"?"PASS":"FAIL";}
+  }catch(e){report.error=String(e.message||e);if(report.recipes!=="PASS")report.recipes="FAIL";else if(report.proposals!=="PASS")report.proposals="FAIL";}
   finally {
     if(token){
       const failures=[];
@@ -142,6 +142,6 @@ async function login(page,modal) {
     const file=path.resolve("qa-results","pagination-"+report.finishedAt.replace(/[:.]/g,"-")+".json");
     fs.writeFileSync(file,JSON.stringify(report,null,2)+"\n");
     console.log(JSON.stringify({...report,report:file},null,2));
-    if(report.recipes!=="PASS"||report.cleanup!=="PASS")process.exitCode=1;
+    if(report.recipes!=="PASS"||report.proposals!=="PASS"||report.cleanup!=="PASS")process.exitCode=1;
   }
 })();
