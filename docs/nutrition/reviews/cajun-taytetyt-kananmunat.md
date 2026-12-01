@@ -1,6 +1,6 @@
-# Cajun-täytetyt kananmunat — ravinto- ja GK-pidätyksen valmistelu
+# Cajun-täytetyt kananmunat — ravinto- ja GK-pidätyksen katselmointi
 
-Päiväys: 1.12.2026. Laatija: Chat 1. **Tila: Chat 3:n riippumaton päätös puuttuu.** Tämä muistio ei ole tehty ravintolaskelma eikä Chat 3:n hyväksyntä.
+Päiväys: 1.12.2026. Muistion laatija ja päätöksen kirjaaja: Chat 1. **Tila: varsinainen Chat 3 hyväksyi pidätyksen ja esitystavan omassa rajauksessaan.** Tämä muistio ei ole ravintolaskelma eikä koko reseptin julkaisuhyväksyntä. Päätöksen lähde on [Chat 3:n GitHub-katselmointi](https://github.com/ozirix-dev/Reseptit/pull/1088#pullrequestreview-6130911465).
 
 ## Versio ja annos
 
@@ -27,8 +27,14 @@ Nykyinen [ravinto-ohje](../../../README.md) ja [julkaistun alkuruokaerän pidät
 
 Tälle reseptille ei luoda keksittyä calculation-JSONia, massoja, Fineli-vastineita tai GI-arvoja. Nykyisen GK-putken yleinen uuden FI-reseptin käsittely säilyttää ratkaisemattomat lähtötiedot tyhjinä. Erityisiä GK-poikkeusrekistereitä tai laskentaportteja ei muuteta.
 
-## Chat 3:lta tarvittava päätös
+## Chat 3:n todellinen päätös
 
-Arvioi tarkistettavan version ainesmäärät ja annosjako, yllä mainitut laskennan puutteet, FI-sovituksen merkitys sekä numeroarvojen ja GK:n pidättäminen. Päätöksessä tarvitaan todellinen tarkastaja, päivämäärä, tarkistettu HEAD tai sisältötiiviste, kattavuus ja löydökset. Erillinen ratkaisu tarvitaan sille, hyväksytäänkö yllä kuvattu valinnaisten makrokenttien esitystapa.
+Katselmoija: **Chat 3**, 1.12.2026. [Päätösviite](https://github.com/ozirix-dev/Reseptit/pull/1088#pullrequestreview-6130911465). Tarkistettu HEAD `906cd26feb84c9fb18474d5231613a0a9e8eca01`, FI Git-blob `d0cc2c55fabd3127d116541dfb9f7c4e7546d443` ja yllä yksilöity Draft SHA-256. Chat 3 luki FI-reseptin, tämän pidätysperustelun, julkaisutietueen ja PR-diffin.
 
-Chat 3:n päätösviite: **puuttuu**. Ravintopidätyksen julkaisuhyväksyntä: **odottaa päätöstä**. Uusia käännöksiä ei ole mukana; EN/SV/TH ovat puuttuvia. Recipavon kokkikoetta, punnitusta tai laboratorioanalyysiä ei väitetä tehdyksi.
+- Annosjako ja 40 minuutin lähdearvion rajaus: **PASS**.
+- Ravintolukujen pidätys sekä neljän valinnaisen `null`-makrokentän poisjättö: **PASS**. Puuttuva ei saa julkaisuketjussa muuttua nollaksi.
+- Numeerinen GK: **unavailable**, hyväksytty pidätys; ei numeerista GK:ta tai ravitsemus-/ruokavalioluokitusta ilman näyttöä.
+- FI-merkitys: kananmunapohja sekä katkarapu- ja savustettu naudanmakkarapäällys. Naudaton korvaus on erillinen muunnelma.
+- Ei estäviä löydöksiä Chat 3:n rajauksessa. EN/SV/TH puuttuvat, eikä niille annettu semanttista PASSia.
+
+Chat 3 ei hyväksynyt Chat 2:n puolesta turvallisuutta, kylmäsäilytystä, allergeeneja, lähteen täydellistä vastaavuutta tai kuvaa. [Chat 2:n HOLD](https://github.com/ozirix-dev/Reseptit/pull/1088#issuecomment-7310675952) ja kokonaisjulkaisun muut portit säilyvät. Tämän dokumentaatiopäivityksen yhteydessä FI-tavut, annosjako ja ravintoarvojen esitystapa eivät muutu; olennaiset myöhemmät FI-muutokset vaativat deltan tarkastuksen. Recipavon kokkikoetta, punnitusta tai laboratorioanalyysiä ei väitetä tehdyksi.

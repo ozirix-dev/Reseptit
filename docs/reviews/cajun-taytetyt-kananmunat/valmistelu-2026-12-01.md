@@ -2,7 +2,7 @@
 
 Päiväys: 1.12.2026. Omistaja: Chat 1. [Draft-PR #1088](https://github.com/ozirix-dev/Reseptit/pull/1088).
 
-**Tila: valmistelu valmis riippumattomalle katselmoinnille; ei julkaisuhyväksyntää.** Chat 2:n ja Chat 3:n todellisia päätöksiä ei ollut PR:ssä tämän muistion laadintahetkellä. Sisäiset apuagentit tekivät lähdevarmennusta Chat 1:n tueksi; ne eivät ole käyttäjän nimeämät Chat 2 tai Chat 3.
+**Tila: Chat 2 HOLD; Chat 3 PASS omassa rajauksessaan, ravinto/GK pidätetään. Ei koko reseptin julkaisuhyväksyntää.** Todelliset päätökset on luettu PR:stä ja sidottu jäljempänä samaan FI-sisältöön. Tämä päivitys lisää vertailunäytön ja päätösviitteet; reseptin, kuvan tai annosjaon tavut eivät muutu. Sisäiset apuagentit tukevat Chat 1:tä, eivät korvaa käyttäjän nimeämiä katselmoijia.
 
 ## Tarkistettava versio
 
@@ -20,6 +20,37 @@ Kaikki 20 ainesriviä ja määrät vastaavat lähdettä. Kuusi munaa tuottaa 12 
 
 Lähteen 40 minuuttia on aika-arvio sulatetuilla raaka-aineilla. Recipavon omaa ruoanvalmistus-, punnitus- tai makukoetta ei ole tehty eikä väitetä tehdyksi. Nykyinen `taytetyt-kananmunat-yrteilla` on eri resepti ilman katkarapu-, makkara- ja valkosipulivoipäällystä.
 
+### Rinnakkaisvertailu Chat 2:n avoimeen lähdekohtaan
+
+Chat 1 luki 1.12.2026 uudelleen alkuperäisen URL:n hakupalvelun palauttaman tekstin, mukaan lukien Ingredients- ja Method-osiot. Suora sivunavaus ei edelleenkään onnistunut. Alla on tarkistettu määrien ja menetelmän vastaavuus; verkkohakutulos ei ole todiste Recipavon kokeesta eikä lähteen erillisestä dokumentoidusta testausprosessista. Lähteen tekijänimi on Kelly. Varsinainen Chat 2 arvioi tämän näytön riittävyyden itsenäisesti.
+
+| Aines | Lähdemäärä | FI-määrä |
+| --- | --- | --- |
+| Iso kananmuna | 6 | 6 kpl |
+| Majoneesi | ¼ cup | 60 ml |
+| Dijon-sinappi | 1 tsp | 1 tl |
+| Sitruunamehu, täyte | 1 tsp | 1 tl |
+| Cajun, täyte | ½ tsp | 0,5 tl |
+| Valkosipulijauhe | ¼ tsp | 0,25 tl |
+| Savupaprika, täyte | ¼ tsp | 0,25 tl |
+| Mustapippuri | ¼ tsp | 0,25 tl |
+| Iso raaka katkarapu | 12 | 12 kpl |
+| Kypsä savustettu naudanmakkara | 4 oz | 113 g |
+| Suolaton voi | 4 tbsp | 57 g |
+| Valkosipulinkynsi | 4 | 4 kpl |
+| Cajun, päällys | 1 tsp | 1 tl |
+| Old Bay | ½ tsp | 0,5 tl |
+| Savupaprika, päällys | ½ tsp | 0,5 tl |
+| Sipulijauhe | ¼ tsp | 0,25 tl |
+| Chilihiutaleet | ¼ tsp | 0,25 tl |
+| Sitruunamehu, päällys | 1 tbsp | 1 rkl |
+| Persilja | 2 tbsp | 2 rkl |
+| Sitruuna | 1 | 1 kpl |
+
+Lähteen 12 cocktailtikkua ovat tarjoiluvälineitä; ne esiintyvät FI-menetelmässä. Muunnokset ovat toimituksellisia keittiöpyöristyksiä. Raakojen rapujen kuorinta ja pyrstöttömyys täsmentävät syötävää suupalaa, eivät ilmoita uutta punnittua saantoa.
+
+Menetelmäkohdistus: FI 1–2 ↔ lähde 1–3; FI 3 ↔ 4–5; FI 4 ↔ 6 ja raaka-aineiden esivalmistelu; FI 5 ↔ 7; FI 6 ↔ 8; FI 7 ↔ 9–10; FI 8 ↔ 10–12. Keitto-, jäähdytys- ja pannuaika-arviot sekä voin jako säilyvät. Välitön tarjoilu kuuluu lähteeseen. Alempana erotellaan lisätyt turvallisuusohjeet. Lähteen yleistä kolmen päivän säilytyslupausta tai kalorilukua ei ole siirretty FI-ohjeeseen.
+
 ## Toimitukselliset täsmennykset ja niiden lähteet
 
 Nämä muutokset eivät olleet kaikki alkuperäisen reseptin ohjeita. Ne on erotettava lähteen valmistusnäytöstä, ja Chat 2 arvioi niiden riittävyyden itsenäisesti.
@@ -34,7 +65,15 @@ Nämä muutokset eivät olleet kaikki alkuperäisen reseptin ohjeita. Ne on erot
 | Enintään 2 h kylmästä; yli +32 °C:ssa 1 h | FDA:n tarjoiluohje; resepti suosittelee välitöntä tarjoilua. |
 | Tarjoilussa lämmenneet tähteet hävitetään | [Ruokaviraston kotikeittiöohje](https://www.ruokavirasto.fi/elintarvikkeet/ohjeita-kuluttajille/kasittely-ja-sailyttaminen/lampotila/tietoa-elintarvikkeiden-sailytysajoista/) erottaa nämä koko ajan kylmänä säilyneestä ruoasta. |
 
-Viranomais- ja valmistajasivut luettiin 1.12.2026. Lähdevarmennus ei yksin ole Chat 2:n riippumaton päätös.
+Viranomais- ja valmistajasivut avattiin ja yllä olevat väitteet tarkistettiin uudelleen 1.12.2026. Täsmälliset tarkistuskohdat:
+
+- FDA: **Prepare Safely / Thawing**, **Cooking**, **Serving** sekä käsien ja välineiden puhdistusohje. 145 °F on noin 62,8 °C; FI:n vähintään 63 °C täyttää tämän rajan. Lähde nimeää katkarapujen kiinteän, helmiäismäisen ja läpikuultamattoman lihan kypsyyden merkiksi. Yli 90 °F:n tarjoiluraja on noin 32,2 °C; FI:n yli +32 °C on varovainen pyöristys.
+- Ruokavirasto: jäähdyttämissivun aloitus ja matalia astioita / kylmää vesihaudetta käsittelevät kohdat; säilytyslämpötilasivun **ravintolaesimerkit**, rivi sulatetuista katkaravuista ja keitetyistä jäähdytetyistä ravuista; kotikeittiösivun **Tarjoile kuuma kuumana, kylmä kylmänä**, erityisesti tarjoilussa lämmenneiden tähteiden hävittäminen.
+- McCormick: **Ingredients**, jossa sellerisuola sisältää sellerinsiementä. Tämä tukee sellerin nimeämistä, ei väitettä käytetyn tuotepakkauksen kaikkien muiden allergeenien puuttumisesta.
+
+Chat 2:n mittausepävarmuutta koskeva huomio säilyy katselmoitavana: pieni rapu vaatii soveltuvan lämpömittarin ja oikean mittauskohdan. Nykyinen FI 6 ei perusta kypsyyttä pelkkään pannuaikaan; siinä edellytetään kauttaaltaan kypsää, kiinteää ja läpikuultamatonta lihaa sekä mittausta paksuimmasta kohdasta. Chat 1 ei päättele kuvasta tai aikamäärästä turvallista kypsyyttä. Mahdollinen mittausohjeen lisäys käsitellään erillisenä turvallisuusdeltana, jos Chat 2 toteaa sen tarpeelliseksi.
+
+**Chat 1:n lähdevarmennus ja tämä rinnakkaisvertailu eivät itsessään muuta Chat 2:n HOLDia hyväksynnäksi.**
 
 ## Kuva: Chat 1:n tekninen ja visuaalinen hyväksyntä
 
@@ -55,11 +94,13 @@ Katsoin sekä generoidun kuvan että muunnetun WebP:n. Kuvassa on 12 erillistä 
 
 Generointikehote: “Original photorealistic-natural food illustration, wide 16:9 landscape at least 1600 px. Exactly twelve separate deviled egg halves in three rows of four on an oval ceramic platter. Each has yellow yolk filling, one browned smoked beef sausage round, one fully cooked peeled tail-free shrimp and one wooden cocktail stick. Garlic butter, Cajun spice, sparse chopped parsley, small chili flakes and browned lemon slices. Natural window light, neutral linen and stone. All portions fully visible. No extra ingredients, bread, salad, cheese, corn, potatoes, shells, tails, raw shrimp, people, text, logos or watermark. AI illustration, not evidence of physical cooking.”
 
-## Jäljellä olevat todelliset päätökset
+## Todelliset päätökset ja jäljellä oleva HOLD
 
-1. **Chat 2:** riippumaton FI-lähde-, ruokaturvallisuus-, allergeeni- ja laatupäätös yllä yksilöidylle versiolle; löydökset ja mahdolliset korjaukset samaan PR:ään.
-2. **Chat 3:** [ravinto-/GK-pidätyksen valmistelu](../../nutrition/reviews/cajun-taytetyt-kananmunat.md), annos- ja merkitysvastaavuus. Erityisesti neljän valinnaisen `null`-makrokentän poistaminen tarkoittaa edelleen puuttuvaa tietoa, ei nollaa.
-3. **Chat 1:** käsittelee päätökset, sitoo lopullisen julkaistavan tiedoston hyväksyntätietueeseen ja tarkistaa uuden HEADin sekä nykyisen mainin portit. Käyttäjä pyysi tämän reseptin erillistä vaiheittaista julkaisua; muita keskeneräisiä reseptejä ei liitetä erään.
-4. Hyväksytty merge, saman main-commitin CI ja suojatun `recipavo-production`-ympäristön täsmällisen revision tuotantopäätös sekä julkisen sivun varmennus ovat erillisiä vaiheita.
+Molemmat katselmoijat yksilöivät HEADin `906cd26feb84c9fb18474d5231613a0a9e8eca01` sekä tämän muistion alussa olevan FI-tiivisteen / Git-blobin. Päätösviitteiden ja lähdemuistion päivitys ei muuta näitä FI-tavuja.
+
+1. **Chat 2:** [1.12.2026 kirjattu riippumaton rajattu QA-katselmointi](https://github.com/ozirix-dev/Reseptit/pull/1088#issuecomment-7310675952) on **HOLD**. Avoinna ovat alkuperäistekstin rinnakkaisvertailun ja turvallisuuslisäysten loppuvarmennuksen itsenäinen päätös. Yllä oleva lisänäyttö on toimitettu tätä rajattua jatkokatselmointia varten. Allergeeni- ja menetelmähavaintoja ei muuteta lopullisiksi PASS-merkinnöiksi Chat 2:n puolesta.
+2. **Chat 3:** [1.12.2026 kirjattu ravinto/GK- ja annoskatselmointi](https://github.com/ozirix-dev/Reseptit/pull/1088#pullrequestreview-6130911465) on **PASS omassa rajauksessaan**: annosjako, numeroarvojen pidätys, valinnaisten makrokenttien poisjättö sekä GK:n `unavailable` hyväksyttiin. [Ravintomuistio](../../nutrition/reviews/cajun-taytetyt-kananmunat.md) ja julkaisutietue on päivitetty tähän todelliseen päätökseen. Uutta samaa ravintokatselmointia ei pyydetä muuttumattomalle FI-sisällölle.
+3. **Chat 1:** odottaa Chat 2:n päätöstä avoimesta näytöstä, sitoo mahdollisen hyväksynnän lopulliseen julkaistavaan tiedostoon ja tarkistaa lopullisen HEADin sekä nykyisen mainin portit. Kokonaistietueen `reviewed_by: UNREVIEWED` tarkoittaa puuttuvaa kokonaisjulkaisuhyväksyntää; saadut osapäätökset ovat tietueen `supplementary_evidence`-osassa.
+4. Hyväksytty merge, saman main-commitin CI ja suojatun `recipavo-production`-ympäristön täsmällisen revision tuotantopäätös sekä julkisen sivun varmennus ovat erillisiä vaiheita. Facebook-lohen erillinen valmistelu ei kuulu tämän PR:n reseptimuutoksiin.
 
 Käyttäjän 1.12.2026 antaman määräyksen mukaan rikkinäinen Repo Guard on pois tästä työnkulusta korjaukseen asti. GitHubin haarasuojauksia tai tuotannon Environment-porttia ei muuteta. Keskustelujen selaimella lukeminen estyi hostin käyttöoikeusrajassa; Chat 2:n ja Chat 3:n päätöksiä ei korvata oletuksilla.

@@ -24,23 +24,23 @@
     },
     "method": {
       "status": "pending",
-      "notes": "Lähteen työjärjestys vastaa sovitusta, mutta varsinaisen Chat 2:n riippumaton menetelmä- ja laatupäätös tälle täsmennetylle versiolle puuttuu."
+      "notes": "Chat 2 kirjasi 1.12.2026 rajatun HOLD-päätöksen. Chat 1 täydensi 20 ainesrivin rinnakkaisvertailun ja menetelmäkohdistuksen; Chat 2:n lopullinen riippumaton lähde- ja menetelmäpäätös odottaa."
     },
     "food_safety": {
       "status": "pending",
-      "notes": "FDA:n, Ruokaviraston ja Old Bayn valmistajan lähteet on varmennettu ja ohjetta täsmennetty. Tämä ei korvaa käyttäjän nimeämän Chat 2:n päätöstä."
+      "notes": "Chat 2:n HOLD säilyy turvallisuuslisäysten lopulliseen riippumattomaan arvioon asti. Chat 1 varmisti FDA:n, Ruokaviraston ja valmistajan lähdekohdat uudelleen ja kirjasi ne valmistelumuistioon; tämä ei ole Chat 2:n hyväksyntä."
     },
     "servings_and_time": {
       "status": "pass",
-      "notes": "Chat 1 varmisti saannon: 6 munaa, 12 puolikasta, yksi rapu ja makkarakiekko per annos. Lähteen 40 minuutin arvio koskee sulatettuja raaka-aineita, eikä se ole Recipavon mittaus."
+      "notes": "Chat 1 varmisti ja Chat 3 hyväksyi saannon: 6 munaa, 12 puolikasta, yksi rapu ja makkarakiekko per annos. Lähteen 40 minuutin arvio koskee valmiiksi sulatettuja raaka-aineita eikä ole Recipavon mittaus."
     },
     "nutrition": {
-      "status": "pending",
-      "notes": "Numeerisia arvoja ei ehdoteta. Ainesmassat, tuotekoostumukset ja tarjoiltu rasvaosuus ovat osin varmentamatta; todellisen Chat 3:n pidätys- ja esitystapapäätös puuttuu."
+      "status": "pass",
+      "notes": "Chat 3 hyväksyi 1.12.2026 tälle FI-sisällölle numeroarvojen pidätyksen ja neljän valinnaisen makrokentän poisjätön. Massat, tuotekoostumukset ja syöty rasvaosuus eivät riitä toistettavaan laskelmaan; puuttuva ei tarkoita nollaa."
     },
     "glycemic": {
-      "status": "pending",
-      "notes": "Hyväksyttyä reseptikohtaista hiilihydraatti- ja GI/GK-evidenssiä ei ole. Numeerinen GK pidätetään, ja Chat 3:n päätös unavailable-tilan hyväksymisestä odottaa."
+      "status": "unavailable",
+      "notes": "Chat 3 hyväksyi 1.12.2026 GK:n unavailable-tilan tälle FI-sisällölle. Hyväksytty reseptikohtainen imeytyvän hiilihydraatin ja GI/GK:n evidenssi puuttuu; numeroa tai matalan GK:n luokkaa ei julkaista."
     }
   },
   "supplementary_evidence": {
@@ -53,7 +53,24 @@
     "physical_cook_test": false,
     "translation_status": "FI-luonnos; EN/SV/TH puuttuvat. Ei käännösjulkaisua tässä PR:ssä.",
     "publication_candidate_sha256_if_only_status_changes": "92150dc5612407bd8e0472bcdb6082996c64eb3d13ac9dd2dc76487b4cfa41cc",
-    "chat_2_decision": null,
-    "chat_3_decision": null
+    "chat_2_decision": {
+      "url": "https://github.com/ozirix-dev/Reseptit/pull/1088#issuecomment-7310675952",
+      "reviewer": "Chat 2",
+      "reviewed_at": "2026-12-01",
+      "reviewed_head_sha": "906cd26feb84c9fb18474d5231613a0a9e8eca01",
+      "decision": "hold",
+      "scope": "Rajattu FI-lähde-, ruokaturvallisuus-, allergeeni- ja laatukatselmointi. Lähdevertailun ja turvallisuuslisäysten lopullinen riippumaton arvio odottaa."
+    },
+    "chat_3_decision": {
+      "url": "https://github.com/ozirix-dev/Reseptit/pull/1088#pullrequestreview-6130911465",
+      "reviewer": "Chat 3",
+      "reviewed_at": "2026-12-01",
+      "reviewed_head_sha": "906cd26feb84c9fb18474d5231613a0a9e8eca01",
+      "decision": "pass",
+      "scope": "Annosjako, FI-merkitys sekä ravintolukujen ja GK:n pidätys/esitystapa. Ei koko reseptin julkaisu- tai ruokaturvallisuushyväksyntää."
+    },
+    "reviewed_fi_git_blob_sha": "d0cc2c55fabd3127d116541dfb9f7c4e7546d443",
+    "reviewed_fi_sha256": "312c5ac8fed95a8082d32f0de14144af77cd29f0e4eade6e1da6e4ea111206b3",
+    "publication_hold": "Chat 2:n lähde- ja turvallisuusevidenssin jatkopäätös sekä kokonaisjulkaisuhyväksyntä puuttuvat. Dokumentaatiopäivitys ei muuta tarkistettuja FI-tavuja."
   }
 }
