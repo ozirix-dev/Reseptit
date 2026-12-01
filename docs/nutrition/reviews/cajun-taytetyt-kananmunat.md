@@ -5,8 +5,10 @@ Päiväys: 1.12.2026. Muistion laatija ja päätöksen kirjaaja: Chat 1. **Tila:
 ## Versio ja annos
 
 FI-lähde: `reseptit/alkuruoat/cajun-taytetyt-kananmunat.md`.
-Tarkistettava Draft SHA-256: `312c5ac8fed95a8082d32f0de14144af77cd29f0e4eade6e1da6e4ea111206b3`.
-Pelkästään `status: published` -muutoksella ehdokkaan SHA-256 olisi `92150dc5612407bd8e0472bcdb6082996c64eb3d13ac9dd2dc76487b4cfa41cc`.
+Chat 3:n tarkistaman Draftin SHA-256: `312c5ac8fed95a8082d32f0de14144af77cd29f0e4eade6e1da6e4ea111206b3`.
+PR #1090:n julkaisuvariantin SHA-256: `92150dc5612407bd8e0472bcdb6082996c64eb3d13ac9dd2dc76487b4cfa41cc`; Git-blob `2a4b4f27aa1596da6ed366beac8d2234f3113c55`.
+
+Chat 1 varmisti 1.12.2026 tavutasolla, että ainoa reseptimuutos katselmoidusta Draftista on `status: draft` → `status: published`, ja laski julkaisuvariantin tunnisteet uudelleen. Siksi Chat 3:n alkuperäinen rajattu päätös kattaa edelleen saman ravinto/GK-esitystavan ja annosjaon. Alkuperäisen katselmoinnin HEAD ja Draft-tunnisteet säilytetään jäljempänä muuttumattomina.
 
 Kuusi kananmunaa antaa 12 puolikasta. Yksi annos on yksi täytetty puolikas, yksi makkarakiekko ja yksi katkarapu. Ainemääriä tai annosjakoa ei muutettu v3-lähtöluonnoksesta. Rapujen kuorinta ja pyrstön poisto täsmentävät syötävää osuutta mutta eivät anna sille mitattua massaa.
 
@@ -37,4 +39,4 @@ Katselmoija: **Chat 3**, 1.12.2026. [Päätösviite](https://github.com/ozirix-d
 - FI-merkitys: kananmunapohja sekä katkarapu- ja savustettu naudanmakkarapäällys. Naudaton korvaus on erillinen muunnelma.
 - Ei estäviä löydöksiä Chat 3:n rajauksessa. EN/SV/TH puuttuvat, eikä niille annettu semanttista PASSia.
 
-Chat 3 ei hyväksynyt Chat 2:n puolesta turvallisuutta, kylmäsäilytystä, allergeeneja, lähteen täydellistä vastaavuutta tai kuvaa. [Chat 2:n HOLD](https://github.com/ozirix-dev/Reseptit/pull/1088#issuecomment-7310675952) ja kokonaisjulkaisun muut portit säilyvät. Tämän dokumentaatiopäivityksen yhteydessä FI-tavut, annosjako ja ravintoarvojen esitystapa eivät muutu; olennaiset myöhemmät FI-muutokset vaativat deltan tarkastuksen. Recipavon kokkikoetta, punnitusta tai laboratorioanalyysiä ei väitetä tehdyksi.
+Chat 3 ei hyväksynyt Chat 2:n puolesta turvallisuutta, kylmäsäilytystä, allergeeneja, lähteen täydellistä vastaavuutta tai kuvaa. Chat 2 ratkaisi aiemman HOLDinsa omalla [lopullisella riippumattomalla PASS-päätöksellään](https://github.com/ozirix-dev/Reseptit/pull/1090#issuecomment-7314132389). Chat 1:n kokoava sisältöpäätös on [valmistelumuistiossa](../../reviews/cajun-taytetyt-kananmunat/valmistelu-2026-12-01.md); tekniset julkaisuportit käsitellään PR #1090:ssa. Julkaisustatuksen muutos säilyttää annosjaon ja ravintoarvojen esitystavan; olennaiset myöhemmät FI-muutokset vaativat deltan tarkastuksen. Recipavon kokkikoetta, punnitusta tai laboratorioanalyysiä ei väitetä tehdyksi.
