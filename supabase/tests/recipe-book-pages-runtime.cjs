@@ -43,8 +43,8 @@ async function rpc(name,body,key=publishable,access=token){
 const write=(action,target,expected_revision,value)=>({action,target,expected_revision,value,
   request_id:randomUUID(),rights_version:action==="propose"?"recipe-proposal-v1":null});
 async function waitReady(){
-  // Check the actual Function route, not a possibly absent static asset.
-  // GET must return 405 from the configured handler; 404 means routing/configuration failed.
+  // The Function intentionally returns 404 before method validation when
+  // its fail-closed bindings are absent. Do not confuse that with a missing route.
   const deadline=Date.now()+12000;
   let last="no HTTP response";
   while(Date.now()<deadline){
@@ -55,8 +55,17 @@ async function waitReady(){
       });
       last="GET /api/recipe-book-check HTTP "+response.status;
       if(response.status===405)return;
-      // A transient 404 during startup is not readiness; retain it for diagnostics.
+      if(response.status===404 && /Ready on http:\\/\\/127\\.0\\.0\\.1:4174/.test(workerLog)){
+        // Distinguish intentional fail-closed 404 from an unregistered route
+        // by probing the expected no-auth POST contract with valid Origin.
+        const probe=await request(runtime+"/api/recipe-book-check",{id:randomUUID()},{Origin:origin});
+        last+="; POST without bearer HTTP "+probe.status;
+        if(probe.status===401)return;
+        if(probe.status===404)throw Error("Pages Function returned 404 for configured no-auth POST; check .dev.vars bindings and route (fail-closed)");
+        throw Error("Pages Function unexpected no-auth POST HTTP "+probe.status);
+      }
     }catch(error){
+      if(/Pages Function (returned|unexpected)/.test(String(error.message)))throw error;
       last=String(error.message||error);
     }
     await new Promise(resolve=>setTimeout(resolve,200));
