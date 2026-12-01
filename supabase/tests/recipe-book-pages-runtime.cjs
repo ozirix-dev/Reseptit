@@ -43,14 +43,26 @@ async function rpc(name,body,key=publishable,access=token){
 const write=(action,target,expected_revision,value)=>({action,target,expected_revision,value,
   request_id:randomUUID(),rights_version:action==="propose"?"recipe-proposal-v1":null});
 async function waitReady(){
-  for(let i=0;i<80;i++){
+  // Check the actual Function route, not a possibly absent static asset.
+  // GET must return 405 from the configured handler; 404 means routing/configuration failed.
+  const deadline=Date.now()+12000;
+  let last="no HTTP response";
+  while(Date.now()<deadline){
     if(worker.exitCode!==null)throw Error("Pages dev exited "+worker.exitCode+": "+redact(workerLog.slice(-2500)));
-    try{const r=await fetch(runtime+"/data/recipe-book-corpus.json",{signal:AbortSignal.timeout(1000)});
-      if(r.ok)return;}
-    catch{}
-    await new Promise(resolve=>setTimeout(resolve,250));
+    try{
+      const response=await fetch(runtime+"/api/recipe-book-check",{
+        method:"GET",signal:AbortSignal.timeout(1200)
+      });
+      last="GET /api/recipe-book-check HTTP "+response.status;
+      if(response.status===405)return;
+      if(response.status===404)throw Error("Pages Function unavailable (404); check dist/functions and bindings");
+    }catch(error){
+      if(String(error.message).includes("Pages Function unavailable"))throw error;
+      last=String(error.message||error);
+    }
+    await new Promise(resolve=>setTimeout(resolve,200));
   }
-  throw Error("Pages dev did not become ready");
+  throw Error("Pages Function readiness timeout (12s): "+last+"; "+redact(workerLog.slice(-1200)));
 }
 async function check(id,authorization,from=origin){
   return request(runtime+"/api/recipe-book-check",{id},{
@@ -114,7 +126,14 @@ async function check(id,authorization,from=origin){
       try{await rpc("write",write("delete",recipe.id,recipe.revision,null));report.cleanup="PASS";}
       catch(error){report.cleanup="FAIL";report.cleanupError=String(error?.message||error);}
     }
-    if(worker){worker.kill();await new Promise(resolve=>setTimeout(resolve,500));}
+    if(worker){
+      // On Windows npx uses a process tree; killing only cmd.exe leaves Wrangler running.
+      if(process.platform==="win32" && worker.pid){
+        try{execFileSync("taskkill",["/PID",String(worker.pid),"/T","/F"],{stdio:"ignore",timeout:5000});}
+        catch{worker.kill();}
+      }else worker.kill();
+      await new Promise(resolve=>setTimeout(resolve,250));
+    }
     if(fs.existsSync(vars))fs.unlinkSync(vars);
     if(report.runtime!=="PASS")report.runtimeDiagnostic=redact(workerLog.slice(-2500));
     report.finishedAt=new Date().toISOString();
