@@ -225,7 +225,8 @@ button { font: inherit; }
   .print-servings { display: block; font-weight: 700; }
   .recipe-steps [data-complete="true"] .recipe-step-text { text-decoration: none; color: #000; }
   .recipe-panel { break-inside: auto; }
-  .recipe-panel h2 { break-after: avoid; }
+  .recipe-panel h2, .recipe-nutrition h3 { break-after: avoid; }
+  .recipe-nutrition__serving { break-inside: avoid; }
   .ingredient-list li, .recipe-steps li { break-inside: avoid; }
 }
 
