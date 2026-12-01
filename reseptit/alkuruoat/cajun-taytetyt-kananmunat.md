@@ -4,7 +4,7 @@ recipe_id: cajun-taytetyt-kananmunat
 url_slug: cajun-taytetyt-kananmunat
 category: alkuruoka
 language: fi
-status: draft
+status: published
 servings: 12
 time_total_min: 40
 main_ingredient: [kananmuna, katkarapu, makkara]
