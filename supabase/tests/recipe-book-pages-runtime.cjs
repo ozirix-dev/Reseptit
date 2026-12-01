@@ -143,7 +143,7 @@ async function check(id,authorization,from=origin){
       await new Promise(resolve=>setTimeout(resolve,250));
     }
     if(fs.existsSync(vars))fs.unlinkSync(vars);
-    if(report.runtime!=="PASS")report.runtimeDiagnostic=redact(workerLog.slice(-2500));
+    if(report.error)report.runtimeDiagnostic=redact(workerLog.slice(-4000));
     report.finishedAt=new Date().toISOString();
     fs.mkdirSync("qa-results",{recursive:true});
     const file=path.resolve("qa-results","pages-runtime-"+report.finishedAt.replace(/[:.]/g,"-")+".json");
