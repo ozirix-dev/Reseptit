@@ -11,8 +11,10 @@ ruokavalioluokitusta. Kuva ja käännökset ovat valmistelematta.
 
 Käyttäjä pyysi tarkistamaan Maitokolmion sardiinileipäreseptin Chat 1–3:n
 rooleissa Reseptit-repon sääntöjen mukaan ja avaamaan valmiista paketista
-Draft-PR:n. Tämän tehtävän yksi kirjoittaja toimii käyttäjän antamassa
-Chat 1 -roolissa. Erilliset avustajat tarkistavat Chat 2 -roolin
+Draft-PR:n. Käyttäjä nimesi tämän istunnon Reseptit Preflightiksi.
+Tehtävän yksi kirjoittaja ja PR:n omistaja on **Reseptit Preflight**;
+Chat 1–3 ovat tässä tarkastelunäkökulmia, eivät istunnon tunnuksia.
+Erilliset avustajat tarkistavat Chat 2 -roolin
 lähde-/laatuasiat ja Chat 3 -roolin ravinto-, GK- ja turvallisuusasiat.
 Kyse on tämän istunnon roolitarkistuksista, ei muiden aktiivisten
 Chat-keskustelujen kuittauksista tai julkaisuhyväksynnästä.
@@ -126,7 +128,7 @@ Tarkistetun reseptin SHA-256:
 `e13c49f9a87511be4419a07948760fc2eeb67c35ef4ae5c004d142719136f7cd`.
 Git-blob: `f837ffc7613b9a1da93f43012d6f95446c8ff50e`.
 
-- Chat 1 -rooli: repon identiteetti, nykyinen main, avoimien PR:ien polut,
+- Reseptit Preflight / Chat 1 -näkökulma: repon identiteetti, nykyinen main, avoimien PR:ien polut,
   lähteet ja rajatun kahden tiedoston paketin integrointi tarkistettu.
   Mainista ei löytynyt samaa resepti-identiteettiä tai lähdelinkkiä.
 - Chat 2 -rooli: **DRAFT-PASS**. Käyttäjän lähdetekstiin verrattiin kaikki
