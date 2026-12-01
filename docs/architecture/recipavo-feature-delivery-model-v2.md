@@ -90,6 +90,8 @@ Yhden pätevän riippumattoman arvion kattamia kysymyksiä ei tarkisteta uudelle
 
 Korpus–indeksi-pariteetti osoittaa tuotosten vastaavuuden; se ei yksin osoita FI-lähteen, ravinto/GK-laskennan tai käännöksen merkityksen oikeellisuutta. Sama pätevä riippumaton katselmointi voi kattaa useita vaatimuksia, kun sen näyttö ja päätös kattavat ne nimenomaisesti.
 
+Muuttuneessa käyttöliittymän virhepolussa todennetaan myös, miten käyttäjä korjaa tilanteen, yrittää uudelleen tai peruuttaa. Syötteen käsittely, fokuksen palautuminen ja apuvälineelle välittyvä palaute tarkistetaan soveltuvin osin ja tietosuojarajoja noudattaen. Epäselvää tallennustulosta ei esitetä onnistumisena eikä uudelleenyritys saa tehdä tahattomia kaksoiskirjoituksia. Tarkistus rajataan muuttuneeseen polkuun ja sen riippuvuuksiin; yksityisen syötteen pysyväistallennusta ei edellytetä.
+
 Taulukko ei määrää koko pakettia jokaiselle muutokselle. Reseptikirjan painikkeen pelkkä sanamuotokorjaus ei uusi kaikkia RLS-testejä. Uusi yksityinen kirjoituspolku vaatii oikeusnäytön, vaikka käyttöliittymämuutos olisi pieni. Suunnitelma, testitiedosto ja suoritettu testi ovat eri asioita; raportissa kerrotaan, mikä niistä on olemassa.
 
 ## 5. Yksi työkuvaus ja selkeät toimitusvaiheet
@@ -176,6 +178,8 @@ Ominaisuuslipun käyttö on perusteltua, jos turvallinen rajattu käyttöönotto
 Ennen sovittua käyttöönottoa valmistellaan samassa PR:ssä olennaiset ehdot: testattu käyttäjäpolku, tarvittavat migraatiot ja asetukset, kohdeympäristö, aktivointi sekä palautus/deaktivointi. Riippumaton tarkistus kohdistetaan riskiin. Tuotantoon kirjoittavat kokeet ja datan muutokset tarvitsevat omat soveltuvat valtuutensa; jälkivarmennusta ei laajenneta huomaamatta testidatan luomiseksi tuotantoon.
 
 Chat 1 jatkaa valmiista integraatiosta sovittuun julkaisuun olemassa olevan valtuutuksen rajoissa. Pakollinen Environment- tai muu ihmisen hyväksyntä pysyy todellisena porttina. Onnistuneen ajon jälkeen tarkistetaan revisio ja sovittu toiminta kohteessa. Epäselvä jälkitarkistus käynnistää tutkimisen, ei automaattista uutta uploadia. Palautus tehdään hyväksytyllä palautussuunnitelmalla ja sen toimivallalla.
+
+Kerro käyttäjälle valmistumisesta lyhyesti: mistä toiminto löytyy, kenelle se on käytössä ja mikä käyttäjän tehtävä on todennettu. Jos sovittu päätepiste on esimerkiksi pois päältä toimitettu pilottivalmius, nimeä se sellaisena.
 
 ## 9. Keskeneräisen työn rajaus ja esimerkit
 
