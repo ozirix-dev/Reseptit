@@ -86,6 +86,8 @@ Yhden pätevän riippumattoman arvion kattamia kysymyksiä ei tarkisteta uudelle
 | **Käyttöliittymä ja saavutettavuus** | Muuttunut pääpolku sekä tyhjä, odottava, virheellinen ja onnistunut tila; näppäimistö, fokus, ymmärrettävät nimet ja palaute; pieni näyttö ja tarvittava zoomaus. Automaattinen testi ja kohdennettu selainhavainto täydentävät toisiaan. |
 | **CI, hyväksyntä- tai julkaisulogiikka** | Sekä sallittu tapaus että väärän revision, puuttuvan näytön, muuttuneen oikeuden ja epäselvän tilan torjunta. Vaadittu tarkistus ei saa kadota, tulla ohitetuksi tai muuttua vihreäksi tekemättä luvattua työtä. |
 
+Korpus–indeksi-pariteetti osoittaa tuotosten vastaavuuden; se ei yksin osoita FI-lähteen, ravinto/GK-laskennan tai käännöksen merkityksen oikeellisuutta. Sama pätevä riippumaton katselmointi voi kattaa useita vaatimuksia, kun sen näyttö ja päätös kattavat ne nimenomaisesti.
+
 Taulukko ei määrää koko pakettia jokaiselle muutokselle. Reseptikirjan painikkeen pelkkä sanamuotokorjaus ei uusi kaikkia RLS-testejä. Uusi yksityinen kirjoituspolku vaatii oikeusnäytön, vaikka käyttöliittymämuutos olisi pieni. Suunnitelma, testitiedosto ja suoritettu testi ovat eri asioita; raportissa kerrotaan, mikä niistä on olemassa.
 
 ## 5. Yksi työkuvaus ja selkeät toimitusvaiheet
@@ -134,7 +136,7 @@ P0/P1- tai muu sovitun hyväksymisehdon rikkova ongelma korjataan ennen kyseist�
 Käyttäjän valtuutus koskee tavoitetta ja sallittuja toimia. Testi- ja katselmointinäyttö koskee tunnistettua sisältöä ja ympäristöä. Keskustelun vaihtuminen tai odottaminen ei nollaa valtuutusta; muuttunut sisältö voi muuttaa näytön kattavuutta.
 
 - **Sisältöä muuttamaton korjaus:** todenna ero; säilytä asianmukaiset aiemmat sisällölliset arviot. Rivinvaihtonormalisoinnissa tarkista myös syntyvä blob. Nykyisen HEADin vaadittuja CI-tuloksia ei lainata vanhalta SHA:lta.
-- **Rajattu asiamuutos:** katselmoi ja testaa delta sekä sen riippuvuudet. Linkitä aiempi kattavuus ja uusi täydennys; älä merkitse vanhaa testiä uuden koodin suoritukseksi.
+- **Rajattu asiamuutos:** katselmoi ja testaa delta sekä sen riippuvuudet. Linkitä aiempi kattavuus ja uusi täydennys; älä merkitse vanhaa testiä uuden koodin suoritukseksi. FI-lähteen merkitysmuutos edellyttää saman reseptin kaikkien julkaistujen käännösten uudelleenvertailua. Laskentasyötteen tai yhteisen aineistolähteen muuttuessa tarkista muuttuneista tiedoista riippuvat ravinto/GK-tulokset. Muuttumaton kohdetiedosto ei yksin osoita aiemman näytön olevan ajantasainen; uusintatarkistus rajataan todelliseen vaikutusalueeseen.
 - **Rebase, riippuvuuden tai yhteisen rajapinnan muutos:** selvitä yhteisvaikutus ja testattu base/merge-yhdistelmä; uusi tarvittava CI ja vaikutusalueen arvio. Koko suunnittelua ei aloiteta uudelleen ilman sisällöllistä syytä.
 - **Pelkkä mainin eteneminen:** tarkista konfliktit, yhteiset polut ja todelliset ajantasaisuusvaatimukset. Rebase ei ole automaattinen toimitusvaihe. GitHubin, Repo Guardin tai muun voimassa olevan portin vaatima uusi tarkistus tehdään.
 - **Tuntematon tai keskeneräinen tarkistustila:** hae ajantasainen tulos. Epäselvää `mergeable`-arvoa ei julisteta todetuksi konfliktiksi, eikä vanha peruttu ajo syrjäytä samalle sisällölle varmennettua uutta onnistunutta ajoa.
