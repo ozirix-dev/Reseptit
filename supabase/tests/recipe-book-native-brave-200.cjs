@@ -63,7 +63,7 @@ async function metrics(page) {
     let measured = baseline;
     for (let step = 0; step < 10; step++) {
       if (Math.abs(measured.dpr / baseline.dpr - 2) < 0.06) break;
-      sendNativeZoom("^{ADD}");
+      sendNativeZoom("^{+}");
       await page.waitForTimeout(250);
       measured = await metrics(page);
       if (measured.dpr / baseline.dpr > 2.06) break;
