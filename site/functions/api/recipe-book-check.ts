@@ -97,6 +97,7 @@ export async function onRequest({ request, env }: Context) {
   if (request.headers.get("Origin") !== env.RECIPAVO_BOOK_ALLOWED_ORIGIN) return reply(403, {});
   const authorization = request.headers.get("Authorization");
   if (!authorization || !/^Bearer [\w.-]{20,4096}$/.test(authorization)) return reply(401, {});
+  let stage = "request-body";
   try {
     const reader = request.body?.getReader();
     if (!reader) return reply(400, {});
@@ -113,27 +114,37 @@ export async function onRequest({ request, env }: Context) {
     try { payload = JSON.parse(new TextDecoder().decode(bytes.subarray(0,length))); } catch { return reply(400, {}); }
     if (!payload || typeof payload !== "object" || !("id" in payload) || typeof payload.id !== "string" ||
         !uuid.test(payload.id) || Object.keys(payload).length !== 1) return reply(400, {});
+    stage = "auth-fetch";
     const account = await fetch(project + "/auth/v1/user", {
       headers: { apikey: env.RECIPAVO_BOOK_PUBLISHABLE_KEY, Authorization: authorization },
       redirect: "error", cache: "no-store", signal: AbortSignal.timeout(6000),
     });
-    if (!account.ok) return reply(account.status >= 500 ? 503 : 401, {});
+    if (!account.ok) {
+      if (project === "http://127.0.0.1:58521" && account.status >= 500) console.warn("BOOK_QA auth-http", account.status);
+      return reply(account.status >= 500 ? 503 : 401, {});
+    }
     const user = await account.json() as { id?: string; is_anonymous?: boolean };
     if (!user.id || !uuid.test(user.id) || user.is_anonymous) return reply(401, {});
     const args = { proposal_id: payload.id, submitter: user.id };
     const rpc = async(path: string, body: object) => {
+      stage = "rpc-" + path;
       const response = await fetch(project + "/rest/v1/rpc/recipe_book_" + path, {
         method: "POST", redirect: "error", cache: "no-store", signal: AbortSignal.timeout(6000),
         headers: { apikey: env.RECIPAVO_BOOK_SERVICE_KEY!, "Content-Type": "application/json" },
         body: JSON.stringify(body),
       });
-      if (!response.ok) throw new Error("Recipe submission check failed");
+      if (!response.ok) {
+        if (project === "http://127.0.0.1:58521") console.warn("BOOK_QA rpc-http", path, response.status);
+        throw new Error("Recipe submission check failed");
+      }
       return response.json() as Promise<unknown>;
     };
+    stage = "corpus";
     const corpus = await readCorpus(env, request);
     for (let attempt = 0; attempt < 2; attempt++) {
       const input = await rpc("check_input", args) as CheckInput | null;
       if (!input) return reply(404, {});
+      stage = "classification";
       const assessment = classifyProposal(input, corpus.recipes);
       const saved = await rpc("check_finish", {
         ...args, queue_revision: input.queueRevision, assessment: assessment.result,
@@ -142,7 +153,11 @@ export async function onRequest({ request, env }: Context) {
       if (saved === true) return reply(200, { status: assessment.result });
     }
     return reply(409, {});
-  } catch {
+  } catch (error) {
+    if (project === "http://127.0.0.1:58521") {
+      const reason = error instanceof Error && ["Recipe comparison assets unavailable", "Recipe comparison corpus unavailable", "Invalid or outdated recipe comparison corpus", "Recipe submission check failed"].includes(error.message) ? error.message : "runtime exception";
+      console.warn("BOOK_QA", stage, reason);
+    }
     return reply(503, {});
   }
 }
