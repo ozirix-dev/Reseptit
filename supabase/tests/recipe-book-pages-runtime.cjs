@@ -55,9 +55,8 @@ async function waitReady(){
       });
       last="GET /api/recipe-book-check HTTP "+response.status;
       if(response.status===405)return;
-      if(response.status===404)throw Error("Pages Function unavailable (404); check dist/functions and bindings");
+      // A transient 404 during startup is not readiness; retain it for diagnostics.
     }catch(error){
-      if(String(error.message).includes("Pages Function unavailable"))throw error;
       last=String(error.message||error);
     }
     await new Promise(resolve=>setTimeout(resolve,200));
