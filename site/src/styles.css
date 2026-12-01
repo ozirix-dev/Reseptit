@@ -444,5 +444,5 @@ button { font: inherit; }
   outline-offset: 3px;
 }
 @media print {
-  .feedback-footer-button, .feedback-dialog { display: none !important; }
+  .feedback-footer-button, .feedback-dialog, .recipe-book-dialog { display: none !important; }
 }

@@ -415,6 +415,30 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
         assert.equal(await dialog.locator("#recipe-book-privacy").isVisible(), true);
         await dialog.getByRole("button", { name: "Luo oma resepti", exact: true }).click();
         await assertFocused(dialog.getByLabel("Nimi", { exact: true }));
+        // The shared dialog is outside the footer's print-hidden subtree.
+        // Keep private form contents out of browser print without clearing them.
+        const bookElement = page.locator("dialog.recipe-book-dialog");
+        const privateTitle = bookElement.getByLabel("Nimi", { exact: true });
+        const privateNotes = bookElement.getByLabel("Yksityiset muistiinpanot", { exact: true });
+        await privateTitle.fill("Synthetic private recipe title");
+        await privateNotes.fill("Synthetic private notes stay in the book.");
+        assert.equal(await privateTitle.isVisible(), true);
+        assert.equal(await privateNotes.isVisible(), true);
+        await page.emulateMedia({ media: "print" });
+        assert.equal(await bookElement.evaluate(node => (node as HTMLDialogElement).open), true, "printing does not close the book or clear its state");
+        assert.equal(await bookElement.evaluate(node => getComputedStyle(node).display), "none", "private dialog is excluded from print");
+        for (const privateField of [privateTitle, privateNotes]) {
+          assert.equal(await privateField.isVisible(), false, "private contents are not visible in print");
+          assert.equal(await privateField.evaluate(node => node.getClientRects().length), 0, "private contents have no printed layout boxes");
+        }
+        assert.equal(await page.locator("#main h1").isVisible(), true, "public page remains printable");
+        await page.emulateMedia({ media: "screen" });
+        assert.equal(await bookElement.isVisible(), true);
+        assert.equal(await privateTitle.isVisible(), true);
+        assert.equal(await privateNotes.isVisible(), true);
+        assert.equal(await privateTitle.inputValue(), "Synthetic private recipe title");
+        assert.equal(await privateNotes.inputValue(), "Synthetic private notes stay in the book.");
+        t.diagnostic("Recipe book print isolation: synthetic private title and notes have no print layout boxes; screen state restored.");
         await page.keyboard.press("Escape");
         await dialog.waitFor({ state: "detached" });
         await assertFocused(footer);
