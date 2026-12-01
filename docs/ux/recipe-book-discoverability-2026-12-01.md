@@ -6,6 +6,8 @@ Lähtö-main: c471c763f7ec5e589a8e459b94f667af5b4e8ef0
 
 Käyttäjä valtuutti 1.12.2026 Chat 5:n arvioimaan kaikki toimitetut näkymät ja tekemään UI-muutospäätökset itsenäisesti. Ajantasaiset päätökset ovat tämän muistion lopun osiossa **Reseptisivun suunnittelupäätökset**. Aiemmat kuvahavainnot säilyvät näyttönä; tätä dokumenttipäivitystä ei nimetä toteutetuksi käyttöliittymäksi.
 
+Samana päivänä käyttäjä täydensi rajausta: suunnitelmaan varataan tila energialle (kcal), vitamiineille sekä kivennäis- ja hivenaineille. Niiden esityspaikka, annosperuste ja puuttuvan tiedon tila on päätetty kohdassa **4a**. Tämä on esitysrakenteen varaus, ei väite uusien ravintotietojen saatavuudesta tai hyväksytystä laskennasta.
+
 ## Havainto
 
 Käyttäjän toimittamassa paikallisen Recipavon kuvakaappauksessa (127.0.0.1:4173) **Oma reseptikirja** on etusivun footerissa tietosuoja- ja palautelinkkien vieressä. Kuvassa näkyy myös linkki "Selaa kaikkia reseptejä (559)". Tämä on kuvakaappaukseen perustuva havainto, ei toiminnallinen Playwright-testi tai väite tuotantosivun nykyisestä tilasta.
@@ -189,18 +191,34 @@ Ruoanvalmistusalueen jälkeen tulee oma `Ravintotiedot ja GK-arvio` -osio. Se k�
 
 Oletuksena näkyvä järjestys:
 
-1. **Yksi reseptiannos:** nykyinen nettohiilihydraatti-, kokonaishiilihydraatti-, proteiini- ja rasvataulukko sekä lyhyt nykyinen arvioita koskeva huomautus. Tämä taulukko ei enää ole alimmaisessa suljetussa osiossa.
+1. **Yksi reseptiannos:** energialle (kcal) ensimmäinen paikka, sen jälkeen nykyinen nettohiilihydraatti-, kokonaishiilihydraatti-, proteiini- ja rasvataulukko sekä lyhyt nykyinen arvioita koskeva huomautus. Taulukon yhteyteen varataan kaksi avattavaa ryhmää: **Vitamiinit** ja **Kivennäis- ja hivenaineet**. Koko kokonaisuus kuvaa yhtä reseptiannosta; tavallinen ravintotaulukko ei enää ole alimmaisessa suljetussa osiossa. Uusien tietojen näyttämisehdot ovat kohdassa 4a.
 2. **Oma syötävä annos:** nykyinen valitsin sekä siihen sidotut hiilihydraatti- ja GK-tiedot. Näkyvä teksti ilmaisee, että nämä luvut koskevat valittua määrää.
 3. **Arvion rajat:** GK-luokan epävarmuus, arvion luotettavuus ja kyseisen arvion olennainen kattavuusrajaus luvun yhteydessä.
 4. **Miten arvio muodostuu?** avattavana.
 5. **Lähteet** avattavana.
 6. **Tekniset tiedot** viimeisenä avattavana.
 
+### 4a. Tilavaraus energialle, vitamiineille sekä kivennäis- ja hivenaineille
+
+**Suunnittelupäätös 1.12.2026:** uudet tiedot kuuluvat samaan **Yksi reseptiannos** -kokonaisuuteen ennen erillistä oman syötävän annoksen valitsinta. Varaus tehdään rakenteeseen, ei suureksi tyhjäksi kortiksi. Nykyisen ravintotaulukon ilme ja selkeä nimi–arvo–yksikkö-rakenne riittävät.
+
+| Tieto | Paikka ja oletustila | Esitysehto |
+| --- | --- | --- |
+| Energia | Näkyvän yhden reseptiannoksen yhteenvedon ensimmäinen rivi: **Energia**, arvo ja **kcal**. | Näytä luku vain käytettävissä olevasta, hyväksytystä saman annosperusteen tiedosta. Jos arvo puuttuu, riveillä käytetään tekstiä **Ei tietoa**, ei nollaa tai keksittyä esimerkkilukua. |
+| Vitamiinit | Oma oletuksena suljettu **Vitamiinit**-ryhmä kiinteän ravintotaulukon jälkeen. | Näytä ryhmän avaus, kun siinä on esitettävää tietoa. Aineen nimi, määrä ja oma yksikkö ovat samassa rivissä; esimerkiksi mg- ja µg-arvoja ei muotoilla automaattisesti grammoiksi. |
+| Kivennäis- ja hivenaineet | Oma oletuksena suljettu **Kivennäis- ja hivenaineet** -ryhmä vitamiinien jälkeen, edelleen saman annosotsikon alla. | Sama annos- ja lähdeperuste kuin muilla kiinteillä arvoilla. Älä esitä puuttuvia aineita nollapitoisuuksina tai päättele ryhmän kattavuutta pelkästä rivimäärästä. |
+
+Kun mikroaineiden ryhmästä ei ole yhtään arvoa, sen tyhjää avauspainiketta ei näytetä. Jos tietoja puuttuu tai kattavuus on osittainen, yksi tiivis yhteinen ilmoitus **Kaikkia ravintotietoja ei ole saatavilla** kertoo tilanteen. Tunnetut arvot saavat silti näkyä; pitkä tyhjien ravintoainerivien luettelo tai jatkuvaa latausta näyttävä koriste ei kuulu näkymään. Aineistossa vahvistettu nolla ja puuttuva tieto säilyvät eri tiloina. Nykyinen julkaisematta pidetyn tiedon merkitys säilyy erikseen.
+
+Arvojen lähde, annosperuste ja tarvittava epävarmuus on pystyttävä jäljittämään nykyisestä lähdeosasta. Kunkin aineen oma yksikkö ja mahdollinen tarkempi muoto säilyvät; eri ravintoaineiden tai niiden muotojen arvoja ei yhdistetä tällä UI-muutoksella. Energiaa ei lasketa tässä työssä makroriveistä, eikä vitamiini- tai kivennäisainelukuja tuoteta arvaamalla. Olemassa olevien energiakenttien ja mikroainetietojen saatavuus selvitetään toteutuksen alussa; tiedon puute ei estä sovittuja taittokorjauksia.
+
+Tämän varauksen yhteydessä ei lisätä saantisuositusprosentteja, henkilökohtaisia ravitsemustavoitteita, uutta tietolähdeintegraatiota tai laskentamallia. Mahdollinen uusi ravintotieto tarkistetaan nykyisen ravintotyön työnjaon mukaan ennen sen näyttämistä. Käyttöliittymätekstit sekä arvojen ja yksiköiden luettava esitys suunnitellaan FI/EN/SV/TH:lle.
+
 ### 5. Annosperusteet erotetaan, laskentaa ei yhdistetä ulkoasulla
 
 Aineksien `Valmistettavat annokset` ja ravintoyhteenvedon `Oma syötävä annos` säilyvät eri valintoina ja nykyisillä nimillään. Ensimmäinen muuttaa valmistettavaa erää, jälkimmäinen omaan syötävään määrään sidottuja arvioita.
 
-Kiinteä ravintotaulukko merkitään nimenomaisesti **yhdelle reseptiannokselle** ja sijoitetaan oman annosvalitsimen ulkopuolelle. Sitä ei esitetä valitsimen mukana skaalautuvana. Tarvittaessa käytetään lyhyttä selitettä: `Annosvalinta koskee alla olevia hiilihydraatti- ja GK-tietoja. Yllä oleva taulukko kuvaa yhtä reseptiannosta.`
+Kiinteä ravintotaulukko sekä energian, vitamiinien ja kivennäis- ja hivenaineiden varaukset merkitään nimenomaisesti **yhdelle reseptiannokselle** ja sijoitetaan oman annosvalitsimen ulkopuolelle. Niitä ei esitetä valitsimen mukana skaalautuvina. Tarvittaessa käytetään lyhyttä selitettä: `Annosvalinta koskee alla olevia hiilihydraatti- ja GK-tietoja. Yllä olevat ravintotiedot kuvaavat yhtä reseptiannosta.`
 
 Kuvissa näkyviä arvoja ei pyöristetä uudelleen, lasketa yhteen tai korvata tässä UX-muutoksessa. Puuttuvia tai pidätettyjä arvoja ei muuteta nolliksi eikä lisätä näkyvään taulukkoon. Molempien annosvalintojen riippuvuudet tarkistetaan toteutuksessa; makrojen uuden annosskaalauksen lisääminen ei kuulu tähän rajaukseen.
 
@@ -229,7 +247,7 @@ Esimerkiksi `Kuumenna öljy pannulla ja paista kananmunat kypsiksi. Mausta tarvi
 ### Toteutuksen rajaus ja järjestys
 
 1. **Taitto ja löydettävyys:** 40/60-valmistusalue, luonnolliset korttikorkeudet, koko sisältöalueen levyinen ravinto-osio, yksi kielivalitsin, yläosan tiivistys sekä reseptikirjan näkyvä ja yhtenäinen painike.
-2. **Tietojen esitys:** näkyvä yhden reseptiannoksen ravintotaulukko, erillinen oman annoksen yhteenveto, näkyvät epävarmuusmerkinnät sekä menetelmän, lähteiden ja teknisten tietojen järjestys.
+2. **Tietojen esitys:** näkyvä yhden reseptiannoksen ravintotaulukko, energian kcal-paikka sekä vitamiinien ja kivennäis- ja hivenaineiden avattavat ryhmät tietojen saatavuuden mukaan; erillinen oman annoksen yhteenveto, näkyvät epävarmuusmerkinnät sekä menetelmän, lähteiden ja teknisten tietojen järjestys.
 3. **Sanamuodot:** toiston poisto ja rajatut käyttöliittymäselitteet. Reseptikohtainen toimitustyö ei estä ensimmäisten taittoparannusten etenemistä.
 
 Tekniset kohteet ovat nykyinen `RecipePage.tsx`, reseptiin rajatut tyylit, `SiteNavigation.tsx`, `RecipeBookButton.tsx` sekä tarpeen mukaan nykyiset annos- ja GK-esityskomponentit. Lopulliset kirjoituspolut ja yksi toteutusomistaja tarkistetaan toteutusvaiheen alussa. Tässä PR-päivityksessä muutetaan edelleen vain tätä muistiota.
@@ -240,5 +258,6 @@ Tekniset kohteet ovat nykyinen `RecipePage.tsx`, reseptiin rajatut tyylit, `Site
 - Kapealla 320–360 CSS-pikselin näkymällä ja 200 % zoomilla järjestys säilyy ymmärrettävänä ilman sivusuuntaista vierityspakkoa. FI/EN/SV/TH:n muuttuneet polut tarkistetaan.
 - Päätoiminto, kielivalinta, reseptikirjadialogi, annosvalitsimet, työvaiheet ja lisätietojen avaus/sulku toimivat näppäimistöllä; fokus pysyy näkyvissä ja palautuu asianmukaisesti. Painikkeiden ja avattavien otsikoiden käyttöalueita ei pienennetä.
 - Vaihdettaessa valmistettavaa erää tai omaa syötävää annosta arvot, niiden annosperuste ja apuvälinepalaute vastaavat nykyisiä laskentasidontoja. Puuttuva tieto ja julkaisematta pidetyt arvot säilyvät oikein merkittyinä.
+- Energia-, vitamiini- ja kivennäis- ja hivenainevaraus ei sekoitu oman annoksen valitsimeen. Tarkista tiedon puuttuminen, osittainen aineisto, vahvistettu nolla ja omat yksiköt. Kapealla näytöllä nimi, määrä ja yksikkö pysyvät ymmärrettävästi yhdessä; tyhjät ryhmät eivät vie suurta tilaa. Näytettävän ja tulostettavan tiedon annosperuste säilyy samana.
 - Lähteet, epävarmuus ja tulostuksen tarvittavat sisällöt säilyvät. Tulostusvastineita ei poisteta sisältöpuun perusteella, eikä aiemmin hyväksyttyä valmistustilan/fokuksen palautumista rikota.
 - Dokumentin tarkistus ja kuvakatselmus eivät ole vuorovaikutus-, ravintolaskenta- tai saavutettavuushyväksyntä. Tulevan toteutuksen testit rajataan muuttuneisiin polkuihin ja pakolliseen CI:hin.
