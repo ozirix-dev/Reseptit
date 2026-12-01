@@ -145,16 +145,25 @@ async function check(id,authorization,from=origin){
     try {
       if(worker?.pid){
         if(worker.exitCode===null && worker.signalCode===null){
-          const exited=new Promise((resolve,reject)=>{
-            const timeout=setTimeout(()=>{worker.removeListener("exit",onExit);worker.removeListener("error",onError);reject(Error("Owned Wrangler exit timeout"));},6000);
-            function onExit(){clearTimeout(timeout);worker.removeListener("error",onError);resolve();}
-            function onError(error){clearTimeout(timeout);worker.removeListener("exit",onExit);reject(error);}
+          await new Promise((resolve,reject)=>{
+            let settled=false;
+            const finish=(error)=>{
+              if(settled)return;
+              settled=true;clearTimeout(timeout);
+              worker.removeListener("exit",onExit);worker.removeListener("error",onError);
+              error?reject(error):resolve();
+            };
+            const onExit=()=>finish();
+            const onError=(error)=>finish(error);
+            const timeout=setTimeout(()=>finish(Error("Owned Wrangler exit timeout")),6000);
             worker.once("exit",onExit);worker.once("error",onError);
+            try {
+              if(process.platform==="win32"){
+                execFileSync("taskkill",["/PID",String(worker.pid),"/T","/F"],{stdio:"ignore",timeout:5000});
+              }else if(!worker.kill("SIGTERM"))finish(Error("Could not signal owned Wrangler"));
+              if(worker.exitCode!==null || worker.signalCode!==null)finish();
+            }catch(error){finish(error);}
           });
-          if(process.platform==="win32"){
-            execFileSync("taskkill",["/PID",String(worker.pid),"/T","/F"],{stdio:"ignore",timeout:5000});
-          }else worker.kill("SIGTERM");
-          await exited;
         }
         report.workerCleanup="PASS";
       }else report.workerCleanup="NOT_STARTED";
