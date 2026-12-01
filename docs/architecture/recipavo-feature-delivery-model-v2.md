@@ -58,6 +58,8 @@ Kun roolin 1 suoritus on voimassa olevalla valtuutuksella osoitettu nimetylle Co
 
 Kaikilla suorittajilla ei ole samoja työkaluja tai oikeuksia. Tee alussa tarpeeseen suhteutettu kyvykkyystarkistus: repo, kirjoitusreitti, testien suorituspaikka ja tarvittava käyttöpolun tarkistus. Jos välttämätön paikallis- tai palvelinympäristö puuttuu, Chat 4 selvittää sallitun suorituspaikan; tavallinen vihreä sivustobuild ei korvaa puuttuvaa tietokantatestiä. Käyttäjän koneesta ei tehdä oletusarvoista testipalvelinta.
 
+Varmista tarvittavan ajon runtimeversio, lukitut riippuvuudet, aineisto- ja kuvalähteet sekä tuotosta ohjaavat asetukset työn tarpeen mukaan olemassa olevilla valmistelukeinoilla. Generoidun aineiston ajantasaisuus varmennetaan erikseen; checkoutin HEAD tai puhdas Git-tila ei yksin todista sen vastaavan testattavaa revisiota ja asetuksia. Aiempi kelvollinen varmennus voidaan käyttää uudelleen, kun sen kattamat edellytykset eivät ole muuttuneet.
+
 Suorittajariippumattomuus edellyttää myös ohjeiden yhteensovitusta. Nykyinen [käännöspolitiikka](../translation-review-policy.md) vaatii nimeltä Codex-vertailun. Ehdotus on sallia vastaava pätevän, tekijästä riippumattoman Chat- tai Codex-suorittajan semanttinen arvio samalla lähde/käännös-hashien ja havaintojen näytöllä. Tämä muutos tarvitsee luvun 10 mukaisen katselmoidun politiikkapäivityksen; nykyistä vaatimusta ei pidetä tämän luonnoksen perusteella jo muutettuna.
 
 Nykyisiä `Kokki-Codex`-tunnisteita, haaroja tai omistajuuksia ei nimetä takautuvasti uudelleen. Tulevien `Codex N` -merkintöjen ohje- ja metadata-yhteensopivuus tarkistetaan käyttöönotossa. Roolimerkintä ei ole autentikoitu henkilöllisyys. Samalla GitHub-tilillä toimivat Chatit voivat kirjata sisällöllisen arvion, mutta ne eivät voi teeskennellä eri GitHub-käyttäjien muodollisia hyväksyntöjä.
@@ -110,6 +112,8 @@ Tilanne: <todettu vaihe; seuraava toimi ja omistaja; este tai ei estettä>
 ```
 
 Koko runkoa ei täytetä tyhjästä uudelleen jokaisessa vaiheessa. Pienessä muutoksessa olemassa oleviin tietoihin saa viitata ja soveltumattomat kohdat jättää pois; omistajuus, tavoite, tarkistuksen näyttö ja seuraava toimi ovat silti selvät. PR:n nykyinen HEAD luetaan GitHubista; aiempien testien ja arvioiden omat revisiot säilyvät linkeissä. Työn omistaja ei muokkaa toisen katselmoijan alkuperäistä päätöstä hyväksyväksi.
+
+Kun hyväksyntä tarvitsee tiedostoartefaktin, suunnittele sen talteenotto osaksi kyseistä ajoa ja varmista katselmoijan pääsy alkuperäiseen aineistoon sen nykyisten tietosuojarajojen mukaan. Sido viite tuottaneeseen ajoon, testattuun revisioon tai yhdistelmään ja tarvittaessa tiedostotiivisteeseen. Pelkkä lokiyhteenveto ei korvaa tarvittavaa tiedostoa. Jo saatavilla oleva kelvollinen artefakti käytetään uudelleen.
 
 | Todettu vaihe | Mitä saa väittää | Jatkosta vastaava |
 | --- | --- | --- |
