@@ -5,6 +5,7 @@ const fs=require("node:fs");
 const path=require("node:path");
 const {spawn,execFileSync}=require("node:child_process");
 const {randomUUID}=require("node:crypto");
+const net=require("node:net");
 const head=execFileSync("git",["rev-parse","HEAD"],{encoding:"utf8"}).trim();
 assert.equal(head,process.env.RECIPAVO_QA_HEAD);
 const api="http://127.0.0.1:58521", origin="http://127.0.0.1:4173";
@@ -14,6 +15,7 @@ const corpusPath=path.join(dist,"data","recipe-book-corpus.json");
 assert.ok(fs.existsSync(corpusPath),"Missing prebuilt site/dist corpus (build first)");
 const corpus=JSON.parse(fs.readFileSync(corpusPath,"utf8"));
 assert.match(corpus.revision,/^[a-f0-9]{40}$/);
+assert.equal(corpus.revision,head,"Prebuilt corpus must match exact test HEAD");
 const publishable=process.env.BOOK_TEST_PUBLISHABLE,service=process.env.BOOK_TEST_SERVICE;
 const jwt=process.env.BOOK_TEST_SERVICE_ROLE_JWT;
 assert.ok(publishable?.startsWith("sb_publishable_")&&service?.startsWith("sb_secret_"));
@@ -42,6 +44,21 @@ async function rpc(name,body,key=publishable,access=token){
   const data=await res.json().catch(()=>null);
   if(!res.ok)throw Error(name+" HTTP "+res.status);
   return data;
+}
+async function verifyPortReleased(){
+  // Check only loopback port; do not terminate an unrelated listener.
+  for(let attempt=0;attempt<12;attempt++){
+    const occupied=await new Promise(resolve=>{
+      const socket=net.connect({host:"127.0.0.1",port:4174});
+      const done=value=>{socket.destroy();resolve(value);};
+      socket.once("connect",()=>done(true));
+      socket.once("error",error=>done(error.code!=="ECONNREFUSED"));
+      socket.setTimeout(500,()=>done(true));
+    });
+    if(!occupied)return true;
+    await new Promise(resolve=>setTimeout(resolve,250));
+  }
+  return false;
 }
 async function createSession(email){
   // The admin API is local-only; track the generated user even if OTP verification fails.
@@ -217,6 +234,10 @@ async function check(id,authorization,from=origin){
       report.workerCleanup="FAIL";report.cleanup="FAIL";
       report.workerCleanupError=redact(error?.message||error);
     }
+    try{
+      report.portCleanup=worker?.pid?(await verifyPortReleased()?"PASS":"FAIL"):"NOT_STARTED";
+      if(report.portCleanup==="FAIL"){report.cleanup="FAIL";cleanupFailures.push("Wrangler port 4174 still occupied");}
+    }catch(error){report.portCleanup="FAIL";report.cleanup="FAIL";cleanupFailures.push("port: "+redact(error?.message||error));}
     try {
       if(createdVars){
         const current=fs.lstatSync(vars);
@@ -229,13 +250,14 @@ async function check(id,authorization,from=origin){
       report.varsCleanup="FAIL";report.cleanup="FAIL";
       report.varsCleanupError=redact(error?.message||error);
     }
+    if(cleanupFailures.length){report.cleanup="FAIL";report.cleanupError=cleanupFailures.join("; ");}
     if(report.error)report.runtimeDiagnostic=redact(workerLog.slice(-4000));
     report.finishedAt=new Date().toISOString();
     fs.mkdirSync("qa-results",{recursive:true});
     const file=path.resolve("qa-results","pages-runtime-"+report.finishedAt.replace(/[:.]/g,"-")+".json");
     fs.writeFileSync(file,JSON.stringify(report,null,2)+"\n");
     console.log(JSON.stringify({...report,report:file},null,2));
-    if(["runtime","auth","isolation","noStore","failClosed","cleanup"].some(k=>report[k]!=="PASS") || report.workerCleanup==="FAIL" || report.varsCleanup==="FAIL")
+    if(["runtime","auth","isolation","noStore","failClosed","cleanup"].some(k=>report[k]!=="PASS") || report.workerCleanup==="FAIL" || report.varsCleanup==="FAIL" || report.portCleanup==="FAIL")
       process.exitCode=1;
   }
 })();
