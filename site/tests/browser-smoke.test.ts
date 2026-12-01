@@ -144,7 +144,9 @@ test("browser smoke: prerendered recipe pages, search filters, SEO, keyboard use
 
       const recipePrefix = { fi: "", en: "/en/recipes", sv: "/sv/recept", th: "/th/recipes" }[methodPage.locale];
       await page.goto(`${base}${recipePrefix}/hummus/`);
-      const recipeLanguages = await page.locator(".recipe-languages a").evaluateAll(links =>
+      assert.equal(await page.getByRole("banner").locator(".site-language-nav").count(), 1);
+      assert.equal(await page.locator(".recipe-page .recipe-languages, .recipe-page .site-language-nav").count(), 0, "no duplicate recipe-body language selector");
+      const recipeLanguages = await page.getByRole("banner").locator(".site-language-nav a").evaluateAll(links =>
         links.map(link => ({ lang: link.getAttribute("lang"), hrefLang: link.getAttribute("hreflang") })));
       assert.deepEqual(recipeLanguages.map(link => link.lang).sort(), ["en", "fi", "sv", "th"]);
       assert.ok(recipeLanguages.every(link => link.lang === link.hrefLang));
@@ -245,9 +247,12 @@ test("browser smoke: prerendered recipe pages, search filters, SEO, keyboard use
     await page.keyboard.press("Enter");
     assert.equal(await page.locator("#recipe-instructions").evaluate(element => element === document.activeElement), true);
     const firstStep = page.getByRole("checkbox", { name: `${toolUi.fi.completed}: 1`, exact: true });
+    const resetSteps = page.getByRole("button", { name: toolUi.fi.reset, exact: true });
+    assert.equal(await resetSteps.isDisabled(), true, "no completed steps to reset");
     await firstStep.focus();
     await page.keyboard.press("Space");
     assert.equal(await firstStep.isChecked(), true);
+    assert.equal(await resetSteps.isDisabled(), false);
     assert.match(await page.locator(".step-controls").innerText(), /1\/7/);
     await page.evaluate(() => { (window as unknown as { printCalled: boolean }).printCalled = false; window.print = () => { (window as unknown as { printCalled: boolean }).printCalled = true; }; });
     await page.getByRole("button", { name: toolUi.fi.print }).click();
@@ -260,8 +265,9 @@ test("browser smoke: prerendered recipe pages, search filters, SEO, keyboard use
     assert.match(await page.locator(".ingredient-list").innerText(), /750 g lohifilee/);
     await page.emulateMedia({ media: "screen", reducedMotion: "reduce" });
     assert.equal(await page.locator("html").evaluate(element => getComputedStyle(element).scrollBehavior), "auto");
-    await page.getByRole("button", { name: toolUi.fi.reset }).click();
+    await resetSteps.click();
     assert.equal(await firstStep.isChecked(), false);
+    assert.equal(await resetSteps.isDisabled(), true);
     await firstStep.check();
 
     const taglineVisible = await page.locator(".site-brand small").isVisible();
@@ -373,9 +379,11 @@ test("browser smoke: prerendered recipe pages, search filters, SEO, keyboard use
     assert.equal(await perPortion.innerText(), originalValue, "changing the batch leaves the eaten portion alone");
     assert.match(await page.locator(".recipe-portion").innerText(), /1\/5.*erästä/);
     const eatenPortion = page.getByLabel(portionCopy.fi.title, { exact: true });
-    const nutritionDetails = page.locator("details").filter({ has: page.getByText(toolUi.fi.nutritionPerRecipeServing, { exact: true }) });
-    await nutritionDetails.locator("summary").click();
-    const recipeServingNutrition = await nutritionDetails.locator("dl").innerText();
+    const nutritionSummary = page.locator("[data-print-recipe-nutrition]");
+    assert.ok(await nutritionSummary.isVisible());
+    assert.ok(await nutritionSummary.getByRole("heading", { name: toolUi.fi.nutritionPerRecipeServing, exact: true }).isVisible());
+    const recipeServingNutrition = await nutritionSummary.locator("[data-recipe-nutrient] dd").allInnerTexts();
+    assert.equal(await nutritionSummary.locator('[data-energy-status="UNAVAILABLE"] dd').innerText(), toolUi.fi.unavailableValue);
     const selectedPortionCarbs = page.locator("[data-portion-carbohydrate]");
     const originalPortionCarbs = await selectedPortionCarbs.innerText();
     await page.keyboard.press("Tab");
@@ -384,7 +392,7 @@ test("browser smoke: prerendered recipe pages, search filters, SEO, keyboard use
     await eatenPortion.selectOption("1.5");
     assert.notEqual(await perPortion.innerText(), originalValue);
     assert.notEqual(await selectedPortionCarbs.innerText(), originalPortionCarbs);
-    assert.equal(await nutritionDetails.locator("dl").innerText(), recipeServingNutrition);
+    assert.deepEqual(await nutritionSummary.locator("[data-recipe-nutrient] dd").allInnerTexts(), recipeServingNutrition);
     await eatenPortion.selectOption("1");
     assert.equal(await perPortion.innerText(), originalValue);
     const methodLink = page.locator(".recipe-glycemic-load__caption a");
@@ -778,7 +786,9 @@ test("browser smoke: prerendered recipe pages, search filters, SEO, keyboard use
       await page.goto(`${base}${recipe.route}`);
       await page.getByRole("heading", { name: recipe.title }).waitFor();
       assert.equal(await page.locator("html").getAttribute("lang"), recipe.locale);
-      assert.equal(await page.locator(".recipe-languages a").count(), 4);
+      assert.equal(await page.getByRole("banner").locator(".site-language-nav").count(), 1);
+      assert.equal(await page.getByRole("banner").locator(".site-language-nav a").count(), 4);
+      assert.equal(await page.locator(".recipe-page .recipe-languages, .recipe-page .site-language-nav").count(), 0, "no duplicate recipe-body language selector");
       assert.equal(await page.locator(".ingredient-list li").count(), 14);
       const print = page.getByRole("button", { name: toolUi[recipe.locale as "en" | "sv" | "th"].print });
       await print.waitFor();
@@ -1070,6 +1080,15 @@ test("WP-05 four-language recipe printing preserves selections, nutrition and co
         const portion = page.locator("#eaten-recipe-portion");
         await portion.waitFor();
         assert.equal(await portion.inputValue(), "1");
+        const nutrition = page.locator("[data-print-recipe-nutrition]");
+        assert.ok(await nutrition.isVisible(), locale + ": one-serving nutrition is visible on screen");
+        assert.equal(await nutrition.evaluate(node => node instanceof HTMLDetailsElement), false);
+        const macroList = nutrition.locator("dl");
+        const macroValues = await nutrition.locator("[data-recipe-nutrient] dd").allInnerTexts();
+        assert.equal(macroValues.length, 4, locale + ": complete original nutrition");
+        const energy = nutrition.locator('[data-energy-status="UNAVAILABLE"]');
+        assert.equal(await energy.locator("dt").innerText(), toolUi[locale].energy + " (kcal)");
+        assert.equal(await energy.locator("dd").innerText(), toolUi[locale].unavailableValue, locale + ": missing energy is not zero");
         const ingredients = page.locator(".ingredient-list li");
         const initialIngredients = await ingredients.allInnerTexts();
         await page.getByRole("button", { name: recipeUi[locale].increase, exact: true }).click();
@@ -1078,7 +1097,11 @@ test("WP-05 four-language recipe printing preserves selections, nutrition and co
         const scaledIngredients = await ingredients.allInnerTexts();
         assert.notDeepEqual(scaledIngredients, initialIngredients);
         assert.equal(await portion.inputValue(), "1", locale + ": batch does not change eaten portion");
+        assert.deepEqual(await nutrition.locator("[data-recipe-nutrient] dd").allInnerTexts(), macroValues, locale + ": batch leaves one-serving nutrition unchanged");
         await portion.selectOption("1.5");
+        assert.equal(await page.locator(".serving-control output").innerText(), String(batch), locale + ": eaten portion does not change batch");
+        assert.deepEqual(await ingredients.allInnerTexts(), scaledIngredients, locale + ": eaten portion does not change ingredients");
+        assert.deepEqual(await nutrition.locator("[data-recipe-nutrient] dd").allInnerTexts(), macroValues, locale + ": eaten portion leaves one-serving nutrition unchanged");
         const chosen = await portion.locator("option:checked").innerText();
         const selection = page.locator("[data-print-eaten-portion]");
         assert.equal(await selection.isVisible(), false, locale + ": no duplicate selection on screen");
@@ -1097,11 +1120,6 @@ test("WP-05 four-language recipe printing preserves selections, nutrition and co
         assert.ok(await firstStep.isChecked());
         assert.match(await page.locator(".step-controls").innerText(), /1\/4/);
 
-        const nutrition = page.locator("[data-print-recipe-nutrition]");
-        assert.equal(await nutrition.evaluate((node: HTMLDetailsElement) => node.open), false);
-        const macroList = nutrition.locator("dl");
-        const macroValues = await macroList.locator("dd").allTextContents();
-        assert.equal(macroValues.length, 4, locale + ": complete original nutrition");
         const details = page.locator(".recipe-page details");
         const openStates = await details.evaluateAll(nodes => nodes.map(node => (node as HTMLDetailsElement).open));
         await page.evaluate(() => {
@@ -1124,8 +1142,9 @@ test("WP-05 four-language recipe printing preserves selections, nutrition and co
         assert.equal(await carbs.innerText(), savedCarbs);
         assert.equal(await gl.innerText(), savedGl);
         assert.equal(await omissions.innerText(), savedOmissions);
-        assert.ok(await macroList.isVisible(), locale + ": closed nutrition has printed content");
-        assert.deepEqual(await macroList.locator("dd").allInnerTexts(), macroValues);
+        assert.ok(await macroList.isVisible(), locale + ": visible one-serving nutrition also prints");
+        assert.deepEqual(await nutrition.locator("[data-recipe-nutrient] dd").allInnerTexts(), macroValues);
+        assert.equal(await energy.locator("dd").innerText(), toolUi[locale].unavailableValue);
         assert.ok(await nutrition.getByText(toolUi[locale].nutrition, { exact: true }).isVisible());
         assert.equal(await page.locator(".recipe-print-fallback:visible").count(), 0, locale + ": essential text appears once");
         assert.ok(await page.getByText(portionCopy[locale].scope, { exact: true }).isVisible());
@@ -1147,6 +1166,7 @@ test("WP-05 four-language recipe printing preserves selections, nutrition and co
         assert.equal(await selection.isVisible(), false);
         assert.ok(await portion.isVisible());
         assert.equal(await portion.inputValue(), "1.5");
+        assert.deepEqual(await nutrition.locator("[data-recipe-nutrient] dd").allInnerTexts(), macroValues);
         assert.deepEqual(await details.evaluateAll(nodes => nodes.map(node => (node as HTMLDetailsElement).open)), openStates);
         assert.ok(await firstStep.isChecked(), locale + ": print did not reset step state");
         await page.getByRole("button", { name: toolUi[locale].reset, exact: true }).click();
@@ -1167,19 +1187,27 @@ test("WP-05 four-language recipe printing preserves selections, nutrition and co
           route.request().method() === "GET" ? route.continue() : route.abort());
         const page = await noJs.newPage();
         await page.goto(server.base + recipe.routePath);
+        const nutrition = page.locator("[data-print-recipe-nutrition]");
+        assert.ok(await nutrition.isVisible(), locale + ": one-serving nutrition is visible without JavaScript");
+        const macroValues = await nutrition.locator("[data-recipe-nutrient] dd").allInnerTexts();
+        assert.equal(macroValues.length, 4);
         await page.emulateMedia({ media: "print" });
         assert.equal(await page.locator("[data-print-eaten-portion]").innerText(), portionCopy[locale].title + " · " + portionCopy[locale].single);
-        assert.ok(await page.locator("[data-print-recipe-nutrition] dl").isVisible(), locale + ": print styles available without hydration");
+        assert.ok(await nutrition.locator("dl").isVisible(), locale + ": print styles available without hydration");
+        assert.deepEqual(await nutrition.locator("[data-recipe-nutrient] dd").allInnerTexts(), macroValues);
         assert.ok(await page.locator(".ingredient-list").isVisible());
         assert.ok(await page.locator("#recipe-instructions").isVisible());
         await usePrintDisclosureFallback(page);
-        const details = page.locator("[data-print-recipe-nutrition]");
-        const fallback = page.locator("[data-print-recipe-nutrition] + .recipe-print-fallback");
-        assert.equal(await details.isVisible(), false);
-        assert.ok(await fallback.isVisible());
-        assert.equal(await fallback.locator("dd:visible").count(), 4);
-        const estimate = page.locator(".recipe-glycemic-load .recipe-print-fallback:visible");
-        assert.ok(await estimate.count(), locale + ": GL explanation survives without JavaScript or disclosure support");
+        assert.ok(await nutrition.isVisible(), locale + ": visible nutrition needs no disclosure fallback");
+        assert.equal(await page.locator("[data-print-recipe-nutrition] + .recipe-print-fallback").count(), 0);
+        assert.deepEqual(await nutrition.locator("[data-recipe-nutrient] dd:visible").allInnerTexts(), macroValues);
+        assert.equal(await nutrition.locator('[data-energy-status="UNAVAILABLE"] dd').innerText(), toolUi[locale].unavailableValue);
+        for (const part of ["method", "sources", "technical"]) {
+          const disclosure = page.locator(`[data-gk-evidence-part="${part}"]`);
+          const fallback = page.locator(`[data-gk-evidence-part="${part}"] + .recipe-print-fallback`);
+          assert.equal(await disclosure.isVisible(), false);
+          assert.ok(await fallback.isVisible(), locale + ": GL " + part + " survives without JavaScript or disclosure support");
+        }
       } finally { await noJs.close(); }
     }
 
@@ -1224,18 +1252,20 @@ test("WP-05 four-language recipe printing preserves selections, nutrition and co
       await page.emulateMedia({ media: "print" });
       const partialNutrition = page.locator("[data-print-recipe-nutrition]");
       assert.ok(await partialNutrition.getByText(toolUi.fi.partialNutrition, { exact: true }).isVisible());
-      assert.equal(await partialNutrition.locator("dd").count(), Object.values(partial.nutrition).filter(value => value !== null).length);
+      assert.equal(await partialNutrition.locator("[data-recipe-nutrient] dd").count(), Object.values(partial.nutrition).filter(value => value !== null).length);
+      assert.equal(await partialNutrition.locator('[data-energy-status="UNAVAILABLE"] dd').innerText(), toolUi.fi.unavailableValue);
 
       const missing = siteContent.recipes.find(row => row.locale === "fi" && Object.values(row.nutrition).every(value => value === null));
       assert.ok(missing, "published recipe without numeric nutrition");
       await page.goto(server.base + missing.routePath);
       const missingNutrition = page.locator("[data-print-recipe-nutrition]");
       assert.ok(await missingNutrition.getByText(toolUi.fi.missing, { exact: true }).isVisible());
-      assert.equal(await missingNutrition.locator("dd").count(), 0);
+      assert.equal(await missingNutrition.locator("[data-recipe-nutrient] dd").count(), 0);
+      assert.equal(await missingNutrition.locator('[data-energy-status="UNAVAILABLE"] dd').innerText(), toolUi.fi.unavailableValue);
       await usePrintDisclosureFallback(page);
-      const missingFallback = page.locator("[data-print-recipe-nutrition] + .recipe-print-fallback");
-      assert.ok(await missingFallback.getByText(toolUi.fi.missing, { exact: true }).isVisible());
-      assert.equal(await missingFallback.locator("dd").count(), 0);
+      assert.ok(await missingNutrition.getByText(toolUi.fi.missing, { exact: true }).isVisible());
+      assert.equal(await missingNutrition.locator("[data-recipe-nutrient] dd").count(), 0);
+      assert.equal(await page.locator("[data-print-recipe-nutrition] + .recipe-print-fallback").count(), 0);
     } finally { await context.close(); }
     assert.equal(completed, 4);
     t.diagnostic("WP-05 summary " + JSON.stringify({ a4Prints: completed, cooking: completed, noJs: completed, side: "PASS", partial: "PASS", missing: "PASS" }));

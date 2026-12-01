@@ -66,7 +66,7 @@ async function login(page,modal) {
       ? route.continue():route.abort());
     const page=await context.newPage();
     await page.goto(base);
-    await page.getByRole("button",{name:"Oma reseptikirja",exact:true}).click();
+    await page.locator(".site-footer").getByRole("button",{name:"Oma reseptikirja",exact:true}).click();
     const modal=page.getByRole("dialog",{name:"Oma reseptikirja"});
     token=await login(page,modal);
     const value={title:"",ingredients:[{item:"porkkana",amount:null,unit:""}],

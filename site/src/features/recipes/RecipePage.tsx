@@ -1,4 +1,4 @@
-import { EstimateDetails, EstimateSummary, MissingEstimate, OriginalGkCoverageNote, RecipePrintFallback } from "../glycemic-load/GlycemicLoadEvidence";
+import { EstimateConfidence, EstimateDetails, EstimateSummary, MissingEstimate, OriginalGkCoverageNote } from "../glycemic-load/GlycemicLoadEvidence";
 import { RecipeFeedbackButton } from "../feedback/feedback-context";
 import { gkCopy } from "../glycemic-load/glycemic-load-copy";
 import { ChocolateComparison } from './ChocolateComparisonFi';
@@ -13,7 +13,7 @@ import type { RecipeImage } from "@/types/content";
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate, useNavigationType, useOutletContext, type Location } from "react-router-dom";
 import { useContent } from "@/lib/content";
-import { glycemicLoadPath, recipeIndexPath, recipeLocaleFromPath, recipeLocaleName, recipeUi } from "./recipe-i18n";
+import { glycemicLoadPath, recipeIndexPath, recipeLocaleFromPath, recipeUi } from "./recipe-i18n";
 import { formatRecipeIngredient, hasFractionalEgg, ingredientNumberLocales, nextServingCount } from "./servings";
 import { toolUi } from "./recipe-tools";
 import { recipeInstructionId } from "./instruction-metadata";
@@ -57,7 +57,7 @@ function RecipePageContent({ entry, visit }: { entry: string | null; visit: stri
   const navigate = useNavigate();
   const navigationType = useNavigationType();
   const previousLocation = useOutletContext<Location | null>();
-  const { recipe, translations, glycemicRecipe } = useContent();
+  const { recipe, glycemicRecipe } = useContent();
   const defaults = recipe?.servings ?? 1;
   const remembered = entry && navigationType === "POP" ? cookingHistory.get(entry) : undefined;
   const [servings, setServings] = useState(remembered?.servings ?? defaults);
@@ -157,35 +157,27 @@ function RecipePageContent({ entry, visit }: { entry: string | null; visit: stri
       ? recipe.notesHtml.replace("<strong>GK: ei määritetty.</strong>", "<strong>Numeerista GK-arvoa ei ole määritetty.</strong>")
       : recipe.notesHtml)
     : recipe.notesHtml;
-  const nutritionTitle = nutritionItems.length ? tools.nutritionPerRecipeServing : labels.nutrition;
-  const nutritionContent = (markWithheld: boolean) => <>
-    <p className="recipe-disclosure" data-f25-nutrition-status={markWithheld && withholdNutrition ? "SOURCE_REVIEW_WITHHELD" : undefined}>{withholdNutrition ? "Ravintoarvojen julkaisu on keskeytetty, koska annoksen ainesosakohtainen laskenta tai tuotematch ei ole vielä hyväksyttävä. Lähtöarvoja ei näytetä virheellisen tarkkoina. Katso reseptin lähdehuomautus." : nutritionItems.length ? tools.nutrition : tools.missing}</p>
-    {nutritionItems.length > 0 && nutritionItems.length < Object.keys(recipe.nutrition).length
-      ? <p className="recipe-disclosure">{tools.partialNutrition}</p> : null}
-    {nutritionItems.length ? <dl className="nutrition-list">{nutritionItems.map(([key, value]) => <div key={key}><dt>{labels.nutrients[key]}</dt><dd>{nutritionNumber.format(value)} g</dd></div>)}</dl> : null}
-  </>;
   return <article className="page-section recipe-page"><div className="container container--narrow">
     <nav className="article-breadcrumbs" aria-label={labels.breadcrumb}><Link to={recipe.locale === "fi" ? "/" : `/${recipe.locale === "sv" ? "sv/recept" : `${recipe.locale}/recipes`}/`}>{labels.indexTitle}</Link><span aria-hidden="true">/</span><span>{recipe.title}</span></nav>
     <header className="recipe-header"><p className="eyebrow">{[recipe.category, ...(recipe.additionalCategories ?? [])].map(category => labels.category[category]).join(" · ")}</p><h1>{recipe.title}</h1><p className="article-excerpt">{recipe.description}</p>
+      <div className="recipe-facts">{recipe.timeTotalMin ? <span>{recipe.timeTotalMin} {labels.minutes}</span> : null}{recipe.difficulty ? <span>{labels.difficulty}: {recipe.difficulty}</span> : null}</div>
       <div className="recipe-actions"><Link to={{ search, hash: "#recipe-instructions" }} state={{ recipeCookingVisit: visit }} onClick={event => {
         if (event.button !== 0 || event.metaKey || event.altKey || event.ctrlKey || event.shiftKey) return;
         track("View Instructions");
         document.getElementById("recipe-instructions")?.focus();
       }}>{tools.jump}</Link>{hydrated ? <button type="button" onClick={() => { track("Print Recipe"); window.print(); }}>{tools.print}</button> : null}<RecipeFeedbackButton locale={locale} recipeId={recipe.recipeId} pagePath={recipe.routePath} /></div>
-      <div className="recipe-facts">{recipe.timeTotalMin ? <span>{recipe.timeTotalMin} {labels.minutes}</span> : null}{recipe.difficulty ? <span>{labels.difficulty}: {recipe.difficulty}</span> : null}</div>
-      {translations.length > 1 ? <nav className="recipe-languages" aria-label={labels.languages}>{translations.map((entry) => <Link key={entry.locale} lang={entry.locale} hrefLang={entry.locale} aria-current={entry.locale === recipe.locale ? "page" : undefined} to={entry.routePath}>{recipeLocaleName(entry.locale)}</Link>)}</nav> : null}
     </header>
     {reviewNotice ? <aside className="recipe-panel" role="note" data-f25-source-hold={recipe.recipeId}><h2>{reviewNotice.heading}</h2><p>{reviewNotice.details}</p><p>{reviewNotice.allergens}</p></aside> : null}
     {recipe.image ? <RecipeHeroImage key={recipe.image.src} image={recipe.image} /> : null}
     <p className="print-servings">{tools.servings}: {servings}</p>
     <div className="recipe-layout">
-      <section className="recipe-panel" aria-labelledby="recipe-ingredients-title"><div className="recipe-panel__heading"><h2 id="recipe-ingredients-title">{labels.ingredients}</h2><div className="serving-control" role="group" aria-labelledby="recipe-batch-label"><span id="recipe-batch-label">{portionWords.batch}</span>{hydrated ? <button type="button" aria-label={labels.decrease} disabled={servings <= 1} onClick={() => { track("Adjust Servings"); setServings((value) => nextServingCount(value, -1)); }}>−</button> : null}<output aria-live="polite">{servings}</output>{hydrated ? <button type="button" aria-label={labels.increase} onClick={() => { track("Adjust Servings"); setServings((value) => nextServingCount(value, 1)); }}>+</button> : null}</div></div>
+      <section className="recipe-panel recipe-ingredients" aria-labelledby="recipe-ingredients-title"><div className="recipe-panel__heading"><h2 id="recipe-ingredients-title">{labels.ingredients}</h2><div className="serving-control" role="group" aria-labelledby="recipe-batch-label"><span id="recipe-batch-label">{portionWords.batch}</span>{hydrated ? <button type="button" aria-label={labels.decrease} disabled={servings <= 1} onClick={() => { track("Adjust Servings"); setServings((value) => nextServingCount(value, -1)); }}>−</button> : null}<output aria-live="polite">{servings}</output>{hydrated ? <button type="button" aria-label={labels.increase} onClick={() => { track("Adjust Servings"); setServings((value) => nextServingCount(value, 1)); }}>+</button> : null}</div></div>
         <ul className="ingredient-list">{ingredients.map((ingredient, index) =>
           <li key={`${ingredient.item}-${index}`}>{formatRecipeIngredient(ingredient, servings, recipe.servings, locale)}</li>)}</ul>
         {ingredients.some(ingredient => hasFractionalEgg(ingredient, servings, recipe.servings))
           ? <p>{tools.eggFraction}</p> : null}
       </section>
-      <section className="recipe-panel" aria-labelledby="recipe-instructions"><h2 id="recipe-instructions" tabIndex={-1}>{labels.instructions}</h2>
+      <section className="recipe-panel recipe-instructions" aria-labelledby="recipe-instructions"><h2 id="recipe-instructions" tabIndex={-1}>{labels.instructions}</h2>
         {servings !== recipe.servings ? <p className="recipe-disclosure recipe-scaled-note">{tools.scaled(recipe.servings)}</p> : null}
         {recipe.ingredientPreparation?.length ? <div className="rich-text">
           <h3>{tools.ingredientPreparation}</h3>
@@ -194,25 +186,39 @@ function RecipePageContent({ entry, visit }: { entry: string | null; visit: stri
         {recipe.instructionStepsHtml?.length ? <>
           {hydrated ? <div className="step-controls">
             <p aria-live="polite">{tools.progress}: {completed.length}/{recipe.instructionStepsHtml.length}</p>
-            <button type="button" onClick={() => setCompleted([])}>{tools.reset}</button>
+            <button type="button" disabled={completed.length === 0} onClick={() => setCompleted([])}>{tools.reset}</button>
           </div> : null}
           <div className="rich-text"><ol className={hydrated ? "recipe-steps" : undefined}>
             {recipe.instructionStepsHtml.map((step, index) => {
               const id = recipeInstructionId("step", index);
               return hydrated ? <li key={id} id={id} data-complete={completed.includes(index)}><div>
-                <label className="recipe-step-toggle"><input type="checkbox" aria-label={`${tools.completed}: ${index + 1}`} checked={completed.includes(index)} onChange={(event) => {
+                <label className="recipe-step-toggle"><input type="checkbox" aria-label={`${tools.completed}: ${index + 1}`} aria-describedby={`${id}-text`} checked={completed.includes(index)} onChange={(event) => {
                   const checked = event.currentTarget.checked;
                   if (checked && completed.length === 0) track("Start Cooking");
                   if (checked && completed.length + 1 === recipe.instructionStepsHtml?.length) track("Complete Recipe");
                   setCompleted(values => checked ? [...values, index] : values.filter(value => value !== index));
                 }} /></label>
-                <div className="recipe-step-text" dangerouslySetInnerHTML={{ __html: step }} />
+                <div className="recipe-step-text" id={`${id}-text`} dangerouslySetInnerHTML={{ __html: step }} />
               </div></li> : <li key={id} id={id} dangerouslySetInnerHTML={{ __html: step }} />;
             })}
           </ol></div>
         </> : <div className="rich-text" dangerouslySetInnerHTML={{ __html: recipe.instructionsHtml }} />}
       </section>
-      <section className="recipe-panel" data-nutrition-scope="ORIGINAL_RECIPE"><h2>{hasGkVariant?gkScopeUi[locale].originalNutrition:labels.nutrition}</h2>{hasGkVariant?<p className="recipe-disclosure" data-macro-separation="gk-only"><strong>{gkScopeUi[locale].macroNotice}</strong></p>:null}
+      <section className="recipe-panel recipe-nutrition" data-nutrition-scope="ORIGINAL_RECIPE"><h2>{hasGkVariant ? gkScopeUi[locale].originalNutrition : tools.nutritionAndGk}</h2>{hasGkVariant?<p className="recipe-disclosure" data-macro-separation="gk-only"><strong>{gkScopeUi[locale].macroNotice}</strong></p>:null}
+        <section className="recipe-nutrition__serving" aria-labelledby="recipe-nutrition-serving-title" data-print-recipe-nutrition>
+          <h3 id="recipe-nutrition-serving-title">{tools.nutritionPerRecipeServing}</h3>
+          <p className="recipe-disclosure" data-f25-nutrition-status={withholdNutrition ? "SOURCE_REVIEW_WITHHELD" : undefined}>{withholdNutrition ? "Ravintoarvojen julkaisu on keskeytetty, koska annoksen ainesosakohtainen laskenta tai tuotematch ei ole vielä hyväksyttävä. Lähtöarvoja ei näytetä virheellisen tarkkoina. Katso reseptin lähdehuomautus." : nutritionItems.length ? tools.nutrition : tools.missing}</p>
+          {!withholdNutrition ? <>
+            <dl className="nutrition-list">
+              {/* The public recipe contract has no approved energy or micronutrient fields yet. */}
+              <div data-energy-status="UNAVAILABLE"><dt>{tools.energy} (kcal)</dt><dd>{tools.unavailableValue}</dd></div>
+              {nutritionItems.map(([key, value]) => <div key={key} data-recipe-nutrient={key}><dt>{labels.nutrients[key]}</dt><dd>{nutritionNumber.format(value)} g</dd></div>)}
+            </dl>
+            {nutritionItems.length > 0 ? <p className="recipe-disclosure">{nutritionItems.length < Object.keys(recipe.nutrition).length ? tools.partialNutrition : tools.unavailableNutrition}</p> : null}
+          </> : null}
+        </section>
+        <section className="recipe-nutrition__portion" aria-labelledby="recipe-eaten-portion-title">
+        <h3 id="recipe-eaten-portion-title">{portionWords.title}</h3>
         <RecipePortionSummary recipe={recipe} evidence={portionEvidence} carbs={portionCarbs}
           multiplier={eatenPortion} batchServings={servings} onChange={hydrated && (portionCarbs || glycemicLoad || portionEvidence?.verbal || portionEvidence?.ingredientPortion) ? setEatenPortion : undefined} />
         {withholdNutrition ? <div className="recipe-glycemic-load" data-gk-scope="ORIGINAL_RECIPE" data-gk-status={undefinedGkLabel ? "NOT_DEFINED" : "WITHHELD_SOURCE_REVIEW"}><p className="recipe-disclosure">{undefinedGkLabel ? <><strong>{undefinedGkLabel}</strong>. Tähän valmistusversioon ei ole riittävästi luotettavaa GI-lähdetietoa GK:n laskentaan.</> : "GK-arviota ei näytetä ennen tämän reseptin raaka-aine- ja ravintoarvoperustan uudelleentarkistusta."}</p></div> : glycemicLoad ? <div className="recipe-glycemic-load" data-gk-scope="ORIGINAL_RECIPE" data-gk-status="CALCULATED">
@@ -221,15 +227,15 @@ function RecipePageContent({ entry, visit }: { entry: string | null; visit: stri
             <dd aria-live="polite" data-portion-gk>{glValue}{eatenPortion === 1 ? ` ${glUnit}` : ""}</dd>
           </div></dl>}
           {gkClass.text ? <p className="recipe-glycemic-load__class" data-original-gk-class={gkClass.category}>{gkClass.text}</p> : null}
+          <EstimateConfidence locale={locale} confidence={glycemicLoad.confidence} label={gkCopy[locale].recipeReliability} />
           <OriginalGkCoverageNote coverage={glycemicLoad.originalGkCoverage} locale={locale} multiplier={eatenPortion} />
           {portionEvidence?.alternatives ? <GkAlternatives choices={portionEvidence.alternatives} locale={locale} multiplier={eatenPortion} /> : null}
           {gkClass.rounding ? <p className="recipe-disclosure">{gkClass.rounding}</p> : null}
           {gkMethodLink}
-          <EstimateDetails result={glycemicLoad} locale={locale} recipePrint
+          <EstimateDetails result={glycemicLoad} locale={locale} recipePrint recipeLayout
             notes={<>
-              <EstimateSummary result={glycemicLoad} locale={locale} />
+              <EstimateSummary result={glycemicLoad} locale={locale} showConfidence={false} />
               {glycemicLoad.assessmentType && !ingredientGk && !glycemicLoad.closedRecoveryC && !glycemicLoad.boundedPolyolC ? <p>{modelledNote}</p> : null}
-              {!glycemicLoad.assessmentType ? <p>{labels.glycemicLoadNote}</p> : null}
               {glycemicLoad.omittedAvailableCarbohydratePerServingG > 0 && !glycemicLoad.originalGkCoverage
                 ? <p>{labels.glycemicLoadOmission(new Intl.NumberFormat(numberLocale, { maximumSignificantDigits: 1 }).format(glycemicLoad.omittedAvailableCarbohydratePerServingG))}</p>
                 : null}
@@ -246,11 +252,7 @@ function RecipePageContent({ entry, visit }: { entry: string | null; visit: stri
         </div>}
         {!withholdNutrition && portionEvidence?.sideCarbohydrate ? <SideCarbohydrateComparison key={`${recipe.recipeId}:${locale}`}
           side={portionEvidence.sideCarbohydrate} locale={locale} carbs={portionCarbs} multiplier={eatenPortion} interactive={hydrated} /> : null}
-        <details className="gk-evidence__details" data-recipe-print-expanded data-print-recipe-nutrition>
-          <summary>{nutritionTitle}</summary>
-          {nutritionContent(true)}
-        </details>
-        <RecipePrintFallback title={nutritionTitle}>{nutritionContent(false)}</RecipePrintFallback>
+        </section>
         {recipe.dietClass ? <p className="recipe-disclosure">{tools.diet}</p> : null}</section>
       {gkVariants.map(variant => <GkOnlyVariantPanel key={variant.versionId}
         variant={variant} locale={recipe.locale} servings={servings} originalHasGk={Boolean(glycemicLoad || portionEvidence?.verbal)}

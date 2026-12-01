@@ -4,6 +4,11 @@ export const gkCopy = {
   fi: {
     variantLimit: "Arvio pätee vain kuvattuihin raaka-aineisiin, määriin ja valmistustapaan.",
     reliability: "Luotettavuus",
+    recipeReliability: "Arvion luotettavuus",
+    recipeHow: "Miten arvio muodostuu?",
+    recipeSources: "Lähteet",
+    recipeTechnical: "Tekniset tiedot",
+    recipePersonal: "GK on raaka-ainetiedoista laskettu arvio annosta kohti, ei valmiista ateriasta mitattu arvo. Oma verensokerivaste voi vaihdella.",
     levels: {
       HIGH: "Korkea",
       MEDIUM: "Kohtalainen",
@@ -59,6 +64,11 @@ export const gkCopy = {
   en: {
     variantLimit: "The estimate applies to the ingredients, amounts and preparation described below.",
     reliability: "Confidence",
+    recipeReliability: "Estimate confidence",
+    recipeHow: "How is the estimate formed?",
+    recipeSources: "Sources",
+    recipeTechnical: "Technical details",
+    recipePersonal: "GL is estimated per serving from ingredient data, not measured in the finished meal. Your blood sugar response may vary.",
     levels: {
       HIGH: "High",
       MEDIUM: "Moderate",
@@ -114,6 +124,11 @@ export const gkCopy = {
   sv: {
     variantLimit: "Uppskattningen gäller ingredienserna, mängderna och tillagningen som beskrivs nedan.",
     reliability: "Tillförlitlighet",
+    recipeReliability: "Uppskattningens tillförlitlighet",
+    recipeHow: "Hur tas uppskattningen fram?",
+    recipeSources: "Källor",
+    recipeTechnical: "Tekniska uppgifter",
+    recipePersonal: "GL är en beräknad uppskattning per portion utifrån ingredienserna, inte ett uppmätt värde för den tillagade måltiden. Ditt blodsockersvar kan variera.",
     levels: {
       HIGH: "Hög",
       MEDIUM: "Måttlig",
@@ -169,6 +184,11 @@ export const gkCopy = {
   th: {
     variantLimit: "ค่าประมาณใช้ได้เฉพาะวัตถุดิบ ปริมาณ และวิธีปรุงที่ระบุในรายละเอียด",
     reliability: "ความเชื่อมั่น",
+    recipeReliability: "ความเชื่อมั่นของค่าประมาณ",
+    recipeHow: "ค่าประมาณนี้ได้มาอย่างไร",
+    recipeSources: "แหล่งข้อมูล",
+    recipeTechnical: "รายละเอียดทางเทคนิค",
+    recipePersonal: "ค่า GL เป็นค่าประมาณต่อหนึ่งที่จากข้อมูลวัตถุดิบ ไม่ใช่ค่าที่วัดจากอาหารที่ปรุงเสร็จแล้ว การตอบสนองของระดับน้ำตาลในเลือดของแต่ละคนอาจแตกต่างกัน",
     levels: {
       HIGH: "สูง",
       MEDIUM: "ปานกลาง",

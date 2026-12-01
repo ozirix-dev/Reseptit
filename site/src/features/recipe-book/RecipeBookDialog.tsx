@@ -65,6 +65,7 @@ export default function RecipeBookDialog({ config, onClose }: { config: BookConf
   const [pending, setPending] = useState(false);
   const [notice, setNotice] = useState("");
   const dialog = useRef<HTMLDialogElement>(null);
+  const recipeTitle = useRef<HTMLInputElement>(null);
   const lastRequest = useRef<{ fingerprint: string; id: string } | undefined>(undefined);
   const busy = useRef(false);
 
@@ -189,9 +190,10 @@ export default function RecipeBookDialog({ config, onClose }: { config: BookConf
     setFields(old => ({ ...old, [name]: value })); setRights(false);
   }
 
-  return <dialog className="recipe-book-dialog" ref={dialog} aria-labelledby="recipe-book-title" onCancel={event => { event.preventDefault(); onClose(); }} lang="fi">
+  return <dialog className="recipe-book-dialog" ref={dialog} aria-labelledby="recipe-book-title" aria-describedby="recipe-book-privacy" onCancel={event => { event.preventDefault(); onClose(); }} lang="fi">
     <h2 id="recipe-book-title">Oma reseptikirja</h2>
     <button type="button" autoFocus onClick={onClose}>Sulje</button>
+    <p id="recipe-book-privacy">Kirjoita tänne omia yksityisiä reseptejäsi. Julkaisuehdotuksen lähettäminen toimitukselle on erillinen toiminto.</p>
     <p role="status">{notice}</p>
     {!token ? <form onSubmit={authenticate}>
       <label>Sähköposti <input type="email" required autoComplete="email" value={email} disabled={sent || pending}
@@ -206,7 +208,10 @@ export default function RecipeBookDialog({ config, onClose }: { config: BookConf
       })}>Kirjaudu ulos</button>{" "}
       <button type="button" disabled={pending} onClick={() => void execute(() => refresh(token))}>Päivitä lista</button>
       <h3>Omat reseptit</h3>
-      <button type="button" disabled={pending} onClick={() => open(null)}>Uusi resepti</button>
+      {!pending && !notice && book.recipes.length === 0 && <p>Sinulla ei vielä ole omia reseptejä. Aloita luomalla ensimmäinen reseptisi.</p>}
+      <button type="button" disabled={pending} onClick={() => {
+        open(null); requestAnimationFrame(() => recipeTitle.current?.focus());
+      }}>Luo oma resepti</button>
       <ul>{book.recipes.map(item => <li key={item.id}><button type="button" disabled={pending} onClick={() => void execute(async () => {
         const opened = await client.open(token, item.id);
         if (opened) open(opened); else setNotice("Reseptiä ei löytynyt.");
@@ -215,7 +220,7 @@ export default function RecipeBookDialog({ config, onClose }: { config: BookConf
       <form onSubmit={save}>
         <fieldset disabled={pending}>
           <legend>{recipe ? "Muokkaa reseptiä" : "Uusi yksityinen resepti"}</legend>
-          <label>Nimi <input required maxLength={180} value={fields.title} onChange={event => field("title", event.target.value)} /></label>
+          <label>Nimi <input ref={recipeTitle} required maxLength={180} value={fields.title} onChange={event => field("title", event.target.value)} /></label>
           <label>Annosmäärä <input type="number" min="1" max="999" step="1" value={fields.servings}
             onChange={event => field("servings", event.target.value)} /></label>
           <label>Ainekset, yksi per rivi. Voit kirjoittaa määrän muodossa 2 | dl | maito.

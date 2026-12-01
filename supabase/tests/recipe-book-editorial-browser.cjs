@@ -79,7 +79,7 @@ async function login(page,dialog,role){
       ?route.continue():route.abort());
     const page=await context.newPage();
     await page.goto(base);
-    await page.getByRole("button",{name:"Oma reseptikirja",exact:true}).click();
+    await page.locator(".site-footer").getByRole("button",{name:"Oma reseptikirja",exact:true}).click();
     const dialog=page.getByRole("dialog",{name:"Oma reseptikirja"});
     const owner=await login(page,dialog,"owner");
     ownerToken=owner.access_token;

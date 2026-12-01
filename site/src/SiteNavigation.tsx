@@ -6,6 +6,7 @@ import type { RecipeLocale } from "@/types/content";
 import type { TranslationLink } from "@/content/route-data";
 import { privacyLocaleFromPath, privacyPaths } from "@/features/privacy/privacy-copy";
 import { track } from "@/features/privacy/analytics";
+import { RecipeBookButton } from "@/features/recipe-book/RecipeBookButton";
 
 interface SiteNavigationProps {
   pathname: string;
@@ -147,6 +148,7 @@ export function SiteNavigation({ pathname, locale, availableLocales, translation
         <Link to={recipeIndexPath(locale)} onClick={event => closeMobileMenus(event, recipeIndexPath(locale))} aria-current={!blog && !method && !privacy ? "page" : undefined}>{labels.recipes}</Link>
         <Link to="/ruokaopas/" hrefLang="fi" onClick={event => closeMobileMenus(event, "/ruokaopas/")} aria-current={blog ? "page" : undefined}>{labels.blog}</Link>
         <Link to={glycemicLoadPath(locale)} onClick={event => closeMobileMenus(event, glycemicLoadPath(locale))} aria-current={method ? "page" : undefined}>{labels.method}</Link>
+        <RecipeBookButton />
       </nav>
     </details>
     {availableLocales.length > 1 && <details className="site-language-menu" ref={languages} open>

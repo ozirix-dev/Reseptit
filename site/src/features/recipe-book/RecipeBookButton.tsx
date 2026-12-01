@@ -1,22 +1,48 @@
-import { lazy, Suspense, useRef, useState } from "react";
+import { createContext, lazy, Suspense, useContext, useRef, useState, type ReactNode } from "react";
 import { configuredBook } from "./recipe-book-client";
 
 const RecipeBookDialog = lazy(() => import("./RecipeBookDialog"));
-const config = configuredBook();
+const RecipeBookContext = createContext<{
+  open: (trigger: HTMLButtonElement) => void;
+  isOpen: boolean;
+} | null>(null);
 
-export function RecipeBookButton() {
+function visible(element: HTMLElement | null): element is HTMLElement {
+  if (!element?.isConnected || !element.getClientRects().length || element.closest("[hidden], [inert]")) return false;
+  const closedMenu = element.closest("details:not([open])");
+  if (closedMenu && closedMenu.querySelector(":scope > summary") !== element) return false;
+  return getComputedStyle(element).visibility !== "hidden";
+}
+
+/** One dialog shared by the navigation and footer; it stays outside collapsible menus. */
+export function RecipeBookProvider({ children }: { children: ReactNode }) {
+  const [config] = useState(configuredBook);
   const [open, setOpen] = useState(false);
-  const trigger = useRef<HTMLButtonElement>(null);
+  const trigger = useRef<HTMLButtonElement | null>(null);
   function close() {
     setOpen(false);
-    // The trigger remains mounted; restore keyboard focus after dismissing the modal.
-    requestAnimationFrame(() => trigger.current?.focus());
+    const opener = trigger.current;
+    requestAnimationFrame(() => {
+      // A breakpoint change can close the menu while focus remains in the dialog.
+      const summary = opener?.closest("details:not([open])")?.querySelector<HTMLElement>(":scope > summary") ?? null;
+      const target = visible(opener) ? opener : visible(summary) ? summary : document.getElementById("main");
+      if (visible(target)) target.focus({ preventScroll: true });
+    });
   }
-  if (!config) return null;
-  return <>
-    <button ref={trigger} type="button" onClick={() => setOpen(true)} lang="fi">Oma reseptikirja</button>
-    {open && <Suspense fallback={<p role="status" lang="fi">Avataan reseptikirjaa…</p>}>
+  return <RecipeBookContext.Provider value={config ? {
+    open: opener => { trigger.current = opener; setOpen(true); },
+    isOpen: open,
+  } : null}>
+    {children}
+    {config && open && <Suspense fallback={<p role="status" lang="fi">Avataan reseptikirjaa…</p>}>
       <RecipeBookDialog config={config} onClose={close} />
     </Suspense>}
-  </>;
+  </RecipeBookContext.Provider>;
+}
+
+export function RecipeBookButton() {
+  const book = useContext(RecipeBookContext);
+  if (!book) return null;
+  return <button className="recipe-book-trigger" type="button" aria-haspopup="dialog"
+    aria-expanded={book.isOpen} onClick={event => book.open(event.currentTarget)} lang="fi">Oma reseptikirja</button>;
 }

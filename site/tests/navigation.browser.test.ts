@@ -2,8 +2,10 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { spawn } from "node:child_process";
 import path from "node:path";
+import { build } from "vite";
+import react from "@vitejs/plugin-react";
 import { launchBrowser } from "./launch-browser";
-import type { Page } from "playwright";
+import type { Locator, Page } from "playwright";
 
 const base = "http://127.0.0.1:4182";
 
@@ -224,5 +226,200 @@ test("navigation keeps separate menus and restores scroll correctly across all l
     } finally {
       await noJs.close();
     }
+  }
+});
+
+// Exercise the real gated controls, dialog and CSS without a live Auth service.
+// The dialog must outlive a menu closing at a breakpoint, then restore visible focus.
+test("recipe-book navigation shares one gated dialog and restores visible focus", async t => {
+  const origin = "http://127.0.0.1:4173";
+  const api = "http://127.0.0.1:58521";
+  const root = path.resolve(import.meta.dirname, "..");
+  const entry = "virtual:recipe-book-navigation-fixture.tsx";
+  const resolved = "\0" + entry;
+  const fixture = `
+import React from "react";
+import { createRoot } from "react-dom/client";
+import { createMemoryRouter, RouterProvider, useLocation } from "react-router-dom";
+import { SiteNavigation } from "@/SiteNavigation";
+import { RecipeBookProvider, RecipeBookButton } from "@/features/recipe-book/RecipeBookButton";
+import "@/styles.css";
+const locale = new URLSearchParams(location.search).get("locale") || "fi";
+function Fixture() {
+  const { pathname } = useLocation();
+  return <RecipeBookProvider><div className="site-shell">
+    <header className="site-header"><div className="container site-header__inner">
+      <a href="/" className="site-brand"><strong>Reseptit</strong></a>
+      <SiteNavigation pathname={pathname} locale={locale}
+        availableLocales={["fi", "en", "sv", "th"]} translations={[]} />
+    </div></header>
+    <main id="main" className="container site-main" tabIndex={-1}><h1>Recipe book navigation</h1></main>
+    <footer className="site-footer"><div className="container"><RecipeBookButton /></div></footer>
+  </div></RecipeBookProvider>;
+}
+const router = createMemoryRouter([{ path: "*", element: <Fixture /> }]);
+createRoot(document.getElementById("fixture")).render(<RouterProvider router={router} />);
+`;
+  async function bundle(enabled: boolean) {
+    const result = await build({
+      root, configFile: false, logLevel: "error",
+      plugins: [react(), {
+        name: "recipe-book-navigation-fixture",
+        resolveId(id) { if (id === entry) return resolved; },
+        load(id) { if (id === resolved) return fixture; },
+      }],
+      resolve: { alias: { "@": path.resolve(root, "src") } },
+      define: {
+        __RECIPE_SITE_TARGET__: JSON.stringify({ basePath: "/", baseUrl: origin, noIndex: true, production: false }),
+        "import.meta.env.VITE_RECIPAVO_BOOK_ENABLED": JSON.stringify(enabled ? "true" : "false"),
+        "import.meta.env.VITE_RECIPAVO_BOOK_LOCAL_TEST": '"true"',
+        "import.meta.env.VITE_RECIPAVO_BOOK_URL": JSON.stringify(api),
+        "import.meta.env.VITE_RECIPAVO_BOOK_PUBLISHABLE_KEY": '"synthetic-navigation-test"',
+      },
+      build: { write: false, cssCodeSplit: false, rollupOptions: { input: entry } },
+    });
+    const files = new Map<string, { body: string | Buffer; contentType: string }>();
+    const styles: string[] = [];
+    let script = "";
+    for (const part of Array.isArray(result) ? result : [result]) {
+      assert.ok("output" in part, "expected an in-memory fixture build");
+      for (const item of part.output) {
+        const name = "/" + item.fileName;
+        if (item.type === "chunk") {
+          files.set(name, { body: item.code, contentType: "text/javascript" });
+          if (item.isEntry) script = name;
+        } else if (item.fileName.endsWith(".css")) {
+          styles.push(name);
+          files.set(name, { body: typeof item.source === "string" ? item.source : Buffer.from(item.source), contentType: "text/css" });
+        }
+      }
+    }
+    assert.ok(script && styles.length, "fixture includes real JS and CSS");
+    const html = '<!doctype html><html lang="fi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,">' +
+      styles.map(href => '<link rel="stylesheet" href="' + href + '">').join("") +
+      '</head><body><div id="fixture"></div><script type="module" src="' + script + '"></script></body></html>';
+    return { files, html };
+  }
+  const disabled = await bundle(false);
+  const enabled = await bundle(true);
+  const browser = await launchBrowser();
+  t.after(() => browser.close());
+
+  async function createPage(built: Awaited<ReturnType<typeof bundle>>, locale = "fi") {
+    const context = await browser.newContext({ viewport: { width: 1366, height: 850 }, reducedMotion: "reduce", serviceWorkers: "block" });
+    const errors: string[] = [];
+    const requests: string[] = [];
+    const responses: Record<string, unknown> = {
+      "/auth/v1/otp": {},
+      "/auth/v1/verify": { access_token: "synthetic-navigation-token" },
+      "/rest/v1/rpc/recipe_book_read": { recipes: [], proposals: [], isEditor: false },
+      "/rest/v1/rpc/recipe_book_cursor_page": { items: [], nextCursor: null },
+    };
+    await context.route("**/*", async route => {
+      const request = route.request();
+      const url = new URL(request.url());
+      if (url.origin === api && Object.hasOwn(responses, url.pathname) && ["POST", "OPTIONS"].includes(request.method())) {
+        const headers = { "access-control-allow-origin": origin, "access-control-allow-methods": "POST, OPTIONS", "access-control-allow-headers": "apikey, authorization, content-type" };
+        if (request.method() === "OPTIONS") return route.fulfill({ status: 204, headers });
+        requests.push(url.pathname);
+        return route.fulfill({ status: 200, headers, contentType: "application/json", body: JSON.stringify(responses[url.pathname]) });
+      }
+      if (url.origin === origin && request.method() === "GET") {
+        if (url.pathname === "/") return route.fulfill({ contentType: "text/html", body: built.html });
+        const file = built.files.get(url.pathname);
+        if (file) return route.fulfill(file);
+      }
+      errors.push("Unexpected fixture request: " + request.method() + " " + url.href);
+      await route.abort();
+    });
+    const page = await context.newPage();
+    page.on("pageerror", error => errors.push(error.message));
+    await page.goto(origin + "/?locale=" + locale);
+    await page.locator(".site-primary-nav").waitFor();
+    return { context, page, errors, requests };
+  }
+  const off = await createPage(disabled);
+  try {
+    assert.equal(await off.page.locator(".recipe-book-trigger").count(), 0, "disabled feature hides both entry points");
+    assert.equal(await off.page.locator("dialog.recipe-book-dialog").count(), 0);
+    assert.deepEqual(off.requests, []);
+    assert.deepEqual(off.errors, []);
+  } finally { await off.context.close(); }
+
+  for (const locale of ["fi", "en", "sv", "th"]) {
+    const { context, page, errors, requests } = await createPage(enabled, locale);
+    try {
+      const nav = page.locator(".site-primary-nav .recipe-book-trigger");
+      const footer = page.locator(".site-footer .recipe-book-trigger");
+      const summary = page.locator(".site-primary-menu > summary");
+      const dialog = page.getByRole("dialog", { name: "Oma reseptikirja", exact: true });
+      const close = dialog.getByRole("button", { name: "Sulje", exact: true });
+      const assertFocused = async (target: Locator) => {
+        await target.and(page.locator(":focus")).waitFor({ state: "visible" });
+        assert.equal(await target.evaluate(node => node === document.activeElement), true, `${locale}: visible focus destination`);
+      };
+      assert.equal(await page.getByRole("button", { name: "Oma reseptikirja", exact: true }).count(), 2);
+      assert.equal(await nav.getAttribute("aria-haspopup"), "dialog");
+      assert.equal(await footer.getAttribute("lang"), "fi");
+      await nav.press("Enter");
+      await dialog.waitFor();
+      assert.equal(await page.locator("dialog.recipe-book-dialog").count(), 1, `${locale}: shared dialog`);
+      await assertFocused(close);
+
+      await page.setViewportSize({ width: 320, height: 850 });
+      await page.waitForFunction(() => !document.querySelector<HTMLDetailsElement>(".site-primary-menu")?.open);
+      assert.equal(await nav.isVisible(), false, `${locale}: original opener is now hidden`);
+      assert.equal(await dialog.isVisible(), true, `${locale}: dialog stays outside closed menu`);
+      await assertFocused(close);
+      await page.keyboard.press("Escape");
+      await dialog.waitFor({ state: "detached" });
+      await assertFocused(summary);
+
+      await summary.press("Enter");
+      const box = await nav.boundingBox();
+      assert.ok(box && box.x >= -0.5 && box.x + box.width <= 320.5 && box.height >= 44, `${locale}: mobile trigger fits and has a 44px target`);
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `${locale}: no overflow at 320px`);
+      await nav.press("Enter");
+      await dialog.waitFor();
+      await close.click();
+      await dialog.waitFor({ state: "detached" });
+      await assertFocused(nav);
+
+      await nav.press("Enter");
+      await dialog.waitFor();
+      await page.setViewportSize({ width: 1366, height: 850 });
+      await page.waitForFunction(() => document.querySelector<HTMLDetailsElement>(".site-primary-menu")?.open);
+      await page.keyboard.press("Escape");
+      await dialog.waitFor({ state: "detached" });
+      await assertFocused(nav);
+
+      await footer.press("Enter");
+      await dialog.waitFor();
+      assert.equal(await page.locator("dialog.recipe-book-dialog").count(), 1);
+      await assertFocused(close);
+      await page.setViewportSize({ width: 320, height: 850 });
+      await page.waitForFunction(() => !document.querySelector<HTMLDetailsElement>(".site-primary-menu")?.open);
+      await close.click();
+      await dialog.waitFor({ state: "detached" });
+      await assertFocused(footer);
+      assert.deepEqual(requests, [], "opening the book does not contact Auth");
+
+      if (locale === "fi") {
+        await footer.press("Enter");
+        await dialog.waitFor();
+        await dialog.getByLabel("Sähköposti").fill("synthetic@example.test");
+        await dialog.getByRole("button", { name: "Lähetä kertakoodi", exact: true }).click();
+        await dialog.getByLabel("Kertakoodi").fill("123456");
+        await dialog.getByRole("button", { name: "Kirjaudu", exact: true }).click();
+        await dialog.getByText("Sinulla ei vielä ole omia reseptejä. Aloita luomalla ensimmäinen reseptisi.", { exact: true }).waitFor();
+        assert.equal(await dialog.locator("#recipe-book-privacy").isVisible(), true);
+        await dialog.getByRole("button", { name: "Luo oma resepti", exact: true }).click();
+        await assertFocused(dialog.getByLabel("Nimi", { exact: true }));
+        await page.keyboard.press("Escape");
+        await dialog.waitFor({ state: "detached" });
+        await assertFocused(footer);
+      }
+      assert.deepEqual(errors, [], `${locale}: fixture errors`);
+    } finally { await context.close(); }
   }
 });
