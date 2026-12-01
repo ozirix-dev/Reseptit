@@ -1,6 +1,5 @@
 param(
-  [Parameter(Mandatory=$true)]
-  [ValidateSet("native-zoom","pagination","editorial","pages-runtime","all-safe")]
+  [ValidateSet("native-zoom","pagination","editorial","pages-runtime")]
   [string]$Task,
   [string]$ExpectedHead,
   [switch]$List,
@@ -18,7 +17,8 @@ $tasks=[ordered]@{
   "pages-runtime"="recipavo-qa-pages-runtime.ps1"
 }
 if ($List) { $tasks.GetEnumerator() | ForEach-Object { "$($_.Key): $($_.Value)" }; return }
-$chosen=if($Task -eq "all-safe"){@("native-zoom","pagination")}else{@($Task)}
+if (-not $Task) { throw "Specify -Task or -List" }
+$chosen=@($Task)
 foreach($name in $chosen) {
   $file=Join-Path $PSScriptRoot $tasks[$name]
   if (-not (Test-Path $file)) { throw "Runner missing: $file" }
