@@ -238,8 +238,9 @@ test('Pages Function source must be present and retain guarded GET and POST befo
     const guarded='export function onRequestGet() { return json(405, { error: "method_not_allowed" }); }\n'+
       'export async function onRequestPost() { if (env.FEEDBACK_ENABLED !== "true") return; }\n';
     await writeFile(route,guarded);
+    await writeFile(join(api,'recipe-book-check.ts'),'export async function onRequest() {}');
     assert.deepEqual(await verifyPagesFunctions(root),
-      {functionsRoot:'site/functions',feedbackRoute:'GET 405; POST guarded'});
+      {functionsRoot:'site/functions',feedbackRoute:'GET 405; POST guarded',bookRoute:'onRequest'});
     await writeFile(route,guarded.replace('json(405','json(200'));
     await assert.rejects(()=>verifyPagesFunctions(root),/GET must remain/);
     await writeFile(route,guarded.replace('FEEDBACK_ENABLED','other_variable'));
@@ -248,6 +249,24 @@ test('Pages Function source must be present and retain guarded GET and POST befo
     await assert.rejects(()=>verifyPagesFunctions(root),/Missing Pages Function/);
   } finally { await rm(root,{recursive:true,force:true}); }
 });
+test('Pages Functions predeploy guard rejects a missing, invalid or handlerless recipe book route',async()=>{
+  const root=await mkdtemp(join(tmpdir(),'recipavo-book-function-'));
+  try {
+    const api=join(root,'functions','api');
+    await mkdir(api,{recursive:true});
+    await writeFile(join(api,'feedback.ts'),
+      'export function onRequestGet() { return json(405, { error: "method_not_allowed" }); }\n'+
+      'export async function onRequestPost() { if (env.FEEDBACK_ENABLED !== "true") return; }\n');
+    const book=join(api,'recipe-book-check.ts');
+    await assert.rejects(()=>verifyPagesFunctions(root),/Missing Pages Function: functions\/api\/recipe-book-check\.ts/);
+    await mkdir(book);
+    await assert.rejects(()=>verifyPagesFunctions(root),/not a regular file: recipe-book-check\.ts/);
+    await rm(book,{recursive:true});
+    await writeFile(book,'/*\nexport async function onRequest() {}\n*/\nasync function onRequest() {}');
+    await assert.rejects(()=>verifyPagesFunctions(root),/recipe book onRequest handler is missing/);
+  } finally { await rm(root,{recursive:true,force:true}); }
+});
+
 test('Pages Functions predeploy guard rejects missing source directory',async()=>{
   const root=await mkdtemp(join(tmpdir(),'recipavo-no-functions-'));
   try { await assert.rejects(()=>verifyPagesFunctions(root),/Missing Pages Functions directory/); }

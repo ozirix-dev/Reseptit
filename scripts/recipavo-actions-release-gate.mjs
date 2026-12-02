@@ -240,7 +240,6 @@ export async function verifyPagesFunctions(siteRoot) {
   const site=path.resolve(siteRoot);
   const functions=path.join(site,'functions');
   const api=path.join(functions,'api');
-  const entry=path.join(api,'feedback.ts');
   for(const folder of [functions,api]) {
     let state;
     try { state=await lstat(folder); }
@@ -248,18 +247,25 @@ export async function verifyPagesFunctions(siteRoot) {
     must(state.isDirectory() && !state.isSymbolicLink(),
       'Pages Functions directory is not a real directory');
   }
-  let state;
-  try { state=await lstat(entry); }
-  catch { throw new Error('HOLD: Missing Pages Function: functions/api/feedback.ts'); }
-  must(state.isFile() && !state.isSymbolicLink(), 'Pages Function source is not a regular file');
-  const source=await readFile(entry,'utf8');
+  async function readFunction(name) {
+    const entry=path.join(api,name);
+    let state;
+    try { state=await lstat(entry); }
+    catch { throw new Error('HOLD: Missing Pages Function: functions/api/'+name); }
+    must(state.isFile() && !state.isSymbolicLink(), 'Pages Function source is not a regular file: '+name);
+    return readFile(entry,'utf8');
+  }
+  const source=await readFunction('feedback.ts');
   must(/export\s+function\s+onRequestGet\s*\(/.test(source) &&
        /json\s*\(\s*405\s*,\s*\{\s*error:\s*["']method_not_allowed["']\s*\}/.test(source),
     'Pages feedback GET must remain a 405 method_not_allowed function');
   must(/export\s+async\s+function\s+onRequestPost\s*\(/.test(source) &&
        /FEEDBACK_ENABLED/.test(source),
     'Pages feedback POST feature gate is missing');
-  return {functionsRoot:'site/functions',feedbackRoute:'GET 405; POST guarded'};
+  const book=await readFunction('recipe-book-check.ts');
+  must(/^export[ \t]+async[ \t]+function[ \t]+onRequest[ \t]*\(/m.test(book.replace(/\/\*[\s\S]*?\*\//g,'')),
+    'Pages recipe book onRequest handler is missing');
+  return {functionsRoot:'site/functions',feedbackRoute:'GET 405; POST guarded',bookRoute:'onRequest'};
 }
 
 export async function verifyBookLive({sha,mode,fetcher=fetch}) {
