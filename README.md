@@ -22,9 +22,12 @@ Tämä repo on reseptisisällön ja verkkosovelluksen kanoninen lähde.
   ja ilman JavaScriptiä selattava reseptikirjasto.
 
 Kieliversioiden ja ravintotietojen kattavuus vaihtelee resepteittäin.
-Käyttäjien yksityinen reseptikirja ja julkaisuehdotusten käsittely ovat
-[suunnitteilla](https://github.com/ozirix-dev/Reseptit/issues/969),
-eivät tämän dokumentin perusteella käytössä olevia ominaisuuksia.
+Yksityisen reseptikirjan ja julkaisuehdotusten käsittelyn rajattu
+[pilottitoteutus](docs/product/recipavo-private-recipe-book-pilot.md) on mainissa.
+Pilotin FI-käyttöliittymä ja ehdotusvertailu ovat oletuksena poissa käytöstä;
+käyttöönotto edellyttää erillistä ympäristö- ja käyttöönottovarmennusta.
+Mainiin yhdistäminen ei tarkoita yleistä saatavuutta. Julkisten reseptien
+selaaminen ei edellytä reseptikirjan käyttöönottoa.
 
 ## Ravintolaskenta ja glykeeminen kuorma
 
@@ -32,13 +35,24 @@ Ravintoarvioita muodostetaan reseptin ainesosista, määristä ja annosjaosta
 lähteisiin sidotulla laskennalla. Arvot ovat laskennallisia arvioita,
 eivät valmiista ruoasta tehtyjä laboratoriomittauksia.
 
-- Energia, proteiini, rasva ja hiilihydraatit voidaan arvioida annosta
-  kohden. Kenttäkohtainen näyttö mahdollistaa myös osittaiset ravintoarviot.
+- Julkinen reseptin ravintosopimus sisältää nettohiilihydraatit,
+  kokonaishiilihydraatit, proteiinin ja rasvan yhtä reseptiannosta kohti.
+  Kenttäkohtainen näyttö mahdollistaa myös osittaiset ravintoarviot.
+  Energia ja mikroaineet eivät vielä kuulu tähän julkiseen tietosopimukseen.
+- Valmistettavan erän annosmäärä muuttaa ainesmääriä, ei yhden
+  reseptiannoksen kiinteitä ravintoarvoja. Oma syötävä annos vaikuttaa
+  hiilihydraatti- ja GK-arvioihin, kun kyseinen näyttö sallii skaalauksen.
+  Sanallinen tai pyöristetty GK-arvio voi koskea vain tavallista annosta.
 - Glykeemisen indeksin (GI) lähteet ja reseptin imeytyvien hiilihydraattien
   määrät tukevat glykeemisen kuorman arviointia, kun näyttö riittää.
 - Laskenta ja hyväksyntä sidotaan tarkastettuun reseptiversioon.
-- Puuttuvaa tai epäluotettavaa arvoa ei korvata nollalla. Numeerinen GK
-  jätetään perustellusti määrittämättä, jos luotettava arvio ei ole mahdollinen.
+- Puuttuvaa, epäluotettavaa tai julkaisematta pidettyä arvoa ei korvata
+  nollalla. Numeerinen GK jätetään perustellusti määrittämättä, jos luotettava
+  arvio ei ole mahdollinen.
+- GK-luokitus, lähdenäytön luotettavuus ja hiilihydraattikattavuus ovat
+  eri asioita. Suuri kattavuus ei yksin osoita luotettavaa GK-lukua.
+  Katso [ravintoevidenssi](docs/nutrition-evidence.md) ja
+  [GI/GK-ylläpito](docs/nutrition/gi-gk-yllapito.md).
 
 Tiedot tukevat myös verensokeriaan seuraavien käyttäjien annosvalintoja.
 GK on arvio, ei ennuste yksittäisen henkilön verensokerivasteesta eikä
@@ -88,6 +102,7 @@ Katso [julkaisuarkkitehtuuri](docs/julkaisuarkkitehtuuri_github_pages.md).
 - `assets/`: tarkistussummiin sidottu kuva-aineiston manifesti.
 - `site/`: Vite/React-sovellus, sisältöbuild, esirenderöinti ja testit.
 - `meta/`: luokitukset, ravintokentät ja käännössanasto.
+- `supabase/`: yksityisen reseptikirjapilotin migraatiot ja testit.
 - `docs/`: ylläpito-ohjeet ja päivätyt tarkistusraportit.
 - `reseptit/raakileet/`, `arkisto/`, `reseptit/_mallipohjat/` ja `tmp/` eivät ole julkaisulähteitä.
 
@@ -235,7 +250,8 @@ julkaisusta riippumattoman buildin ja staattiset tarkistukset. Cloudflare-tuotan
 Cloudflare Pages -esikatselu varmennetaan erikseen täsmälliseen versioon
 sidottuna. Hyväksyttävät, toisistaan riippumattomat reseptit voidaan julkaista
 mukautuvissa erissä; vaikea GK- tai turvallisuustapaus ei saa estää muita
-valmiita reseptejä. Merge tehdään projektin Repo Guard -menettelyllä.
+valmiita reseptejä. Merge tehdään voimassa olevan [AGENTS.md:n](AGENTS.md)
+menettelyllä, mukaan lukien mahdollinen dokumentoitu Repo Guard -poikkeus.
 Katso [julkaisuarkkitehtuuri](docs/julkaisuarkkitehtuuri_github_pages.md),
 [SEO-seuranta ja Search Console](docs/seo-monitoring.md),
 [eräjulkaisujen toimintatapa](docs/rinnakkaiset-codex-ajot.md) ja
