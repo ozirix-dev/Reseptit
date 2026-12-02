@@ -1,0 +1,39 @@
+name: Recipavo QA launcher
+on:
+  pull_request:
+    paths: &qa_paths
+      - recipavo-qa-local.ps1
+      - site/tests/recipavo-qa-launcher.test.ps1
+      - supabase/tests/recipe-book-fail-closed.test.cjs
+      - site/functions/api/recipe-book-check.ts
+      - site/package.json
+      - site/package-lock.json
+      - .github/workflows/recipavo-qa-launcher.yml
+  push:
+    branches: [main]
+    paths: *qa_paths
+
+permissions:
+  contents: read
+
+jobs:
+  launcher:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: '22'
+      - name: Install test dependencies
+        run: npm.cmd ci --no-fund --no-audit
+        working-directory: site
+      - name: Test local receipts and simulated publication
+        run: |
+          ./site/tests/recipavo-qa-launcher.test.ps1 -RepoPath (Get-Location).Path -ExpectedHead (git rev-parse HEAD)
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

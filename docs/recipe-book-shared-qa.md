@@ -36,3 +36,40 @@ Vertaa löytyviä tiedostoja repon testeihin ja siirrä vain katselmoidut, toimi
 Käyttäjän toimittamasta `recipavo-qa-scripts(4).zip`-paketista löytyi ennestään käytössä oleva `recipavo-qa.ps1` (`status/pages/browser/integration/all`), lisäksi `recipavo-qa-run.ps1`, `recipavo-qa-publish.ps1` ja `recipavo-qa-sql.ps1`. Ne ovat eri QA-työnkulku kuin reseptikirjan uusi valitsin; siksi uusi valitsin nimettiin `recipavo-qa-recipe-book.ps1`:ksi eikä vanhaa juurikäynnistintä ylikirjoiteta. Vanhoja paikallisia skriptejä ei ole vielä versioitu tästä ZIPistä; niiden PR-/ympäristösidonnaisuus on katselmoitava ennen mahdollista siirtoa.
 
 `reference/editorial-pagination.cjs` on keskeneräinen ja jättää kirjoituksia/roolimyöntöjä ilman siivousta; älä aja. `reference/brave-native200.cjs` ja `reference/recipe-book-native200.playwright.js` ovat vanhoja kokeita, eivät korvaa repon hyväksyttyä native-zoom-runneria. ZIP sisältää myös kokonaisen `reference/brave-qa-profile`-selainprofiilin (eväste-, kirjautumis- ja historiatietokantoja), jota **ei saa commitoida tai levittää**. `reference/qa-environment.json` sisältää vanhan HEADin ja konekohtaisia polkuja; se on historiallista näyttöä, ei yhteinen konfiguraatio.
+
+## Paikallinen QA-käynnistin (#1081)
+
+Aja repon juuresta PowerShell 7:llä puhtaassa, erillisessä QA-kopiossa. Asenna ensin
+`site`-hakemiston lukitustiedoston mukaiset riippuvuudet komennolla `npm ci`.
+Paikallinen käynnistin käyttää asennettua Repo Guardia repon tunnistamiseen.
+
+```powershell
+pwsh -NoProfile -File ./recipavo-qa-local.ps1 -RepoPath (Get-Location).Path -ExpectedHead (git rev-parse HEAD) -Task pages-safety
+```
+
+| Valitsin | Tarkistus |
+| --- | --- |
+| `status` | Repo Guard, tarkka HEAD ja puhdas työkopio |
+| `pages-safety` | Pages Functionin fail-closed-testit synteettisillä syötteillä |
+| `pages` | Nykyinen Pages-runtime-runner, joka tarvitsee revision mukaisen `site/dist`-koonnin sekä paikallisen Supabasen ja Wranglerin |
+| `integration` | Nykyinen reseptikirjan editorial-runner |
+| `browser` | Nykyinen reseptikirjan pagination-runner |
+| `nutrition` | `test:nutrition` |
+| `glycemic` | GK-aineiston valmistelu ja `test:glycemic`. `-ImageRoot` tarvitaan manifestilla varmennetuille kuville. Generoidut koontitiedostot päivittyvät QA-kopiossa |
+| `all` | Kaikki kuusi testiä sarjassa. Ensimmäinen FAIL tai BLOCKED pysäyttää ajon |
+
+`integration` ja `browser` käyttävät paikallista Supabasea, Mailpitia ja
+Brave-esikatselua. Tarkka HEAD tarkistetaan esikatselun
+`/data/recipe-book-corpus.json`-vastauksesta ennen testiä ja sen jälkeen.
+Nykyiset runtime-runnerit hoitavat synteettisten testitietojen siivouksen.
+
+Oletusajo tallentaa kuitin omaan tilapäishakemistoon. Julkaisu edellyttää
+`-Publish -PrNumber <numero>`, avoimen PR:n tarkkaa HEADia ja kaikkien
+valittujen testien PASSia. Käynnistin tarkistaa PR:n ennen testausta ja ennen
+Repo Guard -kirjoitusta. Kohteena on issue #1081. `-WhatIf` pysähtyy
+lukutilan esitarkastukseen. Mahdollisen epäselvän kirjoitusvasteen jälkeen
+tarkista issue ennen uusinta-ajoa.
+
+Windows-CI käyttää simuloitua julkaisua. Se testaa myös väärän HEADin, väärän
+PR:n ja esikatselun revision vaihtumisen ilman asennettua Repo Guardia,
+selaimen käyttäjäprofiilia tai paikallisia palveluja.

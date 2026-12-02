@@ -1,0 +1,173 @@
+param([string]$RepoPath, [string]$ExpectedHead)
+$ErrorActionPreference = 'Stop'
+$launch = Join-Path $PSScriptRoot '../../recipavo-qa-local.ps1'
+$global:qa_realGit = (Get-Command git.exe).Source
+$global:qa_realNode = (Get-Command node.exe).Source
+$global:qa_testHead = $ExpectedHead
+$global:qa_fail = $false
+$global:qa_mockApplyStatus = $null
+$global:qa_missing = $false
+$global:qa_changeDuring = $false
+$global:qa_lookupCount = 0
+$global:qa_guardCalls = [Collections.Generic.List[string]]::new()
+$global:qa_expectedPr = 41
+function git {
+    if ($args -contains 'symbolic-ref') { $global:LASTEXITCODE = 0; return 'test/qa-synthetic' }
+    & $global:qa_realGit @args
+    $global:LASTEXITCODE = $LASTEXITCODE
+}
+function gh {
+    if ($args.Count -ne 4 -or $args[0] -ne 'api' -or $args[2] -ne '--hostname' -or $args[3] -ne 'github.com' -or $args[1] -notmatch '^repos/ozirix-dev/Reseptit/pulls/([0-9]+)$') { throw 'Unexpected mocked gh call' }
+    $global:qa_lookupCount++
+    $prHead = if ($global:qa_changeDuring -and $global:qa_lookupCount -ge 2) { '8' * 40 } else { $global:qa_testHead }
+    @{
+        number = $global:qa_expectedPr; state = 'open'
+        head = @{sha = $prHead; ref = 'test/qa-synthetic'; repo = @{full_name = 'ozirix-dev/Reseptit'}}
+        base = @{ref = 'main'; repo = @{full_name = 'ozirix-dev/Reseptit'}}
+    } | ConvertTo-Json -Depth 4 -Compress
+    $global:LASTEXITCODE = 0
+}
+function python {
+    if ($args -contains '--apply') {
+        if (-not $global:qa_mockApplyStatus) { throw 'Unexpected mocked apply' }
+        $global:qa_guardCalls.Add('mock-apply')
+        @{status=$global:qa_mockApplyStatus; url='https://github.com/ozirix-dev/Reseptit/issues/1081#issuecomment-1'} | ConvertTo-Json -Compress
+        $global:LASTEXITCODE = 0
+        return
+    }
+    if ($args -contains 'check') {
+        $global:qa_guardCalls.Add('check')
+    } elseif ($args -contains 'issue-comment') {
+        $global:qa_guardCalls.Add('issue-comment')
+        $bodyPath = $args[[Array]::IndexOf($args, '--body-file') + 1]
+        $body = [IO.File]::ReadAllText($bodyPath)
+        if (-not $body.Contains("PR #41 at $ExpectedHead") -or $body.Contains('SYNTHETIC_SECRET_SHOULD_STAY_PRIVATE')) {
+            throw 'Unexpected mocked publication body'
+        }
+    } else { throw 'Unexpected mocked Repo Guard route' }
+    $global:LASTEXITCODE = 0
+}
+function node {
+    if ($global:qa_fail) {
+        Write-Output 'SYNTHETIC_SECRET_SHOULD_STAY_PRIVATE'
+        $global:LASTEXITCODE = 17
+    } else {
+        & $global:qa_realNode @args
+        $global:LASTEXITCODE = $LASTEXITCODE
+    }
+}
+function Test-Path {
+    param([string]$LiteralPath, [string]$PathType)
+    # CI intentionally runs without a Repo Guard installation. The python
+    # mock above handles the simulated guard operations and validates writes.
+    $mockGuard = Join-Path $env:USERPROFILE '.codex/repo-guard/repo_guard.py'
+    if ($LiteralPath -eq $mockGuard -and $PathType -eq 'Leaf') { return $true }
+    if ($global:qa_missing -and $LiteralPath -match '[/\\]node_modules[/\\]esbuild$') { return $false }
+    if ($LiteralPath -like '*BraveSoftware*brave.exe') { return $true }
+    if ($PathType) { Microsoft.PowerShell.Management\Test-Path -LiteralPath $LiteralPath -PathType $PathType }
+    else { Microsoft.PowerShell.Management\Test-Path -LiteralPath $LiteralPath }
+}
+
+function Test-Connection {
+    param($TargetName, $TcpPort, $TimeoutSeconds, [switch]$Quiet, $ErrorAction)
+    if ($TargetName -ne '127.0.0.1' -or $TcpPort -notin @(58521,4173,58524) -or -not $Quiet) {
+        throw 'Unexpected mocked connection probe'
+    }
+    return $true
+}
+function Invoke-RestMethod {
+    param($Uri, $TimeoutSec, $MaximumRedirection, [switch]$NoProxy)
+    if ($Uri -ne 'http://127.0.0.1:4173/data/recipe-book-corpus.json' -or
+        $TimeoutSec -ne 3 -or $MaximumRedirection -ne 0 -or -not $NoProxy) {
+        throw 'Unexpected mocked preview probe'
+    }
+    $global:qa_previewCalls++
+    $revision = if ($global:qa_wrongPreview -eq 'before' -or
+        ($global:qa_wrongPreview -eq 'during' -and $global:qa_runtimeCalls -gt 0)) {
+        '9' * 40
+    } else { $global:qa_testHead }
+    @{ revision = $revision }
+}
+function pwsh {
+    $expectedPath = Join-Path $RepoPath $global:qa_runtimeFile
+    $expectedPlaywright = Join-Path $RepoPath 'site/node_modules/playwright-core'
+    if ($args.Count -ne 5 -or $args[0] -ne '-NoProfile' -or $args[1] -ne '-File' -or
+        $args[2] -ne $expectedPath -or $args[3] -ne '-ExpectedHead' -or
+        $args[4] -ne $global:qa_testHead -or $env:RECIPAVO_PLAYWRIGHT_CORE -ne $expectedPlaywright) {
+        throw 'Unexpected mocked runtime dispatch'
+    }
+    if ($global:qa_previewCalls -ne 1) { throw 'Preview was not checked before runtime dispatch' }
+    $global:qa_runtimeCalls++
+    $global:LASTEXITCODE = 0
+}
+function Check-Case {
+    param($Name, $Overall, $Publication, $Reason, $ExitCode, $ExpectedGuardCalls, $Extra)
+    $global:qa_guardCalls.Clear()
+    $global:qa_lookupCount = 0
+    $global:LASTEXITCODE = 0
+    $arguments = @{RepoPath=$RepoPath; ExpectedHead=$ExpectedHead; Task='pages-safety'}
+    foreach ($key in $Extra.Keys) { $arguments[$key] = $Extra[$key] }
+    $output = @(& $launch @arguments)
+    $exitCodeSeen = $LASTEXITCODE
+    $line = ($output | Select-Object -Last 1) -split ' \| '
+    if ($line.Count -ne 4) { throw "$Name missing receipt: $output" }
+    $raw = [IO.File]::ReadAllText($line[2])
+    $receipt = $raw | ConvertFrom-Json
+    if ($receipt.overall -ne $Overall -or $receipt.publication -ne $Publication -or
+        $receipt.reason -ne $Reason -or $exitCodeSeen -ne $ExitCode -or
+        ($global:qa_guardCalls -join ',') -ne $ExpectedGuardCalls -or
+        $raw.Contains('SYNTHETIC_SECRET_SHOULD_STAY_PRIVATE')) {
+        throw "$Name mismatch, exit $exitCodeSeen, guard $global:qa_guardCalls, receipt $raw"
+    }
+    "$Name PASS"
+}
+Check-Case default PASS NOT_REQUESTED $null 0 'check' @{}
+Check-Case simulation PASS SIMULATED $null 0 'check,issue-comment' @{Publish=$true; PrNumber=41; WhatIf=$true}
+Check-Case wrong-head BLOCKED BLOCKED HEAD_MISMATCH 1 'check' @{Publish=$true; PrNumber=41; WhatIf=$true; ExpectedHead=('0'*40)}
+Check-Case wrong-pr BLOCKED BLOCKED PR_IDENTITY_MISMATCH 1 'check' @{Publish=$true; PrNumber=42; WhatIf=$true}
+Check-Case no-pr BLOCKED BLOCKED PUBLISH_REQUIRES_PR_AND_TEST 1 'check' @{Publish=$true; WhatIf=$true}
+Check-Case no-test BLOCKED BLOCKED PUBLISH_REQUIRES_PR_AND_TEST 1 'check' @{Task='status'; Publish=$true; PrNumber=41; WhatIf=$true}
+$global:qa_fail = $true
+Check-Case failed-test FAIL BLOCKED TEST_EXIT_17 1 'check' @{Publish=$true; PrNumber=41; WhatIf=$true}
+$global:qa_fail = $false
+$global:qa_missing = $true
+Check-Case blocked-dependency BLOCKED BLOCKED LOCAL_DEPENDENCY_MISSING 1 'check' @{Publish=$true; PrNumber=41; WhatIf=$true}
+$global:qa_missing = $false
+$global:qa_changeDuring = $true
+Check-Case changed-pr BLOCKED BLOCKED PR_IDENTITY_MISMATCH 1 'check' @{Publish=$true; PrNumber=41; WhatIf=$true}
+$global:qa_changeDuring = $false
+Check-Case post-failure-run PASS NOT_REQUESTED $null 0 'check' @{}
+
+$global:qa_mockApplyStatus = 'created'
+Check-Case mock-apply PASS APPLIED $null 0 'check,issue-comment,mock-apply' @{Publish=$true; PrNumber=41; Confirm=$false}
+$global:qa_mockApplyStatus = 'unexpected'
+Check-Case mock-unconfirmed PASS UNCONFIRMED REPO_GUARD_PUBLICATION_UNCONFIRMED 1 'check,issue-comment,mock-apply' @{Publish=$true; PrNumber=41; Confirm=$false}
+
+$originalPlaywright = $env:RECIPAVO_PLAYWRIGHT_CORE
+try {
+    foreach ($task in 'browser','integration') {
+        $global:qa_runtimeFile = if ($task -eq 'browser') { 'recipavo-qa-pagination.ps1' } else { 'recipavo-qa-editorial.ps1' }
+        $env:RECIPAVO_PLAYWRIGHT_CORE = if ($task -eq 'browser') { 'synthetic-parent-playwright' } else { $null }
+        $expectedParent = $env:RECIPAVO_PLAYWRIGHT_CORE
+        foreach ($mode in 'before','during','match') {
+            $global:qa_wrongPreview = $mode
+            $global:qa_previewCalls = 0
+            $global:qa_runtimeCalls = 0
+            if ($mode -eq 'match') {
+                Check-Case "$task-matching-preview" PASS NOT_REQUESTED $null 0 'check' @{Task=$task}
+            } else {
+                Check-Case "$task-wrong-preview-$mode" BLOCKED NOT_REQUESTED BROWSER_PREVIEW_REVISION_UNVERIFIED 1 'check' @{Task=$task}
+            }
+            $expectedCalls = if ($mode -eq 'before') { 0 } else { 1 }
+            if ($global:qa_runtimeCalls -ne $expectedCalls -or $global:qa_previewCalls -ne ($expectedCalls + 1)) {
+                throw "$task/$mode unexpected runtime or preview probe call count"
+            }
+            if ($env:RECIPAVO_PLAYWRIGHT_CORE -cne $expectedParent) {
+                throw "$task/$mode parent Playwright path leaked"
+            }
+        }
+    }
+} finally {
+    $env:RECIPAVO_PLAYWRIGHT_CORE = $originalPlaywright
+}
+'playwright-environment-restored PASS'
