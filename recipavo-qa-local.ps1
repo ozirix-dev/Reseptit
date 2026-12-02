@@ -1,0 +1,274 @@
+[CmdletBinding(SupportsShouldProcess)]
+param(
+    [Parameter(Mandatory)][string]$RepoPath,
+    [Parameter(Mandatory)][ValidatePattern('^[0-9a-f]{40}$')][string]$ExpectedHead,
+    [ValidateSet('status','pages-safety','pages','integration','browser','nutrition','glycemic','all')]
+    [string]$Task = 'status',
+    [ValidateRange(1,2147483647)][int]$PrNumber,
+    [string]$ImageRoot,
+    [switch]$Publish
+)
+
+$ErrorActionPreference = 'Stop'
+$PSNativeCommandUseErrorActionPreference = $false
+$project = 'ozirix-dev/Reseptit'
+$guard = Join-Path $env:USERPROFILE '.codex/repo-guard/repo_guard.py'
+$tasks = [ordered]@{
+    'pages-safety' = @{ file = 'supabase/tests/recipe-book-fail-closed.test.cjs'; dependency = 'site/node_modules/esbuild' }
+    'pages' = @{ file = 'recipavo-qa-pages-runtime.ps1'; runtime = $true }
+    'integration' = @{ file = 'recipavo-qa-editorial.ps1'; runtime = $true; brave = $true }
+    'browser' = @{ file = 'recipavo-qa-pagination.ps1'; runtime = $true; brave = $true }
+    'nutrition' = @{ file = 'site/package.json'; dependency = 'site/node_modules/tsx'; npm = 'test:nutrition' }
+    'glycemic' = @{ file = 'site/package.json'; dependency = 'site/node_modules/tsx'; npm = 'test:glycemic' }
+}
+
+$selected = switch ($Task) {
+    'status' {}
+    'all' { $tasks.Keys }
+    default { $Task }
+}
+$receipt = [ordered]@{
+    schemaVersion = 1
+    repository = $project
+    expectedHead = $ExpectedHead.ToLowerInvariant()
+    head = $null
+    pr = if ($PrNumber) { $PrNumber } else { $null }
+    task = $Task
+    startedUtc = [DateTime]::UtcNow.ToString('o')
+    finishedUtc = $null
+    checks = @()
+    overall = 'BLOCKED'
+    reason = $null
+    publicationUrl = $null
+    publication = if ($Publish) { 'BLOCKED' } else { 'NOT_REQUESTED' }
+}
+foreach ($name in $selected) {
+    $receipt.checks += [ordered]@{task = $name; status = 'NOT_RUN'; sourceSha256 = $null; durationMs = $null}
+}
+
+function Assert-Checkout {
+    $receipt.head = [string](& git -C $root rev-parse HEAD 2>$null)
+    if ($LASTEXITCODE -ne 0 -or $receipt.head -cne $receipt.expectedHead) { throw 'HEAD_MISMATCH' }
+    $tracked = & git -C $root status --porcelain --untracked-files=no 2>$null
+    if ($LASTEXITCODE -ne 0 -or $tracked) { throw 'CHECKOUT_NOT_CLEAN' }
+    # Existing runtime runners write these private local summaries in the checkout.
+    $untracked = & git -C $root ls-files --others --exclude-standard -- . `
+        ':(exclude,glob)qa-results/pages-runtime-*.json' `
+        ':(exclude,glob)qa-results/editorial-*.json' `
+        ':(exclude,glob)qa-results/pagination-*.json' 2>$null
+    if ($LASTEXITCODE -ne 0 -or $untracked) { throw 'CHECKOUT_NOT_CLEAN' }
+}
+
+function Assert-BrowserPreview {
+    try {
+        $corpus = Invoke-RestMethod -Uri 'http://127.0.0.1:4173/data/recipe-book-corpus.json' -TimeoutSec 3 -MaximumRedirection 0 -NoProxy
+        if ($corpus.revision -cne $receipt.expectedHead) { throw 'Preview revision differs' }
+    } catch { throw 'BROWSER_PREVIEW_REVISION_UNVERIFIED' }
+}
+
+function Assert-Pr {
+    $branch = & git -C $root symbolic-ref --quiet --short HEAD 2>$null
+    if ($LASTEXITCODE -ne 0 -or -not $branch) { throw 'PR_REQUIRES_NAMED_BRANCH' }
+    $raw = & gh api "repos/$project/pulls/$PrNumber" --hostname github.com 2>$null
+    if ($LASTEXITCODE -ne 0) { throw 'PR_LOOKUP_FAILED' }
+    try { $pr = ($raw -join [Environment]::NewLine) | ConvertFrom-Json }
+    catch { throw 'PR_LOOKUP_FAILED' }
+    if ($pr.number -ne $PrNumber -or $pr.state -ne 'open' -or
+        $pr.head.sha -cne $receipt.expectedHead -or $pr.head.ref -cne $branch -or
+        $pr.head.repo.full_name -ne $project -or $pr.base.repo.full_name -ne $project -or
+        $pr.base.ref -cne 'main') {
+        throw 'PR_IDENTITY_MISMATCH'
+    }
+}
+
+$mutex = [Threading.Mutex]::new($false, 'Local\Recipavo.QA')
+$locked = $false
+$directory = Join-Path ([IO.Path]::GetTempPath()) ('recipavo-qa-' + [Guid]::NewGuid().ToString('N'))
+$originalImageRoot = $env:PROJECT_IMAGE_ROOT
+$originalRecipeRoot = $env:RECIPE_SOURCE_ROOT
+$originalBrave = $env:BRAVE_PATH
+$originalPlaywright = $env:RECIPAVO_PLAYWRIGHT_CORE
+try {
+    try { $locked = $mutex.WaitOne(0) }
+    catch [Threading.AbandonedMutexException] {
+        $locked = $true
+        throw 'PREVIOUS_QA_INTERRUPTED_CHECK_FIXTURE_CLEANUP'
+    }
+    if (-not $locked) { throw 'QA_ALREADY_RUNNING' }
+
+    $root = (Resolve-Path -LiteralPath $RepoPath).ProviderPath
+    $gitRoot = [string](& git -C $root rev-parse --show-toplevel 2>$null)
+    if ($LASTEXITCODE -ne 0 -or [IO.Path]::GetFullPath($gitRoot) -ne $root) { throw 'NOT_REPOSITORY_ROOT' }
+    if (-not (Test-Path -LiteralPath $guard -PathType Leaf)) { throw 'REPO_GUARD_MISSING' }
+    & python $guard --project $project --path $root check *> $null
+    if ($LASTEXITCODE -ne 0) { throw 'REPO_GUARD_CHECK_FAILED' }
+    Assert-Checkout
+    if ($Publish -and (!$PrNumber -or $Task -eq 'status')) { throw 'PUBLISH_REQUIRES_PR_AND_TEST' }
+    if ($PrNumber) { Assert-Pr }
+
+    foreach ($check in $receipt.checks) {
+        $step = $tasks[$check.task]
+        $source = Join-Path $root $step.file
+        $null = & git -C $root ls-files --error-unmatch -- $step.file 2>$null
+        if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath $source -PathType Leaf)) {
+            $check.status = 'BLOCKED'
+            throw 'TRACKED_TEST_SOURCE_MISSING'
+        }
+        $check.sourceSha256 = (Get-FileHash -LiteralPath $source -Algorithm SHA256).Hash.ToLowerInvariant()
+        if (-not (Get-Command node -CommandType Application -ErrorAction SilentlyContinue) -or
+            ($step.dependency -and -not (Test-Path -LiteralPath (Join-Path $root $step.dependency))) -or
+            ($step.runtime -and -not (Get-Command npx.cmd -ErrorAction SilentlyContinue)) -or
+            ($step.npm -and -not (Get-Command npm.cmd -ErrorAction SilentlyContinue))) {
+            $check.status = 'BLOCKED'
+            throw 'LOCAL_DEPENDENCY_MISSING'
+        }
+        if ($check.task -eq 'glycemic') {
+            if (-not $ImageRoot -or -not (Test-Path -LiteralPath $ImageRoot -PathType Container)) {
+                $check.status = 'BLOCKED'
+                throw 'VERIFIED_IMAGE_ROOT_REQUIRED'
+            }
+            $env:PROJECT_IMAGE_ROOT = (Resolve-Path -LiteralPath $ImageRoot).ProviderPath
+            $env:RECIPE_SOURCE_ROOT = $null
+            & python (Join-Path $root 'site/scripts/restore-image-inputs.py') --manifest (Join-Path $root 'assets/images.manifest.json') --project $project --verify-root $env:PROJECT_IMAGE_ROOT *> $null
+            if ($LASTEXITCODE -ne 0) {
+                $check.status = 'BLOCKED'
+                throw 'IMAGE_MANIFEST_VERIFICATION_FAILED'
+            }
+            # content:sync recreates site/public/data. Refuse redirected output.
+            $dataDir = [IO.Path]::GetFullPath((Join-Path $root 'site/public/data'))
+            for ($item = [IO.DirectoryInfo]::new($dataDir); $item; $item = $item.Parent) {
+                if ($item.Exists -and ($item.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+                    $check.status = 'BLOCKED'
+                    throw 'GENERATED_OUTPUT_PATH_REDIRECTED'
+                }
+            }
+        }
+        if ($check.task -eq 'pages' -and -not (Test-Path -LiteralPath (Join-Path $root 'site/dist/data/recipe-book-corpus.json') -PathType Leaf)) {
+            $check.status = 'BLOCKED'
+            throw 'PINNED_PAGES_BUILD_MISSING'
+        }
+        if ($step.runtime) {
+            $ports = if ($step.brave) { 58521, 4173, 58524 } else { 58521 }
+            foreach ($port in $ports) {
+                if (-not (Test-Connection -TargetName '127.0.0.1' -TcpPort $port -TimeoutSeconds 1 -Quiet -ErrorAction SilentlyContinue)) {
+                    $check.status = 'BLOCKED'
+                    throw "LOCAL_SERVICE_UNAVAILABLE_$port"
+                }
+            }
+        }
+        if ($step.brave) {
+            $brave = Join-Path $env:ProgramFiles 'BraveSoftware/Brave-Browser/Application/brave.exe'
+            if (-not (Test-Path -LiteralPath $brave -PathType Leaf)) {
+                $check.status = 'BLOCKED'
+                throw 'INSTALLED_BRAVE_MISSING'
+            }
+            $playwright = Join-Path $root 'site/node_modules/playwright-core'
+            if (-not (Test-Path -LiteralPath (Join-Path $playwright 'package.json') -PathType Leaf)) {
+                $check.status = 'BLOCKED'
+                throw 'LOCAL_PLAYWRIGHT_MISSING'
+            }
+            $env:RECIPAVO_PLAYWRIGHT_CORE = $playwright
+            $env:BRAVE_PATH = $brave
+        }
+
+        Assert-Checkout
+        $timer = [Diagnostics.Stopwatch]::StartNew()
+        Push-Location -LiteralPath $root
+        try {
+            # Runtime wrappers check local Supabase and clean up their synthetic fixtures.
+            # Raw child output can contain credentials. Keep only the exit status here.
+            if ($step.runtime) {
+                if ($step.brave) {
+                    try { Assert-BrowserPreview }
+                    catch { $check.status = 'BLOCKED'; throw }
+                }
+                & pwsh -NoProfile -File $source -ExpectedHead $receipt.expectedHead *> $null
+            } elseif ($step.npm) {
+                if ($check.task -eq 'glycemic') {
+                    foreach ($command in @(
+                        @('content:sync'),
+                        @('audit:nutrition','--','--strict'),
+                        @('audit:glycemic-load')
+                    )) {
+                        & npm.cmd --prefix site run @command *> $null
+                        if ($LASTEXITCODE -ne 0) {
+                            $check.status = 'FAIL'
+                            $receipt.overall = 'FAIL'
+                            throw 'GLYCEMIC_PREPARATION_FAILED'
+                        }
+                    }
+                    Assert-Checkout
+                }
+                & npm.cmd --prefix site run $step.npm *> $null
+            } else {
+                & node --test $source *> $null
+            }
+            $code = $LASTEXITCODE
+        } finally {
+            Pop-Location
+            $check.durationMs = $timer.ElapsedMilliseconds
+        }
+        if ($code -ne 0) {
+            $check.status = 'FAIL'
+            $receipt.overall = 'FAIL'
+            throw "TEST_EXIT_$code"
+        }
+        if ($step.brave) {
+            try { Assert-BrowserPreview }
+            catch { $check.status = 'BLOCKED'; throw }
+        }
+        $check.status = 'PASS'
+    }
+
+    Assert-Checkout
+    if ($PrNumber) { Assert-Pr }
+    $receipt.overall = if ($receipt.checks.Count) { 'PASS' } else { 'CHECKED' }
+    if ($Publish) {
+        $null = [IO.Directory]::CreateDirectory($directory)
+        $body = Join-Path $directory 'issue-comment.md'
+        $lines = @("Local QA PASS for PR #$PrNumber at $($receipt.expectedHead)", '')
+        $lines += $receipt.checks | ForEach-Object { '- {0} PASS ({1} ms)' -f $_.task, $_.durationMs }
+        [IO.File]::WriteAllLines($body, [string[]]$lines)
+        $guardArgs = @($guard, '--project', $project, '--path', $root, 'issue-comment',
+            '--issue-url', "https://github.com/$project/issues/1081", '--body-file', $body)
+        & python @guardArgs *> $null
+        if ($LASTEXITCODE -ne 0) { throw 'REPO_GUARD_PUBLICATION_PREFLIGHT_FAILED' }
+        Assert-Checkout
+        Assert-Pr
+        if ($PSCmdlet.ShouldProcess("#1081, QA result for PR #$PrNumber", 'Publish through Repo Guard')) {
+            $receipt.publication = 'UNCONFIRMED'
+            $publicationResult = & python @guardArgs --apply 2>$null
+            if ($LASTEXITCODE -ne 0) { throw 'REPO_GUARD_PUBLICATION_UNCONFIRMED' }
+            $publication = (($publicationResult -join [Environment]::NewLine) | ConvertFrom-Json)
+            if ($publication.status -notin @('created','exists') -or
+                $publication.url -notmatch '^https://github\.com/ozirix-dev/Reseptit/issues/1081#issuecomment-[1-9][0-9]*$') {
+                throw 'REPO_GUARD_PUBLICATION_UNCONFIRMED'
+            }
+            $receipt.publicationUrl = $publication.url
+            $receipt.publication = 'APPLIED'
+        } else {
+            $receipt.publication = 'SIMULATED'
+        }
+    }
+} catch {
+    $message = $_.Exception.Message
+    $receipt.reason = if ($message -cmatch '^(?:[A-Z]+_)+[A-Z0-9_]+$') { $message } else { 'UNEXPECTED_QA_ERROR' }
+    if ($receipt.overall -ne 'FAIL' -and $receipt.publication -ne 'UNCONFIRMED') { $receipt.overall = 'BLOCKED' }
+} finally {
+    $env:PROJECT_IMAGE_ROOT = $originalImageRoot
+    $env:RECIPE_SOURCE_ROOT = $originalRecipeRoot
+    $env:BRAVE_PATH = $originalBrave
+    $env:RECIPAVO_PLAYWRIGHT_CORE = $originalPlaywright
+    try {
+        $receipt.finishedUtc = [DateTime]::UtcNow.ToString('o')
+        $null = [IO.Directory]::CreateDirectory($directory)
+        $out = Join-Path $directory 'receipt.json'
+        [IO.File]::WriteAllText($out, ($receipt | ConvertTo-Json -Depth 6))
+        $sha = (Get-FileHash -LiteralPath $out -Algorithm SHA256).Hash
+        Write-Output "$($receipt.overall) | publication=$($receipt.publication) | $out | SHA-256 $sha"
+    } finally {
+        if ($locked) { $mutex.ReleaseMutex() }
+        $mutex.Dispose()
+    }
+}
+if ($receipt.reason) { exit 1 }
