@@ -8,6 +8,49 @@
   may incorrectly point there; use the verified Reseptit checkout or its worktree.
 - Keep unfinished recipes as `status: draft` and follow the README and recipe schema.
 
+## Mandatory task initialization — GitHub-first and KMC
+
+- Before starting each new task or scheduled work cycle, read the current
+  repository's [AGENTS.md on GitHub main](https://github.com/ozirix-dev/Reseptit/blob/main/AGENTS.md)
+  and the canonical [Master AGENTS.md on GitHub main](https://github.com/ozirix-dev/Master/blob/main/AGENTS.md).
+  Read applicable path-specific instructions and current task/PR decisions
+  before changing files. Resolve and retain the actual revisions read; do not
+  rely solely on cached instructions or conversation history. A local Master
+  checkout may be used for working context but does not replace checking the
+  current canonical policy.
+- Use GitHub-native preflight as the primary route: repository identity, current
+  main, open PRs and overlapping paths, actual owner and single writer, remote
+  HEAD, PR stage, required CI, reviews and applicable HOLDs. Reuse unchanged
+  evidence. Apply the current Repo Guard policy below without inventing a
+  successful guard check. Do not introduce new MCP bridges or local workaround
+  scripts. Chat 1 retains integration and release coordination.
+- Apply **KMC — NO MANUAL DOWNLOAD** in all work: complete authorized work
+  directly whenever possible. Do not require the user to download files in a
+  browser, locate Downloads files or manually extract archives. When a genuine
+  Windows-only operation remains, use the common
+  [no-manual-download skill](https://github.com/ozirix-dev/codex/tree/main/skills/local/no-manual-download)
+  after its approved implementation is available and verified. Do not copy
+  the receiver into this repository or build a parallel implementation.
+- Prepare the reviewed work package and authorized HTTPS transfer, independently
+  pin its SHA-256, and provide one PowerShell 7 command where possible for
+  verified retrieval, safe extraction, authorized execution and validation.
+  Execute code only with an explicitly reviewed entrypoint bound to the target
+  repository, branch and HEAD. Never put secrets or signed transfer URLs in
+  Git. Check completed stages first; resume safely or report ALREADY DONE
+  without repeating side effects. Preserve local changes and synchronize a
+  clean local main by fast-forward only after authorized integration; never
+  reset or overwrite active work.
+- If the required policy, shared skill or transfer is unavailable, state the
+  specific limitation. Continue independent safe, authorized work; do not
+  perform actions that depend on missing instructions or bypass a technical
+  denial. Do not substitute manual downloads or an unverified launcher.
+  A manual fallback would require a separate explicit user exception.
+  A Draft PR is not proof of installed or adopted tooling.
+- Preserve all project-specific safety, quality, privacy, nutrition/GK/F25,
+  translation, image, CI, ownership and production release requirements.
+  Record relevant policy revisions and material blockers in the existing task
+  evidence, without adding a separate approval gate or per-task report.
+
 ## Temporary Repo Guard policy
 
 **Effective from 2026-12-01 until verified repair.**
@@ -35,9 +78,9 @@ the linked project workflow instructions.
 
 ## Autonomous Task Completion
 
-- Read the canonical workstation `AGENTS.md` at
-  `D:/Projects/_Hub/Master/AGENTS.md` where available and follow its Autonomous
-  Execution policy. Continue safe, authorized implementation, review, testing
+- Follow the Autonomous Execution policy in the canonical Master AGENTS.md
+  read during mandatory task initialization above. Continue safe, authorized
+  implementation, review, testing
   and integration until the delegated objective is complete. A completed PR,
   test or report may be an intermediate checkpoint.
 - Record blockers and continue independent, authorized work. Preserve the
