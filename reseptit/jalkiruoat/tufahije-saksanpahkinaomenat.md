@@ -49,9 +49,9 @@ Bosnialainen jälkiruoka, jossa haudutettu omena täytetään pähkinöillä.
 
 1. Kuori omenat ja poista siemenkodat rikkomatta pohjaa.
 
-2. Kiehauta vesi, sokeri ja sitruunamehu. Hauduta omenoita noin 20 minuuttia välillä kääntäen. Nosta pois pehmeinä mutta ehjinä.
+2. Kiehauta vesi, sokeri ja sitruunamehu. Hauduta omenoita noin 20 minuuttia välillä kääntäen. Nosta omenat varovasti pois kuumasta liemestä pehmeinä mutta ehjinä ja jäähdytä ennen täyttämistä.
 
-3. Lisää pähkinöihin vähän keittolientä kerrallaan, jotta täyte sitoutuu. Täytä omenat.
+3. Lisää pähkinöihin vähän jäähtynyttä keittolientä kerrallaan, jotta täyte sitoutuu. Täytä omenat.
 
 4. Jäähdytä jääkaapissa ja tarjoa vatkatun kerman kanssa.
 
@@ -65,5 +65,5 @@ Ravintoarvoja ei ole varmennettu. Omenien syötävä massa, siirapista imeytyvä
 - Allergeenit: Saksanpähkinä ja maito.
 - Turvallisuus ja säilytys: Käsittele kuumaa sokerilientä varoen. Jäähdytä nopeasti ja säilytä jääkaapissa +2–+6 °C.
 - Lähde: [CUHaCHA: Tufahija](https://cuhacha.com/tufahija/?lang=en).
-- Lähderajaus: Hakupalvelun lähdekatkelmassa näkyivät 7 omenaa, 300 g sokeria ja pähkinöitä, litra vettä sekä menetelmä. Suora sivuluku 502; kerman määrä, sitruuna ja jäähdytysaika toimituksellisia.
+- Lähderajaus: C2:n riippumattomassa suorassa lähdevertailussa 2.12.2026 määrät ja menetelmä tarkistettiin; kerman määrä, sitruuna ja jäähdytysaika toimituksellisia.
 - [Ruokaviraston säilytyslämpötilaohje](https://www.ruokavirasto.fi/elintarvikkeet/ohjeita-kuluttajille/kasittely-ja-sailyttaminen/lampotila/).

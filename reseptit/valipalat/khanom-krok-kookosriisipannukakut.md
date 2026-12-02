@@ -83,7 +83,7 @@ Thaimaalaisessa khanom krokissa pieni rapeareunainen riisitaikinakuori saa pehme
 
 2. Sekoita täytteen riisijauho, sokeri ja suola kookosmaitoon niin, ettei seokseen jää paakkuja. Viipaloi kevätsipuli.
 
-3. Kuumenna kuoppapannu keskilämmöllä ja voitele kuopat kevyesti. Sekoita taikinat uudelleen. Annostele kuhunkin kuoppaan noin puoli ruokalusikallista kuoritaikinaa ja sen keskelle noin teelusikallinen täytettä; mukauta kuopan koon mukaan.
+3. Kuumenna kuoppapannu keskilämmöllä ja voitele kuopat kevyesti. Sekoita taikinat uudelleen. Annostele kuhunkin kuoppaan noin puoli ruokalusikallista kuoritaikinaa ja sen keskelle noin teelusikallinen täytettä; suuremmassa kuopassa täytä kuoritaikinalla noin puolet kuopan tilavuudesta ennen täytteen lisäämistä.
 
 4. Lisää sipulia, kun pinta alkaa jähmettyä. Paista noin viisi minuuttia, kunnes pohja on rapea ja täyte kypsä, ei juokseva. Tarvittaessa käytä kantta lopuksi. Nosta lastalla ritilälle.
 
@@ -95,7 +95,7 @@ Ravintoarvoja ei ole vielä varmennettu. Riisijauho, kypsän riisin valmistus, k
 
 ## Muistiinpanot
 
-- Annosperuste: Perusohjeessa neljä annosta; yksi annos on neljäsosa erästä. Kappalemäärä riippuu kuoppapannun koosta ja täyttömäärästä.
+- Annosperuste: Perusohjeessa neljä annosta; yksi annos on neljäsosa erästä. Lähteen arvioitu peruserän saanto on noin 50 kappaletta; todellinen kappalemäärä riippuu kuoppapannun koosta ja täyttömäärästä.
 - Allergeenit: Tarkista kookosmaidon, riisijauhon ja muiden tuotteiden pakkausmerkinnät sekä pannun mahdolliset allergeenijäämät. Gluteenittomuus ei ole varmennettu.
 - Turvallisuus ja säilytys: Käytä vastakeitettyä riisiä tai riisiä, joka on jäähdytetty nopeasti ja säilytetty jääkaapissa enintään +6 °C:ssa. Älä käytä pitkään huoneenlämmössä seissyttä riisiä. Pidä valmiit taikinat kylmässä, kypsennä huolellisesti ja tarjoa heti.
 - [Ruokavirasto: Bacillus cereus](https://www.ruokavirasto.fi/elintarvikkeet/ohjeita-kuluttajille/ruokamyrkytykset/ruokamyrkytyksia-aiheuttavia-bakteereja/bacillus-cereus/).
