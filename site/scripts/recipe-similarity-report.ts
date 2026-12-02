@@ -43,12 +43,13 @@ function section(markdown: string, titles: string[]): string {
   return markdown.slice(start, end < 0 ? undefined : start + end).trim();
 }
 
-function toRecipe(markdown: string, file: string, scope: "published" | "pending"): SimilarityRecipe | null {
+function toRecipe(markdown: string, file: string, scope: "published" | "pending" | "editorial-fi"): SimilarityRecipe | null {
   const parsed = parseMarkdown(markdown);
   if (!parsed || typeof parsed.data !== "object") return null;
   const data = parsed.data as Record<string, unknown>;
   if (scope === "published" && (data.status !== "published" || data.language !== "fi")) return null;
   if (scope === "pending" && data.status === "published") return null;
+  if (scope === "editorial-fi" && (data.status === "published" || data.language !== "fi")) return null;
   if (!Array.isArray(data.ingredients) || typeof data.recipe_id !== "string" ||
       typeof data.title !== "string" || typeof data.servings !== "number" || data.servings <= 0 ||
       typeof data.language !== "string") return null;
@@ -69,12 +70,12 @@ function toRecipe(markdown: string, file: string, scope: "published" | "pending"
     ingredients, instructions: instructions.split(/\n+/).filter(Boolean),
     cookingMethods: Array.isArray(data.cooking_method) ? data.cooking_method.filter((item): item is string => typeof item === "string") : [],
     category: typeof data.category === "string" ? data.category : undefined,
-    sourcePath: file, scope,
+    sourcePath: file, scope: scope === "editorial-fi" ? "pending" : scope,
   };
 }
 
-async function readRecipes(directories: string[], scope: "published" | "pending"): Promise<SimilarityRecipe[]> {
-  const files = (await Promise.all(directories.map(markdownFiles))).flat();
+async function readRecipes(directories: string[], scope: "published" | "pending" | "editorial-fi", paths?: ReadonlySet<string>): Promise<SimilarityRecipe[]> {
+  const files = (await Promise.all(directories.map(markdownFiles))).flat().filter((file) => !paths || paths.has(file));
   const recipes = await Promise.all(files.map(async (file) => toRecipe(await readFile(path.join(repoRoot, file), "utf8"), file, scope)));
   return recipes.filter((recipe): recipe is SimilarityRecipe => recipe !== null);
 }
@@ -120,10 +121,6 @@ function toMarkdown(results: SimilarityAssessment[], comparedCount: number, mode
 
 const published = await readRecipes(publishedDirs, "published");
 const pending = await readRecipes(pendingDirs, "pending");
-// Editorial CLI only: include repository FI drafts, not private user submissions.
-const repositoryDrafts = (await readRecipes(publishedDirs, "pending"))
-  .filter((recipe) => recipe.locale === "fi");
-const editorialLibrary = [...published, ...repositoryDrafts, ...pending];
 let results: SimilarityAssessment[] = [];
 let count = 0;
 let mode = "";
@@ -138,6 +135,9 @@ if (isAll) {
   mode = "Koko kirjasto + tuetut katselmointiluonnokset";
 } else if (isChanged) {
   const paths = changedPaths();
+  // Convert only changed repository FI non-published candidates, not unrelated drafts.
+  const repositoryDrafts = await readRecipes(publishedDirs, "editorial-fi", new Set(paths));
+  const editorialLibrary = [...published, ...repositoryDrafts, ...pending];
   const expected = paths.filter((file) => publishedDirs.some((dir) => file.startsWith(dir + "/")) && file.endsWith(".md"));
   const changed = editorialLibrary.filter((recipe) => recipe.sourcePath && paths.includes(recipe.sourcePath));
   const covered = new Set(changed.map((recipe) => recipe.sourcePath));
