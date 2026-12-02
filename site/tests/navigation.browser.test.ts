@@ -305,7 +305,7 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
   const browser = await launchBrowser();
   t.after(() => browser.close());
 
-  async function createPage(built: Awaited<ReturnType<typeof bundle>>, locale = "fi") {
+  async function createPage(built: Awaited<ReturnType<typeof bundle>>, locale = "fi", pagination = false) {
     const context = await browser.newContext({ viewport: { width: 1366, height: 850 }, reducedMotion: "reduce", serviceWorkers: "block" });
     const errors: string[] = [];
     const requests: string[] = [];
@@ -314,7 +314,8 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
     const saved = new Map<string, FixtureRecipe>();
     const receipts = new Map<string, { id: string; revision: number }>();
     const writes: FixtureWrite[] = [];
-    const control = { lostWrite: false, failList: false, expireList: false, conflictWrite: false, failOpen: false, proposal: false, gate: null as Promise<void> | null };
+    const control = { lostWrite: false, failList: false, expireList: false, conflictWrite: false, failOpen: false, proposal: false, gate: null as Promise<void> | null,
+      failPage: false, pageGate: null as Promise<void> | null, pageReads: 0 };
     const responses: Record<string, unknown> = {
       "/auth/v1/otp": {},
       "/auth/v1/verify": { access_token: "synthetic-navigation-token" },
@@ -332,7 +333,7 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
         requests.push(url.pathname);
         const respond = (value: unknown, status = 200) =>
           route.fulfill({ status, headers, contentType: "application/json", body: JSON.stringify(value) });
-        const body = request.postDataJSON() as { recipe_id?: string; kind?: string; email?: string };
+        const body = request.postDataJSON() as { recipe_id?: string; kind?: string; email?: string; after_cursor?: { id: string } | null };
         if (url.pathname === "/auth/v1/verify" && body.email === "other@example.test") {
           return respond({ access_token: "synthetic-other-token" });
         }
@@ -346,9 +347,27 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
           }
           if (control.expireList) { control.expireList = false; return respond({}, 401); }
           if (control.failList) { control.failList = false; return respond({}, 503); }
-          return respond({ recipes, proposals, isEditor: false });
+          return respond({ recipes, proposals, isEditor: pagination && !otherAccount });
         }
         if (url.pathname === "/rest/v1/rpc/recipe_book_cursor_page") {
+          if (pagination && !otherAccount) {
+            assert.ok(body.kind === "recipes" || body.kind === "proposals" || body.kind === "editorial");
+            const kind = body.kind;
+            if (body.after_cursor) {
+              control.pageReads++;
+              if (control.pageGate) { const gate = control.pageGate; control.pageGate = null; await gate; }
+              if (control.failPage) { control.failPage = false; return respond({}, 503); }
+            }
+            const number = body.after_cursor ? Number(body.after_cursor.id) + 1 : 1;
+            const id = `${kind}-${number}`;
+            const item = kind === "recipes" ? { id, revision: 1, title: `Pagination recipe ${number}` }
+              : kind === "proposals" ? { id, recipeId: "unlisted", revision: number, status: "rejected",
+                publicMatches: [{ title: `Pagination proposal link ${number}`, path: "/fixture-proposal/" }] }
+              : { id, revision: 1, snapshot: { title: `Pagination editorial ${number}`, ingredients: [], instructions: [], servings: null, sourceUrl: null },
+                rightsVersion: "fixture", libraryRevision: "fixture" };
+            const last = kind === "proposals" ? 2 : 3;
+            return respond({ items: [item], nextCursor: number < last ? { kind, at: "2026-01-01", id: String(number) } : null });
+          }
           return respond({ items: body.kind === "recipes" ? recipes : body.kind === "proposals" ? proposals : [], nextCursor: null });
         }
         if (url.pathname === "/rest/v1/rpc/recipe_book_write") {
@@ -688,4 +707,64 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
       assert.deepEqual(errors, [], `${locale}: fixture errors`);
     } finally { await context.close(); }
   }
+
+  // Exercise pagination focus in the real dialog with a separate synthetic account.
+  const { context, page, errors, control } = await createPage(enabled, "fi", true);
+  let releasePage: (() => void) | undefined;
+  try {
+    await page.setViewportSize({ width: 320, height: 500 });
+    await page.locator(".site-footer .recipe-book-trigger").press("Enter");
+    const dialog = page.getByRole("dialog", { name: "Oma reseptikirja", exact: true });
+    await dialog.getByLabel("Sähköposti").fill("pagination@example.test");
+    await dialog.getByRole("button", { name: "Lähetä kertakoodi" }).press("Enter");
+    await dialog.getByLabel("Kertakoodi").fill("123456");
+    await dialog.getByRole("button", { name: "Kirjaudu", exact: true }).press("Enter");
+    const moreRecipes = dialog.getByRole("button", { name: "Näytä lisää reseptejä", exact: true });
+    const moreProposals = dialog.getByRole("button", { name: "Näytä lisää ehdotuksia", exact: true });
+    const moreEditorial = dialog.getByRole("button", { name: "Näytä lisää toimituksen ehdotuksia", exact: true });
+    const assertVisibleFocus = async (target: Locator) => {
+      await target.and(page.locator(":focus-visible")).waitFor({ state: "visible" });
+      assert.equal(await target.evaluate(node => getComputedStyle(node).outlineStyle !== "none"), true);
+    };
+    await moreRecipes.and(page.locator('[aria-disabled="false"]')).waitFor();
+    control.pageGate = new Promise<void>(resolve => { releasePage = resolve; });
+    await moreRecipes.press("Enter");
+    await moreRecipes.and(page.locator('[aria-disabled="true"]')).waitFor();
+    await assertVisibleFocus(moreRecipes);
+    await page.keyboard.press("Enter");
+    releasePage?.();
+    await assertVisibleFocus(dialog.getByRole("button", { name: "Pagination recipe 2", exact: true }));
+    assert.equal(control.pageReads, 1, "pending Enter must not duplicate cursor request");
+    await page.keyboard.press("Tab");
+    await assertVisibleFocus(moreRecipes);
+    await page.keyboard.press("Enter");
+    await assertVisibleFocus(dialog.getByRole("button", { name: "Pagination recipe 3", exact: true }));
+    await moreRecipes.waitFor({ state: "detached" });
+
+    control.failPage = true;
+    await moreProposals.press("Enter");
+    await dialog.getByRole("status").filter({ hasText: "Toiminto ei valmistunut" }).waitFor();
+    await assertVisibleFocus(moreProposals);
+    await page.keyboard.press("Enter");
+    const newProposal = dialog.locator('[data-book-page-row="proposals"]').filter({ hasText: "Pagination proposal link 2" });
+    await assertVisibleFocus(newProposal);
+    await moreProposals.waitFor({ state: "detached" });
+    await page.keyboard.press("Tab");
+    const proposalLink = dialog.getByRole("link", { name: "Pagination proposal link 2", exact: true });
+    await proposalLink.and(page.locator(":focus")).waitFor();
+
+    await moreEditorial.press("Enter");
+    const newEditorial = dialog.locator('[data-book-page-row="editorial"]').filter({ hasText: "Pagination editorial 2" });
+    await assertVisibleFocus(newEditorial);
+    control.pageGate = new Promise<void>(resolve => { releasePage = resolve; });
+    await moreEditorial.press("Enter");
+    await moreEditorial.and(page.locator('[aria-disabled="true"]')).waitFor();
+    await proposalLink.focus();
+    releasePage?.();
+    await moreEditorial.waitFor({ state: "detached" });
+    await dialog.getByRole("heading", { name: "Pagination editorial 3", exact: true }).waitFor();
+    await proposalLink.and(page.locator(":focus")).waitFor();
+    assert.deepEqual(errors, []);
+    t.diagnostic("Recipe book pagination focus: middle/final page, duplicate pending Enter, failed read and retry, proposal Tab order, editorial and intentional focus movement.");
+  } finally { releasePage?.(); await context.close(); }
 });

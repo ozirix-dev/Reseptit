@@ -14,3 +14,8 @@
 .recipe-book-dialog input:not([type="checkbox"]), .recipe-book-dialog textarea { display: block; inline-size: 100%; max-inline-size: 100%; box-sizing: border-box; min-inline-size: 0; }
 .recipe-book-dialog button { margin: .25rem .25rem .25rem 0; }
 .recipe-book-dialog::backdrop { background: rgb(0 0 0 / 45%); }
+.recipe-book-dialog [data-book-page-row]:focus-visible,
+.recipe-book-dialog [data-book-page-heading]:focus-visible,
+.recipe-book-dialog [data-book-page-row] button:focus-visible,
+.recipe-book-dialog button[aria-disabled]:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.recipe-book-dialog button[aria-disabled="true"] { cursor: wait; }

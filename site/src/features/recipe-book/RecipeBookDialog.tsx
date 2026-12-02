@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from "react";
 import { BookError, makeBookClient, type Book, type BookConfig, type EditorialDecision, type EditorialProposal,
   type Recipe, type RecipeContent, type WriteAction } from "./recipe-book-client";
 
@@ -16,6 +16,7 @@ interface Fields { title: string; ingredients: string; instructions: string; ser
 type WriteResult = Awaited<ReturnType<ReturnType<typeof makeBookClient>["write"]>>;
 interface ExitIntent { label: string; run: () => void; origin: HTMLElement | null }
 interface PendingWrite { fingerprint: string; id: string; retry: () => Promise<void> }
+type PageKind = "recipes" | "proposals" | "editorial";
 
 function rejectedWrite(error: unknown): boolean {
   // A recognized database rejection is a rolled-back request, unlike a lost
@@ -82,6 +83,7 @@ export default function RecipeBookDialog({ config, onClose }: { config: BookConf
   const codeInput = useRef<HTMLInputElement>(null);
   const newRecipeButton = useRef<HTMLButtonElement>(null);
   const nextAuthFocus = useRef<"email" | "code" | "book" | null>(null);
+  const nextPageFocus = useRef<{ kind: PageKind; origin: HTMLButtonElement; index: number | null } | null>(null);
   const continueButton = useRef<HTMLButtonElement>(null);
   const retryButton = useRef<HTMLButtonElement>(null);
   const lastRequest = useRef<PendingWrite | undefined>(undefined);
@@ -119,6 +121,20 @@ export default function RecipeBookDialog({ config, onClose }: { config: BookConf
     }
   }, [pending, sent, token]);
 
+  // Keep the initiating control focusable during the read. After React has
+  // committed the appended rows, move only the focus that still belongs to it.
+  useLayoutEffect(() => {
+    if (pending || !nextPageFocus.current) return;
+    const { kind, origin, index } = nextPageFocus.current;
+    nextPageFocus.current = null;
+    const active = document.activeElement;
+    if (active !== origin && (origin.isConnected || active !== document.body)) return;
+    const row = index === null ? null
+      : dialog.current?.querySelectorAll<HTMLElement>(`[data-book-page-row="${kind}"]`)[index];
+    const target = kind === "recipes" ? row?.querySelector<HTMLElement>("button:not(:disabled)") ?? row : row;
+    (target ?? dialog.current?.querySelector<HTMLElement>(`[data-book-page-heading="${kind}"]`))?.focus();
+  }, [pending, book, queue]);
+
   function restoreFocus(origin: HTMLElement | null) {
     requestAnimationFrame(() => {
       if (origin?.isConnected && origin.getClientRects().length && !origin.matches(":disabled")) origin.focus();
@@ -149,6 +165,7 @@ export default function RecipeBookDialog({ config, onClose }: { config: BookConf
 
   function resetSession() {
     nextAuthFocus.current = "email";
+    nextPageFocus.current = null;
     setToken(""); setBook(initialBook); setQueue([]); setRecipe(null); setFields(editable());
     setRecipeCursor(null); setProposalCursor(null); setEditorCursor(null);
     setRights(false); setDeleteConfirm(false); setSent(false); setCode(""); lastRequest.current = undefined;
@@ -196,21 +213,31 @@ export default function RecipeBookDialog({ config, onClose }: { config: BookConf
     })];
   }
 
-  function loadMore(kind: "recipes" | "proposals" | "editorial") {
+  function loadMore(kind: PageKind, origin: HTMLButtonElement) {
+    if (busy.current) return;
+    function rememberFocus<T extends { id: string }>(existing: T[], incoming: T[], hasMore: boolean) {
+      if (document.activeElement !== origin) return;
+      const seen = new Set(existing.map(item => item.id));
+      const hasNew = incoming.some(item => !seen.has(item.id));
+      if (hasNew || !hasMore) nextPageFocus.current = { kind, origin, index: hasNew ? existing.length : null };
+    }
     void execute(async () => {
       if (kind === "recipes") {
         if (!recipeCursor) return;
         const page = await client.cursorPage<Book["recipes"][number]>(token, kind, recipeCursor);
+        rememberFocus(book.recipes, page.items, page.nextCursor !== null);
         setBook(old => ({ ...old, recipes: appendDistinct(old.recipes, page.items) }));
         setRecipeCursor(page.nextCursor); setMoreRecipes(page.nextCursor !== null);
       } else if (kind === "proposals") {
         if (!proposalCursor) return;
         const page = await client.cursorPage<Book["proposals"][number]>(token, kind, proposalCursor);
+        rememberFocus(book.proposals, page.items, page.nextCursor !== null);
         setBook(old => ({ ...old, proposals: appendDistinct(old.proposals, page.items) }));
         setProposalCursor(page.nextCursor); setMoreProposals(page.nextCursor !== null);
       } else {
         if (!editorCursor) return;
         const page = await client.cursorPage<EditorialProposal>(token, kind, editorCursor);
+        rememberFocus(queue, page.items, page.nextCursor !== null);
         setQueue(old => appendDistinct(old, page.items));
         setEditorCursor(page.nextCursor); setMoreEditorial(page.nextCursor !== null);
       }
@@ -349,12 +376,12 @@ export default function RecipeBookDialog({ config, onClose }: { config: BookConf
         <button type="button" ref={retryButton} disabled={pending} aria-describedby="recipe-book-retry-description" onClick={retryWrite}>Yritä samaa kirjoitusta uudelleen</button>
       </section>}
       <button type="button" disabled={pending} onClick={() => void execute(() => refresh(token))}>Päivitä lista</button>
-      <h3>Omat reseptit</h3>
+      <h3 data-book-page-heading="recipes" tabIndex={-1}>Omat reseptit</h3>
       {!pending && !notice && book.recipes.length === 0 && <p>Sinulla ei vielä ole omia reseptejä. Aloita luomalla ensimmäinen reseptisi.</p>}
       <button type="button" ref={newRecipeButton} disabled={pending || unresolved} onClick={() => requestExit("luo uusi resepti", () => {
         open(null); requestAnimationFrame(() => recipeTitle.current?.focus());
       })}>Luo oma resepti</button>
-      <ul>{book.recipes.map(item => <li key={item.id}><button type="button" disabled={pending || unresolved} onClick={event => {
+      <ul>{book.recipes.map(item => <li key={item.id} data-book-page-row="recipes" tabIndex={-1}><button type="button" disabled={pending || unresolved} onClick={event => {
         const opener = event.currentTarget;
         requestExit("avaa resepti", () => {
           let didOpen = false;
@@ -365,7 +392,7 @@ export default function RecipeBookDialog({ config, onClose }: { config: BookConf
           }).then(() => restoreFocus(didOpen ? recipeTitle.current : opener));
         });
       }}>{item.title}</button></li>)}</ul>
-      {moreRecipes && <button type="button" disabled={pending} onClick={() => loadMore("recipes")}>Näytä lisää reseptejä</button>}
+      {moreRecipes && <button type="button" aria-disabled={pending} onClick={event => loadMore("recipes", event.currentTarget)}>Näytä lisää reseptejä</button>}
       <form onSubmit={save}>
         <fieldset disabled={pending || unresolved}>
           <legend>{recipe ? "Muokkaa reseptiä" : "Uusi yksityinen resepti"}</legend>
@@ -400,8 +427,8 @@ export default function RecipeBookDialog({ config, onClose }: { config: BookConf
             open(null); return "Resepti poistettiin.";
           })))}>Poista resepti</button>
       </>}
-      <h3>Omat ehdotukset</h3>
-      <ul>{book.proposals.map(item => <li key={item.id}>
+      <h3 data-book-page-heading="proposals" tabIndex={-1}>Omat ehdotukset</h3>
+      <ul>{book.proposals.map(item => <li key={item.id} data-book-page-row="proposals" tabIndex={-1}>
         {book.recipes.find(entry => entry.id === item.recipeId)?.title ?? "Resepti"} · versio {item.revision} · {messages[item.status]}
         {item.publicMatches?.map(match => <p key={match.path}><a href={match.path}>{match.title}</a></p>)}
         {item.status === "checking" && <button type="button" disabled={pending || unresolved} onClick={() => void execute(async () => {
@@ -412,9 +439,9 @@ export default function RecipeBookDialog({ config, onClose }: { config: BookConf
           <button type="button" disabled={pending || unresolved} onClick={() => void execute(() =>
             write("withdraw", item.id, item.revision, null, () => "Ehdotus peruttiin."))}>Peru ehdotus</button>}
       </li>)}</ul>
-      {moreProposals && <button type="button" disabled={pending} onClick={() => loadMore("proposals")}>Näytä lisää ehdotuksia</button>}
-      {book.isEditor && <><h3>Toimituksen arvioitavat ehdotukset</h3>
-        {queue.map(item => <article key={item.id}>
+      {moreProposals && <button type="button" aria-disabled={pending} onClick={event => loadMore("proposals", event.currentTarget)}>Näytä lisää ehdotuksia</button>}
+      {book.isEditor && <><h3 data-book-page-heading="editorial" tabIndex={-1}>Toimituksen arvioitavat ehdotukset</h3>
+        {queue.map(item => <article key={item.id} data-book-page-row="editorial" tabIndex={-1}>
           <h4>{item.snapshot.title}</h4>
           <p>Versio {item.revision} · vertailurevisio {item.libraryRevision}</p>
           <ul>{item.snapshot.ingredients.map((ingredient,index) => <li key={index}>{ingredient.amount ?? ""} {ingredient.unit} {ingredient.item}</li>)}</ul>
@@ -427,7 +454,7 @@ export default function RecipeBookDialog({ config, onClose }: { config: BookConf
               await client.decide(token, item, decision); await refresh(token);
             })}>{label}</button>)}
         </article>)}
-        {moreEditorial && <button type="button" disabled={pending} onClick={() => loadMore("editorial")}>Näytä lisää toimituksen ehdotuksia</button>}
+        {moreEditorial && <button type="button" aria-disabled={pending} onClick={event => loadMore("editorial", event.currentTarget)}>Näytä lisää toimituksen ehdotuksia</button>}
       </>}
     </>}
     </div>
