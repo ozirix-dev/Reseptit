@@ -20,12 +20,17 @@ ingredients:
   - amount: 1
     unit: "ripaus"
     item: "sahramia"
+  - amount: 1
+    unit: "rkl"
+    item: "kuumaa vettä"
+    note: "Sahramin uuttamiseen."
   - amount: 0.25
     unit: "tl"
-    item: "jauhettua kardemummaa"
+    item: "jauhettua vihreää kardemummaa"
   - amount: 0.6
     unit: "dl"
-    item: "tomusokeria"
+    item: "hienoksi jauhettavaa sokeria"
+    note: "Mittaa kidesokeri ennen jauhamista."
   - amount: 2
     unit: "rkl"
     item: "rouhittuja manteleita"
@@ -45,9 +50,9 @@ Paksu intialainen jogurttijälkiruoka maustetaan sahramilla ja pähkinöillä.
 
 ## Valmistus
 
-1. Anna sahramin pehmetä pienessä osassa jogurttia.
+1. Anna sahramin uuttua kuumassa vedessä. Jauha mitattu kidesokeri hienoksi.
 
-2. Sekoita loppuun jogurttiin tomusokeri, kardemumma ja sahramiseos.
+2. Vatkaa jogurtti tasaiseksi jauhetun sokerin, kardemumman ja jäähtyneen sahramiseoksen kanssa.
 
 3. Jäähdytä tunnin ajan jääkaapissa ja jaa valittuun annosmäärään kulhoihin. Lisää pähkinät.
 
@@ -61,5 +66,5 @@ Ravintoarvoja ei ole varmennettu. Jogurtin tuotetiedot ja tilavuusmittojen massa
 - Allergeenit: Maito, manteli ja pistaasipähkinä.
 - Turvallisuus ja säilytys: Jäähdytä nopeasti ja säilytä jääkaapissa +2–+6 °C.
 - Lähde: [Swasthi Shreekanth: Shrikhand](https://www.indianhealthyrecipes.com/shrikhand-recipe/).
-- Lähderajaus: Valmiiksi paksun jogurtin vaihtoehto. Lähteen aineslista näkyi hakupalvelun tekstissä, suora sivuluku estyi osittain; lähdevertailu viimeisteltävä.
+- Lähderajaus: Lähteen indeksoitu määräkortti ja valmistusteksti verrattu 2.12.2026. Valittu valmiiksi paksu jogurtti ja vesi sahramin uuttamiseen. Sokerimäärä mitataan ennen jauhamista; lähde ei suosittele tärkkelystä sisältävää kuorrutesokeria. Tunnin jäähdytys ja kokonaisaika ovat toimituksellisia.
 - [Ruokaviraston säilytyslämpötilaohje](https://www.ruokavirasto.fi/elintarvikkeet/ohjeita-kuluttajille/kasittely-ja-sailyttaminen/lampotila/).
