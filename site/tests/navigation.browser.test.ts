@@ -309,9 +309,17 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
     const context = await browser.newContext({ viewport: { width: 1366, height: 850 }, reducedMotion: "reduce", serviceWorkers: "block" });
     const errors: string[] = [];
     const requests: string[] = [];
+    type FixtureRecipe = { id: string; revision: number; content: { title: string; [key: string]: unknown } };
+    type FixtureWrite = { action: string; target: string | null; expected_revision: number | null; request_id: string; value: FixtureRecipe["content"] | null };
+    const saved = new Map<string, FixtureRecipe>();
+    const receipts = new Map<string, { id: string; revision: number }>();
+    const writes: FixtureWrite[] = [];
+    const control = { lostWrite: false, failList: false, failOpen: false, proposal: false, gate: null as Promise<void> | null };
     const responses: Record<string, unknown> = {
       "/auth/v1/otp": {},
       "/auth/v1/verify": { access_token: "synthetic-navigation-token" },
+      "/auth/v1/logout": {},
+      "/rest/v1/rpc/recipe_book_write": {},
       "/rest/v1/rpc/recipe_book_read": { recipes: [], proposals: [], isEditor: false },
       "/rest/v1/rpc/recipe_book_cursor_page": { items: [], nextCursor: null },
     };
@@ -322,7 +330,38 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
         const headers = { "access-control-allow-origin": origin, "access-control-allow-methods": "POST, OPTIONS", "access-control-allow-headers": "apikey, authorization, content-type" };
         if (request.method() === "OPTIONS") return route.fulfill({ status: 204, headers });
         requests.push(url.pathname);
-        return route.fulfill({ status: 200, headers, contentType: "application/json", body: JSON.stringify(responses[url.pathname]) });
+        const respond = (value: unknown, status = 200) =>
+          route.fulfill({ status, headers, contentType: "application/json", body: JSON.stringify(value) });
+        const body = request.postDataJSON() as { recipe_id?: string; kind?: string };
+        const recipes = [...saved.values()].map(item => ({ id: item.id, revision: item.revision, title: item.content.title }));
+        const proposals = control.proposal ? [{ id: "synthetic-proposal", recipeId: "other-recipe", revision: 1, status: "owner_review_pending" }] : [];
+        if (url.pathname === "/rest/v1/rpc/recipe_book_read") {
+          if (body.recipe_id) {
+            if (control.failOpen) { control.failOpen = false; return respond({}, 503); }
+            return respond(saved.get(body.recipe_id) ?? null);
+          }
+          if (control.failList) { control.failList = false; return respond({}, 503); }
+          return respond({ recipes, proposals, isEditor: false });
+        }
+        if (url.pathname === "/rest/v1/rpc/recipe_book_cursor_page") {
+          return respond({ items: body.kind === "recipes" ? recipes : body.kind === "proposals" ? proposals : [], nextCursor: null });
+        }
+        if (url.pathname === "/rest/v1/rpc/recipe_book_write") {
+          const write = request.postDataJSON() as FixtureWrite;
+          writes.push(write);
+          if (control.gate) { const gate = control.gate; control.gate = null; await gate; }
+          const existing = receipts.get(write.request_id);
+          if (existing) return respond(existing);
+          assert.equal(write.action, "create", "unexpected new mutation in create-recovery fixture");
+          assert.ok(write.value);
+          const id = "synthetic-recipe-" + (saved.size + 1);
+          const result = { id, revision: 1 };
+          saved.set(id, { ...result, content: write.value });
+          receipts.set(write.request_id, result);
+          if (control.lostWrite) { control.lostWrite = false; return respond({}, 503); }
+          return respond(result);
+        }
+        return respond(responses[url.pathname]);
       }
       if (url.origin === origin && request.method() === "GET") {
         if (url.pathname === "/") return route.fulfill({ contentType: "text/html", body: built.html });
@@ -336,7 +375,7 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
     page.on("pageerror", error => errors.push(error.message));
     await page.goto(origin + "/?locale=" + locale);
     await page.locator(".site-primary-nav").waitFor();
-    return { context, page, errors, requests };
+    return { context, page, errors, requests, writes, saved, control };
   }
   const off = await createPage(disabled);
   try {
@@ -347,7 +386,7 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
   } finally { await off.context.close(); }
 
   for (const locale of ["fi", "en", "sv", "th"]) {
-    const { context, page, errors, requests } = await createPage(enabled, locale);
+    const { context, page, errors, requests, writes, saved, control } = await createPage(enabled, locale);
     try {
       const nav = page.locator(".site-primary-nav .recipe-book-trigger");
       const footer = page.locator(".site-footer .recipe-book-trigger");
@@ -440,9 +479,113 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
         assert.equal(await privateTitle.inputValue(), "Synthetic private recipe title");
         assert.equal(await privateNotes.inputValue(), "Synthetic private notes stay in the book.");
         t.diagnostic("Recipe book print isolation: synthetic private title and notes have no print layout boxes; screen state restored.");
+        const keep = dialog.getByRole("button", { name: "Jatka muokkausta", exact: true });
+        const newRecipe = dialog.getByRole("button", { name: "Luo oma resepti", exact: true });
+        await privateNotes.focus();
         await page.keyboard.press("Escape");
+        await assertFocused(keep);
+        assert.equal(await close.isVisible(), false, "background controls are hidden during confirmation");
+        await page.emulateMedia({ media: "print" });
+        assert.equal(await bookElement.evaluate(node => getComputedStyle(node).display), "none");
+        await page.emulateMedia({ media: "screen" });
+        await keep.focus();
+        await page.keyboard.press("Escape");
+        await assertFocused(privateNotes);
+        assert.equal(await privateNotes.inputValue(), "Synthetic private notes stay in the book.");
+        await close.click();
+        await assertFocused(keep);
+        await keep.click();
+        await assertFocused(close);
+        assert.equal(await privateTitle.inputValue(), "Synthetic private recipe title");
+        await newRecipe.click();
+        await keep.click();
+        assert.equal(await privateTitle.inputValue(), "Synthetic private recipe title");
+        await newRecipe.click();
+        await dialog.getByRole("button", { name: "Hylkää muutokset ja luo uusi resepti", exact: true }).click();
+        await assertFocused(privateTitle);
+        assert.equal(await privateTitle.inputValue(), "");
+        assert.equal(await privateNotes.inputValue(), "");
+        const servings = dialog.getByRole("spinbutton", { name: "Annosmäärä" });
+        await servings.focus();
+        await page.keyboard.type("-");
+        assert.equal(await servings.evaluate(node => (node as HTMLInputElement).validity.badInput), true);
+        await page.keyboard.press("Escape");
+        await assertFocused(keep);
+        await keep.click();
+        await assertFocused(servings);
+        await page.keyboard.press("Backspace");
+        assert.equal(await servings.evaluate(node => (node as HTMLInputElement).validity.badInput), false);
+        await newRecipe.click();
+        await assertFocused(privateTitle);
+        assert.equal(await keep.count(), 0, "a genuinely empty field is clean");
+        await privateTitle.fill("Synthetic recovery recipe");
+        await privateNotes.fill("Synthetic recovery notes");
+        control.proposal = true;
+        await dialog.getByRole("button", { name: "Päivitä lista", exact: true }).click();
+        const withdraw = dialog.getByRole("button", { name: "Peru ehdotus", exact: true });
+        await withdraw.waitFor();
+        const save = dialog.getByRole("button", { name: "Tallenna yksityisenä", exact: true });
+        let release!: () => void;
+        control.gate = new Promise<void>(resolve => { release = resolve; });
+        control.lostWrite = true;
+        try {
+          await save.click();
+          await dialog.getByText("Toimintoa käsitellään…", { exact: true }).waitFor();
+          await page.keyboard.press("Escape");
+          assert.equal(await dialog.isVisible(), true);
+          assert.equal(await close.isDisabled(), true);
+          assert.equal(await newRecipe.isDisabled(), true);
+          assert.equal(await save.isDisabled(), true);
+        } finally { release(); }
+        const retry = dialog.getByRole("button", { name: "Yritä samaa kirjoitusta uudelleen", exact: true });
+        await assertFocused(retry);
+        assert.equal(writes.length, 1);
+        assert.equal(saved.size, 1);
+        assert.equal(await withdraw.isDisabled(), true, "another mutation cannot replace the uncertain request");
+        assert.equal(await privateTitle.isDisabled(), true, "changed payload cannot create a duplicate");
+        assert.equal(await privateNotes.inputValue(), "Synthetic recovery notes");
+        await dialog.getByRole("button", { name: "Päivitä lista", exact: true }).click();
+        await dialog.getByRole("button", { name: "Synthetic recovery recipe", exact: true }).waitFor();
+        assert.equal(await retry.isVisible(), true, "a list read is not a write receipt");
+        control.failList = true;
+        await retry.click();
+        await dialog.getByText("Tallennettu omaan reseptikirjaan. Listan päivitys ei onnistunut. Voit päivittää listan uudelleen.", { exact: true }).waitFor();
+        assert.equal(writes.length, 2);
+        assert.deepEqual(writes[1], writes[0], "retry preserves request ID and entire payload");
+        assert.equal(saved.size, 1);
+        assert.equal(await retry.count(), 0);
+        await assertFocused(privateTitle);
+        const existing = dialog.getByRole("button", { name: "Synthetic recovery recipe", exact: true });
+        await privateTitle.fill("Synthetic edited title");
+        await existing.click();
+        await keep.click();
+        assert.equal(await privateTitle.inputValue(), "Synthetic edited title");
+        control.failOpen = true;
+        await existing.click();
+        await dialog.getByRole("button", { name: "Hylkää muutokset ja avaa resepti", exact: true }).click();
+        await dialog.getByText("Toiminto ei valmistunut. Tarkista tiedot ja yritä uudelleen.", { exact: true }).waitFor();
+        assert.equal(await privateTitle.inputValue(), "Synthetic edited title");
+        await existing.click();
+        await dialog.getByRole("button", { name: "Hylkää muutokset ja avaa resepti", exact: true }).click();
+        await assertFocused(privateTitle);
+        assert.equal(await privateTitle.inputValue(), "Synthetic recovery recipe");
+        await privateNotes.fill("Synthetic unsaved change");
+        const logout = dialog.getByRole("button", { name: "Kirjaudu ulos", exact: true });
+        await logout.click();
+        await keep.click();
+        assert.equal(requests.filter(path => path === "/auth/v1/logout").length, 0);
+        assert.equal(await privateNotes.inputValue(), "Synthetic unsaved change");
+        await close.click();
+        await dialog.getByRole("button", { name: "Hylkää muutokset ja sulje reseptikirja", exact: true }).click();
         await dialog.waitFor({ state: "detached" });
         await assertFocused(footer);
+        await footer.press("Enter");
+        await dialog.waitFor();
+        assert.equal(await dialog.getByLabel("Sähköposti").isVisible(), true, "discarded private draft does not survive reopening");
+        await close.click();
+        await dialog.waitFor({ state: "detached" });
+        await assertFocused(footer);
+        t.diagnostic("Recipe book dirty and uncertain-write recovery: real component, synthetic API, same request and single saved recipe.");
       }
       assert.deepEqual(errors, [], `${locale}: fixture errors`);
     } finally { await context.close(); }
