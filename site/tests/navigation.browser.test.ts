@@ -470,11 +470,20 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
       if (locale === "fi") {
         await footer.press("Enter");
         await dialog.waitFor();
-        await dialog.getByLabel("Sähköposti").fill("synthetic@example.test");
-        await dialog.getByRole("button", { name: "Lähetä kertakoodi", exact: true }).click();
-        await dialog.getByLabel("Kertakoodi").fill("123456");
-        await dialog.getByRole("button", { name: "Kirjaudu", exact: true }).click();
+        const emailField = dialog.getByLabel("Sähköposti");
+        const codeField = dialog.getByLabel("Kertakoodi");
+        const sendCode = dialog.getByRole("button", { name: "Lähetä kertakoodi", exact: true });
+        await emailField.fill("synthetic@example.test");
+        await sendCode.press("Enter");
+        await assertFocused(codeField);
+        await dialog.getByRole("button", { name: "Vaihda sähköpostia", exact: true }).press("Enter");
+        await assertFocused(emailField);
+        await sendCode.press("Enter");
+        await assertFocused(codeField);
+        await codeField.fill("123456");
+        await dialog.getByRole("button", { name: "Kirjaudu", exact: true }).press("Enter");
         await dialog.getByText("Sinulla ei vielä ole omia reseptejä. Aloita luomalla ensimmäinen reseptisi.", { exact: true }).waitFor();
+        await assertFocused(dialog.getByRole("button", { name: "Luo oma resepti", exact: true }));
         assert.equal(await dialog.locator("#recipe-book-privacy").isVisible(), true);
         await dialog.getByRole("button", { name: "Luo oma resepti", exact: true }).click();
         await assertFocused(dialog.getByLabel("Nimi", { exact: true }));
@@ -609,9 +618,11 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
         const signIn = async (email = "synthetic@example.test") => {
           await dialog.getByLabel("Sähköposti").fill(email);
           await dialog.getByRole("button", { name: "Lähetä kertakoodi", exact: true }).click();
-          await dialog.getByLabel("Kertakoodi").fill("123456");
+          await assertFocused(codeField);
+          await codeField.fill("123456");
           await dialog.getByRole("button", { name: "Kirjaudu", exact: true }).click();
           await dialog.getByRole("heading", { name: "Omat reseptit", exact: true }).waitFor();
+          await assertFocused(newRecipe);
           await dialog.getByRole("button", { name: "Päivitä lista", exact: true }).waitFor();
         };
         await signIn();
@@ -629,6 +640,7 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
         await dialog.getByText("Ehdotus peruttiin. Istunto päättyi. Tallentamatonta sisältöä ei voitu säilyttää. Tarkista reseptikirjasi uudelleen kirjautumisen jälkeen.", { exact: true }).waitFor();
         assert.equal(await privateNotes.count(), 0, "expired session removes private fields");
         assert.equal(await existing.count(), 0, "expired session removes private list");
+        await assertFocused(emailField);
 
         await signIn();
         await newRecipe.click();
@@ -638,6 +650,7 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
         await save.click();
         await dialog.getByText("Tallennettu omaan reseptikirjaan. Istunto päättyi. Kirjaudu uudelleen.", { exact: true }).waitFor();
         assert.equal(await privateTitle.count(), 0);
+        await assertFocused(emailField);
         const confirmed = dialog.getByRole("button", { name: "Synthetic confirmed before expiry", exact: true });
         await signIn();
         await confirmed.click();
@@ -658,13 +671,14 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
         await privateTitle.fill("Synthetic logout draft");
         await logout.click();
         await dialog.getByRole("button", { name: "Hylkää muutokset ja kirjaudu ulos", exact: true }).click();
-        await dialog.getByLabel("Sähköposti").waitFor();
+        await assertFocused(emailField);
         assert.equal(requests.filter(path => path === "/auth/v1/logout").length, 1);
         assert.equal(await privateTitle.count(), 0);
         await signIn("other@example.test");
         await dialog.getByText("Sinulla ei vielä ole omia reseptejä. Aloita luomalla ensimmäinen reseptisi.", { exact: true }).waitFor();
         assert.equal(await existing.count(), 0, "second account cannot see the previous fixture list");
         assert.equal(await privateTitle.inputValue(), "", "second account starts with a clean form");
+        t.diagnostic("Recipe book authentication focus: OTP, change email, successful sign-in, both refresh-401 paths and confirmed sign-out return visible focus to the next control.");
         t.diagnostic("Recipe book D06/D09/D10: conflict retains fields; refresh 401 distinguishes unsaved loss from confirmed save; delete and logout confirmations; isolated synthetic second account.");
         await close.click();
         await dialog.waitFor({ state: "detached" });

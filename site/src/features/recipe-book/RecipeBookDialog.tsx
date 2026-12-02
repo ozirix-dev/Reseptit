@@ -78,6 +78,10 @@ export default function RecipeBookDialog({ config, onClose }: { config: BookConf
   const recipeTitle = useRef<HTMLInputElement>(null);
   const servingsInput = useRef<HTMLInputElement>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
+  const emailInput = useRef<HTMLInputElement>(null);
+  const codeInput = useRef<HTMLInputElement>(null);
+  const newRecipeButton = useRef<HTMLButtonElement>(null);
+  const nextAuthFocus = useRef<"email" | "code" | "book" | null>(null);
   const continueButton = useRef<HTMLButtonElement>(null);
   const retryButton = useRef<HTMLButtonElement>(null);
   const lastRequest = useRef<PendingWrite | undefined>(undefined);
@@ -103,9 +107,22 @@ export default function RecipeBookDialog({ config, onClose }: { config: BookConf
 
   useEffect(() => { if (intent) continueButton.current?.focus(); }, [intent]);
 
+  // Authentication changes which controls exist. Move focus only after the
+  // requested transition has committed and pending controls are enabled.
+  useEffect(() => {
+    if (pending || !nextAuthFocus.current) return;
+    const target = nextAuthFocus.current === "email" ? emailInput.current
+      : nextAuthFocus.current === "code" ? codeInput.current : newRecipeButton.current;
+    if (target && !target.disabled) {
+      nextAuthFocus.current = null;
+      target.focus();
+    }
+  }, [pending, sent, token]);
+
   function restoreFocus(origin: HTMLElement | null) {
     requestAnimationFrame(() => {
       if (origin?.isConnected && origin.getClientRects().length && !origin.matches(":disabled")) origin.focus();
+      else if (emailInput.current?.isConnected && !emailInput.current.disabled) emailInput.current.focus();
       else if (closeButton.current?.isConnected && !closeButton.current.disabled) closeButton.current.focus();
     });
   }
@@ -131,6 +148,7 @@ export default function RecipeBookDialog({ config, onClose }: { config: BookConf
   }, []);
 
   function resetSession() {
+    nextAuthFocus.current = "email";
     setToken(""); setBook(initialBook); setQueue([]); setRecipe(null); setFields(editable());
     setRecipeCursor(null); setProposalCursor(null); setEditorCursor(null);
     setRights(false); setDeleteConfirm(false); setSent(false); setCode(""); lastRequest.current = undefined;
@@ -248,15 +266,19 @@ export default function RecipeBookDialog({ config, onClose }: { config: BookConf
     if (!request) return;
     void execute(request.retry).then(() => requestAnimationFrame(() => {
       if (lastRequest.current) retryButton.current?.focus();
-      else (recipeTitle.current ?? closeButton.current)?.focus();
+      else (recipeTitle.current ?? emailInput.current ?? closeButton.current)?.focus();
     }));
   }
 
   function authenticate(event: FormEvent) {
     event.preventDefault();
     void execute(async () => {
-      if (!sent) { await client.sendOtp(email.trim()); setSent(true); setNotice("Koodi pyydetty."); return; }
+      if (!sent) {
+        await client.sendOtp(email.trim());
+        nextAuthFocus.current = "code"; setSent(true); setNotice("Koodi pyydetty."); return;
+      }
       const session = await client.verifyOtp(email.trim(), code.trim());
+      nextAuthFocus.current = "book";
       setToken(session.access_token); setCode(""); await refresh(session.access_token);
     });
   }
@@ -309,12 +331,14 @@ export default function RecipeBookDialog({ config, onClose }: { config: BookConf
     <div hidden={!!intent}>
     <button type="button" ref={closeButton} autoFocus disabled={pending} onClick={() => requestExit("sulje reseptikirja", onClose)}>Sulje</button>
     {!token ? <form onSubmit={authenticate}>
-      <label>Sähköposti <input type="email" required autoComplete="email" value={email} disabled={sent || pending}
+      <label>Sähköposti <input ref={emailInput} type="email" required autoComplete="email" value={email} disabled={sent || pending}
         onChange={event => setEmail(event.target.value)} /></label>
-      {sent && <label>Kertakoodi <input inputMode="numeric" autoComplete="one-time-code" required value={code}
+      {sent && <label>Kertakoodi <input ref={codeInput} inputMode="numeric" autoComplete="one-time-code" required value={code}
         onChange={event => setCode(event.target.value)} /></label>}
       <button disabled={pending}>{sent ? "Kirjaudu" : "Lähetä kertakoodi"}</button>
-      {sent && <button type="button" disabled={pending} onClick={() => { setSent(false); setCode(""); }}>Vaihda sähköpostia</button>}
+      {sent && <button type="button" disabled={pending} onClick={() => {
+        nextAuthFocus.current = "email"; setSent(false); setCode("");
+      }}>Vaihda sähköpostia</button>}
     </form> : <>
       <button type="button" disabled={pending} onClick={() => requestExit("kirjaudu ulos", () => void execute(async () => {
         try { await client.signOut(token); } finally { resetSession(); }
@@ -327,7 +351,7 @@ export default function RecipeBookDialog({ config, onClose }: { config: BookConf
       <button type="button" disabled={pending} onClick={() => void execute(() => refresh(token))}>Päivitä lista</button>
       <h3>Omat reseptit</h3>
       {!pending && !notice && book.recipes.length === 0 && <p>Sinulla ei vielä ole omia reseptejä. Aloita luomalla ensimmäinen reseptisi.</p>}
-      <button type="button" disabled={pending || unresolved} onClick={() => requestExit("luo uusi resepti", () => {
+      <button type="button" ref={newRecipeButton} disabled={pending || unresolved} onClick={() => requestExit("luo uusi resepti", () => {
         open(null); requestAnimationFrame(() => recipeTitle.current?.focus());
       })}>Luo oma resepti</button>
       <ul>{book.recipes.map(item => <li key={item.id}><button type="button" disabled={pending || unresolved} onClick={event => {
