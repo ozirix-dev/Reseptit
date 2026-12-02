@@ -50,6 +50,19 @@ test("multilingual content, image loading, responsive layout and JavaScript-free
             assert.equal(buttons.length, 2, `${route} ${width}: serving controls`);
             assert.ok(buttons.every(box => box.width >= 44 && box.height >= 44), `${route} ${width}: 44px buttons`);
             assert.ok(Math.abs(buttons[0]!.y - buttons[1]!.y) <= 1, `${route} ${width}: buttons on one row`);
+            const panels = await page.locator(".recipe-ingredients, .recipe-instructions, .recipe-nutrition").evaluateAll(nodes =>
+              nodes.map(node => { const { x, y, width, height } = node.getBoundingClientRect(); return { x, y, width, height }; }));
+            assert.equal(panels.length, 3);
+            const [ingredients, method, nutrition] = panels;
+            const layout = await page.locator(".recipe-layout").boundingBox();
+            assert.ok(layout && ingredients && method && nutrition);
+            assert.ok(Math.abs(nutrition.width - layout.width) <= 1, `${route} ${width}: nutrition uses the full content width`);
+            if (width >= 740) {
+              assert.ok(method.width > ingredients.width, `${route} ${width}: method has the wider reading column`);
+              assert.ok(Math.abs(method.y - ingredients.y) <= 1, `${route} ${width}: cooking panels start together`);
+            } else {
+              assert.ok(method.y >= ingredients.y + ingredients.height, `${route} ${width}: cooking panels stack without overlap`);
+            }
           }
           if (route === index && width === 390) {
             await page.waitForFunction(() =>
@@ -68,6 +81,13 @@ test("multilingual content, image loading, responsive layout and JavaScript-free
             await primary.press("Enter");
             assert.equal(await page.locator(".site-primary-menu").evaluate((node: HTMLDetailsElement) => node.open), false);
           }
+        }
+        if (route !== index) {
+          await page.setViewportSize({ width: 720, height: 900 });
+          await page.evaluate(() => { document.documentElement.style.fontSize = "200%"; });
+          assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `${route}: 200% text size`);
+          assert.ok(await page.locator(".recipe-nutrition__serving").isVisible());
+          await page.evaluate(() => { document.documentElement.style.fontSize = ""; });
         }
         assert.equal(await page.locator("img").first().evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0), true);
       }

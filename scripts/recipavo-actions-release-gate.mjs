@@ -73,6 +73,39 @@ export function feedbackReleaseConfig({sha, env}) {
     'Approved preview feedback D1 ID must be valid and separate from production');
   return {mode,databaseId,previewId};
 }
+const bookOrigin = 'https://www.recipavo.com';
+const bookCorpus = 'data/recipe-book-corpus.json';
+const bookTrigger = /class=["'][^"']*\brecipe-book-trigger\b/;
+
+export function bookReleaseConfig({sha, env}) {
+  assertSha(sha);
+  const mode = env.RELEASE_BOOK_MODE ?? 'off';
+  must(mode === 'off' || mode === 'on', 'Invalid recipe book release mode');
+  if (mode === 'off') return {mode,sha};
+  must(env.BOOK_APPROVED_RELEASE === `on:${sha}`,
+    'Recipe book activation must be approved for this exact mode and SHA');
+  const publicKey = env.BOOK_PUBLIC_KEY;
+  must(/^sb_publishable_[A-Za-z0-9_-]+$/.test(publicKey ?? ''),
+    'Approved recipe book publishable key is missing or invalid');
+  return {mode,sha,publicKey};
+}
+
+export function assertBookRuntime(vars, book) {
+  const plain = (key, value) => vars[key]?.type === 'plain_text' && vars[key].value === value;
+  must(!Object.hasOwn(vars,'RECIPAVO_BOOK_LOCAL_SUPABASE_URL'),
+    'Recipe book local API is forbidden in production');
+  if (book.mode === 'off') {
+    must(!Object.hasOwn(vars,'RECIPAVO_BOOK_ENABLED') || plain('RECIPAVO_BOOK_ENABLED','false'),
+      'Recipe book runtime must be OFF for an OFF release');
+    return;
+  }
+  must(plain('RECIPAVO_BOOK_ENABLED','true') && plain('RECIPAVO_BOOK_ALLOWED_ORIGIN',bookOrigin),
+    'Recipe book runtime must be ON for the canonical origin');
+  must(plain('RECIPAVO_BOOK_RELEASE_SHA',book.sha), 'Recipe book runtime SHA differs from the release');
+  must(plain('RECIPAVO_BOOK_PUBLISHABLE_KEY',book.publicKey), 'Recipe book runtime publishable key differs from approval');
+  must(vars.RECIPAVO_BOOK_SERVICE_KEY?.type === 'secret_text', 'Recipe book service binding must be a secret');
+}
+
 const isDatabaseId = id => typeof id === 'string' &&
   /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(id);
 
@@ -155,20 +188,35 @@ export async function githubPreflight({sha,env,fetcher=fetch,verifyEnvironment=t
   }
   return {sha,ciRun,reviewerRequired:verifyEnvironment};
 }
-export async function cloudflarePreflight({sha,env,fetcher=fetch}) {
+export async function cloudflarePreflight({sha,env,fetcher=fetch,verifyDeployment=false}) {
   const feedback=feedbackReleaseConfig({sha,env});
   const id=env.CLOUDFLARE_ACCOUNT_ID, token=env.CLOUDFLARE_API_TOKEN;
   must(typeof id === 'string' && /^[a-f0-9]{32}$/i.test(id), 'Cloudflare account ID missing/invalid');
   must(typeof token === 'string' && token.length > 0, 'Cloudflare Pages token missing');
   const endpoint = 'https://api.cloudflare.com/client/v4/accounts/' + id + '/pages/projects/';
   const headers = {Authorization:'Bearer '+token,Accept:'application/json'};
-  const result = assertCloudflareProject(await apiJson(fetcher,endpoint+PROJECT,headers),feedback);
+  const book=bookReleaseConfig({sha,env});
+  const payload=await apiJson(fetcher,endpoint+PROJECT,headers);
+  const result=assertCloudflareProject(payload,feedback);
+  assertBookRuntime(payload.result.deployment_configs.production.env_vars ?? {},book);
+  if (verifyDeployment) {
+    const deployed = payload.result.canonical_deployment;
+    const commit = deployed?.deployment_trigger?.metadata;
+    must(deployed?.project_name===PROJECT && deployed.environment==='production' &&
+      deployed.latest_stage?.name==='deploy' && deployed.latest_stage.status==='success' &&
+      commit?.branch==='production' && commit.commit_hash===sha,
+    'Cloudflare canonical production deployment does not match the exact release');
+    const vars = deployed.env_vars;
+    must(vars && typeof vars==='object' && !Array.isArray(vars),
+      'Cloudflare canonical deployment runtime bindings are unavailable');
+    assertBookRuntime(vars,book);
+  }
   if (feedback.mode==='on') {
     assertFeedbackPreviewProject(await apiJson(fetcher,endpoint+FEEDBACK_PREVIEW_PROJECT,headers),feedback);
   }
-  return result;
+  return {...result,bookEnabled:book.mode==='on'};
 }
-export async function readLiveRevision({sha,feedbackMode,fetcher=fetch}) {
+export async function readLiveRevision({sha,feedbackMode,bookMode,fetcher=fetch}) {
   assertSha(sha);
   let response;
   try { response = await fetcher('https://www.recipavo.com/',{
@@ -181,6 +229,10 @@ export async function readLiveRevision({sha,feedbackMode,fetcher=fetch}) {
     must(response.headers.get('x-recipavo-feedback-mode')===feedbackMode,
       'Live SHA already exists with a different or unknown feedback mode; select a fresh SHA');
   }
+  if (liveSha===sha && bookMode!==undefined) {
+    must(response.headers.get('x-recipavo-book-mode')===bookMode,
+      'Live SHA already exists with a different or unknown recipe book mode; select a fresh SHA');
+  }
   return {sha,liveSha,alreadyLive:liveSha===sha};
 }
 /** Fail before upload if Wrangler would not discover the required Pages Function. */
@@ -188,7 +240,6 @@ export async function verifyPagesFunctions(siteRoot) {
   const site=path.resolve(siteRoot);
   const functions=path.join(site,'functions');
   const api=path.join(functions,'api');
-  const entry=path.join(api,'feedback.ts');
   for(const folder of [functions,api]) {
     let state;
     try { state=await lstat(folder); }
@@ -196,21 +247,56 @@ export async function verifyPagesFunctions(siteRoot) {
     must(state.isDirectory() && !state.isSymbolicLink(),
       'Pages Functions directory is not a real directory');
   }
-  let state;
-  try { state=await lstat(entry); }
-  catch { throw new Error('HOLD: Missing Pages Function: functions/api/feedback.ts'); }
-  must(state.isFile() && !state.isSymbolicLink(), 'Pages Function source is not a regular file');
-  const source=await readFile(entry,'utf8');
+  async function readFunction(name) {
+    const entry=path.join(api,name);
+    let state;
+    try { state=await lstat(entry); }
+    catch { throw new Error('HOLD: Missing Pages Function: functions/api/'+name); }
+    must(state.isFile() && !state.isSymbolicLink(), 'Pages Function source is not a regular file: '+name);
+    return readFile(entry,'utf8');
+  }
+  const source=await readFunction('feedback.ts');
   must(/export\s+function\s+onRequestGet\s*\(/.test(source) &&
        /json\s*\(\s*405\s*,\s*\{\s*error:\s*["']method_not_allowed["']\s*\}/.test(source),
     'Pages feedback GET must remain a 405 method_not_allowed function');
   must(/export\s+async\s+function\s+onRequestPost\s*\(/.test(source) &&
        /FEEDBACK_ENABLED/.test(source),
     'Pages feedback POST feature gate is missing');
-  return {functionsRoot:'site/functions',feedbackRoute:'GET 405; POST guarded'};
+  const book=await readFunction('recipe-book-check.ts');
+  must(/^export[ \t]+async[ \t]+function[ \t]+onRequest[ \t]*\(/m.test(book.replace(/\/\*[\s\S]*?\*\//g,'')),
+    'Pages recipe book onRequest handler is missing');
+  return {functionsRoot:'site/functions',feedbackRoute:'GET 405; POST guarded',bookRoute:'onRequest'};
 }
 
-export async function verifyArtifact(dist,sha,{stamp=false,feedbackMode}={}) {
+export async function verifyBookLive({sha,mode,fetcher=fetch}) {
+  must(mode==='on' || mode==='off','Invalid recipe book verification mode');
+  const [home,func,corpus] = await Promise.all(['/', '/api/recipe-book-check', '/'+bookCorpus].map(
+    pathname=>fetcher(bookOrigin+pathname,{redirect:'manual',signal:AbortSignal.timeout(20000)})));
+  must(home.status===200 && home.headers.get('x-recipavo-commit')===sha &&
+    home.headers.get('x-recipavo-book-mode')===mode,'Recipe book public home SHA or mode mismatch');
+  must(bookTrigger.test(await home.text())===(mode==='on'),'Recipe book public trigger disagrees with release mode');
+  must(func.status===(mode==='on' ? 405 : 404) &&
+    /application\/json/i.test(func.headers.get('content-type') ?? '') &&
+    /(?:^|,)\s*private\b/i.test(func.headers.get('cache-control') ?? '') &&
+    /(?:^|,)\s*no-store\b/i.test(func.headers.get('cache-control') ?? ''),
+  'Recipe book Function runtime or cache policy disagrees with release mode');
+  must(corpus.headers.get('x-recipavo-commit')===sha,'Recipe book corpus response did not come from the release');
+  if (mode==='off') must(corpus.status===404,'Recipe book corpus must be absent in an OFF release');
+  else {
+    must(corpus.status===200,'Recipe book corpus missing in an ON release');
+    verifyBookCorpus(await corpus.text(),sha);
+  }
+  return {sha,bookMode:mode};
+}
+
+function verifyBookCorpus(contents,sha) {
+  let corpus;
+  try { corpus=JSON.parse(contents); } catch { throw new Error('HOLD: Recipe book corpus is not JSON'); }
+  must(corpus?.schemaVersion===1 && corpus.revision===sha && Array.isArray(corpus.recipes) &&
+    corpus.recipes.length>0, 'Recipe book corpus must match the release SHA and contain public recipes');
+}
+
+export async function verifyArtifact(dist,sha,{stamp=false,feedbackMode,bookMode}={}) {
   assertSha(sha);
   const headersFile=path.join(dist,'_headers');
   let headers;
@@ -238,6 +324,25 @@ export async function verifyArtifact(dist,sha,{stamp=false,feedbackMode}={}) {
     } else must(feedbackHeaders.length===1 && feedbackHeaders[0][1].trim()===feedbackMode,
       'Artifact feedback mode missing, duplicated or wrong');
   }
+  if (bookMode!==undefined) {
+    must(bookMode==='off' || bookMode==='on','Invalid artifact recipe book mode');
+    const bookHeaders=[...headers.matchAll(/^\s*X-Recipavo-Book-Mode:[ \t]*([^\r\n]*)$/gim)];
+    if (stamp && bookHeaders.length===0) {
+      must(/^\/\*\s*$/m.test(headers),'Expected global /* headers section');
+      headers=headers.replace(/^\/\*\s*$/m,`/*\n  X-Recipavo-Book-Mode: ${bookMode}`);
+      await writeFile(headersFile,headers,'utf8');
+    } else must(bookHeaders.length===1 && bookHeaders[0][1].trim()===bookMode,
+      'Artifact recipe book mode missing, duplicated or wrong');
+    const existing = await lstat(path.join(dist,bookCorpus)).catch(error=>{
+      if (error?.code!=='ENOENT') throw error;
+      return null;
+    });
+    if (bookMode==='off') must(existing===null,'Recipe book OFF artifact contains a corpus');
+    else {
+      must(existing?.isFile(),'Recipe book ON artifact lacks a regular corpus file');
+      verifyBookCorpus(await readFile(path.join(dist,bookCorpus),'utf8'),sha);
+    }
+  }
   const revisionText=await readFile(headersFile,'utf8');
   const revisions=[...revisionText.matchAll(shaHeader)].map(m=>m[1]);
   must(revisions.length===1 && revisions[0]===sha,'Artifact revision stamp mismatch');
@@ -246,6 +351,7 @@ export async function verifyArtifact(dist,sha,{stamp=false,feedbackMode}={}) {
     readFile(path.join(dist,'robots.txt'),'utf8'),
     readFile(path.join(dist,'sitemap.xml'),'utf8'),
   ]);
+  if (bookMode!==undefined) must(bookTrigger.test(html)===(bookMode==='on'),'Recipe book artifact trigger disagrees with release mode');
   must(html.includes('https://www.recipavo.com/'),'Production origin not present in homepage');
   must(!/<meta\b[^>]*(?:name=["']robots["'][^>]*content=["']noindex|content=["']noindex[^>]*name=["']robots)/i.test(html),
     'Preview noindex meta tag in homepage');
@@ -272,22 +378,25 @@ export async function verifyArtifact(dist,sha,{stamp=false,feedbackMode}={}) {
 }
 async function main() {
   const [mode,sha,location]=process.argv.slice(2);
-  must(['github','github-recheck','cloudflare','stamp','artifact','functions','live','live-verify'].includes(mode),'Unknown release gate mode');
+  must(['github','github-recheck','cloudflare','stamp','artifact','functions','live','live-verify','book-live-verify','book-deployment-verify'].includes(mode),'Unknown release gate mode');
   let result;
+  const bookMode=process.env.RELEASE_BOOK_MODE;
   if(mode==='github'||mode==='github-recheck') result=await githubPreflight({
     sha,env:process.env,verifyEnvironment:true});
   else if(mode==='cloudflare') {
     result=await cloudflarePreflight({sha,env:process.env});
     if(process.env.GITHUB_OUTPUT) await writeFile(process.env.GITHUB_OUTPUT,
-      `enabled=${!result.feedbackDisabled}\n`,{flag:'a'});
+      `enabled=${!result.feedbackDisabled}\nbook_enabled=${result.bookEnabled}\n`,{flag:'a'});
   }
   else if(mode==='functions') result=await verifyPagesFunctions(path.resolve(sha||'site'));
+  else if(mode==='book-deployment-verify') result=await cloudflarePreflight({sha,env:process.env,verifyDeployment:true});
+  else if(mode==='book-live-verify') result=await verifyBookLive({sha,mode:bookMode});
   else if(mode==='live'||mode==='live-verify') {
-    result=await readLiveRevision({sha,feedbackMode:process.env.RELEASE_FEEDBACK_MODE});
+    result=await readLiveRevision({sha,feedbackMode:process.env.RELEASE_FEEDBACK_MODE,bookMode});
     if (mode==='live-verify') must(result.alreadyLive,'Production feedback mode could not be verified for the exact SHA');
     if(mode==='live' && process.env.GITHUB_OUTPUT) await writeFile(process.env.GITHUB_OUTPUT,
       `already_live=${result.alreadyLive}\nprevious_live_sha=${result.liveSha}\n`,{flag:'a'});
-  } else result=await verifyArtifact(path.resolve(location||'site/dist'),sha,{stamp:mode==='stamp',feedbackMode:process.env.RELEASE_FEEDBACK_MODE});
+  } else result=await verifyArtifact(path.resolve(location||'site/dist'),sha,{stamp:mode==='stamp',feedbackMode:process.env.RELEASE_FEEDBACK_MODE,bookMode});
   console.log('PASS: '+JSON.stringify(result));
 }
 if(process.argv[1] && fileURLToPath(import.meta.url)===path.resolve(process.argv[1])) {

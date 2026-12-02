@@ -65,10 +65,10 @@ export function RecipeFeedbackButton({ locale, recipeId, pagePath }: {
   const feedback = useFeedback();
   const [enhanced, setEnhanced] = useState(false);
   useEffect(() => setEnhanced(true), []);
-  if (!feedback || !enhanced) return <a href={`mailto:${privacyEmail}`}>
+  if (!feedback || !enhanced) return <a className="recipe-feedback-button" href={`mailto:${privacyEmail}`}>
     {feedbackUi[locale].recipeButton}
   </a>;
-  return <button type="button" onClick={() => feedback.openFeedback({
+  return <button className="recipe-feedback-button" type="button" onClick={() => feedback.openFeedback({
     kind: "recipe_error", recipeId, pagePath,
   })}>{feedbackUi[locale].recipeButton}</button>;
 }

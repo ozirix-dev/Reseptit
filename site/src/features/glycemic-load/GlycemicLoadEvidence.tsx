@@ -73,23 +73,28 @@ export function OriginalGkCoverageNote({ coverage, locale, multiplier = 1 }: {
   </div>;
 }
 
-export function EstimateConfidence({ locale, confidence }: {
+export function EstimateConfidence({ locale, confidence, label }: {
   locale: RecipeLocale;
   confidence: EvidenceResult["confidence"];
+  label?: string;
 }) {
   if (confidence === null) return null;
   const text = gkCopy[locale];
   return <p className="gk-evidence__confidence">
-    <strong>{text.reliability} · {text.levels[confidence]}</strong>
+    <strong>{label ?? text.reliability}{label ? ": " : " · "}{text.levels[confidence]}</strong>
     {" "}{text.levelNotes[confidence]}
   </p>;
 }
 
-export function EstimateSummary({ result, locale }: { result: EvidenceResult; locale: RecipeLocale }) {
+export function EstimateSummary({ result, locale, showConfidence = true }: {
+  result: EvidenceResult;
+  locale: RecipeLocale;
+  showConfidence?: boolean;
+}) {
   const text = gkCopy[locale];
   const basis = estimateBasis(result);
   return <>
-    <EstimateConfidence locale={locale} confidence={result.confidence} />
+    {showConfidence ? <EstimateConfidence locale={locale} confidence={result.confidence} /> : null}
     <p>{text.basis[basis]}
       {basis === "model" && result.sourceReferences.some((source) => {
         const kind = evidenceLabel(source);
@@ -110,17 +115,18 @@ export function RecipePrintFallback({ title, children }: { title: ReactNode; chi
   </div>;
 }
 
-export function EstimateDetails({ result, locale, notes, technicalNotes, recipePrint = false }: {
+export function EstimateDetails({ result, locale, notes, technicalNotes, recipePrint = false, recipeLayout = false }: {
   result: EvidenceResult;
   locale: RecipeLocale;
   notes?: ReactNode;
   technicalNotes?: ReactNode;
   recipePrint?: boolean;
+  recipeLayout?: boolean;
 }) {
   const text = gkCopy[locale];
   const kinds = [...new Set(result.sourceReferences.map(evidenceLabel))];
   const explanation = <>
-      <p>{text.personal}</p>
+      <p>{recipeLayout && !result.assessmentType ? text.recipePersonal : text.personal}</p>
       {result.ingredientEvidence?.length ? (
         <ul>{result.ingredientEvidence.map((ingredient, index) => <li key={index}>
           <strong lang={ingredient.ingredientNames[locale] ? locale : "fi"}>{ingredient.ingredientNames[locale] ?? ingredient.name}</strong>
@@ -129,6 +135,71 @@ export function EstimateDetails({ result, locale, notes, technicalNotes, recipeP
       ) : kinds.length ? <ul>{kinds.map((kind) => <li key={kind}>{text.kinds[kind]}</li>)}</ul> : null}
       {notes}
   </>;
+  // Recipe pages separate readable evidence from record identifiers. The guide
+  // and other callers retain their existing presentation unless they opt in.
+  if (recipeLayout) {
+    const hasSources = Boolean(result.carbohydrateSources.length || result.sourceReferences.length);
+    const sourceCodes = result.sourceReferences.filter(source =>
+      source.matchKind || source.evidenceKind || source.applicationKind);
+    const ingredientCodes = result.ingredientEvidence?.filter(ingredient => ingredient.giRecordId || ingredient.foodRecordId) ?? [];
+    const hasTechnical = Boolean(technicalNotes || ingredientCodes.length || sourceCodes.length);
+    const sources = <>
+      <p>{text.technicalNote}</p>
+      {result.carbohydrateSources.length ? <>
+        <p><strong>{text.carbs}</strong></p>
+        <ul>{result.carbohydrateSources.map((source, index) => (
+          <li key={index}><a href={source.url} rel="noopener noreferrer">{source.title}</a> · {source.note}</li>
+        ))}</ul>
+      </> : null}
+      {result.sourceReferences.length ? <>
+        <p><strong>{text.gi}</strong></p>
+        <ul>{result.sourceReferences.map((source, index) => (
+          <li key={index}>
+            <a href={source.url} rel="noopener noreferrer">{source.title}</a>
+            {" · "}{text.kinds[evidenceLabel(source)]}
+            {" · "}{source.note} ({text.reliability}: {text.levels[source.confidence]})
+          </li>
+        ))}</ul>
+      </> : null}
+    </>;
+    const technical = <>
+      {!hasSources ? <p>{text.technicalNote}</p> : null}
+      {technicalNotes}
+      {ingredientCodes.length ? <ul>{ingredientCodes.map((ingredient, index) => (
+        <li key={index}>
+          <span lang={ingredient.ingredientNames[locale] ? locale : "fi"}>{ingredient.ingredientNames[locale] ?? ingredient.name}</span>
+          {" · "}<code>{[ingredient.giRecordId, ingredient.foodRecordId].filter(Boolean).join(" · ")}</code>
+        </li>
+      ))}</ul> : null}
+      {sourceCodes.length ? <ul>{sourceCodes.map((source, index) => (
+        <li key={index}>
+          <a href={source.url} rel="noopener noreferrer">{source.title}</a>
+          <small><code>{[source.matchKind, source.evidenceKind, source.applicationKind].filter(Boolean).join(" · ")}</code></small>
+        </li>
+      ))}</ul> : null}
+    </>;
+    return <>
+      <details className="gk-evidence__details" data-gk-evidence-part="method" onToggle={event => { if (event.currentTarget.open) track("Open Glycemic Evidence"); }}>
+        <summary data-recipe-print-expanded>{text.recipeHow}</summary>
+        {explanation}
+      </details>
+      {recipePrint ? <RecipePrintFallback title={text.recipeHow}>{explanation}</RecipePrintFallback> : null}
+      {hasSources ? <>
+        <details className="gk-evidence__details" data-gk-evidence-part="sources">
+          <summary data-recipe-print-expanded>{text.recipeSources}</summary>
+          {sources}
+        </details>
+        {recipePrint ? <RecipePrintFallback title={text.recipeSources}>{sources}</RecipePrintFallback> : null}
+      </> : null}
+      {hasTechnical ? <>
+        <details className="gk-evidence__details gk-evidence__technical" data-gk-evidence-part="technical">
+          <summary data-recipe-print-expanded>{text.recipeTechnical}</summary>
+          {technical}
+        </details>
+        {recipePrint ? <RecipePrintFallback title={text.recipeTechnical}>{technical}</RecipePrintFallback> : null}
+      </> : null}
+    </>;
+  }
   return <>
     <details className="gk-evidence__details" onToggle={event => { if (event.currentTarget.open) track("Open Glycemic Evidence"); }}>
       <summary data-recipe-print-expanded>{text.how}</summary>

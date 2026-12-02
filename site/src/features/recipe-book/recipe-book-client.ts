@@ -40,7 +40,7 @@ export class BookError extends Error {
 export function makeBookClient(config: BookConfig) {
   async function call<T>(path: string, body: unknown, token?: string): Promise<T> {
     const response = await fetch(config.url + path, {
-      method: "POST", cache: "no-store", credentials: "omit", redirect: "error",
+      method: "POST", cache: "no-store", credentials: "omit", redirect: "error", signal: AbortSignal.timeout(30_000),
       headers: { apikey: config.key, "Content-Type": "application/json", ...(token ? { Authorization: "Bearer " + token } : {}) },
       body: JSON.stringify(body),
     });
@@ -71,7 +71,7 @@ export function makeBookClient(config: BookConfig) {
       call("/rest/v1/rpc/recipe_book_editorial", { proposal_id: proposal.id, expected_revision: proposal.revision, decision }, token),
     async check(token: string, id: string) {
       const response = await fetch("/api/recipe-book-check", {
-        method: "POST", cache: "no-store", redirect: "error",
+        method: "POST", cache: "no-store", redirect: "error", signal: AbortSignal.timeout(30_000),
         headers: { "Content-Type": "application/json", Authorization: "Bearer " + token },
         body: JSON.stringify({ id }),
       });

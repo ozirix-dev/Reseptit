@@ -9,14 +9,14 @@ async page => {
  const failures=[];
  page.on('pageerror',error=>failures.push(error.message));
  await page.goto(base+'/');
- await page.getByRole('button',{name:'Oma reseptikirja',exact:true}).click();
+ await page.locator('.site-footer').getByRole('button',{name:'Oma reseptikirja',exact:true}).click();
  const modal=page.getByRole('dialog',{name:'Oma reseptikirja'});
  // Verify initial modal focus, Escape dismissal, and focus restoration.
  if(!await modal.getByRole('button',{name:'Sulje'}).evaluate(el=>el===document.activeElement))throw Error('Dialog initial focus missing');
  await page.keyboard.press('Escape');
  await modal.waitFor({state:'detached'});
  await page.waitForFunction(() => document.activeElement?.textContent?.trim() === 'Oma reseptikirja',null,{timeout:3000});
- await page.getByRole('button',{name:'Oma reseptikirja',exact:true}).click();
+ await page.locator('.site-footer').getByRole('button',{name:'Oma reseptikirja',exact:true}).click();
  await modal.waitFor();
  if(!await modal.getByRole('button',{name:'Sulje'}).evaluate(el=>el===document.activeElement))throw Error('Reopened dialog focus missing');
  await page.keyboard.press('Tab');

@@ -10,7 +10,7 @@ import { loadContent } from "@/lib/load-content";
 import type { RouteContent } from "@/content/route-data";
 import { SeoMeta } from "@/SeoMeta";
 import { SiteNavigation } from "@/SiteNavigation";
-import { RecipeBookButton } from "@/features/recipe-book/RecipeBookButton";
+import { RecipeBookButton, RecipeBookProvider } from "@/features/recipe-book/RecipeBookButton";
 import { FeedbackFooterButton, FeedbackProvider } from "@/features/feedback/feedback-context";
 import { AnalyticsPrompt, PrivacyPage } from "@/features/privacy/Privacy";
 import { privacyCopy, privacyEmail, privacyLocaleFromPath, privacyPaths } from "@/features/privacy/privacy-copy";
@@ -35,6 +35,7 @@ function SiteLayout() {
   const { locales: availableLocales, translations } = useContent();
   return (
     <FeedbackProvider locale={locale} pagePath={pathname}>
+      <RecipeBookProvider>
       <div className="site-shell">
       <SeoMeta />
       <a className="skip-link" href="#main">{labels.skipToContent}</a>
@@ -49,6 +50,7 @@ function SiteLayout() {
       <footer className="site-footer"><div className="container"><p>{previewCopy?.footer ?? labels.footer}</p><p className="site-footer__contact"><Link to={privacyPaths[locale]}>{privacyCopy[locale].title}</Link><a href={`mailto:${privacyEmail}`}>{privacyEmail}</a><FeedbackFooterButton locale={locale} /><RecipeBookButton /></p><RecipeAbout locale={locale} /></div></footer>
       <ScrollRestoration />
       </div>
+      </RecipeBookProvider>
     </FeedbackProvider>
   );
 }

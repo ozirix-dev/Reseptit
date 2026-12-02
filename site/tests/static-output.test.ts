@@ -177,6 +177,24 @@ test("partly available nutrition is explained in each locale without publishing 
   }
 });
 
+test("visible recipe nutrition keeps recorded zero distinct from unavailable energy", async () => {
+  const example = siteContent.recipes.find(recipe => recipe.locale === "fi" &&
+    !withholdF25Nutrition(recipe.recipeId, recipe.locale) && Object.values(recipe.nutrition).some(value => value === 0));
+  assert.ok(example, "published recipe with a recorded zero nutrient");
+  for (const recipe of siteContent.recipes.filter(recipe => recipe.recipeId === example.recipeId)) {
+    const html = await readFile(path.join(dist, recipe.routePath.slice(1), "index.html"), "utf8");
+    const section = html.match(/<section class="recipe-nutrition__serving"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+    assert.ok(section, recipe.routePath);
+    for (const [key, value] of Object.entries(recipe.nutrition)) {
+      if (value !== 0) continue;
+      assert.match(section, new RegExp(`<div data-recipe-nutrient="${key}"><dt>[^<]+</dt><dd>0(?:<!-- -->)? g</dd></div>`), recipe.routePath);
+    }
+    assert.ok(section.includes(toolUi[recipe.locale].unavailableValue), recipe.routePath);
+    const schema = JSON.parse(html.match(/<script id="recipe-jsonld" type="application\/ld\+json">([\s\S]*?)<\/script>/)![1]);
+    assert.equal(schema.nutrition?.calories, undefined, "unavailable energy is never published as a numeric value");
+  }
+});
+
 test("an independently reviewed carb estimate does not publish the other nutrition values or GL", async () => {
   const id = "indonesialainen-bakwan-jagung-kotiversio";
   const reviews = await loadReviewedPortions(path.resolve(import.meta.dirname, "../.."));
@@ -800,21 +818,26 @@ test("modeled GL and ingredient carbs remain separate from withheld whole-servin
         assert.deepEqual(nutrition, { carbsNetG: null, carbsTotalG: null, ...partial }, routePath);
         const rendered = recipe.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
         assert.ok(rendered.includes(toolUi[locale].partialNutrition), routePath);
-        const summary = renderToStaticMarkup(createElement("summary", null, toolUi[locale].nutritionPerRecipeServing));
-        const startOfMacros = rendered.indexOf(summary);
-        assert.ok(startOfMacros >= 0, routePath + ": nutrition details summary");
-        const endOfMacros = rendered.indexOf("</details>", startOfMacros);
-        assert.ok(endOfMacros > startOfMacros, routePath + ": nutrition details end");
-        const macroDetails = rendered.slice(startOfMacros, endOfMacros);
-        const lists = [...macroDetails.matchAll(/<dl class="nutrition-list">([\s\S]*?)<\/dl>/g)];
-        assert.equal(lists.length, 1, routePath + ": one macro list in nutrition details");
+        const startOfMacros = rendered.indexOf('<section class="recipe-nutrition__serving"');
+        assert.ok(startOfMacros >= 0, routePath + ": visible nutrition per recipe serving");
+        const endOfMacros = rendered.indexOf("</section>", startOfMacros);
+        assert.ok(endOfMacros > startOfMacros, routePath + ": nutrition section end");
+        const macroSection = rendered.slice(startOfMacros, endOfMacros);
+        assert.doesNotMatch(macroSection, /<details|<summary/);
+        const lists = [...macroSection.matchAll(/<dl class="nutrition-list">([\s\S]*?)<\/dl>/g)];
+        assert.equal(lists.length, 1, routePath + ": one visible macro list");
         const numberLocale = { fi: "fi-FI", en: "en-GB", sv: "sv-SE", th: "th-TH" }[locale];
         const expectedRows = (["proteinG", "fatG"] as const).map(key =>
-          renderToStaticMarkup(createElement("div", null,
+          renderToStaticMarkup(createElement("div", { "data-recipe-nutrient": key },
             createElement("dt", null, recipeUi[locale].nutrients[key]),
             createElement("dd", null, new Intl.NumberFormat(numberLocale, { maximumFractionDigits: 2 }).format(partial[key]) + " g"),
           ))).join("");
-        assert.equal(lists[0]![1]!.replaceAll("<!-- -->", ""), expectedRows, routePath + ": exact localized P/R rows, no CHO rows");
+        const expectedEnergy = renderToStaticMarkup(createElement("div", { "data-energy-status": "UNAVAILABLE" },
+          createElement("dt", null, toolUi[locale].energy + " (kcal)"),
+          createElement("dd", null, toolUi[locale].unavailableValue),
+        ));
+        assert.equal(lists[0]![1]!.replaceAll("<!-- -->", ""), expectedEnergy + expectedRows,
+          routePath + ": unavailable energy and exact localized P/R rows, no CHO rows");
         const jsonLdMatch = recipe.match(/<script id="recipe-jsonld" type="application\/ld\+json">([\s\S]*?)<\/script>/);
         assert.ok(jsonLdMatch, routePath);
         assert.deepEqual(JSON.parse(jsonLdMatch[1]).nutrition, {
@@ -1143,7 +1166,7 @@ test("recipe actions progressively enhance readable static pages in all four lan
     assert.ok(root.indexOf('<h1>') < root.indexOf('class="recipe-image"'));
     assert.ok(root.includes(toolUi[recipe.locale].jump));
     assert.ok(root.includes(toolUi[recipe.locale].nutrition));
-    assert.ok(root.includes(`<summary>${toolUi[recipe.locale].nutritionPerRecipeServing}</summary>`), recipe.routePath);
+    assert.ok(root.includes(`<h3 id="recipe-nutrition-serving-title">${toolUi[recipe.locale].nutritionPerRecipeServing}</h3>`), recipe.routePath);
     assert.ok(root.includes(toolUi[recipe.locale].about));
     assert.ok(root.includes('id="recipe-instructions"'));
     assert.doesNotMatch(root, /<button|type="checkbox"/);
@@ -1460,7 +1483,8 @@ test("GK values link to centralized recipe details on every published translatio
       if (result.status === "CALCULATED" && result.glycemicLoadPerServing !== null) {
         assert.ok(html.includes(recipeUi[recipe.locale].glycemicLoad));
         if (!result.assessmentType) {
-          assert.ok(html.includes(recipeUi[recipe.locale].glycemicLoadNote), `${result.recipeId}/${recipe.locale}: current ingredient-based estimate disclosure`);
+          assert.ok(html.includes(gkCopy[recipe.locale].recipePersonal), `${result.recipeId}/${recipe.locale}: ingredient estimate is not a measured meal response`);
+          assert.ok(!html.includes(recipeUi[recipe.locale].glycemicLoadNote), `${result.recipeId}/${recipe.locale}: model history stays on the method page`);
         }
         assert.ok(html.includes(gkCopy[recipe.locale].see));
         assert.ok(html.includes(methodPath));
@@ -1586,11 +1610,12 @@ test("prerendered recipe HTML includes useful content before JavaScript", async 
   assert.match(root[1], /<h2 id="recipe-ingredients-title">Ainekset<\/h2>/);
   assert.match(root[1], /lohifilee/);
   assert.match(root[1], /<h2 id="recipe-instructions" tabindex="-1">Valmistus<\/h2>/);
-  assert.match(root[1], /<h2>Ravintoarvot annosta kohti<\/h2>/);
+  assert.match(root[1], /<h2>Ravintotiedot ja GK-arvio<\/h2>/);
   assert.match(html, /<html lang="fi">/);
   assert.match(html, new RegExp(String.raw`rel="canonical" href="${buildOriginPattern}/kermainen-lohipata\/"`));
   assert.match(html, new RegExp(String.raw`hreflang="x-default" href="${buildOriginPattern}/kermainen-lohipata\/"`));
-  assert.match(root[1], /class="recipe-languages"/);
+  assert.match(root[1], /class="site-language-nav"/);
+  assert.doesNotMatch(root[1], /class="recipe-languages"/);
   assert.match(root[1], /hrefLang="en" href="\/en\/recipes\/kermainen-lohipata\/"/);
   assert.match(root[1], /hrefLang="sv" href="\/sv\/recept\/kermainen-lohipata\/"/);
   assert.match(root[1], /hrefLang="th" href="\/th\/recipes\/kermainen-lohipata\/"/);
@@ -1628,7 +1653,8 @@ test("translated macaroni bake pages have localized content, SEO metadata and ma
     assert.match(html, new RegExp(`<html lang="${translation.locale}">`));
     assert.ok(root[1].includes(`<h1>${translation.title}</h1>`));
     assert.ok(root[1].includes(`<h2 id="recipe-instructions" tabindex="-1">${translation.instructionHeading}</h2>`));
-    assert.match(root[1], /class="recipe-languages"/);
+    assert.match(root[1], /class="site-language-nav"/);
+    assert.doesNotMatch(root[1], /class="recipe-languages"/);
     assert.match(root[1], /jauheliha-makaronilaatikko\.webp/);
     assert.ok(html.includes(`rel="canonical" href="${siteTarget.baseUrl}${translation.route}"`));
     for (const [locale, route] of hreflangPaths) {
@@ -1916,7 +1942,7 @@ test('modeled calculation details disclose omissions in every locale and retain 
     for(const result of glycemicLoadPilotResults.filter(r=>r.status==='CALCULATED'&&r.assessmentType&&!r.closedRecoveryC&&!r.boundedPolyolC)){
       const recipe=siteContent.recipes.find(r=>r.recipeId===result.recipeId&&r.locale===locale);if(!recipe)continue;
       const html=await readFile(path.join(dist,recipe.routePath.slice(1),'index.html'),'utf8');
-      const caption=html.match(/<details class="gk-evidence__details">([\s\S]*?)<\/details>/)![1].replace(/<[^>]+>/g,'');
+      const caption=html.match(/<details class="gk-evidence__details" data-gk-evidence-part="method"[^>]*>([\s\S]*?)<\/details>/)![1].replace(/<[^>]+>/g,'');
       if(result.omittedAvailableCarbohydratePerServingG>0){omitted++;assert.ok(caption.includes(expected.omitted),recipe.recipeId+'/'+locale);assert.ok(!caption.includes(expected.none),recipe.recipeId+'/'+locale+': no contradictory completeness claim');}
       else{complete++;assert.ok(caption.includes(expected.none),recipe.recipeId+'/'+locale+': omission-free disclosure retained');assert.ok(!caption.includes(expected.omitted));}
     }
