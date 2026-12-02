@@ -69,7 +69,7 @@ Punaisista linsseistä ja hienosta bulgurista muotoillut turkkilaiset yrttipyör
 
 3. Kuullota hienonnettu sipuli öljyssä ja yhdistä massaan.
 
-4. Lisää hienonnetut pestyt yrtit ja kevätsipuli, muotoile pyörykät ja jaa kuuteen annokseen.
+4. Lisää hienonnetut pestyt yrtit ja kevätsipuli, muotoile tasakokoiset pyörykät ja jaa ne valittuun annosmäärään.
 
 ## Ravintoarvio per annos
 
@@ -77,7 +77,7 @@ Ravintoarvoja ei ole varmennettu. Kuivapainot tunnetaan lähteestä; tuotekohtai
 
 ## Muistiinpanot
 
-- Annosperuste: Kuudesosa massasta.
+- Annosperuste: Perusohjeessa kuusi annosta; yksi annos on kuudesosa massasta.
 - Allergeenit: Vehnä ja gluteeni.
 - Turvallisuus ja säilytys: Jäähdytä nopeasti ja säilytä jääkaapissa +2–+6 °C.
 - Lähde: [Turkin kulttuuri- ja matkailuministeriö: Lentil Balls](https://www.ktb.gov.tr/EN-98946/lentil-balls.html).

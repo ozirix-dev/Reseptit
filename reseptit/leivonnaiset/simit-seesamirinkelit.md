@@ -61,7 +61,7 @@ Kierretyt hiivataikinarenkaat saavat rapean pinnan rypälesiirapista ja seesamin
 
 2. Vaivaa noin 6–7 minuuttia tasaiseksi ja kimmoisaksi. Siirrä taikina öljyttyyn kulhoon, peitä ja kohota noin 45–60 minuuttia.
 
-3. Jaa taikina kahdeksaan yhtä suureen palaan. Pyöritä palat pitkiksi tangoiksi, taita kukin kahtia, kierrä säikeet yhteen ja sulje renkaaksi.
+3. Jaa taikina valittua annosmäärää vastaavaan määrään yhtä suuria paloja. Pyöritä palat pitkiksi tangoiksi, taita kukin kahtia, kierrä säikeet yhteen ja sulje renkaaksi.
 
 4. Laimenna pekmez pintavedellä. Kasta renkaat siirappiseokseen ja sitten seesaminsiemeniin. Anna kohota pellillä vielä noin 20 minuuttia.
 
@@ -73,8 +73,9 @@ Ravintoarvoja ei ole vielä varmennettu. Pekmezin koostumus ja pintaan jäävä 
 
 ## Muistiinpanot
 
-- Annosperuste: Yksi annos on yksi kahdeksasta rinkelistä.
+- Annosperuste: Yksi annos on yksi rinkeli; perusohjeessa kahdeksan rinkeliä.
 - Allergeenit: Sisältää vehnää/gluteenia ja seesamia.
-- Turvallisuus ja säilytys: Käytä paistolämpötilaan sopivaa leivinpaperia ja jäähdytä rinkelit ritilällä.
+- Turvallisuus ja säilytys: Käytä paistolämpötilaan sopivaa leivinpaperia ja jäähdytä rinkelit ritilällä. Seesamin syötävä määrä on varmennettava ennen julkaisua; 155 g / 8 = 19,375 g per rinkeli on enimmäismäärä, jos kaikki kuorrute tarttuisi, ei mitattu saanto. Ruokaviraston öljysiemenohje koskee päivän kokonaiskäyttöä ja eri ikäryhmiä. Käyttöraja HOLD, ei oletettua kuorrutehukkaa.
+- [Ruokavirasto: öljysiementen käyttö](https://www.ruokavirasto.fi/elintarvikkeet/elintarvikeala/valvonta/tutkimukset-ja-projektit/vierasaineisiin-liittyvia-hankkeita/oljysiementen-kartoitus--ja-valvontahanke/).
 - Lähde: [Özlem Warren: Simit](https://ozlemsturkishtable.com/2012/02/simit-sesame-encrusted-bread-rings/).
 - Lähderajaus: Lähteen kahdeksan rinkelin taikina, 370 ml taikinavesi ja 125 ml pekmez. Sokeriripaukselle ja kulhon öljylle annettu toimituksellinen lähtömäärä. Kokonaisaika sisältää kohotukset.

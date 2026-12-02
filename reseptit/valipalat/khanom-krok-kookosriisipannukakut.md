@@ -87,7 +87,7 @@ Thaimaalaisessa khanom krokissa pieni rapeareunainen riisitaikinakuori saa pehme
 
 4. Lisää sipulia, kun pinta alkaa jähmettyä. Paista noin viisi minuuttia, kunnes pohja on rapea ja täyte kypsä, ei juokseva. Tarvittaessa käytä kantta lopuksi. Nosta lastalla ritilälle.
 
-5. Toista, kunnes taikinat on käytetty. Jaa valmiit pannukakut neljään annokseen ja tarjoa lämpiminä.
+5. Toista, kunnes taikinat on käytetty. Jaa valmiit pannukakut valittuun annosmäärään ja tarjoa lämpiminä. Säilytä kuoppien täyttömäärä ja eräkohtainen paistotapa ennallaan.
 
 ## Ravintoarvio per annos
 
@@ -95,8 +95,9 @@ Ravintoarvoja ei ole vielä varmennettu. Riisijauho, kypsän riisin valmistus, k
 
 ## Muistiinpanot
 
-- Annosperuste: Yksi annos on neljäsosa erästä. Kappalemäärä riippuu kuoppapannun koosta ja täyttömäärästä.
+- Annosperuste: Perusohjeessa neljä annosta; yksi annos on neljäsosa erästä. Kappalemäärä riippuu kuoppapannun koosta ja täyttömäärästä.
 - Allergeenit: Tarkista kookosmaidon, riisijauhon ja muiden tuotteiden pakkausmerkinnät sekä pannun mahdolliset allergeenijäämät. Gluteenittomuus ei ole varmennettu.
-- Turvallisuus ja säilytys: Käytä vastakeitettyä tai asianmukaisesti nopeasti jäähdytettyä riisiä. Pidä valmiit taikinat kylmässä, kypsennä huolellisesti ja tarjoa heti.
+- Turvallisuus ja säilytys: Käytä vastakeitettyä riisiä tai riisiä, joka on jäähdytetty nopeasti ja säilytetty jääkaapissa enintään +6 °C:ssa. Älä käytä pitkään huoneenlämmössä seissyttä riisiä. Pidä valmiit taikinat kylmässä, kypsennä huolellisesti ja tarjoa heti.
+- [Ruokavirasto: Bacillus cereus](https://www.ruokavirasto.fi/elintarvikkeet/ohjeita-kuluttajille/ruokamyrkytykset/ruokamyrkytyksia-aiheuttavia-bakteereja/bacillus-cereus/).
 - Lähde: [Pailin Chongchitnant, Hot Thai Kitchen: Kanom Krok](https://hot-thai-kitchen.com/kanom-krok/).
 - Lähderajaus: Lähteen kuori- ja täyteresepti erillään, valittu kevätsipuli; kokonaisaika ja neljäsosa erästä ovat toimituksellisia. Pannun voiteluun käytettävä määrä on lähtöarvio.

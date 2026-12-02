@@ -62,7 +62,7 @@ Sitruuna, chaat masala ja raikkaat kasvikset maustavat käyttövalmiista kikhern
 
 2. Sekoita kasvikset ja kikherneet kulhossa. Mausta sitruunamehulla, chaat masalalla, juustokuminalla ja suolalla.
 
-3. Anna mausteiden tasaantua hetki jääkaapissa ja jaa salaatti kahteen annokseen.
+3. Jaa salaatti valittuun annosmäärään ja tarjoa heti tai pidä kylmässä tarjoiluun asti.
 
 ## Ravintoarvio per annos
 
@@ -70,7 +70,7 @@ Ravintoarvoja ei ole vielä varmennettu. Valutettujen kikherneiden massa ja tuot
 
 ## Muistiinpanot
 
-- Annosperuste: Yksi annos on puolet salaatista. Käytä valmiiksi kypsennettyjä kikherneitä, ei kuivaa papua.
+- Annosperuste: Perusohjeessa kaksi annosta; yksi annos on puolet salaatista. Käytä valmiiksi kypsennettyjä kikherneitä, ei kuivaa papua.
 - Allergeenit: Tarkista chaat masalan pakkaus, erityisesti mahdolliset sinappi- ja gluteeniraaka-aineet sekä muut ilmoitetut allergeenit.
 - Turvallisuus ja säilytys: Jos ruokaa jää, jäähdytä se nopeasti ja säilytä jääkaapissa (+2–+6 °C).
 - Lähde: [Swasthi Shreekanth: Chana Chaat](https://www.indianhealthyrecipes.com/chana-chaat-recipe/).

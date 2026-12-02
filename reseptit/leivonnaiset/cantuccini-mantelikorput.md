@@ -60,7 +60,7 @@ Kahdesti paistetut mantelikeksit maistuvat appelsiinilta ja Marsalalta.
 
 1. Sekoita muna, sokeri ja suola. Yhdistä hirvensarvisuola jauhoihin ja sekoita munaseokseen voin kanssa.
 
-2. Lisää mantelit, Marsala ja appelsiininkuori. Muotoile kaksi tankoa pellille.
+2. Lisää mantelit, Marsala ja appelsiininkuori. Muotoile perusohjeen taikinasta kaksi tankoa pellille. Muuta tankojen määrää erän koon mukaan, pidä niiden poikkileikkaus samana ja käytä tarvittaessa useita peltejä.
 
 3. Sivele tangot keltuaisella ja paista 200 °C:ssa noin 20 minuuttia.
 
@@ -74,7 +74,7 @@ Ravintoarvoja ei ole varmennettu. Saanto, munien syötävä massa ja käytetty v
 
 ## Muistiinpanot
 
-- Annosperuste: Yksi korppu, tavoitesaanto 30.
+- Annosperuste: Yksi annos on yksi korppu. Perusohjeen tavoitesaanto 30.
 - Allergeenit: Kananmuna, maito, manteli, vehnä ja gluteeni; Marsala voi sisältää sulfiitteja.
 - Turvallisuus ja säilytys: Käytä elintarvikelaatuista kohotusainetta ja paista korput kuiviksi. Resepti sisältää viiniä.
 - Lähde: [GialloZafferano: Cantucci](https://www.giallozafferano.com/recipes/cantucci-almond-cookies.html).

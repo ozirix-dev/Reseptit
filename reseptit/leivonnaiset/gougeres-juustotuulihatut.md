@@ -54,7 +54,7 @@ Gruyèrejuustolla maustetut pienet suolaiset tuulihatut.
 
 3. Sekoita munat joukkoon yksitellen. Lisää suurin osa juustosta.
 
-4. Annostele noin 24 pientä kekoa pellille ja ripottele loppu juusto pinnalle.
+4. Annostele samankokoiset pienet keot valittua kappalemäärää vastaavasti väljästi pellille; käytä tarvittaessa useita peltejä. Ripottele loppu juusto pinnalle.
 
 5. Paista 220 °C:ssa viisi minuuttia, laske lämpö 190 °C:seen ja jatka 20–25 minuuttia, kunnes hatut ovat kypsiä ja kullanruskeita.
 
@@ -64,7 +64,7 @@ Ravintoarvoja ei ole varmennettu. Munien syötävä massa, juuston tuote ja tote
 
 ## Muistiinpanot
 
-- Annosperuste: Yksi tuulihattu, tavoitesaanto 24.
+- Annosperuste: Yksi annos on yksi tuulihattu. Perusohjeen tavoitesaanto 24.
 - Allergeenit: Maito, kananmuna, vehnä ja gluteeni.
 - Turvallisuus ja säilytys: Paista munataikina kauttaaltaan kypsäksi. Jäähdytä nopeasti ja säilytä jääkaapissa +2–+6 °C.
 - Lähde: [David Lebovitz: Gougères](https://www.davidlebovitz.com/gougeres-french-cheese-puffs/).

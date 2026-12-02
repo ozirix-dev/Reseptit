@@ -61,7 +61,7 @@ Ravintoarvoja ei ole varmennettu. Omenien syötävä massa, siirapista imeytyvä
 
 ## Muistiinpanot
 
-- Annosperuste: Yksi omena ja 1/7 täytteestä ja kermasta.
+- Annosperuste: Yksi omena sekä sille jaettu täyte ja kerma; perusohjeessa seitsemän omenaa.
 - Allergeenit: Saksanpähkinä ja maito.
 - Turvallisuus ja säilytys: Käsittele kuumaa sokerilientä varoen. Jäähdytä nopeasti ja säilytä jääkaapissa +2–+6 °C.
 - Lähde: [CUHaCHA: Tufahija](https://cuhacha.com/tufahija/?lang=en).

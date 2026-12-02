@@ -70,7 +70,7 @@ Ravintoarvoja ei ole vielä varmennettu. Kypsän broilerin ja avokadon syötäv�
 
 ## Muistiinpanot
 
-- Annosperuste: Kuusi kuppia ja kolme välipala-annosta. Broileri punnitaan myöhempää laskentaa varten kypsänä, avokado ilman kuorta ja kiveä.
+- Annosperuste: Perusohjeessa kuusi kuppia ja kolme välipala-annosta; kaksi kuppia annosta kohti. Broileri punnitaan myöhempää laskentaa varten kypsänä, avokado ilman kuorta ja kiveä.
 - Allergeenit: Ei tunnistettuja pakollisesti ilmoitettavia allergeeneja tässä perusaineslistassa; valmiiksi kypsän broilerin mausteet ja muut pakkausmerkinnät on tarkistettava. Ei allergiaturvallisuusväitettä.
 - Turvallisuus ja säilytys: Käytä turvallisesti kypsennettyä ja nopeasti jäähdytettyä broileria. Jos kypsennät itse, varmista yli 75 °C:n sisälämpö, jäähdytä ja huomioi lisäaika. Pidä kylmät ainekset jääkaapissa ja tarjoa heti.
 - Lähde: [Penguin Books Australia: Chicken-Avocado Lettuce Cups](https://www.penguin.com.au/recipes/4816-chicken-avocado-lettuce-cups).

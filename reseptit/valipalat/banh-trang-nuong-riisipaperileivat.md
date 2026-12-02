@@ -58,7 +58,7 @@ Vietnamilaisen katukeittiön innoittama rapea riisipaperileipä valmistuu pannul
 
 1. Hienonna kevätsipuli ja kypsät katkaravut. Vatkaa munat ja sekoita kevätsipuli öljyyn.
 
-2. Lämmitä tarttumaton pannu keskimiedolla lämmöllä. Aseta kuiva riisipaperi pannulle ja levitä sille neljäsosa munaseoksesta. Lisää vastaava osa sipulista ja katkaravuista.
+2. Lämmitä tarttumaton pannu keskimiedolla lämmöllä. Aseta kuiva riisipaperi pannulle ja jaa munaseos tasaisesti käytettävien riisipaperiarkkien kesken, yksi arkki annosta kohti. Lisää kuhunkin arkkiin vastaava osa sipulista ja katkaravuista.
 
 3. Paahda, kunnes muna on hyytynyt kokonaan ja pohja on rapea. Säädä lämpöä, jotta pohja ei pala ennen munan kypsymistä.
 

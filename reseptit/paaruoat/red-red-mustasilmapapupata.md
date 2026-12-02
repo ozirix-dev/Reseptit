@@ -85,7 +85,7 @@ Ravintoarvoja ei ole varmennettu. Papujen valutettu massa ja käytetyt palmuölj
 
 ## Muistiinpanot
 
-- Annosperuste: Neljäsosa padasta ja garista; erillinen keittobanaanilisuke ei sisälly.
+- Annosperuste: Perusohjeessa neljä annosta; yksi annos on neljäsosa padasta ja garista; erillinen keittobanaanilisuke ei sisälly.
 - Allergeenit: Tarkista mausteseosten ja muiden tuotteiden pakkausmerkinnät.
 - Turvallisuus ja säilytys: Käytä kypsiä säilykepapuja ja valmista elintarvikekäyttöön tarkoitettua garia, ei raakaa maniokkia. Jäähdytä nopeasti ja säilytä jääkaapissa +2–+6 °C.
 - Lähde: [Zoe Adjonyoh: Red red stew](https://www.jamieoliver.com/recipes/vegetables/red-red-stew/).

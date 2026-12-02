@@ -98,7 +98,7 @@ Korppujauho- ja pellavakuorrutus antaa uunissa paistetuille tofutikuille rapean 
 
 ## Valmistus
 
-1. Paina tofusta ylimääräinen kosteus pois puhtaalla talouspaperilla. Leikkaa se noin 24 tikuksi. Mausta marinadin soijalla, etikalla ja murskatulla valkosipulilla ja anna tekeytyä jääkaapissa noin 30 minuuttia.
+1. Paina tofusta ylimääräinen kosteus pois puhtaalla talouspaperilla. Leikkaa se samankokoisiksi tikuiksi, perusohjeessa noin kuusi tikkua annosta kohti; muuta kappalemäärää erän koon mukaan. Mausta marinadin soijalla, etikalla ja murskatulla valkosipulilla ja anna tekeytyä jääkaapissa noin 30 minuuttia.
 
 2. Yhdistä korppujauhot, jauhettu pellava, persilja ja mausteet. Sekoita toisessa kulhossa mantelijauho kuorrutusveteen.
 
@@ -106,7 +106,7 @@ Korppujauho- ja pellavakuorrutus antaa uunissa paistetuille tofutikuille rapean 
 
 4. Paista noin 30 minuuttia, kunnes tikut ovat kuumia ja pinta rapea. Käännä varovasti paiston puolivälissä tarvittaessa.
 
-5. Vatkaa dipin tahini, soija, etikka, vesi ja sokeri yhteen. Lisää kevätsipuli. Jaa tikut ja dippi neljään annokseen.
+5. Vatkaa dipin tahini, soija, etikka, vesi ja sokeri yhteen. Lisää kevätsipuli. Jaa tikut ja dippi valittuun annosmäärään.
 
 ## Ravintoarvio per annos
 
@@ -114,9 +114,10 @@ Ravintoarvoja ei ole vielä varmennettu. Tofun syötävä paino, pellava- ja man
 
 ## Muistiinpanot
 
-- Annosperuste: Yksi välipala-annos on neljäsosa tikuista ja dipistä.
+- Annosperuste: Perusohjeessa neljä välipala-annosta; yksi annos on neljäsosa tikuista ja dipistä.
 - Allergeenit: Sisältää soijaa, mantelia, seesamia ja vehnää/gluteenia. Tarkista soijakastikkeen ja korppujauhojen pakkaus.
-- Turvallisuus ja säilytys: Jos ruokaa jää, jäähdytä se nopeasti ja säilytä jääkaapissa (+2–+6 °C).
+- Turvallisuus ja säilytys: Jos ruokaa jää, jäähdytä se nopeasti ja säilytä jääkaapissa (+2–+6 °C). Pellavan ja tahinin yhteinen syötävä öljysiemenmäärä sekä pellavan tuotekohtainen käyttöraja on varmennettava ennen julkaisua. Arviointiin tarvitaan pellavarouheen ja tahinin grammapainot sekä kuorrutuksesta syötävä osuus; laskennallinen enimmäismäärä per annos on niiden koko yhteismassa jaettuna neljällä perusohjeessa. Ei oletettua hävikkiä. Käyttöraja HOLD.
+- [Ruokavirasto: öljysiementen käyttö](https://www.ruokavirasto.fi/elintarvikkeet/elintarvikeala/valvonta/tutkimukset-ja-projektit/vierasaineisiin-liittyvia-hankkeita/oljysiementen-kartoitus--ja-valvontahanke/) ja [pellavansiementen linamariini](https://www.ruokavirasto.fi/elintarvikkeet/elintarvikeala/vierasaineet-ja-jaamat/luontaiset-toksiinit/pellavansiementen-linamariini/).
 - Lähde: [Atrium Health Wake Forest Baptist: Baked Tofu Sticks](https://www.wakehealth.edu/stories/recipes/baked-tofu-sticks).
 - Lähderajaus: Lähteen kuorrutus ja paistoperiaate; pellava käytetään kuorrutuksessa. Lisätty tahini ja vesi lähteen dippiin, jonka annostus on toimituksellinen ehdotus. Paistettu uunissa, ei väitettä omasta valmistuskokeesta.
 - [Ruokaviraston säilytyslämpötilaohje](https://www.ruokavirasto.fi/elintarvikkeet/ohjeita-kuluttajille/kasittely-ja-sailyttaminen/lampotila/).

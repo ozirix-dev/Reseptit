@@ -63,9 +63,9 @@ Ruista ja anista sisältävä ohut leipä kuivataan rapeaksi.
 
 2. Lisää jauhot ja suola. Kohota peitettynä 30 minuuttia.
 
-3. Kauli taikina ohueksi levyksi yhdelle tai kahdelle pellille. Kohota vielä 30 minuuttia.
+3. Kauli taikina yhtä ohuiksi levyiksi ja käytä erän koon mukaan tarvittava määrä peltejä. Kohota vielä 30 minuuttia.
 
-4. Sivele pinta vedellä, ripottele leseet, leikkaa 20 palaan ja pistele haarukalla.
+4. Sivele pinta vedellä, ripottele leseet, leikkaa valittua kappalemäärää vastaaviksi samankokoisiksi paloiksi ja pistele haarukalla.
 
 5. Paista 225 °C:ssa 15–20 minuuttia. Katkaise virta ja kuivata jälkilämmössä noin tunti. Jäähdytä ritilällä.
 
@@ -75,7 +75,7 @@ Ravintoarvoja ei ole varmennettu. Leseiden ja jauhojen grammamäärät sekä lop
 
 ## Muistiinpanot
 
-- Annosperuste: Yksi pala, 1/20 erästä.
+- Annosperuste: Yksi pala, perusohjeessa 1/20 erästä.
 - Allergeenit: Ruis ja gluteeni.
 - Turvallisuus ja säilytys: Säilytä täysin jäähtyneenä ja kuivana tiiviissä astiassa.
 - Lähde: [Maku / Perinneruokaa prkl: Ruisnäkkileipä](https://www.meillakotona.fi/reseptit/ruisnakkileipa-runsaskuituinen-herkku).

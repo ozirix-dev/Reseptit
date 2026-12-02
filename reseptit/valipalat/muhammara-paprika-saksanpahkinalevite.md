@@ -69,7 +69,7 @@ Paahdetusta paprikasta, saksanpähkinöistä ja granaattiomenasiirapista syntyy 
 
 3. Jauha suurin osa pähkinöistä karkeaksi muruksi. Yhdistä paprikaan siirappi, mausteet, tomaattipyree, murskattu valkosipuli ja korppujauhot. Sekoita pähkinämuru mukaan.
 
-4. Jaa levite neljään yhtä suureen annokseen. Viimeistele öljyllä, säästetyillä pähkinöillä ja korianterilla.
+4. Jaa levite valittuun annosmäärään yhtä suurina annoksina. Viimeistele öljyllä, säästetyillä pähkinöillä ja korianterilla.
 
 ## Ravintoarvio per annos
 
@@ -77,7 +77,7 @@ Ravintoarvoja ei ole vielä varmennettu. Paprikojen syötävä paino, korppujauh
 
 ## Muistiinpanot
 
-- Annosperuste: Yksi annos on neljäsosa levite-erästä. Tarjoiluleipä tai kasvikset eivät sisälly ainesluetteloon.
+- Annosperuste: Perusohjeessa neljä annosta; yksi annos on neljäsosa levite-erästä. Tarjoiluleipä tai kasvikset eivät sisälly ainesluetteloon.
 - Allergeenit: Sisältää saksanpähkinää ja tavallisesti vehnää/gluteenia korppujauhoista. Tarkista tuotteiden pakkausmerkinnät.
 - Turvallisuus ja säilytys: Jos ruokaa jää, jäähdytä se nopeasti ja säilytä jääkaapissa (+2–+6 °C).
 - Lähde: [Imad Alarnab, Good Food: Muhammara](https://www.bbcgoodfood.com/recipes/muhammara-red-pepper-walnut-dip).

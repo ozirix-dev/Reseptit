@@ -66,15 +66,15 @@ Kypsät katkaravut maustuvat limetillä, appelsiinilla ja punasipulilla.
 
 ## Valmistus
 
-1. Sulata kypsät katkaravut jääkaapissa ja valuta. Pidä kylmässä.
+1. Sulata käyttövalmiit kypsät katkaravut jääkaapissa pakkauksen ohjeen mukaan ja valuta. Pidä kylmässä.
 
-2. Leikkaa punasipuli suikaleiksi, liota suolavedessä 10 minuuttia, huuhtele ja valuta.
+2. Leikkaa punasipuli suikaleiksi, liota liotukseen varatussa vedessä ja suolassa 10 minuuttia, huuhtele ja valuta.
 
 3. Paloittele tomaatit, hienonna korianteri ja purista sitrusmehut.
 
-4. Yhdistä katkaravut, sipuli, tomaatit, mehut, korianteri ja maustesuola. Anna maustua jääkaapissa tunnin ajan.
+4. Yhdistä katkaravut, sipuli, paloitellut ja raastetut tomaatit, mehut, korianteri ja maustamiseen varattu suola. Anna maustua jääkaapissa tunnin ajan.
 
-5. Jaa neljään annokseen ja lisää öljy.
+5. Jaa valittuun annosmäärään ja lisää öljy tasaisesti.
 
 ## Ravintoarvio per annos
 
@@ -82,7 +82,7 @@ Ravintoarvoja ei ole varmennettu. Valutettu katkarapumassa, mehut ja tarjoiltu k
 
 ## Muistiinpanot
 
-- Annosperuste: Neljäsosa katkaravuista ja tarjoiltavasta kastikkeesta.
+- Annosperuste: Perusohjeessa neljä annosta; yksi annos on neljäsosa katkaravuista ja tarjoiltavasta kastikkeesta.
 - Allergeenit: Äyriäiset.
 - Turvallisuus ja säilytys: Käytä valmiiksi kypsää katkarapua; sitrusmehu ei kypsennä raakaa katkarapua turvallisesti. Pidä kylmänä ja tarjoa viipymättä.
 - Lähde: [Layla Pujol: Ecuadorian shrimp ceviche](https://www.laylita.com/recipes/ceviche-camaron-shrimp-ceviche/).

@@ -43,7 +43,7 @@ Kylmä kantenhyytelö ja kuohkea kermavaahto.
 
 1. Sekoita kanten kahviin. Kiehauta ja keitä sekoittaen noin kaksi minuuttia tai tuotteen ohjeen mukaan.
 
-2. Nosta kattila liedeltä, liuota makeuttaja nesteeseen ja jaa neljään kuumuutta kestävään astiaan.
+2. Nosta kattila liedeltä, liuota makeuttaja nesteeseen ja jaa valittua annosmäärää vastaavaan määrään kuumuutta kestäviä astioita.
 
 3. Jäähdytä ja anna hyytyä jääkaapissa noin viisi tuntia.
 
@@ -55,7 +55,7 @@ Ravintoarvoja ei ole varmennettu. Kanten-, erytritoli- ja kermatuote sekä polyo
 
 ## Muistiinpanot
 
-- Annosperuste: Yksi neljästä hyytelöstä kermoineen.
+- Annosperuste: Perusohjeessa neljä hyytelöä; yksi annos on yksi hyytelö kermoineen.
 - Allergeenit: Maito; tarkista kantenin ja makeuttajan pakkaus.
 - Turvallisuus ja säilytys: Jäähdytä nopeasti ja säilytä jääkaapissa +2–+6 °C. Huomioi makeuttajan käyttöohje, polyolit ja kahvin kofeiini.
 - Lähde: [Namiko Hirasawa Chen: Japanese Coffee Jelly](https://www.justonecookbook.com/coffee-jelly/).

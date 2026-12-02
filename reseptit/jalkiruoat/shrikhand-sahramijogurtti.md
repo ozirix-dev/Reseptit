@@ -49,7 +49,7 @@ Paksu intialainen jogurttijälkiruoka maustetaan sahramilla ja pähkinöillä.
 
 2. Sekoita loppuun jogurttiin tomusokeri, kardemumma ja sahramiseos.
 
-3. Jäähdytä tunnin ajan jääkaapissa ja jaa kahteen kulhoon. Lisää pähkinät.
+3. Jäähdytä tunnin ajan jääkaapissa ja jaa valittuun annosmäärään kulhoihin. Lisää pähkinät.
 
 ## Ravintoarvio per annos
 
@@ -57,7 +57,7 @@ Ravintoarvoja ei ole varmennettu. Jogurtin tuotetiedot ja tilavuusmittojen massa
 
 ## Muistiinpanot
 
-- Annosperuste: Puolet seoksesta pähkinöineen.
+- Annosperuste: Perusohjeessa kaksi annosta; yksi annos on puolet seoksesta pähkinöineen.
 - Allergeenit: Maito, manteli ja pistaasipähkinä.
 - Turvallisuus ja säilytys: Jäähdytä nopeasti ja säilytä jääkaapissa +2–+6 °C.
 - Lähde: [Swasthi Shreekanth: Shrikhand](https://www.indianhealthyrecipes.com/shrikhand-recipe/).

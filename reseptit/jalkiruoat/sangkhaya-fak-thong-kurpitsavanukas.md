@@ -45,15 +45,15 @@ Pienen kurpitsan sisällä kypsennetty kookosmunavanukas.
 
 ## Valmistus
 
-1. Pese kurpitsa, leikkaa yläosaan aukko ja poista siemenet ja rihmat. Valuta kuivaksi.
+1. Pese kurpitsa tai kurpitsat, leikkaa kunkin yläosaan aukko ja poista siemenet ja rihmat. Valuta kuiviksi. Suurempaan erään käytä useampaa samankokoista kurpitsaa, älä suurennettua täyttösyvyyttä.
 
 2. Lämmitä kookosmaito, sokeri, suola ja vanilja, kunnes sokeri liukenee. Jäähdytä ennen munien lisäämistä.
 
-3. Sekoita munat joukkoon ja kaada täyte kurpitsaan aukon alareunaan. Kypsennä mahdollinen ylijäävä täyte erillisessä astiassa.
+3. Sekoita munat joukkoon ja jaa täyte kurpitsoihin aukon alareunaan asti. Kypsennä mahdollinen ylijäävä täyte erillisessä kuumuutta kestävässä astiassa.
 
-4. Höyrytä noin 45 minuuttia. Jatka tarvittaessa, kunnes kurpitsa on pehmeä ja täyte hyytynyt; varmista täytteen keskeltä yli 70 °C.
+4. Höyrytä samankokoiset kurpitsat noin 45 minuuttia tarvittaessa useassa erässä. Jatka, kunnes kurpitsa on pehmeä ja täyte hyytynyt. Varmista jokaisen kurpitsan ja erillisen täyteastian keskeltä yli 70 °C; erillisen astian kypsymisaika voi olla erilainen.
 
-5. Jäähdytä nopeasti ja jaa kuuteen annokseen; jaa myös erikseen kypsennetty täyte.
+5. Jaa valittuun annosmäärään, jaa myös erikseen kypsennetty täyte ja jäähdytä annokset nopeasti.
 
 ## Ravintoarvio per annos
 
@@ -61,7 +61,7 @@ Ravintoarvoja ei ole varmennettu. Kurpitsan syötävä massa, munat, palmusokeri
 
 ## Muistiinpanot
 
-- Annosperuste: Kuudesosa syötävästä kurpitsasta ja täytteestä.
+- Annosperuste: Perusohjeessa yksi pieni kurpitsa ja kuusi annosta; yksi annos on kuudesosa syötävästä kurpitsasta ja täytteestä. Puolikkaan erän täyte voidaan kypsentää erillisessä sopivassa astiassa; tätä sovitusta ei ole lähdevarmennettu.
 - Allergeenit: Kananmuna; tarkista kookosmaidon ja vaniljauutteen pakkaus.
 - Turvallisuus ja säilytys: Varo kuumaa höyryä. Lämpötilatarkistus on yleinen turvallisuusohje, ei juuri tämän vanukkaan validoitu prosessi. Jäähdytä nopeasti ja säilytä jääkaapissa +2–+6 °C.
 - Lähde: [Rachel Cooks Thai: Thai Pumpkin Custard](https://rachelcooksthai.com/pumpkin-custard/).

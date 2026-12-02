@@ -57,7 +57,7 @@ Brasilialaiset pienet juustosämpylät tehdään tapiokatärkkelyksestä. Kuuma 
 
 3. Anna taikinan jäähtyä sen verran, ettei muna kypsy lisättäessä. Vatkaa munat taikinaan vähitellen. Taikinan on pysyttävä lusikalla annosteltavana eikä valuttava lammikoksi.
 
-4. Jaa taikina noin 20 pieneksi keoksi ja jätä pellille tilaa. Paista noin 20 minuuttia, kunnes pinta on kohonnut ja kevyesti ruskistunut ja sisus kypsä. Tarjoa lämpiminä.
+4. Jaa taikina valittua kappalemäärää vastaaviksi samankokoisiksi pieniksi keoiksi ja jätä pellille tilaa. Käytä tarvittaessa useita peltejä. Paista noin 20 minuuttia, kunnes pinta on kohonnut ja kevyesti ruskistunut ja sisus kypsä. Tarjoa lämpiminä.
 
 ## Ravintoarvio per annos
 
@@ -65,7 +65,7 @@ Ravintoarvoja ei ole vielä varmennettu. Juuston ja maidon tuotetiedot, munien s
 
 ## Muistiinpanot
 
-- Annosperuste: Tavoitesaanto 20 sämpylää, yksi annos yksi sämpylä. Lähteen vaihteluväli 18–20; todellinen saanto kirjataan ennen ravintolaskennan hyväksyntää.
+- Annosperuste: Perusohjeen tavoitesaanto 20 sämpylää; yksi annos on yksi sämpylä. Lähteen vaihteluväli 18–20; todellinen saanto kirjataan ennen ravintolaskennan hyväksyntää.
 - Allergeenit: Sisältää maitoa ja kananmunaa. Tapiokatärkkelyksen gluteenittomuus ja ristikontaminaatio tarkistettava ennen väitettä.
 - Turvallisuus ja säilytys: Käsittele kiehuvaa nestettä varoen, älä maista raakaa munataikinaa. Jäähdytä ylimääräiset sämpylät ja säilytä asianmukaisesti tai pakasta.
 - Lähde: [Ricardo Gonzalez, King Arthur Baking: Brazilian Cheese Buns](https://www.kingarthurbaking.com/recipes/brazilian-cheese-buns-pao-de-queijo-recipe).
