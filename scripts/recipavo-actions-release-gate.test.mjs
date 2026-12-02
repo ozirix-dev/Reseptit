@@ -5,7 +5,7 @@ import {join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {REPOSITORY,ENVIRONMENT,PROJECT,CONFIRMATION,assertDispatch,assertEnvironment,
   assertCiRuns,assertCloudflareProject,githubPreflight,cloudflarePreflight,
-  FEEDBACK_PREVIEW_PROJECT,assertFeedbackPreviewProject,feedbackReleaseConfig,readLiveRevision,verifyArtifact,verifyPagesFunctions} from './recipavo-actions-release-gate.mjs';
+  FEEDBACK_PREVIEW_PROJECT,assertFeedbackPreviewProject,feedbackReleaseConfig,readLiveRevision,verifyArtifact,verifyPagesFunctions,bookReleaseConfig,assertBookRuntime,verifyBookLive} from './recipavo-actions-release-gate.mjs';
 
 const sha='a'.repeat(40);
 const dispatch={repository:REPOSITORY,ref:'refs/heads/main',workflowSha:sha,inputSha:sha,confirmation:CONFIRMATION};
@@ -177,10 +177,10 @@ test('Cloudflare API must be authenticated and return project settings',async()=
     assert.equal(options.headers.Authorization,'Bearer test-token');
     return response(cf);
   };
-  assert.deepEqual(await cloudflarePreflight({env,fetcher}),
-    {project:PROJECT,productionBranch:'production',feedbackDisabled:true});
-  await assert.rejects(()=>cloudflarePreflight({env:{...env,CLOUDFLARE_API_TOKEN:''},fetcher}),/HOLD:/);
-  await assert.rejects(()=>cloudflarePreflight({env,fetcher:async()=>response({},403)}),/HOLD:/);
+  assert.deepEqual(await cloudflarePreflight({sha,env,fetcher}),
+    {project:PROJECT,productionBranch:'production',feedbackDisabled:true,bookEnabled:false});
+  await assert.rejects(()=>cloudflarePreflight({sha,env:{...env,CLOUDFLARE_API_TOKEN:''},fetcher}),/HOLD:/);
+  await assert.rejects(()=>cloudflarePreflight({sha,env,fetcher:async()=>response({},403)}),/HOLD:/);
 });
 async function fixture(){
   const folder=await mkdtemp(join(tmpdir(),'recipavo-gate-'));
@@ -275,4 +275,167 @@ test('release workflow can only be launched manually, with a protected environme
   assert.equal(text.split('cloudflare "$RELEASE_SHA"').length - 1,2);
   assert.match(text,/--yes wrangler@4\.165\.0 pages deploy/);
   assert.match(text,/recipavo-actions-release-gate\.mjs functions site/);
+});
+
+test('Recipe book activation requires explicit ON authorization for the exact SHA and locked runtime',async()=>{
+  const publicKey='sb_publishable_fixture';
+  const env={RELEASE_BOOK_MODE:'on',BOOK_APPROVED_RELEASE:'on:'+sha,BOOK_PUBLIC_KEY:publicKey,
+    CLOUDFLARE_ACCOUNT_ID:'b'.repeat(32),CLOUDFLARE_API_TOKEN:'fixture'};
+  assert.deepEqual(bookReleaseConfig({sha,env:{}}),{mode:'off',sha});
+  assert.throws(()=>bookReleaseConfig({sha,env:{...env,RELEASE_BOOK_MODE:'true'}}),/Invalid recipe book release mode/);
+  assert.throws(()=>bookReleaseConfig({sha:'b'.repeat(40),env}),/exact mode and SHA/);
+  assert.throws(()=>bookReleaseConfig({sha,env:{...env,BOOK_APPROVED_RELEASE:'off:'+sha}}),/exact mode and SHA/);
+  assert.throws(()=>bookReleaseConfig({sha,env:{...env,BOOK_PUBLIC_KEY:'sb_secret_fixture'}}),/publishable key/);
+  const staged=structuredClone(cf);
+  const plain=value=>({type:'plain_text',value});
+  const options=staged.result.deployment_configs.production;
+  options.env_vars={
+    RECIPAVO_BOOK_ENABLED:plain('true'),
+    RECIPAVO_BOOK_ALLOWED_ORIGIN:plain('https://www.recipavo.com'),
+    RECIPAVO_BOOK_RELEASE_SHA:plain(sha),
+    RECIPAVO_BOOK_PUBLISHABLE_KEY:plain(publicKey),
+    RECIPAVO_BOOK_SERVICE_KEY:{type:'secret_text'}
+  };
+  const fetcher=async(url,init)=>{
+    assert.match(url,/\/pages\/projects\/recipavo-site$/);
+    assert.equal(init.method,undefined,'never write to Cloudflare');
+    return response(staged);
+  };
+  assert.equal((await cloudflarePreflight({sha,env,fetcher})).bookEnabled,true);
+  await assert.rejects(()=>cloudflarePreflight({sha,env:{...env,RELEASE_BOOK_MODE:'off'},fetcher}),/runtime must be OFF/);
+  for(const [key,value] of [
+    ['RECIPAVO_BOOK_RELEASE_SHA',plain('b'.repeat(40))],
+    ['RECIPAVO_BOOK_ALLOWED_ORIGIN',plain('https://other.invalid')],
+    ['RECIPAVO_BOOK_PUBLISHABLE_KEY',plain('sb_publishable_wrong')],
+    ['RECIPAVO_BOOK_SERVICE_KEY',plain('secret')],
+    ['RECIPAVO_BOOK_LOCAL_SUPABASE_URL',plain('http://127.0.0.1:58521')]
+  ]) {
+    const bad=structuredClone(staged);
+    bad.result.deployment_configs.production.env_vars[key]=value;
+    assert.throws(()=>assertBookRuntime(bad.result.deployment_configs.production.env_vars,bookReleaseConfig({sha,env})),/HOLD:/);
+  }
+  options.env_vars.RECIPAVO_BOOK_ENABLED=plain('false');
+  assert.equal((await cloudflarePreflight({sha,env:{...env,RELEASE_BOOK_MODE:'off'},fetcher})).bookEnabled,false);
+});
+
+test('Recipe book artifact and live same-SHA retry reject a different or unknown mode',async()=>{
+  const folder=await fixture();
+  try{
+    await verifyArtifact(folder,sha,{stamp:true,feedbackMode:'off',bookMode:'off'});
+    await verifyArtifact(folder,sha,{stamp:true,feedbackMode:'off',bookMode:'off'});
+    await verifyArtifact(folder,sha,{feedbackMode:'off',bookMode:'off'});
+    await assert.rejects(()=>verifyArtifact(folder,sha,{stamp:true,bookMode:'on'}),/mode missing, duplicated or wrong/);
+    const fetcher=async()=>new Response('',{headers:{
+      'x-recipavo-commit':sha,'x-recipavo-book-mode':'off'
+    }});
+    assert.equal((await readLiveRevision({sha,bookMode:'off',fetcher})).alreadyLive,true);
+    await assert.rejects(()=>readLiveRevision({sha,bookMode:'on',fetcher}),/fresh SHA/);
+    await assert.rejects(()=>readLiveRevision({sha,bookMode:'off',fetcher:async()=>new Response('',{headers:{'x-recipavo-commit':sha}})}),/unknown recipe book mode/);
+  }finally{await rm(folder,{recursive:true,force:true});}
+});
+
+test('Dry activation and OFF recovery verify the correct public artifact and API without an upload',async()=>{
+  const previous='b'.repeat(40);
+  const enabled=await fixture();
+  const disabled=await fixture();
+  const bookHTML='<link href="https://www.recipavo.com/"><button class="recipe-book-trigger">Oma reseptikirja</button>';
+  const publicHTML='<link href="https://www.recipavo.com/"><main>Kermainen lohipata</main>';
+  const corpus=JSON.stringify({schemaVersion:1,revision:sha,recipes:[{recipeId:'fixture'}]});
+  try {
+    await writeFile(join(enabled,'index.html'),bookHTML);
+    await mkdir(join(enabled,'data'));
+    await assert.rejects(()=>verifyArtifact(enabled,sha,{stamp:true,bookMode:'on'}),/lacks a regular corpus/);
+    await writeFile(join(enabled,'data/recipe-book-corpus.json'),corpus.replace(sha,previous));
+    await assert.rejects(()=>verifyArtifact(enabled,sha,{bookMode:'on'}),/must match the release SHA/);
+    await writeFile(join(enabled,'data/recipe-book-corpus.json'),corpus);
+    await verifyArtifact(enabled,sha,{bookMode:'on'});
+    await writeFile(join(disabled,'index.html'),publicHTML);
+    await verifyArtifact(disabled,previous,{stamp:true,bookMode:'off'});
+    await mkdir(join(disabled,'data'));
+    await writeFile(join(disabled,'data/recipe-book-corpus.json'),corpus);
+    await assert.rejects(()=>verifyArtifact(disabled,previous,{bookMode:'off'}),/OFF artifact contains a corpus/);
+    await rm(join(disabled,'data/recipe-book-corpus.json'));
+
+    const calls=[];
+    const published=(revision,mode,{status,artifactCorpus,showTrigger}={})=>async(url,init)=>{
+      assert.equal(init.method,undefined,'only GET requests');
+      assert.equal(init.redirect,'manual');
+      const path=new URL(url).pathname;
+      calls.push(path);
+      const html=new Headers({'x-recipavo-commit':revision,'x-recipavo-book-mode':mode});
+      if(path==='/') return new Response((showTrigger ?? mode==='on')?bookHTML:publicHTML,{headers:html});
+      if(path==='/api/recipe-book-check') return new Response('{}',{
+        status:status ?? (mode==='on'?405:404),headers:{'cache-control':'private, no-store','content-type':'application/json'}
+      });
+      return new Response(artifactCorpus ?? (mode==='on'?corpus:'missing'),{status:mode==='on'?200:404,headers:html});
+    };
+    assert.deepEqual(await verifyBookLive({sha,mode:'on',fetcher:published(sha,'on')}),{sha,bookMode:'on'});
+    await assert.rejects(()=>verifyBookLive({sha,mode:'on',fetcher:published(sha,'on',{status:404})}),/runtime or cache policy/);
+    await assert.rejects(()=>verifyBookLive({sha,mode:'on',fetcher:published(sha,'on',{artifactCorpus:corpus.replace(sha,previous)})}),/must match the release SHA/);
+    await assert.rejects(()=>verifyBookLive({sha,mode:'off',fetcher:published(previous,'off')}),/home SHA or mode mismatch/);
+    await assert.rejects(()=>verifyBookLive({sha:previous,mode:'off',fetcher:published(previous,'off',{showTrigger:true})}),/public trigger disagrees/);
+    assert.deepEqual(await verifyBookLive({sha:previous,mode:'off',fetcher:published(previous,'off')}),{sha:previous,bookMode:'off'});
+    assert.deepEqual(new Set(calls),new Set(['/','/api/recipe-book-check','/data/recipe-book-corpus.json']));
+  }finally{
+    await rm(enabled,{recursive:true,force:true});
+    await rm(disabled,{recursive:true,force:true});
+  }
+});
+
+test('Recipe book flags and postflight are only wired through the protected SHA workflow',async()=>{
+  const text=(await readFile(new URL('../.github/workflows/recipavo-production-manual.yml',import.meta.url),'utf8')).replaceAll('\r\n','\n');
+  assert.match(text,/book_mode:\n[\s\S]*?default: 'off'/);
+  assert.match(text,/BOOK_APPROVED_RELEASE: \$\{\{ vars\.RECIPAVO_BOOK_APPROVED_RELEASE \}\}/);
+  assert.match(text,/VITE_RECIPAVO_BOOK_ENABLED: \$\{\{ steps\.feedback\.outputs\.book_enabled \}\}/);
+  assert.match(text,/export RECIPAVO_BOOK_RELEASE_SHA="\$RELEASE_SHA"/);
+  assert.match(text,/book-live-verify "\$RELEASE_SHA"/);
+  assert.match(text,/book-deployment-verify "\$RELEASE_SHA"/);
+  assert.doesNotMatch(text,/VITE_RECIPAVO_BOOK_SERVICE_KEY/);
+});
+
+
+test('Canonical production deployment must itself bind recipe book mode and SHA',async()=>{
+  const publicKey='sb_publishable_fixture';
+  const env={RELEASE_BOOK_MODE:'on',BOOK_APPROVED_RELEASE:'on:'+sha,BOOK_PUBLIC_KEY:publicKey,
+    CLOUDFLARE_ACCOUNT_ID:'b'.repeat(32),CLOUDFLARE_API_TOKEN:'fixture'};
+  const plain=value=>({type:'plain_text',value});
+  const bindings={
+    RECIPAVO_BOOK_ENABLED:plain('true'),
+    RECIPAVO_BOOK_ALLOWED_ORIGIN:plain('https://www.recipavo.com'),
+    RECIPAVO_BOOK_RELEASE_SHA:plain(sha),
+    RECIPAVO_BOOK_PUBLISHABLE_KEY:plain(publicKey),
+    RECIPAVO_BOOK_SERVICE_KEY:{type:'secret_text'}
+  };
+  const makeProject=()=>{
+    const project=structuredClone(cf);
+    project.result.deployment_configs.production.env_vars=structuredClone(bindings);
+    project.result.canonical_deployment={
+      project_name:PROJECT, environment:'production',latest_stage:{name:'deploy',status:'success'},
+      deployment_trigger:{metadata:{branch:'production',commit_hash:sha}},env_vars:structuredClone(bindings)
+    };
+    return project;
+  };
+  const check=(project,cfg=env)=>cloudflarePreflight({sha,env:cfg,verifyDeployment:true,fetcher:async(url,init)=>{
+    assert.match(url,/\/pages\/projects\/recipavo-site$/);
+    assert.equal(init.method,undefined);
+    return response(project);
+  }});
+  assert.equal((await check(makeProject())).bookEnabled,true);
+  for(const [mutate,message] of [
+    [d=>{d.env_vars.RECIPAVO_BOOK_RELEASE_SHA=plain('f'.repeat(40));},/runtime SHA/],
+    [d=>{d.env_vars.RECIPAVO_BOOK_ENABLED=plain('false');},/runtime must be ON/],
+    [d=>{delete d.env_vars;},/bindings are unavailable/],
+    [d=>{d.deployment_trigger.metadata.commit_hash='f'.repeat(40);},/canonical production deployment/],
+    [d=>{d.environment='preview';},/canonical production deployment/],
+    [d=>{d.latest_stage.status='failure';},/canonical production deployment/]
+  ]){
+    const project=makeProject();
+    mutate(project.result.canonical_deployment);
+    await assert.rejects(()=>check(project),message);
+  }
+  const off=makeProject();
+  off.result.deployment_configs.production.env_vars={};
+  await assert.rejects(()=>check(off,{...env,RELEASE_BOOK_MODE:'off'}),/runtime must be OFF/);
+  off.result.canonical_deployment.env_vars={};
+  assert.equal((await check(off,{...env,RELEASE_BOOK_MODE:'off'})).bookEnabled,false);
 });
