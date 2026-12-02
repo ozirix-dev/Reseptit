@@ -120,6 +120,10 @@ function toMarkdown(results: SimilarityAssessment[], comparedCount: number, mode
 
 const published = await readRecipes(publishedDirs, "published");
 const pending = await readRecipes(pendingDirs, "pending");
+// Editorial CLI only: include repository FI drafts, not private user submissions.
+const repositoryDrafts = (await readRecipes(publishedDirs, "pending"))
+  .filter((recipe) => recipe.locale === "fi");
+const editorialLibrary = [...published, ...repositoryDrafts, ...pending];
 let results: SimilarityAssessment[] = [];
 let count = 0;
 let mode = "";
@@ -134,8 +138,21 @@ if (isAll) {
   mode = "Koko kirjasto + tuetut katselmointiluonnokset";
 } else if (isChanged) {
   const paths = changedPaths();
-  const changed = [...published, ...pending].filter((recipe) => recipe.sourcePath && paths.includes(recipe.sourcePath));
-  results = changed.map((recipe) => assessRecipeSimilarity(recipe, [...published, ...pending]))
+  const expected = paths.filter((file) => publishedDirs.some((dir) => file.startsWith(dir + "/")) && file.endsWith(".md"));
+  const changed = editorialLibrary.filter((recipe) => recipe.sourcePath && paths.includes(recipe.sourcePath));
+  const covered = new Set(changed.map((recipe) => recipe.sourcePath));
+  // Classify language from the source rather than silently dropping invalid FI files.
+  for (const file of expected) {
+    const parsed = parseMarkdown(await readFile(path.join(repoRoot, file), "utf8"));
+    const language = parsed?.data?.language;
+    if (typeof language !== "string" || !["fi", "en", "sv", "th"].includes(language)) {
+      throw new Error("Similarity audit: unclassified recipe " + file);
+    }
+    if (language === "fi" && !covered.has(file)) {
+      throw new Error("Similarity audit: missing FI candidate " + file);
+    }
+  }
+  results = changed.map((recipe) => assessRecipeSimilarity(recipe, editorialLibrary))
     .filter((result) => result.matches.length || result.warnings.length);
   count = changed.length;
   mode = "Muutetut reseptit PR:ssä";
