@@ -4,6 +4,8 @@ on:
   pull_request:
     paths:
       - ".github/workflows/feedback-pages-readiness.yml"
+      - ".github/workflows/recipavo-production-manual.yml"
+      - "scripts/recipavo-actions-release-gate*.mjs"
       - "site/functions/**"
       - "site/migrations/000*_feedback*.sql"
       - "site/src/features/feedback/**"
@@ -35,6 +37,8 @@ jobs:
       - name: Install pinned site dependencies
         run: npm ci
         working-directory: site
+      - name: Test protected feedback release mode and Cloudflare binding checks
+        run: node --test scripts/recipavo-actions-release-gate.test.mjs
       - name: Test safe preview URL, SHA and Function contract
         run: node --test scripts/feedback-cloudflare-preview-probe.test.mjs
         working-directory: site

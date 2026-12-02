@@ -1,0 +1,168 @@
+// Local-only, self-cleaning editorial browser fixture. Never use against production.
+const assert=require("node:assert/strict");
+const fs=require("node:fs");
+const path=require("node:path");
+const {randomUUID}=require("node:crypto");
+const {execFileSync}=require("node:child_process");
+const {chromium}=require(process.env.RECIPAVO_PLAYWRIGHT_CORE||"playwright-core");
+const base="http://127.0.0.1:4173", api="http://127.0.0.1:58521", mail="http://127.0.0.1:58524";
+const head=execFileSync("git",["rev-parse","HEAD"],{encoding:"utf8"}).trim();
+assert.equal(head,process.env.RECIPAVO_QA_HEAD,"HEAD mismatch");
+const pub=process.env.BOOK_TEST_PUBLISHABLE, service=process.env.BOOK_TEST_SERVICE;
+assert.ok(pub&&service,"Local Supabase keys missing");
+const prefix="qa-editor-"+randomUUID();
+const created=[];
+let browser,ownerToken,editorId,granted=false;
+const report={test:"recipe-book-editorial-browser",head,startedAt:new Date().toISOString(),
+  editorial:"BLOCKED",decisions:"BLOCKED",cleanup:"NOT_RUN",editorGrantCleanup:"NOT_NEEDED",error:null};
+const write=(action,target,expected_revision,value)=>({
+  action,target,expected_revision,value,request_id:randomUUID(),
+  rights_version:action==="propose"?"recipe-proposal-v1":null
+});
+async function rpc(name,body,token,key=pub){
+  const res=await fetch(api+"/rest/v1/rpc/recipe_book_"+name,{
+    method:"POST",headers:{apikey:key,"Content-Type":"application/json",
+      ...(token?{Authorization:"Bearer "+token}:{})},body:JSON.stringify(body)
+  });
+  const result=await res.json().catch(()=>null);
+  if(!res.ok)throw Error(name+" HTTP "+res.status+" "+(result?.code||""));
+  return result;
+}
+function db(sql){
+  return execFileSync("docker",["exec","supabase_db_rh261-c5-recipe-book-20261130",
+    "psql","-X","-v","ON_ERROR_STOP=1","-At","-U","postgres","-d","postgres","-c",sql],
+    {encoding:"utf8",timeout:12000}).trim();
+}
+function grantEditor(id){
+  assert.match(id,/^[a-f0-9-]{36}$/i);
+  assert.equal(db("select count(*) from recipe_book.editorial_users where user_id='"+id+"'"),"0",
+    "Editor fixture already has editorial rights; refuse to modify");
+  db("insert into recipe_book.editorial_users(user_id) values ('"+id+"')");
+  granted=true;
+}
+function revokeEditor(id){
+  assert.match(id,/^[a-f0-9-]{36}$/i);
+  db("delete from recipe_book.editorial_users where user_id='"+id+"'");
+  granted=false;
+}
+async function login(page,dialog,role){
+  const email=prefix+"-"+role+"@example.test";
+  await dialog.getByLabel("Sähköposti").fill(email);
+  await dialog.getByRole("button",{name:"Lähetä kertakoodi"}).click();
+  await dialog.getByLabel("Kertakoodi").waitFor();
+  let otp;
+  for(let i=0;i<40;i++){
+    const response=await page.request.get(mail+"/api/v1/messages");
+    const {messages}=await response.json();
+    const m=messages.find(x=>x.To?.some(a=>String(a.Address).toLowerCase()===email));
+    if(m){
+      const raw=await (await page.request.get(mail+"/api/v1/message/"+m.ID)).json();
+      const match=/\b[0-9]{6}\b/.exec(raw.Text??"")||/>\s*([0-9]{6})\s*</.exec(raw.HTML??"");
+      if(match){otp=match[1]||match[0];break;}
+    }
+    await new Promise(resolve=>setTimeout(resolve,250));
+  }
+  assert.ok(otp,"Local OTP unavailable for "+role);
+  const verify=page.waitForResponse(r=>r.url().startsWith(api+"/auth/v1/verify")&&r.request().method()==="POST");
+  await dialog.getByLabel("Kertakoodi").fill(otp);
+  await dialog.getByRole("button",{name:"Kirjaudu",exact:true}).click();
+  const session=await (await verify).json();
+  assert.ok(session.access_token&&session.user?.id);
+  await dialog.getByRole("heading",{name:"Omat reseptit",exact:true}).waitFor();
+  return session;
+}
+(async()=>{
+  try{
+    browser=await chromium.launch({executablePath:process.env.BRAVE_PATH,headless:false});
+    const context=await browser.newContext({viewport:{width:1280,height:800},serviceWorkers:"block"});
+    await context.route("**/*",route=>[base,api,mail].includes(new URL(route.request().url()).origin)
+      ?route.continue():route.abort());
+    const page=await context.newPage();
+    await page.goto(base);
+    await page.getByRole("button",{name:"Oma reseptikirja",exact:true}).click();
+    const dialog=page.getByRole("dialog",{name:"Oma reseptikirja"});
+    const owner=await login(page,dialog,"owner");
+    ownerToken=owner.access_token;
+    const value={title:"",ingredients:[{item:"porkkana",amount:null,unit:""}],
+      instructions:["Kypsennä."],servings:null,sourceUrl:null,notes:prefix+"-PRIVATE"};
+    const proposals=[];
+    for(let i=0;i<101;i++){
+      const recipe=await rpc("write",write("create",null,null,
+        {...value,title:prefix+"-"+String(i).padStart(3,"0")}),ownerToken);
+      created.push(recipe);
+      const proposal=await rpc("write",write("propose",recipe.id,recipe.revision,null),ownerToken);
+      proposals.push(proposal);
+      const args={proposal_id:proposal.id,submitter:owner.user.id};
+      const input=await rpc("check_input",args,null,service);
+      assert.equal("notes" in input.snapshot,false,"Private notes in editorial snapshot");
+      assert.equal(await rpc("check_finish",{...args,queue_revision:input.queueRevision,
+        assessment:"owner_review_pending",corpus_revision:head,
+        public_matches:[],review_detail:{fixture:true}},null,service),true);
+    }
+    await dialog.getByRole("button",{name:"Kirjaudu ulos"}).click();
+    const editor=await login(page,dialog,"editor");
+    editorId=editor.user.id;
+    grantEditor(editorId);
+    await dialog.getByRole("button",{name:"Päivitä lista"}).click();
+    const heading=dialog.getByRole("heading",{name:"Toimituksen arvioitavat ehdotukset"});
+    await heading.waitFor({timeout:15000});
+    const rows=dialog.locator("article");
+    await rows.first().waitFor();
+    assert.equal(await rows.count(),100,"First editorial page should contain 100 rows");
+    const more=dialog.getByRole("button",{name:"Näytä lisää toimituksen ehdotuksia"});
+    await more.focus();
+    await page.keyboard.press("Enter");
+    await rows.nth(100).waitFor({timeout:15000});
+    assert.equal(await rows.count(),101);
+    assert.equal(await more.count(),0);
+    const titles=await rows.locator("h4").allTextContents();
+    assert.equal(new Set(titles).size,101,"Duplicate editorial rows");
+    assert.ok(titles.every(t=>t.startsWith(prefix)),"Unexpected editorial fixture");
+    assert.ok(!(await dialog.innerText()).includes(prefix+"-PRIVATE"),"Private notes leaked");
+    report.editorial="PASS";
+    const decisions=[
+      ["approved_for_preparation","Hyväksy jatkovalmisteluun"],
+      ["changes_requested","Pyydä muutoksia"],
+      ["rejected","Hylkää"]
+    ];
+    for(let i=0;i<decisions.length;i++){
+      const [decision,label]=decisions[i];
+      const fixtureIndex=98+i;
+      const title=prefix+"-"+String(fixtureIndex).padStart(3,"0");
+      const article=dialog.locator("article").filter({has:page.getByRole("heading",{name:title,exact:true})});
+      await article.getByRole("button",{name:label,exact:true}).click();
+      await article.waitFor({state:"detached",timeout:15000});
+      const own=await rpc("read",{},ownerToken);
+      assert.equal(own.proposals.find(p=>p.id===proposals[fixtureIndex].id)?.status,decision,
+        "Owner status did not update for "+decision);
+    }
+    report.decisions="PASS";
+  }catch(error){
+    report.error=String(error?.message||error);
+    if(report.editorial!=="PASS")report.editorial="FAIL";
+    else report.decisions="FAIL";
+  }finally{
+    // Revoke role before deleting recipes. Failure is a hard FAIL, never silently PASS.
+    if(granted&&editorId){
+      try{revokeEditor(editorId);report.editorGrantCleanup="PASS";}
+      catch(error){report.editorGrantCleanup="FAIL";report.editorGrantError=String(error?.message||error);}
+    }
+    if(ownerToken){
+      const failures=[];
+      for(const item of created.reverse()){
+        try{await rpc("write",write("delete",item.id,item.revision,null),ownerToken);}
+        catch(error){failures.push({id:item.id,error:String(error?.message||error)});}
+      }
+      report.cleanup=failures.length?"FAIL":"PASS";
+      if(failures.length)report.cleanupFailures=failures;
+    }
+    if(browser)await browser.close().catch(()=>{});
+    report.finishedAt=new Date().toISOString();
+    fs.mkdirSync("qa-results",{recursive:true});
+    const file=path.resolve("qa-results","editorial-"+report.finishedAt.replace(/[:.]/g,"-")+".json");
+    fs.writeFileSync(file,JSON.stringify(report,null,2)+"\n");
+    console.log(JSON.stringify({...report,report:file},null,2));
+    if(report.editorial!=="PASS"||report.decisions!=="PASS"||
+       report.cleanup!=="PASS"||report.editorGrantCleanup!=="PASS")process.exitCode=1;
+  }
+})();

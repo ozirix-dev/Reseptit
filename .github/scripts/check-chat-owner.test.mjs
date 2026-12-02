@@ -26,12 +26,63 @@ test("legacy open PRs remain exempt after this check is merged", () => {
   assert.equal(checkChatOwner(pr(791, "[Chat 1] old rule", "", "chat1/old-rule")).status, "legacy");
 });
 
-test("a new human or Codex PR with no Chat N marker gets only a warning", () => {
-  for (const body of ["", "Työn omistaja: Codex", "Työn omistaja: Human"]) {
+test("a missing or empty owner declaration gets a generic warning", () => {
+  for (const body of ["", "Työn omistaja:", "Työn omistaja:   ", "**Työn omistaja:**", "**Työn omistaja: **"]) {
     const result = checkChatOwner(pr(792, "Maintenance", body, "fix/maintenance"));
     assert.equal(result.status, "warning");
     assert.equal(result.errors.length, 0);
-    assert.match(result.warnings.join(" "), /Chat N marker/u);
+    assert.match(result.warnings.join(" "), /No owner declaration found/u);
+    assert.ok(!result.warnings.join(" ").includes("ChatGPT"));
+  }
+});
+
+test("one named owner is accepted without requiring a Chat identity", () => {
+  for (const owner of ["Reseptit Preflight", "Codex 2", "Kokki-Codex", "Human"]) {
+    const result = checkChatOwner(pr(1094, "Maintenance",
+      "Työn omistaja: " + owner, "preflight/sardiinileipa-draft-20261201"));
+    assert.deepEqual(result, { status: "pass", errors: [], warnings: [] });
+  }
+});
+
+test("PR 1094's recorded Preflight metadata passes", () => {
+  const result = checkChatOwner(pr(1094,
+    "[Reseptit Preflight] Lisää lähdetarkistettu sardiinileivän FI-luonnos",
+    "## Työn omistajuus\n\nTyön omistaja: Reseptit Preflight\n\nYksi kirjoittaja omistaa tämän PR:n.",
+    "preflight/sardiinileipa-draft-20261201"));
+  assert.deepEqual(result, { status: "pass", errors: [], warnings: [] });
+});
+
+test("named owners support bold declarations and case-insensitive field labels", () => {
+  for (const body of [
+    "**Työn omistaja:** Reseptit Preflight",
+    "**Työn omistaja: Reseptit Preflight**",
+    "työn omistaja: Reseptit Preflight",
+    "TYÖN OMISTAJA: Reseptit Preflight",
+  ]) {
+    assert.equal(checkChatOwner(pr(1094, "Preflight task", body, "preflight/task")).status, "pass");
+  }
+});
+
+test("a named owner cannot hide a Chat claim in the title or branch", () => {
+  for (const value of [
+    pr(1094, "[Chat 1] task", "Työn omistaja: Reseptit Preflight", "preflight/task"),
+    pr(1094, "[Reseptit Preflight] task", "Työn omistaja: Reseptit Preflight", "chat1/task"),
+    pr(1094, "[Chat N] task", "Työn omistaja: Reseptit Preflight", "preflight/task"),
+  ]) {
+    assert.equal(checkChatOwner(value).status, "fail");
+  }
+});
+
+test("multiple named or mixed owner declarations fail", () => {
+  for (const body of [
+    "Työn omistaja: Reseptit Preflight\nTyön omistaja: Reseptit Preflight",
+    "Työn omistaja: Reseptit Preflight\nTyön omistaja: Codex 2",
+    "Työn omistaja: Reseptit Preflight\nTyön omistaja: Chat 1",
+    "Työn omistaja: Chat 1\nTyön omistaja: Reseptit Preflight",
+  ]) {
+    const result = checkChatOwner(pr(1094, "Preflight task", body, "preflight/task"));
+    assert.equal(result.status, "fail");
+    assert.match(result.errors.join(" "), /multiple owner declarations/u);
   }
 });
 
@@ -135,4 +186,17 @@ test("workflow CLI emits a static action error and fails on mismatched owner", (
   assert.match(run.stderr, /::error::/u);
   assert.ok(!run.stderr.includes("injected"));
   assert.ok(!run.summary.includes("injected"));
+});
+
+test("workflow CLI accepts a named owner without logging arbitrary names", () => {
+  const owner = "Reseptit Preflight ::warning::should-not-be-logged";
+  const run = cliEvent(pr(1094, "[Reseptit Preflight] verify",
+    "Työn omistaja: " + owner, "preflight/task"));
+  assert.equal(run.status, 0);
+  assert.match(run.stdout, /ownership check: PASS/u);
+  assert.match(run.summary, /Result: PASS/u);
+  assert.ok(!run.stdout.includes("::warning::"));
+  for (const output of [run.stdout, run.stderr, run.summary]) {
+    assert.ok(!output.includes("should-not-be-logged"));
+  }
 });

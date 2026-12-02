@@ -1,5 +1,5 @@
 /**
- * Read-only Chat N ownership audit for pull_request events.
+ * Read-only declared-owner metadata audit for pull_request events.
  *
  * This is workflow hygiene, NOT authenticated branch ownership or a Repo Guard
  * security decision. Existing PRs (#791 and earlier) are grandfathered.
@@ -16,7 +16,7 @@ function positiveInt(raw) {
   return Number.isSafeInteger(value) ? value : null;
 }
 
-function ownerNumberFromBody(body, errors) {
+function ownerFromBody(body, errors) {
   const lines = body.split(/\r?\n/u).map(line => line.trim());
   const declarations = lines.filter(line => /^(?:\*\*)?Työn omistaja:/iu.test(line));
   if (declarations.length > 1) {
@@ -24,13 +24,13 @@ function ownerNumberFromBody(body, errors) {
     return null;
   }
   if (!declarations.length) return null;
-  const match = /^(?:\*\*)?Työn omistaja:(?:\*\*)?\s*(.*?)\s*$/u.exec(declarations[0]);
+  const match = /^(?:\*\*)?Työn omistaja:(?:\*\*)?\s*(.*?)\s*$/iu.exec(declarations[0]);
   const value = match?.[1]?.replace(/\*\*$/u, "").trim() ?? "";
-  if (!/^Chat\b/iu.test(value)) return null; // Explicit non-Chat owner, e.g. Codex.
+  if (!/^Chat\b/iu.test(value)) return { number: null, name: value || null };
   const chat = /^Chat[ \t]+([^\s]+)$/u.exec(value);
   const n = positiveInt(chat?.[1]);
   if (n === null) errors.push("PR owner declaration must use Chat followed by a positive integer.");
-  return n;
+  return { number: n, name: value };
 }
 
 export function checkChatOwner(pr) {
@@ -57,7 +57,8 @@ export function checkChatOwner(pr) {
   }
 
   const bodyErrors = [];
-  const bodyNumber = ownerNumberFromBody(body, bodyErrors);
+  const bodyOwner = ownerFromBody(body, bodyErrors);
+  const bodyNumber = bodyOwner?.number ?? null;
   errors.push(...bodyErrors);
 
   const branchLikeChat = /^chat[0-9]+(?:\/|$)/u.test(branch);
@@ -71,7 +72,9 @@ export function checkChatOwner(pr) {
     bodyNumber !== null || bodyErrors.length > 0 || branchLikeChat;
 
   if (!chatIndicated) {
-    warnings.push("No Chat N marker found. ChatGPT-authored PRs must identify their owner.");
+    if (!bodyOwner?.name) {
+      warnings.push("No owner declaration found. Add Työn omistaja: <actual owner> to the PR description.");
+    }
   } else {
     if (titleNumber === null) {
       errors.push("Chat PR title must begin with [Chat N].");

@@ -8,6 +8,31 @@
   may incorrectly point there; use the verified Reseptit checkout or its worktree.
 - Keep unfinished recipes as `status: draft` and follow the README and recipe schema.
 
+## Temporary Repo Guard policy
+
+**Effective from 2026-12-01 until verified repair.**
+
+The owner has suspended Repo Guard until its repair is verified. This is the
+owner's explicit project decision, recorded in [PR #1087](https://github.com/ozirix-dev/Reseptit/pull/1087).
+While active, this section governs every Repo Guard requirement below and in
+the linked project workflow instructions.
+
+- Use the authorized GitHub connector, CLI or API within its existing permissions.
+  Before writing, verify the repository and destination, the single branch
+  owner/writer, remote HEAD and PR stage. Use the expected HEAD for branch updates
+  and merging; read back the resulting remote state.
+- Keep required CI, revision-bound independent review, food safety,
+  nutrition/GK/F25/translation approvals, user HOLDs and production release gates.
+  A Repo Guard check or reservation is not a prerequisite during this suspension.
+  Do not report a skipped or failed Repo Guard operation as PASS.
+- An explicit denial from GitHub, the execution environment or a protected
+  production environment still stops that operation. Do not change tools or
+  identities to bypass that denial.
+- Resume normal Repo Guard use when the repair has been verified and its return
+  to service recorded in GitHub. An old successful check does not prove that the
+  current fault has been repaired. This exception does not change other tools'
+  access controls or automatically remove any user HOLD.
+
 ## Autonomous Task Completion
 
 - Read the canonical workstation `AGENTS.md` at
@@ -26,15 +51,20 @@
   branch work, guarded writes, commits, pushes, PRs, tests, CI or reviews
   covered by the [standing decision](https://github.com/ozirix-dev/Reseptit/issues/969#issuecomment-7212803624).
 - Chat 1 coordinates one main integration at a time and makes routine Ready,
-  merge and release decisions. Kokki-Codex 1 is the primary local operator.
+  merge and release decisions. A named Chat or Codex operator executes the
+  delegated steps within the recorded authority and available tools.
   Only publish an approved revision through the existing release process.
-  An explicit user HOLD or prohibition remains in force, including #1020.
+  An explicit user HOLD or prohibition remains in force until its documented
+  resolution. Read the current decision from the relevant PR or issue.
 - Merge PRs as soon as the required reviews and CI pass for the exact HEAD
   and current base and all other merge gates are satisfied. Follow Chat 1
   coordination and Repo Guard.
-- Prefer smaller production release batches. Every production deployment still
-  requires separate approval for the exact revision through the protected
-  release process and its GitHub Environment approval gate.
+- Prefer smaller production release batches. Chat 1 records the release
+  decision for the exact revision under the owner's existing authorization;
+  do not ask the user to repeat an authorization already given.
+  Every production deployment still uses the protected release process.
+  Any approval required by GitHub Environment must be granted by an authorized
+  environment reviewer; a Chat 1 comment does not satisfy that technical gate.
 - Keep repository identity, one writer per branch, Repo Guard reservations,
   risk-based independent review, revision-bound evidence, required CI,
   food safety, publication approvals and production verification. Reuse
@@ -48,79 +78,50 @@
   view. If a work cycle is scheduled, carry this decision into its existing
   instructions and record any management-tool blocker in the work queue.
 
-## Parallel ChatGPT sessions (Chat 1–n)
+## Feature delivery: Chat and Codex 1–5
 
-- Every active ChatGPT work session must identify itself as `Chat N` where
-  `N` is a **user-assigned positive integer with no fixed maximum**.
-  Examples: Chat 1, Chat 5, Chat 12, Chat 100. Never guess or self-assign a
-  missing number. Confirm it with the user before starting GitHub writes.
-- Before writing, check the repository, latest `main`, open PRs and changed
-  file ownership. **Exactly one chat owns writes to each PR branch.**
-- For new work use `chat<N>/<task>-<date>` as the branch prefix when possible.
-  Put `[Chat N]` in every new PR title and **`Työn omistaja: Chat N` in
-  the PR description**, plus scope, branch, affected paths and dependencies.
-  The chat must write these fields itself even when a GitHub connector or API
-  does not automatically apply the PR template.
-- When resuming an existing PR created before this rule, the responsible chat
-  adds its own `Työn omistaja: Chat N` and scope in a PR comment at its next
-  update. Do not rename working branches or claim another chat's PR.
-- If a branch HEAD changes unexpectedly or two sessions need to write the
-  same file, stop and coordinate a single owner. An ownership comment does
-  not transfer authenticated permissions or bypass SHA checks, Repo Guard,
-  CI, F25/GK, translation, nutrition or publication gates.
-- See [parallel ChatGPT ownership guidance](docs/rinnakkaisten-chatien-omistajuus.md)
-  and [the PR description template](.github/pull_request_template.md).
-
-## Named Codex worker: Kokki-Codex
-
-- The user-assigned technical worker is **Kokki-Codex**. This is a
-  **separate role**, not a numbered `Chat N` session and not a GitHub
-  authentication identity. Do not assign Kokki-Codex a Chat number.
-- For new Codex-owned GitHub work, use `[Kokki-Codex]` in the PR title,
-  `Työn omistaja: Kokki-Codex` in the PR body and, when possible,
-  `kokki-codex/<task>-<date>` for the branch. Preserve existing branch
-  names and their owners; do not relabel old PRs automatically.
-- Kokki-Codex may conduct architecture studies, targeted code fixes,
-  tests and handoffs only within the user's authorized task scope.
-  A read-only audit is read-only; it does not authorize code or GitHub
-  writes, PR creation, Ready, merge or deployment.
-- **Chat-1 (Pääkokki) alone coordinates Ready transitions, merging and
-  post-merge main CI** in the current Reseptit workflow. Kokki-Codex
-  prepares its own scoped PR as Draft and hands it over with exact
-  HEAD/base SHA, test results, blockers and affected paths. No implicit
-  transfer of another Chat's PR branch or ownership.
-- Chat-2–6 retain their own existing tasks and PR branches. Coordinate
-  overlapping files with the owning chat before any new writes. This
-  naming convention does not alter Repo Guard, GitHub protections,
-  F25/GK/nutrition/translation reviews, HOLD or release requirements.
-- See [parallel ChatGPT ownership guidance](docs/rinnakkaisten-chatien-omistajuus.md)
-  for the collaboration and notification rule.
-
-## Parallel Codex sessions
-
-- Give each parallel writing session its own named role, worktree, Git branch
-  and bounded file scope. Read access to another session's results does not
-  grant write access to its worktree or branch.
-- Exactly one named session owns writes to a PR branch and its worktree.
-  Research sessions hand off pinned commits or source/input-hash packages;
-  the PR owner performs integration. Integration approval alone does not
-  transfer branch ownership. Name any ownership transfer and stop the previous
-  writer before the new writer starts.
-- Before changing an owned PR branch or pushing, check the remote HEAD and PR
-  stage. An unexpected change or a second writer stops writes to that branch;
-  preserve your own work separately and report the conflict.
-- Treat a Ready PR as a scoped release candidate. Admit only agreed fixes;
-  adding a new research batch requires an explicit scope decision and planned
-  integration through its owner. Follow existing user authorizations without
-  asking again for permission already granted.
-- Bind approval, review and CI claims to the exact content and HEAD they
-  cover. Content approval or Ready status does not itself grant merge/deploy
-  authority. Check generated local outputs after branch changes or reverts;
-  a clean Git status does not prove ignored outputs are current.
-- repo_guard verifies repository identity and destinations; it is not a
-  session/branch lock. Continue using its required guarded operations.
-- Detailed project workflow and handoff format:
-  [Rinnakkaisten Codex-ajojen toimintatapa](docs/rinnakkaiset-codex-ajot.md).
+- Use the [shared feature delivery model](docs/architecture/recipavo-feature-delivery-model-v2.md)
+  for ownership, impact-based review, evidence reuse, delivery states and the
+  three-delivery pilot. Its adoption takes effect when PR #1087 is merged after
+  review of the final adoption diff; a draft branch does not activate the model.
+- There are at most five active project chats, Chat 1–5, using the conversations
+  designated by the user. Do not fetch, read or reactivate the 102 archived chats.
+  Preserve existing PR and branch ownership when a conversation changes.
+- The five areas are: 1 product/integration/release, 2 independent
+  quality/security/privacy, 3 content/nutrition/GK, 4 application/server
+  implementation/tests/delivery environment, 5 UX/accessibility.
+  Chat and Codex are executors of these responsibilities, not paired mandatory
+  approval stages. Use only the roles needed by the actual change.
+- Name one implementation owner and one active branch writer. The owner is
+  normally the writer. A reviewer must be competent and independent of the
+  work being reviewed; changing a role number or executor label does not
+  make self-review independent.
+- Chat 1 retains project-level integration and release responsibility and
+  coordinates one main integration at a time. A named Codex 1 may execute the
+  delegated chain under recorded authority and the existing gates without
+  per-step Chat acknowledgements. A name alone grants no authority.
+- Before writing, verify the intended repository, current main, open PRs,
+  overlapping paths, remote branch HEAD and PR stage. One writer owns each
+  branch; an unexpected HEAD or ownership conflict stops writes to that branch.
+  Preserve work and coordinate a single owner before continuing.
+- Record the real owner, writer, branch and scope in the PR description.
+  New Chat-owned PRs use [Chat N], `Työn omistaja: Chat N` and preferably
+  `chatN/`, with N in 1–5. Named Codex 1–5 and existing Kokki-Codex work use
+  their actual names; see the [ownership and metadata guide](docs/rinnakkaisten-chatien-omistajuus.md).
+  Do not rename or take over existing work automatically.
+- Local Codex work keeps separate worktrees, branches and bounded file scopes.
+  Follow the [Codex worktree guide](docs/rinnakkaiset-codex-ajot.md), required
+  Repo Guard operations and the same shared delivery model.
+- Establish necessary runtime, dependency, data, image, test and delivery
+  prerequisites early. Preserve required run artifacts for reviewers.
+  A clean Git status or correct checkout does not prove generated output current.
+- Keep one current PR description and link original evidence. Reuse valid
+  unchanged evidence, retain its provenance and verify material deltas and
+  dependencies. Report the actual merged/deployed/enabled stage and where the
+  user can use the completed feature.
+- A message beginning with `#CODEX` is work traffic interpreted in context.
+  It does not by itself authorize a new Codex prompt, parallel work or GitHub
+  mutation. Do not restart work that is already running.
 
 ## Continuous Repository Hygiene
 
@@ -149,12 +150,29 @@
 
 ## Riskiperusteinen PR-katselmointi – yksi riittävä tarkistus
 
-- Luokittele PR muuttuneiden tiedostojen **vaikutuksen**, ei vain PR-otsikon perusteella. Pieni dokumentti-/tutkimusmuistio-PR voidaan käsitellä kevyesti vain, jos se **ei muuta julkaistavaa sisältöä, reseptin tilaa, ravintoarvoja, GK:ta, käännöksiä, turvallisuuskäytäntöjä, portteja tai tuotantojulkaisua**. Jos dokumentti muuttaa normatiivisia turvallisuus-/laskentasääntöjä tai antaa uuden julkaisuhyväksynnän, käsittele sitä korkeamman riskin muutoksena.
-- Kevyt PR: **yksi todellinen, rajattu sisältökatselmointi** riittää. Sen voi kirjata yhteen GitHub-katselmointiin **tai** PR-kommenttiin; älä teetä samaa vertailua useassa chatissa, äläkä avaa erillisiä pelkkiä hyväksyntä-PR:iä. Katselmoija tarkistaa muuttuneet tiedostot, alkuperän ja sisäisen johdonmukaisuuden sekä esittää tuloksen, rajaukset, löydökset ja tarkistetun HEAD-SHA:n. Laskentamuistiossa tarkista ainesosat, määrät, annosjako ja laskut; erottele laskutoimituksen oikeellisuus ulkoisten lähteiden itsenäisestä varmentamisesta. Pelkkä botin 'no findings' tai vihreä CI ei korvaa sisällöllistä tarkistusta.
-- Jos pätevä, versioon sidottu katselmointi on jo kirjattu eikä aineisto ole sen jälkeen olennaisesti muuttunut, **Chat-1 ei toista katselmointia**: tarkista vain katselmoinnin kattavuus, uudet kommentit, täsmällinen nykyinen HEAD/base, CI, GitHubin vaaditut hyväksynnät ja Repo Guardin preflight; yhdistä vain suojatun menettelyn kautta. Jos branch protection vaatii muodollisen `APPROVE`-hyväksynnän, tavallinen kommentti ei korvaa sitä.
-- Materiaaliset ruoka-/elintarviketurvallisuus-, allergeeni-, ravinto-, GI/GK-, F25-, karanteeni-, lähde- ja käännösmuutokset sekä julkaisu- tai CI-porttien muutokset **eivät saa kevyen dokumentti-PR:n poikkeusta**. Noudata edelleen niiden todellisia riippumattomia evidenssi- ja hyväksyntävaatimuksia. Avoin P0/P1, vanhentunut evidenssi tai ratkaisematon lähderistiriita = HOLD. FI-lähdekatselmoinnin oma riippumaton päätösvaatimus (#369) säilyy.
-- HEADin muuttuessa arvioi, koskeeko muutos aiemmin tarkistettua sisältöä; uusi asiamuutos vaatii päivitetyn katselmoinnin. Pakollinen `Recipe site / build`, muut soveltuvat tarkistukset, täsmä-SHA, yksi kirjoittaja/haara, Repo Guardin paikallinen suostumus ja sovellettavat julkaisuhyväksynnät **säilyvät**. Älä käytä kevennystä suojauksen kiertämiseen.
-- Kirjaa lyhyesti **yksi päätös ja jäljelle jääneet HOLDit** samaan PR:ään. Ei useita osittain päällekkäisiä raportteja, hyväksyntäkierroksia tai ylimääräisiä CI-ajokertoja, ellei tarkistus paljasta konkreettista korjattavaa.
+- Noudata [yhteisen mallin vaikutusluokkia](docs/architecture/recipavo-feature-delivery-model-v2.md#4-katselmoinnin-laajuus).
+  Pieni dokumentti on kevyt vain, kun se ei muuta merkitystä, toimintaa,
+  turvallisuutta, hyväksyntää tai julkaisua. Normatiivinen ohjemuutos kuuluu
+  luokkaan C. Luokan ratkaisee todellinen vaikutus, ei tiedoston pääte.
+- Yksi pätevä, tekijästä riippumaton arvio riittää tavalliseen muutokseen;
+  lisäarvioita tarvitaan vain vaikutusalueiden mukaan. Arvio voi olla
+  GitHub-katselmointi tai PR-kommentti, jossa näkyvät revisio, alue, näyttö,
+  päätös ja löydökset. Botin ”no findings” tai vihreä CI ei yksin ole
+  sisältökatselmointi. Laskentamuistiossa erottele laskun oikeellisuus
+  ulkoisten lähteiden itsenäisestä varmentamisesta.
+- Chat 1 käyttää kelvollista aiempaa arviota ja tarkistaa muuttuneen sisällön,
+  riippuvuudet, HEAD/base-tilan ja nykyiset portit mallin luvun 6 mukaan.
+  GitHubin vaatima muodollinen APPROVE tarvitaan, jos sääntö sitä vaatii;
+  puuttuvaa vaatimusta ei lisätä omana hyväksyntäportaana.
+- Ruokaturvallisuus-, allergeeni-, ravinto-, GI/GK-, F25-, karanteeni-,
+  lähde-, käännös- ja julkaisu-/CI-porttien todelliset riippumattomat
+  näyttö- ja hyväksyntävaatimukset säilyvät. Muutosta koskeva P0/P1,
+  vanhentunut tarpeellinen näyttö tai ratkaisematon lähderistiriita pitää
+  sitä edellyttävän vaiheen HOLDissa. FI-lähdekatselmoinnin erillinen
+  riippumaton päätösvaatimus (#369) säilyy.
+- Kirjaa yksi päätös ja jäljellä olevat HOLDit samaan PR:ään. Rajaa
+  uusintatarkistus korjaukseen ja sen vaikutuksiin. Vaadittu nykyisen HEADin
+  CI, Repo Guard ja sovellettavat julkaisuhyväksynnät säilyvät.
 
 ## Recipe review without an in-house test kitchen
 
@@ -178,13 +196,16 @@
 
 ## Recipe translation quality
 
-- Publish recipe translations after automated checks and a Codex comparison
-  against the Finnish source pass, with no known material error.
+- Publish recipe translations after automated checks and a competent,
+  author-independent Chat or Codex comparison against the Finnish source pass,
+  with no known material error.
 - Require human review only if material safety or content uncertainty remains
   unresolved. Triage reported errors and correct them by risk.
 - Review new published translations and refresh the review for substantive
   changes to either language file. Save the two semantic hashes, review date,
   reference and findings in `meta/kaannokset/codex-review-evidence.json`.
+  The reference identifies the actual reviewer and evidence. Existing registry
+  and field names remain compatible; a Chat review is not Codex or human work.
 - Start with unresolved P0/P1 findings and changed pairs. Use the existing
   review queue and continue from its recorded state.
 - Record the checked scope and results. Follow the

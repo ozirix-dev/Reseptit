@@ -22,13 +22,19 @@ kieltomuodot ja ruokavalioväitteet nostavat prioriteettia.
 Riskit ovat toimituksellisen jonon heuristiikka, eivät todiste virheestä.
 Käytä [ruokasanastoa](../meta/kaannokset/ruokasanasto.md).
 
-## Codexin tarkistushistoria
+## Merkitysvertailun tarkistushistoria
 
 `--summary` näyttää mittarit ja seuraavat reseptit kirjoittamatta pakettia.
-Ajantasainen Codex-vertailu edellyttää molempien merkitystiivisteiden
+Ajantasainen Chat- tai Codex-vertailu edellyttää molempien merkitystiivisteiden
 täsmäämistä sekä läpäistyjä automaattitarkistuksia. Avoin P0/P1 estää
 hyväksynnän. `human-required` vaatii epäselvyyden ratkaisemisen ja uuden
 tarkistuksen. Vanhentunut vertailu siirtyy jonoon ja aiemmat havainnot näkyvät.
+
+Noudata [käännösten tarkistuskäytäntöä](translation-review-policy.md):
+arvioija on pätevä ja tekijästä riippumaton, ja todellinen arvioija sekä
+näyttö löytyvät `reference`-viitteestä. Nykyiset `codex_review`-kenttänimet
+ja rekisteripolku säilyvät teknisen yhteensopivuuden vuoksi. Ne eivät
+tarkoita, että Chat-vertailu olisi Codexin tai ihmisen tekemä.
 
 Merkitystiiviste säilyttää ainesrivit ja niiden järjestyksen, ravintoarvot,
 alt-tekstin ja Markdownin rakenteen. Rivinvaihtomuoto, YAML:n esitystapa
