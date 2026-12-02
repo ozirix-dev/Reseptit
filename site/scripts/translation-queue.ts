@@ -128,7 +128,7 @@ export function changedReviewLedgerErrors(
     if (editorialHold && status === "REVIEW CURRENT") return [key + ": FI source has an editorial HOLD"];
     if (previous[key]?.outcome === "human-required" && current[key]?.outcome === "pass" && !humanReviewed.has(key) &&
         previous[key].source_hash === current[key].source_hash && previous[key].translation_hash === current[key].translation_hash)
-      return [key + ": unchanged recipe cannot supersede a required human review with a Codex pass"];
+      return [key + ": unchanged recipe cannot supersede a required human review with a Chat or Codex pass"];
     return status === "REVIEW CURRENT" ? [] : [key + ": " + status];
   });
 }

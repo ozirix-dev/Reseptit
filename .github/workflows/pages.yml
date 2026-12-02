@@ -504,13 +504,83 @@ jobs:
         run: npm run test:static
         working-directory: site
 
+      # WP-05 lives in the ui suite. Do not add font or artifact work to
+      # unrelated browser suites or to documentation-only checks.
+      - name: Prepare Thai fonts for WP-05 print tests
+        id: wp05_fonts
+        if: steps.select.outputs.run_browser == 'true' && contains(format(' {0} ', steps.select.outputs.browser_suites), ' ui ')
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -z "$(fc-list ':lang=th' file)" ]]; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends fonts-tlwg-loma-otf
+          fi
+          thai_fonts="$(fc-list ':lang=th' file)"
+          [[ -n "$thai_fonts" ]] || { echo '::error::Thai print font coverage unavailable'; exit 1; }
+          for family in serif sans-serif; do
+            font="$(fc-match --format '%{file}' "$family:lang=th")"
+            [[ -f "$font" ]] || { echo "::error::No Thai font file for $family"; exit 1; }
+            languages="$(fc-query --format '%{lang}' "$font")"
+            case "|$languages|" in
+              *'|th|'*) ;;
+              *) echo "::error::Thai fallback lacks Thai language coverage: $family"; exit 1 ;;
+            esac
+            printf '%s: %s\n' "$family" "$font"
+          done
+          for locale in fi en sv th; do
+            pdf="tmp/v15/wp05-print/menemen-$locale.pdf"
+            [[ ! -e "$pdf" && ! -L "$pdf" ]] || { echo "::error::Unexpected pre-existing WP-05 PDF: $pdf"; exit 1; }
+          done
+
       - name: Run focused Playwright browser suites
+        id: browser
         if: steps.select.outputs.run_browser == 'true'
         run: node scripts/run-browser-suites.mjs
         working-directory: site
         env:
           PLAYWRIGHT_BROWSER_CHANNEL: chrome
           BROWSER_SUITES: ${{ steps.select.outputs.browser_suites }}
+
+      - name: Verify WP-05 print evidence from this run
+        id: wp05_evidence
+        if: steps.wp05_fonts.outcome == 'success' && steps.browser.outcome == 'success'
+        shell: bash
+        env:
+          TESTED_SHA: ${{ steps.revision.outputs.tested_sha }}
+          TESTED_BASE: ${{ steps.revision.outputs.pr_base || github.event.before || steps.revision.outputs.tested_sha }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          [[ -n "$TESTED_SHA" && "$(git rev-parse HEAD)" == "$TESTED_SHA" ]] || { echo '::error::WP-05 evidence revision mismatch'; exit 1; }
+          cd tmp/v15/wp05-print
+          files=(menemen-fi.pdf menemen-en.pdf menemen-sv.pdf menemen-th.pdf)
+          for pdf in "${files[@]}"; do
+            [[ -f "$pdf" && ! -L "$pdf" && -s "$pdf" ]] || { echo "::error::Missing or invalid WP-05 PDF: $pdf"; exit 1; }
+            [[ "$(head -c 5 "$pdf")" == '%PDF-' ]] || { echo "::error::Invalid WP-05 PDF header: $pdf"; exit 1; }
+          done
+          {
+            printf 'tested_sha=%s\ntested_base=%s\npr_head=%s\nrun_id=%s\nrun_attempt=%s\n' "$TESTED_SHA" "$TESTED_BASE" "$PR_HEAD" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
+            google-chrome --version
+            fc-match --format 'serif Thai fallback: %{family} (%{file})\n' 'serif:lang=th'
+            fc-match --format 'sans-serif Thai fallback: %{family} (%{file})\n' 'sans-serif:lang=th'
+            sha256sum "${files[@]}"
+          } > evidence.txt
+          cat evidence.txt >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Preserve verified public WP-05 PDFs on success
+        if: steps.wp05_evidence.outcome == 'success'
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: wp05-print-evidence-${{ github.run_attempt }}
+          path: |
+            tmp/v15/wp05-print/menemen-fi.pdf
+            tmp/v15/wp05-print/menemen-en.pdf
+            tmp/v15/wp05-print/menemen-sv.pdf
+            tmp/v15/wp05-print/menemen-th.pdf
+            tmp/v15/wp05-print/evidence.txt
+          if-no-files-found: error
+          retention-days: 14
 
       - name: Preserve browser diagnostics on failure, if present
         if: failure()
