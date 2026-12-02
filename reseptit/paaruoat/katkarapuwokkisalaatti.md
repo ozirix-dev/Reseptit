@@ -41,7 +41,7 @@ ingredients:
   - amount: 360
     unit: "g"
     item: "kypsiä kuorittuja isoja katkarapuja"
-    note: "Kaksi 180 g pakkausta nimellispainon mukaan; sulata ja valuta."
+    note: "Perusohjeessa kaksi 180 g:n pakkausta nimellispainon mukaan. Sulata ja valuta valittua annosmäärää vastaava määrä."
   - amount: 3
     unit: "kynsi"
     item: "valkosipulia"
@@ -72,15 +72,15 @@ translation_status:
 
 Lämmin kasvis-katkarapuwokki kohtaa raikkaan salaattipohjan ja sinappisen hunajakastikkeen. Tarjoa heti, kun lämmin osa on valmis.
 
-**Saanto ja aika:** Kuusi annosta. Noin 45 min lähteen 30–60 minuutin valmistusaikavälistä; pakasteiden ennakkosulatus lisäksi.
+**Saanto ja aika:** Perusohjeesta kuusi annosta. Noin 45 min lähteen 30–60 minuutin valmistusaikavälistä; pakasteiden ennakkosulatus lisäksi.
 
 ## Valmistus
 
 1. Tarkista, että katkaravut ovat valmiiksi kypsiä. Sulata pakkauksen ohjeen mukaisesti jääkaapissa, valuta ja säilytä kylmässä.
 2. Pese ja kuivaa salaatti ja muut tuoreet kasvikset. Revi lehdet, viipaloi puhdistetut sienet ja tomaatit sekä leikkaa paprika ja sipuli ohuiksi suikaleiksi. Jaa salaattipohja tarjoiluvadille. Jos sieniä ei ole tarkoitettu sellaisenaan käytettäviksi, kypsennä ne wokin mukana.
-3. Hienonna valkosipuli ja sekoita kulhossa sinappi, balsamico, hunaja, suola ja pippuri.
+3. Hienonna valkosipuli. Sekoita se kulhossa sinapin, balsamicon, hunajan, suolan ja pippurin kanssa kastikkeeksi.
 4. Kuumenna öljy leveässä pannussa. Kypsennä pakastevihannekset pakkauksen ohjeen mukaisesti sekoitellen, kunnes irtoava neste on pääosin haihtunut. Lisää katkaravut sekä kastike, kuumenna seos kauttaaltaan yli 70 °C ja tarkista lämpötila tarvittaessa.
-5. Nosta lämmin seos salaattipedille juuri ennen tarjoamista. Jaa tasan kuuteen annokseen.
+5. Nosta lämmin seos salaattipedille juuri ennen tarjoamista. Jaa tasan valitun annosmäärän mukaan.
 
 ## Ravintoarvio per annos
 

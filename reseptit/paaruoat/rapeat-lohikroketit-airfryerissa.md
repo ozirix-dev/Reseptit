@@ -50,19 +50,21 @@ korppujauhoista ja kuumailmakeittimen kuumuudesta ilman uppopaistamista.
 Tämä luonnos perustuu Paula Deenin julkaistuun ohjeeseen, ei vielä
 varmentamattoman Facebook-videon tarkkoihin ainesosiin.
 
-**Saanto:** neljä annosta. Jaa massa neljään samankokoiseen pihviin;
-annosjako on toimituksellinen valinta.
+**Saanto:** perusohjeesta neljä annosta, yksi pihvi annosta kohti.
+Annosjako on toimituksellinen valinta.
 
 **Aika:** esivalmisteluun noin 15 minuuttia ja paistoon noin 10 minuuttia
-erää kohti. Kahdella paistoerällä yhteensä noin 35 minuuttia.
-Paistoaika riippuu laitteesta ja pihvien paksuudesta.
+erää kohti. Perusohjeella ja kahdella paistoerällä yhteensä noin 35 minuuttia.
+Paistoerien määrä riippuu valitusta annosmäärästä ja laitteen tilavuudesta;
+paistoaika riippuu laitteesta ja pihvien paksuudesta.
 
 ## Valmistus
 
 1. Valuta lohisäilyke. Tarkista ruodot ja poista tarvittaessa kovat ruodot
    sekä nahka. Hienonna kala haarukalla.
 2. Sekoita kala, kevyesti vatkattu kananmuna, kevätsipuli ja puolet
-   korppujauhoista. Muotoile massasta neljä tasakokoista pihviä.
+   korppujauhoista. Muotoile massasta yksi tasakokoinen pihvi kutakin
+   valittua annosta kohti; pidä pihvien paksuus samana myös suuremmissa erissä.
 3. Kieritä pihvit jäljellä olevissa korppujauhoissa. Suihkauta niiden
    pinnoille hieman paistamiseen soveltuvaa öljyä.
 4. Aseta pihvejä kuumailmakeittimen koriin yhteen kerrokseen väljästi.

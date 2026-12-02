@@ -65,15 +65,15 @@ translation_status:
 
 Vaalea turska kypsyy uunissa pinaattia, sulatejuustoa, currya ja inkivääriä sisältävän kastikkeen alla.
 
-**Saanto ja aika:** Viisi annosta. Noin 45 min (lähteessä 30–60 min); sulatus tarvittaessa lisäksi.
+**Saanto ja aika:** Perusohjeesta viisi annosta. Noin 45 min (lähteessä 30–60 min); sulatus tarvittaessa lisäksi.
 
 ## Valmistus
 
-1. Kuumenna uuni 200 °C:seen. Tarkista ruodot ja leikkaa kalasta viisi mahdollisimman samankokoista annospalaa. Mausta kalalle varatulla suolalla ja pidä kylmässä kastikkeen valmistumiseen saakka.
+1. Kuumenna uuni 200 °C:seen. Tarkista ruodot ja jaa kala valitun annosmäärän mukaisiksi mahdollisimman samankokoisiksi annospaloiksi. Mausta kalalle varatulla suolalla ja pidä kylmässä kastikkeen valmistumiseen saakka.
 2. Kuumenna rypsiöljy kattilassa, lisää jauhot ja kääntele pari minuuttia antamatta niiden ruskistua. Lisää kaurapohjainen sekoite vähitellen vatkaten, jotta kastikkeesta tulee tasainen.
 3. Paloittele sulatejuusto ja lisää se pinaatin kanssa kattilaan. Mausta sitruunamehulla, inkiväärillä, currylla sekä kastikkeen suolalla. Hauduta sekoitellen, kunnes juusto on sulanut ja pinaatti kuumentunut pakkauksen ohjeen mukaan.
-4. Aseta kalapalat kevyesti voideltuun uunivuokaan. Jaa kastike kalojen ympärille ja päälle. Kypsennä alustavasti noin 20 minuuttia. Mittaa paksuimman kalapalan sisälämpö: jatka kypsennystä tarpeen mukaan, kunnes se on yli 70 °C.
-5. Jaa kala ja kastike tasan viiteen annokseen. Tarjoa heti.
+4. Aseta kalapalat yhteen kerrokseen kevyesti voideltuun uunivuokaan, tarvittaessa useampaan vuokaan. Jaa kastike kalojen ympärille ja päälle. Kypsennä alustavasti noin 20 minuuttia. Mittaa kunkin vuoan paksuimman kalapalan sisälämpö: jatka kypsennystä tarpeen mukaan, kunnes se on yli 70 °C.
+5. Jaa kala ja kastike tasan valitun annosmäärän mukaan. Tarjoa heti.
 
 ## Ravintoarvio per annos
 

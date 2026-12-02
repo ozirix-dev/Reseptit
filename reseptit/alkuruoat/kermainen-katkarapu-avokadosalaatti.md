@@ -57,14 +57,14 @@ translation_status:
 
 Avokado ja katkaravut saavat kermaisen tillikastikkeen. Tarjoa annokset raikkaiden salaatinlehtien päällä.
 
-**Saanto ja aika:** Neljä alkuruoka-annosta. Noin 25 min sulatetulla ravulla; mahdollinen pakasteen sulatusaika lisäksi.
+**Saanto ja aika:** Perusohjeesta neljä alkuruoka-annosta. Noin 25 min sulatetulla ravulla; mahdollinen pakasteen sulatusaika lisäksi.
 
 ## Valmistus
 
 1. Varmista pakkauksesta, että katkaravut ovat kypsiä ja sellaisenaan syötäviä. Sulata jääkaapissa pakkauksen ohjeen mukaan, valuta ja pidä kylminä.
 2. Kuori avokado, poista kivi ja leikkaa hedelmäliha kuutioiksi. Hienonna sipuli sekä tilli. Pese salaatinlehdet ja kuivaa huolellisesti.
 3. Yhdistä ranskankerma ja majoneesi. Lisää ravut, avokado, sipuli ja tilli. Kääntele varovasti, ettei avokado murskaannu, ja mausta pippurilla.
-4. Muotoile kuivat salaatinlehdet neljälle lautaselle, jaa täyte tasan lehdille ja tarjoa kylmänä heti.
+4. Jaa kuivat salaatinlehdet valitun annosmäärän mukaisille lautasille. Jaa täyte tasan lehdille ja tarjoa kylmänä heti.
 
 ## Ravintoarvio per annos
 
@@ -76,5 +76,5 @@ GK: ei määritetty.
 - Sisältää äyriäisiä, maitoa ja kananmunaa. Majoneesi voi sisältää sinappia; tarkista pakkaus.
 - Käytä katkaravut viimeistään pakkauksen käyttöpäivänä. Noudata säilytysohjetta ja pidä annokset kylminä tarjoiluun asti.
 - [K-Ruoka – Avokado-katkarapusalaatti](https://www.k-ruoka.fi/reseptit/avokado-katkarapusalaatti), lähteen koekeittiön perusohje. Lähteen lisäksi tarjottavat paahtoleivät ja erillinen koristelutilli on jätetty tästä perusohjeesta pois; lähteen ravintotietoja ei siirretä. Annosaika on arvio lähteen 15–30 minuutin välistä.
-- Läheinen nykyinen resepti: [Katkarapu-avokadosalaatti pinaatilla](https://github.com/ozirix-dev/Reseptit/blob/main/reseptit/paaruoat/katkarapu-avokadosalaatti-pinaatilla.md). Tässä versiossa ranskankerma, majoneesi, tilli ja cosmopolitan-salaatti korvaavat pinaatti-lime-seesamikastikkeen. C2 päättää, säilytetäänkö erillisenä identiteettinä. Ei väitettä omasta valmistustestistä.
+- Läheinen nykyinen resepti: [Katkarapu-avokadosalaatti pinaatilla](https://github.com/ozirix-dev/Reseptit/blob/main/reseptit/paaruoat/katkarapu-avokadosalaatti-pinaatilla.md). Tässä versiossa ranskankerma, majoneesi, tilli ja cosmopolitan-salaatti korvaavat pinaatti-lime-seesamikastikkeen. C2:n riippumaton katselmointi 2.12.2026 perusteli erillisen alkuruokaidentiteetin. Ei väitettä omasta valmistustestistä.
 - Turvallisuusohjeet: [Ruokavirasto – ruokamyrkytysten ehkäisy](https://www.ruokavirasto.fi/elintarvikkeet/ohjeita-kuluttajille/ruokamyrkytykset/) ja [kypsentäminen](https://www.ruokavirasto.fi/elintarvikkeet/elintarvikeala/hygieeninen-toiminta/tuotanto--ja-kasittelyhygienia/kypsentaminen/).

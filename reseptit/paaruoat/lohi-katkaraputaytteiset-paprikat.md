@@ -19,7 +19,7 @@ ingredients:
   - amount: 3
     unit: "kpl"
     item: "isoa paprikaa"
-    note: "Pituussuunnassa puolitetaan; kuusi puolikasta."
+    note: "Puolita pituussuunnassa; kaksi puolikasta annosta kohden."
   - amount: 225
     unit: "g"
     item: "nahatonta ja ruodotonta lohifileetä"
@@ -76,9 +76,9 @@ translation_status:
 
 # Lohi-katkaraputäytteiset paprikat
 
-Paprikapuolikkaat täytetään kermaisella lohi-katkarapuseoksella ja kypsennetään uunissa. Tämä on toimituksellinen luonnos, ei varmennettu kopio Facebook-videon reseptistä.
+Paprikapuolikkaat täytetään kermaisella lohi-katkarapuseoksella ja kypsennetään uunissa. Tämä on erillinen toimituksellinen sovitus: paprikan ja merenelävien määrät perustuvat osittaiseen Facebook-lähteeseen, muu täyte erilliseen vertailuohjeeseen. Sovituksen tarkkaa saantoa tai valmistusaikaa ei ole riippumattomasti varmennettu.
 
-**Saanto ja aika:** Kuusi puolikasta eli kolme annosta (kaksi puolikasta annosta kohden). Annosjako on toimituksen ehdotus. Kokonaisaikaa ei ole varmennettu; varaa noin 40–50 minuuttia.
+**Saanto ja aika:** Perusohjeessa kolme paprikaa eli kuusi puolikasta ja kolme annosta. Yksi paprika (kaksi puolikasta) annosta kohti sekä tasan jaettu mahdollinen erikseen kypsennetty lisätäyte. Annosjako on toimituksellinen ehdotus; täytteen tilavuus ja kokonaisaika on vielä varmennettava.
 
 ## Valmistus
 
@@ -86,12 +86,12 @@ Paprikapuolikkaat täytetään kermaisella lohi-katkarapuseoksella ja kypsennet�
 2. Tarkista, ettei lohessa ole ruotoja. Leikkaa se noin 1–1,5 cm kuutioiksi. Pilko katkaravut tarvittaessa pienemmiksi. Hienonna sipulit. Pidä raaka kala ja katkaravut erillään syöntivalmiista aineksista.
 3. Pehmennä sipulit öljyssä pannulla. Lisää kala ja katkaravut ja kääntele muutaman minuutin ajan. Mausta suolalla, pippurilla ja haluttaessa savupaprikalla. Jatka viivytyksettä seuraavaan vaiheeseen.
 4. Sekoita kerma, tuorejuusto, sitruunamehu ja kuoriraaste. Lisää puolet persiljasta ja yhdistä kalaseokseen.
-5. Lusikoi täyte kuuteen paprikapuolikkaaseen uunivuokaan. Älä täytä niin täyteen, että täyte valuu vuoan ulkopuolelle; paista ylimääräinen täyte tarvittaessa erillisessä pienessä vuoassa. Kypsennä alustavasti 15–18 minuuttia, jatka kunnes paprika on pehmeä ja täyte kauttaaltaan yli 70 °C. Mittaa myös paksuimmasta kalapalasta. Paistoaika on ohjeellinen.
-6. Ripottele kypsän ruoan päälle loppu persilja puhtailla välineillä. Tarjoa heti.
+5. Aseta paprikapuolikkaat tarvittavaan määrään uunivuokia yhteen kerrokseen. Varaa kaksi puolikasta valittua annosta kohti ja jaa täytettä niihin tasaisesti. Älä ylitä paprikoiden tilavuutta; levitä mahdollinen ylijäävä täyte erilliseen matalaan, uuninkestävään vuokaan. Kypsennä molemmat alustavasti 15–18 minuuttia ja jatka tarvittaessa, kunnes paprikat ovat pehmeitä ja kummankin vuoan täyte kauttaaltaan yli 70 °C. Mittaa kummankin vuoan paksuimmista kohdista ja kalapaloista. Suurempi erä voi vaatia useampia vuokia ja pidemmän kypsennysajan.
+6. Jaa kaksi paprikapuolikasta annosta kohti sekä erikseen kypsennetty täyte tasan kaikille annoksille. Ripottele loppu persilja puhtailla välineillä päälle ja tarjoa heti.
 
 ## Ravintoarvio per annos
 
-Ravintoarvoja ei ole vielä laskettu. Raaka-aineiden syötävät massat, käytetyt tuotteet, mahdollisesti yli jäävän täytteen määrä ja paistorasva on sidottava laskentaan. Neljä ravintokenttää jätetään null-tilaan. Mahdolliset erilliset lisukkeet eivät kuulu perusohjeen ravintoarvioon.
+Ravintoarvoja ei ole vielä laskettu. Raaka-aineiden syötävät massat, käytetyt tuotteet, paistorasva ja täytteen todellinen saanto on sidottava laskentaan. Koko syötävä täyte, myös erillisessä vuoassa kypsennetty, kuuluu annoslaskennan perusohjeeseen; mahdollinen todellinen hävikki dokumentoidaan. Neljä ravintokenttää jätetään null-tilaan. Mahdolliset erilliset lisukkeet eivät kuulu perusohjeen ravintoarvioon.
 GK: ei määritetty.
 
 ## Muistiinpanot
@@ -100,5 +100,5 @@ GK: ei määritetty.
 - Jäähdytä mahdolliset tähteet nopeasti ja säilytä jääkaapissa pakkauksissa annettuja ohjeita noudattaen. Kuumenna uudelleen kauttaaltaan yli 70 °C.
 - Lähteen tilanne: [Fresh Flavors Seafood, Facebook Reel](https://www.facebook.com/reel/1395068852497170), julkaisu merkitty AI-sisällöksi. Näkyvä tekstikatkelma vahvisti kolme suurta paprikaa, 8 oz raakaa kuorittua katkarapua sekä 8 oz tuoretta lohifileetä. Alkuperäisen tekijän kommentissa oleva [Recipes by Kelly -ohje](https://www.recipesbykelly.com/shrimp-and-salmon-stuffed-bell-peppers) ei auennut 2.12.2026.
 - Täyte ja alustava paistotapa perustuvat erilliseen [Fit and Healthier -vertailuohjeeseen](https://fitandhealthier.org/savory-shrimp-salmon-cream-filled-bell-peppers/). Sen paprikamäärä (4 keskikokoista) ja ilmoitettu puolikkaiden saanto ovat ristiriidassa; niitä ei käytetä tämän luonnoksen saantona. Määrämuunnokset 8 oz ≈ 227 g (pyöristys 225 g), 4 oz ≈ 113 g (115 g), US cup ≈ 2,4 dl. Muutokset eivät ole alkuperäisessä Reelissä varmennettuja.
-- Alkuperäisohjeen vastaavuus, täytteen riittävyys ja kokonaisaika HOLD. Ei riippumatonta koekeittiönäyttöä tästä yhdistelmästä. Ei ruokavalioluokitusta ennen reseptikohtaista arviointia.
+- LÄHDE-/TOISTETTAVUUS-HOLD: kolmen ison paprikan tilavuuden, täytteen määräsuhteiden ja kypsennyksen toimivuus täsmäversiona ei ole varmennettu. Suorat avausyritykset 2.12.2026 eivät avanneet Recipes by Kellyn tai Fit and Healthierin ohjetta. C2:n aiempi vertailuhavainto koski indeksoitua vertailuohjetta, ei tämän sovituksen todistettua saantoa. Ei omaa koekeittiönäyttöä, eikä yhdistelmästä tehdä julkaisuhyväksyntää ennen riippumatonta lähde- ja toistettavuusnäyttöä. Ei ruokavalioluokitusta ennen reseptikohtaista arviointia.
 - Turvallisuusohjeet: [Ruokavirasto – ruokamyrkytysten ehkäisy](https://www.ruokavirasto.fi/elintarvikkeet/ohjeita-kuluttajille/ruokamyrkytykset/) ja [kypsentäminen](https://www.ruokavirasto.fi/elintarvikkeet/elintarvikeala/hygieeninen-toiminta/tuotanto--ja-kasittelyhygienia/kypsentaminen/).
