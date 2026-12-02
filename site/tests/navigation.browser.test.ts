@@ -314,7 +314,7 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
     const saved = new Map<string, FixtureRecipe>();
     const receipts = new Map<string, { id: string; revision: number }>();
     const writes: FixtureWrite[] = [];
-    const control = { lostWrite: false, failList: false, failOpen: false, proposal: false, gate: null as Promise<void> | null };
+    const control = { lostWrite: false, failList: false, expireList: false, conflictWrite: false, failOpen: false, proposal: false, gate: null as Promise<void> | null };
     const responses: Record<string, unknown> = {
       "/auth/v1/otp": {},
       "/auth/v1/verify": { access_token: "synthetic-navigation-token" },
@@ -332,14 +332,19 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
         requests.push(url.pathname);
         const respond = (value: unknown, status = 200) =>
           route.fulfill({ status, headers, contentType: "application/json", body: JSON.stringify(value) });
-        const body = request.postDataJSON() as { recipe_id?: string; kind?: string };
-        const recipes = [...saved.values()].map(item => ({ id: item.id, revision: item.revision, title: item.content.title }));
-        const proposals = control.proposal ? [{ id: "synthetic-proposal", recipeId: "other-recipe", revision: 1, status: "owner_review_pending" }] : [];
+        const body = request.postDataJSON() as { recipe_id?: string; kind?: string; email?: string };
+        if (url.pathname === "/auth/v1/verify" && body.email === "other@example.test") {
+          return respond({ access_token: "synthetic-other-token" });
+        }
+        const otherAccount = request.headers().authorization === "Bearer synthetic-other-token";
+        const recipes = (otherAccount ? [] : [...saved.values()]).map(item => ({ id: item.id, revision: item.revision, title: item.content.title }));
+        const proposals = !otherAccount && control.proposal ? [{ id: "synthetic-proposal", recipeId: "other-recipe", revision: 1, status: "owner_review_pending" }] : [];
         if (url.pathname === "/rest/v1/rpc/recipe_book_read") {
           if (body.recipe_id) {
             if (control.failOpen) { control.failOpen = false; return respond({}, 503); }
-            return respond(saved.get(body.recipe_id) ?? null);
+            return respond(otherAccount ? null : saved.get(body.recipe_id) ?? null);
           }
+          if (control.expireList) { control.expireList = false; return respond({}, 401); }
           if (control.failList) { control.failList = false; return respond({}, 503); }
           return respond({ recipes, proposals, isEditor: false });
         }
@@ -352,6 +357,25 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
           if (control.gate) { const gate = control.gate; control.gate = null; await gate; }
           const existing = receipts.get(write.request_id);
           if (existing) return respond(existing);
+          assert.equal(otherAccount, false, "second account is read-only in this fixture");
+          if (control.conflictWrite) {
+            control.conflictWrite = false;
+            assert.equal(write.action, "update");
+            return respond({ code: "40001" }, 409);
+          }
+          if (write.action === "withdraw") {
+            assert.equal(write.target, "synthetic-proposal");
+            control.proposal = false;
+            const result = { id: write.target, revision: 2 };
+            receipts.set(write.request_id, result);
+            return respond(result);
+          }
+          if (write.action === "delete") {
+            assert.ok(write.target && saved.delete(write.target));
+            const result = { id: write.target, revision: (write.expected_revision ?? 0) + 1 };
+            receipts.set(write.request_id, result);
+            return respond(result);
+          }
           assert.equal(write.action, "create", "unexpected new mutation in create-recovery fixture");
           assert.ok(write.value);
           const id = "synthetic-recipe-" + (saved.size + 1);
@@ -582,6 +606,66 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
         await footer.press("Enter");
         await dialog.waitFor();
         assert.equal(await dialog.getByLabel("Sähköposti").isVisible(), true, "discarded private draft does not survive reopening");
+        const signIn = async (email = "synthetic@example.test") => {
+          await dialog.getByLabel("Sähköposti").fill(email);
+          await dialog.getByRole("button", { name: "Lähetä kertakoodi", exact: true }).click();
+          await dialog.getByLabel("Kertakoodi").fill("123456");
+          await dialog.getByRole("button", { name: "Kirjaudu", exact: true }).click();
+          await dialog.getByRole("heading", { name: "Omat reseptit", exact: true }).waitFor();
+          await dialog.getByRole("button", { name: "Päivitä lista", exact: true }).waitFor();
+        };
+        await signIn();
+        await existing.click();
+        await assertFocused(privateTitle);
+        await privateNotes.fill("Synthetic conflict draft");
+        control.conflictWrite = true;
+        await save.click();
+        await dialog.getByText("Resepti tai ehdotus on muuttunut. Avaa ajantasainen versio uudelleen.", { exact: true }).waitFor();
+        assert.equal(await privateNotes.inputValue(), "Synthetic conflict draft", "conflict preserves unsaved fields");
+        assert.equal(await retry.count(), 0, "confirmed conflict is not an uncertain write");
+
+        control.expireList = true;
+        await withdraw.click();
+        await dialog.getByText("Ehdotus peruttiin. Istunto päättyi. Tallentamatonta sisältöä ei voitu säilyttää. Tarkista reseptikirjasi uudelleen kirjautumisen jälkeen.", { exact: true }).waitFor();
+        assert.equal(await privateNotes.count(), 0, "expired session removes private fields");
+        assert.equal(await existing.count(), 0, "expired session removes private list");
+
+        await signIn();
+        await newRecipe.click();
+        await assertFocused(privateTitle);
+        await privateTitle.fill("Synthetic confirmed before expiry");
+        control.expireList = true;
+        await save.click();
+        await dialog.getByText("Tallennettu omaan reseptikirjaan. Istunto päättyi. Kirjaudu uudelleen.", { exact: true }).waitFor();
+        assert.equal(await privateTitle.count(), 0);
+        const confirmed = dialog.getByRole("button", { name: "Synthetic confirmed before expiry", exact: true });
+        await signIn();
+        await confirmed.click();
+        await assertFocused(privateTitle);
+        await privateNotes.fill("Synthetic delete draft");
+        const deleteButton = dialog.getByRole("button", { name: "Poista resepti", exact: true });
+        assert.equal(await deleteButton.isDisabled(), true);
+        await dialog.getByRole("checkbox", { name: "Vahvistan reseptin ja sen ehdotusten poistamisen", exact: true }).check();
+        await deleteButton.click();
+        await keep.click();
+        assert.equal(await privateNotes.inputValue(), "Synthetic delete draft");
+        await deleteButton.click();
+        await dialog.getByRole("button", { name: "Hylkää muutokset ja poista resepti", exact: true }).click();
+        await dialog.getByText("Resepti poistettiin.", { exact: true }).waitFor();
+        await confirmed.waitFor({ state: "detached" });
+        assert.equal(await privateTitle.inputValue(), "");
+
+        await privateTitle.fill("Synthetic logout draft");
+        await logout.click();
+        await dialog.getByRole("button", { name: "Hylkää muutokset ja kirjaudu ulos", exact: true }).click();
+        await dialog.getByLabel("Sähköposti").waitFor();
+        assert.equal(requests.filter(path => path === "/auth/v1/logout").length, 1);
+        assert.equal(await privateTitle.count(), 0);
+        await signIn("other@example.test");
+        await dialog.getByText("Sinulla ei vielä ole omia reseptejä. Aloita luomalla ensimmäinen reseptisi.", { exact: true }).waitFor();
+        assert.equal(await existing.count(), 0, "second account cannot see the previous fixture list");
+        assert.equal(await privateTitle.inputValue(), "", "second account starts with a clean form");
+        t.diagnostic("Recipe book D06/D09/D10: conflict retains fields; refresh 401 distinguishes unsaved loss from confirmed save; delete and logout confirmations; isolated synthetic second account.");
         await close.click();
         await dialog.waitFor({ state: "detached" });
         await assertFocused(footer);

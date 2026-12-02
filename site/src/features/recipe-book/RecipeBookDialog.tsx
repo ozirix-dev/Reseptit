@@ -205,12 +205,14 @@ export default function RecipeBookDialog({ config, onClose }: { config: BookConf
     setRecipe(next); setFields(nextFields); setBadInput(false); setRights(false); setDeleteConfirm(false);
   }
 
-  async function refreshAfterWrite(message: string) {
+  async function refreshAfterWrite(message: string, unsavedAfterWrite: boolean) {
     setNotice(message);
     try { await refresh(token); }
     catch (error) {
       if (error instanceof BookError && error.status === 401) {
-        resetSession(); setNotice(message + " Istunto päättyi. Kirjaudu uudelleen.");
+        resetSession(); setNotice(message + (unsavedAfterWrite
+          ? " Istunto päättyi. Tallentamatonta sisältöä ei voitu säilyttää. Tarkista reseptikirjasi uudelleen kirjautumisen jälkeen."
+          : " Istunto päättyi. Kirjaudu uudelleen."));
       } else setNotice(message + " Listan päivitys ei onnistunut. Voit päivittää listan uudelleen.");
     }
   }
@@ -235,7 +237,10 @@ export default function RecipeBookDialog({ config, onClose }: { config: BookConf
       throw error;
     }
     lastRequest.current = undefined; setUnresolved(false);
-    await refreshAfterWrite(await onSuccess(result));
+    // A confirmed save/delete resolves the edited form, but a proposal mutation
+    // does not save separate draft changes. Capture this before resetting state.
+    const unsavedAfterWrite = (action === "propose" || action === "withdraw") && dirtyNow();
+    await refreshAfterWrite(await onSuccess(result), unsavedAfterWrite);
   }
 
   function retryWrite() {
