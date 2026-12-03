@@ -2,7 +2,8 @@
 // Only synthetic local accounts. No DB reset or editor grants.
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
-const {writeRuntimeReport}=require("./recipe-book-runtime-report.cjs");
+const {recordRuntimeRecovery,writeRuntimeReport}=require("./recipe-book-runtime-report.cjs");
+const {observePreviewBuild}=require("./recipe-book-qa-preview.cjs");
 const {createFixtureAdmin}=require("./recipe-book-qa-fixtures.cjs");
 let fixtures;
 const path = require("node:path");
@@ -71,7 +72,9 @@ async function login(page,modal) {
     await context.route("**/*",route=>[base,api,mail].includes(new URL(route.request().url()).origin)
       ? route.continue():route.abort());
     const page=await context.newPage();
+    const assertPreviewBuild=await observePreviewBuild(page,base,head);
     await page.goto(base);
+    await assertPreviewBuild();
     await page.locator(".site-footer").getByRole("button",{name:"Oma reseptikirja",exact:true}).click();
     const modal=page.getByRole("dialog",{name:"Oma reseptikirja"});
     token=await login(page,modal);
@@ -81,6 +84,7 @@ async function login(page,modal) {
       const item=await rpc("write",write("create",null,null,
         {...value,title:prefix+"-"+String(i).padStart(3,"0")}));
       created.push({id:item.id,revision:item.revision});
+      recordRuntimeRecovery("recipe",item.id);
     }
     await modal.getByRole("button",{name:"Päivitä lista"}).click();
     const more=modal.getByRole("button",{name:"Näytä lisää reseptejä"});
@@ -104,6 +108,7 @@ async function login(page,modal) {
         rights_version:"recipe-proposal-v1"
       });
       proposals.push(proposed.id);
+      recordRuntimeRecovery("proposal",proposed.id);
     }
     await modal.getByRole("button",{name:"Päivitä lista"}).click();
     const proposalList=modal.getByRole("heading",{name:"Omat ehdotukset",exact:true})
@@ -129,6 +134,8 @@ async function login(page,modal) {
     assert.equal(page1.items.length,1);
     assert.equal(new Set([...page0.items,...page1.items].map(p=>p.id)).size,101);
     assert.deepEqual(new Set([...page0.items,...page1.items].map(p=>p.id)),new Set(proposals));
+    await assertPreviewBuild();
+    report.appBuild="PASS";
     report.proposals="PASS";
     report.editorial="BLOCKED_EDITOR_FIXTURE_REQUIRED";
   }catch(e){report.error=String(e.message||e);if(report.recipes!=="PASS")report.recipes="FAIL";else if(report.proposals!=="PASS")report.proposals="FAIL";}

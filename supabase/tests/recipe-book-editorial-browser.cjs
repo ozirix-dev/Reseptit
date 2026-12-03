@@ -1,7 +1,8 @@
 // Local-only, self-cleaning editorial browser fixture. Never use against production.
 const assert=require("node:assert/strict");
 const fs=require("node:fs");
-const {writeRuntimeReport}=require("./recipe-book-runtime-report.cjs");
+const {recordRuntimeRecovery,writeRuntimeReport}=require("./recipe-book-runtime-report.cjs");
+const {observePreviewBuild}=require("./recipe-book-qa-preview.cjs");
 const {createFixtureAdmin}=require("./recipe-book-qa-fixtures.cjs");
 let fixtures;
 const path=require("node:path");
@@ -53,6 +54,7 @@ function grantEditor(id){
   assert.match(id,/^[a-f0-9-]{36}$/i);
   assert.equal(db("select count(*) from recipe_book.editorial_users where user_id='"+id+"'"),"0",
     "Editor fixture already has editorial rights; refuse to modify");
+  recordRuntimeRecovery("editor-role",id);
   db("insert into recipe_book.editorial_users(user_id) values ('"+id+"')");
   granted=true;
 }
@@ -98,7 +100,9 @@ async function login(page,dialog,role){
     await context.route("**/*",route=>[base,api,mail].includes(new URL(route.request().url()).origin)
       ?route.continue():route.abort());
     const page=await context.newPage();
+    const assertPreviewBuild=await observePreviewBuild(page,base,head);
     await page.goto(base);
+    await assertPreviewBuild();
     await page.locator(".site-footer").getByRole("button",{name:"Oma reseptikirja",exact:true}).click();
     const dialog=page.getByRole("dialog",{name:"Oma reseptikirja"});
     const owner=await login(page,dialog,"owner");
@@ -110,8 +114,10 @@ async function login(page,dialog,role){
       const recipe=await rpc("write",write("create",null,null,
         {...value,title:prefix+"-"+String(i).padStart(3,"0")}),ownerToken);
       created.push(recipe);
+      recordRuntimeRecovery("recipe",recipe.id);
       const proposal=await rpc("write",write("propose",recipe.id,recipe.revision,null),ownerToken);
       proposals.push(proposal);
+      recordRuntimeRecovery("proposal",proposal.id);
       const args={proposal_id:proposal.id,submitter:owner.user.id};
       const input=await rpc("check_input",args,null,service);
       assert.equal("notes" in input.snapshot,false,"Private notes in editorial snapshot");
@@ -156,6 +162,8 @@ async function login(page,dialog,role){
       assert.equal(own.proposals.find(p=>p.id===proposals[fixtureIndex].id)?.status,decision,
         "Owner status did not update for "+decision);
     }
+    await assertPreviewBuild();
+    report.appBuild="PASS";
     report.decisions="PASS";
   }catch(error){
     report.error=String(error?.message||error);

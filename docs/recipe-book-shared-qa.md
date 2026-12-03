@@ -61,12 +61,14 @@ pwsh -NoProfile -File ./recipavo-qa-local.ps1 -RepoPath (Get-Location).Path -Exp
 `integration` ja `browser` käyttävät paikallista Supabasea, Mailpitia ja
 Brave-esikatselua. Tarkka HEAD tarkistetaan esikatselun
 `/data/recipe-book-corpus.json`-vastauksesta ennen testiä ja sen jälkeen.
+Selaimen lataamia HTML-, JavaScript- ja CSS-vastauksia verrataan tavuittain
+tarkan revision paikalliseen `site/dist`-koontiin. Pelkkä korpuksen SHA ei riitä.
 Nykyiset runtime-runnerit hoitavat synteettisten testitietojen siivouksen.
 
 Oletusajo tallentaa kuitin omaan tilapäishakemistoon. Julkaisu edellyttää
 `-Publish -PrNumber <numero>`, avoimen PR:n tarkkaa HEADia ja kaikkien
 valittujen testien PASSia. Käynnistin tarkistaa PR:n ennen testausta ja ennen
-Repo Guard -kirjoitusta. Kohteena on issue #1081. `-WhatIf` pysähtyy
+Repo Guard -kirjoitusta myös mahdollisen vahvistuskehotteen jälkeen. Kohteena on issue #1081. `-WhatIf` pysähtyy
 lukutilan esitarkastukseen. Ajo palauttaa CHECKED ja valitut testit jäävät tilaan NOT_RUN. Mahdollisen epäselvän kirjoitusvasteen jälkeen
 tarkista issue ennen uusinta-ajoa.
 
@@ -81,6 +83,13 @@ PASS edellyttää oikeaa testiä, HEADia, ajotunnistetta, tuoretta kuittia,
 onnistunutta prosessipaluuta ja vaadittuja siivoustiloja. Yhteenveto
 sisältää lapsiraportin SHA-256:n. GitHub-kuitti sisältää ainoastaan
 rajatun testiyhteenvedon.
+
+Pakotettu aikakatkaisu jättää kuitin tilaan FAIL ja siivouksen tilaan
+UNVERIFIED. Säilytä saman ajon yksityinen palautusloki, jonka nimi ja SHA-256
+näkyvät kuitissa, jos loki ehdittiin kirjoittaa. Tarkista lokin nimeämät
+synteettiset testitunnukset, roolit, tietueet ja Pagesin tilapäisresurssit ennen
+uutta ajoa. Loki ei sisällä avaimia eikä anna poistovaltuutta. Varmista
+omistajuus, tiedoston identiteetti ja prosessin käynnistystieto ennen siivousta.
 
 Pages testaa normaalin pyynnön Wranglerilla ja paikallisella Supabasella.
 Eristetyt workerd-instanssit tarkistavat sidonnat, julkaisurevision ja

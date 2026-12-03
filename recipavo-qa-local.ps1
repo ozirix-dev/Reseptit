@@ -16,8 +16,8 @@ $guard = Join-Path $env:USERPROFILE '.codex/repo-guard/repo_guard.py'
 $tasks = [ordered]@{
     'pages-safety' = @{ file = 'supabase/tests/recipe-book-fail-closed.test.cjs'; dependency = 'site/node_modules/esbuild' }
     'pages' = @{ file = 'recipavo-qa-pages-runtime.ps1'; runtime = 'pages-supabase-runtime'; prefix = 'pages-runtime'; passes = @('runtime','auth','isolation','noStore','requestFailClosed','failClosed','cleanup','authCleanup','proposalCleanup','workerCleanup','faultWorkerCleanup','portCleanup','varsCleanup') }
-    'integration' = @{ file = 'recipavo-qa-editorial.ps1'; runtime = 'recipe-book-editorial-browser'; prefix = 'editorial'; brave = $true; passes = @('editorial','decisions','cleanup','authCleanup','editorGrantCleanup') }
-    'browser' = @{ file = 'recipavo-qa-pagination.ps1'; runtime = 'recipe-book-browser-pagination'; prefix = 'pagination'; brave = $true; passes = @('recipes','proposals','cleanup','authCleanup') }
+    'integration' = @{ file = 'recipavo-qa-editorial.ps1'; runtime = 'recipe-book-editorial-browser'; prefix = 'editorial'; brave = $true; passes = @('editorial','decisions','appBuild','cleanup','authCleanup','editorGrantCleanup') }
+    'browser' = @{ file = 'recipavo-qa-pagination.ps1'; runtime = 'recipe-book-browser-pagination'; prefix = 'pagination'; brave = $true; passes = @('recipes','proposals','appBuild','cleanup','authCleanup') }
     'nutrition' = @{ file = 'site/package.json'; dependency = 'site/node_modules/tsx'; npm = 'test:nutrition' }
     'glycemic' = @{ file = 'site/package.json'; dependency = 'site/node_modules/tsx'; npm = 'test:glycemic' }
 }
@@ -46,7 +46,7 @@ $receipt = [ordered]@{
     publication = if ($Publish) { 'BLOCKED' } else { 'NOT_REQUESTED' }
 }
 foreach ($name in $selected) {
-    $receipt.checks += [ordered]@{task = $name; status = 'NOT_RUN'; sourceSha256 = $null; durationMs = $null; command = $null; exitCode = $null; reportFile = $null; reportSha256 = $null}
+    $receipt.checks += [ordered]@{task = $name; status = 'NOT_RUN'; sourceSha256 = $null; durationMs = $null; command = $null; exitCode = $null; reportFile = $null; reportSha256 = $null; recovery = $null}
 }
 
 
@@ -66,23 +66,39 @@ function Assert-RuntimeReport($check, $step, [DateTimeOffset]$started) {
         $item = Get-Item -LiteralPath $file -Force
         if (($item.Attributes -band [IO.FileAttributes]::ReparsePoint) -or $item.Length -gt 1MB) { throw 'Invalid file' }
         $bytes = [IO.File]::ReadAllBytes($file)
-        $child = [Text.Encoding]::UTF8.GetString($bytes) | ConvertFrom-Json
+        $child = [Text.Encoding]::UTF8.GetString($bytes) | ConvertFrom-Json -AsHashtable -NoEnumerate
+        if ($child -isnot [System.Collections.IDictionary]) { throw 'Expected report object' }
+        foreach ($dateField in 'startedAt','finishedAt') {
+            $value = $child[$dateField]
+            if ($value -isnot [string] -and $value -isnot [DateTime] -and $value -isnot [DateTimeOffset]) {
+                throw 'Expected scalar report timestamp'
+            }
+        }
         $first = [DateTimeOffset]$child.startedAt
         $last = [DateTimeOffset]$child.finishedAt
     } catch { throw 'RUNTIME_REPORT_INVALID' }
-    if ($child.test -cne $step.runtime -or $child.head -cne $receipt.expectedHead -or $child.runId -cne $receipt.runId) {
-        throw 'RUNTIME_REPORT_IDENTITY_MISMATCH'
+    $identity = @{test=$step.runtime; head=$receipt.expectedHead; runId=$receipt.runId}
+    foreach ($field in $identity.Keys) {
+        if ($child[$field] -isnot [string] -or $child[$field] -cne $identity[$field]) {
+            throw 'RUNTIME_REPORT_IDENTITY_MISMATCH'
+        }
     }
     if ($first -lt $started.AddMilliseconds(-1) -or $last -lt $first -or $last -gt [DateTimeOffset]::UtcNow) {
         throw 'RUNTIME_REPORT_STALE'
     }
     $check.reportSha256 = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($bytes)).ToLowerInvariant()
     foreach ($field in $step.passes) {
-        if ($child.$field -cne 'PASS') { throw 'RUNTIME_REPORT_CHECK_FAILED' }
+        if ($child[$field] -isnot [string] -or $child[$field] -cne 'PASS') {
+            throw 'RUNTIME_REPORT_CHECK_FAILED'
+        }
     }
     if ($check.task -eq 'pages') {
+        $cases = $child.failClosedCases
+        if ($cases -isnot [System.Collections.IDictionary]) { throw 'RUNTIME_REPORT_CHECK_FAILED' }
         foreach ($field in 'requestValidation','bindings','releaseRevision','corpus','supabaseOutage') {
-            if ($child.failClosedCases.$field -cne 'PASS') { throw 'RUNTIME_REPORT_CHECK_FAILED' }
+            if ($cases[$field] -isnot [string] -or $cases[$field] -cne 'PASS') {
+                throw 'RUNTIME_REPORT_CHECK_FAILED'
+            }
         }
     }
 }
@@ -273,7 +289,22 @@ try {
                 $env:RECIPAVO_QA_RUN_ID = $receipt.runId
                 $env:RECIPAVO_QA_CHILD_REPORT = Join-Path $directory $check.reportFile
                 try { $runtimeExit = Invoke-RuntimeChild $source $receipt.expectedHead }
-                catch { $check.status = 'FAIL'; $receipt.overall = 'FAIL'; throw }
+                catch {
+                    $check.status = 'FAIL'
+                    $receipt.overall = 'FAIL'
+                    if ($_.Exception.Message -ceq 'RUNTIME_PROCESS_TIMEOUT_CLEANUP_UNVERIFIED') {
+                        $recovery = [ordered]@{status='UNVERIFIED'; file=$null; sha256=$null}
+                        $check.recovery = $recovery
+                        $file = Get-Item -LiteralPath ($env:RECIPAVO_QA_CHILD_REPORT + '.recovery.jsonl') -Force -ErrorAction SilentlyContinue
+                        if ($file -and -not $file.PSIsContainer -and
+                            -not ($file.Attributes -band [IO.FileAttributes]::ReparsePoint) -and $file.Length -le 1MB) {
+                            $recovery.file = $file.Name
+                            try { $recovery.sha256 = (Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash.ToLowerInvariant() }
+                            catch { $recovery.file = $null }
+                        }
+                    }
+                    throw
+                }
             } elseif ($step.npm) {
                 if ($check.task -eq 'glycemic') {
                     foreach ($command in @(
@@ -329,9 +360,9 @@ try {
             '--issue-url', "https://github.com/$project/issues/1081", '--body-file', $body)
         & python @guardArgs *> $null
         if ($LASTEXITCODE -ne 0) { throw 'REPO_GUARD_PUBLICATION_PREFLIGHT_FAILED' }
-        Assert-Checkout
-        Assert-Pr
         if ($PSCmdlet.ShouldProcess("#1081, QA result for PR #$PrNumber", 'Publish through Repo Guard')) {
+            Assert-Checkout
+            Assert-Pr
             $receipt.publication = 'UNCONFIRMED'
             $publicationResult = & python @guardArgs --apply 2>$null
             if ($LASTEXITCODE -ne 0) { throw 'REPO_GUARD_PUBLICATION_UNCONFIRMED' }

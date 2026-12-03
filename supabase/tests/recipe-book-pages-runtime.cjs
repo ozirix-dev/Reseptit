@@ -2,7 +2,7 @@
 // Requires prebuilt site/dist and local-only Supabase test credentials.
 const assert=require("node:assert/strict");
 const fs=require("node:fs");
-const {writeRuntimeReport}=require("./recipe-book-runtime-report.cjs");
+const {recordRuntimeRecovery,writeRuntimeReport}=require("./recipe-book-runtime-report.cjs");
 const path=require("node:path");
 const {spawn,execFileSync}=require("node:child_process");
 const {randomUUID}=require("node:crypto");
@@ -64,20 +64,24 @@ async function verifyPortReleased(){
 }
 async function createSession(email){
   fixtureEmails.add(email);
+  recordRuntimeRecovery("auth-request",email);
   // The admin API is local-only; track the generated user even if OTP verification fails.
   const admin=await request(api+"/auth/v1/admin/generate_link",{type:"magiclink",email},
     {apikey:service,Authorization:"Bearer "+jwt});
   assert.equal(admin.status,200,"Local admin fixture generation");
   const link=await admin.json();
   const id=link.id??link.user?.id;
-  if(id)createdUsers.push(id);
+  if(id){createdUsers.push(id);recordRuntimeRecovery("auth-user",id);}
   const verify=await request(api+"/auth/v1/verify",
     {email,token:link.email_otp??link.properties?.email_otp,type:"email"},
     {apikey:publishable});
   assert.equal(verify.status,200,"Local OTP verification");
   const session=await verify.json();
   assert.ok(session.access_token&&session.user?.id);
-  if(!createdUsers.includes(session.user.id))createdUsers.push(session.user.id);
+  if(!createdUsers.includes(session.user.id)){
+    createdUsers.push(session.user.id);
+    recordRuntimeRecovery("auth-user",session.user.id);
+  }
   return {token:session.access_token,id:session.user.id};
 }
 async function assertSafeFailure(response,label,expected){
@@ -220,15 +224,18 @@ async function runFailClosedCases(values){
     };
     // Exclusive create: never overwrite an existing local credentials file.
     // Keep identity so a file replaced during the test cannot be deleted by cleanup.
+    recordRuntimeRecovery("vars-request","site/.dev.vars");
     const fd=fs.openSync(vars,"wx",0o600);
     try {
       createdVars={dev:fs.fstatSync(fd).dev,ino:fs.fstatSync(fd).ino};
+      recordRuntimeRecovery("vars-file","site/.dev.vars:"+createdVars.dev+":"+createdVars.ino);
       fs.writeFileSync(fd,Object.entries(values).map(([k,v])=>k+"="+v).join("\n")+"\n");
     }finally{fs.closeSync(fd);}
     const npx="npx";
     worker=spawn(npx,["--no-install","wrangler","pages","dev","dist",
       "--port","4174","--ip","127.0.0.1"],
       {cwd:site,stdio:["ignore","pipe","pipe"],shell:process.platform==="win32",windowsHide:true,env:{...process.env,NO_COLOR:"1"}});
+    if(worker.pid)recordRuntimeRecovery("wrangler",worker.pid+":4174");
     for(const stream of [worker.stdout,worker.stderr])stream?.on("data",chunk=>{
       workerLog=(workerLog+chunk.toString()).slice(-8000);
     });
@@ -244,6 +251,7 @@ async function runFailClosedCases(values){
     const content={title:"qa-runtime-"+randomUUID(),ingredients:[{item:"porkkana",amount:null,unit:""}],
       instructions:["Kypsennä."],servings:null,sourceUrl:null,notes:"PRIVATE-RUNTIME-ONLY"};
     recipe=await rpc("write",write("create",null,null,content));
+    recordRuntimeRecovery("recipe",recipe.id);
     proposal=await rpc("write",write("propose",recipe.id,recipe.revision,null));
     const missing=await check(proposal.id,null);
     assert.equal(missing.status,401);
@@ -263,9 +271,12 @@ async function runFailClosedCases(values){
     report.failClosedCases.requestValidation="PASS";
     const otherContent={...content,title:"qa-foreign-"+randomUUID()};
     otherRecipe=await rpc("write",write("create",null,null,otherContent),publishable,otherToken);
+    recordRuntimeRecovery("recipe",otherRecipe.id);
     otherProposal=await rpc("write",write("propose",otherRecipe.id,otherRecipe.revision,null),publishable,otherToken);
     await assertPrivateDenied(await check(otherProposal.id,token),"A reads B");
     await assertPrivateDenied(await check(proposal.id,otherToken),"B reads A");
+    recordRuntimeRecovery("proposal",proposal.id);
+    recordRuntimeRecovery("proposal",otherProposal.id);
     report.isolation="PASS";
     const valid=await check(proposal.id,token);
     assert.equal(valid.status,200,"Real Pages classification should succeed");

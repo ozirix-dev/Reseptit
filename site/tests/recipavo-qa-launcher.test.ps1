@@ -9,7 +9,7 @@ $global:qa_fixtureMode = 'valid'
 $global:qa_wrongOrigin = $false
 $global:qa_mockApplyStatus = $null
 $global:qa_missing = $false
-$global:qa_changeDuring = $false
+$global:qa_changeDuring = 0
 $global:qa_lookupCount = 0
 $global:qa_guardCalls = [Collections.Generic.List[string]]::new()
 $global:qa_expectedPr = 41
@@ -25,7 +25,7 @@ function git {
 function gh {
     if ($args.Count -ne 4 -or $args[0] -ne 'api' -or $args[2] -ne '--hostname' -or $args[3] -ne 'github.com' -or $args[1] -notmatch '^repos/ozirix-dev/Reseptit/pulls/([0-9]+)$') { throw 'Unexpected mocked gh call' }
     $global:qa_lookupCount++
-    $prHead = if ($global:qa_changeDuring -and $global:qa_lookupCount -ge 2) { '8' * 40 } else { $global:qa_testHead }
+    $prHead = if ($global:qa_changeDuring -and $global:qa_lookupCount -ge $global:qa_changeDuring) { '8' * 40 } else { $global:qa_testHead }
     @{
         number = $global:qa_expectedPr; state = 'open'
         head = @{sha = $prHead; ref = 'test/qa-synthetic'; repo = @{full_name = 'ozirix-dev/Reseptit'}}
@@ -132,13 +132,18 @@ function Invoke-SyntheticChild {
     if ($global:qa_previewCalls -ne 1) { throw 'Preview was not checked before runtime dispatch' }
     $global:qa_runtimeCalls++
     $global:LASTEXITCODE = 0
-    if ($global:qa_fixtureMode -in @('missing','timeout')) { return }
+    if ($global:qa_fixtureMode -eq 'timeout') {
+        $record = '{"kind":"auth-request","identity":"qa-fixture@example.test"}'
+        [IO.File]::WriteAllText(($env:RECIPAVO_QA_CHILD_REPORT + '.recovery.jsonl'), $record)
+        return
+    }
+    if ($global:qa_fixtureMode -eq 'missing') { return }
     $test = if ($global:qa_runtimeFile -eq 'recipavo-qa-pagination.ps1') { 'recipe-book-browser-pagination' } else { 'recipe-book-editorial-browser' }
     $now = [DateTimeOffset]::UtcNow
     $report = [ordered]@{
         test=$test; head=$global:qa_testHead; runId=$env:RECIPAVO_QA_RUN_ID
         startedAt=$now.ToString('o'); finishedAt=$now.ToString('o')
-        recipes='PASS'; proposals='PASS'; cleanup='PASS'
+        recipes='PASS'; proposals='PASS'; appBuild='PASS'; cleanup='PASS'
         editorial='PASS'; decisions='PASS'; editorGrantCleanup='PASS'; authCleanup='PASS'
         ignoredSecret='SYNTHETIC_SECRET_SHOULD_STAY_PRIVATE'
     }
@@ -154,6 +159,15 @@ function Invoke-SyntheticChild {
         'wrong-id' { $report.runId = '9'*32 }
         'wrong-head' { $report.head = '8'*40 }
         'wrong-test' { $report.test = 'foreign-child' }
+        'root-array' {
+            [IO.File]::WriteAllText($env:RECIPAVO_QA_CHILD_REPORT, (ConvertTo-Json -InputObject @($report) -Compress))
+            return
+        }
+        'array-id' { $report.runId = @($report.runId) }
+        'empty-head' { $report.head = @() }
+        'empty-cleanup' { $report.cleanup = @() }
+        'array-cleanup' { $report.cleanup = @('PASS') }
+        'wrong-app-build' { $report.appBuild = 'FAIL' }
         'cleanup-fail' { $report.cleanup = 'FAIL' }
         'auth-cleanup-fail' { $report.authCleanup = 'FAIL' }
     }
@@ -179,6 +193,16 @@ function Check-Case {
         $raw.Contains('SYNTHETIC_SECRET_SHOULD_STAY_PRIVATE')) {
         throw "$Name mismatch, exit $exitCodeSeen, guard $global:qa_guardCalls, receipt $raw"
     }
+    if ($Name -eq 'runtime-timeout') {
+        $recovery = $receipt.checks[0].recovery
+        if ($recovery.status -ne 'UNVERIFIED' -or $recovery.file -cne "pagination-$($receipt.runId).json.recovery.jsonl") {
+            throw 'Timeout receipt does not identify its private recovery ledger'
+        }
+        $file = Join-Path (Split-Path -Parent $line[2]) $recovery.file
+        if ($recovery.sha256 -cne (Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash.ToLowerInvariant()) {
+            throw 'Timeout recovery ledger digest mismatch'
+        }
+    }
     "$Name PASS"
 }
 Check-Case default PASS NOT_REQUESTED $null 0 '' @{}
@@ -193,9 +217,11 @@ $global:qa_fail = $false
 $global:qa_missing = $true
 Check-Case blocked-dependency BLOCKED BLOCKED LOCAL_DEPENDENCY_MISSING 1 'check' @{Publish=$true; PrNumber=41; Confirm=$false}
 $global:qa_missing = $false
-$global:qa_changeDuring = $true
+$global:qa_changeDuring = 2
 Check-Case changed-pr BLOCKED BLOCKED PR_IDENTITY_MISMATCH 1 'check' @{Publish=$true; PrNumber=41; Confirm=$false}
-$global:qa_changeDuring = $false
+$global:qa_changeDuring = 3
+Check-Case changed-pr-after-preflight BLOCKED BLOCKED PR_IDENTITY_MISMATCH 1 'check,issue-comment' @{Publish=$true; PrNumber=41; Confirm=$false}
+$global:qa_changeDuring = 0
 Check-Case post-failure-run PASS NOT_REQUESTED $null 0 '' @{}
 
 $global:qa_mockApplyStatus = 'created'
@@ -248,6 +274,12 @@ foreach ($fixture in @(
     @{mode='wrong-id'; reason='RUNTIME_REPORT_IDENTITY_MISMATCH'},
     @{mode='wrong-head'; reason='RUNTIME_REPORT_IDENTITY_MISMATCH'},
     @{mode='wrong-test'; reason='RUNTIME_REPORT_IDENTITY_MISMATCH'},
+    @{mode='root-array'; reason='RUNTIME_REPORT_INVALID'},
+    @{mode='array-id'; reason='RUNTIME_REPORT_IDENTITY_MISMATCH'},
+    @{mode='empty-head'; reason='RUNTIME_REPORT_IDENTITY_MISMATCH'},
+    @{mode='empty-cleanup'; reason='RUNTIME_REPORT_CHECK_FAILED'},
+    @{mode='array-cleanup'; reason='RUNTIME_REPORT_CHECK_FAILED'},
+    @{mode='wrong-app-build'; reason='RUNTIME_REPORT_CHECK_FAILED'},
     @{mode='cleanup-fail'; reason='RUNTIME_REPORT_CHECK_FAILED'},
     @{mode='auth-cleanup-fail'; reason='RUNTIME_REPORT_CHECK_FAILED'},
     @{mode='timeout'; reason='RUNTIME_PROCESS_TIMEOUT_CLEANUP_UNVERIFIED'}

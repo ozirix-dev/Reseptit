@@ -1,6 +1,7 @@
 "use strict";
 
 const assert = require("node:assert/strict");
+const { recordRuntimeRecovery } = require("./recipe-book-runtime-report.cjs");
 const uuid = /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
 
 function createFixtureAdmin() {
@@ -25,6 +26,7 @@ function createFixtureAdmin() {
     async create(email) {
       assert.match(email, /^[a-z0-9-]+@example\.test$/);
       assert.ok(!fixtures.has(email), "Duplicate fixture email in this run");
+      recordRuntimeRecovery("auth-request", email);
       let response, user;
       try {
         response = await request(api, "POST", { email, email_confirm: true });
@@ -42,6 +44,7 @@ function createFixtureAdmin() {
         throw Error("Synthetic Auth fixture could not be verified");
       }
       fixtures.set(email, user.id);
+      recordRuntimeRecovery("auth-user", user.id);
       return user.id;
     },
 
