@@ -3,28 +3,8 @@ name: Recipe site
 on:
   push:
     branches: [main]
-    paths:
-      - "reseptit/**"
-      - "kaannokset/**"
-      - "tuonti/karnivore/paaruoat/*.md"
-      - "kuvat/**"
-      - "assets/images.manifest.json"
-      - "assets/images.tracked-overlays.json"
-      - "site/**"
-      - "docs/nutrition/**"
-      - "docs/research/**"
-      - "docs/reviews/new-recipes/karnivore-*.json"
-      - "meta/kaannokset/**"
-      - "meta/recipe-successors.json"
-      - ".github/dependabot.yml"
-      - ".github/workflows/pages.yml"
-      - ".github/workflows/chat-owner-metadata.yml"
-      - ".github/workflows/chat5-derived-evidence-review.yml"
-      - ".github/workflows/feedback-pages-readiness.yml"
-      - ".github/workflows/recipavo-preview-guard.yml"
-      - ".github/workflows/recipavo-production-health.yml"
-      - ".github/workflows/recipavo-production-manual.yml"
-      - ".github/workflows/recipavo-release-guard.yml"
+    # The release gate requires CI for the exact main SHA, including docs-only merges.
+    # The risk selector below keeps these runs lightweight.
   pull_request:
   workflow_dispatch:
     inputs:
