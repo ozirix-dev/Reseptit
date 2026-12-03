@@ -10,6 +10,11 @@ interface OriginalEstimate {
   omittedAvailableCarbohydratePerServingG?: number;
 }
 
+/** The raw audit subtotal is not public GK when the result is held. */
+export function publicUnroundedGlycemicLoad(result: Pick<OriginalEstimate, "status" | "unroundedGlycemicLoadPerServing">): number | null | undefined {
+  return result.status === "CALCULATED" ? result.unroundedGlycemicLoadPerServing : null;
+}
+
 /** Listing categories use the original recipe at its listed serving size. */
 export function originalGlycemicLoadCategory(result?: OriginalEstimate, evidence?: PortionEvidence): GlycemicLoadFilterCategory | null {
   if (result?.status !== "CALCULATED" || result.confidence === null) {

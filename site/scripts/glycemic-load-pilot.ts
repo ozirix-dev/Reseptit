@@ -7,7 +7,7 @@ import { loadReviewedPortions, projectPortionEvidence } from "./gk-portion-proje
 import type { OriginalGkCoverage, PortionEvidence } from "../src/features/recipes/gk-portion";
 import { withholdF25Nutrition } from "../src/features/recipes/f25-nutrition-withhold";
 import {publicGiSourceNote} from "./gk-source-copy";
-import {originalGlycemicLoadCategory} from './glycemic-load-filter';
+import {originalGlycemicLoadCategory, publicUnroundedGlycemicLoad} from './glycemic-load-filter';
 import { loadAuthorizedGk100Variants } from './gk100-approval-release';
 import {buildTwoAlmondPieVariants} from './gk-two-almond-pies';
 import {buildTehoajoVariants} from './gk-tehoajo-era1';
@@ -503,7 +503,7 @@ const legacyPublicResults = results.flatMap((result) => {
     ...(ingredientEvidence.length ? { ingredientEvidence } : {}),
     ...(originalGkCoverage && { originalGkCoverage }),
     status: result.status,
-    unroundedGlycemicLoadPerServing: result.unroundedGlycemicLoadPerServing,
+    unroundedGlycemicLoadPerServing: publicUnroundedGlycemicLoad(result),
     incompleteReasons,
     glycemicLoadPerServing: result.glycemicLoadPerServing,
     glycemicLoadRangePerServing: result.glycemicLoadRangePerServing,
