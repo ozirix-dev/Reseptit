@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "lasimestarin-silli",
   "source_path": "reseptit/alkuruoat/lasimestarin-silli.md",
-  "source_sha256": "0505b0cd350a8137262b6cf1fe4fdc5514e3b7c96909ea4d97ddef2c4a339521",
+  "source_sha256": "6b6c05cd0b7ea44369544ba82d11db704d2fba75f7b24aa77f6d19f1f3bb7c10",
   "decision": "approved",
   "reviewed_by": "ChatGPT Chat 4 – lähteistetty kirjallinen toimituksellinen katselmointi",
   "reviewed_at": "2026-11-21",
@@ -51,5 +51,13 @@
     "image_review": "SHA-256-varmennettu 720 × 720 tekoälyhavainnekuva; ei valmistetun annoksen valokuva.",
     "physical_cook_test": false,
     "translation_status": "EN/SV/TH remain draft; no publication claim for those languages."
+  },
+  "source_revision_reconciliation": {
+    "previous_reviewed_source_sha256": "0505b0cd350a8137262b6cf1fe4fdc5514e3b7c96909ea4d97ddef2c4a339521",
+    "current_reviewed_source_sha256": "6b6c05cd0b7ea44369544ba82d11db704d2fba75f7b24aa77f6d19f1f3bb7c10",
+    "delta": "Pakkausehto ennen avaamista, noin 48 tunnin jääkaappimaustumisen ja tarjoilun kattava avaamisen jälkeinen käyttöaika, viimeinen käyttöpäivä sekä kala- ja pakkausallergeenit. Pakkausnäyttö, ravinto/GK ja julkaisu jäävät HOLDiin.",
+    "independent_delta_review": "Misc RH261-MISC-LASIMESTARIN-SILLI-PAKKAUSEHTO, FI ja EN/SV/TH PASS",
+    "reference": "https://github.com/ozirix-dev/ReportHub/blob/ecc55124b4e560126a56e4313d5cd6ba89ecb876/reports/active/2026-11-29-recipavo-tuotannon-reseptimaara.md#L497",
+    "owner_decision_reference": "https://chatgpt.com/g/g-p-6ad73c78d0248191b460c5be315478a6-reseptit/c/6b0c2ff9-0bbc-83ed-83b0-ed183ac256c3#244162fb-ca7f-4b0d-9ffa-f3a5012fd704"
   }
 }
