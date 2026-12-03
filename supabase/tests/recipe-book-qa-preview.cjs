@@ -53,4 +53,11 @@ async function observePreviewBuild(page, base, expectedHead, dist = path.resolve
   };
 }
 
-module.exports = { observePreviewBuild };
+async function observeUncachedPreviewBuild(page, base, expectedHead, dist) {
+  // Native zoom navigates twice. Route the preview so each navigation exposes
+  // response bytes for the manifest check, even when the server sends ETags.
+  await page.route(url => url.origin === base, route => route.fallback());
+  return observePreviewBuild(page, base, expectedHead, dist);
+}
+
+module.exports = { observePreviewBuild, observeUncachedPreviewBuild };

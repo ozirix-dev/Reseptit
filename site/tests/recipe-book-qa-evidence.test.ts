@@ -10,7 +10,7 @@ import { parse } from "yaml";
 import { assertLocalQaBuildCheckout, writeLocalQaBuildEvidence } from "../scripts/write-local-qa-build-evidence.mjs";
 
 const require = createRequire(import.meta.url);
-const { observePreviewBuild } = require("../../supabase/tests/recipe-book-qa-preview.cjs");
+const { observePreviewBuild, observeUncachedPreviewBuild } = require("../../supabase/tests/recipe-book-qa-preview.cjs");
 const { createRecordedRuntimeProposal, recordRuntimeRecovery } = require("../../supabase/tests/recipe-book-runtime-report.cjs");
 const origin = "http://127.0.0.1:4173";
 const head = "1".repeat(40);
@@ -131,8 +131,16 @@ test("browser build evidence binds the document, entry script and later loaded a
   await writeFile(join(dist, "assets", "style.css"), "body{}");
   await writeLocalQaBuildEvidence(dist, head);
 
-  const page = new EventEmitter();
-  const verify = await observePreviewBuild(page, origin, head, dist);
+  let matchedPreview = false;
+  const page = Object.assign(new EventEmitter(), {
+    async route(matches: (url: URL) => boolean, handle: (route: { fallback(): Promise<void> }) => Promise<void>) {
+      assert.equal(matches(new URL(origin + "/assets/index.js")), true);
+      assert.equal(matches(new URL("http://127.0.0.1:4174/assets/index.js")), false);
+      await handle({ async fallback() { matchedPreview = true; } });
+    },
+  });
+  const verify = await observeUncachedPreviewBuild(page, origin, head, dist);
+  assert.equal(matchedPreview, true);
   serve(page, "/", "document", html);
   serve(page, "/assets/index.js", "script", js);
   serve(page, "/assets/style.css", "stylesheet", "body{}");
