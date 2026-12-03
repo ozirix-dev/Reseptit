@@ -526,6 +526,15 @@ test("riskier browser changes add only their relevant deep suites", () => {
   assert.ok(search.unitTests.includes("tests/recipe-search.test.ts"));
 });
 
+test("recipe book source-only UI changes run the dialog regression suite", () => {
+  for (const file of ["site/src/features/recipe-book/RecipeBookDialog.tsx", "site/src/features/recipe-book/recipe-book.css"]) {
+    const plan = classifyPaths([file]);
+    assert.deepEqual(plan.browserSuites, ["smoke", "ui"], file);
+    assert.equal(plan.runBuild, true, file);
+    assert.equal(plan.runStatic, true, file);
+  }
+});
+
 test("test-file changes select relevant suite without running all browsers", () => {
   assert.deepEqual(classifyPaths(["site/tests/ci-essential.browser.test.ts"]).browserSuites, ["smoke"]);
   assert.deepEqual(classifyPaths(["site/tests/browser-smoke.test.ts"]).browserSuites, ["ui"]);
