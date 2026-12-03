@@ -5,9 +5,11 @@ import json
 import re
 import subprocess
 from datetime import datetime, timezone
+from pathlib import Path
 
 REPO = "ozirix-dev/Reseptit"
 API = f"repos/{REPO}"
+WATCHED_WORKFLOWS = {"Recipe site", "Chat owner metadata"}
 OWNER = re.compile(
     r"(?m)^\s*(?:\*\*)?Työn omistaja:(?:\*\*)?\s*"
     r"(Chat[- ]?[1-5]|Codex[- ]?[0-5]|Kokki-Codex|Reseptit Preflight)\s*(?:\*\*)?\s*$"
@@ -39,16 +41,19 @@ def signature(pulls):
     return {p["number"]: (p["head"]["sha"], p["updated_at"], p["draft"]) for p in pulls}
 
 
-def tested_revision(pr, main, lookup):
+def merge_revision(pr, main, lookup):
+    """Identify a merge revision, not the revision actually checked out by CI."""
     candidate = pr.get("merge_commit_sha")
     if pr.get("merged_at") and candidate:
         return "merge_commit", candidate
     if pr["state"] != "open" or pr.get("mergeable") is not True or not candidate:
         return "unknown", None
-    parents = [entry["sha"] for entry in lookup(candidate)["parents"]]
+    parents = [entry.get("sha") for entry in (lookup(candidate).get("parents") or [])]
+    if len(parents) != 2 or not all(parents):
+        return "unknown", None
     if parents != [main, pr["head"]["sha"]]:
         return "different_parents", None
-    return "current_test_merge", candidate
+    return "current_merge_candidate", candidate
 
 
 def elapsed_seconds(start, end):
@@ -57,13 +62,20 @@ def elapsed_seconds(start, end):
 
 def checks(ref):
     pages = github(
-        "--paginate", "--slurp", f"{API}/commits/{ref}/check-runs?filter=latest&per_page=100"
+        "--paginate", "--slurp", f"{API}/commits/{ref}/check-runs?filter=all&per_page=100"
     )
     return [
-        {"name": check["name"], "status": check["status"], "conclusion": check["conclusion"]}
+        {
+            **{key: check.get(key) for key in (
+                "id", "name", "head_sha", "status", "conclusion", "html_url",
+                "details_url", "started_at", "completed_at",
+            )},
+            "check_suite_id": (check.get("check_suite") or {}).get("id"),
+            "app": {key: (check.get("app") or {}).get(key) for key in ("id", "slug", "name")},
+        }
         for page in pages
         for check in page["check_runs"]
-        if check["head_sha"] == ref
+        if check.get("head_sha") == ref
     ]
 
 
@@ -75,7 +87,7 @@ def pr_row(pr, live_main):
     if signature([pr]) != signature([detail]):
         raise RuntimeError(f"PR #{number} changed during collection")
     head = detail["head"]["sha"]
-    tested_state, tested = tested_revision(
+    merge_state, merge_sha = merge_revision(
         detail, live_main, lambda sha: github(f"{API}/git/commits/{sha}")
     )
     owner = OWNER.search(detail.get("body") or "")
@@ -87,8 +99,12 @@ def pr_row(pr, live_main):
         "state": "MERGED" if detail["merged_at"] else "DRAFT" if detail["draft"] and detail["state"] == "open" else detail["state"].upper(),
         "head": head,
         "recorded_base": detail["base"]["sha"],
-        "test_merge_state": tested_state,
-        "tested_sha": tested,
+        "merge_revision_state": merge_state,
+        "merge_revision_sha": merge_sha,
+        "tested_combination": {
+            "state": "unknown",
+            "reason": "CI checkout evidence is not collected; check-run associations do not prove the tested BASE.",
+        },
         "hold_labels": [item["name"] for item in detail["labels"] if re.search(r"\bhold\b", item["name"], re.I)],
         "changed_files": detail["changed_files"],
         "path_sample": [item["filename"] for item in files],
@@ -96,12 +112,75 @@ def pr_row(pr, live_main):
         "merged_at": detail["merged_at"],
         "opened_to_merged_seconds": elapsed_seconds(detail["created_at"], detail["merged_at"]),
         "head_checks": checks(head),
-        "tested_checks": checks(tested) if tested and tested != head else [],
+        "merge_revision_checks": checks(merge_sha) if merge_sha and merge_sha != head else [],
         "github_reviews_on_head": [row["state"] for row in reviews if row["commit_id"] == head],
     }
 
 
-def snapshot(tracked):
+def targets_main(pr):
+    base = pr.get("base") or {}
+    repo = base.get("repo") or {}
+    return base.get("ref") == "main" and (
+        repo.get("full_name") == REPO or repo.get("url") == f"https://api.github.com/{API}"
+    )
+
+
+def event_context(name, event):
+    """Select PRs from the actual event without inferring a run's checkout."""
+    if (event.get("repository") or {}).get("full_name") != REPO:
+        raise ValueError("Event repository does not match the snapshot repository")
+    source = {"event": name, "action": event.get("action")}
+    if name == "workflow_dispatch":
+        return [], source
+    if name in {"pull_request", "pull_request_review"}:
+        pr = event.get("pull_request") or {}
+        if not targets_main(pr):
+            raise ValueError("Event PR does not target the snapshot repository's main")
+        return [pr["number"]], source
+    if name != "workflow_run":
+        raise ValueError("Unsupported snapshot event")
+
+    run = event.get("workflow_run") or {}
+    if run.get("name") not in WATCHED_WORKFLOWS or run.get("status") != "completed":
+        raise ValueError("Only completed, named CI workflows may refresh the snapshot")
+    source["workflow_run"] = {key: run.get(key) for key in (
+        "id", "name", "path", "html_url", "run_attempt", "event", "head_sha",
+        "head_branch", "status", "conclusion", "created_at", "run_started_at", "updated_at",
+    )}
+    source["workflow_run"]["head_repository"] = (run.get("head_repository") or {}).get("full_name")
+    source["pr_selection"] = "unresolved"
+    source["selected_prs"] = []
+    sha = run.get("head_sha") or ""
+    if not re.fullmatch(r"[0-9a-f]{40}", sha):
+        source["reason"] = "Run HEAD is missing or invalid; no PR association inferred"
+        return [], source
+
+    refs = run.get("pull_requests") or []
+    if run.get("event") == "pull_request" and refs:
+        selected = sorted({pr["number"] for pr in refs
+                           if targets_main(pr) and (pr.get("head") or {}).get("sha") == sha})
+        source["pr_selection"] = "workflow_run.pull_requests" if selected else "unresolved"
+    elif run.get("event") == "pull_request" or (
+        run.get("event") == "push" and run.get("head_branch") == "main"
+        and (run.get("head_repository") or {}).get("full_name") == REPO
+    ):
+        # A main push normally has no pull_requests. Association with a commit
+        # alone is insufficient: only its exact merged result may be selected.
+        associated = listed(f"{API}/commits/{sha}/pulls?per_page=100")
+        selected = sorted({pr["number"] for pr in associated if targets_main(pr) and (
+            (run["event"] == "pull_request" and (pr.get("head") or {}).get("sha") == sha)
+            or (run["event"] == "push" and pr.get("merged_at") and pr.get("merge_commit_sha") == sha)
+        )})
+        source["pr_selection"] = "exact_commit_to_pr" if selected else "unresolved"
+    else:
+        selected = []
+    source["selected_prs"] = selected
+    if not selected:
+        source["reason"] = "No exact main-targeting PR association; the open queue is still observed"
+    return selected, source
+
+
+def snapshot(tracked, trigger=None):
     live_main = main_sha()
     opened = open_pulls()
     pulls = {pr["number"]: pr for pr in opened}
@@ -115,9 +194,10 @@ def snapshot(tracked):
         "repository": REPO,
         "main": live_main,
         "captured_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "trigger": trigger or {"event": "cli"},
         "open_count": len(opened),
         "pull_requests": rows,
-        "scope": "GitHub-observed facts only; no verified review authority, release authorization, human steps or token estimates.",
+        "scope": "GitHub-observed facts only, not a merge gate; no verified CI checkout, review authority, release authorization, human steps or token estimates.",
     }
 
 
@@ -133,9 +213,16 @@ def numbers(value):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--prs", type=numbers, default=[], help="Also include up to three tracked PR numbers")
+    parser.add_argument("--event-name", choices=("pull_request", "pull_request_review", "workflow_run", "workflow_dispatch"))
+    parser.add_argument("--event-path", type=Path, help="GitHub event payload; must accompany --event-name")
     args = parser.parse_args()
+    if bool(args.event_name) != bool(args.event_path):
+        parser.error("--event-name and --event-path must be supplied together")
     try:
-        result = snapshot(args.prs)
+        event_prs, trigger = event_context(
+            args.event_name, json.loads(args.event_path.read_text(encoding="utf-8"))
+        ) if args.event_path else ([], None)
+        result = snapshot(sorted(set(args.prs + event_prs)), trigger)
     except (OSError, ValueError, KeyError, RuntimeError, subprocess.SubprocessError) as error:
         parser.exit(1, f"Snapshot unavailable ({type(error).__name__}): {error}\n")
     print(json.dumps(result, ensure_ascii=True, indent=2))
