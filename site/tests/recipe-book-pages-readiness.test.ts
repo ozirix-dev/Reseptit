@@ -16,12 +16,17 @@ async function setup(t: import("node:test").TestContext, respond: RequestListene
   await new Promise<void>(resolve => server.listen(0, "127.0.0.1", resolve));
   t.after(() => {
     server.closeAllConnections();
-    return new Promise<void>(resolve => server.close(resolve));
+    return new Promise<void>((resolve, reject) => server.close(error => error ? reject(error) : resolve()));
   });
   const worker = Object.assign(new EventEmitter(), { exitCode: null as number | null, signalCode: null });
   const address = server.address();
   assert.ok(address && typeof address === "object");
   return { worker, origin, runtime: `http://127.0.0.1:${address.port}` };
+}
+
+function readiness(error: unknown) {
+  assert.ok(error instanceof Error && "readiness" in error);
+  return error.readiness as { status: string; detail: string; budgetMs: number };
 }
 
 function reply(response: ServerResponse, code: number) {
@@ -54,7 +59,7 @@ test("identifies premature worker exit while the request is pending", async t =>
   });
   worker = env.worker;
   await assert.rejects(waitForPagesRuntime({ ...env, budgetMs: 5000 }),
-    error => error.readiness.status === "process-exited" && error.readiness.detail === "Exit code 17");
+    error => readiness(error).status === "process-exited" && readiness(error).detail === "Exit code 17");
   assert.equal(worker.listenerCount("exit"), 0);
 });
 
@@ -67,7 +72,7 @@ test("the unauthenticated POST cannot outlive the shared readiness budget", asyn
   const budgetMs = 1000;
   const start = performance.now();
   await assert.rejects(waitForPagesRuntime({ ...env, budgetMs }),
-    error => error.readiness.status === "http-unavailable" && error.readiness.budgetMs === budgetMs);
+    error => readiness(error).status === "http-unavailable" && readiness(error).budgetMs === budgetMs);
   assert.ok(didPost);
   assert.ok(performance.now() - start < 3500, "A stalled POST must be aborted");
 });
@@ -75,7 +80,7 @@ test("the unauthenticated POST cannot outlive the shared readiness budget", asyn
 test("fails closed on a persistent 404", async t => {
   const env = await setup(t, (_request, response) => reply(response, 404));
   await assert.rejects(waitForPagesRuntime({ ...env, budgetMs: 1000 }),
-    error => error.readiness.status === "unexpected-function-response" && error.readiness.detail === "GET HTTP 404");
+    error => readiness(error).status === "unexpected-function-response" && readiness(error).detail === "GET HTTP 404");
 });
 
 test("rejects a matching status served without the Function headers", async t => {
@@ -84,11 +89,23 @@ test("rejects a matching status served without the Function headers", async t =>
     response.end("<h1>Wrong handler</h1>");
   });
   await assert.rejects(waitForPagesRuntime({ ...env, budgetMs: 5000 }),
-    error => error.readiness.status === "unexpected-function-response" && error.readiness.detail === "GET HTTP 405");
+    error => readiness(error).status === "unexpected-function-response" && readiness(error).detail === "GET HTTP 405");
 });
 
 test("rejects an incorrect response from the unauthenticated POST", async t => {
   const env = await setup(t, (request, response) => reply(response, request.method === "GET" ? 405 : 403));
   await assert.rejects(waitForPagesRuntime({ ...env, budgetMs: 5000 }),
-    error => error.readiness.status === "unexpected-function-response" && /POST HTTP 403/.test(error.readiness.detail));
+    error => readiness(error).status === "unexpected-function-response" && /POST HTTP 403/.test(readiness(error).detail));
+});
+
+test("rejects a public cache policy from a lookalike Function", async t => {
+  const env = await setup(t, (request, response) => {
+    if (request.method === "GET") reply(response, 405);
+    else {
+      response.writeHead(401, { "content-type": "application/json", "cache-control": "public, no-store" });
+      response.end("{}");
+    }
+  });
+  await assert.rejects(waitForPagesRuntime({ ...env, budgetMs: 5000 }),
+    error => readiness(error).status === "unexpected-function-response" && /POST HTTP 401/.test(readiness(error).detail));
 });

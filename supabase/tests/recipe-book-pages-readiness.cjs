@@ -44,7 +44,8 @@ async function waitForPagesRuntime({ worker, runtime, origin, budgetMs = STARTUP
     } catch {
       return null;
     }
-    const contract = /\bno-store\b/i.test(response.headers.get("cache-control") ?? "") &&
+    const cache = (response.headers.get("cache-control") ?? "").toLowerCase().split(",").map(item => item.trim());
+    const contract = cache.includes("private") && cache.includes("no-store") && !cache.includes("public") &&
       /^application\/json(?:\s*;|$)/i.test(response.headers.get("content-type") ?? "");
     void response.body?.cancel().catch(() => {});
     return { code: response.status, contract };
