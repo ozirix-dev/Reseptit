@@ -145,8 +145,22 @@ test("browser build evidence binds the document, entry script and later loaded a
   serve(page, "/assets/index.js", "script", js);
   serve(page, "/assets/style.css", "stylesheet", "body{}");
   await verify();
+
+  // This response was observed before the checkpoint, even if its body resolves later.
+  serve(page, "/assets/index.js", "script", js);
+  const verifySecondNavigation = verify.checkpoint();
+  await assert.rejects(verifySecondNavigation, /Missing browser document or script/);
+  serve(page, "/", "document", html);
+  await assert.rejects(verifySecondNavigation, /Missing browser document or script/);
+  serve(page, "/assets/index.js", "script", js);
+  await verifySecondNavigation();
+
   serve(page, "/assets/dialog.js", "script", "export const loaded = false;");
   await assert.rejects(verify, /body differs.*dialog\.js/);
+  const verifyAfterBadAsset = verify.checkpoint();
+  serve(page, "/", "document", html);
+  serve(page, "/assets/index.js", "script", js);
+  await assert.rejects(verifyAfterBadAsset, /body differs.*dialog\.js/);
 
   const stale = new EventEmitter();
   const verifyStale = await observePreviewBuild(stale, origin, head, dist);

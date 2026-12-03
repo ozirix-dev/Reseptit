@@ -81,8 +81,10 @@ async function metrics(page) {
     await zoom.selectOption("2", { force: true, timeout: 5000 });
     assert.equal(await zoom.inputValue(), "2", "BLOCKED: browser did not accept native zoom");
     await settings.close();
+    const assertZoomedBuild = assertPreviewBuild.checkpoint();
     await page.goto(base, { waitUntil: "domcontentloaded", timeout: 15000 });
     await page.waitForFunction(dpr => Math.abs(devicePixelRatio / dpr - 2) < 0.06, baseline.dpr, { timeout: 6000 });
+    await assertZoomedBuild();
     const measured = await metrics(page);
     result.zoomDpr = measured.dpr;
     result.viewportScale = measured.scale;
