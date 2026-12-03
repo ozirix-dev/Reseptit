@@ -2,12 +2,20 @@
 
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
+const { createHash } = require("node:crypto");
+const sha256 = bytes => createHash("sha256").update(bytes).digest("hex");
 const path = require("node:path");
 
 async function observePreviewBuild(page, base, expectedHead, dist = path.resolve("site/dist")) {
   const root = await fs.realpath(dist);
-  const corpus = JSON.parse(await fs.readFile(path.join(root, "data", "recipe-book-corpus.json"), "utf8"));
-  assert.equal(corpus.revision, expectedHead, "Local browser build revision differs");
+  const evidence = JSON.parse(await fs.readFile(path.resolve(dist) + ".recipavo-qa-build.json", "utf8"));
+  assert.ok(evidence?.schemaVersion === 1 && evidence.head === expectedHead &&
+    evidence.files && Object.getPrototypeOf(evidence.files) === Object.prototype,
+  "Local browser build receipt does not match the tested HEAD");
+  const corpusFile = "data/recipe-book-corpus.json";
+  const corpus = await fs.readFile(path.join(root, corpusFile));
+  assert.equal(JSON.parse(corpus.toString("utf8")).revision, expectedHead, "Local browser build revision differs");
+  assert.equal(sha256(corpus), evidence.files[corpusFile], "Local corpus differs from the recorded build");
 
   const checks = [];
   let documents = 0;
@@ -19,12 +27,11 @@ async function observePreviewBuild(page, base, expectedHead, dist = path.resolve
     assert.ok(!pathname.includes("\\") && !pathname.includes(":") && !pathname.includes("\0"),
       "Invalid preview build path");
     const relative = pathname.replace(/^\/+/, "") + (pathname.endsWith("/") ? "index.html" : "");
-    const expected = await fs.realpath(path.resolve(root, relative));
-    const underRoot = path.relative(root, expected);
-    assert.ok(underRoot && !path.isAbsolute(underRoot) && underRoot !== ".." &&
-      !underRoot.startsWith(".." + path.sep), "Preview build file escapes local dist");
-    assert.ok((await response.body()).equals(await fs.readFile(expected)),
-      "Preview body differs from local build for " + url.pathname);
+    const name = path.posix.normalize(relative);
+    assert.ok(Object.hasOwn(evidence.files, name) && /^[a-f0-9]{64}$/.test(evidence.files[name]),
+      "Browser file is missing from the recorded build: " + url.pathname);
+    assert.equal(sha256(await response.body()), evidence.files[name],
+      "Preview body differs from the recorded build for " + url.pathname);
     if (type === "document") documents++;
     if (type === "script") scripts++;
   }

@@ -61,8 +61,13 @@ pwsh -NoProfile -File ./recipavo-qa-local.ps1 -RepoPath (Get-Location).Path -Exp
 `integration` ja `browser` käyttävät paikallista Supabasea, Mailpitia ja
 Brave-esikatselua. Tarkka HEAD tarkistetaan esikatselun
 `/data/recipe-book-corpus.json`-vastauksesta ennen testiä ja sen jälkeen.
-Selaimen lataamia HTML-, JavaScript- ja CSS-vastauksia verrataan tavuittain
-tarkan revision paikalliseen `site/dist`-koontiin. Pelkkä korpuksen SHA ei riitä.
+Aja QA-koonti `site`-hakemistossa komennolla `npm run build`. Käytä
+paikallisia reseptikirjan asetuksia, `VITE_RECIPAVO_BOOK_LOCAL_TEST=true`
+ja koonnin koko HEADia arvossa `RECIPAVO_BOOK_RELEASE_SHA`. Sama koontiajo
+tallentaa HEADin ja HTML-, JavaScript-, CSS- sekä korpustiivisteet
+`site/dist.recipavo-qa-build.json`-tiedostoon jakeluhakemiston viereen.
+Selaimen lataamat vastaukset verrataan näihin tiivisteisiin. Älä korvaa
+yksittäisiä tiedostoja tai siirrä vain korpusta eri koonnista.
 Nykyiset runtime-runnerit hoitavat synteettisten testitietojen siivouksen.
 
 Oletusajo tallentaa kuitin omaan tilapäishakemistoon. Julkaisu edellyttää

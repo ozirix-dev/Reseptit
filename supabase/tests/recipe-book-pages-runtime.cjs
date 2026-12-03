@@ -2,7 +2,7 @@
 // Requires prebuilt site/dist and local-only Supabase test credentials.
 const assert=require("node:assert/strict");
 const fs=require("node:fs");
-const {recordRuntimeRecovery,writeRuntimeReport}=require("./recipe-book-runtime-report.cjs");
+const {createRecordedRuntimeProposal,recordRuntimeRecovery,writeRuntimeReport}=require("./recipe-book-runtime-report.cjs");
 const path=require("node:path");
 const {spawn,execFileSync}=require("node:child_process");
 const {randomUUID}=require("node:crypto");
@@ -252,7 +252,7 @@ async function runFailClosedCases(values){
       instructions:["Kypsennä."],servings:null,sourceUrl:null,notes:"PRIVATE-RUNTIME-ONLY"};
     recipe=await rpc("write",write("create",null,null,content));
     recordRuntimeRecovery("recipe",recipe.id);
-    proposal=await rpc("write",write("propose",recipe.id,recipe.revision,null));
+    proposal=await createRecordedRuntimeProposal(() => rpc("write",write("propose",recipe.id,recipe.revision,null)));
     const missing=await check(proposal.id,null);
     assert.equal(missing.status,401);
     assert.match(missing.headers.get("cache-control")??"",/no-store/i);
@@ -272,11 +272,10 @@ async function runFailClosedCases(values){
     const otherContent={...content,title:"qa-foreign-"+randomUUID()};
     otherRecipe=await rpc("write",write("create",null,null,otherContent),publishable,otherToken);
     recordRuntimeRecovery("recipe",otherRecipe.id);
-    otherProposal=await rpc("write",write("propose",otherRecipe.id,otherRecipe.revision,null),publishable,otherToken);
+    otherProposal=await createRecordedRuntimeProposal(() =>
+      rpc("write",write("propose",otherRecipe.id,otherRecipe.revision,null),publishable,otherToken));
     await assertPrivateDenied(await check(otherProposal.id,token),"A reads B");
     await assertPrivateDenied(await check(proposal.id,otherToken),"B reads A");
-    recordRuntimeRecovery("proposal",proposal.id);
-    recordRuntimeRecovery("proposal",otherProposal.id);
     report.isolation="PASS";
     const valid=await check(proposal.id,token);
     assert.equal(valid.status,200,"Real Pages classification should succeed");

@@ -60,4 +60,10 @@ function recordRuntimeRecovery(kind, identity) {
   } finally { fs.closeSync(fd); }
 }
 
-module.exports = { recordRuntimeRecovery, writeRuntimeReport };
+async function createRecordedRuntimeProposal(create) {
+  const proposal = await create();
+  recordRuntimeRecovery("proposal", proposal.id);
+  return proposal;
+}
+
+module.exports = { createRecordedRuntimeProposal, recordRuntimeRecovery, writeRuntimeReport };

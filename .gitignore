@@ -74,6 +74,7 @@ pnpm-debug.log*
 # Build / generated / cache
 # -----------------------------
 dist/
+/site/dist.recipavo-qa-build.json
 build/
 out/
 coverage/
