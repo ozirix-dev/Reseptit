@@ -7,6 +7,11 @@ on:
       - "scripts/recipavo-pages-production.ps1"
       - "scripts/recipavo-actions-release-gate.mjs"
       - "scripts/recipavo-actions-release-gate.test.mjs"
+      - "site/scripts/verify-pages-function-exports.mjs"
+      - "site/functions/api/feedback.ts"
+      - "site/functions/api/recipe-book-check.ts"
+      - "site/package.json"
+      - "site/package-lock.json"
       - "scripts/recipavo-release-workflow-contract.test.mjs"
       - ".github/workflows/recipavo-production-manual.yml"
       - "docs/product/recipavo-actions-manual-release-2026-11-21.md"
@@ -24,6 +29,10 @@ jobs:
       - uses: actions/setup-node@v7.1.0
         with:
           node-version: '22'
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - name: Install locked parser dependencies without lifecycle scripts
+        run: npm ci --prefix site --ignore-scripts
       - name: Verify all manual release security gates offline (no Cloudflare credentials)
         run: node --test scripts/recipavo-actions-release-gate.test.mjs
       - name: Test manual release workflow stage and privilege invariants

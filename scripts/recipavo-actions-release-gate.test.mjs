@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {mkdtemp,mkdir,writeFile,readFile,rm} from 'node:fs/promises';
 import {join} from 'node:path';
+import {fileURLToPath} from 'node:url';
 import {tmpdir} from 'node:os';
 import {REPOSITORY,ENVIRONMENT,PROJECT,CONFIRMATION,assertDispatch,assertEnvironment,
   assertCiRuns,assertCloudflareProject,githubPreflight,cloudflarePreflight,
@@ -265,6 +266,63 @@ test('Pages Functions predeploy guard rejects a missing, invalid or handlerless 
     await writeFile(book,'/*\nexport async function onRequest() {}\n*/\nasync function onRequest() {}');
     await assert.rejects(()=>verifyPagesFunctions(root),/recipe book onRequest handler is missing/);
   } finally { await rm(root,{recursive:true,force:true}); }
+});
+
+
+test('Pages Function export checks reject text, type-only, nested and non-async handlers without evaluating source',async()=>{
+  const root=await mkdtemp(join(tmpdir(),'recipavo-ast-function-'));
+  try {
+    const api=join(root,'functions','api');
+    await mkdir(api,{recursive:true});
+    const feedback=join(api,'feedback.ts');
+    const book=join(api,'recipe-book-check.ts');
+    const get='export function onRequestGet(): Response { return json(405, { error: "method_not_allowed" }); }';
+    const post='export async function onRequestPost() { if (env.FEEDBACK_ENABLED !== "true") return; }';
+    const good=get+'\n'+post;
+    await writeFile(feedback,good);
+    const valid=[
+      'export async function onRequest(ctx: {request: Request}): Promise<Response> { return new Response(); }',
+      '/* banner */\nexport /* comment */ async function onRequest() {}',
+      'throw new Error("this module must not execute");\nimport { missing } from "./not-present";\nexport async function onRequest() {}',
+    ];
+    for(const text of valid) {
+      await writeFile(book,text);
+      assert.equal((await verifyPagesFunctions(root)).bookRoute,'onRequest');
+    }
+    const invalid=[
+      'export const sample = `\nexport async function onRequest() {}\n`;',
+      '/* export async function onRequest() {} */',
+      'async function onRequest() {}',
+      'export type onRequest = () => Promise<Response>;',
+      'export declare function onRequest(): Promise<Response>;',
+      'namespace N { export async function onRequest() {} }',
+      'export async function* onRequest() {}',
+      'export function onRequest() {}',
+      'export default async function onRequest() {}',
+      'export { onRequest } from "./other";',
+      'export const onRequest = "not a function";',
+      'export async function onRequest() {',
+    ];
+    for(const text of invalid) {
+      await writeFile(book,text);
+      await assert.rejects(()=>verifyPagesFunctions(root),/HOLD: Pages (recipe book onRequest handler is missing|Function TypeScript syntax)/,text);
+    }
+    await writeFile(book,valid[0]);
+    for(const text of [
+      'const fake = `'+get+'`;\n'+post,
+      get.replace('json(405','json(200')+'\nconst fake = `'+get+'`;\n'+post,
+      'export function onRequestGet() { return `json(405, { error: "method_not_allowed" })`; }\n'+post,
+      get+'\nconst fake = `'+post+'`;',
+    ]) {
+      await writeFile(feedback,text);
+      await assert.rejects(()=>verifyPagesFunctions(root),/HOLD: Pages feedback (GET|POST)/,text);
+    }
+  } finally { await rm(root,{recursive:true,force:true}); }
+});
+
+test('The actual checked-in Pages routes satisfy the static export contract',async()=>{
+  assert.deepEqual(await verifyPagesFunctions(fileURLToPath(new URL('../site',import.meta.url))),
+    {functionsRoot:'site/functions',feedbackRoute:'GET 405; POST guarded',bookRoute:'onRequest'});
 });
 
 test('Pages Functions predeploy guard rejects missing source directory',async()=>{
