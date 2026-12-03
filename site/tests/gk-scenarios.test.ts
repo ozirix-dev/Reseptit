@@ -94,6 +94,13 @@ test('positive omissions remain visible and strict existing limits are preserved
  const p=altered(a=>{a.products[0]=reseal({...a.products[0],raw:{...a.products[0].raw,labelCarbohydrate:'100'}});});
  assert.equal(assessProduct(p,p.products[0],base).conditional.kind,'UNAVAILABLE');
 });
+test('cumulative scenario omissions apply the strict decimal 2 g cutoff in either order',()=>{
+ for(const [last,allowed] of [[0.9499999999999998,true],[0.95,false],[0.9500000000000001,false]] as const){
+  assert.equal(omissionsWithinPolicy([0.35,0.70,last]),allowed,String(last));
+  assert.equal(omissionsWithinPolicy([0.70,last,0.35]),allowed,String(last));
+ }
+ assert.equal(omissionsWithinPolicy([Infinity]),false);
+});
 test('SD/SEM values never form bounds; all response transfers remain assumptions',()=>{
  for(const r of report.results){assert.equal(r.conditional.kind,'CONDITIONAL_SCENARIOS');
   if(r.conditional.kind==='CONDITIONAL_SCENARIOS'){assert.equal(r.conditional.isConfidenceInterval,false);assert.equal(r.conditional.isBiologicalBound,false);assert.equal(r.conditional.scope,'COMPONENT_SUBTOTAL');}

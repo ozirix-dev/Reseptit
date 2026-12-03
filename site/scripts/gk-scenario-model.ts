@@ -6,6 +6,7 @@ import {canonical,fingerprint} from './gk80-candidate-model';
 import {loadPilot,evaluate,textHash} from './gk149-model';
 import {MAX_UNMATCHED_GI_INGREDIENT_CARBOHYDRATE_G as SINGLE,
  CUMULATIVE_OMITTED_CARBOHYDRATE_TOLERANCE_G as COMBINED} from './glycemic-load-model';
+import {addFractions,decimalFraction} from './nutrition-model';
 import type {ScenarioResultV1,ScenarioTerm} from '../src/features/recipes/gk-scenario-types';
 
 export const SCENARIO_SCHEMA='GK_SCENARIOS_01_V1';
@@ -39,7 +40,9 @@ export function quantity(v:unknown):number {
 function verifySeal(v:Sealed){const {evidenceHash,...body}=v;if(fingerprint(body)!==evidenceHash)fail('STALE_EVIDENCE');}
 function unique<T extends {id:string}>(values:T[]){if(new Set(values.map(v=>v.id)).size!==values.length)fail('DUPLICATE_ID');}
 export function omissionsWithinPolicy(grams:number[]){
- return grams.every(g=>Number.isFinite(g)&&g>=0&&g<SINGLE)&&grams.reduce((a,b)=>a+b,0)<COMBINED;
+ if(!grams.every(g=>Number.isFinite(g)&&g>=0&&g<SINGLE))return false;
+ const total=grams.reduce((sum,g)=>addFractions(sum,decimalFraction(g)),decimalFraction(0));
+ return total.n<BigInt(COMBINED)*total.d;
 }
 function sourceFor(pack:PilotPack,id:string,hash:string){
  const s=pack.sources.find(s=>s.id===id);if(!s||s.evidenceHash!==hash)fail('SOURCE_BINDING');

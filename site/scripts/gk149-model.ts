@@ -5,7 +5,8 @@ import {createHash} from 'node:crypto';
 import {verifyFoodinRecord} from './gk-foodin-binding';
 import {readFileSync} from 'node:fs';
 import path from 'node:path';
-import {calculateGlycemicLoad,type GlycemicIndexRecord} from './glycemic-load-model';
+import {calculateGlycemicLoad,type GlycemicIndexRecord,type GlycemicLoadIngredientInput} from './glycemic-load-model';
+import type {FoodRecord} from './nutrition-model';
 
 export const PROFILE='GK149_V2_GK_ONLY';
 export const ACTIVATION=false;
@@ -79,7 +80,8 @@ export function evaluate(c:Case,comps:Composition[],gis:GI[]):Result{
  const blockers:string[]=[],contributions:Result['contributions']=[];let min=0,max=0,unknown=0,trace=0;let proposedCoding=false,hasCap=false;
  const out:Result={recipeId:c.recipeId,level:c.level,qualitativeClass:null,numericProposal:false,publicationAuthorized:false,point:null,scenarioRange:null,rangeKind:null,omittedCho:0,unknownGiCho:0,assumptionSensitivity:null,dominantUncertainty:c.preparationDecision,blockers,contributions};
  if(!Number.isInteger(c.servings)||c.servings<=0||!c.candidateIngredients.length){blockers.push('INVALID_RECIPE_INPUT');return out;}
- const aRows:any[]=[];const foods:any[]=[];
+ const aRows:GlycemicLoadIngredientInput[]=[];const foods:FoodRecord[]=[];
+ const omissionUpperBoundsPer100g=new Map<number,number>();
  for(const i of c.candidateIngredients){
   const f=comps.find(x=>x.id===i.compositionId),g=gis.find(x=>x.id===i.giId);
   if(!f||!Number.isFinite(i.grams)||i.grams<0||!i.note){blockers.push('MISSING_COMPOSITION_OR_MASS: '+i.name);continue;}
@@ -95,7 +97,10 @@ export function evaluate(c:Case,comps:Composition[],gis:GI[]):Result{
   const lo=g?lower*Math.min(...g.values)/100:null,hi=g?upper*Math.max(...g.values)/100:null;
   if(lo!==null)min+=lo;if(hi!==null)max+=hi;
   contributions.push({name:i.name,choMin:lower,choMax:upper,gkMin:lo,gkMax:hi,giId:i.giId});
-  if(isCap){aRows.push({name:i.name,grams:i.grams,fineliRecordId:null,giRecordId:null,availableCarbohydrateUpperBoundPerServingG:upper,upperBoundEvidence:i.note,negligibleAssumption:i.note,excludedReason:'Documented upper bound only; not zero.'});}
+  if(isCap){
+   omissionUpperBoundsPer100g.set(aRows.length,f.availablePer100g);
+   aRows.push({name:i.name,grams:i.grams,fineliRecordId:null,giRecordId:null,availableCarbohydrateUpperBoundPerServingG:upper,upperBoundEvidence:i.note,negligibleAssumption:i.note,excludedReason:'Documented upper bound only; not zero.'});
+  }
   else {foods.push({id:f.id,name:f.name,sourceUrl:'source-catalog:'+f.id,retrievedAt:'2026-11-02',licence:'See frozen source catalog',state:'See exact candidate',basis:'per100g-edible',carbohydrateDefinition:'EU_AVAILABLE',per100g:{carbohydrate:f.availablePer100g}});aRows.push({name:i.name,grams:i.grams,fineliRecordId:f.id,giRecordId:g?.id??null,foodKey:g?.id,preparationKey:g?.id,massEvidence:i.note,giMatchEvidence:c.preparationDecision});}
  }
  if(trace>1)blockers.push('CUMULATIVE_TRACE_CODING_EXCEEDS_1G');
@@ -107,7 +112,7 @@ export function evaluate(c:Case,comps:Composition[],gis:GI[]):Result{
   return out;
  }
  if(c.level==='A'){
-  const result=calculateGlycemicLoad({recipeId:c.recipeId,servings:c.servings,ingredients:aRows},foods,gis.map(giRecord));
+  const result=calculateGlycemicLoad({recipeId:c.recipeId,servings:c.servings,ingredients:aRows},foods,gis.map(giRecord),{omissionUpperBoundsPer100g});
   blockers.push(...result.blockers);out.omittedCho=result.omittedAvailableCarbohydratePerServingG;
   if(out.omittedCho>0)out.dominantUncertainty=`GI-less omitted CHO up to ${out.omittedCho.toFixed(3)}g/serving; not GI zero. `+c.preparationDecision;
   if(!blockers.length&&result.status==='CALCULATED'){out.numericProposal=true;out.point=result.glycemicLoadPerServing;}

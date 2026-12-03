@@ -1,5 +1,6 @@
 import type { GkOnlyVariant, LocalizedText } from '../src/features/recipes/gk-only-types';
 import { textHash } from './gk149-model';
+import { addFractions, decimalFraction, multiplyFractions } from './nutrition-model';
 
 const locales = ['fi', 'en', 'sv', 'th'] as const;
 export type PointReviewBase = {
@@ -147,6 +148,8 @@ export function parsePointReviewVariant(raw: string, read: (file: string) => str
     }
     scenarioRange = { min: point, max };
   }
+  const perServingFactor = { n: 1n, d: 100n * BigInt(c.servings) };
+  let exactOmittedCho = decimalFraction(0);
   const omittedCho = (c.omissions ?? []).reduce((sum, row) => {
     const ingredient = c.ingredients[row.ingredientIndex];
     const liquid = 'choPer100ml' in row;
@@ -159,10 +162,13 @@ export function parsePointReviewVariant(raw: string, read: (file: string) => str
     }
     account(row.ingredientIndex);
     const cho = amount * concentration / (100 * c.servings);
-    if (!(cho > 0 && cho < 1)) throw Error('GK omission exceeds ingredient limit: ' + c.recipeId);
+    if (!(cho > 0) || !Number.isFinite(cho)) throw Error('GK omission exceeds ingredient limit: ' + c.recipeId);
+    const exactCho = multiplyFractions(multiplyFractions(decimalFraction(amount), decimalFraction(concentration)), perServingFactor);
+    if (exactCho.n >= exactCho.d) throw Error('GK omission exceeds ingredient limit: ' + c.recipeId);
+    exactOmittedCho = addFractions(exactOmittedCho, exactCho);
     return sum + cho;
   }, 0);
-  if (omittedCho >= 2) throw Error('GK omissions exceed cumulative limit: ' + c.recipeId);
+  if (exactOmittedCho.n >= 2n * exactOmittedCho.d) throw Error('GK omissions exceed cumulative limit: ' + c.recipeId);
   const inputSha256 = textHash(raw);
   for (const exclusion of c.exclusions ?? legacyExclusions[inputSha256] ?? []) {
     if (!['ZERO_CHO', 'ALREADY_COUNTED'].includes(exclusion.kind)

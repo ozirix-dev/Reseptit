@@ -285,8 +285,12 @@ sisälsi 362 g perunamuusia ja 40 g kurkkua. Siinä oli 50 g imeytyviä
 hiilihydraatteja ja mitattu GI oli 108. Rypsiöljyllä täydennettyyn annokseen
 lisättiin 30 g öljyä. Hiilihydraattimäärä pysyi 50 grammassa.
 
-Recipavon ainesosasumma antaa öljyä sisältävälle annokselle GK:n 54.
-Mitatusta GI:stä 71 johdettu GK on 35,5. Ero on +18,5 GK-yksikköä.
+Öljyannoksen laskennallinen GK 54 saadaan vertailuannoksen mitatusta
+GI:stä 108 × 50/100. Öljy ei lisää hiilihydraattia. Lähtöarvo on siis
+perunamuusin ja kurkun yhteinen mittaus. Tutkimuksen taulukossa 2 öljyannoksen
+ennustettu GI on 108 ja mitattu GI 71. Tutkimuksen tulosteksti ilmoittaa
+näiden arvojen vertailulle p = 0,06.
+Mitatusta GI:stä johdettu GK on 35,5. Ero on +18,5 GK-yksikköä.
 Molemmat ryhmäpisteet kuuluvat suureen luokkaan. Yhdessä annosvertailussa
 luokka voi täsmätä, vaikka arvojen ero on suuri. Tuloksesta ei johdeta
 öljyn vaikutukselle yleistä kerrointa.
@@ -303,7 +307,10 @@ hiilihydraatit tulivat leivästä, yhteensä 50 g. Tonnikalalla lisättiin
 Otimme [Ballancen ym. taulukosta 3](https://doi.org/10.1007/s00394-018-1813-z)
 Mengin tulokset ja korjaamattoman ainesosa-GI:n. Kerroimme kunkin GI:n
 50 grammalla ja jaoimme sadalla. Tonnikala ja voi eivät lisänneet
-imeytyviä hiilihydraatteja.
+imeytyviä hiilihydraatteja. Kuuden parin täsmälliset luvut on luettu
+Ballancen taulukosta eli toissijaisesta koosteesta. Mengin menetelmät ja
+kuvateksti varmistavat koeasetelman, mutta alla olevia kokonaislukuja ei
+ole tässä auditissa luettu uudelleen alkuperäisen kuvan pylväistä.
 
 | Leivän täydennys | Laskettu GK | Mitatusta GI:stä johdettu GK | Erotus |
 | --- | ---: | ---: | ---: |
@@ -317,7 +324,7 @@ imeytyviä hiilihydraatteja.
 Kaikissa kuudessa vertailussa molemmat ryhmäpisteet kuuluvat suureen luokkaan.
 Yhteenvedossa ovat Doddin kolme ateriaa, Hätösen öljyannos ja Mengin
 kuusi tonnikala- tai voiannosta. Kymmenen yhtä painotetun ryhmäpisteparin
-harha oli +4,44 GK-yksikköä, absoluuttinen keskivirhe 5,54 ja luokkaosuvuus
+harha oli +4,44 GK-yksikköä, keskimääräinen absoluuttinen virhe 5,54 ja luokkaosuvuus
 8/10. Osa annoksista mitattiin samoilla osallistujilla. Yhteenveto kuvaa
 näitä koeannoksia.
 
@@ -326,13 +333,20 @@ näitä koeannoksia.
 [Venn ym. (2006), taulukot 1–2](https://doi.org/10.1093/jn/136.5.1377)
 mittasivat viittä elintarviketta kolmella annoskoolla 20 terveellä
 aikuisella. Kerroimme taulukon 1 elintarvikekohtaisen GI:n kunkin
-annoksen imeytyvillä hiilihydraateilla ja jaoimme sadalla. Vertailukohtana
+annoksen imeytyvillä hiilihydraateilla ja jaoimme sadalla. Myslipatukalle
+käytimme kaikissa kolmessa annoksessa kahden patukan GI:tä 53;
+tutkimus ilmoitti lisäksi yhden ja kolmen patukan GI:t 56 ja 52.
+Vertailukohtana
 oli taulukon 2 mittauksista glukoosin annosvastekäyrällä saatu GK.
 
-| Aineisto | Harha | Absoluuttinen keskivirhe | Samat GK-luokat ryhmäpisteillä |
+| Aineisto | Harha | Keskimääräinen absoluuttinen virhe | Samat GK-luokat ryhmäpisteillä |
 | --- | ---: | ---: | ---: |
 | Kaikki 15 annosta | +2,59 | 3,03 | 13/15 |
-| 10 annosta GI:n määrityksessä käytettyjen annosten ulkopuolella | +2,74 | 3,40 | 8/10 |
+| 10 muuta annosta kuin kunkin elintarvikkeen laskennan GI-lähtöannos | +2,74 | 3,40 | 8/10 |
+
+Kymmenen annoksen osajoukosta on poistettu kunkin elintarvikkeen se annos,
+jonka GI valittiin laskennan lähtöarvoksi. Rajaus ei tarkoita, että näiden
+kymmenen annoksen GI olisi tutkimuksessa jäänyt mittaamatta.
 
 Viiden elintarvikkeen annosskaalaus on erillinen vertailu seka-aterioista.
 Kaikki vertailut perustuvat ryhmätason mittauksiin ja aineistossa
