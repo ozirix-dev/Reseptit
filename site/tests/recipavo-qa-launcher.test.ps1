@@ -259,3 +259,5 @@ foreach ($fixture in @(
 }
 
 if (-not $global:qa_timeoutTerminated) { throw "Runtime timeout did not terminate its owned process tree" }
+
+exit 0
