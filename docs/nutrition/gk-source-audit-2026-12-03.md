@@ -44,7 +44,8 @@ esti nämä 1 ja 2 gramman tapaukset erillisellä kuormitusrajalla jo ennen
 korjausta. Sen 0,5 GK:n tapaus on erillinen katselmointireitin havainto.
 
 Korjaus käyttää lähdearvojen desimaalimurtolukuja rajojen vertailuun.
-Tavallinen raportointi ja GK-pisteen aritmetiikka säilyvät. US-tiedoissa
+GK-pisteen aritmetiikka säilyy. Tavallinen raportointi säilyy lukuun ottamatta
+alla kuvattua positiivisen poisjätön nollaksi pyöristymistä. US-tiedoissa
 vertailu käyttää validoitua lähdelaskentaa kokonais-CHO − kuitu − polyolit;
 EU-kokonaistiedoissa kokonais-CHO − polyolit. Tuntematon hiilihydraattiperusta
 ei kelpaa laskentaan. Myös nollaksi pyöristyvän mutta lähteen mukaan
@@ -63,6 +64,38 @@ Koodimallien yhteensopivuus on sidottu tiedostopolkuun, aiempaan hyväksyttyyn
 lähtötiivisteeseen ja täsmälliseen ehdokastiivisteeseen. Suljettuja lähde- tai
 hyväksyntäaineistoja ei sinetöidä uudelleen.
 
+### C2:n julkisen poisjättötiedon jatkokorjaus
+
+[C2:n riippumaton havainto](https://github.com/ozirix-dev/Reseptit/pull/1109#issuecomment-7384220999)
+koskee alkuperäistä PR #1109:n revisiota `ba62a1577fb4d8460706585d96e5d6dbae5facef`.
+Se huomioi lähteen `0,0000004 g/100 g` tarkan poisjättörajan laskennassa,
+mutta raportoi 100 gramman annoksen poisjätöksi nollan. Tämän vuoksi
+julkinen kattavuustieto ja annoksen luokkarajaus eivät tunnistaneet
+positiivista, GI:tä vailla olevaa osuutta.
+
+Jatkokorjaus palauttaa lähdelaskennan positiivisen määrän sekä ainesosan
+annostietoon että reseptin poisjättösummaan, kun sallittu poisjättö muuten
+raportoituisi nollana. Näin tuotannon nykyinen kattavuuden täsmäytys,
+annoksen LOW/MEDIUM-luokan rajaus ja listauksen suodatin käyttävät samaa
+positiivista määrää. Aito lähdenolla säilyy nollana. Jos nykyinen
+murtoluvun muunnos ei tuota äärellistä positiivista raporttilukua,
+laskenta jää `INSUFFICIENT SOURCE DATA` -tilaan. Tämä koskee myös
+muunnoksen rajallisuutta joillakin subnormaaleilla luvuilla, eikä väitä
+kaikkia niitä itsessään JavaScript-luvuksi esittämättömiksi.
+
+Julkinen lähdeselite säilyttää tavallisen kolmen desimaalin muodon,
+mutta käyttää positiivista lukua, jos pyöristetty teksti olisi `0.000 g`.
+Uusi `gk-omission-projection.test.ts` käyttää todellista laskentamallia,
+tuotantogeneraattoria, sarjallistettua kattavuutta, annoksen luokkaselitettä
+ja listauksen suodatinta. Synteettinen tulos sijoitetaan kertakäyttökopion
+raportointirajalle hyväksyntäporttien jälkeen; testi ei muuta tuotannon
+lähdehyväksyntöjä. Korjaamaton revisio hylättiin julkisessa
+luokkarajauksen tarkistuksessa. Selitteen lisätarkistus hylkäsi erikseen
+vanhan `0.000 g` -tekstin ja hyväksyi korjatun selitteen.
+
+Tämä on tekijän korjausnäyttö. C2:n aiempi HOLD ei muutu hyväksynnäksi
+tämän dokumentin perusteella; C2 arvioi julkaistun korjausdeltan.
+
 ## Testien kattavuus ja nykyinen aineisto
 
 | Riski | Todellinen testipolku |
@@ -75,6 +108,7 @@ hyväksyntäaineistoja ei sinetöidä uudelleen.
 | Skenaarion kumulatiivinen raja | `gk-scenarios.test.ts`: alle/tasan/yli 2 g ja summan järjestys |
 | Historialliset hyväksynnät | `nutrition-model-binding.test.ts`: väärä tiedosto, lähtötiiviste, mallimuutos ja lähdemuutos estetään; LF/CRLF hyväksytään |
 | HOLD-arvon julkinen projektio | Erillisen PR #1107:n oikean generaattorin testi ja suorakopiointimutaation hylkäys |
+| Nollaksi pyöristyvän positiivisen poisjätön julkinen tieto | `gk-omission-projection.test.ts`: todellinen generaattori, kattavuus, annosluokka, suodatin ja lähdeselite; aito nolla kontrollina |
 
 Ensimmäiset kahdeksan ydin- ja skenaariotestiä sekä kolme reittitestiä
 toistivat vanhat virheet ennen korjausta. Jatkokatselmus löysi US-normalisoinnin
@@ -88,6 +122,9 @@ viisi nollaksi pyöristyvän lähdeosuuspolun testiä. Molemmat
 TypeScript-tarkistukset läpäisivät. Riippumaton tekninen tarkistus toisti
 viimeiset virhesyötteet korjatussa mallissa ilman avoimia löydöksiä.
 Tämä tekijästä erillinen tekninen tarkistus ei ole Chat 2:n muodollinen arvio.
+C2:n jatkokorjauksen mallilla 135/135 kohdennettua testiä läpäisi, samoin
+#1107:n hyväksytyn version ja korjauksen yhdistelmän viisi testiä.
+Uuden selitetäsmennyksen generaattoritesti läpäisi erikseen.
 
 Viimeinen rajatarkistus `site/`-hakemistosta:
 
@@ -110,7 +147,7 @@ ja auditissa muuttuu vain aikaleima. Mallit on tarkistettu näillä LF-SHA-256-t
 
 | Malli | SHA-256 |
 | --- | --- |
-| `glycemic-load-model.ts` | `e4f800ca619c508b96ac89c2d72a3f597d847e3d8f20977762efd087d445d2b9` |
+| `glycemic-load-model.ts` | `9dae44b4f01d279464a89a6da312b4cc7af4df55c0e2688f6ac797c3edceccf5` |
 | `gk149-model.ts` | `d3a3a5d0fe19478cc8ff8885ddcee6d7e1b79bbea41fd653517fa384153aa760` |
 | `gk100-mixed-evidence.ts` | `0ee6ac12eb5d87feb0f2e43a0dd93ec6370a60e22c0bc7623574c809b8b06374` |
 

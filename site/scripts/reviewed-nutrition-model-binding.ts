@@ -9,7 +9,7 @@ export function acceptsReviewedNutritionModelBinding(file: string, expected: unk
     return expected === '10ce09e465886e4538fc0b2ad2a54ca0b050a9e3729b7417eb0a91f2b946b48c'
       && (actual === 'ed9b730d43ef7024bacc0d9ba5ef19af7c0890253fc415571a54a826a4a15700'
         // Decimal comparison at the strict omission thresholds.
-        || actual === 'e4f800ca619c508b96ac89c2d72a3f597d847e3d8f20977762efd087d445d2b9');
+        || actual === '9dae44b4f01d279464a89a6da312b4cc7af4df55c0e2688f6ac797c3edceccf5');
   }
   if (file === 'site/scripts/gk149-model.ts') {
     return expected === 'ee9615ea8bf02e7a16179f9abb3c4af2e505e114e98c452e46c2ab38b1167844'

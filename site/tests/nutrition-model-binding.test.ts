@@ -31,7 +31,7 @@ test('calculator compatibility admits only the exact reviewed model revision and
 for (const {file, expected, previous, candidate} of [
   {file: gkModel, expected: '10ce09e465886e4538fc0b2ad2a54ca0b050a9e3729b7417eb0a91f2b946b48c',
     previous: 'ed9b730d43ef7024bacc0d9ba5ef19af7c0890253fc415571a54a826a4a15700',
-    candidate: 'e4f800ca619c508b96ac89c2d72a3f597d847e3d8f20977762efd087d445d2b9'},
+    candidate: '9dae44b4f01d279464a89a6da312b4cc7af4df55c0e2688f6ac797c3edceccf5'},
   {file: gk149Model, expected: 'ee9615ea8bf02e7a16179f9abb3c4af2e505e114e98c452e46c2ab38b1167844',
     previous: '714262e43544516409517528686fc91c0bf1b394b3220d4d363fecdd1f9b0b5c',
     candidate: 'd3a3a5d0fe19478cc8ff8885ddcee6d7e1b79bbea41fd653517fa384153aa760'},

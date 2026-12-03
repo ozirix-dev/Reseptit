@@ -12,6 +12,7 @@ import { completePublishedRecipeInputs } from "../scripts/glycemic-load-pilot-in
 import { recipeEvidenceDisplayNames } from "../scripts/recipe-evidence-display-names";
 import { glycemicLoadEvidenceHash, glycemicLoadInputHash, recipeBindingHash, recipeBindingMatches, type GiRangeReview } from "../scripts/glycemic-load-recipe-binding";
 import { publishedGlycemicLoadForRecipe } from "../src/features/recipes/glycemic-load-display";
+import { originalPortionGk } from "../src/features/recipes/gk-portion";
 import { parseMarkdown } from "../src/content/markdown";
 
 // Two intentional P1 source-identity corrections remain HOLD; older frozen releases predate them.
@@ -1083,8 +1084,8 @@ test("positive US source CHO reported as zero still counts at the cumulative 2 g
     const foods = [food("a", 0.8), food("b", 0.8), food("c", last), record];
     const ingredients = foods.map(({ id }) => ({ name: id, grams: 100, fineliRecordId: id, giRecordId: null }));
     const result = calculateGlycemicLoad({ recipeId: "us-cumulative-omission", servings: 1, ingredients }, foods, []);
-    assert.equal(result.ingredients[3].availableCarbohydratePerServingG, 0);
-    assert.equal(result.omittedAvailableCarbohydratePerServingG, 0.8 + 0.8 + last * 100 / 100);
+    assert.equal(result.ingredients[3].availableCarbohydratePerServingG, 0.0000004);
+    assert.equal(result.omittedAvailableCarbohydratePerServingG, 0.8 + 0.8 + last * 100 / 100 + 0.0000004);
     assert.equal(result.status, allowed ? "CALCULATED" : "INSUFFICIENT SOURCE DATA", String(last));
     assert.equal(result.blockers.some(blocker => /at or above the 2 g editorial tolerance/.test(blocker)), !allowed);
   }
@@ -1095,6 +1096,56 @@ test("positive US source CHO reported as zero still counts at the cumulative 2 g
   assert.equal(bounded.ingredients[0].availableCarbohydratePerServingG, 0);
   assert.equal(bounded.status, "INSUFFICIENT SOURCE DATA");
   assert.match(bounded.blockers.join(" "), /GI evidence is missing/);
+});
+
+for (const [name, per100g, grams, expected] of [
+  ["source zero", 0, 100, 0],
+  ["tiny positive", 0.0000004, 100, 0.0000004],
+  ["subnormal outside the reporting conversion", 1e-309, 100, null],
+  ["unrepresentable positive", 0.0000004, Number.MIN_VALUE, null],
+] as const) {
+  test(`omission reporting distinguishes ${name} from a rounded zero`, () => {
+    const record = usTotalFood("trace-cho", per100g, 0, 0);
+    const result = calculateGlycemicLoad({
+      recipeId: "trace-omission", servings: 1,
+      ingredients: [{ name: record.id, grams, fineliRecordId: record.id, giRecordId: null }],
+    }, [record], []);
+    assert.equal(result.ingredients[0].availableCarbohydratePer100g, 0);
+    assert.equal(result.ingredients[0].availableCarbohydratePerServingG, expected ?? 0);
+    assert.equal(result.omittedAvailableCarbohydratePerServingG, expected ?? 0);
+    assert.equal(result.omittedAvailableCarbohydrateUpperBoundPerServingG, 0);
+    if (expected === null) {
+      assert.equal(result.status, "INSUFFICIENT SOURCE DATA");
+      assert.equal(result.glycemicLoadPerServing, null);
+      assert.match(result.blockers.join(" "), /positive omitted available carbohydrate cannot be reported reliably per serving/);
+    } else {
+      assert.equal(result.status, "CALCULATED");
+      assert.equal(result.unroundedGlycemicLoadPerServing, 0);
+      assert.equal(result.confidence, expected > 0 ? "LOW" : "HIGH");
+      assert.equal(originalPortionGk(result).omissionLimitsClass, expected > 0);
+    }
+  });
+}
+
+test("positive composition range and documented upper-bound omission reports retain their existing fields", () => {
+  const record = usTotalFood("trace-range", 0.0000004, 0, 0);
+  const range = { min: 0, max: 0.0000004, evidence: "Synthetic evidence" };
+  const upperBound = 0.0000004;
+  const result = calculateGlycemicLoad({
+    recipeId: "trace-evidence", servings: 1,
+    ingredients: [
+      { name: record.id, grams: 100, fineliRecordId: record.id, giRecordId: null, availableCarbohydratePer100gRange: range },
+      { name: "trace cap", grams: null, fineliRecordId: null, giRecordId: null, excludedReason: "Synthetic exclusion",
+        availableCarbohydrateUpperBoundPerServingG: upperBound, upperBoundEvidence: "Synthetic source" },
+    ],
+  }, [record], []);
+  const reportedRangeMax = range.max * 100 / 100;
+  assert.equal(result.status, "CALCULATED");
+  assert.deepEqual(result.ingredients[0].availableCarbohydratePerServingRangeG, { min: 0, max: reportedRangeMax });
+  assert.equal(result.ingredients[0].availableCarbohydratePerServingG, reportedRangeMax);
+  assert.equal(result.ingredients[1].availableCarbohydratePerServingG, null);
+  assert.equal(result.omittedAvailableCarbohydrateUpperBoundPerServingG, upperBound);
+  assert.equal(result.omittedAvailableCarbohydratePerServingG, reportedRangeMax + upperBound);
 });
 
 for (const { name, giRecordId, giRecords, blocker } of [

@@ -445,9 +445,19 @@ export function calculateGlycemicLoad(
           }
         } else if (!boundedGi && ingredient.giRecordId === null && exactAvailablePerServing && exactAvailablePerServing.n > 0n
           && exactAvailablePerServing.n < BigInt(MAX_UNMATCHED_GI_INGREDIENT_CARBOHYDRATE_G) * exactAvailablePerServing.d) {
-          addOmission(availablePerServing, exactAvailablePerServing);
-          confidence = "LOW";
-          issues.push(`Individual sub-1 g contribution omitted and counted toward cumulative 2 g/serving editorial tolerance (${availablePerServing.toFixed(3)} g available carbohydrate): ${reason}`);
+          const roundedToZero = availablePerServing === 0;
+          const reportedOmission = roundedToZero ? fractionToNumber(exactAvailablePerServing) : availablePerServing;
+          if (!Number.isFinite(reportedOmission) || reportedOmission <= 0) {
+            issues.push("The positive omitted available carbohydrate cannot be reported reliably per serving.");
+          } else {
+            // The public coverage reconciles each reported omission with the recipe total.
+            availablePerServing = reportedOmission;
+            if (availablePerServingRange) availablePerServingRange.max = reportedOmission;
+            addOmission(reportedOmission, exactAvailablePerServing);
+            confidence = "LOW";
+            const amount = roundedToZero ? String(reportedOmission) : reportedOmission.toFixed(3);
+            issues.push(`Individual sub-1 g contribution omitted and counted toward cumulative 2 g/serving editorial tolerance (${amount} g available carbohydrate): ${reason}`);
+          }
         } else issues.push(reason);
       } else if (availablePerServing > 0) {
         if (match !== "EXACT" || matchedGi!.qualityTier !== "STRONG") ingredientConfidence = "LOW";

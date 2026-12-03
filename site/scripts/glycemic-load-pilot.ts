@@ -397,12 +397,15 @@ const legacyPublicResults = results.flatMap((result) => {
     }
   }
   if (result.status === "CALCULATED" && result.omittedAvailableCarbohydratePerServingG > 0 && sourceReferences.length === 0) {
+    const omitted = result.omittedAvailableCarbohydratePerServingG;
+    const rounded = omitted.toFixed(3);
+    const amount = Number(rounded) > 0 ? rounded : String(omitted);
     sourceReferences.push({
       title: "Documented small-contribution editorial tolerance",
       url: "/glykeeminen-kuorma/",
       matchKind: "CALCULATION_POLICY",
       confidence: "LOW",
-      note: `Unmatched portions totalling ${result.omittedAvailableCarbohydratePerServingG.toFixed(3)} g available carbohydrate per serving were omitted within the cumulative ${CUMULATIVE_OMITTED_CARBOHYDRATE_TOLERANCE_G} g editorial tolerance.`,
+      note: `Unmatched portions totalling ${amount} g available carbohydrate per serving were omitted within the cumulative ${CUMULATIVE_OMITTED_CARBOHYDRATE_TOLERANCE_G} g editorial tolerance.`,
     });
   }
   // Evidence refers to the canonical ingredient names. Locate their display
