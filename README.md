@@ -128,7 +128,12 @@ ei tarvitse ylläpitää erillistä listaa. Yksi reseptitunnus ja ravintolaskent
 reseptireittiä tai muuta julkaisuporttia. Kategoriat vaikuttavat selailuun ja hakusuodattimeen,
 eivät ruokavalio- tai GK-luokitukseen.
 
-Ajantasainen määrä saadaan lähteistä, ei tästä dokumentista:
+Ajantasainen määrä saadaan lähteistä, ei tästä dokumentista. Ennen
+`report:inventory`- tai `build`-ajoa varmista, että julkaistun sisällön koko
+kuvajoukko on saatavilla: `PROJECT_IMAGE_ROOT` osoittaa varmennettuun
+kuvajuureen, tai kuvat löytyvät repon `kuvat/`-hakemistosta. Katso
+[kuva-aineiston työnkulku](docs/image-lifecycle-workflow.md). Pelkkä puhdas
+checkout ei riitä, jos tarvittavat kuvat puuttuvat.
 
 ```powershell
 cd site
@@ -136,7 +141,10 @@ npm ci
 npm run report:inventory
 ```
 
-Komento generoi sisällön ja näyttää kieliversioiden, reittien ja kuvien määrät.
+Komento suorittaa `content:sync`-ajon ja raportoi uniikit resepti-identiteetit,
+julkaistut kieliversiot ja uniikit kuvaviitteet. Inventaarion `staticRoutes`
+sisältää reseptireitit sekä reseptejä sisältävien kielten etusivut, ei kaikkia
+sivuston reittejä (esimerkiksi tietosuoja, GK-opas ja kirjaston sivutus).
 Päivätyt raportit ovat oman tarkistushetkensä tilannekuvia.
 
 ## Uuden reseptin lisääminen
@@ -213,15 +221,23 @@ npm audit --audit-level=low
 npm run preview
 ```
 
-Yksikkö- ja käännöstesteille riittää myös `npm run content:prepare` ennen testejä.
+Yksikkö- ja käännöstesteille voi valmistella sisällön komennolla
+`npm run content:prepare` (sisältösynkronointi ja GK-auditointi).
+Se ei suorita TypeScript-tyyppitarkistusta; `npm run build` suorittaa sen.
+`npm test` ei kata erillisiä käännös-, kuva-, staattisia ja selaintestisarjoja.
 Staattiset testit ja selaintestit ajavat valmista buildia.
+`content:sync` luo `site/public/data/`-hakemiston uudelleen, joten älä säilytä
+siellä käsin ylläpidettävää aineistoa. Reseptikirjan corpus syntyy vain
+käyttöönottolipun ollessa päällä ja `RECIPAVO_BOOK_RELEASE_SHA`-arvon
+vastatessa lähdecheckoutin täyttä HEADia; tämä ei itsessään aktivoi pilottia.
 
 Selaintestit tarvitsevat Playwrightin Chromiumin (`npx playwright install chromium`)
 tai ympäristömuuttujan `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH`, joka osoittaa
 asennettuun Braveen. Repon juuressa suoritetaan myös `git diff --check` ja
 `scripts/lint-markdown.ps1`. Testit eivät julkaise tuotantoon.
 GitHub Actions valitsee PR:n testit muutosriskin perusteella; pakollista
-CI:tä ei ohiteta. Työhaarojen ja Repo Guardin säännöt ovat
+CI:tä ei ohiteta. CI SUCCESS koskee ajettuja tarkistuksia, ei riskivalinnan
+perusteella ohitettuja testejä. Työhaarojen ja Repo Guardin säännöt ovat
 [AGENTS.md](AGENTS.md)-tiedostossa ja
 [rinnakkaisten Codex-ajojen ohjeessa](docs/rinnakkaiset-codex-ajot.md).
 
@@ -272,6 +288,11 @@ npm ci
 npm run build:production
 ```
 
+Tuotantobuild tarvitsee Python 3:n (`python` Windowsissa, `python3` muissa
+ympäristöissä). Se varmentaa kuva-aineiston manifestin ja soveltuvat overlayt,
+rakentaa sivuston ja suorittaa tiukan ravintoauditoinnin. Automaattisesti
+luotu tilapäinen kuvajuuri poistetaan ajon lopuksi; tuotantobuild ei siis
+valmistele pysyvää kuvajuurta seuraavaan `content:sync`-ajoon.
 Tuotantobuildin onnistuminen ei itsessään anna julkaisulupaa. Suojattu
 tuotantojulkaisu ja jälkivarmennus on kuvattu
 [käsijulkaisun ohjeessa](docs/product/recipavo-actions-manual-release-2026-11-21.md).
