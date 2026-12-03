@@ -338,7 +338,7 @@ export default function RecipeBookDialog({ config, onClose }: { config: BookConf
     setFields(old => ({ ...old, [name]: value })); setRights(false);
   }
 
-  return <dialog className="recipe-book-dialog" ref={dialog} aria-labelledby="recipe-book-title" aria-describedby="recipe-book-privacy" onCancel={event => {
+  return <dialog className={token ? "recipe-book-dialog recipe-book-dialog--editor" : "recipe-book-dialog"} ref={dialog} aria-labelledby="recipe-book-title" aria-describedby="recipe-book-privacy" onCancel={event => {
       event.preventDefault();
       if (intent) finishIntent(false);
       else requestExit("sulje reseptikirja", onClose);

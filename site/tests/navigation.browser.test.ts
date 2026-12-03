@@ -447,11 +447,19 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
       await dialog.waitFor();
       assert.equal(await page.locator("dialog.recipe-book-dialog").count(), 1, `${locale}: shared dialog`);
       await assertFocused(close);
+      const authBox = await dialog.boundingBox();
+      assert.ok(authBox && authBox.width >= 440 && authBox.width <= 480, `${locale}: comfortable desktop login width`);
+      const emailBox = await dialog.getByLabel("Sähköposti").boundingBox();
+      const closeBox = await close.boundingBox();
+      assert.ok(emailBox && emailBox.height >= 44 && closeBox && closeBox.height >= 44, `${locale}: login field and close targets at least 44px`);
 
       await page.setViewportSize({ width: 320, height: 850 });
       await page.waitForFunction(() => !document.querySelector<HTMLDetailsElement>(".site-primary-menu")?.open);
       assert.equal(await nav.isVisible(), false, `${locale}: original opener is now hidden`);
       assert.equal(await dialog.isVisible(), true, `${locale}: dialog stays outside closed menu`);
+      assert.equal(await dialog.evaluate(node => node.scrollWidth <= node.clientWidth + 1), true, `${locale}: login dialog has no horizontal overflow`);
+      const narrowAuthBox = await dialog.boundingBox();
+      assert.ok(narrowAuthBox && narrowAuthBox.x >= 0 && narrowAuthBox.x + narrowAuthBox.width <= 320.5, `${locale}: login dialog fits 320px`);
       await assertFocused(close);
       await page.keyboard.press("Escape");
       await dialog.waitFor({ state: "detached" });
@@ -505,6 +513,15 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
         await assertFocused(dialog.getByRole("button", { name: "Luo oma resepti", exact: true }));
         assert.equal(await dialog.locator("#recipe-book-privacy").isVisible(), true);
         await dialog.getByRole("button", { name: "Luo oma resepti", exact: true }).click();
+        await assertFocused(dialog.getByLabel("Nimi", { exact: true }));
+        assert.equal(await dialog.evaluate(node => node.scrollWidth <= node.clientWidth + 1), true, "editor has no horizontal overflow at 320px");
+        const titleBox = await dialog.getByLabel("Nimi", { exact: true }).boundingBox();
+        const saveBox = await dialog.getByRole("button", { name: "Tallenna yksityisenä", exact: true }).boundingBox();
+        assert.ok(titleBox && titleBox.height >= 44 && saveBox && saveBox.height >= 44, "editor fields and save target at least 44px");
+        await page.setViewportSize({ width: 1366, height: 850 });
+        const editorBox = await dialog.boundingBox();
+        assert.ok(editorBox && editorBox.width >= 640 && editorBox.width <= 760, "comfortable desktop editor width");
+        await page.setViewportSize({ width: 320, height: 850 });
         await assertFocused(dialog.getByLabel("Nimi", { exact: true }));
         // The shared dialog is outside the footer's print-hidden subtree.
         // Keep private form contents out of browser print without clearing them.
