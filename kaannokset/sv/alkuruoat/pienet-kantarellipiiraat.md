@@ -35,7 +35,7 @@ ingredients:
     item: "säkert artbestämda kantareller"
   - amount: 90
     unit: "g"
-    item: "gul lök"
+    item: "lök"
   - amount: 15
     unit: "g"
     item: "smör"
@@ -56,6 +56,8 @@ ingredients:
 
 # Små kantarellpajer
 
+De små kantarellpajerna är en finländsk förrätt med ett frasigt pajskal av vete och råg och en fyllning av kantareller och lök.
+
 Svenskt utkast för redaktionell kontroll; ingen egen provlagning har gjorts.
 
 ## Tillagning
@@ -63,15 +65,18 @@ Svenskt utkast för redaktionell kontroll; ingen egen provlagning har gjorts.
 1. Nyp ihop vetemjöl, rågmjöl och kallt smör till en grynig massa. Arbeta snabbt in kallt vatten och kyl degen cirka 15 minuter.
 2. Rensa och hacka säkert artbestämda kantareller och lök. Stek svampen tills vätskan avdunstat, tillsätt smör och lök och stek mjukt.
 3. Värm ugnen till 200 °C. Tryck ut degen i åtta små smorda pajformar och förgrädda bottnarna cirka 8 minuter.
-4. Blanda crème fraîche, ägg och riven ost. Vänd ner den avsvalnade svampen och salt och fördela i formarna.
+4. Blanda crème fraîche, ägg och riven ost. Vänd ner den avsvalnade blandningen av svamp och lök samt saltet och fördela fyllningen i pajskalen.
 5. Grädda cirka 18–22 minuter tills fyllningen har stelnat och ytan är lätt gyllenbrun.
 
 ## Livsmedelssäkerhet
 
 Använd endast säkert artbestämda kantareller. Grädda äggfyllningen tills den har stelnat. Förvara pajerna som innehåller ägg och mjölkprodukter i kylskåp, även eventuella rester.
 
+**Allergener:** Innehåller vete och råg (gluten), mjölk och ägg.
+
 ## Redaktionella anmärkningar
 
+- **Källa och underlag för tillagningen:** Recipavos redaktionella anpassning har jämförts med [Arlas recept på kantarellpaj](https://www.arla.fi/reseptit/kantarellipiirakka/). Portionsstorlekar, proportioner och gräddningstider har inte verifierats genom egen provlagning.
 - Den finska källan är styrande. Utkastet är inte godkänt för publicering.
 - Mängder, tillagningsmetod, risker och översättningens betydelse måste granskas.
 - Näringsvärden och glykemisk belastning har inte beräknats.
