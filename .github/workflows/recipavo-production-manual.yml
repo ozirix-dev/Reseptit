@@ -50,6 +50,10 @@ jobs:
       - uses: actions/setup-node@v7.1.0
         with:
           node-version: '22'
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - name: Install locked parser dependencies without lifecycle scripts
+        run: npm ci --prefix site --ignore-scripts
       - name: Verify release gate logic (offline)
         run: node --test scripts/recipavo-actions-release-gate.test.mjs
       - name: Require current main, passing Recipe site CI and production protections

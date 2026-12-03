@@ -256,14 +256,19 @@ export async function verifyPagesFunctions(siteRoot) {
     return readFile(entry,'utf8');
   }
   const source=await readFunction('feedback.ts');
-  must(/export\s+function\s+onRequestGet\s*\(/.test(source) &&
-       /json\s*\(\s*405\s*,\s*\{\s*error:\s*["']method_not_allowed["']\s*\}/.test(source),
+  const book=await readFunction('recipe-book-check.ts');
+  let parser;
+  try { parser=await import('../site/scripts/verify-pages-function-exports.mjs'); }
+  catch { throw new Error('HOLD: Locked Pages Function parser unavailable; install site dependencies'); }
+  const feedbackAst=parser.parsePagesFunction('feedback.ts',source);
+  const bookAst=parser.parsePagesFunction('recipe-book-check.ts',book);
+  must(parser.isMethodNotAllowedGet(parser.exportedPagesHandler(feedbackAst,'onRequestGet',false)),
     'Pages feedback GET must remain a 405 method_not_allowed function');
-  must(/export\s+async\s+function\s+onRequestPost\s*\(/.test(source) &&
+  // The marker is supplementary; source checks do not prove runtime behavior.
+  must(parser.exportedPagesHandler(feedbackAst,'onRequestPost',true) &&
        /FEEDBACK_ENABLED/.test(source),
     'Pages feedback POST feature gate is missing');
-  const book=await readFunction('recipe-book-check.ts');
-  must(/^export[ \t]+async[ \t]+function[ \t]+onRequest[ \t]*\(/m.test(book.replace(/\/\*[\s\S]*?\*\//g,'')),
+  must(parser.exportedPagesHandler(bookAst,'onRequest',true),
     'Pages recipe book onRequest handler is missing');
   return {functionsRoot:'site/functions',feedbackRoute:'GET 405; POST guarded',bookRoute:'onRequest'};
 }

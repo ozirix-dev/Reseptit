@@ -20,6 +20,9 @@ export function checkReleaseContract(yaml) {
   const before=yaml.slice(gate,release),after=yaml.slice(release);
   must(!before.includes('secrets.') && !before.includes('wrangler') && !before.includes('pages deploy'),'gate must not deploy or access secrets');
   must(after.includes('needs: gate') && after.includes('name: recipavo-production'),'protected release job missing');
+  must(before.includes('npm ci --prefix site --ignore-scripts') &&
+    before.indexOf('npm ci --prefix site --ignore-scripts') < before.indexOf('node --test scripts/recipavo-actions-release-gate.test.mjs'),
+    'locked parser must be installed before the read-only gate tests');
   must(before.includes('recipavo-actions-release-gate.mjs github "$RELEASE_SHA"'),'initial exact-SHA CI gate');
   must(after.includes('recipavo-actions-release-gate.mjs github-recheck "$RELEASE_SHA"'),'post-wait CI/environment recheck');
   const steps=[
@@ -85,6 +88,7 @@ test('automatic triggers and write scopes are rejected',()=>{
 test('missing environment, CI check or premature secret use is rejected',()=>{
   for(const altered of [
     original.replace('needs: gate','needs: []'),
+    original.replace('npm ci --prefix site --ignore-scripts','echo skip parser'),
     original.replace('name: recipavo-production','name: staging'),
     original.replace('recipavo-actions-release-gate.mjs github "$RELEASE_SHA"','echo skip'),
     original.replace('\n  release:\n','\n      - run: echo secrets.CLOUDFLARE_API_TOKEN\n  release:\n')
