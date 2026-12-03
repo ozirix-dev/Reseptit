@@ -25,6 +25,7 @@
     "test:browser": "node scripts/run-browser-suites.mjs \"smoke ui routes images\"",
     "test:static": "tsx --test tests/static-output.test.ts tests/seo-audit.test.ts tests/blog.test.ts tests/navigation.test.ts",
     "build": "npm run content:prepare && npm run typecheck && vite build && tsx scripts/prerender.ts && npm run check:performance",
+    "build:qa": "node scripts/write-local-qa-build-evidence.mjs",
     "check:performance": "node scripts/check-home-size.mjs",
     "preview": "vite preview --host 127.0.0.1",
     "report:inventory": "npm run content:sync && tsx scripts/inventory.ts",

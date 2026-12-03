@@ -41,7 +41,7 @@ Käyttäjän toimittamasta `recipavo-qa-scripts(4).zip`-paketista löytyi ennest
 
 Aja repon juuresta PowerShell 7:llä puhtaassa, erillisessä QA-kopiossa. Asenna ensin
 `site`-hakemiston lukitustiedoston mukaiset riippuvuudet komennolla `npm ci`.
-Paikallinen käynnistin käyttää asennettua Repo Guardia repon tunnistamiseen.
+Paikallinen käynnistin tarkistaa Git-juuren, originin, HEADin ja työpuun. Julkaisupolku käyttää Repo Guardia.
 
 ```powershell
 pwsh -NoProfile -File ./recipavo-qa-local.ps1 -RepoPath (Get-Location).Path -ExpectedHead (git rev-parse HEAD) -Task pages-safety
@@ -49,7 +49,7 @@ pwsh -NoProfile -File ./recipavo-qa-local.ps1 -RepoPath (Get-Location).Path -Exp
 
 | Valitsin | Tarkistus |
 | --- | --- |
-| `status` | Repo Guard, tarkka HEAD ja puhdas työkopio |
+| `status` | Git-juuri, origin, tarkka HEAD ja puhdas työkopio |
 | `pages-safety` | Pages Functionin fail-closed-testit synteettisillä syötteillä |
 | `pages` | Nykyinen Pages-runtime-runner, joka tarvitsee revision mukaisen `site/dist`-koonnin sekä paikallisen Supabasen ja Wranglerin |
 | `integration` | Nykyinen reseptikirjan editorial-runner |
@@ -61,15 +61,54 @@ pwsh -NoProfile -File ./recipavo-qa-local.ps1 -RepoPath (Get-Location).Path -Exp
 `integration` ja `browser` käyttävät paikallista Supabasea, Mailpitia ja
 Brave-esikatselua. Tarkka HEAD tarkistetaan esikatselun
 `/data/recipe-book-corpus.json`-vastauksesta ennen testiä ja sen jälkeen.
+Aja QA-koonti `site`-hakemistossa komennolla `npm run build:qa`. Käytä
+paikallisia reseptikirjan asetuksia, `VITE_RECIPAVO_BOOK_LOCAL_TEST=true`
+ja koonnin koko HEADia arvossa `RECIPAVO_BOOK_RELEASE_SHA`. Komento tarkistaa puhtaan työpuun ja HEADin ennen tavallista koontia
+ja sen jälkeen. Sama ajo tallentaa HEADin ja HTML-, JavaScript-, CSS- sekä korpustiivisteet
+`site/dist.recipavo-qa-build.json`-tiedostoon jakeluhakemiston viereen.
+Selaimen lataamat vastaukset verrataan näihin tiivisteisiin. Älä korvaa
+yksittäisiä tiedostoja tai siirrä vain korpusta eri koonnista.
 Nykyiset runtime-runnerit hoitavat synteettisten testitietojen siivouksen.
 
 Oletusajo tallentaa kuitin omaan tilapäishakemistoon. Julkaisu edellyttää
 `-Publish -PrNumber <numero>`, avoimen PR:n tarkkaa HEADia ja kaikkien
 valittujen testien PASSia. Käynnistin tarkistaa PR:n ennen testausta ja ennen
-Repo Guard -kirjoitusta. Kohteena on issue #1081. `-WhatIf` pysähtyy
-lukutilan esitarkastukseen. Mahdollisen epäselvän kirjoitusvasteen jälkeen
+Repo Guard -kirjoitusta myös mahdollisen vahvistuskehotteen jälkeen. Kohteena on issue #1081. `-WhatIf` pysähtyy
+lukutilan esitarkastukseen. Ajo palauttaa CHECKED ja valitut testit jäävät tilaan NOT_RUN. Mahdollisen epäselvän kirjoitusvasteen jälkeen
 tarkista issue ennen uusinta-ajoa.
 
 Windows-CI käyttää simuloitua julkaisua. Se testaa myös väärän HEADin, väärän
 PR:n ja esikatselun revision vaihtumisen ilman asennettua Repo Guardia,
 selaimen käyttäjäprofiilia tai paikallisia palveluja.
+
+### Ajokohtainen runtime-kuitti ja natiivi Brave
+
+Runtime-lapsi saa käynnistimeltä ajotunnisteen ja yksilöllisen JSON-polun.
+PASS edellyttää oikeaa testiä, HEADia, ajotunnistetta, tuoretta kuittia,
+onnistunutta prosessipaluuta ja vaadittuja siivoustiloja. Yhteenveto
+sisältää lapsiraportin SHA-256:n. GitHub-kuitti sisältää ainoastaan
+rajatun testiyhteenvedon.
+
+Pakotettu aikakatkaisu jättää kuitin tilaan FAIL ja siivouksen tilaan
+UNVERIFIED. Säilytä saman ajon yksityinen palautusloki, jonka nimi ja SHA-256
+näkyvät kuitissa, jos loki ehdittiin kirjoittaa. Tarkista lokin nimeämät
+synteettiset testitunnukset, roolit, tietueet ja Pagesin tilapäisresurssit ennen
+uutta ajoa. Loki ei sisällä avaimia eikä anna poistovaltuutta. Varmista
+omistajuus, tiedoston identiteetti ja prosessin käynnistystieto ennen siivousta.
+
+Pages testaa normaalin pyynnön Wranglerilla ja paikallisella Supabasella.
+Eristetyt workerd-instanssit tarkistavat sidonnat, julkaisurevision ja
+korpuksen sekä simuloivat paikallisen Supabasen HTTP 503 -vastauksen.
+Ajot eivät pysäytä yhteistä palvelua. Miniflare tulee asennetusta Wranglerista.
+
+Natiivin 200 % zoomin voi ajaa repon juuresta PowerShell 7:llä:
+
+    pwsh -NoProfile -File ./recipavo-qa-native-brave.ps1 -ExpectedHead (git rev-parse HEAD)
+
+Ajo tarvitsee yllä kuvatun `npm run build:qa` -koonnin ja sen paikallisen
+esikatselun, lukitustiedoston mukaisen Playwrightin sekä paikalliset
+Supabase- ja Mailpit-palvelut. Testi käyttää asennettua Bravea ja omaa
+väliaikaista profiilia. Se varmistaa korpuksen tavut ennen testiä ja sen
+jälkeen sekä vertaa selaimen lataamia HTML-, JavaScript- ja CSS-vastauksia
+koontikuittiin. Se mittaa aidon selainzoomin ennen mobiiliemulointia ja
+tarkistaa omien synteettisten Auth-tilien sekä profiilin siivouksen.
