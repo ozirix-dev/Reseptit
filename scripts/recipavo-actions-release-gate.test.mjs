@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {mkdtemp,mkdir,writeFile,readFile,rm} from 'node:fs/promises';
+import {mkdtemp,mkdir,writeFile,readFile,rename,symlink,rm} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {createServer} from 'node:http';
 import {join} from 'node:path';
@@ -224,6 +224,42 @@ test('production artifact stamp is idempotent; wrong, duplicate, preview stamps 
     await assert.rejects(()=>verifyArtifact(folder,sha),/noindex/);
   }finally{await rm(folder,{recursive:true,force:true});}
 });
+test('robots release verification rejects a directory before stamping headers', async t => {
+  const folder = await fixture();
+  t.after(() => rm(folder, {recursive: true, force: true}));
+  const robotsFile = join(folder, 'robots.txt');
+  await rm(robotsFile);
+  await mkdir(robotsFile);
+  await assert.rejects(() => verifyArtifact(folder, sha, {stamp: true}), /robots\.txt must be a regular file/);
+  await assert.rejects(() => readFile(join(folder, '_headers')), {code: 'ENOENT'});
+});
+
+test('robots release verification rejects a symbolic link without modifying its target', async t => {
+  const folder = await fixture();
+  const outside = await mkdtemp(join(tmpdir(), 'recipavo-robots-target-'));
+  t.after(() => Promise.all([
+    rm(folder, {recursive: true, force: true}),
+    rm(outside, {recursive: true, force: true}),
+  ]));
+  const robotsFile = join(folder, 'robots.txt');
+  const target = join(outside, 'robots.txt');
+  const original = await readFile(robotsFile);
+  await rename(robotsFile, target);
+  try {
+    await symlink(target, robotsFile, 'file');
+  } catch (error) {
+    if (process.platform === 'win32' && error.code === 'EPERM') {
+      t.skip('Windows account cannot create a file symbolic link');
+      return;
+    }
+    throw error;
+  }
+  await assert.rejects(() => verifyArtifact(folder, sha, {stamp: true}), /robots\.txt must be a regular file/);
+  await assert.rejects(() => verifyArtifact(folder, sha), /robots\.txt must be a regular file/);
+  assert.deepEqual(await readFile(target), original);
+  await assert.rejects(() => readFile(join(folder, '_headers')), {code: 'ENOENT'});
+});
+
 test('robots release stamp preserves directives and changes the content ETag', async t => {
   const folder = await fixture();
   t.after(() => rm(folder, {recursive: true, force: true}));
