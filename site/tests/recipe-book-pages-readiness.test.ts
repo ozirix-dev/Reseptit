@@ -109,3 +109,12 @@ test("rejects a public cache policy from a lookalike Function", async t => {
   await assert.rejects(waitForPagesRuntime({ ...env, budgetMs: 5000 }),
     error => readiness(error).status === "unexpected-function-response" && /POST HTTP 401/.test(readiness(error).detail));
 });
+
+test("rejects GET 405 with no-store but without private", async t => {
+  const env = await setup(t, (_request, response) => {
+    response.writeHead(405, { "content-type": "application/json", "cache-control": "no-store" });
+    response.end("{}");
+  });
+  await assert.rejects(waitForPagesRuntime({ ...env, budgetMs: 5000 }),
+    error => readiness(error).status === "unexpected-function-response" && readiness(error).detail === "GET HTTP 405");
+});
