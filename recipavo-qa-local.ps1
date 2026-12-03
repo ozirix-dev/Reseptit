@@ -141,6 +141,11 @@ function Assert-Checkout {
     if ($LASTEXITCODE -ne 0 -or $receipt.head -cne $receipt.expectedHead) { throw 'HEAD_MISMATCH' }
     $tracked = & git -C $root status --porcelain --untracked-files=no 2>$null
     if ($LASTEXITCODE -ne 0 -or $tracked) { throw 'CHECKOUT_NOT_CLEAN' }
+    $indexed = & git -C $root ls-files -v -z 2>$null
+    if ($LASTEXITCODE -ne 0) { throw 'CHECKOUT_INDEX_UNVERIFIED' }
+    if ((($indexed -join "`n") -split [char]0) -cmatch '^[a-zS] ') {
+        throw 'CHECKOUT_HIDDEN_TRACKED_FILES'
+    }
     # Existing runtime runners write these private local summaries in the checkout.
     $untracked = & git -C $root ls-files --others --exclude-standard -- . `
         ':(exclude,glob)qa-results/pages-runtime-*.json' `

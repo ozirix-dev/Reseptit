@@ -7,6 +7,8 @@ $global:qa_testHead = $ExpectedHead
 $global:qa_fail = $false
 $global:qa_fixtureMode = 'valid'
 $global:qa_wrongOrigin = $false
+$global:qa_hiddenPathFlag = $null
+$global:qa_indexProbeFails = $false
 $global:qa_mockApplyStatus = $null
 $global:qa_missing = $false
 $global:qa_changeDuring = 0
@@ -17,6 +19,13 @@ function git {
     if ($global:qa_wrongOrigin -and $args -contains 'get-url') {
         $global:LASTEXITCODE = 0
         return 'https://github.com/ozirix-dev/Other.git'
+    }
+    if ($args -contains 'ls-files' -and $args -contains '-v') {
+        if ($global:qa_indexProbeFails) { $global:LASTEXITCODE = 2; return }
+        if ($global:qa_hiddenPathFlag) {
+            $global:LASTEXITCODE = 0
+            return "H README.md$([char]0)$global:qa_hiddenPathFlag supabase/tests/recipe-book-fail-closed.test.cjs$([char]0)"
+        }
     }
     if ($args -contains 'symbolic-ref') { $global:LASTEXITCODE = 0; return 'test/qa-synthetic' }
     & $global:qa_realGit @args
@@ -208,6 +217,14 @@ function Check-Case {
 Check-Case default PASS NOT_REQUESTED $null 0 '' @{}
 Check-Case whatif CHECKED NOT_RUN $null 0 'check' @{Publish=$true; PrNumber=41; WhatIf=$true}
 Check-Case wrong-head BLOCKED BLOCKED HEAD_MISMATCH 1 'check' @{Publish=$true; PrNumber=41; WhatIf=$true; ExpectedHead=('0'*40)}
+$global:qa_hiddenPathFlag = 'h'
+Check-Case assume-unchanged BLOCKED BLOCKED CHECKOUT_HIDDEN_TRACKED_FILES 1 'check' @{Publish=$true; PrNumber=41; Confirm=$false}
+$global:qa_hiddenPathFlag = 'S'
+Check-Case skip-worktree BLOCKED BLOCKED CHECKOUT_HIDDEN_TRACKED_FILES 1 'check' @{Publish=$true; PrNumber=41; Confirm=$false}
+$global:qa_hiddenPathFlag = $null
+$global:qa_indexProbeFails = $true
+Check-Case index-unavailable BLOCKED BLOCKED CHECKOUT_INDEX_UNVERIFIED 1 'check' @{Publish=$true; PrNumber=41; Confirm=$false}
+$global:qa_indexProbeFails = $false
 Check-Case wrong-pr BLOCKED BLOCKED PR_IDENTITY_MISMATCH 1 'check' @{Publish=$true; PrNumber=42; WhatIf=$true}
 Check-Case no-pr BLOCKED BLOCKED PUBLISH_REQUIRES_PR_AND_TEST 1 'check' @{Publish=$true; WhatIf=$true}
 Check-Case no-test BLOCKED BLOCKED PUBLISH_REQUIRES_PR_AND_TEST 1 'check' @{Task='status'; Publish=$true; PrNumber=41; WhatIf=$true}
