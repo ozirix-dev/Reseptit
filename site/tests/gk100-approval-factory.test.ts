@@ -303,6 +303,41 @@ test('legacy A and B retain their existing accounting and source gate', () => {
   assert.equal(row.method, 'B');
 });
 
+test('point review applies strict decimal omission caps to mass and volume inputs', () => {
+  const { batch, read, files } = fixture(1);
+  const entry = batch.candidates[0];
+  const packet = JSON.parse(read(entry.packetPath)) as PointReviewCandidate;
+  const check = () => {
+    const raw = JSON.stringify(packet);
+    files.set(entry.packetPath, raw);
+    Object.assign(entry.classification!, { candidateSha256: textHash(raw), risk: 'HIGH',
+      review: { depth: 'DEEP', evidence: 'Fixture review' } });
+    return checkBatch(batch, read).manifest.candidates[0];
+  };
+  packet.servings = 9;
+  packet.unroundedGk = String(10 / 9);
+  packet.omissions = [{ ingredientIndex: 1, choPer100ml: 0.288 }];
+  for (const [amount, allowed] of [[3124.9999999999995, true], [3125, false], [3125.0000000000005, false]] as const) {
+    packet.ingredients[1] = { name: locale, grams: null, quantity: { amount, unit: 'ml' } };
+    const row = check();
+    assert.equal(row.state, allowed ? 'READY_FOR_APPROVAL' : 'BLOCKED', String(amount));
+    if (allowed) assert.equal(row.ownerStatus, 'PENDING');
+    else assert.match(row.reason!, /GK omission exceeds ingredient limit/);
+  }
+  packet.servings = 1;
+  packet.unroundedGk = '10';
+  packet.ingredients = Array.from({ length: 4 }, () => ({ name: locale, grams: 100 }));
+  for (const [last, allowed] of [[0.9499999999999998, true], [0.95, false], [0.9500000000000001, false]] as const) {
+    for (const values of [[0.35, 0.70, last], [0.70, last, 0.35]]) {
+      packet.omissions = values.map((choPer100g, index) => ({ ingredientIndex: index + 1, choPer100g }));
+      const row = check();
+      assert.equal(row.state, allowed ? 'READY_FOR_APPROVAL' : 'BLOCKED', values.join(','));
+      if (allowed) assert.equal(row.ownerStatus, 'PENDING');
+      else assert.match(row.reason!, /GK omissions exceed cumulative limit/);
+    }
+  }
+});
+
 function mixedFixture() {
   const { batch, read, files } = fixture(1);
   const entry = batch.candidates[0];
@@ -436,7 +471,8 @@ test('Mixed Evidence blocks unknown GI, missing approval and reclassified coding
 });
 
 test('Mixed Evidence checks individual, cumulative and absolute or relative omission limits', () => {
-  const { packet, bindings, check } = mixedFixture();
+  const context = mixedFixture();
+  const { bindings, check } = context;
   const reason = () => check().manifest.candidates[0].reason!;
   bindings.omit.composition.availablePer100 = 2;
   assert.match(reason(), /MIXED_OMISSION_EXCEEDS_INGREDIENT_LIMIT/);
@@ -446,7 +482,21 @@ test('Mixed Evidence checks individual, cumulative and absolute or relative omis
   bindings.human.composition.availablePer100 = 2;
   assert.match(reason(), /MIXED_OMISSION_STRESS_EXCEEDS_REVIEW_SCREEN/);
 
-  for (let index = 3; index <= 4; index++) {
+  const omissions = addMixedOmissionRows(context);
+  omissions.forEach(binding => { binding.composition.availablePer100 = 1.6; });
+  assert.match(reason(), /MIXED_OMISSIONS_EXCEED_CUMULATIVE_LIMIT/);
+  for (const [last, below] of [[1.8999999999999997, true], [1.9, false], [1.9000000000000001, false]] as const) {
+    for (const values of [[0.70, 1.40, last], [1.40, last, 0.70]]) {
+      omissions.forEach((binding, index) => {
+        binding.composition.availablePer100 = values[index];
+      });
+      assert.match(reason(), below ? /MIXED_OMISSION_STRESS_EXCEEDS_REVIEW_SCREEN/ : /MIXED_OMISSIONS_EXCEED_CUMULATIVE_LIMIT/, values.join(','));
+    }
+  }
+});
+
+function addMixedOmissionRows({ packet, bindings }: ReturnType<typeof mixedFixture>) {
+  for (const index of [3, 4]) {
     packet.ingredients.push(packet.ingredients[2]);
     packet.rows.push({ ingredientIndex: index, bindingId: 'extra-' + index, kind: 'UNKNOWN', omissionReason: 'Documented' });
   }
@@ -454,12 +504,73 @@ test('Mixed Evidence checks individual, cumulative and absolute or relative omis
     originalSha256: packet.boundFiles['reseptit/paaruoat/fixture-0.md'], servings: packet.servings,
     ingredients: packet.ingredients, preparation: packet.preparation });
   for (const binding of Object.values(bindings)) binding.scopeSha256 = scopeSha256;
-  bindings.omit.composition.availablePer100 = 1.6;
-  Object.assign(bindings, {
-    'extra-3': { ...bindings.omit, ingredientIndex: 3 },
-    'extra-4': { ...bindings.omit, ingredientIndex: 4 },
+  const extra = [3, 4].map(ingredientIndex => ({
+    ...bindings.omit, ingredientIndex, composition: { ...bindings.omit.composition },
+  }));
+  Object.assign(bindings, { 'extra-3': extra[0], 'extra-4': extra[1] });
+  return [bindings.omit, ...extra];
+}
+
+for (const { screen, point, lastConcentrations } of [
+  { screen: 'absolute', point: 12.5, lastConcentrations: [0.5999999999999999, 0.6, 0.6000000000000001] },
+  { screen: 'relative', point: 4, lastConcentrations: [0.3999999999999999, 0.4, 0.4000000000000001] },
+]) {
+  test(`Mixed Evidence ${screen} omission stress allows equality and blocks exact excess in either order`, () => {
+    const fixture = mixedFixture();
+    const { packet, bindings, check } = fixture;
+    const omissions = addMixedOmissionRows(fixture);
+    if (screen === 'relative') {
+      bindings.human.composition.availablePer100 = 7;
+      bindings.human.gi.value = 100;
+    }
+    const omissionRows = packet.rows.slice(2);
+    for (const [position, last] of lastConcentrations.entries()) {
+      const concentrations = [0.1, 0.3, last];
+      omissions.forEach((binding, index) => { binding.composition.availablePer100 = concentrations[index]; });
+      for (const order of [[0, 1, 2], [1, 2, 0]]) {
+        packet.rows.splice(2, 3, ...order.map(index => omissionRows[index]));
+        const [row] = check().manifest.candidates;
+        const context = `last concentration ${last}, order ${order.join(',')}`;
+        if (position === 2) {
+          assert.equal(row.state, 'BLOCKED', context);
+          assert.match(row.reason!, /MIXED_OMISSION_STRESS_EXCEEDS_REVIEW_SCREEN/, context);
+        } else {
+          assert(row.technical === 'PASS' && row.mixedEvidence, context);
+          assert.equal(row.state, 'REVIEW_REQUIRED', context);
+          assert.equal(row.point, point, context);
+          const reported = order.reduce((sum, index) => sum + 100 * concentrations[index] / 200, 0);
+          assert.equal(row.mixedEvidence.omittedCho, reported, context);
+          assert.equal(row.mixedEvidence.uncertainty.scenarios[1].omissionRelativeChange, reported * 100 / 100 / point, context);
+        }
+      }
+    }
   });
-  assert.match(reason(), /MIXED_OMISSIONS_EXCEED_CUMULATIVE_LIMIT/);
+}
+
+test('Mixed Evidence relative omission stress uses the exact coded and human point and accepts zero omissions', () => {
+  const { packet, bindings, check } = mixedFixture();
+  bindings.human.composition.availablePer100 = 7;
+  bindings.human.gi.value = 100;
+  bindings.omit.composition.availablePer100 = 0.8;
+  for (const [codedCho, allowed] of [[1.9999999999999998, false], [2, true], [2.0000000000000004, true]] as const) {
+    bindings.coded.composition.availablePer100 = codedCho;
+    const [row] = check().manifest.candidates;
+    if (!allowed) {
+      assert.equal(row.state, 'BLOCKED');
+      assert.match(row.reason!, /MIXED_OMISSION_STRESS_EXCEEDS_REVIEW_SCREEN/);
+    } else {
+      assert(row.technical === 'PASS' && row.mixedEvidence);
+      assert.equal(row.mixedEvidence.humanGk, 3.5);
+      assert.equal(row.mixedEvidence.codedGk, 100 * codedCho / 200 * 50 / 100);
+      assert.equal(row.point, 4);
+    }
+  }
+  bindings.omit.composition.availablePer100 = 0;
+  packet.rows[2] = { ingredientIndex: 2, bindingId: 'omit', kind: 'UNKNOWN' };
+  const [zero] = check().manifest.candidates;
+  assert(zero.technical === 'PASS' && zero.mixedEvidence);
+  assert.equal(zero.mixedEvidence.omittedCho, 0);
+  assert.ok(zero.mixedEvidence.uncertainty.scenarios.every(scenario => scenario.omissionRelativeChange === 0));
 });
 
 test('Mixed Evidence binds both source input and original and cannot enter either release path', () => {

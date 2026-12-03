@@ -111,6 +111,18 @@ export interface GlycemicLoadResult {
 
 const valid = (value: unknown): value is number => typeof value === "number" && Number.isFinite(value) && value >= 0;
 
+function exactAvailableCarbohydrate(available: number, food: FoodRecord | undefined) {
+  if (food?.carbohydrateDefinition !== "EU_TOTAL_INCLUDING_POLYOLS"
+    && food?.carbohydrateDefinition !== "US_TOTAL_INCLUDING_FIBRE") return decimalFraction(available);
+  // Normalization has already validated the source fields and their bindings.
+  const total = decimalFraction(food.per100g.carbohydrate!);
+  const polyols = decimalFraction(food.per100g.polyols!);
+  const excluded = food.carbohydrateDefinition === "US_TOTAL_INCLUDING_FIBRE"
+    ? addFractions(polyols, decimalFraction(food.per100g.fibre!))
+    : polyols;
+  return addFractions(total, { n: -excluded.n, d: excluded.d });
+}
+
 export type GlycemicLoadClass = "LOW" | "MEDIUM" | "HIGH";
 
 /** Public recipe cards display one significant digit; retain the exact estimate internally. */
@@ -194,10 +206,12 @@ export function calculateGlycemicLoad(
   input: GlycemicLoadRecipeInput,
   foodRecords: FoodRecord[],
   giRecords: GlycemicIndexRecord[],
-  { requireBoundedGi = false, recipeMarkdown, giRangeReview }: {
+  { requireBoundedGi = false, recipeMarkdown, giRangeReview, omissionUpperBoundsPer100g }: {
     requireBoundedGi?: boolean;
     recipeMarkdown?: string;
     giRangeReview?: GiRangeReview;
+    /** Verified GK149 per-100 g sources for explicit per-serving omission ceilings. */
+    omissionUpperBoundsPer100g?: ReadonlyMap<number, number>;
   } = {},
 ): GlycemicLoadResult {
   if (!input.recipeId || !Number.isInteger(input.servings) || input.servings <= 0 || !input.ingredients.length) {
@@ -236,6 +250,29 @@ export function calculateGlycemicLoad(
   let confidence: "HIGH" | "MEDIUM" | "LOW" = "HIGH";
   let omittedAvailableCarbohydratePerServingG = 0;
   let omittedAvailableCarbohydrateUpperBoundPerServingG = 0;
+  const perServingFactor = { n: 1n, d: 100n * BigInt(input.servings) };
+  function exactPerServing(grams: number, per100g: ReturnType<typeof decimalFraction>) {
+    return multiplyFractions(per100g, multiplyFractions(decimalFraction(grams), perServingFactor));
+  }
+  const exactUpperBounds = new Map<number, ReturnType<typeof decimalFraction>>();
+  for (const [index, per100g] of omissionUpperBoundsPer100g ?? []) {
+    const row = Number.isInteger(index) && index >= 0 ? input.ingredients[index] : undefined;
+    if (!row || typeof row.excludedReason !== "string" || !row.excludedReason.trim() || row.giRecordId !== null
+      || typeof row.upperBoundEvidence !== "string" || !row.upperBoundEvidence.trim()
+      || row.estimatedAvailableCarbohydratePerServingG !== undefined
+      || !valid(row.grams) || !valid(per100g) || per100g > 100 || !valid(row.availableCarbohydrateUpperBoundPerServingG)
+      || row.grams * per100g / 100 / input.servings !== row.availableCarbohydrateUpperBoundPerServingG) {
+      blockers.push(`${input.recipeId}: ingredient index ${index}: invalid source composition for the documented omission upper bound.`);
+      continue;
+    }
+    exactUpperBounds.set(index, exactPerServing(row.grams, decimalFraction(per100g)));
+  }
+  let exactOmittedCarbohydrate = decimalFraction(0);
+  function addOmission(reported: number, exact = decimalFraction(reported)) {
+    // Keep the reporting arithmetic and compare policy limits against source decimals.
+    omittedAvailableCarbohydratePerServingG += reported;
+    exactOmittedCarbohydrate = addFractions(exactOmittedCarbohydrate, exact);
+  }
 
   const ingredients = input.ingredients.map((ingredient, index) => {
     const issues: string[] = [];
@@ -260,7 +297,11 @@ export function calculateGlycemicLoad(
       const validUpperBound = upperBound === undefined || (valid(upperBound) && Boolean(ingredient.upperBoundEvidence));
       const documentedZero = !referenceOnly && valid(estimatedCarbs) && estimatedCarbs === 0 && Boolean(ingredient.negligibleAssumption);
       const smallEstimate = valid(estimatedCarbs) && estimatedCarbs > 0 && estimatedCarbs < MAX_UNMATCHED_GI_INGREDIENT_CARBOHYDRATE_G && Boolean(ingredient.negligibleAssumption);
-      const smallUpperBound = upperBound !== undefined && validUpperBound && upperBound > 0 && upperBound < MAX_UNMATCHED_GI_INGREDIENT_CARBOHYDRATE_G;
+      const exactUpperBound = exactUpperBounds.get(index);
+      const smallUpperBound = upperBound !== undefined && validUpperBound && upperBound > 0
+        && (exactUpperBound
+          ? exactUpperBound.n < BigInt(MAX_UNMATCHED_GI_INGREDIENT_CARBOHYDRATE_G) * exactUpperBound.d
+          : upperBound < MAX_UNMATCHED_GI_INGREDIENT_CARBOHYDRATE_G);
       const smallOmission = !boundedGi && !referenceOnly && (smallEstimate || smallUpperBound);
       if (!documentedZero) {
         if (validUpperBound && upperBound !== undefined) unmatchedCarbohydrateMax += upperBound;
@@ -269,7 +310,7 @@ export function calculateGlycemicLoad(
       }
       if (smallOmission) {
         const omittedAmount = smallUpperBound ? upperBound! : estimatedCarbs!;
-        omittedAvailableCarbohydratePerServingG += omittedAmount;
+        addOmission(omittedAmount, smallUpperBound ? exactUpperBound : undefined);
         if (smallUpperBound) omittedAvailableCarbohydrateUpperBoundPerServingG += upperBound!;
         confidence = "LOW";
       }
@@ -339,6 +380,14 @@ export function calculateGlycemicLoad(
       : null;
     if (availablePerServingRange) availablePerServing = availablePerServingRange.max;
     if (availablePerServing === null || issues.length) unknownCarbohydrate = true;
+    const sourcePer100g = carbohydrateRange?.max ?? availablePer100g;
+    // Rounding can hide a positive source amount even when the reported value is zero.
+    const exactAvailablePerServing = (availablePerServing === 0 || (!boundedGi && ingredient.giRecordId === null))
+      && valid(ingredient.grams) && valid(availablePerServing) && valid(sourcePer100g)
+      ? exactPerServing(ingredient.grams,
+        carbohydrateRange ? decimalFraction(sourcePer100g) : exactAvailableCarbohydrate(sourcePer100g, food),
+      )
+      : null;
 
     const unmatchedGiRange = ingredient.unmatchedGiRange;
     if (unmatchedGiRange !== undefined && (ingredient.giRecordId !== null || (availablePerServing === null || availablePerServing <= 0))) {
@@ -351,9 +400,9 @@ export function calculateGlycemicLoad(
     let giContributionRange: { min: number; max: number } | null = null;
     let matchKind: GlycemicIndexRecord["matchKind"] | null = null;
     let ingredientConfidence: GlycemicIndexRecord["confidence"] | null = null;
-    if (availablePerServing !== null && availablePerServing > 0) {
+    if (availablePerServing !== null && (availablePerServing > 0 || (exactAvailablePerServing && exactAvailablePerServing.n > 0n))) {
       const matchedGi = ingredient.giRecordId ? giById.get(ingredient.giRecordId) : undefined;
-      if (matchedGi) {
+      if (matchedGi && availablePerServing > 0) {
         gi = matchedGi.gi;
         qualityTier = matchedGi.qualityTier;
         matchKind = matchedGi.matchKind ?? "EXACT";
@@ -394,12 +443,23 @@ export function calculateGlycemicLoad(
             hasUnmatchedGiRange = true;
             ingredientConfidence = confidence = "LOW";
           }
-        } else if (!boundedGi && availablePerServing < MAX_UNMATCHED_GI_INGREDIENT_CARBOHYDRATE_G && ingredient.giRecordId === null) {
-          omittedAvailableCarbohydratePerServingG += availablePerServing;
-          confidence = "LOW";
-          issues.push(`Individual sub-1 g contribution omitted and counted toward cumulative 2 g/serving editorial tolerance (${availablePerServing.toFixed(3)} g available carbohydrate): ${reason}`);
+        } else if (!boundedGi && ingredient.giRecordId === null && exactAvailablePerServing && exactAvailablePerServing.n > 0n
+          && exactAvailablePerServing.n < BigInt(MAX_UNMATCHED_GI_INGREDIENT_CARBOHYDRATE_G) * exactAvailablePerServing.d) {
+          const roundedToZero = availablePerServing === 0;
+          const reportedOmission = roundedToZero ? fractionToNumber(exactAvailablePerServing) : availablePerServing;
+          if (!Number.isFinite(reportedOmission) || reportedOmission <= 0) {
+            issues.push("The positive omitted available carbohydrate cannot be reported reliably per serving.");
+          } else {
+            // The public coverage reconciles each reported omission with the recipe total.
+            availablePerServing = reportedOmission;
+            if (availablePerServingRange) availablePerServingRange.max = reportedOmission;
+            addOmission(reportedOmission, exactAvailablePerServing);
+            confidence = "LOW";
+            const amount = roundedToZero ? String(reportedOmission) : reportedOmission.toFixed(3);
+            issues.push(`Individual sub-1 g contribution omitted and counted toward cumulative 2 g/serving editorial tolerance (${amount} g available carbohydrate): ${reason}`);
+          }
         } else issues.push(reason);
-      } else {
+      } else if (availablePerServing > 0) {
         if (match !== "EXACT" || matchedGi!.qualityTier !== "STRONG") ingredientConfidence = "LOW";
         else ingredientConfidence = matchedGi!.confidence ?? "HIGH";
         if (ingredientConfidence === "LOW" || match === "ANALOG" || match === "CATEGORY_MEAN") confidence = "LOW";
@@ -446,7 +506,7 @@ export function calculateGlycemicLoad(
     };
   });
 
-  if (omittedAvailableCarbohydratePerServingG >= CUMULATIVE_OMITTED_CARBOHYDRATE_TOLERANCE_G) blockers.push(`${input.recipeId}: cumulative omitted available carbohydrate is ${omittedAvailableCarbohydratePerServingG.toFixed(3)} g/serving, at or above the 2 g editorial tolerance.`);
+  if (exactOmittedCarbohydrate.n >= BigInt(CUMULATIVE_OMITTED_CARBOHYDRATE_TOLERANCE_G) * exactOmittedCarbohydrate.d) blockers.push(`${input.recipeId}: cumulative omitted available carbohydrate is ${omittedAvailableCarbohydratePerServingG.toFixed(3)} g/serving, at or above the 2 g editorial tolerance.`);
   // Compare the unrounded endpoints and keep the range in the existing display
   // model. A full GK unit is an editorial maximum for this missing-GI route.
   const exactWidthNumerator = exactMax.n * exactMin.d - exactMin.n * exactMax.d;

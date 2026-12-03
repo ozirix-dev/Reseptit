@@ -1,5 +1,6 @@
 import { fingerprint } from './gk80-candidate-model';
 import { validatePointReview, type PointReviewBase } from './gk100-point-packet';
+import { addFractions, decimalFraction, multiplyFractions } from './nutrition-model';
 
 export const MIXED_EVIDENCE_METHOD = 'MIXED_EVIDENCE_V1';
 export const mixedBindingsPath = 'docs/nutrition/gk100-mixed-evidence-bindings.json';
@@ -51,6 +52,8 @@ const nonempty = (value: unknown): value is string => typeof value === 'string' 
 const validSource = (source: Source) => nonempty(source?.locator) && nonempty(source.url)
   && ['https:', 'http:'].includes(new URL(source.url).protocol);
 const identifier = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+type Fraction = ReturnType<typeof decimalFraction>;
+const exceeds = (value: Fraction, limit: Fraction) => value.n * limit.d > limit.n * value.d;
 function blocked(reason: string, index: number): never {
   throw Error(reason + ': ingredient index ' + index);
 }
@@ -72,6 +75,10 @@ export function calculateMixedEvidence(packet: MixedEvidencePacket, originalPath
       || typeof registry.bindings !== 'object') throw Error('INVALID_MIXED_EVIDENCE_REGISTRY');
 
   const seen = new Set<number>();
+  const perServingFactor = { n: 1n, d: 100n * BigInt(packet.servings) };
+  const giScaleFactor = { n: 1n, d: 100n };
+  let exactOmittedCho = decimalFraction(0);
+  let exactPoint = decimalFraction(0);
   const contributions = packet.rows.map(row => {
     const index = row.ingredientIndex;
     const ingredient = packet.ingredients[index];
@@ -97,17 +104,23 @@ export function calculateMixedEvidence(packet: MixedEvidencePacket, originalPath
       blocked('INVALID_MIXED_COMPOSITION', index);
     }
     const availableCho = amount * composition.availablePer100 / (100 * packet.servings);
+    const exactCho = multiplyFractions(multiplyFractions(decimalFraction(amount), decimalFraction(composition.availablePer100)), perServingFactor);
     let gk: number | null = null;
     if (gi.kind === 'UNKNOWN') {
       if (availableCho > 0 && (!('omissionReason' in row) || !nonempty(row.omissionReason))) {
         blocked('UNRESOLVED_POSITIVE_MIXED_GI', index);
       }
-      if (availableCho >= mixedPolicy.omissionIngredientExclusive) blocked('MIXED_OMISSION_EXCEEDS_INGREDIENT_LIMIT', index);
+      if (!Number.isFinite(availableCho) || exactCho.n >= BigInt(mixedPolicy.omissionIngredientExclusive) * exactCho.d) {
+        blocked('MIXED_OMISSION_EXCEEDS_INGREDIENT_LIMIT', index);
+      }
+      exactOmittedCho = addFractions(exactOmittedCho, exactCho);
     } else {
       if (!(availableCho > 0) || !Number.isFinite(gi.value) || gi.value <= 0 || !validSource(gi.source)) {
         blocked('INVALID_MIXED_GI', index);
       }
       gk = availableCho * gi.value / 100;
+      const exactGk = multiplyFractions(multiplyFractions(exactCho, decimalFraction(gi.value)), giScaleFactor);
+      exactPoint = addFractions(exactPoint, exactGk);
     }
     return { ingredientIndex: index, bindingId: row.bindingId, binding, availableCho, gk,
       ...('omissionReason' in row ? { omissionReason: row.omissionReason } : {}) };
@@ -121,10 +134,13 @@ export function calculateMixedEvidence(packet: MixedEvidencePacket, originalPath
   if (![humanGk, codedGk, omittedCho, point].every(Number.isFinite) || humanGk <= 0 || codedGk <= 0) {
     throw Error('MIXED_REQUIRES_HUMAN_GI_AND_CODE');
   }
-  if (omittedCho >= mixedPolicy.omissionTotalExclusive) throw Error('MIXED_OMISSIONS_EXCEED_CUMULATIVE_LIMIT');
+  if (exactOmittedCho.n >= BigInt(mixedPolicy.omissionTotalExclusive) * exactOmittedCho.d) {
+    throw Error('MIXED_OMISSIONS_EXCEED_CUMULATIVE_LIMIT');
+  }
   // Both editorial screens apply to omissions only. Coding uncertainty is reported separately.
-  const omissionStress = omittedCho * mixedPolicy.stressScreenGi / 100;
-  if (omissionStress > mixedPolicy.omissionAbsoluteGkInclusive || omissionStress / point > mixedPolicy.omissionRelativeInclusive) {
+  const exactOmissionStress = multiplyFractions(multiplyFractions(exactOmittedCho, decimalFraction(mixedPolicy.stressScreenGi)), giScaleFactor);
+  if (exceeds(exactOmissionStress, decimalFraction(mixedPolicy.omissionAbsoluteGkInclusive))
+    || exceeds(exactOmissionStress, multiplyFractions(exactPoint, decimalFraction(mixedPolicy.omissionRelativeInclusive)))) {
     throw Error('MIXED_OMISSION_STRESS_EXCEEDS_REVIEW_SCREEN');
   }
 

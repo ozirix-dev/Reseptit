@@ -100,6 +100,38 @@ test('A individual1g and cumulative2g equality still block; higher almond portio
  const c=structuredClone(cases[0]);c.servings=1;c.candidateIngredients=[{name:'one whole gram',grams:1,compositionId:'physical',giId:null,carbohydrateUse:'UPPER_BOUND',note:'Whole weighed mass cap'}];assert.equal(evaluate(c,comps,gis).numericProposal,false);
  c.candidateIngredients=Array.from({length:4},(_,i)=>({...c.candidateIngredients[0],name:String(i),grams:0.5}));assert.equal(evaluate(c,comps,gis).numericProposal,false);
 });
+test('A uses source decimals for composition ceilings at the individual and cumulative omission limits',()=>{
+ const native = comps.find(comp=>comp.id==='F006250')!;
+ assert.equal(native.availablePer100g,4.6);
+ const candidate: Case = {...cases[0],level:'A',servings:69,candidateIngredients:[]};
+ const cap = {name:'fixture cap',compositionId:native.id,giId:null,carbohydrateUse:'UPPER_BOUND',note:'Synthetic cap'} as const;
+ for (const [grams,allowed] of [[1499.9999999999998,true],[1500,false],[1500.0000000000002,false]] as const) {
+  candidate.candidateIngredients=[{...cap,grams}];
+  const result=evaluate(candidate,comps,gis);
+  assert.equal(result.contributions[0].choMax,grams*4.6/100/69);
+  assert.equal(result.numericProposal,allowed,String(grams));
+ }
+ const synthetic = (id: string, amount: number) => ({...native,id,availablePer100g:amount});
+ candidate.servings=1;
+ candidate.candidateIngredients=[{...cap,compositionId:'below-one',grams:999.9999999999999}];
+ const belowOne=evaluate(candidate,[synthetic('below-one',0.1)],gis);
+ assert.equal(belowOne.contributions[0].choMax,1);
+ assert.equal(belowOne.numericProposal,true);
+ for (const [last,allowed] of [[0.9499999999999998,true],[0.95,false],[0.9500000000000001,false]] as const) {
+  const values=[0.35,0.70,last];
+  const records=values.map((amount,index)=>synthetic(String(index),amount));
+  const ingredients=records.map((record,index)=>({
+   ...cap, name:record.id, compositionId:record.id, grams:100,
+   carbohydrateUse:index===1?'AVAILABLE_POINT' as const:'UPPER_BOUND' as const,
+  }));
+  for (const order of [[0,1,2],[1,2,0]]) {
+   candidate.candidateIngredients=order.map(index=>ingredients[index]);
+   const result=evaluate(candidate,records,gis);
+   assert.equal(result.numericProposal,allowed,`last portion ${last}, order ${order.join(',')}`);
+   if (!allowed) assert.match(result.blockers.join(' '),/at or above the 2 g editorial tolerance/);
+  }
+ }
+});
 test('B includes positive unknownGI; cannot turn omission or sensitivity into a sourced result',()=>{
  const c=structuredClone(cases.find(c=>c.recipeId==='congee-riisipuuro')!);c.candidateIngredients.push({name:'unknown starch',grams:0.1,compositionId:'F006077',giId:null,carbohydrateUse:'AVAILABLE_POINT',note:'Positive contribution must not silently disappear'});const r=evaluate(c,comps,gis);assert.equal(r.numericProposal,false);assert.ok(r.blockers.some(b=>b.includes('UNRESOLVED_POSITIVE_GI')));
  const b=results.find(r=>r.recipeId==='japanilainen-kabocha-puuro')!;assert.equal(b.assumptionSensitivity?.kind,'ASSUMPTION_ONLY');assert.equal(b.assumptionSensitivity?.isBiologicalBound,false);assert.equal(b.assumptionSensitivity?.isConfidenceInterval,false);assert.equal(b.rangeKind,'CONDITIONAL_CODING_MODEL');
