@@ -362,6 +362,19 @@ export async function verifyArtifact(dist,sha,{stamp=false,feedbackMode,bookMode
     'Preview noindex meta tag in homepage');
   must(/^Sitemap:\s+https:\/\/www\.recipavo\.com\/sitemap\.xml\s*$/m.test(robots),
     'Production robots sitemap URL missing');
+  const robotsFile = path.join(dist, 'robots.txt');
+  const releaseCommentPrefix = '# Recipavo release:';
+  const releaseComment = releaseCommentPrefix + ' ' + sha;
+  const releaseComments = robots.split(/\r?\n/).filter(line => line.startsWith(releaseCommentPrefix));
+  if (stamp && releaseComments.length === 0) {
+    // Keep the content validator tied to the release even when crawler directives are unchanged.
+    const newline = robots.includes('\r\n') ? '\r\n' : '\n';
+    const separator = robots.endsWith('\n') ? '' : newline;
+    await writeFile(robotsFile, robots + separator + releaseComment + newline, 'utf8');
+  } else {
+    must(releaseComments.length === 1 && releaseComments[0] === releaseComment,
+      'Production robots release comment missing, duplicated or wrong');
+  }
   must(sitemap.includes('<loc>https://www.recipavo.com/'),'Production sitemap origin missing');
   let count=0;
   async function walk(folder) {

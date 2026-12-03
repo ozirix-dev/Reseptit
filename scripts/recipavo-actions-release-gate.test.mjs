@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {mkdtemp,mkdir,writeFile,readFile,rm} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import {createServer} from 'node:http';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {tmpdir} from 'node:os';
@@ -222,6 +224,58 @@ test('production artifact stamp is idempotent; wrong, duplicate, preview stamps 
     await assert.rejects(()=>verifyArtifact(folder,sha),/noindex/);
   }finally{await rm(folder,{recursive:true,force:true});}
 });
+test('robots release stamp preserves directives and changes the content ETag', async t => {
+  const folder = await fixture();
+  t.after(() => rm(folder, {recursive: true, force: true}));
+  const robotsFile = join(folder, 'robots.txt');
+  const sitemapFile = join(folder, 'sitemap.xml');
+  const originalRobots = await readFile(robotsFile, 'utf8');
+  const originalSitemap = await readFile(sitemapFile, 'utf8');
+  const previous = 'b'.repeat(40);
+  let release = {body: originalRobots, sha: previous};
+  // Model a static origin that validates ETags against the bytes it serves.
+  const server = createServer((request, response) => {
+    const etag = '"' + createHash('sha256').update(release.body).digest('hex') + '"';
+    const unchanged = request.headers['if-none-match']?.replace(/^W\//, '') === etag;
+    response.writeHead(unchanged ? 304 : 200, {
+      'Content-Type': 'text/plain; charset=utf-8',
+      'Connection': 'close',
+      ETag: etag,
+      'X-Recipavo-Commit': release.sha,
+    });
+    response.end(unchanged ? undefined : release.body);
+  });
+  t.after(() => new Promise(resolve => server.close(resolve)));
+  await new Promise((resolve, reject) => {
+    server.once('error', reject);
+    server.listen(0, '127.0.0.1', resolve);
+  });
+  const url = `http://127.0.0.1:${server.address().port}/robots.txt`;
+  const before = await fetch(url);
+  assert.equal(await before.text(), originalRobots);
+  const oldEtag = before.headers.get('etag');
+  assert.ok(oldEtag);
+  const conditional = {headers: {'If-None-Match': 'W/' + oldEtag}};
+  assert.equal((await fetch(url, conditional)).status, 304);
+
+  await verifyArtifact(folder, sha, {stamp: true});
+  await verifyArtifact(folder, sha, {stamp: true});
+  await verifyArtifact(folder, sha);
+  release = {body: await readFile(robotsFile, 'utf8'), sha};
+  assert.equal(release.body, originalRobots + '# Recipavo release: ' + sha + '\n');
+  assert.equal(await readFile(sitemapFile, 'utf8'), originalSitemap);
+
+  const after = await fetch(url, conditional);
+  assert.equal(after.status, 200);
+  assert.notEqual(after.headers.get('etag'), oldEtag);
+  assert.equal(after.headers.get('x-recipavo-commit'), sha);
+  assert.equal(await after.text(), release.body);
+
+  await writeFile(robotsFile, originalRobots);
+  await assert.rejects(() => verifyArtifact(folder, sha), /robots release comment/);
+  await writeFile(robotsFile, originalRobots + '# Recipavo release: ' + previous + '\n');
+  await assert.rejects(() => verifyArtifact(folder, sha, {stamp: true}), /robots release comment/);
+});
 test('preview HTML or unstamped artifact never passes',async()=>{
   const folder=await fixture();
   try{
@@ -425,6 +479,7 @@ test('Dry activation and OFF recovery verify the correct public artifact and API
     await writeFile(join(enabled,'data/recipe-book-corpus.json'),corpus.replace(sha,previous));
     await assert.rejects(()=>verifyArtifact(enabled,sha,{bookMode:'on'}),/must match the release SHA/);
     await writeFile(join(enabled,'data/recipe-book-corpus.json'),corpus);
+    await verifyArtifact(enabled,sha,{stamp:true,bookMode:'on'});
     await verifyArtifact(enabled,sha,{bookMode:'on'});
     await writeFile(join(disabled,'index.html'),publicHTML);
     await verifyArtifact(disabled,previous,{stamp:true,bookMode:'off'});
