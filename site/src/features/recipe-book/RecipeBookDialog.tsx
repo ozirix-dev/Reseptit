@@ -83,7 +83,7 @@ export default function RecipeBookDialog({ config, onClose }: { config: BookConf
   const codeInput = useRef<HTMLInputElement>(null);
   const newRecipeButton = useRef<HTMLButtonElement>(null);
   const nextAuthFocus = useRef<"email" | "code" | "book" | null>(null);
-  const nextPageFocus = useRef<{ kind: PageKind; origin: HTMLButtonElement; index: number | null } | null>(null);
+  const nextPageFocus = useRef<{ kind: PageKind; origin: HTMLElement; index: number | null; onlyIfRemoved?: boolean } | null>(null);
   const continueButton = useRef<HTMLButtonElement>(null);
   const retryButton = useRef<HTMLButtonElement>(null);
   const lastRequest = useRef<PendingWrite | undefined>(undefined);
@@ -125,8 +125,9 @@ export default function RecipeBookDialog({ config, onClose }: { config: BookConf
   // committed the appended rows, move only the focus that still belongs to it.
   useLayoutEffect(() => {
     if (pending || !nextPageFocus.current) return;
-    const { kind, origin, index } = nextPageFocus.current;
+    const { kind, origin, index, onlyIfRemoved } = nextPageFocus.current;
     nextPageFocus.current = null;
+    if (onlyIfRemoved && origin.isConnected) return;
     const active = document.activeElement;
     if (active !== origin && (origin.isConnected || active !== document.body)) return;
     const row = index === null ? null
@@ -215,8 +216,14 @@ export default function RecipeBookDialog({ config, onClose }: { config: BookConf
         const label = updated && messages[updated.status];
         setNotice(label ? `Ehdotuksen tila: ${label}.` : updated
           ? "Ehdotuksen tila päivitettiin." : "Ehdotusta ei näy päivitetyssä listassa.");
-        if (document.activeElement === origin && updated?.status !== "checking") {
+        const active = document.activeElement;
+        if (active === origin && updated?.status !== "checking") {
           nextPageFocus.current = { kind: "proposals", origin, index: index < 0 ? null : index };
+        } else if (active instanceof HTMLElement) {
+          const kind = active.closest<HTMLElement>("[data-book-page-row]")?.dataset.bookPageRow;
+          if (kind === "recipes" || kind === "proposals" || kind === "editorial") {
+            nextPageFocus.current = { kind, origin: active, index: null, onlyIfRemoved: true };
+          }
         }
       });
     });

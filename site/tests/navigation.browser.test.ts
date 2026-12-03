@@ -316,7 +316,7 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
     const writes: FixtureWrite[] = [];
     const control = { lostWrite: false, failList: false, expireList: false, conflictWrite: false, failOpen: false, proposal: false, gate: null as Promise<void> | null,
       failPage: false, pageGate: null as Promise<void> | null, pageReads: 0,
-      proposalCheckStatus: "owner_review_pending", proposalLink: false, failCheck: false,
+      proposalCheckStatus: "owner_review_pending", proposalLink: false, extraProposalPage: false, failCheck: false,
       checkGate: null as Promise<void> | null, checks: 0 };
     const responses: Record<string, unknown> = {
       "/auth/v1/otp": {},
@@ -370,6 +370,13 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
                 rightsVersion: "fixture", libraryRevision: "fixture" };
             const last = kind === "proposals" ? 2 : 3;
             return respond({ items: [item], nextCursor: number < last ? { kind, at: "2026-01-01", id: String(number) } : null });
+          }
+          if (body.kind === "proposals" && control.extraProposalPage) {
+            if (body.after_cursor) {
+              return respond({ items: [{ id: "extra-proposal", recipeId: "other-recipe", revision: 1, status: "rejected",
+                publicMatches: [{ title: "Next-page proposal link", path: "/fixture-proposal/" }] }], nextCursor: null });
+            }
+            return respond({ items: proposals, nextCursor: { kind: "proposals", at: "2026-01-01", id: "synthetic-proposal" } });
           }
           return respond({ items: body.kind === "recipes" ? recipes : body.kind === "proposals" ? proposals : [], nextCursor: null });
         }
@@ -736,13 +743,14 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
     } finally { await context.close(); }
   }
 
-  for (const [width, moveFocus] of [[1280, false], [360, false], [360, true]] as const) {
+  for (const [width, focusCase] of [[1280, "row"], [360, "row"], [360, "keep-link"], [360, "removed-link"]] as const) {
     const { context, page, errors, control } = await createPage(enabled);
     let releaseCheck: (() => void) | undefined;
     try {
       control.proposal = true;
       control.proposalCheckStatus = "checking";
-      control.proposalLink = moveFocus;
+      control.proposalLink = focusCase === "keep-link";
+      control.extraProposalPage = focusCase === "removed-link";
       await page.setViewportSize({ width, height: 720 });
       await page.locator(".site-footer .recipe-book-trigger").press("Enter");
       const dialog = page.getByRole("dialog", { name: "Oma reseptikirja", exact: true });
@@ -754,6 +762,11 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
       const row = dialog.getByRole("listitem").filter({ has: page.getByRole("button", { name: "Yritä tarkistusta uudelleen" }) });
       const status = dialog.getByRole("status");
       const focused = page.locator(":focus");
+      const link = dialog.getByRole("link", { name: focusCase === "removed-link" ? "Next-page proposal link" : "Existing proposal link" });
+      if (focusCase === "removed-link") {
+        await dialog.getByRole("button", { name: "Näytä lisää ehdotuksia" }).press("Enter");
+        await link.waitFor();
+      }
       control.failCheck = true;
       await retry.press("Enter");
       await status.filter({ hasText: "Toiminto ei valmistunut" }).waitFor();
@@ -768,9 +781,8 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
       await retry.and(focused).waitFor();
       assert.equal(await retry.getAttribute("aria-disabled"), "true");
       await page.keyboard.press("Enter");
-      const link = dialog.getByRole("link", { name: "Existing proposal link" });
-      if (moveFocus) {
-        await page.keyboard.press("Shift+Tab");
+      if (focusCase !== "row") {
+        await page.keyboard.press(focusCase === "removed-link" ? "Tab" : "Shift+Tab");
         await link.and(focused).waitFor();
       }
       releaseCheck?.();
@@ -778,15 +790,20 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
       const result = dialog.getByRole("listitem").filter({ hasText: "Toimituksen arvioitavana" });
       await status.filter({ hasText: "Ehdotuksen tila: Toimituksen arvioitavana." }).waitFor();
       await retry.waitFor({ state: "detached" });
-      await (moveFocus ? link : result).and(focused).waitFor();
-      if (!moveFocus) {
+      if (focusCase === "removed-link") {
+        await link.waitFor({ state: "detached" });
+        await dialog.getByRole("heading", { name: "Omat ehdotukset" }).and(focused).waitFor();
+      } else if (focusCase === "keep-link") {
+        await link.and(focused).waitFor();
+      } else {
+        await result.and(focused).waitFor();
         assert.notEqual(await result.evaluate(node => getComputedStyle(node).outlineStyle), "none");
         await page.keyboard.press("Tab");
         await result.getByRole("button", { name: "Peru ehdotus" }).and(focused).waitFor();
       }
       assert.equal(control.checks, 2, "repeat Enter during pending must not reissue the check");
       assert.deepEqual(errors, []);
-      t.diagnostic(`Recipe book proposal retry: ${width}px, error then success, ${moveFocus ? "retained intentional focus" : "restored visible row focus"}.`);
+      t.diagnostic(`Recipe book proposal retry: ${width}px, error then success, focus case ${focusCase}.`);
     } finally { releaseCheck?.(); await context.close(); }
   }
 
