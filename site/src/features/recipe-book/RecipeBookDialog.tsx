@@ -190,18 +190,36 @@ export default function RecipeBookDialog({ config, onClose }: { config: BookConf
     } finally { busy.current = false; setPending(false); }
   }
 
-  async function refresh(accessToken: string) {
+  async function refresh(accessToken: string, beforeUpdate?: (proposals: Book["proposals"]) => void) {
     const current = await client.list(accessToken);
     const recipes = await client.cursorPage<Book["recipes"][number]>(accessToken, "recipes", null);
     const proposals = await client.cursorPage<Book["proposals"][number]>(accessToken, "proposals", null);
     const editorial = current.isEditor
       ? await client.cursorPage<EditorialProposal>(accessToken, "editorial", null)
       : { items: [] as EditorialProposal[], nextCursor: null };
+    beforeUpdate?.(proposals.items);
     setBook({ ...current, recipes: recipes.items, proposals: proposals.items });
     setRecipeCursor(recipes.nextCursor); setProposalCursor(proposals.nextCursor);
     setMoreRecipes(recipes.nextCursor !== null); setMoreProposals(proposals.nextCursor !== null);
     setQueue(editorial.items); setEditorCursor(editorial.nextCursor);
     setMoreEditorial(editorial.nextCursor !== null);
+  }
+
+  function retryProposalCheck(id: string, origin: HTMLButtonElement) {
+    if (busy.current || lastRequest.current) return;
+    void execute(async () => {
+      await client.check(token, id);
+      await refresh(token, proposals => {
+        const index = proposals.findIndex(item => item.id === id);
+        const updated = proposals[index];
+        const label = updated && messages[updated.status];
+        setNotice(label ? `Ehdotuksen tila: ${label}.` : updated
+          ? "Ehdotuksen tila päivitettiin." : "Ehdotusta ei näy päivitetyssä listassa.");
+        if (document.activeElement === origin && updated?.status !== "checking") {
+          nextPageFocus.current = { kind: "proposals", origin, index: index < 0 ? null : index };
+        }
+      });
+    });
   }
 
   function appendDistinct<T extends { id: string }>(existing: T[], incoming: T[]): T[] {
@@ -431,10 +449,8 @@ export default function RecipeBookDialog({ config, onClose }: { config: BookConf
       <ul>{book.proposals.map(item => <li key={item.id} data-book-page-row="proposals" tabIndex={-1}>
         {book.recipes.find(entry => entry.id === item.recipeId)?.title ?? "Resepti"} · versio {item.revision} · {messages[item.status]}
         {item.publicMatches?.map(match => <p key={match.path}><a href={match.path}>{match.title}</a></p>)}
-        {item.status === "checking" && <button type="button" disabled={pending || unresolved} onClick={() => void execute(async () => {
-          if (lastRequest.current) return;
-          await client.check(token, item.id); await refresh(token);
-        })}>Yritä tarkistusta uudelleen</button>}
+        {item.status === "checking" && <button type="button" disabled={unresolved} aria-disabled={pending || unresolved}
+          onClick={event => retryProposalCheck(item.id, event.currentTarget)}>Yritä tarkistusta uudelleen</button>}
         {["checking","duplicate_blocked","clarification_needed","owner_review_pending","changes_requested","approved_for_preparation"].includes(item.status) &&
           <button type="button" disabled={pending || unresolved} onClick={() => void execute(() =>
             write("withdraw", item.id, item.revision, null, () => "Ehdotus peruttiin."))}>Peru ehdotus</button>}
