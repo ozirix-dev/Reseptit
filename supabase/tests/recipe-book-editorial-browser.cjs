@@ -1,6 +1,9 @@
 // Local-only, self-cleaning editorial browser fixture. Never use against production.
 const assert=require("node:assert/strict");
 const fs=require("node:fs");
+const {writeRuntimeReport}=require("./recipe-book-runtime-report.cjs");
+const {createFixtureAdmin}=require("./recipe-book-qa-fixtures.cjs");
+let fixtures;
 const path=require("node:path");
 const {randomUUID}=require("node:crypto");
 const {execFileSync}=require("node:child_process");
@@ -28,10 +31,23 @@ async function rpc(name,body,token,key=pub){
   if(!res.ok)throw Error(name+" HTTP "+res.status+" "+(result?.code||""));
   return result;
 }
+let database;
 function db(sql){
-  return execFileSync("docker",["exec","supabase_db_rh261-c5-recipe-book-20261130",
-    "psql","-X","-v","ON_ERROR_STOP=1","-At","-U","postgres","-d","postgres","-c",sql],
-    {encoding:"utf8",timeout:12000}).trim();
+  if(!database){
+    const config=require("node:fs").readFileSync("supabase/config.jsonc","utf8");
+    const project=config.match(/^\s*"project_id"\s*:\s*"([a-z0-9-]+)"/m)?.[1];
+    assert.ok(project,"Local Supabase project identifier unavailable");
+    const container="supabase_db_"+project;
+    const metadata=JSON.parse(execFileSync("docker",["inspect","--format",
+      "{{json .NetworkSettings.Ports}}",container],{encoding:"utf8",timeout:10000}));
+    const label=execFileSync("docker",["inspect","--format",
+      '{{index .Config.Labels "com.supabase.cli.project"}}',container],{encoding:"utf8",timeout:10000}).trim();
+    assert.equal(label,project,"Local Supabase container project differs");
+    assert.ok(metadata?.["5432/tcp"]?.some(binding=>binding.HostPort==="58522"),"Local Supabase DB port differs");
+    database=container;
+  }
+  return execFileSync("docker",["exec",database,"psql","-X","-v","ON_ERROR_STOP=1",
+    "-At","-U","postgres","-d","postgres","-c",sql],{encoding:"utf8",timeout:12000}).trim();
 }
 function grantEditor(id){
   assert.match(id,/^[a-f0-9-]{36}$/i);
@@ -43,10 +59,12 @@ function grantEditor(id){
 function revokeEditor(id){
   assert.match(id,/^[a-f0-9-]{36}$/i);
   db("delete from recipe_book.editorial_users where user_id='"+id+"'");
+  assert.equal(db("select count(*) from recipe_book.editorial_users where user_id='"+id+"'"),"0","Owned test role still exists");
   granted=false;
 }
 async function login(page,dialog,role){
   const email=prefix+"-"+role+"@example.test";
+  const fixtureId=await fixtures.create(email);
   await dialog.getByLabel("Sähköposti").fill(email);
   await dialog.getByRole("button",{name:"Lähetä kertakoodi"}).click();
   await dialog.getByLabel("Kertakoodi").waitFor();
@@ -67,12 +85,14 @@ async function login(page,dialog,role){
   await dialog.getByLabel("Kertakoodi").fill(otp);
   await dialog.getByRole("button",{name:"Kirjaudu",exact:true}).click();
   const session=await (await verify).json();
+  assert.equal(session.user?.id,fixtureId,"Synthetic Auth identity mismatch");
   assert.ok(session.access_token&&session.user?.id);
   await dialog.getByRole("heading",{name:"Omat reseptit",exact:true}).waitFor();
   return session;
 }
 (async()=>{
   try{
+    fixtures=createFixtureAdmin();
     browser=await chromium.launch({executablePath:process.env.BRAVE_PATH,headless:false});
     const context=await browser.newContext({viewport:{width:1280,height:800},serviceWorkers:"block"});
     await context.route("**/*",route=>[base,api,mail].includes(new URL(route.request().url()).origin)
@@ -156,11 +176,14 @@ async function login(page,dialog,role){
       report.cleanup=failures.length?"FAIL":"PASS";
       if(failures.length)report.cleanupFailures=failures;
     }
-    if(browser)await browser.close().catch(()=>{});
+    if(browser){
+      try{await browser.close();}
+      catch{report.cleanup="FAIL";}
+    }
+    report.authCleanup=fixtures ? await fixtures.cleanup() : "NOT_CREATED";
+    if(report.authCleanup!=="PASS")report.cleanup="FAIL";
     report.finishedAt=new Date().toISOString();
-    fs.mkdirSync("qa-results",{recursive:true});
-    const file=path.resolve("qa-results","editorial-"+report.finishedAt.replace(/[:.]/g,"-")+".json");
-    fs.writeFileSync(file,JSON.stringify(report,null,2)+"\n");
+    const file=writeRuntimeReport(report,"editorial");
     console.log(JSON.stringify({...report,report:file},null,2));
     if(report.editorial!=="PASS"||report.decisions!=="PASS"||
        report.cleanup!=="PASS"||report.editorGrantCleanup!=="PASS")process.exitCode=1;

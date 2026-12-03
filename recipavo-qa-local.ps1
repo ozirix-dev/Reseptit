@@ -15,9 +15,9 @@ $project = 'ozirix-dev/Reseptit'
 $guard = Join-Path $env:USERPROFILE '.codex/repo-guard/repo_guard.py'
 $tasks = [ordered]@{
     'pages-safety' = @{ file = 'supabase/tests/recipe-book-fail-closed.test.cjs'; dependency = 'site/node_modules/esbuild' }
-    'pages' = @{ file = 'recipavo-qa-pages-runtime.ps1'; runtime = $true }
-    'integration' = @{ file = 'recipavo-qa-editorial.ps1'; runtime = $true; brave = $true }
-    'browser' = @{ file = 'recipavo-qa-pagination.ps1'; runtime = $true; brave = $true }
+    'pages' = @{ file = 'recipavo-qa-pages-runtime.ps1'; runtime = 'pages-supabase-runtime'; prefix = 'pages-runtime'; passes = @('runtime','auth','isolation','noStore','requestFailClosed','failClosed','cleanup','authCleanup','proposalCleanup','workerCleanup','faultWorkerCleanup','portCleanup','varsCleanup') }
+    'integration' = @{ file = 'recipavo-qa-editorial.ps1'; runtime = 'recipe-book-editorial-browser'; prefix = 'editorial'; brave = $true; passes = @('editorial','decisions','cleanup','authCleanup','editorGrantCleanup') }
+    'browser' = @{ file = 'recipavo-qa-pagination.ps1'; runtime = 'recipe-book-browser-pagination'; prefix = 'pagination'; brave = $true; passes = @('recipes','proposals','cleanup','authCleanup') }
     'nutrition' = @{ file = 'site/package.json'; dependency = 'site/node_modules/tsx'; npm = 'test:nutrition' }
     'glycemic' = @{ file = 'site/package.json'; dependency = 'site/node_modules/tsx'; npm = 'test:glycemic' }
 }
@@ -28,12 +28,15 @@ $selected = switch ($Task) {
     default { $Task }
 }
 $receipt = [ordered]@{
-    schemaVersion = 1
+    schemaVersion = 2
+    runId = [Guid]::NewGuid().ToString('N')
     repository = $project
     expectedHead = $ExpectedHead.ToLowerInvariant()
     head = $null
     pr = if ($PrNumber) { $PrNumber } else { $null }
     task = $Task
+    powershell = $PSVersionTable.PSVersion.ToString()
+    environment = 'local-qa'
     startedUtc = [DateTime]::UtcNow.ToString('o')
     finishedUtc = $null
     checks = @()
@@ -43,7 +46,78 @@ $receipt = [ordered]@{
     publication = if ($Publish) { 'BLOCKED' } else { 'NOT_REQUESTED' }
 }
 foreach ($name in $selected) {
-    $receipt.checks += [ordered]@{task = $name; status = 'NOT_RUN'; sourceSha256 = $null; durationMs = $null}
+    $receipt.checks += [ordered]@{task = $name; status = 'NOT_RUN'; sourceSha256 = $null; durationMs = $null; command = $null; exitCode = $null; reportFile = $null; reportSha256 = $null}
+}
+
+
+function Assert-LocalOrigin {
+    foreach ($mode in @('--no-push','--push')) {
+        $urls = @(& git -C $root remote get-url --all $mode origin 2>$null)
+        if ($LASTEXITCODE -ne 0 -or $urls.Count -ne 1 -or $urls[0] -notmatch '^(?:https://github\.com/|git@github\.com:|ssh://git@github\.com/)ozirix-dev/Reseptit(?:\.git)?$') {
+            throw 'REPOSITORY_ORIGIN_MISMATCH'
+        }
+    }
+}
+
+function Assert-RuntimeReport($check, $step, [DateTimeOffset]$started) {
+    $file = Join-Path $directory $check.reportFile
+    if (-not (Test-Path -LiteralPath $file -PathType Leaf)) { throw 'RUNTIME_REPORT_MISSING' }
+    try {
+        $item = Get-Item -LiteralPath $file -Force
+        if (($item.Attributes -band [IO.FileAttributes]::ReparsePoint) -or $item.Length -gt 1MB) { throw 'Invalid file' }
+        $bytes = [IO.File]::ReadAllBytes($file)
+        $child = [Text.Encoding]::UTF8.GetString($bytes) | ConvertFrom-Json
+        $first = [DateTimeOffset]$child.startedAt
+        $last = [DateTimeOffset]$child.finishedAt
+    } catch { throw 'RUNTIME_REPORT_INVALID' }
+    if ($child.test -cne $step.runtime -or $child.head -cne $receipt.expectedHead -or $child.runId -cne $receipt.runId) {
+        throw 'RUNTIME_REPORT_IDENTITY_MISMATCH'
+    }
+    if ($first -lt $started.AddMilliseconds(-1) -or $last -lt $first -or $last -gt [DateTimeOffset]::UtcNow) {
+        throw 'RUNTIME_REPORT_STALE'
+    }
+    $check.reportSha256 = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($bytes)).ToLowerInvariant()
+    foreach ($field in $step.passes) {
+        if ($child.$field -cne 'PASS') { throw 'RUNTIME_REPORT_CHECK_FAILED' }
+    }
+    if ($check.task -eq 'pages') {
+        foreach ($field in 'requestValidation','bindings','releaseRevision','corpus','supabaseOutage') {
+            if ($child.failClosedCases.$field -cne 'PASS') { throw 'RUNTIME_REPORT_CHECK_FAILED' }
+        }
+    }
+}
+function Invoke-RuntimeChild([string]$Source, [string]$Head) {
+    $process = New-Object System.Diagnostics.Process
+    try {
+        $info = $process.StartInfo
+        $info.FileName = Join-Path $PSHOME 'pwsh.exe'
+        $info.WorkingDirectory = $root
+        $info.UseShellExecute = $false
+        $info.RedirectStandardOutput = $true
+        $info.RedirectStandardError = $true
+        foreach ($argument in @('-NoProfile', '-File', $Source, '-ExpectedHead', $Head)) {
+            $info.ArgumentList.Add($argument)
+        }
+        if (-not $process.Start()) { throw 'RUNTIME_PROCESS_START_FAILED' }
+        $stdout = $process.StandardOutput.BaseStream.CopyToAsync([IO.Stream]::Null)
+        $stderr = $process.StandardError.BaseStream.CopyToAsync([IO.Stream]::Null)
+        $drains = [Threading.Tasks.Task[]]@($stdout, $stderr)
+        if (-not $process.WaitForExit(300000)) {
+            try {
+                $process.Kill($true)
+                $null = $process.WaitForExit(5000)
+            } catch {
+                # The child can exit during termination. Fixture cleanup still requires verification.
+            }
+            throw 'RUNTIME_PROCESS_TIMEOUT_CLEANUP_UNVERIFIED'
+        }
+        if (-not [Threading.Tasks.Task]::WaitAll($drains, 5000)) {
+            throw 'RUNTIME_PROCESS_OUTPUT_DRAIN_TIMEOUT'
+        }
+        return $process.ExitCode
+    } finally {
+        $process.Dispose()
+    }
 }
 
 function Assert-Checkout {
@@ -83,11 +157,13 @@ function Assert-Pr {
 
 $mutex = [Threading.Mutex]::new($false, 'Local\Recipavo.QA')
 $locked = $false
-$directory = Join-Path ([IO.Path]::GetTempPath()) ('recipavo-qa-' + [Guid]::NewGuid().ToString('N'))
+$directory = Join-Path ([IO.Path]::GetTempPath()) ('recipavo-qa-' + $receipt.runId)
 $originalImageRoot = $env:PROJECT_IMAGE_ROOT
 $originalRecipeRoot = $env:RECIPE_SOURCE_ROOT
 $originalBrave = $env:BRAVE_PATH
 $originalPlaywright = $env:RECIPAVO_PLAYWRIGHT_CORE
+$originalRunId = $env:RECIPAVO_QA_RUN_ID
+$originalReport = $env:RECIPAVO_QA_CHILD_REPORT
 try {
     try { $locked = $mutex.WaitOne(0) }
     catch [Threading.AbandonedMutexException] {
@@ -99,12 +175,20 @@ try {
     $root = (Resolve-Path -LiteralPath $RepoPath).ProviderPath
     $gitRoot = [string](& git -C $root rev-parse --show-toplevel 2>$null)
     if ($LASTEXITCODE -ne 0 -or [IO.Path]::GetFullPath($gitRoot) -ne $root) { throw 'NOT_REPOSITORY_ROOT' }
-    if (-not (Test-Path -LiteralPath $guard -PathType Leaf)) { throw 'REPO_GUARD_MISSING' }
-    & python $guard --project $project --path $root check *> $null
-    if ($LASTEXITCODE -ne 0) { throw 'REPO_GUARD_CHECK_FAILED' }
+    Assert-LocalOrigin
+    if ($Publish) {
+        if (-not (Test-Path -LiteralPath $guard -PathType Leaf)) { throw 'REPO_GUARD_MISSING' }
+        & python $guard --project $project --path $root check *> $null
+        if ($LASTEXITCODE -ne 0) { throw 'REPO_GUARD_CHECK_FAILED' }
+    }
     Assert-Checkout
     if ($Publish -and (!$PrNumber -or $Task -eq 'status')) { throw 'PUBLISH_REQUIRES_PR_AND_TEST' }
     if ($PrNumber) { Assert-Pr }
+    if ($WhatIfPreference) {
+        $receipt.overall = 'CHECKED'
+        if ($Publish) { $receipt.publication = 'NOT_RUN' }
+        return
+    }
 
     foreach ($check in $receipt.checks) {
         $step = $tasks[$check.task]
@@ -172,6 +256,8 @@ try {
         }
 
         Assert-Checkout
+        $check.command = if ($step.npm) { "npm run $($step.npm)" } else { $step.file }
+        $started = [DateTimeOffset]::UtcNow
         $timer = [Diagnostics.Stopwatch]::StartNew()
         Push-Location -LiteralPath $root
         try {
@@ -182,7 +268,12 @@ try {
                     try { Assert-BrowserPreview }
                     catch { $check.status = 'BLOCKED'; throw }
                 }
-                & pwsh -NoProfile -File $source -ExpectedHead $receipt.expectedHead *> $null
+                $null = [IO.Directory]::CreateDirectory($directory)
+                $check.reportFile = "$($step.prefix)-$($receipt.runId).json"
+                $env:RECIPAVO_QA_RUN_ID = $receipt.runId
+                $env:RECIPAVO_QA_CHILD_REPORT = Join-Path $directory $check.reportFile
+                try { $runtimeExit = Invoke-RuntimeChild $source $receipt.expectedHead }
+                catch { $check.status = 'FAIL'; $receipt.overall = 'FAIL'; throw }
             } elseif ($step.npm) {
                 if ($check.task -eq 'glycemic') {
                     foreach ($command in @(
@@ -203,7 +294,8 @@ try {
             } else {
                 & node --test $source *> $null
             }
-            $code = $LASTEXITCODE
+            $code = if ($step.runtime) { $runtimeExit } else { $LASTEXITCODE }
+            $check.exitCode = $code
         } finally {
             Pop-Location
             $check.durationMs = $timer.ElapsedMilliseconds
@@ -216,6 +308,10 @@ try {
         if ($step.brave) {
             try { Assert-BrowserPreview }
             catch { $check.status = 'BLOCKED'; throw }
+        }
+        if ($step.runtime) {
+            try { Assert-RuntimeReport $check $step $started }
+            catch { $check.status = 'FAIL'; $receipt.overall = 'FAIL'; throw }
         }
         $check.status = 'PASS'
     }
@@ -259,6 +355,8 @@ try {
     $env:RECIPE_SOURCE_ROOT = $originalRecipeRoot
     $env:BRAVE_PATH = $originalBrave
     $env:RECIPAVO_PLAYWRIGHT_CORE = $originalPlaywright
+    $env:RECIPAVO_QA_RUN_ID = $originalRunId
+    $env:RECIPAVO_QA_CHILD_REPORT = $originalReport
     try {
         $receipt.finishedUtc = [DateTime]::UtcNow.ToString('o')
         $null = [IO.Directory]::CreateDirectory($directory)

@@ -177,3 +177,6 @@ site/src/generated/glycemic-load-filters.generated.ts
 /docs/cloudflare-migration/images-main-20261102.json
 /docs/cloudflare-migration/images-local-20261102.json
 /docs/reports/2026-10-22-v1-5-data/
+
+# Local Pages runtime artifacts
+/site/.wrangler/

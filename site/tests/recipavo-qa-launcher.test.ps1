@@ -5,6 +5,8 @@ $global:qa_realGit = (Get-Command git.exe).Source
 $global:qa_realNode = (Get-Command node.exe).Source
 $global:qa_testHead = $ExpectedHead
 $global:qa_fail = $false
+$global:qa_fixtureMode = 'valid'
+$global:qa_wrongOrigin = $false
 $global:qa_mockApplyStatus = $null
 $global:qa_missing = $false
 $global:qa_changeDuring = $false
@@ -12,6 +14,10 @@ $global:qa_lookupCount = 0
 $global:qa_guardCalls = [Collections.Generic.List[string]]::new()
 $global:qa_expectedPr = 41
 function git {
+    if ($global:qa_wrongOrigin -and $args -contains 'get-url') {
+        $global:LASTEXITCODE = 0
+        return 'https://github.com/ozirix-dev/Other.git'
+    }
     if ($args -contains 'symbolic-ref') { $global:LASTEXITCODE = 0; return 'test/qa-synthetic' }
     & $global:qa_realGit @args
     $global:LASTEXITCODE = $LASTEXITCODE
@@ -88,7 +94,34 @@ function Invoke-RestMethod {
     } else { $global:qa_testHead }
     @{ revision = $revision }
 }
-function pwsh {
+function New-Object {
+    param([string]$TypeName)
+    if ($TypeName -cne 'System.Diagnostics.Process') { throw 'Unexpected mocked object type' }
+    $process = [pscustomobject]@{
+        StartInfo = [Diagnostics.ProcessStartInfo]::new()
+        StandardOutput = @{BaseStream=[IO.Stream]::Null}
+        StandardError = @{BaseStream=[IO.Stream]::Null}
+        ExitCode = 0
+    }
+    $process | Add-Member ScriptMethod Start {
+        $childArgs = $this.StartInfo.ArgumentList
+        Invoke-SyntheticChild @childArgs
+        return $true
+    }
+    $process | Add-Member ScriptMethod WaitForExit {
+        param($Timeout)
+        if ($Timeout -notin @(300000,5000)) { throw 'Unexpected runtime deadline' }
+        return ($Timeout -eq 5000 -or $global:qa_fixtureMode -ne 'timeout')
+    }
+    $process | Add-Member ScriptMethod Kill {
+        param($EntireTree)
+        if (-not $EntireTree) { throw 'Expected owned process tree termination' }
+        $global:qa_timeoutTerminated = $true
+    }
+    $process | Add-Member ScriptMethod Dispose {}
+    return $process
+}
+function Invoke-SyntheticChild {
     $expectedPath = Join-Path $RepoPath $global:qa_runtimeFile
     $expectedPlaywright = Join-Path $RepoPath 'site/node_modules/playwright-core'
     if ($args.Count -ne 5 -or $args[0] -ne '-NoProfile' -or $args[1] -ne '-File' -or
@@ -99,6 +132,32 @@ function pwsh {
     if ($global:qa_previewCalls -ne 1) { throw 'Preview was not checked before runtime dispatch' }
     $global:qa_runtimeCalls++
     $global:LASTEXITCODE = 0
+    if ($global:qa_fixtureMode -in @('missing','timeout')) { return }
+    $test = if ($global:qa_runtimeFile -eq 'recipavo-qa-pagination.ps1') { 'recipe-book-browser-pagination' } else { 'recipe-book-editorial-browser' }
+    $now = [DateTimeOffset]::UtcNow
+    $report = [ordered]@{
+        test=$test; head=$global:qa_testHead; runId=$env:RECIPAVO_QA_RUN_ID
+        startedAt=$now.ToString('o'); finishedAt=$now.ToString('o')
+        recipes='PASS'; proposals='PASS'; cleanup='PASS'
+        editorial='PASS'; decisions='PASS'; editorGrantCleanup='PASS'; authCleanup='PASS'
+        ignoredSecret='SYNTHETIC_SECRET_SHOULD_STAY_PRIVATE'
+    }
+    switch ($global:qa_fixtureMode) {
+        'invalid' {
+            [IO.File]::WriteAllText($env:RECIPAVO_QA_CHILD_REPORT, '{ broken JSON')
+            return
+        }
+        'old' {
+            $report.startedAt=$now.AddDays(-1).ToString('o')
+            $report.finishedAt=$now.AddDays(-1).ToString('o')
+        }
+        'wrong-id' { $report.runId = '9'*32 }
+        'wrong-head' { $report.head = '8'*40 }
+        'wrong-test' { $report.test = 'foreign-child' }
+        'cleanup-fail' { $report.cleanup = 'FAIL' }
+        'auth-cleanup-fail' { $report.authCleanup = 'FAIL' }
+    }
+    [IO.File]::WriteAllText($env:RECIPAVO_QA_CHILD_REPORT, ($report | ConvertTo-Json -Compress))
 }
 function Check-Case {
     param($Name, $Overall, $Publication, $Reason, $ExitCode, $ExpectedGuardCalls, $Extra)
@@ -116,27 +175,28 @@ function Check-Case {
     if ($receipt.overall -ne $Overall -or $receipt.publication -ne $Publication -or
         $receipt.reason -ne $Reason -or $exitCodeSeen -ne $ExitCode -or
         ($global:qa_guardCalls -join ',') -ne $ExpectedGuardCalls -or
+        ($Overall -eq 'CHECKED' -and @($receipt.checks | Where-Object status -ne 'NOT_RUN').Count) -or
         $raw.Contains('SYNTHETIC_SECRET_SHOULD_STAY_PRIVATE')) {
         throw "$Name mismatch, exit $exitCodeSeen, guard $global:qa_guardCalls, receipt $raw"
     }
     "$Name PASS"
 }
-Check-Case default PASS NOT_REQUESTED $null 0 'check' @{}
-Check-Case simulation PASS SIMULATED $null 0 'check,issue-comment' @{Publish=$true; PrNumber=41; WhatIf=$true}
+Check-Case default PASS NOT_REQUESTED $null 0 '' @{}
+Check-Case whatif CHECKED NOT_RUN $null 0 'check' @{Publish=$true; PrNumber=41; WhatIf=$true}
 Check-Case wrong-head BLOCKED BLOCKED HEAD_MISMATCH 1 'check' @{Publish=$true; PrNumber=41; WhatIf=$true; ExpectedHead=('0'*40)}
 Check-Case wrong-pr BLOCKED BLOCKED PR_IDENTITY_MISMATCH 1 'check' @{Publish=$true; PrNumber=42; WhatIf=$true}
 Check-Case no-pr BLOCKED BLOCKED PUBLISH_REQUIRES_PR_AND_TEST 1 'check' @{Publish=$true; WhatIf=$true}
 Check-Case no-test BLOCKED BLOCKED PUBLISH_REQUIRES_PR_AND_TEST 1 'check' @{Task='status'; Publish=$true; PrNumber=41; WhatIf=$true}
 $global:qa_fail = $true
-Check-Case failed-test FAIL BLOCKED TEST_EXIT_17 1 'check' @{Publish=$true; PrNumber=41; WhatIf=$true}
+Check-Case failed-test FAIL BLOCKED TEST_EXIT_17 1 'check' @{Publish=$true; PrNumber=41; Confirm=$false}
 $global:qa_fail = $false
 $global:qa_missing = $true
-Check-Case blocked-dependency BLOCKED BLOCKED LOCAL_DEPENDENCY_MISSING 1 'check' @{Publish=$true; PrNumber=41; WhatIf=$true}
+Check-Case blocked-dependency BLOCKED BLOCKED LOCAL_DEPENDENCY_MISSING 1 'check' @{Publish=$true; PrNumber=41; Confirm=$false}
 $global:qa_missing = $false
 $global:qa_changeDuring = $true
-Check-Case changed-pr BLOCKED BLOCKED PR_IDENTITY_MISMATCH 1 'check' @{Publish=$true; PrNumber=41; WhatIf=$true}
+Check-Case changed-pr BLOCKED BLOCKED PR_IDENTITY_MISMATCH 1 'check' @{Publish=$true; PrNumber=41; Confirm=$false}
 $global:qa_changeDuring = $false
-Check-Case post-failure-run PASS NOT_REQUESTED $null 0 'check' @{}
+Check-Case post-failure-run PASS NOT_REQUESTED $null 0 '' @{}
 
 $global:qa_mockApplyStatus = 'created'
 Check-Case mock-apply PASS APPLIED $null 0 'check,issue-comment,mock-apply' @{Publish=$true; PrNumber=41; Confirm=$false}
@@ -154,9 +214,9 @@ try {
             $global:qa_previewCalls = 0
             $global:qa_runtimeCalls = 0
             if ($mode -eq 'match') {
-                Check-Case "$task-matching-preview" PASS NOT_REQUESTED $null 0 'check' @{Task=$task}
+                Check-Case "$task-matching-preview" PASS NOT_REQUESTED $null 0 '' @{Task=$task}
             } else {
-                Check-Case "$task-wrong-preview-$mode" BLOCKED NOT_REQUESTED BROWSER_PREVIEW_REVISION_UNVERIFIED 1 'check' @{Task=$task}
+                Check-Case "$task-wrong-preview-$mode" BLOCKED NOT_REQUESTED BROWSER_PREVIEW_REVISION_UNVERIFIED 1 '' @{Task=$task}
             }
             $expectedCalls = if ($mode -eq 'before') { 0 } else { 1 }
             if ($global:qa_runtimeCalls -ne $expectedCalls -or $global:qa_previewCalls -ne ($expectedCalls + 1)) {
@@ -171,3 +231,31 @@ try {
     $env:RECIPAVO_PLAYWRIGHT_CORE = $originalPlaywright
 }
 'playwright-environment-restored PASS'
+
+$global:qa_wrongOrigin = $true
+Check-Case wrong-repo BLOCKED NOT_REQUESTED REPOSITORY_ORIGIN_MISMATCH 1 '' @{}
+$global:qa_wrongOrigin = $false
+$global:qa_runtimeFile = 'recipavo-qa-pagination.ps1'
+$global:qa_runtimeCalls = 0
+$global:qa_previewCalls = 0
+Check-Case whatif-no-runtime CHECKED NOT_REQUESTED $null 0 '' @{Task='browser';WhatIf=$true}
+Check-Case whatif-no-content-preparation CHECKED NOT_REQUESTED $null 0 '' @{Task='glycemic';WhatIf=$true}
+if ($global:qa_runtimeCalls -ne 0 -or $global:qa_previewCalls -ne 0) { throw 'WhatIf dispatched runtime work' }
+foreach ($fixture in @(
+    @{mode='missing'; reason='RUNTIME_REPORT_MISSING'},
+    @{mode='invalid'; reason='RUNTIME_REPORT_INVALID'},
+    @{mode='old'; reason='RUNTIME_REPORT_STALE'},
+    @{mode='wrong-id'; reason='RUNTIME_REPORT_IDENTITY_MISMATCH'},
+    @{mode='wrong-head'; reason='RUNTIME_REPORT_IDENTITY_MISMATCH'},
+    @{mode='wrong-test'; reason='RUNTIME_REPORT_IDENTITY_MISMATCH'},
+    @{mode='cleanup-fail'; reason='RUNTIME_REPORT_CHECK_FAILED'},
+    @{mode='auth-cleanup-fail'; reason='RUNTIME_REPORT_CHECK_FAILED'},
+    @{mode='timeout'; reason='RUNTIME_PROCESS_TIMEOUT_CLEANUP_UNVERIFIED'}
+)) {
+    $global:qa_fixtureMode = $fixture.mode
+    $global:qa_previewCalls = 0
+    $global:qa_runtimeCalls = 0
+    Check-Case "runtime-$($fixture.mode)" FAIL BLOCKED $fixture.reason 1 'check' @{Task='browser';Publish=$true;PrNumber=41;Confirm=$false}
+}
+
+if (-not $global:qa_timeoutTerminated) { throw "Runtime timeout did not terminate its owned process tree" }

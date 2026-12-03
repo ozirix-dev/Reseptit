@@ -1,4 +1,5 @@
-async page => {
+const { randomUUID } = require("node:crypto");
+module.exports = async (page, fixtures, beforeMobile) => {
  const base='http://127.0.0.1:4173';
  const localApi='http://127.0.0.1:58521';
  const mail='http://127.0.0.1:58524';
@@ -28,9 +29,10 @@ async page => {
  // Native Brave 200% zoom remains a separate manual/browser-context acceptance test.
  const overflow=await modal.evaluate(el=>({width:el.scrollWidth,client:el.clientWidth}));
  if(overflow.width>overflow.client+1)throw Error('Dialog horizontal overflow at default browser zoom');
- const runId=String(Date.now());
+ const runId=randomUUID();
  async function login(id) {
    const email='book-brave-'+runId+'-'+id+'@example.test';
+   const userId=await fixtures.create(email);
    await modal.getByLabel('Sähköposti').fill(email);
    await modal.getByRole('button',{name:'Lähetä kertakoodi'}).click();
    await modal.getByLabel('Kertakoodi').waitFor({timeout:6000});
@@ -47,7 +49,11 @@ async page => {
    const otp=/\b[0-9]{6}\b/.exec(raw.Text??'') ?? />\s*([0-9]{6})\s*</.exec(raw.HTML??'');
    if(!otp)throw Error('Email did not include a six-character OTP template');
    await modal.getByLabel('Kertakoodi').fill(otp[1]??otp[0]);
+   const verified=page.waitForResponse(response=>response.url()===localApi+'/auth/v1/verify' &&
+     response.request().method()==='POST',{timeout:10000});
    await modal.getByRole('button',{name:'Kirjaudu',exact:true}).click();
+   const session=await verified;
+   if(!session.ok() || (await session.json()).user?.id!==userId)throw Error('Synthetic Auth identity mismatch');
    await modal.getByRole('heading',{name:'Omat reseptit',exact:true}).waitFor({timeout:7000});
  }
  await login('a');
@@ -109,6 +115,7 @@ async page => {
  if(await modal.getByText('Peruttu',{exact:true}).count())throw Error('Cross-account proposal status disclosure');
  if(await modal.getByText(privateNote,{exact:true}).count())throw Error('Cross-account private note disclosure');
  // Mobile-width regression: the authenticated dialog must remain usable without horizontal clipping.
+ await beforeMobile();
  await page.setViewportSize({width:375,height:667});
  const mobile=await modal.evaluate(el=>{
    const rect=el.getBoundingClientRect();
@@ -122,5 +129,5 @@ async page => {
  await modal.waitFor({state:'detached'});
  await page.waitForFunction(() => document.activeElement?.textContent?.trim() === 'Oma reseptikirja',null,{timeout:3000});
  if(failures.length)throw Error('Browser errors: '+failures.join('; '));
- return {mailpitOtp:2,create:true,open:true,edit:true,otherAccountIsolation:true,proposalIsolation:true,privateNoteIsolation:true,delete:true,rightsConfirmation:true,proposalCreated:true,withdrawn:true,focusReturn:true,defaultZoomOverflow:true,mobile375Layout:true,mobileFocusReturn:true,nativeZoom200Verified:false};
+ return {mailpitOtp:2,create:true,open:true,edit:true,otherAccountIsolation:true,proposalIsolation:true,privateNoteIsolation:true,delete:true,rightsConfirmation:true,proposalCreated:true,withdrawn:true,focusReturn:true,defaultZoomOverflow:true,mobile375Layout:true,mobileFocusReturn:true};
 }

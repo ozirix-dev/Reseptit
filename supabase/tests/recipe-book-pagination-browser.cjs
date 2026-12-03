@@ -1,7 +1,10 @@
 // Repeatable, self-cleaning Playwright acceptance test for 100+ private recipes.
-// Only synthetic local accounts. No DB reset, no service_role key and no editor grants.
+// Only synthetic local accounts. No DB reset or editor grants.
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
+const {writeRuntimeReport}=require("./recipe-book-runtime-report.cjs");
+const {createFixtureAdmin}=require("./recipe-book-qa-fixtures.cjs");
+let fixtures;
 const path = require("node:path");
 const { execFileSync } = require("node:child_process");
 const { randomUUID } = require("node:crypto");
@@ -32,6 +35,7 @@ const write = (action,target,revision,value)=>({action,target,expected_revision:
   request_id:randomUUID(),rights_version:null});
 async function login(page,modal) {
   const email=prefix+"@example.test";
+  const fixtureId=await fixtures.create(email);
   await modal.getByLabel("Sähköposti").fill(email);
   await modal.getByRole("button",{name:"Lähetä kertakoodi"}).click();
   await modal.getByLabel("Kertakoodi").waitFor();
@@ -54,12 +58,14 @@ async function login(page,modal) {
   await modal.getByLabel("Kertakoodi").fill(otp);
   await modal.getByRole("button",{name:"Kirjaudu",exact:true}).click();
   const result=await (await verify).json();
+  assert.equal(result.user?.id,fixtureId,"Synthetic Auth identity mismatch");
   assert.ok(result.access_token,"No access token");
   await modal.getByRole("heading",{name:"Omat reseptit",exact:true}).waitFor();
   return result.access_token;
 }
 (async()=>{
   try {
+    fixtures=createFixtureAdmin();
     browser=await chromium.launch({executablePath:process.env.BRAVE_PATH,headless:false});
     const context=await browser.newContext({viewport:{width:1280,height:800},serviceWorkers:"block"});
     await context.route("**/*",route=>[base,api,mail].includes(new URL(route.request().url()).origin)
@@ -136,11 +142,14 @@ async function login(page,modal) {
       report.cleanup=failures.length?"FAIL":"PASS";
       if(failures.length)report.cleanupFailures=failures;
     }
-    if(browser)await browser.close().catch(()=>{});
+    if(browser){
+      try{await browser.close();}
+      catch{report.cleanup="FAIL";}
+    }
+    report.authCleanup=fixtures ? await fixtures.cleanup() : "NOT_CREATED";
+    if(report.authCleanup!=="PASS")report.cleanup="FAIL";
     report.finishedAt=new Date().toISOString();
-    fs.mkdirSync("qa-results",{recursive:true});
-    const file=path.resolve("qa-results","pagination-"+report.finishedAt.replace(/[:.]/g,"-")+".json");
-    fs.writeFileSync(file,JSON.stringify(report,null,2)+"\n");
+    const file=writeRuntimeReport(report,"pagination");
     console.log(JSON.stringify({...report,report:file},null,2));
     if(report.recipes!=="PASS"||report.proposals!=="PASS"||report.cleanup!=="PASS")process.exitCode=1;
   }

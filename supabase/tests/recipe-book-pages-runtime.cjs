@@ -1,7 +1,8 @@
-// Real wrangler Pages dev runtime acceptance. No handler imports or mocked fetch.
+// Normal request through Wrangler Pages dev, plus isolated workerd fault cases.
 // Requires prebuilt site/dist and local-only Supabase test credentials.
 const assert=require("node:assert/strict");
 const fs=require("node:fs");
+const {writeRuntimeReport}=require("./recipe-book-runtime-report.cjs");
 const path=require("node:path");
 const {spawn,execFileSync}=require("node:child_process");
 const {randomUUID}=require("node:crypto");
@@ -32,7 +33,7 @@ const fixtureEmails=new Set();
 let createdVars=null;
 let workerLog="";
 const redact=text=>String(text).replace(/sb_(?:secret|publishable)_[A-Za-z0-9_-]+/g,"[REDACTED_KEY]").replace(/Bearer\s+[A-Za-z0-9._-]+/gi,"Bearer [REDACTED]");
-const report={test:"pages-supabase-runtime",head,startedAt:new Date().toISOString(),
+const report={failClosedCases:{requestValidation:"NOT_RUN",bindings:"NOT_RUN",releaseRevision:"NOT_RUN",corpus:"NOT_RUN",supabaseOutage:"NOT_RUN"},faultWorkerCleanup:"NOT_STARTED",test:"pages-supabase-runtime",head,startedAt:new Date().toISOString(),
   runtime:"BLOCKED",auth:"BLOCKED",isolation:"BLOCKED",noStore:"BLOCKED",failClosed:"BLOCKED",
   cleanup:"NOT_RUN",error:null};
 async function request(url,body,headers={}){
@@ -130,6 +131,83 @@ async function check(id,authorization,from=origin){
     Origin:from,...(authorization?{Authorization:"Bearer "+authorization}:{})
   });
 }
+
+function resolveFaultRuntime() {
+  // Resolve the Miniflare bundled with the already-required Wrangler installation.
+  const paths=[site];
+  for(const entry of (process.env.PATH??"").split(path.delimiter).filter(Boolean)){
+    const bin=entry.replace(/^"|"$/g,"");
+    paths.push(path.join(bin,"node_modules","wrangler"));
+    if(path.basename(bin)===".bin")paths.push(path.join(path.dirname(bin),"wrangler"));
+  }
+  for(const root of paths){
+    let wrangler;
+    try{wrangler=require.resolve("wrangler/package.json",{paths:[root]});}
+    catch(error){if(error.code!=="MODULE_NOT_FOUND")throw error;continue;}
+    return require(require.resolve("miniflare",{paths:[path.dirname(wrangler)]}));
+  }
+  throw Error("Wrangler package unavailable to the Pages fault-runtime test");
+}
+async function runFailClosedCases(values){
+  const {Miniflare,convertV4MiniflareOptions}=resolveFaultRuntime();
+  const {build}=require(path.join(site,"node_modules/esbuild"));
+  const {outputFiles}=await build({
+    stdin:{contents:'import { onRequest } from "./functions/api/recipe-book-check"; export default { fetch(request,env) { return onRequest({request,env}); } };',resolveDir:site},
+    bundle:true,format:"esm",write:false,
+  });
+  const fixtures=[
+    {name:"bindings",bindings:{...values,RECIPAVO_BOOK_SERVICE_KEY:""},status:404,auth:0,assets:0},
+    {name:"releaseRevision",bindings:{...values,RECIPAVO_BOOK_RELEASE_SHA:(head[0]==="a"?"b":"a").repeat(40)},status:503,auth:1,assets:1},
+    {name:"corpus",bindings:values,status:503,auth:1,assets:1},
+    {name:"supabaseOutage",bindings:values,status:503,auth:1,assets:0},
+  ];
+  for(const item of fixtures){
+    report.failClosedCases[item.name]="FAIL";
+    let authCalls=0, assetCalls=0, unexpectedCalls=0;
+    const options={
+      host:"127.0.0.1",port:0,modules:true,script:outputFiles[0].text,compatibilityDate:"2026-11-21",
+      bindings:item.bindings,
+      serviceBindings:{ASSETS:async request=>{
+        assetCalls++;
+        if(new URL(request.url).pathname!=="/data/recipe-book-corpus.json"){
+          unexpectedCalls++;
+          return new Response(null,{status:404});
+        }
+        return Response.json(item.name==="corpus"?{...corpus,recipes:[]}:corpus);
+      }},
+      outboundService:async request=>{
+        if(request.method!=="GET"||request.url!==api+"/auth/v1/user"){
+          unexpectedCalls++;
+          return new Response(null,{status:500});
+        }
+        authCalls++;
+        // Fault injection at the owned worker's network boundary. Shared Supabase stays up.
+        if(item.name==="supabaseOutage")return new Response(null,{status:503});
+        return fetch(request.url,{
+          headers:{apikey:request.headers.get("apikey"),Authorization:request.headers.get("authorization")},
+          redirect:"manual",signal:AbortSignal.timeout(6000),
+        });
+      },
+    };
+    const faultWorker=new Miniflare(convertV4MiniflareOptions?convertV4MiniflareOptions(options):options);
+    try{
+      const response=await faultWorker.dispatchFetch(runtime+"/api/recipe-book-check",{
+        method:"POST",headers:{Origin:origin,Authorization:"Bearer "+token,"Content-Type":"application/json"},
+        body:JSON.stringify({id:proposal.id}),signal:AbortSignal.timeout(10000),
+      });
+      assert.ok(await response.clone().text()==="{}",item.name+" generic rejection");
+      await assertSafeFailure(response,item.name,item.status);
+      assert.equal(unexpectedCalls,0,item.name+" unexpected asset or outbound request");
+      assert.equal(authCalls,item.auth,item.name+" auth request count");
+      assert.equal(assetCalls,item.assets,item.name+" corpus request count");
+    }finally{
+      try{await faultWorker.dispose();}
+      catch(error){report.faultWorkerCleanup="FAIL";throw error;}
+    }
+    report.failClosedCases[item.name]="PASS";
+  }
+  report.faultWorkerCleanup="PASS";
+}
 (async()=>{
   try{
     assert.ok(!fs.existsSync(vars)&&!fs.existsSync(alternateVars),
@@ -182,6 +260,7 @@ async function check(id,authorization,from=origin){
       {id:proposal.id,unexpected:true},{Origin:origin,Authorization:"Bearer "+token}),
       "extra request field",400);
     report.requestFailClosed="PASS";
+    report.failClosedCases.requestValidation="PASS";
     const otherContent={...content,title:"qa-foreign-"+randomUUID()};
     otherRecipe=await rpc("write",write("create",null,null,otherContent),publishable,otherToken);
     otherProposal=await rpc("write",write("propose",otherRecipe.id,otherRecipe.revision,null),publishable,otherToken);
@@ -195,8 +274,9 @@ async function check(id,authorization,from=origin){
     assert.ok(!validBody.includes("PRIVATE-RUNTIME-ONLY"));
     assert.ok(!validBody.includes(service)&&!validBody.includes(jwt),"Success response leaked credentials");
     report.noStore="PASS";
-    // Request-validation checks pass, but binding/revision/corpus/outage injection is pending.
-    report.failClosed="BLOCKED";
+    await runFailClosedCases(values);
+    assert.ok(Object.values(report.failClosedCases).every(value=>value==="PASS"));
+    report.failClosed="PASS";
   }catch(error){report.error=String(error?.message||error);
     if(report.runtime==="PASS"&&report.auth==="PASS"&&report.isolation==="PASS"&&report.noStore==="PASS")
       report.failClosed="FAIL";
@@ -287,21 +367,16 @@ async function check(id,authorization,from=origin){
       report.varsCleanup="FAIL";report.cleanup="FAIL";
       report.varsCleanupError=redact(error?.message||error);
     }
+    if(report.faultWorkerCleanup==="FAIL")cleanupFailures.push("fault worker cleanup failed");
     if(cleanupFailures.length){report.cleanup="FAIL";report.cleanupError=cleanupFailures.join("; ");}
     else if(report.authCleanup==="PASS"&&report.proposalCleanup==="PASS"&&
       report.workerCleanup==="PASS"&&report.portCleanup==="PASS"&&report.varsCleanup==="PASS"){
       report.cleanup="PASS";
     }else if(report.cleanup!=="FAIL")report.cleanup="BLOCKED";
     if(report.error)report.runtimeDiagnostic=redact(workerLog.slice(-4000));
-    // Keep partial test results explicit: a missing fault-injection suite is never PASS.
-    report.failClosedCases={
-      requestValidation:report.requestFailClosed==="PASS"?"PASS":"NOT_RUN",
-      bindings:"NOT_RUN",releaseRevision:"NOT_RUN",corpus:"NOT_RUN",supabaseOutage:"NOT_RUN"
-    };
+
     report.finishedAt=new Date().toISOString();
-    fs.mkdirSync("qa-results",{recursive:true});
-    const file=path.resolve("qa-results","pages-runtime-"+report.finishedAt.replace(/[:.]/g,"-")+".json");
-    fs.writeFileSync(file,JSON.stringify(report,null,2)+"\n");
+    const file=writeRuntimeReport(report,"pages-runtime");
     console.log(JSON.stringify({...report,report:file},null,2));
     if(["runtime","auth","isolation","noStore","failClosed","cleanup"].some(k=>report[k]!=="PASS") || report.workerCleanup==="FAIL" || report.varsCleanup==="FAIL" || report.portCleanup==="FAIL")
       process.exitCode=1;
