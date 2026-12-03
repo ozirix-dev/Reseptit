@@ -526,6 +526,19 @@ test("riskier browser changes add only their relevant deep suites", () => {
   assert.ok(search.unitTests.includes("tests/recipe-search.test.ts"));
 });
 
+test("every main push reaches revision-bound CI, while README-only changes stay lightweight", () => {
+  const workflow = readFileSync(new URL("../../.github/workflows/pages.yml", import.meta.url), "utf8");
+  const push = workflow.match(/^  push:\n([\s\S]*?)(?=^  pull_request:)/m);
+  assert.ok(push, "main push trigger must exist");
+  assert.match(push[1], /^    branches: \[main\]$/m);
+  assert.doesNotMatch(push[1], /^    paths(?:-ignore)?:/m);
+  const plan = applyEventPolicy(classifyPaths(["README.md"]), "push");
+  assert.equal(plan.full, false);
+  assert.equal(plan.runBuild, false);
+  assert.equal(plan.runBrowser, false);
+  assert.equal(plan.needsNode, false);
+});
+
 test("recipe book source-only UI changes run the dialog regression suite", () => {
   for (const file of ["site/src/features/recipe-book/RecipeBookDialog.tsx", "site/src/features/recipe-book/recipe-book.css"]) {
     const plan = classifyPaths([file]);
