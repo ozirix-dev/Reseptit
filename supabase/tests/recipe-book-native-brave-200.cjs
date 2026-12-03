@@ -9,6 +9,7 @@ const path = require("node:path");
 const { execFileSync } = require("node:child_process");
 const { createHash } = require("node:crypto");
 const { writeRuntimeReport } = require("./recipe-book-runtime-report.cjs");
+const { observePreviewBuild } = require("./recipe-book-qa-preview.cjs");
 const flow = require("./recipe-book-browser.playwright.js");
 const { createFixtureAdmin } = require("./recipe-book-qa-fixtures.cjs");
 const { chromium } = require(process.env.RECIPAVO_PLAYWRIGHT_CORE || "playwright-core");
@@ -65,8 +66,10 @@ async function metrics(page) {
       args: ["--no-first-run", "--no-default-browser-check"]
     });
     const page = context.pages()[0] || await context.newPage();
+    const assertPreviewBuild = await observePreviewBuild(page, new URL(base).origin, head);
     await page.goto(base, { waitUntil: "domcontentloaded", timeout: 15000 });
     await assertBrowserCorpus(page, result.previewBefore);
+    await assertPreviewBuild();
     result.browserVersion = await page.evaluate(() => navigator.userAgent);
     const baseline = await metrics(page);
     result.baselineDpr = baseline.dpr;
@@ -104,6 +107,8 @@ async function metrics(page) {
     result.previewAfter = await assertPreview();
     assert.equal(result.previewAfter.sha256, result.previewBefore.sha256, "Preview changed during test");
     await assertBrowserCorpus(page, result.previewAfter);
+    await assertPreviewBuild();
+    result.appBuild = "PASS";
     result.status = "PASS";
   } catch (error) {
     result.error = String(error.message || error).replace(/sb_(?:secret|publishable)_[\w-]+|Bearer\s+[\w.-]+/gi, "[REDACTED]");

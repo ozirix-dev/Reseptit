@@ -2,10 +2,15 @@ name: Recipavo QA launcher
 on:
   pull_request:
     paths: &qa_paths
-      - recipavo-qa-local.ps1
+      - 'recipavo-qa-*.ps1'
       - site/tests/recipavo-qa-launcher.test.ps1
-      - supabase/tests/recipe-book-fail-closed.test.cjs
+      - 'supabase/tests/recipe-book-*.cjs'
+      - supabase/tests/recipe-book-browser.playwright.js
       - site/functions/api/recipe-book-check.ts
+      - site/scripts/write-local-qa-build-evidence.mjs
+      - site/scripts/write-local-qa-build-evidence.d.mts
+      - site/tests/recipe-book-qa-evidence.test.ts
+      - .gitignore
       - site/package.json
       - site/package-lock.json
       - .github/workflows/recipavo-qa-launcher.yml
@@ -32,6 +37,9 @@ jobs:
           node-version: '22'
       - name: Install test dependencies
         run: npm.cmd ci --no-fund --no-audit
+        working-directory: site
+      - name: Test build evidence and fixture recovery
+        run: node --import tsx --test tests/recipe-book-qa-evidence.test.ts
         working-directory: site
       - name: Test local receipts and simulated publication
         run: |

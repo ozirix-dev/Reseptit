@@ -105,9 +105,10 @@ Natiivin 200 % zoomin voi ajaa repon juuresta PowerShell 7:llä:
 
     pwsh -NoProfile -File ./recipavo-qa-native-brave.ps1 -ExpectedHead (git rev-parse HEAD)
 
-Ajo tarvitsee täsmärevision paikallisen esikatselun, sen paikallisen
-dist-korpuksen, lukitustiedoston mukaisen Playwrightin sekä paikalliset
+Ajo tarvitsee yllä kuvatun `npm run build:qa` -koonnin ja sen paikallisen
+esikatselun, lukitustiedoston mukaisen Playwrightin sekä paikalliset
 Supabase- ja Mailpit-palvelut. Testi käyttää asennettua Bravea ja omaa
-väliaikaista profiilia. Se varmistaa korpuksen tavut ennen ja jälkeen,
-mittaa aidon selainzoomin ennen mobiiliemulointia ja tarkistaa
-omien synteettisten Auth-tilien sekä profiilin siivouksen.
+väliaikaista profiilia. Se varmistaa korpuksen tavut ennen testiä ja sen
+jälkeen sekä vertaa selaimen lataamia HTML-, JavaScript- ja CSS-vastauksia
+koontikuittiin. Se mittaa aidon selainzoomin ennen mobiiliemulointia ja
+tarkistaa omien synteettisten Auth-tilien sekä profiilin siivouksen.

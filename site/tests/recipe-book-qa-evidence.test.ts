@@ -4,8 +4,9 @@ import { EventEmitter } from "node:events";
 import { createRequire } from "node:module";
 import { copyFile, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { join, posix } from "node:path";
 import { test } from "node:test";
+import { parse } from "yaml";
 import { assertLocalQaBuildCheckout, writeLocalQaBuildEvidence } from "../scripts/write-local-qa-build-evidence.mjs";
 
 const require = createRequire(import.meta.url);
@@ -15,6 +16,49 @@ const origin = "http://127.0.0.1:4173";
 const head = "1".repeat(40);
 const html = "<!doctype html><script type=module src=/assets/index.js></script>";
 const js = "export const build = 'current';";
+
+test("Windows QA is triggered by its launcher, runtime and build evidence inputs", async () => {
+  const workflow = new URL("../../.github/workflows/recipavo-qa-launcher.yml", import.meta.url);
+  const { on } = parse(await readFile(workflow, "utf8"));
+  const paths: string[] = on.pull_request.paths;
+  assert.deepEqual(on.push.paths, paths);
+  const pathsInPriorityOrder = [...paths].reverse();
+  const triggersQa = (file: string) => {
+    const lastMatch = pathsInPriorityOrder.find(pattern => posix.matchesGlob(file, pattern.replace(/^!/, "")));
+    return lastMatch !== undefined && !lastMatch.startsWith("!");
+  };
+
+  for (const file of [
+    "recipavo-qa-local.ps1",
+    "recipavo-qa-recipe-book.ps1",
+    "recipavo-qa-pages-runtime.ps1",
+    "recipavo-qa-editorial.ps1",
+    "recipavo-qa-pagination.ps1",
+    "recipavo-qa-native-brave.ps1",
+    "site/tests/recipavo-qa-launcher.test.ps1",
+    "supabase/tests/recipe-book-fail-closed.test.cjs",
+    "supabase/tests/recipe-book-pages-runtime.cjs",
+    "supabase/tests/recipe-book-editorial-browser.cjs",
+    "supabase/tests/recipe-book-pagination-browser.cjs",
+    "supabase/tests/recipe-book-native-brave-200.cjs",
+    "supabase/tests/recipe-book-qa-fixtures.cjs",
+    "supabase/tests/recipe-book-qa-preview.cjs",
+    "supabase/tests/recipe-book-runtime-report.cjs",
+    "supabase/tests/recipe-book-browser.playwright.js",
+    "site/functions/api/recipe-book-check.ts",
+    "site/scripts/write-local-qa-build-evidence.mjs",
+    "site/scripts/write-local-qa-build-evidence.d.mts",
+    "site/tests/recipe-book-qa-evidence.test.ts",
+    "site/package.json",
+    "site/package-lock.json",
+    ".github/workflows/recipavo-qa-launcher.yml",
+    ".gitignore",
+  ]) assert.equal(triggersQa(file), true, file);
+
+  for (const file of ["docs/recipe-book-shared-qa.md", "supabase/tests/other.test.cjs"]) {
+    assert.equal(triggersQa(file), false, file);
+  }
+});
 
 function serve(page: EventEmitter, url: string, type: string, body: string) {
   page.emit("response", {
@@ -35,7 +79,7 @@ test("QA evidence requires the pinned clean source tree before and after a build
   await mkdir(join(repo, "site", "scripts"), { recursive: true });
   const script = join(repo, "site", "scripts", "write-local-qa-build-evidence.mjs");
   await copyFile(new URL("../scripts/write-local-qa-build-evidence.mjs", import.meta.url), script);
-  await writeFile(join(repo, ".gitignore"), "site/dist/\nsite/dist.recipavo-qa-build.json\n");
+  await copyFile(new URL("../../.gitignore", import.meta.url), join(repo, ".gitignore"));
   const builder = join(repo, "test-npm.cjs");
   await writeFile(builder, [
     'const fs = require("node:fs");',
