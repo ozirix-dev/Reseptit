@@ -1,10 +1,13 @@
 import { predecessorForGkSourceCorrection } from "../scripts/gk-source-correction-history";
 import { restoreGkSourceCorrectionReport } from "./history/gk-source-correction-report";
 import assert from "node:assert/strict";
+import { execFileSync, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { readFile } from "node:fs/promises";
+import { cp, mkdir, mkdtemp, readFile, rm, symlink, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
 import path from "node:path";
 import test from "node:test";
+import { pathToFileURL } from "node:url";
 import manifest from "./history/gk-source-corrections-candidate.json";
 import { canonicalGkFoodRecords } from "../scripts/gk-food-records";
 import { publicUnroundedGlycemicLoad } from "../scripts/glycemic-load-filter";
@@ -150,5 +153,90 @@ test("public GK projection withholds raw unrounded totals for held originals", (
     assert.equal(row.glycemicLoadPerServing, null, id);
     assert.equal(row.glycemicLoadRangePerServing, null, id);
     assert.equal(row.confidence, null, id);
+  }
+});
+
+test("public GK generator serializes a held raw subtotal as null and preserves calculated values", { timeout: 60_000 }, async () => {
+  const reviewed = await json("docs/nutrition/gk-reviewed-portions.json");
+  // Already-public calculated originals prove these identities take the normal
+  // legacy projection, without a recipe-specific HOLD or portion review gate.
+  const originals = glycemicLoadPilotResults.filter(row => row.status === "CALCULATED" && !reviewed[row.recipeId]).slice(0, 3);
+  assert.equal(originals.length, 3, "three ordinary calculated originals are required");
+  const cases = [
+    { recipeId: originals[0]!.recipeId, status: "INSUFFICIENT SOURCE DATA", confidence: null,
+      glycemicLoadPerServing: null, glycemicLoadRangePerServing: null, unroundedGlycemicLoadPerServing: 4.123 },
+    { recipeId: originals[1]!.recipeId, status: "CALCULATED", confidence: originals[1]!.confidence,
+      glycemicLoadPerServing: 4.1, glycemicLoadRangePerServing: null, unroundedGlycemicLoadPerServing: 4.123 },
+    { recipeId: originals[2]!.recipeId, status: "CALCULATED", confidence: originals[2]!.confidence,
+      glycemicLoadPerServing: 0, glycemicLoadRangePerServing: null, unroundedGlycemicLoadPerServing: 0 },
+  ];
+  const scratch = await mkdtemp(path.join(tmpdir(), "recipavo-public-gk-"));
+  const checkout = path.join(scratch, "checkout");
+  const git = (cwd: string, ...args: string[]) => execFileSync("git", ["-C", cwd, ...args], {
+    encoding: "utf8", timeout: 30_000,
+  });
+  try {
+    // Reuse the image-pipeline test's isolated checkout pattern. Git history
+    // remains readable, but the index, generated files and audit are private.
+    const head = git(root, "rev-parse", "HEAD").trim();
+    git(root, "clone", "--quiet", "--shared", "--no-checkout", "--", root, checkout);
+    git(checkout, "checkout", "--quiet", "--detach", head);
+    const tracked = git(root, "diff", "--name-only", "-z", "--no-renames", "HEAD");
+    const untracked = git(root, "ls-files", "--others", "--exclude-standard", "-z", "--", "site", "reseptit", "kaannokset", "docs", "meta");
+    for (const file of new Set((tracked + untracked).split("\0").filter(Boolean))) {
+      // Directory ignore rules need not hide a caller's dependency/output symlinks.
+      if (["site/node_modules", "site/src/generated"].some(dir => file === dir || file.startsWith(dir + "/"))) continue;
+      const target = path.join(checkout, file);
+      await mkdir(path.dirname(target), { recursive: true });
+      try {
+        await cp(path.join(root, file), target, { verbatimSymlinks: true });
+      } catch (error) {
+        if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
+        await rm(target, { force: true });
+      }
+    }
+    const fixtureSite = path.join(checkout, "site");
+    await symlink(path.join(root, "site/node_modules"), path.join(fixtureSite, "node_modules"), process.platform === "win32" ? "junction" : "dir");
+    const generatedDir = path.join(fixtureSite, "src/generated");
+    await mkdir(generatedDir, { recursive: true });
+    // Copy only the prepared input as regular bytes; all GK outputs must be
+    // created by this run, with no inherited output or symlink destinations.
+    await writeFile(path.join(generatedDir, "content.generated.ts"), await read("site/src/generated/content.generated.ts"));
+    const generator = "site/scripts/glycemic-load-pilot.ts";
+    const source = await read(generator);
+    const projection = "const legacyPublicResults = results.flatMap((result) => {";
+    assert.equal(source.split(projection).length, 2, "locate the real public projection exactly once");
+    // Inject only final input data in the disposable copy, after the internal
+    // report is written. The production projection and serialization stay intact.
+    const injected = `for (const fixture of ${JSON.stringify(cases)}) {
+  const matches = results.filter(result => result.recipeId === fixture.recipeId);
+  if (matches.length !== 1 || reviewedPortions[fixture.recipeId]) throw new Error("Invalid public GK fixture identity");
+  Object.assign(matches[0], fixture);
+}
+`;
+    await writeFile(path.join(checkout, generator), source.replace(projection, injected + projection));
+    const env = { ...process.env };
+    delete env.RECIPE_SOURCE_ROOT;
+    const run = spawnSync(process.execPath, ["--import", "tsx", "scripts/glycemic-load-pilot.ts"], {
+      cwd: fixtureSite, env, encoding: "utf8", timeout: 30_000, maxBuffer: 8 * 1024 * 1024,
+    });
+    assert.equal(run.status, 0, `GK generator failed (${run.error ?? run.signal ?? "exit"}):\n${run.stdout}\n${run.stderr}`);
+    const generated = await import(pathToFileURL(path.join(fixtureSite, "src/generated/glycemic-load-pilot.generated.ts")).href) as typeof import("../src/generated/glycemic-load-pilot.generated");
+    for (const [index, fixture] of cases.entries()) {
+      const row = byId(generated.glycemicLoadPilotResults, fixture.recipeId);
+      assert.equal(row.status, fixture.status, fixture.recipeId);
+      assert.equal(row.unroundedGlycemicLoadPerServing, index === 0 ? null : fixture.unroundedGlycemicLoadPerServing, fixture.recipeId + " serialized unrounded GK");
+      assert.equal(row.glycemicLoadPerServing, fixture.glycemicLoadPerServing, fixture.recipeId);
+      assert.equal(row.glycemicLoadRangePerServing, null, fixture.recipeId);
+      assert.equal(row.confidence, fixture.confidence, fixture.recipeId);
+    }
+    const fixtureIds = new Set(cases.map(row => row.recipeId));
+    assert.deepEqual(generated.glycemicLoadPilotResults.filter(row => !fixtureIds.has(row.recipeId)), glycemicLoadPilotResults.filter(row => !fixtureIds.has(row.recipeId)));
+    assert.deepEqual(generated.glycemicLoadAdditionalResults, glycemicLoadAdditionalResults);
+    const audit = await json("tmp/nutrition/glycemic-load-pilot.json");
+    const fixtureAudit = JSON.parse(await readFile(path.join(checkout, "tmp/nutrition/glycemic-load-pilot.json"), "utf8"));
+    assert.deepEqual({ ...fixtureAudit, generatedAt: null }, { ...audit, generatedAt: null }, "public fixture leaves the internal audit unchanged");
+  } finally {
+    await rm(scratch, { recursive: true, force: true });
   }
 });
