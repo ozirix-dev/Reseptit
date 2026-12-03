@@ -303,6 +303,8 @@ function verifyBookCorpus(contents,sha) {
 
 export async function verifyArtifact(dist,sha,{stamp=false,feedbackMode,bookMode}={}) {
   assertSha(sha);
+  const robotsFile = path.join(dist, 'robots.txt');
+  must((await lstat(robotsFile)).isFile(),'Production robots.txt must be a regular file');
   const headersFile=path.join(dist,'_headers');
   let headers;
   try {headers=await readFile(headersFile,'utf8');}
@@ -353,7 +355,7 @@ export async function verifyArtifact(dist,sha,{stamp=false,feedbackMode,bookMode
   must(revisions.length===1 && revisions[0]===sha,'Artifact revision stamp mismatch');
   const [html,robots,sitemap]=await Promise.all([
     readFile(path.join(dist,'index.html'),'utf8'),
-    readFile(path.join(dist,'robots.txt'),'utf8'),
+    readFile(robotsFile,'utf8'),
     readFile(path.join(dist,'sitemap.xml'),'utf8'),
   ]);
   if (bookMode!==undefined) must(bookTrigger.test(html)===(bookMode==='on'),'Recipe book artifact trigger disagrees with release mode');
@@ -362,6 +364,18 @@ export async function verifyArtifact(dist,sha,{stamp=false,feedbackMode,bookMode
     'Preview noindex meta tag in homepage');
   must(/^Sitemap:\s+https:\/\/www\.recipavo\.com\/sitemap\.xml\s*$/m.test(robots),
     'Production robots sitemap URL missing');
+  const releaseCommentPrefix = '# Recipavo release:';
+  const releaseComment = releaseCommentPrefix + ' ' + sha;
+  const releaseComments = robots.split(/\r?\n/).filter(line => line.startsWith(releaseCommentPrefix));
+  if (stamp && releaseComments.length === 0) {
+    // Keep the content validator tied to the release even when crawler directives are unchanged.
+    const newline = robots.includes('\r\n') ? '\r\n' : '\n';
+    const separator = robots.endsWith('\n') ? '' : newline;
+    await writeFile(robotsFile, robots + separator + releaseComment + newline, 'utf8');
+  } else {
+    must(releaseComments.length === 1 && releaseComments[0] === releaseComment,
+      'Production robots release comment missing, duplicated or wrong');
+  }
   must(sitemap.includes('<loc>https://www.recipavo.com/'),'Production sitemap origin missing');
   let count=0;
   async function walk(folder) {
