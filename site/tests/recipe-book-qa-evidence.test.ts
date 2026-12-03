@@ -1,11 +1,12 @@
 import assert from "node:assert/strict";
+import { execFileSync, spawnSync } from "node:child_process";
 import { EventEmitter } from "node:events";
 import { createRequire } from "node:module";
-import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { copyFile, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { writeLocalQaBuildEvidence } from "../scripts/write-local-qa-build-evidence.mjs";
+import { assertLocalQaBuildCheckout, writeLocalQaBuildEvidence } from "../scripts/write-local-qa-build-evidence.mjs";
 
 const require = createRequire(import.meta.url);
 const { observePreviewBuild } = require("../../supabase/tests/recipe-book-qa-preview.cjs");
@@ -24,6 +25,53 @@ function serve(page: EventEmitter, url: string, type: string, body: string) {
     body: async () => Buffer.from(body),
   });
 }
+
+test("QA evidence requires the pinned clean source tree before and after a build", async (t) => {
+  const repo = await mkdtemp(join(tmpdir(), "recipavo-qa-clean-source-"));
+  t.after(() => rm(repo, { recursive: true, force: true }));
+  const git = (...args: string[]) => execFileSync("git", args, { cwd: repo, encoding: "utf8" });
+  git("init", "--quiet");
+  await writeFile(join(repo, "app.js"), "export const clean = true;\n");
+  await mkdir(join(repo, "site", "scripts"), { recursive: true });
+  const script = join(repo, "site", "scripts", "write-local-qa-build-evidence.mjs");
+  await copyFile(new URL("../scripts/write-local-qa-build-evidence.mjs", import.meta.url), script);
+  await writeFile(join(repo, ".gitignore"), "site/dist/\nsite/dist.recipavo-qa-build.json\n");
+  const builder = join(repo, "test-npm.cjs");
+  await writeFile(builder, [
+    'const fs = require("node:fs");',
+    'fs.mkdirSync("dist/data", { recursive: true });',
+    'fs.writeFileSync("dist/data/recipe-book-corpus.json", JSON.stringify({ revision: process.env.RECIPAVO_BOOK_RELEASE_SHA }));',
+    'fs.writeFileSync("../app.js", "export const dirty = true;");',
+    'fs.writeFileSync("dist/index.html", "<!doctype html>");',
+    'fs.writeFileSync("dist/app.js", fs.readFileSync("../app.js"));',
+  ].join("\n"));
+  git("add", ".");
+  git("-c", "user.name=QA", "-c", "user.email=qa@example.test", "commit", "-qm", "QA fixture");
+  const pinned = git("rev-parse", "HEAD").trim();
+  assertLocalQaBuildCheckout(repo, pinned);
+  await writeFile(join(repo, "app.js"), "export const clean = false;\n");
+  assert.throws(() => assertLocalQaBuildCheckout(repo, pinned), /clean checkout/);
+  git("update-index", "--assume-unchanged", "app.js");
+  assert.throws(() => assertLocalQaBuildCheckout(repo, pinned), /visible source files/);
+  git("update-index", "--no-assume-unchanged", "app.js");
+  await writeFile(join(repo, "app.js"), "export const clean = true;\n");
+  assert.throws(() => assertLocalQaBuildCheckout(repo, "3".repeat(40)), /HEAD does not match/);
+  assertLocalQaBuildCheckout(repo, pinned);
+  const simulatedBuild = spawnSync(process.execPath, [script], { cwd: repo, encoding: "utf8", env: {
+    ...process.env, npm_lifecycle_event: "build:qa", npm_execpath: builder,
+    VITE_RECIPAVO_BOOK_LOCAL_TEST: "true", VITE_RECIPAVO_BOOK_ENABLED: "true",
+    RECIPAVO_BOOK_RELEASE_SHA: pinned,
+  } });
+  assert.equal(simulatedBuild.status, 1, simulatedBuild.stderr);
+  assert.match(simulatedBuild.stderr, /clean checkout/);
+  await writeFile(join(repo, "app.js"), "export const clean = true;\n");
+  assertLocalQaBuildCheckout(repo, pinned);
+  await assert.rejects(observePreviewBuild(new EventEmitter(), origin, pinned, join(repo, "site", "dist")),
+    /receipt does not match the tested HEAD/);
+
+  await writeFile(join(repo, "untracked-source.js"), "export const injected = true;\n");
+  assert.throws(() => assertLocalQaBuildCheckout(repo, pinned), /clean checkout/);
+});
 
 test("browser build evidence binds the document, entry script and later loaded app assets", async (t) => {
   const workspace = await mkdtemp(join(tmpdir(), "recipavo-qa-build-"));
