@@ -66,6 +66,7 @@
 }
 .recipe-book-dialog button:enabled:not([aria-disabled="true"]):hover { text-decoration: underline; }
 .recipe-book-dialog button:disabled,
+.recipe-book-dialog form button:disabled,
 .recipe-book-dialog fieldset:disabled button,
 .recipe-book-dialog input:disabled,
 .recipe-book-dialog textarea:disabled { background: #eef3eb; color: var(--ink-soft); cursor: not-allowed; }
