@@ -7,6 +7,7 @@ import path from "node:path";
 import test from "node:test";
 import manifest from "./history/gk-source-corrections-candidate.json";
 import { canonicalGkFoodRecords } from "../scripts/gk-food-records";
+import { publicUnroundedGlycemicLoad } from "../scripts/glycemic-load-filter";
 import { calculateGlycemicLoad, type GlycemicIndexRecord, type GlycemicLoadRecipeInput, type GlycemicLoadResult } from "../scripts/glycemic-load-model";
 import { glycemicLoadEvidenceHash, glycemicLoadInputHash } from "../scripts/glycemic-load-recipe-binding";
 import type { FoodRecord } from "../scripts/nutrition-model";
@@ -128,5 +129,26 @@ test("GK priority queue: capture current canonical original/public/variant scope
     const visible=publicRows.find(x=>x.recipeId===id);
     assert.ok(pilot.sourceHashes[id]&&pilot.calculationInputHashes[id]&&pilot.calculationEvidenceHashes[id],id);
     console.log("GK-PRIORITY "+JSON.stringify({id,originalStatus:current.status,originalGk:current.glycemicLoadPerServing,originalRange:current.glycemicLoadRangePerServing,resultSha256:sha(current),source:pilot.sourceHashes[id],input:pilot.calculationInputHashes[id],evidence:pilot.calculationEvidenceHashes[id],publicStatus:visible?.status??null,publicGk:visible?.glycemicLoadPerServing??null,publicRange:visible?.glycemicLoadRangePerServing??null,publicPortion:visible?.portionEvidence??null,variants:pilot.gkOnlyVariants.filter(v=>v.recipeId===id).map(v=>({versionId:v.versionId,sha256:sha(v)})),releaseBinding:pilot.originalReleaseBindings[id]??null}));
+  }
+});
+
+test("public GK projection withholds raw unrounded totals for held originals", () => {
+  const stale = { status: "INSUFFICIENT SOURCE DATA", unroundedGlycemicLoadPerServing: 4.123 };
+  assert.equal(publicUnroundedGlycemicLoad(stale), null);
+  assert.equal(publicUnroundedGlycemicLoad({...stale, unroundedGlycemicLoadPerServing: 0}), null);
+  for (const value of [4.123, 0, null, undefined]) {
+    assert.equal(publicUnroundedGlycemicLoad({status: "CALCULATED", unroundedGlycemicLoadPerServing: value}), value);
+  }
+  for (const row of publicRows) {
+    if (row.status !== "CALCULATED") {
+      assert.equal(row.unroundedGlycemicLoadPerServing ?? null, null, row.recipeId);
+    }
+  }
+  for (const id of ["char-siu", "pellava-puuro-pahkinoilla", "kookos-lime-kanacurry"]) {
+    const row = byId(publicRows, id);
+    assert.equal(row.status, "INSUFFICIENT SOURCE DATA", id);
+    assert.equal(row.glycemicLoadPerServing, null, id);
+    assert.equal(row.glycemicLoadRangePerServing, null, id);
+    assert.equal(row.confidence, null, id);
   }
 });
