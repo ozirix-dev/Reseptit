@@ -268,7 +268,10 @@ function classifyPaths(paths, { forceFull = false, classificationFailed = false,
     }
     if (file.startsWith("site/src/") && /\.(?:tsx|css)$/.test(file)) {
       addBrowserSuite(plan, "smoke");
-      if (file === "site/src/SiteNavigation.tsx") {
+      if (file.startsWith("site/src/features/recipe-book/")) {
+        // The essential smoke test does not exercise the private book dialog.
+        addBrowserSuite(plan, "ui");
+      } else if (file === "site/src/SiteNavigation.tsx") {
         addBrowserSuite(plan, "ui");
         addBrowserSuite(plan, "routes");
       } else if (file === "site/src/router.tsx" || file === "site/src/SeoMeta.tsx") {
