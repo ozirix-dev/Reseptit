@@ -318,7 +318,7 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
       failPage: false, pageGate: null as Promise<void> | null, pageReads: 0,
       proposalCheckStatus: "owner_review_pending", proposalLink: false, extraProposalPage: false, failCheck: false,
       checkGate: null as Promise<void> | null, checks: 0,
-      listGate: null as Promise<void> | null, secondProposalStatus: null as string | null };
+      editorialAccess: true, listGate: null as Promise<void> | null, secondProposalStatus: null as string | null };
     const responses: Record<string, unknown> = {
       "/auth/v1/otp": {},
       "/auth/v1/verify": { access_token: "synthetic-navigation-token" },
@@ -356,7 +356,7 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
           if (control.listGate) { const gate = control.listGate; control.listGate = null; await gate; }
           if (control.expireList) { control.expireList = false; return respond({}, 401); }
           if (control.failList) { control.failList = false; return respond({}, 503); }
-          return respond({ recipes, proposals, isEditor: pagination && !otherAccount });
+          return respond({ recipes, proposals, isEditor: pagination && control.editorialAccess && !otherAccount });
         }
         if (url.pathname === "/rest/v1/rpc/recipe_book_cursor_page") {
           if (pagination && !otherAccount) {
@@ -446,6 +446,104 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
     await page.locator(".site-primary-nav").waitFor();
     return { context, page, errors, requests, writes, saved, control };
   }
+  for (const [width, testCase] of [
+    [360, "editorial-removed"], [1280, "editorial-focus-moved"],
+    [1280, "refresh-expired-clean"], [360, "refresh-expired-dirty"],
+    [360, "refresh-error-dirty"],
+  ] as const) {
+    await t.test("Manual refresh: " + testCase, async () => {
+      const editorialCase = testCase.startsWith("editorial");
+      const { context, page, errors, requests, writes, control } = await createPage(enabled, "fi", editorialCase);
+      let releaseList: (() => void) | undefined;
+      try {
+        await page.setViewportSize({ width, height: 720 });
+        await page.locator(".site-footer .recipe-book-trigger").press("Enter");
+        const dialog = page.getByRole("dialog", { name: "Oma reseptikirja", exact: true });
+        const email = dialog.getByLabel("Sähköposti");
+        await email.fill("refresh@example.test");
+        await dialog.getByRole("button", { name: "Lähetä kertakoodi" }).press("Enter");
+        await dialog.getByLabel("Kertakoodi").fill("123456");
+        await dialog.getByRole("button", { name: "Kirjaudu", exact: true }).press("Enter");
+
+        const focused = page.locator(":focus");
+        const refresh = dialog.getByRole("button", { name: "Päivitä lista", exact: true });
+        const status = dialog.getByRole("status");
+        const title = dialog.getByLabel("Nimi", { exact: true });
+        const newRecipe = dialog.getByRole("button", { name: "Luo oma resepti", exact: true });
+        await newRecipe.and(focused).waitFor();
+        if (testCase.endsWith("dirty")) {
+          await newRecipe.press("Enter");
+          await title.fill("Synthetic unsaved manual refresh draft");
+        }
+        const previousReads = requests.filter(url => url === "/rest/v1/rpc/recipe_book_read").length;
+        control.listGate = new Promise<void>(resolve => { releaseList = resolve; });
+        await refresh.press("Enter");
+        await status.filter({ hasText: "Toimintoa käsitellään…" }).waitFor();
+        await refresh.and(focused).waitFor();
+
+        const editorialHeading = dialog.getByRole("heading", { name: "Toimituksen arvioitavat ehdotukset" });
+        const editorialMore = dialog.getByRole("button", { name: "Näytä lisää toimituksen ehdotuksia" });
+        const recipesMore = dialog.getByRole("button", { name: "Näytä lisää reseptejä", exact: true });
+        async function tabTo(target: Locator, key: "Tab" | "Shift+Tab") {
+          for (let step = 0; step < 12 && !(await target.and(focused).count()); step++) {
+            await page.keyboard.press(key);
+          }
+          await target.and(focused).waitFor({ timeout: 2500 });
+        }
+        if (editorialCase) {
+          await editorialHeading.waitFor();
+          await tabTo(editorialMore, "Tab");
+          if (testCase === "editorial-focus-moved") await tabTo(recipesMore, "Shift+Tab");
+          control.editorialAccess = false;
+        }
+        if (testCase.startsWith("refresh-expired")) control.expireList = true;
+        if (testCase === "refresh-error-dirty") control.failList = true;
+        releaseList?.();
+
+        if (editorialCase) {
+          await status.filter({ hasText: "Lista päivitettiin." }).waitFor();
+          await editorialHeading.waitFor({ state: "detached" });
+          await editorialMore.waitFor({ state: "detached" });
+          const target = testCase === "editorial-removed" ? refresh : recipesMore;
+          const actual = await page.evaluate(() => ({
+            tag: document.activeElement?.tagName,
+            name: document.activeElement?.tagName === "BODY" ? "" : document.activeElement?.textContent?.trim(),
+          }));
+          assert.equal(await target.and(focused).count(), 1, JSON.stringify(actual));
+          if (testCase === "editorial-removed") {
+            await page.keyboard.press("Tab");
+            await newRecipe.and(focused).waitFor();
+          }
+        } else if (testCase.startsWith("refresh-expired")) {
+          const message = testCase.endsWith("dirty")
+            ? "Istunto päättyi. Tallentamatonta sisältöä ei voitu säilyttää. Tarkista reseptikirjasi uudelleen kirjautumisen jälkeen."
+            : "Kirjaudu uudelleen.";
+          assert.equal((await status.filter({ hasText: message }).innerText()).trim(), message);
+          await email.and(focused).waitFor();
+          assert.equal(await title.count(), 0);
+          assert.equal(await refresh.count(), 0);
+          await email.fill("refresh@example.test");
+          await dialog.getByRole("button", { name: "Lähetä kertakoodi" }).press("Enter");
+          await dialog.getByLabel("Kertakoodi").fill("123456");
+          await dialog.getByRole("button", { name: "Kirjaudu", exact: true }).press("Enter");
+          await newRecipe.and(focused).waitFor();
+          await newRecipe.press("Enter");
+          assert.equal(await title.inputValue(), "");
+        } else {
+          assert.equal((await status.filter({ hasText: "Toiminto ei valmistunut." }).innerText()).trim(),
+            "Toiminto ei valmistunut. Tarkista tiedot ja yritä uudelleen.");
+          await refresh.and(focused).waitFor();
+          assert.equal(await title.inputValue(), "Synthetic unsaved manual refresh draft");
+        }
+        const reauthenticated = testCase.startsWith("refresh-expired");
+        assert.equal(requests.filter(url => url === "/rest/v1/rpc/recipe_book_read").length,
+          previousReads + (reauthenticated ? 2 : 1));
+        assert.deepEqual(writes, []);
+        assert.deepEqual(errors, []);
+      } finally { releaseList?.(); await context.close(); }
+    });
+  }
+
   const off = await createPage(disabled);
   try {
     assert.equal(await off.page.locator(".recipe-book-trigger").count(), 0, "disabled feature hides both entry points");

@@ -83,6 +83,7 @@ export default function RecipeBookDialog({ config, onClose }: { config: BookConf
   const emailInput = useRef<HTMLInputElement>(null);
   const codeInput = useRef<HTMLInputElement>(null);
   const newRecipeButton = useRef<HTMLButtonElement>(null);
+  const refreshButton = useRef<HTMLButtonElement>(null);
   const nextAuthFocus = useRef<"email" | "code" | "book" | null>(null);
   const nextPageFocus = useRef<{ kind: PageKind; origin: HTMLElement; index: number | null; onlyIfRemoved?: boolean } | null>(null);
   const continueButton = useRef<HTMLButtonElement>(null);
@@ -134,7 +135,8 @@ export default function RecipeBookDialog({ config, onClose }: { config: BookConf
     const row = index === null ? null
       : dialog.current?.querySelectorAll<HTMLElement>(`[data-book-page-row="${kind}"]`)[index];
     const target = kind === "recipes" ? row?.querySelector<HTMLElement>("button:not(:disabled)") ?? row : row;
-    (target ?? dialog.current?.querySelector<HTMLElement>(`[data-book-page-heading="${kind}"]`))?.focus();
+    const heading = dialog.current?.querySelector<HTMLElement>(`[data-book-page-heading="${kind}"]`);
+    (target ?? heading ?? (kind === "editorial" ? refreshButton.current : null))?.focus();
   }, [pending, book, queue]);
 
   function restoreFocus(origin: HTMLElement | null) {
@@ -422,7 +424,7 @@ export default function RecipeBookDialog({ config, onClose }: { config: BookConf
         <p id="recipe-book-retry-description">Uusinta lähettää saman pyynnön samalla tunnisteella. Muut kirjoitukset ja muokkaus ovat estettyjä, kunnes tulos selviää.</p>
         <button type="button" ref={retryButton} disabled={pending} aria-describedby="recipe-book-retry-description" onClick={retryWrite}>Yritä samaa kirjoitusta uudelleen</button>
       </section>}
-      <button type="button" aria-disabled={pending} onClick={refreshBook}>Päivitä lista</button>
+      <button type="button" ref={refreshButton} aria-disabled={pending} onClick={refreshBook}>Päivitä lista</button>
       <h3 data-book-page-heading="recipes" tabIndex={-1}>Omat reseptit</h3>
       {bookLoaded && !pending && book.recipes.length === 0 && <p>Sinulla ei vielä ole omia reseptejä. Aloita luomalla ensimmäinen reseptisi.</p>}
       <button type="button" ref={newRecipeButton} disabled={pending || unresolved} onClick={() => requestExit("luo uusi resepti", () => {
