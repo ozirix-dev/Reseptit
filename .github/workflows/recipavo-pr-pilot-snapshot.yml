@@ -1,0 +1,60 @@
+name: Recipavo PR pilot snapshot
+
+'on':
+  pull_request:
+    branches: [main]
+    types: [opened, edited, synchronize, reopened, ready_for_review, converted_to_draft, labeled, unlabeled, closed]
+  pull_request_review:
+    types: [submitted, dismissed]
+  workflow_run:
+    workflows: [Recipe site, Chat owner metadata]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      prs:
+        description: 'Up to three pilot PR numbers, separated by commas'
+        type: string
+        required: false
+
+permissions:
+  contents: read
+  pull-requests: read
+  checks: read
+
+concurrency:
+  group: recipavo-pr-pilot-${{ github.event.pull_request.number || github.event.workflow_run.id || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  snapshot:
+    if: >-
+      github.repository == 'ozirix-dev/Reseptit' &&
+      (github.event_name == 'workflow_dispatch' ||
+       (github.event_name == 'workflow_run' && github.event.workflow_run.status == 'completed' &&
+        contains(fromJSON('["Recipe site", "Chat owner metadata"]'), github.event.workflow_run.name)) ||
+       ((github.event_name == 'pull_request' || github.event_name == 'pull_request_review') &&
+        github.event.pull_request.base.ref == 'main'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Record revision-bound facts
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PILOT_PRS: ${{ inputs.prs }}
+        run: |
+          set -euo pipefail
+          result="$RUNNER_TEMP/recipavo-pr-pilot.json"
+          python3 -B .github/scripts/recipavo-pr-pilot-snapshot.py --prs "$PILOT_PRS" \
+            --event-name "$GITHUB_EVENT_NAME" --event-path "$GITHUB_EVENT_PATH" > "$result"
+          {
+            echo '## Recipavo PR pilot'
+            echo
+            echo 'GitHub facts for the observed revisions.'
+            echo
+            echo '```json'
+            sed 's/`/\\u0060/g' "$result"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"

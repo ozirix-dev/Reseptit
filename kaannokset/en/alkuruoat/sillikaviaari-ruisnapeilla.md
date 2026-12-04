@@ -56,7 +56,7 @@ Draft English adaptation for editorial review, not a tested Recipavo recipe.
 
 ## Safety notes
 
-Use only ready-to-eat herring and keep chilled. Contains fish, eggs, milk and rye. Despite its traditional Finnish name, the spread contains no fish roe.
+Use only ready-to-eat herring. Contains fish, eggs, milk and rye (gluten). Check the herring and rye crispbread packaging for other allergens and instructions for use and storage. Keep the filling refrigerated within the herring's permitted use period. Despite its traditional Finnish name, the spread contains no fish roe.
 
 ## Editorial notes
 

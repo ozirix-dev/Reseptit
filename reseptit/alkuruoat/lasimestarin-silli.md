@@ -65,7 +65,7 @@ Lasimestarin silli on suomalainen alkuruoka. Määrät ja ajat ovat Recipavon to
 
 ## Valmistus
 
-1. Käytä kaupasta hankittuja syöntivalmiita sillifileitä, ei käsittelemätöntä tuoretta kalaa. Valuta ja paloittele sillit.
+1. Lue alla oleva pakkausehto ennen tuotteen avaamista. Käytä kaupasta hankittuja syöntivalmiita sillifileitä, ei käsittelemätöntä tuoretta kalaa. Valuta ja paloittele sillit.
 2. Kuori porkkana ja sipuli; leikkaa ne ja purjo ohuiksi viipaleiksi.
 3. Kiehauta vesi, sokeri, etikka ja mausteet. Jäähdytä liemi täysin.
 4. Lado puhtaaseen kannelliseen astiaan vuorotellen silliä ja kasviksia. Kaada kylmä liemi päälle.
@@ -75,7 +75,8 @@ Lasimestarin silli on suomalainen alkuruoka. Määrät ja ajat ovat Recipavon to
 
 - **Tila:** Suomenkielinen resepti julkaistu. Englannin-, ruotsin- ja thaikieliset versiot ovat luonnoksia.
 - **Lähde- ja valmistusnäyttö:** Toimituksellinen sovitus on verrattu päivättyyn lähdekatselmointiin ja testattuihin ulkoisiin valmistusohjeisiin. Mittasuhteet eivät ole Recipavon itse keittiössä mitattuja.
-- **Ruokaturva:** Ohje on tarkoitettu vain syöntivalmiille kaupallisille sillifileille. Liemi ei ole tuoreen kalan turvallisen säilönnän ohje. Säilytys ja käyttöaika on tarkistettava.
+- **Ruokaturva:** Ennen valmistusta tarkista pakkauksen säilytysohje, avaamisen jälkeinen jäljellä oleva käyttöaika ja viimeinen käyttöpäivä. Käytä vain kaupallista syöntivalmista maustesilliä, jonka jäljellä oleva käyttöaika kattaa valmistuksen, noin 48 tunnin jääkaappimaustumisen ja tarjoilun ennen pakkauksen viimeistä käyttöpäivää. Jos avaamisen jälkeinen käyttöaika ei ole tiedossa tai kumpi tahansa raja tulee vastaan ennen tarjoilua, valitse toinen ehdot täyttävä tuote tai jätä resepti valmistamatta. Etikkaliemi ei pidennä käyttöaikaa. Liemi ei ole tuoreen kalan turvallisen säilönnän ohje.
+- **Allergeenit:** Sisältää kalaa. Tarkista pakkauksesta mahdollinen sinappi ja muut allergeenit.
 - **Ravintoarvot:** Ei laskettu; numeerisia makroja ei julkaista. GK: ei määritetty.
 - **Kuva ja käännökset:** 720 × 720 WebP on tekoälyn luoma havainnekuva, ei valmistetun annoksen valokuva. Kuva on Git-versionhallinnassa ja SHA-256 kirjattu kuvamanifestiin. EN/SV/TH ovat luonnoksia; virallinen kielikohtainen julkaisuhyväksyntä puuttuu.
 
