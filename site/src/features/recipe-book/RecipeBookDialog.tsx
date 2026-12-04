@@ -61,6 +61,7 @@ export default function RecipeBookDialog({ config, onClose }: { config: BookConf
   const [sent, setSent] = useState(false);
   const [token, setToken] = useState("");
   const [book, setBook] = useState<Book>(initialBook);
+  const [bookLoaded, setBookLoaded] = useState(false);
   const [queue, setQueue] = useState<EditorialProposal[]>([]);
   type Cursor = { kind: "recipes" | "proposals" | "editorial"; at: string; id: string } | null;
   const [recipeCursor, setRecipeCursor] = useState<Cursor>(null);
@@ -167,7 +168,7 @@ export default function RecipeBookDialog({ config, onClose }: { config: BookConf
   function resetSession() {
     nextAuthFocus.current = "email";
     nextPageFocus.current = null;
-    setToken(""); setBook(initialBook); setQueue([]); setRecipe(null); setFields(editable());
+    setToken(""); setBook(initialBook); setBookLoaded(false); setQueue([]); setRecipe(null); setFields(editable());
     setRecipeCursor(null); setProposalCursor(null); setEditorCursor(null);
     setRights(false); setDeleteConfirm(false); setSent(false); setCode(""); lastRequest.current = undefined;
     setBadInput(false); setUnresolved(false); setIntent(null);
@@ -200,6 +201,7 @@ export default function RecipeBookDialog({ config, onClose }: { config: BookConf
       : { items: [] as EditorialProposal[], nextCursor: null };
     beforeUpdate?.(proposals.items);
     setBook({ ...current, recipes: recipes.items, proposals: proposals.items });
+    setBookLoaded(true);
     setRecipeCursor(recipes.nextCursor); setProposalCursor(proposals.nextCursor);
     setMoreRecipes(recipes.nextCursor !== null); setMoreProposals(proposals.nextCursor !== null);
     setQueue(editorial.items); setEditorCursor(editorial.nextCursor);
@@ -420,7 +422,7 @@ export default function RecipeBookDialog({ config, onClose }: { config: BookConf
       </section>}
       <button type="button" aria-disabled={pending} onClick={refreshBook}>Päivitä lista</button>
       <h3 data-book-page-heading="recipes" tabIndex={-1}>Omat reseptit</h3>
-      {!pending && book.recipes.length === 0 && <p>Sinulla ei vielä ole omia reseptejä. Aloita luomalla ensimmäinen reseptisi.</p>}
+      {bookLoaded && !pending && book.recipes.length === 0 && <p>Sinulla ei vielä ole omia reseptejä. Aloita luomalla ensimmäinen reseptisi.</p>}
       <button type="button" ref={newRecipeButton} disabled={pending || unresolved} onClick={() => requestExit("luo uusi resepti", () => {
         open(null); requestAnimationFrame(() => recipeTitle.current?.focus());
       })}>Luo oma resepti</button>

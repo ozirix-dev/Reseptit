@@ -832,6 +832,7 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
     let releaseList: (() => void) | undefined;
     try {
       control.proposal = testCase !== "empty";
+      control.failList = testCase === "empty";
       control.proposalLink = testCase === "keep-link";
       control.extraProposalPage = testCase === "removed-link";
       if (testCase === "multiple") control.secondProposalStatus = "owner_review_pending";
@@ -850,6 +851,10 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
       const rows = dialog.locator('[data-book-page-row="proposals"]');
       const link = dialog.getByRole("link", { name: testCase === "removed-link" ? "Next-page proposal link" : "Existing proposal link" });
       await ready.waitFor();
+      if (testCase === "empty") {
+        await status.filter({ hasText: "Toiminto ei valmistunut. Tarkista tiedot ja yritä uudelleen." }).waitFor();
+        assert.equal(await dialog.getByText("Sinulla ei vielä ole omia reseptejä.", { exact: false }).count(), 0);
+      }
       if (testCase === "removed-link") {
         await dialog.getByRole("button", { name: "Näytä lisää ehdotuksia" }).press("Enter");
         await link.waitFor();
