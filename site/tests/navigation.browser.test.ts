@@ -754,14 +754,18 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
     } finally { await context.close(); }
   }
 
-  for (const [width, focusCase] of [[1280, "row"], [360, "row"], [360, "keep-link"], [360, "removed-link"]] as const) {
+  for (const [width, focusCase] of [
+    [1280, "row"], [360, "row"], [360, "keep-link"], [360, "removed-link"],
+    [360, "removed-more"], [360, "kept-more"], [360, "moved-from-more"],
+  ] as const) {
     const { context, page, errors, control } = await createPage(enabled);
     let releaseCheck: (() => void) | undefined;
     try {
       control.proposal = true;
       control.proposalCheckStatus = "checking";
-      control.proposalLink = focusCase === "keep-link";
-      control.extraProposalPage = focusCase === "removed-link";
+      const pagingFocus = focusCase === "removed-more" || focusCase === "kept-more" || focusCase === "moved-from-more";
+      control.proposalLink = focusCase === "keep-link" || focusCase === "moved-from-more";
+      control.extraProposalPage = focusCase === "removed-link" || pagingFocus;
       await page.setViewportSize({ width, height: 720 });
       await page.locator(".site-footer .recipe-book-trigger").press("Enter");
       const dialog = page.getByRole("dialog", { name: "Oma reseptikirja", exact: true });
@@ -774,8 +778,9 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
       const status = dialog.getByRole("status");
       const focused = page.locator(":focus");
       const link = dialog.getByRole("link", { name: focusCase === "removed-link" ? "Next-page proposal link" : "Existing proposal link" });
+      const more = dialog.getByRole("button", { name: "Näytä lisää ehdotuksia", exact: true });
       if (focusCase === "removed-link") {
-        await dialog.getByRole("button", { name: "Näytä lisää ehdotuksia" }).press("Enter");
+        await more.press("Enter");
         await link.waitFor();
       }
       control.failCheck = true;
@@ -792,7 +797,17 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
       await retry.and(focused).waitFor();
       assert.equal(await retry.getAttribute("aria-disabled"), "true");
       await page.keyboard.press("Enter");
-      if (focusCase !== "row") {
+      if (pagingFocus) {
+        await page.keyboard.press("Tab");
+        await more.and(focused).waitFor();
+        if (focusCase === "moved-from-more") {
+          await page.keyboard.press("Shift+Tab");
+          await retry.and(focused).waitFor();
+          await page.keyboard.press("Shift+Tab");
+          await link.and(focused).waitFor();
+        }
+        control.extraProposalPage = focusCase === "kept-more";
+      } else if (focusCase !== "row") {
         await page.keyboard.press(focusCase === "removed-link" ? "Tab" : "Shift+Tab");
         await link.and(focused).waitFor();
       }
@@ -804,7 +819,15 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
       if (focusCase === "removed-link") {
         await link.waitFor({ state: "detached" });
         await dialog.getByRole("heading", { name: "Omat ehdotukset" }).and(focused).waitFor();
-      } else if (focusCase === "keep-link") {
+      } else if (focusCase === "removed-more") {
+        await more.waitFor({ state: "detached" });
+        await dialog.getByRole("heading", { name: "Omat ehdotukset" }).and(focused).waitFor();
+        await page.keyboard.press("Tab");
+        await result.getByRole("button", { name: "Peru ehdotus" }).and(focused).waitFor();
+      } else if (focusCase === "kept-more") {
+        await more.and(focused).waitFor();
+      } else if (focusCase === "keep-link" || focusCase === "moved-from-more") {
+        if (focusCase === "moved-from-more") await more.waitFor({ state: "detached" });
         await link.and(focused).waitFor();
       } else {
         await result.and(focused).waitFor();
@@ -827,14 +850,18 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
     [360, "failure", "Toiminto ei valmistunut. Tarkista tiedot ja yritä uudelleen."],
     [360, "keep-link", "Ehdotuksen uusi tila: Hyväksytty jatkovalmisteluun"],
     [360, "removed-link", "Ehdotuksen uusi tila: Hyväksytty jatkovalmisteluun"],
+    [360, "removed-more", "Ehdotuksen uusi tila: Hyväksytty jatkovalmisteluun"],
+    [360, "kept-more", "Ehdotuksen uusi tila: Hyväksytty jatkovalmisteluun"],
+    [360, "moved-from-more", "Ehdotuksen uusi tila: Hyväksytty jatkovalmisteluun"],
   ] as const) {
     const { context, page, errors, requests, control } = await createPage(enabled);
     let releaseList: (() => void) | undefined;
     try {
       control.proposal = testCase !== "empty";
       control.failList = testCase === "empty";
-      control.proposalLink = testCase === "keep-link";
-      control.extraProposalPage = testCase === "removed-link";
+      const pagingFocus = testCase === "removed-more" || testCase === "kept-more" || testCase === "moved-from-more";
+      control.proposalLink = testCase === "keep-link" || testCase === "moved-from-more";
+      control.extraProposalPage = testCase === "removed-link" || pagingFocus;
       if (testCase === "multiple") control.secondProposalStatus = "owner_review_pending";
       await page.setViewportSize({ width, height: 720 });
       await page.locator(".site-footer .recipe-book-trigger").press("Enter");
@@ -855,15 +882,16 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
         await status.filter({ hasText: "Toiminto ei valmistunut. Tarkista tiedot ja yritä uudelleen." }).waitFor();
         assert.equal(await dialog.getByText("Sinulla ei vielä ole omia reseptejä.", { exact: false }).count(), 0);
       }
+      const more = dialog.getByRole("button", { name: "Näytä lisää ehdotuksia", exact: true });
       if (testCase === "removed-link") {
-        await dialog.getByRole("button", { name: "Näytä lisää ehdotuksia" }).press("Enter");
+        await more.press("Enter");
         await link.waitFor();
         await ready.waitFor();
       }
       const readsBeforeRefresh = requests.filter(path => path === "/rest/v1/rpc/recipe_book_read").length;
       if (testCase === "failure") control.failList = true;
       if (testCase === "rejection") control.proposalCheckStatus = "rejected";
-      if (["approval", "multiple", "keep-link", "removed-link"].includes(testCase)) {
+      if (pagingFocus || ["approval", "multiple", "keep-link", "removed-link"].includes(testCase)) {
         control.proposalCheckStatus = "approved_for_preparation";
       }
       if (testCase === "multiple") control.secondProposalStatus = "changes_requested";
@@ -873,7 +901,19 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
       await status.filter({ hasText: "Toimintoa käsitellään…" }).waitFor();
       await refresh.and(page.locator('[aria-disabled="true"]')).and(focused).waitFor();
       await page.keyboard.press("Enter");
-      if (testCase === "removed-link" || testCase === "keep-link") {
+      if (pagingFocus) {
+        if (testCase === "moved-from-more") {
+          await page.keyboard.press("Tab");
+          await link.and(focused).waitFor();
+        }
+        await page.keyboard.press("Tab");
+        await more.and(focused).waitFor();
+        if (testCase === "moved-from-more") {
+          await page.keyboard.press("Shift+Tab");
+          await link.and(focused).waitFor();
+        }
+        control.extraProposalPage = testCase === "kept-more";
+      } else if (testCase === "removed-link" || testCase === "keep-link") {
         await page.keyboard.press("Tab");
         await link.and(focused).waitFor();
       }
@@ -884,7 +924,15 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
       if (testCase === "removed-link") {
         await link.waitFor({ state: "detached" });
         await dialog.getByRole("heading", { name: "Omat ehdotukset" }).and(focused).waitFor();
-      } else if (testCase === "keep-link") {
+      } else if (testCase === "removed-more") {
+        await more.waitFor({ state: "detached" });
+        await dialog.getByRole("heading", { name: "Omat ehdotukset" }).and(focused).waitFor();
+        await page.keyboard.press("Tab");
+        await dialog.getByRole("button", { name: "Peru ehdotus", exact: true }).and(focused).waitFor();
+      } else if (testCase === "kept-more") {
+        await more.and(focused).waitFor();
+      } else if (testCase === "keep-link" || testCase === "moved-from-more") {
+        if (testCase === "moved-from-more") await more.waitFor({ state: "detached" });
         await link.and(focused).waitFor();
       } else {
         await ready.and(focused).waitFor();

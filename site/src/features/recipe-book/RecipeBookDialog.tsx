@@ -213,7 +213,8 @@ export default function RecipeBookDialog({ config, onClose }: { config: BookConf
     void execute(() => refresh(token, proposals => {
       const active = document.activeElement;
       if (active instanceof HTMLElement) {
-        const kind = active.closest<HTMLElement>("[data-book-page-row]")?.dataset.bookPageRow;
+        const pageControl = active.closest<HTMLElement>("[data-book-page-row], [data-book-page-more]");
+        const kind = pageControl?.dataset.bookPageRow ?? pageControl?.dataset.bookPageMore;
         if (kind === "recipes" || kind === "proposals" || kind === "editorial") {
           nextPageFocus.current = { kind, origin: active, index: null, onlyIfRemoved: true };
         }
@@ -240,7 +241,8 @@ export default function RecipeBookDialog({ config, onClose }: { config: BookConf
         if (active === origin && updated?.status !== "checking") {
           nextPageFocus.current = { kind: "proposals", origin, index: index < 0 ? null : index };
         } else if (active instanceof HTMLElement) {
-          const kind = active.closest<HTMLElement>("[data-book-page-row]")?.dataset.bookPageRow;
+          const pageControl = active.closest<HTMLElement>("[data-book-page-row], [data-book-page-more]");
+          const kind = pageControl?.dataset.bookPageRow ?? pageControl?.dataset.bookPageMore;
           if (kind === "recipes" || kind === "proposals" || kind === "editorial") {
             nextPageFocus.current = { kind, origin: active, index: null, onlyIfRemoved: true };
           }
@@ -437,7 +439,7 @@ export default function RecipeBookDialog({ config, onClose }: { config: BookConf
           }).then(() => restoreFocus(didOpen ? recipeTitle.current : opener));
         });
       }}>{item.title}</button></li>)}</ul>
-      {moreRecipes && <button type="button" aria-disabled={pending} onClick={event => loadMore("recipes", event.currentTarget)}>Näytä lisää reseptejä</button>}
+      {moreRecipes && <button type="button" aria-disabled={pending} data-book-page-more="recipes" onClick={event => loadMore("recipes", event.currentTarget)}>Näytä lisää reseptejä</button>}
       <form onSubmit={save}>
         <fieldset disabled={pending || unresolved}>
           <legend>{recipe ? "Muokkaa reseptiä" : "Uusi yksityinen resepti"}</legend>
@@ -482,7 +484,7 @@ export default function RecipeBookDialog({ config, onClose }: { config: BookConf
           <button type="button" disabled={pending || unresolved} onClick={() => void execute(() =>
             write("withdraw", item.id, item.revision, null, () => "Ehdotus peruttiin."))}>Peru ehdotus</button>}
       </li>)}</ul>
-      {moreProposals && <button type="button" aria-disabled={pending} onClick={event => loadMore("proposals", event.currentTarget)}>Näytä lisää ehdotuksia</button>}
+      {moreProposals && <button type="button" aria-disabled={pending} data-book-page-more="proposals" onClick={event => loadMore("proposals", event.currentTarget)}>Näytä lisää ehdotuksia</button>}
       {book.isEditor && <><h3 data-book-page-heading="editorial" tabIndex={-1}>Toimituksen arvioitavat ehdotukset</h3>
         {queue.map(item => <article key={item.id} data-book-page-row="editorial" tabIndex={-1}>
           <h4>{item.snapshot.title}</h4>
@@ -497,7 +499,7 @@ export default function RecipeBookDialog({ config, onClose }: { config: BookConf
               await client.decide(token, item, decision); await refresh(token);
             })}>{label}</button>)}
         </article>)}
-        {moreEditorial && <button type="button" aria-disabled={pending} onClick={event => loadMore("editorial", event.currentTarget)}>Näytä lisää toimituksen ehdotuksia</button>}
+        {moreEditorial && <button type="button" aria-disabled={pending} data-book-page-more="editorial" onClick={event => loadMore("editorial", event.currentTarget)}>Näytä lisää toimituksen ehdotuksia</button>}
       </>}
     </>}
     </div>
