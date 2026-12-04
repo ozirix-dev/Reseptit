@@ -315,7 +315,9 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
     const receipts = new Map<string, { id: string; revision: number }>();
     const writes: FixtureWrite[] = [];
     const control = { lostWrite: false, failList: false, expireList: false, conflictWrite: false, failOpen: false, proposal: false, gate: null as Promise<void> | null,
-      failPage: false, pageGate: null as Promise<void> | null, pageReads: 0 };
+      failPage: false, pageGate: null as Promise<void> | null, pageReads: 0,
+      proposalCheckStatus: "owner_review_pending", proposalLink: false, extraProposalPage: false, failCheck: false,
+      checkGate: null as Promise<void> | null, checks: 0 };
     const responses: Record<string, unknown> = {
       "/auth/v1/otp": {},
       "/auth/v1/verify": { access_token: "synthetic-navigation-token" },
@@ -339,7 +341,8 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
         }
         const otherAccount = request.headers().authorization === "Bearer synthetic-other-token";
         const recipes = (otherAccount ? [] : [...saved.values()]).map(item => ({ id: item.id, revision: item.revision, title: item.content.title }));
-        const proposals = !otherAccount && control.proposal ? [{ id: "synthetic-proposal", recipeId: "other-recipe", revision: 1, status: "owner_review_pending" }] : [];
+        const proposals = !otherAccount && control.proposal ? [{ id: "synthetic-proposal", recipeId: "other-recipe", revision: 1, status: control.proposalCheckStatus,
+          publicMatches: control.proposalLink ? [{ title: "Existing proposal link", path: "/fixture-proposal/" }] : [] }] : [];
         if (url.pathname === "/rest/v1/rpc/recipe_book_read") {
           if (body.recipe_id) {
             if (control.failOpen) { control.failOpen = false; return respond({}, 503); }
@@ -367,6 +370,13 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
                 rightsVersion: "fixture", libraryRevision: "fixture" };
             const last = kind === "proposals" ? 2 : 3;
             return respond({ items: [item], nextCursor: number < last ? { kind, at: "2026-01-01", id: String(number) } : null });
+          }
+          if (body.kind === "proposals" && control.extraProposalPage) {
+            if (body.after_cursor) {
+              return respond({ items: [{ id: "extra-proposal", recipeId: "other-recipe", revision: 1, status: "rejected",
+                publicMatches: [{ title: "Next-page proposal link", path: "/fixture-proposal/" }] }], nextCursor: null });
+            }
+            return respond({ items: proposals, nextCursor: { kind: "proposals", at: "2026-01-01", id: "synthetic-proposal" } });
           }
           return respond({ items: body.kind === "recipes" ? recipes : body.kind === "proposals" ? proposals : [], nextCursor: null });
         }
@@ -405,6 +415,14 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
           return respond(result);
         }
         return respond(responses[url.pathname]);
+      }
+      if (url.origin === origin && url.pathname === "/api/recipe-book-check" && request.method() === "POST") {
+        assert.equal(request.postDataJSON().id, "synthetic-proposal");
+        control.checks++;
+        await control.checkGate;
+        if (control.failCheck) return route.fulfill({ status: 503, json: {} });
+        control.proposalCheckStatus = "owner_review_pending";
+        return route.fulfill({ json: {} });
       }
       if (url.origin === origin && request.method() === "GET") {
         if (url.pathname === "/") return route.fulfill({ contentType: "text/html", body: built.html });
@@ -723,6 +741,93 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
       }
       assert.deepEqual(errors, [], `${locale}: fixture errors`);
     } finally { await context.close(); }
+  }
+
+  for (const [width, focusCase] of [
+    [1280, "row"], [360, "row"], [360, "keep-link"], [360, "removed-link"],
+    [360, "removed-more"], [360, "kept-more"], [360, "moved-from-more"],
+  ] as const) {
+    const { context, page, errors, control } = await createPage(enabled);
+    let releaseCheck: (() => void) | undefined;
+    try {
+      control.proposal = true;
+      control.proposalCheckStatus = "checking";
+      const pagingFocus = focusCase === "removed-more" || focusCase === "kept-more" || focusCase === "moved-from-more";
+      control.proposalLink = focusCase === "keep-link" || focusCase === "moved-from-more";
+      control.extraProposalPage = focusCase === "removed-link" || pagingFocus;
+      await page.setViewportSize({ width, height: 720 });
+      await page.locator(".site-footer .recipe-book-trigger").press("Enter");
+      const dialog = page.getByRole("dialog", { name: "Oma reseptikirja", exact: true });
+      await dialog.getByLabel("Sähköposti").fill("retry@example.test");
+      await dialog.getByRole("button", { name: "Lähetä kertakoodi" }).press("Enter");
+      await dialog.getByLabel("Kertakoodi").fill("123456");
+      await dialog.getByRole("button", { name: "Kirjaudu", exact: true }).press("Enter");
+      const retry = dialog.getByRole("button", { name: "Yritä tarkistusta uudelleen" });
+      const row = dialog.getByRole("listitem").filter({ has: page.getByRole("button", { name: "Yritä tarkistusta uudelleen" }) });
+      const status = dialog.getByRole("status");
+      const focused = page.locator(":focus");
+      const link = dialog.getByRole("link", { name: focusCase === "removed-link" ? "Next-page proposal link" : "Existing proposal link" });
+      const more = dialog.getByRole("button", { name: "Näytä lisää ehdotuksia", exact: true });
+      if (focusCase === "removed-link") {
+        await more.press("Enter");
+        await link.waitFor();
+      }
+      control.failCheck = true;
+      await retry.press("Enter");
+      await status.filter({ hasText: "Toiminto ei valmistunut" }).waitFor();
+      await retry.and(focused).waitFor();
+      assert.equal(await retry.getAttribute("aria-disabled"), "false");
+      await row.filter({ hasText: "Päällekkäisyyttä tarkistetaan" }).waitFor();
+
+      control.failCheck = false;
+      control.checkGate = new Promise<void>(resolve => { releaseCheck = resolve; });
+      await page.keyboard.press("Enter");
+      await status.filter({ hasText: "Toimintoa käsitellään" }).waitFor();
+      await retry.and(focused).waitFor();
+      assert.equal(await retry.getAttribute("aria-disabled"), "true");
+      await page.keyboard.press("Enter");
+      if (pagingFocus) {
+        await page.keyboard.press("Tab");
+        await more.and(focused).waitFor();
+        if (focusCase === "moved-from-more") {
+          await page.keyboard.press("Shift+Tab");
+          await retry.and(focused).waitFor();
+          await page.keyboard.press("Shift+Tab");
+          await link.and(focused).waitFor();
+        }
+        control.extraProposalPage = focusCase === "kept-more";
+      } else if (focusCase !== "row") {
+        await page.keyboard.press(focusCase === "removed-link" ? "Tab" : "Shift+Tab");
+        await link.and(focused).waitFor();
+      }
+      releaseCheck?.();
+
+      const result = dialog.getByRole("listitem").filter({ hasText: "Toimituksen arvioitavana" });
+      await status.filter({ hasText: "Ehdotuksen tila: Toimituksen arvioitavana." }).waitFor();
+      await retry.waitFor({ state: "detached" });
+      if (focusCase === "removed-link") {
+        await link.waitFor({ state: "detached" });
+        await dialog.getByRole("heading", { name: "Omat ehdotukset" }).and(focused).waitFor();
+      } else if (focusCase === "removed-more") {
+        await more.waitFor({ state: "detached" });
+        await dialog.getByRole("heading", { name: "Omat ehdotukset" }).and(focused).waitFor();
+        await page.keyboard.press("Tab");
+        await result.getByRole("button", { name: "Peru ehdotus" }).and(focused).waitFor();
+      } else if (focusCase === "kept-more") {
+        await more.and(focused).waitFor();
+      } else if (focusCase === "keep-link" || focusCase === "moved-from-more") {
+        if (focusCase === "moved-from-more") await more.waitFor({ state: "detached" });
+        await link.and(focused).waitFor();
+      } else {
+        await result.and(focused).waitFor();
+        assert.notEqual(await result.evaluate(node => getComputedStyle(node).outlineStyle), "none");
+        await page.keyboard.press("Tab");
+        await result.getByRole("button", { name: "Peru ehdotus" }).and(focused).waitFor();
+      }
+      assert.equal(control.checks, 2, "repeat Enter during pending must not reissue the check");
+      assert.deepEqual(errors, []);
+      t.diagnostic(`Recipe book proposal retry: ${width}px, error then success, focus case ${focusCase}.`);
+    } finally { releaseCheck?.(); await context.close(); }
   }
 
   // Exercise pagination focus in the real dialog with a separate synthetic account.

@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "sillikaviaari-ruisnapeilla",
   "source_path": "reseptit/alkuruoat/sillikaviaari-ruisnapeilla.md",
-  "source_sha256": "6ad420c1d9a9703e79c0b98fe5f1d30463c6a9d9a8249321822b2425f38f0afa",
+  "source_sha256": "0e1972ce3f04f79fb0ffb4d533af567ebdf4098edbc7a55b7b71b49b5f314295",
   "decision": "approved",
   "reviewed_by": "ChatGPT Chat 4 – lähteistetty kirjallinen toimituksellinen katselmointi",
   "reviewed_at": "2026-11-21",
@@ -51,5 +51,14 @@
     "image_review": "SHA-256-varmennettu 720 × 720 tekoälyhavainnekuva; ei valmistetun annoksen valokuva.",
     "physical_cook_test": false,
     "translation_status": "EN/SV/TH remain draft; no publication claim for those languages."
+  },
+  "source_revision_reconciliation": {
+    "previous_reviewed_source_sha256": "6ad420c1d9a9703e79c0b98fe5f1d30463c6a9d9a8249321822b2425f38f0afa",
+    "current_reviewed_source_sha256": "0e1972ce3f04f79fb0ffb4d533af567ebdf4098edbc7a55b7b71b49b5f314295",
+    "delta": "Pakkaus- ja allergeenimerkintä täsmentää rukiin gluteenin, sillin ja ruisnappien pakkausten tarkistamisen sekä täytteen kylmäsäilytyksen sillin käyttöaikarajojen mukaan. FI pysyy julkaistuna ja kolme käännöstä luonnoksina. Tuotekohtainen näyttö, ravinto/GK ja kielijulkaisu pysyvät omilla porteillaan.",
+    "independent_delta_review": "Misc, FI/EN/SV/TH rajattu pakkaus- ja allergeenidelta PASS 4/4",
+    "reference": "https://github.com/ozirix-dev/ReportHub/blob/1d03578590fab84dc4a3ee8c3eac3ae660a151eb/reports/active/2026-11-29-recipavo-tuotannon-reseptimaara.md#L501",
+    "owner_decision_reference": "https://chatgpt.com/g/g-p-6ad73c78d0248191b460c5be315478a6-reseptit/c/6b0c2ff9-0bbc-83ed-83b0-ed183ac256c3",
+    "owner_decision_dispatch": "RECIPAVO-DISPATCH/rh261-kenguru-kaksi-tyota-20261129h/C3"
   }
 }
