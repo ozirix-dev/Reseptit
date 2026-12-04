@@ -12,7 +12,7 @@ name: Recipavo PR pilot snapshot
   workflow_dispatch:
     inputs:
       prs:
-        description: 'Up to three pilot PR numbers, separated by commas'
+        description: 'Optional: up to three PR numbers targeting this repository main branch, comma-separated. Leave blank for the open main queue.'
         type: string
         required: false
 
