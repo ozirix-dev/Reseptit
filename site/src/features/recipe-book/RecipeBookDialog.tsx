@@ -206,6 +206,24 @@ export default function RecipeBookDialog({ config, onClose }: { config: BookConf
     setMoreEditorial(editorial.nextCursor !== null);
   }
 
+  function refreshBook() {
+    const previous = new Map(book.proposals.map(item => [item.id, item.status]));
+    void execute(() => refresh(token, proposals => {
+      const active = document.activeElement;
+      if (active instanceof HTMLElement) {
+        const kind = active.closest<HTMLElement>("[data-book-page-row]")?.dataset.bookPageRow;
+        if (kind === "recipes" || kind === "proposals" || kind === "editorial") {
+          nextPageFocus.current = { kind, origin: active, index: null, onlyIfRemoved: true };
+        }
+      }
+      const changed = proposals.filter(item => previous.has(item.id) && previous.get(item.id) !== item.status);
+      if (changed.length === 0) setNotice("Lista päivitettiin.");
+      else if (changed.length === 1 && messages[changed[0].status]) {
+        setNotice("Ehdotuksen uusi tila: " + messages[changed[0].status]);
+      } else setNotice("Ehdotusten tilat päivitettiin.");
+    }));
+  }
+
   function retryProposalCheck(id: string, origin: HTMLButtonElement) {
     if (busy.current || lastRequest.current) return;
     void execute(async () => {
@@ -400,9 +418,9 @@ export default function RecipeBookDialog({ config, onClose }: { config: BookConf
         <p id="recipe-book-retry-description">Uusinta lähettää saman pyynnön samalla tunnisteella. Muut kirjoitukset ja muokkaus ovat estettyjä, kunnes tulos selviää.</p>
         <button type="button" ref={retryButton} disabled={pending} aria-describedby="recipe-book-retry-description" onClick={retryWrite}>Yritä samaa kirjoitusta uudelleen</button>
       </section>}
-      <button type="button" disabled={pending} onClick={() => void execute(() => refresh(token))}>Päivitä lista</button>
+      <button type="button" aria-disabled={pending} onClick={refreshBook}>Päivitä lista</button>
       <h3 data-book-page-heading="recipes" tabIndex={-1}>Omat reseptit</h3>
-      {!pending && !notice && book.recipes.length === 0 && <p>Sinulla ei vielä ole omia reseptejä. Aloita luomalla ensimmäinen reseptisi.</p>}
+      {!pending && book.recipes.length === 0 && <p>Sinulla ei vielä ole omia reseptejä. Aloita luomalla ensimmäinen reseptisi.</p>}
       <button type="button" ref={newRecipeButton} disabled={pending || unresolved} onClick={() => requestExit("luo uusi resepti", () => {
         open(null); requestAnimationFrame(() => recipeTitle.current?.focus());
       })}>Luo oma resepti</button>
