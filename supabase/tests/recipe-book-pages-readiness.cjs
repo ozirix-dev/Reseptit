@@ -76,6 +76,9 @@ async function waitForPagesRuntime({ worker, runtime, origin, budgetMs = STARTUP
             return evidence();
           }
         }
+      } else {
+        status = "http-unavailable";
+        detail = "No HTTP response to GET";
       }
       const timeLeft = remaining();
       if (timeLeft > 0) {

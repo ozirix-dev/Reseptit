@@ -83,6 +83,21 @@ test("fails closed on a persistent 404", async t => {
     error => readiness(error).status === "unexpected-function-response" && readiness(error).detail === "GET HTTP 404");
 });
 
+test("reports a GET timeout after an earlier 404", async t => {
+  const methods: (string | undefined)[] = [];
+  const env = await setup(t, (request, response) => {
+    methods.push(request.method);
+    if (methods.length === 1) reply(response, 404);
+  });
+  const budgetMs = 1000;
+  const start = performance.now();
+  await assert.rejects(waitForPagesRuntime({ ...env, budgetMs }),
+    error => readiness(error).status === "http-unavailable" &&
+      readiness(error).detail === "No HTTP response to GET" && readiness(error).budgetMs === budgetMs);
+  assert.ok(methods.length >= 2 && methods.every(method => method === "GET"));
+  assert.ok(performance.now() - start < 3500, "A stalled GET must be aborted");
+});
+
 test("rejects a matching status served without the Function headers", async t => {
   const env = await setup(t, (_request, response) => {
     response.writeHead(405, { "content-type": "text/html" });
