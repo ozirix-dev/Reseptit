@@ -2,6 +2,7 @@
 // Requires prebuilt site/dist and local-only Supabase test credentials.
 const assert=require("node:assert/strict");
 const fs=require("node:fs");
+const {waitForPagesRuntime}=require("./recipe-book-pages-readiness.cjs");
 const {createRecordedRuntimeProposal,recordRuntimeRecovery,writeRuntimeReport}=require("./recipe-book-runtime-report.cjs");
 const path=require("node:path");
 const {spawn,execFileSync}=require("node:child_process");
@@ -32,7 +33,7 @@ const cleanupFailures=[];
 const fixtureEmails=new Set();
 let createdVars=null;
 let workerLog="";
-const redact=text=>String(text).replace(/sb_(?:secret|publishable)_[A-Za-z0-9_-]+/g,"[REDACTED_KEY]").replace(/Bearer\s+[A-Za-z0-9._-]+/gi,"Bearer [REDACTED]");
+const redact=text=>[publishable,service,jwt].reduce((value,secret)=>value.replaceAll(secret,"[REDACTED_KEY]"),String(text)).replace(/sb_(?:secret|publishable)_[A-Za-z0-9_-]+/g,"[REDACTED_KEY]").replace(/Bearer\s+[A-Za-z0-9._-]+/gi,"Bearer [REDACTED]");
 const report={failClosedCases:{requestValidation:"NOT_RUN",bindings:"NOT_RUN",releaseRevision:"NOT_RUN",corpus:"NOT_RUN",supabaseOutage:"NOT_RUN"},faultWorkerCleanup:"NOT_STARTED",test:"pages-supabase-runtime",head,startedAt:new Date().toISOString(),
   runtime:"BLOCKED",auth:"BLOCKED",isolation:"BLOCKED",noStore:"BLOCKED",failClosed:"BLOCKED",
   cleanup:"NOT_RUN",error:null};
@@ -100,36 +101,6 @@ async function assertPrivateDenied(response,label){
 }
 const write=(action,target,expected_revision,value)=>({action,target,expected_revision,value,
   request_id:randomUUID(),rights_version:action==="propose"?"recipe-proposal-v1":null});
-async function waitReady(){
-  // The Function intentionally returns 404 before method validation when
-  // its fail-closed bindings are absent. Do not confuse that with a missing route.
-  const deadline=Date.now()+12000;
-  let last="no HTTP response";
-  while(Date.now()<deadline){
-    if(worker.exitCode!==null)throw Error("Pages dev exited "+worker.exitCode+": "+redact(workerLog.slice(-2500)));
-    try{
-      const response=await fetch(runtime+"/api/recipe-book-check",{
-        method:"GET",signal:AbortSignal.timeout(1200)
-      });
-      last="GET /api/recipe-book-check HTTP "+response.status;
-      if(response.status===405)return;
-      if(response.status===404 && workerLog.includes("Ready on http://127.0.0.1:4174")){
-        // Distinguish intentional fail-closed 404 from an unregistered route
-        // by probing the expected no-auth POST contract with valid Origin.
-        const probe=await request(runtime+"/api/recipe-book-check",{id:randomUUID()},{Origin:origin});
-        last+="; POST without bearer HTTP "+probe.status;
-        if(probe.status===401)return;
-        if(probe.status===404)throw Error("Pages Function returned 404 for configured no-auth POST; check .dev.vars bindings and route (fail-closed)");
-        throw Error("Pages Function unexpected no-auth POST HTTP "+probe.status);
-      }
-    }catch(error){
-      if(/Pages Function (returned|unexpected)/.test(String(error.message)))throw error;
-      last=String(error.message||error);
-    }
-    await new Promise(resolve=>setTimeout(resolve,200));
-  }
-  throw Error("Pages Function readiness timeout (12s): "+last+"; "+redact(workerLog.slice(-1200)));
-}
 async function check(id,authorization,from=origin){
   return request(runtime+"/api/recipe-book-check",{id},{
     Origin:from,...(authorization?{Authorization:"Bearer "+authorization}:{})
@@ -240,7 +211,7 @@ async function runFailClosedCases(values){
       workerLog=(workerLog+chunk.toString()).slice(-8000);
     });
     worker.on("error",error=>{workerLog=(workerLog+"\\n"+error.message).slice(-8000);});
-    await waitReady();
+    report.readiness=await waitForPagesRuntime({worker,runtime,origin});
     report.runtime="PASS";
     const session=await createSession(fixture);
     token=session.token;userId=session.id;
@@ -287,7 +258,9 @@ async function runFailClosedCases(values){
     await runFailClosedCases(values);
     assert.ok(Object.values(report.failClosedCases).every(value=>value==="PASS"));
     report.failClosed="PASS";
-  }catch(error){report.error=String(error?.message||error);
+  }catch(error){
+    if(error.readiness)report.readiness=error.readiness;
+    report.error=redact(error?.message||error);
     if(report.runtime==="PASS"&&report.auth==="PASS"&&report.isolation==="PASS"&&report.noStore==="PASS")
       report.failClosed="FAIL";
   }finally{
