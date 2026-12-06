@@ -69,7 +69,7 @@ translation_status:
 
 # Pienet kantarellipiiraat
 
-Pienet kantarellipiiraat on suomalainen alkuruoka. Määrät ja ajat ovat Recipavon toimituksellinen, julkaistuihin valmistusohjeisiin verrattu sovitus; Recipavo ei ole tehnyt omaa fyysistä valmistuskoetta.
+Pienet kantarellipiiraat ovat suomalainen alkuruoka, jossa rapea vehnä-ruispohja yhdistyy kantarelli-sipulitäytteeseen.
 
 ## Valmistus
 
@@ -82,7 +82,8 @@ Pienet kantarellipiiraat on suomalainen alkuruoka. Määrät ja ajat ovat Recipa
 ## Muistiinpanot
 
 - **Tila:** Suomenkielinen resepti julkaistu. Englannin-, ruotsin- ja thaikieliset versiot ovat luonnoksia.
-- **Lähde- ja valmistusnäyttö:** Toimituksellinen sovitus on verrattu päivättyyn lähdekatselmointiin ja testattuihin ulkoisiin valmistusohjeisiin. Mittasuhteet eivät ole Recipavon itse keittiössä mitattuja.
+- **Lähde- ja valmistusnäyttö:** Resepti on [Arlan kantarellipiirakkaohjeeseen](https://www.arla.fi/reseptit/kantarellipiirakka/) verrattu Recipavon toimituksellinen sovitus. Annoskokoja, mittasuhteita ja paistoaikoja ei ole varmennettu Recipavon omalla fyysisellä valmistuskokeella.
 - **Ruokaturva:** Käytä varmasti tunnistettuja ruokasieniä. Tarkista kypsyys ja säilytä munaa ja maitotuotteita sisältävät piirakat kylmässä.
+- **Allergeenit:** Sisältää vehnää ja ruista (gluteenia), maitoa ja kananmunaa.
 - **Ravintoarvot:** Ei laskettu; numeerisia makroja ei julkaista. GK: ei määritetty.
 - **Kuva ja käännökset:** 720 × 720 WebP on tekoälyn luoma havainnekuva, ei valmistetun annoksen valokuva. Kuva on Git-versionhallinnassa ja SHA-256 kirjattu kuvamanifestiin. EN/SV/TH ovat luonnoksia; virallinen kielikohtainen julkaisuhyväksyntä puuttuu.
