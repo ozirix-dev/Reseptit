@@ -31,6 +31,12 @@ const pinnedDraftGroups: Readonly<Record<string, readonly string[] | undefined>>
     "07612424acf003bf9d9ed6ed9253074219a1ea8e",
     "ca7bb8fbf9bcea350dd1c5f07ac341d8046f7446",
   ],
+  "pienet-kantarellipiiraat": [
+    "a7286d19756a63be5b43b0c843121f02a391ac29",
+    "33f97a089ab788ea550211c77c7f6af052851dd5",
+    "f29e6edffe3361f9ffec05c46b31412f7cb185b7",
+    "51a4c3c2afe0b828ea009b22742f9c0995f07113",
+  ],
 };
 
 function gitBlobSha(bytes: Buffer): string {
