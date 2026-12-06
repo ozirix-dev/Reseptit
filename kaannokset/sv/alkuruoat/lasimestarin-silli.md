@@ -52,7 +52,7 @@ Svenskt utkast för redaktionell kontroll; ingen egen provlagning har gjorts.
 
 ## Tillagning
 
-1. Använd kommersiellt färdigberedda, ätfärdiga kryddsillfiléer, inte obehandlad rå fisk. Låt rinna av och skär i bitar.
+1. Läs förpackningsvillkoren nedan innan du öppnar produkten. Använd kommersiellt färdigberedda, ätfärdiga kryddsillfiléer, inte obehandlad rå fisk. Låt rinna av och skär i bitar.
 2. Skala morot och rödlök och skiva dem och purjolöken tunt.
 3. Koka upp vatten, socker, 10-procentig ättika och kryddor. Låt lagen svalna helt.
 4. Varva sill och grönsaker i en ren burk med lock och häll över den avsvalnade lagen.
@@ -60,7 +60,11 @@ Svenskt utkast för redaktionell kontroll; ingen egen provlagning har gjorts.
 
 ## Livsmedelssäkerhet
 
-Använd endast ätfärdig sill. Förvara kallt och följ fiskproduktens sista förbrukningsdag. Lagen gör inte obehandlad rå fisk säker.
+Kontrollera förpackningens förvaringsanvisningar, återstående hållbarhet efter öppning och sista förbrukningsdag innan du börjar. Använd bara färdigberedd ätfärdig kryddsill vars återstående hållbarhet efter öppning räcker till tillagningen, cirka 48 timmars smaksättning i kylskåp och servering före sista förbrukningsdag. Om hållbarheten efter öppning är okänd eller någon av tidsgränserna nås före serveringen, välj en annan produkt som uppfyller villkoren eller avstå från att laga receptet. Ättikslagen förlänger inte hållbarheten. Lagen gör inte obehandlad rå fisk säker.
+
+**Allergener:** Innehåller fisk. Kontrollera förpackningen för senap och andra allergener.
+
+**Tid:** Cirka 30 minuters aktiv förberedelse och cirka 48 timmars smaksättning i kylskåp.
 
 ## Redaktionella anmärkningar
 

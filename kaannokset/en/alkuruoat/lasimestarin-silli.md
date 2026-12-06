@@ -52,7 +52,7 @@ Draft English adaptation for editorial review, not a tested Recipavo recipe.
 
 ## Instructions
 
-1. Use commercially prepared, ready-to-eat seasoned herring fillets, not untreated raw fish. Drain and cut into pieces.
+1. Read the package conditions below before opening the product. Use commercially prepared, ready-to-eat seasoned herring fillets, not untreated raw fish. Drain and cut into pieces.
 2. Peel and thinly slice the carrot and red onion, then slice the leek.
 3. Bring the water, sugar, 10% vinegar and spices to a boil. Allow the marinade to cool completely.
 4. Layer the herring and vegetables in a clean container with a lid. Cover with the cooled marinade.
@@ -60,7 +60,11 @@ Draft English adaptation for editorial review, not a tested Recipavo recipe.
 
 ## Safety notes
 
-Use ready-to-eat herring only. Maintain refrigeration and follow the fish's original use-by date. This marinade does not make untreated raw fish safe.
+Before preparing, check the package’s storage instructions, remaining time for use after opening and use-by date. Use only commercially prepared, ready-to-eat seasoned herring with enough time left after opening for preparation, about 48 hours in the refrigerator and serving before the package’s use-by date. If the time for use after opening is unknown or either limit would be reached before serving, choose another product that meets these conditions or do not make this recipe. The vinegar marinade does not extend the time for use. This marinade does not make untreated raw fish safe.
+
+**Allergens:** Contains fish. Check the package for mustard and other allergens.
+
+**Timing:** About 30 minutes of active preparation and about 48 hours for the flavours to develop in the refrigerator.
 
 ## Editorial notes
 

@@ -71,6 +71,6 @@ Sillikaviaari ruisnapeilla on suomalainen alkuruoka. Määrät ja ajat ovat Reci
 
 - **Tila:** Suomenkielinen resepti julkaistu. Englannin-, ruotsin- ja thaikieliset versiot ovat luonnoksia.
 - **Lähde- ja valmistusnäyttö:** Toimituksellinen sovitus on verrattu päivättyyn lähdekatselmointiin ja testattuihin ulkoisiin valmistusohjeisiin. Mittasuhteet eivät ole Recipavon itse keittiössä mitattuja.
-- **Ruokaturva:** Käytä vain syöntivalmista silliä ja kylmäsäilytä täyte. Kala, kananmuna, maito ja ruis ovat allergeeneja.
+- **Allergeenit ja ruokaturva:** Käytä vain syöntivalmista silliä. Sisältää kalaa, kananmunaa, maitoa ja ruista (gluteenia). Tarkista sillin ja ruisnappien pakkauksista mahdolliset muut allergeenit sekä käyttö- ja säilytysohjeet. Säilytä täyte jääkaapissa sillin käyttöaikarajojen mukaisesti.
 - **Ravintoarvot:** Ei laskettu; numeerisia makroja ei julkaista. GK: ei määritetty.
 - **Kuva ja käännökset:** 720 × 720 WebP on tekoälyn luoma havainnekuva, ei valmistetun annoksen valokuva. Kuva on Git-versionhallinnassa ja SHA-256 kirjattu kuvamanifestiin. EN/SV/TH ovat luonnoksia; virallinen kielikohtainen julkaisuhyväksyntä puuttuu.
