@@ -35,6 +35,10 @@ const reviewedDraftSources: Readonly<Record<string, { blob: string; reference: s
     blob: "a7286d19756a63be5b43b0c843121f02a391ac29",
     reference: "https://github.com/ozirix-dev/ReportHub/blob/cc50b7b4fc845acc688d249f40d64a73d84e2f45/reports/active/2026-11-29-recipavo-tuotannon-reseptimaara.md#L505",
   },
+  "uunissa-paistetut-silakkarullat": {
+    blob: "19683cf7a1d29005a7879ac3634466f5f6c462a3",
+    reference: "https://github.com/ozirix-dev/ReportHub/blob/75afc37e813b567d5a7e368c6c58835a17e4e7f7/reports/active/2026-11-29-recipavo-tuotannon-reseptimaara.md#L507",
+  },
 };
 
 test("eight published Chat-4 FI appetizers have current public copy and source approval pins", async () => {

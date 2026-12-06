@@ -28,7 +28,7 @@ ingredients:
     item: "färsk dill"
   - amount: 35
     unit: "g"
-    item: "gul lök"
+    item: "lök"
   - amount: 20
     unit: "g"
     item: "smör"
@@ -56,7 +56,9 @@ Svenskt utkast för redaktionell kontroll; ingen egen provlagning har gjorts.
 
 ## Livsmedelssäkerhet
 
-Håll rå fisk kall och tillaga den ordentligt. Beakta aktuella konsumtionsråd för strömmingens ursprungsområde.
+Håll rå fisk kall och tillaga den tills den är genomstekt. Kontrollera strömmingens ursprung och storleksklass på förpackningen eller hos säljaren. Följ [det finländska Livsmedelsverkets råd om fiskkonsumtion](https://www.ruokavirasto.fi/kalansyontisuositus) för ursprung, storleksklass och den grupp du tillhör. Om ursprunget eller den hela fiskens storleksklass är okänd, utgå inte från att strömmingen tillhör den mindre klassen. Välj vid behov en produkt vars lämplighet för din grupp kan bekräftas. Filéns längd visar inte vilken storleksklass den ursprungliga orensade fisken tillhör.
+
+**Allergener:** Innehåller fisk (strömming), senap och mjölk (smör och grädde). Kontrollera märkningen på senapen och övriga förpackade ingredienser för eventuella andra allergener.
 
 ## Redaktionella anmärkningar
 
