@@ -18,6 +18,25 @@ const ids = [
   "nokkosletut-puolukoilla",
 ] as const;
 
+const reviewedDraftSources: Readonly<Record<string, { blob: string; reference: string } | undefined>> = {
+  "suolasienisalaatti-sipulilla": {
+    blob: "d1bb5cf483666de8daf6d7413371a79e3d0e2fee",
+    reference: "https://github.com/ozirix-dev/ReportHub/blob/2f8a886c0f1bf3302b619a8172ea9c7eb157f5a5/reports/active/2026-11-29-recipavo-tuotannon-reseptimaara.md#L497",
+  },
+  "lasimestarin-silli": {
+    blob: "398a2e97d24f26f15320d2ae01e7bc8fde391f2d",
+    reference: "https://github.com/ozirix-dev/ReportHub/blob/ecc55124b4e560126a56e4313d5cd6ba89ecb876/reports/active/2026-11-29-recipavo-tuotannon-reseptimaara.md#L497",
+  },
+  "sillikaviaari-ruisnapeilla": {
+    blob: "20d118bfe63c0291cc39b6935902e798838e76e3",
+    reference: "https://github.com/ozirix-dev/ReportHub/blob/1d03578590fab84dc4a3ee8c3eac3ae660a151eb/reports/active/2026-11-29-recipavo-tuotannon-reseptimaara.md#L501",
+  },
+  "pienet-kantarellipiiraat": {
+    blob: "a7286d19756a63be5b43b0c843121f02a391ac29",
+    reference: "https://github.com/ozirix-dev/ReportHub/blob/cc50b7b4fc845acc688d249f40d64a73d84e2f45/reports/active/2026-11-29-recipavo-tuotannon-reseptimaara.md#L505",
+  },
+};
+
 test("eight published Chat-4 FI appetizers have current public copy and source approval pins", async () => {
   for (const id of ids) {
     const recipePath = "reseptit/alkuruoat/" + id + ".md";
@@ -46,15 +65,16 @@ test("eight published Chat-4 FI appetizers have current public copy and source a
     assert.equal(currentReview.source_path, recipePath, id);
     assert.equal(currentReview.source_sha256, createHash("sha256").update(current.replaceAll("\r\n", "\n")).digest("hex"), id);
 
-    if (id === "suolasienisalaatti-sipulilla" && current !== source) {
+    const reviewedDraftSource = reviewedDraftSources[id];
+    if (reviewedDraftSource && current !== source) {
       const bytes = Buffer.from(current.replaceAll("\r\n", "\n"), "utf8");
       const blob = createHash("sha1").update(`blob ${bytes.length}\0`).update(bytes).digest("hex");
-      assert.equal(blob, "d1bb5cf483666de8daf6d7413371a79e3d0e2fee", id + ": independently reviewed FI blob");
+      assert.equal(blob, reviewedDraftSource.blob, id + ": independently reviewed FI blob");
       const reconciliation = currentReview.source_revision_reconciliation;
       assert.equal(reconciliation?.previous_reviewed_source_sha256, digest, id);
       assert.equal(reconciliation?.current_reviewed_source_sha256, currentReview.source_sha256, id);
       assert.equal(reconciliation?.reference,
-        "https://github.com/ozirix-dev/ReportHub/blob/2f8a886c0f1bf3302b619a8172ea9c7eb157f5a5/reports/active/2026-11-29-recipavo-tuotannon-reseptimaara.md#L497", id + ": permanent FI delta review");
+        reviewedDraftSource.reference, id + ": permanent FI delta review");
       const release = await auditTranslations([id]);
       assert.deepEqual(release.errors, [], id);
       assert.deepEqual(release.rows, [], id + ": translations remain Draft");

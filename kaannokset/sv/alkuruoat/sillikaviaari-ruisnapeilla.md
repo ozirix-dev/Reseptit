@@ -56,7 +56,7 @@ Svenskt utkast för redaktionell kontroll; ingen egen provlagning har gjorts.
 
 ## Livsmedelssäkerhet
 
-Använd endast ätfärdig sill och förvara kallt. Innehåller fisk, ägg, mjölk och råg. Trots det traditionella namnet innehåller röran ingen rom.
+Använd endast ätfärdig sill. Innehåller fisk, ägg, mjölk och råg (gluten). Kontrollera förpackningarna för sillen och rågknapparna för andra allergener samt användnings- och förvaringsanvisningar. Förvara fyllningen i kylskåp inom sillens angivna hållbarhetstid. Trots det traditionella namnet innehåller röran ingen rom.
 
 ## Redaktionella anmärkningar
 

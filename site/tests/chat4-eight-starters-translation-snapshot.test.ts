@@ -11,15 +11,33 @@ const root = new URL("../../", import.meta.url);
 const inventory = JSON.parse(readFileSync(new URL("docs/reviews/new-recipes/chat4-eight-starters-translation-snapshot.json", root), "utf8"));
 const allowedPublished = new Set(["punajuuricarpaccio-vuohenjuustolla", "nokkosletut-puolukoilla"]);
 const localeSet = ["fi", "en", "sv", "th"] as const;
-const saltMushroomSalad = "suolasienisalaatti-sipulilla";
-
-// The Finnish source stays published and its three translations stay Draft.
-const pinnedSaltMushroomGroup = [
-  "d1bb5cf483666de8daf6d7413371a79e3d0e2fee",
-  "035b16b506fd6e13f40867a6c360b6d901e9e0ec",
-  "99455213a261c0ca3521fc9d0e42627e25f05b5f",
-  "d476073a84a3c417e14fa17bb1d62084b42bd148",
-];
+// Independently reviewed FI sources and their three still-draft translations.
+const pinnedDraftGroups: Readonly<Record<string, readonly string[] | undefined>> = {
+  "suolasienisalaatti-sipulilla": [
+    "d1bb5cf483666de8daf6d7413371a79e3d0e2fee",
+    "035b16b506fd6e13f40867a6c360b6d901e9e0ec",
+    "99455213a261c0ca3521fc9d0e42627e25f05b5f",
+    "d476073a84a3c417e14fa17bb1d62084b42bd148",
+  ],
+  "lasimestarin-silli": [
+    "398a2e97d24f26f15320d2ae01e7bc8fde391f2d",
+    "d7a83b0c36572dcad4c6db651ebf2a6316123d27",
+    "ea0c238c9aaff294e0f38be5530d2d7af9939b5a",
+    "403eab92b68345755e52ef5f9b35289bfb63f889",
+  ],
+  "sillikaviaari-ruisnapeilla": [
+    "20d118bfe63c0291cc39b6935902e798838e76e3",
+    "1d49d30c38321507cec0e693c08f8d52081bf0e8",
+    "07612424acf003bf9d9ed6ed9253074219a1ea8e",
+    "ca7bb8fbf9bcea350dd1c5f07ac341d8046f7446",
+  ],
+  "pienet-kantarellipiiraat": [
+    "a7286d19756a63be5b43b0c843121f02a391ac29",
+    "33f97a089ab788ea550211c77c7f6af052851dd5",
+    "f29e6edffe3361f9ffec05c46b31412f7cb185b7",
+    "51a4c3c2afe0b828ea009b22742f9c0995f07113",
+  ],
+};
 
 function gitBlobSha(bytes: Buffer): string {
   return createHash("sha1").update("blob " + bytes.length + "\0").update(bytes).digest("hex");
@@ -51,6 +69,7 @@ test("Chat-4 eight published Finnish starters retain draft translation gates and
       }
     }
     assert.ok(published.length === 0 || published.length === 3, id + ": complete reviewed promotion");
+    const pinnedDraftGroup = pinnedDraftGroups[id];
     const historicalGroup: string[] = [];
     const currentGroup: string[] = [];
     for (const lang of localeSet) {
@@ -62,7 +81,7 @@ test("Chat-4 eight published Finnish starters retain draft translation gates and
       assert.equal(sha, record.git_blob_sha1, path + ": content changed, inventory requires new review");
       const raw = bytes.toString("utf8");
       const current = readFileSync(new URL(path, root), "utf8");
-      if (id === saltMushroomSalad) {
+      if (pinnedDraftGroup) {
         if (lang === "fi") assert.match(current, /^status: published$/m, path);
         historicalGroup.push(sha);
         currentGroup.push(gitBlobSha(Buffer.from(current)));
@@ -78,9 +97,9 @@ test("Chat-4 eight published Finnish starters retain draft translation gates and
       assert.equal(record.expected_status, expected);
       assert.match(raw, new RegExp(`^recipe_id: ${id}$`, "m"), path + ": recipe ID mismatch");
     }
-    if (id === saltMushroomSalad) {
+    if (pinnedDraftGroup) {
       const historical = currentGroup.every((sha, index) => sha === historicalGroup[index]);
-      const pinned = currentGroup.every((sha, index) => sha === pinnedSaltMushroomGroup[index]);
+      const pinned = currentGroup.every((sha, index) => sha === pinnedDraftGroup[index]);
       assert.ok(historical || pinned, id + ": FI and three drafts must match one complete pinned group");
     }
   }
