@@ -31,6 +31,10 @@ const reviewedDraftSources: Readonly<Record<string, { blob: string; reference: s
     blob: "20d118bfe63c0291cc39b6935902e798838e76e3",
     reference: "https://github.com/ozirix-dev/ReportHub/blob/1d03578590fab84dc4a3ee8c3eac3ae660a151eb/reports/active/2026-11-29-recipavo-tuotannon-reseptimaara.md#L501",
   },
+  "pienet-kantarellipiiraat": {
+    blob: "a7286d19756a63be5b43b0c843121f02a391ac29",
+    reference: "https://github.com/ozirix-dev/ReportHub/blob/cc50b7b4fc845acc688d249f40d64a73d84e2f45/reports/active/2026-11-29-recipavo-tuotannon-reseptimaara.md#L505",
+  },
 };
 
 test("eight published Chat-4 FI appetizers have current public copy and source approval pins", async () => {

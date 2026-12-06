@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "pienet-kantarellipiiraat",
   "source_path": "reseptit/alkuruoat/pienet-kantarellipiiraat.md",
-  "source_sha256": "1b3a0f95190e93cb5e37baf9396ddeccfa0eab79f07c527d29e79151311668f0",
+  "source_sha256": "dc4ad6a0369bae2f5b82ecae43ae32159db3e6d954b2a3751c0a14ad9c93ddf4",
   "decision": "approved",
   "reviewed_by": "ChatGPT Chat 4 – lähteistetty kirjallinen toimituksellinen katselmointi",
   "reviewed_at": "2026-11-21",
@@ -51,5 +51,13 @@
     "image_review": "SHA-256-varmennettu 720 × 720 tekoälyhavainnekuva; ei valmistetun annoksen valokuva.",
     "physical_cook_test": false,
     "translation_status": "EN/SV/TH remain draft; no publication claim for those languages."
+  },
+  "source_revision_reconciliation": {
+    "previous_reviewed_source_sha256": "1b3a0f95190e93cb5e37baf9396ddeccfa0eab79f07c527d29e79151311668f0",
+    "current_reviewed_source_sha256": "dc4ad6a0369bae2f5b82ecae43ae32159db3e6d954b2a3751c0a14ad9c93ddf4",
+    "delta": "Ruokalajikuvaus ja Arlan valmistusvertailun rajaus täsmennettiin. Näkyvä allergeenimerkintä nimeää vehnän ja rukiin (gluteenin), maidon ja kananmunan. Suomenkieliset työvaiheet ja kaikki ainemäärät säilyivät. FI pysyy julkaistuna. EN, SV ja TH pysyvät luonnoksina, ravinto/GK pidätettyinä.",
+    "independent_delta_review": "Kokki-Codex 1, FI/EN/SV/TH rajattu tekstidelta PASS 4/4",
+    "reference": "https://github.com/ozirix-dev/ReportHub/blob/cc50b7b4fc845acc688d249f40d64a73d84e2f45/reports/active/2026-11-29-recipavo-tuotannon-reseptimaara.md#L505",
+    "owner_decision_reference": "https://chatgpt.com/g/g-p-6ad73c78d0248191b460c5be315478a6-reseptit/c/6b0c2ff9-0bbc-83ed-83b0-ed183ac256c3#43d13eb9-1afa-4149-89c2-4caf477e5887"
   }
 }
