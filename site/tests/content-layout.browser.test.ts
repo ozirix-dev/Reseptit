@@ -358,6 +358,74 @@ createRoot(document.getElementById("fixture")).render(
               if (!Reflect.deleteProperty(navigator.locks, "query")) throw Error("Cannot restore lock query");
             });
           }
+          // Keep the existing banner and its live region mounted while a
+          // failed first denial updates the external consent store.
+          if (locale === "fi" && (width === 320 || width === 768)) {
+            const probe = await page.evaluateHandle(mode => {
+              const banner = document.querySelector(".analytics-prompt .privacy-choice");
+              const status = banner?.querySelector('[role="status"]');
+              if (!banner || !status) throw Error("Consent probe targets missing");
+              let detached = false;
+              const inspect = (records: MutationRecord[]) => {
+                for (const record of records) {
+                  for (const node of record.removedNodes) {
+                    if (node === banner || node === status || node.contains(banner) || node.contains(status)) detached = true;
+                  }
+                }
+              };
+              const observer = new MutationObserver(inspect);
+              let restore: () => void;
+              const failure = () => { throw new DOMException("Synthetic denial failure", "SecurityError"); };
+              if (mode === "storage") {
+                const storage = Object.getOwnPropertyDescriptor(Storage.prototype, "setItem");
+                const cookie = Object.getOwnPropertyDescriptor(Document.prototype, "cookie");
+                if (!storage || !cookie?.set) throw Error("Storage probe descriptors missing");
+                Object.defineProperty(Storage.prototype, "setItem", { ...storage, value: failure });
+                Object.defineProperty(Document.prototype, "cookie", { ...cookie, set: failure });
+                restore = () => {
+                  Object.defineProperty(Storage.prototype, "setItem", storage);
+                  Object.defineProperty(Document.prototype, "cookie", cookie);
+                };
+              } else {
+                const locks = navigator.locks;
+                const original = locks.request;
+                if (Object.hasOwn(locks, "request")) throw Error("Unexpected own lock request");
+                Object.defineProperty(locks, "request", {
+                  configurable: true,
+                  value: (name: string, ...args: unknown[]) => name === "recipavo-analytics-decisions"
+                    ? Promise.reject(new DOMException("Synthetic decision failure", "AbortError"))
+                    : Reflect.apply(original, locks, [name, ...args]),
+                });
+                restore = () => {
+                  if (!Reflect.deleteProperty(locks, "request")) throw Error("Cannot restore lock request");
+                };
+              }
+              observer.observe(document.body, { childList: true, subtree: true });
+              return {
+                finish() {
+                  inspect(observer.takeRecords());
+                  observer.disconnect();
+                  restore();
+                  return detached || !banner.isConnected || !status.isConnected;
+                },
+              };
+            }, width === 320 ? "storage" : "decision");
+            let detached = true;
+            try {
+              await page.keyboard.press("Enter");
+              await prompt.getByRole("status").filter({ hasText: privacyCopy.fi.saveFailed }).waitFor();
+              assert.equal(await button.getAttribute("aria-pressed"), "true");
+              assert.equal(await button.evaluate(node => node === document.activeElement), true, "failed denial keeps focus");
+              assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, "failure text reflows");
+              await page.evaluate(() => fetch("/consent-test-check").then(response => response.status));
+              assert.equal(sends.length, 0, "failed denial sends no analytics");
+            } finally {
+              try { detached = await probe.evaluate(handle => handle.finish()); }
+              finally { await probe.dispose(); }
+            }
+            assert.equal(detached, false, "failed denial never detaches the banner or live status");
+            // The unchanged success path below exercises the keyboard retry.
+          }
           const sent = grant ? page.waitForRequest(request => request.url() === "https://plausible.io/api/event" && request.method() === "POST") : null;
           await page.keyboard.press(grant ? "Space" : "Enter");
           await prompt.waitFor({ state: "detached" });

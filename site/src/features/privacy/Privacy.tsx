@@ -18,17 +18,18 @@ function AnalyticsChoice({ locale, prompt = false }: { locale: RecipeLocale; pro
   const available = useSyncExternalStore(subscribeToHydration, analyticsAvailable, getServerAvailability);
   const choice = useAnalyticsChoice();
   const [failure, setFailure] = useState<AnalyticsChoiceFailure>(null);
+  const [pending, setPending] = useState(false);
   const attempt = useRef(0);
   useEffect(() => () => { attempt.current++; }, []);
   const labels = privacyCopy[locale];
-  if (!available || (prompt && choice !== null && !failure)) return null;
+  if (!available || (prompt && choice !== null && !failure && !pending)) return null;
 
   async function choose(next: "granted" | "denied") {
     // The prompt disappears after an explicit choice. Return focus to
     // the persistent main landmark.
     await applyAnalyticsChoice(attempt, next, setAnalyticsChoice, setFailure, () => {
       if (prompt) document.getElementById("main")?.focus();
-    });
+    }, setPending);
   }
 
   return <div className="privacy-choice">

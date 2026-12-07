@@ -196,10 +196,11 @@ test("Analytics choice feedback distinguishes failures and ignores obsolete deci
   const makeFixture = () => {
     const attempt = { current: 0 };
     const feedback: AnalyticsChoiceFailure[] = [];
+    const pendingStates: boolean[] = [];
     let focused = 0;
     const run = (next: "granted" | "denied", save: () => Promise<boolean>) =>
-      applyAnalyticsChoice(attempt, next, save, value => feedback.push(value), () => { focused++; });
-    return { attempt, feedback, run, focusCount: () => focused };
+      applyAnalyticsChoice(attempt, next, save, value => feedback.push(value), () => { focused++; }, value => pendingStates.push(value));
+    return { attempt, feedback, pendingStates, run, focusCount: () => focused };
   };
 
   await t.test("failed grant is reported without moving focus; successful retry clears it", async () => {
@@ -267,6 +268,25 @@ test("Analytics choice feedback distinguishes failures and ignores obsolete deci
     earlier.settle(true);
     await first;
     assert.deepEqual(f.feedback, []);
+    assert.equal(f.focusCount(), 0);
+  });
+
+  await t.test("only the latest choice can clear pending feedback", async () => {
+    const f = makeFixture();
+    const earlier = deferred();
+    const latest = deferred();
+    const first = f.run("granted", () => earlier.promise);
+    const second = f.run("denied", () => latest.promise);
+    assert.deepEqual(f.pendingStates, [true, true]);
+    earlier.settle(true);
+    await first;
+    assert.deepEqual(f.pendingStates, [true, true]);
+    assert.deepEqual(f.feedback, []);
+    assert.equal(f.focusCount(), 0);
+    latest.settle(false);
+    await second;
+    assert.deepEqual(f.pendingStates, [true, true, false]);
+    assert.deepEqual(f.feedback, ["denial"]);
     assert.equal(f.focusCount(), 0);
   });
 

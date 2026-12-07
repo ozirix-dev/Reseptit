@@ -9,8 +9,10 @@ export async function applyAnalyticsChoice(
   save: (next: AnalyticsDecision) => Promise<boolean>,
   showFailure: (failure: AnalyticsChoiceFailure) => void,
   onSaved: () => void,
+  setPending: (pending: boolean) => void,
 ) {
   const version = ++attempt.current;
+  setPending(true);
   let saved = false;
   try {
     saved = await save(next);
@@ -19,5 +21,6 @@ export async function applyAnalyticsChoice(
   }
   if (attempt.current !== version) return;
   showFailure(saved ? null : next === "granted" ? "grant" : "denial");
+  setPending(false);
   if (saved) onSaved();
 }
