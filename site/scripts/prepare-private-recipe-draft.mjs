@@ -5,6 +5,11 @@ import { makeTemplate } from './new-recipe-preflight.mjs';
 const directories = { alkuruoka: 'alkuruoat', paaruoka: 'paaruoat', jalkiruoka: 'jalkiruoat',
   leivonnainen: 'leivonnaiset', aamupala: 'aamupalat', valipala: 'valipalat' };
 
+function hasText(value) {
+  // Test presence only. Preserve the original spelling and formatting characters in real words.
+  return typeof value === 'string' && /[^\p{White_Space}\p{Cf}\p{Default_Ignorable_Code_Point}\p{Cc}]/u.test(value);
+}
+
 function markdownText(value) {
   // User text is ordinary prose, never a heading, embedded image, raw HTML or active link.
   return value.trim().replace(/\s+/gu, ' ').replace(/[!-/:-@\[-`{-~]/g, '\\$&');
@@ -20,9 +25,10 @@ export async function preparePrivateRecipeDraft(client, token, receipt, identity
   const { draft, identity: assigned } = handoff;
   const missing = [];
   if (!assigned) missing.push('identity');
+  if (!hasText(draft.title)) missing.push('title');
   if (draft.servings == null) missing.push('servings');
-  if (!draft.ingredients.length) missing.push('ingredients');
-  if (!draft.instructions.length) missing.push('instructions');
+  if (!draft.ingredients.length || draft.ingredients.some(row => !hasText(row.item))) missing.push('ingredients');
+  if (!draft.instructions.length || draft.instructions.some(step => !hasText(step))) missing.push('instructions');
   if (missing.length) return { handoff, missing, source: null, review: null };
 
   const metadata = recipeFrontmatterSchema.parse({

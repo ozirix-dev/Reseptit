@@ -12,8 +12,8 @@ export async function testEditorialHandoff({ api, publishable, author, editor, r
   const token = editor.access_token;
   const identity = { recipe_id: 'synthetic-lentils', url_slug: 'synthetic-lentils', category: 'paaruoka' };
   const content = {
-    title: 'Koelinssit', ingredients: [{ item: 'linssi', unit: 'g', amount: null }, { item: 'suola', unit: 'g', amount: 0 }],
-    instructions: ['Kypsennä linssit pehmeiksi.'], servings: 2, sourceUrl: 'https://example.test/private-fixture',
+    title: 'Koelinssit – ซุปถั่ว', ingredients: [{ item: 'ถั่ว\u200bเลนทิล', unit: 'g', amount: null }, { item: 'suola', unit: 'g', amount: 0 }],
+    instructions: ['Kypsennä linssit pehmeiksi.', 'ต้มถั่วให้นุ่ม'], servings: 2, sourceUrl: 'https://example.test/private-fixture',
     notes: 'Only the synthetic author may see this note.',
   };
   const rightsVersion = 'recipe-proposal-v1';
@@ -79,6 +79,9 @@ export async function testEditorialHandoff({ api, publishable, author, editor, r
   assert.equal(data.status, 'draft');
   assert.equal(data.language, 'fi');
   assert.equal(data.servings, 2);
+  assert.equal(data.title, content.title);
+  assert.deepEqual(data.ingredients, content.ingredients);
+  assert.ok(parsed.content.includes(content.instructions[1]));
   assert.deepEqual(data.ingredients.map(row => row.amount), [null,0]);
   assert.ok([data.carbs_net_per_serving_g,data.carbs_total_per_serving_g,data.protein_per_serving_g,data.fat_per_serving_g].every(v => v === null));
   assert.ok(!('image' in data) && !('diet_class' in data));
@@ -112,6 +115,21 @@ export async function testEditorialHandoff({ api, publishable, author, editor, r
   assert.equal(partial.handoff.draft.servings, null);
   await rpc('write', write('delete', incomplete.recipe.id, 1, null), author);
   assert.equal(fixtureQuery(incomplete.version.id, "select count(*) from recipe_book.editorial_drafts where proposal_id = :'id'::uuid;"), '0');
+
+  // Visible siblings do not make a blank item or step complete. Keep the exact private text for the desk.
+  const blankText = { ...content, title: '\t\u00a0', ingredients: [content.ingredients[0], { ...content.ingredients[1], item: '\u200b' }],
+    instructions: [content.instructions[0], '\u0085\ufe0f\u0007'] };
+  const blank = await submit(blankText);
+  await client.decide(token, blank.version, 'approved_for_preparation');
+  const blankReceipt = await client.inspectHandoff(token, blank.version);
+  const held = await preparePrivateRecipeDraft(client, token, blankReceipt, identity);
+  assert.deepEqual(held.missing, ['title','ingredients','instructions']);
+  assert.equal(held.source, null);
+  assert.equal(held.review, null);
+  assert.equal(held.handoff.draft.title, blankText.title);
+  assert.deepEqual(held.handoff.draft.ingredients, blankText.ingredients);
+  assert.deepEqual(held.handoff.draft.instructions, blankText.instructions);
+  await rpc('write', write('delete', blank.recipe.id, 1, null), author);
 
   const unassigned = await submit(content);
   await client.decide(token, unassigned.version, 'approved_for_preparation');
