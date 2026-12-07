@@ -79,16 +79,19 @@ Kahvilla kostutetut keksit, pehmeä mascarponekerma ja karamellisoitu leipäjuus
 
 ## Muistiinpanot
 
-- Lähteen annosmäärä on 6–8. Annoslaskurin lähtöarvoksi on valittu 8 annosta; todellinen annoskoko ja saanto tarkistetaan.
-- Lähteen ainesosaluettelossa on yhden appelsiinin raastettu kuori, mutta näkyvässä valmistusohjeessa ei kerrota sen lisäämiskohtaa. Tarkista kohta alkuperäisestä videosta ennen julkaisua. Mahdollista täydennystä ei esitetä lähteen ohjeena.
 - Tekeytymisaika on vähintään neljä tuntia. Aktiivista valmistusaikaa ja tarkkaa kokonaisaikaa ei ole ilmoitettu lähteessä.
 - Sisältää maitoa. Tavalliset savoiardikeksit sisältävät vehnää (gluteenia) ja kananmunaa; tarkista käytettävän tuotteen allergeenit.
 - Säilytä peitettynä jääkaapissa. Tarkka säilytysaika ja kylmäsäilytysohje katselmoidaan ennen julkaisua.
 - Ravintoarvoja ei ole määritetty. Glykeemistä kuormaa (GK) ei ole määritetty. Ei keto-, VHH- tai gluteenitonta luokitusta.
 
-## Lähde ja toimituksellinen tila
+## Lähteet
 
 - Lähde: [Harri Syrjäsen Facebook-reel, leipäjuustotiramisu](https://www.facebook.com/reel/1527739122535993).
 - Käyttäjän 7.12.2026 toimittamissa kuvakaappauksissa näkyvät ainesosat ja valmistusohje. Julkaisu on merkitty Juustoportin mainokseksi. Tämä luonnos on toimituksellinen mukaelma, ei lähteen tekstin sanatarkka kopio.
 - Videon ääntä tai koko videota ei ole tarkistettu. Recipavo ei ole itse valmistanut tai maistanut annosta.
 - HOLD ennen julkaisua: lähteen ja appelsiininkuoren lisäämiskohdan varmennus, annos- ja aika-arvio, ruokaturvallisuus ja allergeenit, ravinto/GK, hyväksytty kuva sekä riippumaton FI-lähdekatselmointi. Käännöksiä ei ole vielä tehty.
+
+## Toimituksellinen alkuperä
+
+- Lähteen annosmäärä on 6–8. Annoslaskurin lähtöarvoksi on valittu 8 annosta; todellinen annoskoko ja saanto tarkistetaan.
+- Lähteen ainesosaluettelossa on yhden appelsiinin raastettu kuori, mutta näkyvässä valmistusohjeessa ei kerrota sen lisäämiskohtaa. Tarkista kohta alkuperäisestä videosta ennen julkaisua. Mahdollista täydennystä ei esitetä lähteen ohjeena.
