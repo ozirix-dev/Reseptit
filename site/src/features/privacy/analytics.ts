@@ -22,8 +22,27 @@ const attributionHosts = new Set([
 ]);
 let attributedLanding = false;
 let documentChoice: Choice | null = null;
-let grant: { clientId: string; release: () => void } | undefined;
+type DenialState = { record: string | null | undefined; cookie: boolean | undefined };
+let grant: { clientId: string; release: () => void; denial: DenialState } | undefined;
 let decisionVersion = 0;
+let withdrawalListener: BroadcastChannel | undefined;
+
+function announceWithdrawal() {
+  try {
+    const channel = new BroadcastChannel(decisionLock);
+    try { channel.postMessage("withdraw"); } finally { channel.close(); }
+  } catch { /* The lock and saved-denial paths are independent. */ }
+}
+
+function listenForWithdrawal(version: number) {
+  try {
+    const channel = new BroadcastChannel(decisionLock);
+    withdrawalListener = channel;
+    channel.onmessage = event => {
+      if (event.data === "withdraw" && version === decisionVersion) resetDocument();
+    };
+  } catch { /* The lock and saved-denial paths are independent. */ }
+}
 
 export function analyticsAvailable() {
   return siteTarget.production && typeof window !== "undefined" && window.location.origin === siteTarget.baseUrl &&
@@ -40,6 +59,26 @@ function isStoredDenial(value: string | null) {
 
 function hasWithdrawalCookie() {
   return document.cookie.split(";").some(cookie => cookie.trim() === withdrawalCookie + "=1");
+}
+
+// Compare only existing denial signals. An explicit grant can follow an older denial.
+function readDenial(): DenialState {
+  let record: DenialState["record"];
+  let cookie: DenialState["cookie"];
+  try {
+    const value = window.localStorage.getItem(storageKey);
+    record = isStoredDenial(value) ? value : null;
+  } catch { /* undefined means the channel could not be read. */ }
+  try { cookie = hasWithdrawalCookie(); } catch { /* Same for cookies. */ }
+  return { record, cookie };
+}
+
+function denialChanged(previous: DenialState) {
+  const current = readDenial();
+  return (typeof current.record === "string" && current.record !== previous.record) ||
+    (current.cookie === true && previous.cookie !== true) ||
+    (previous.record !== undefined && current.record === undefined) ||
+    (previous.cookie !== undefined && current.cookie === undefined);
 }
 
 export function getAnalyticsChoice(): Choice | null {
@@ -73,13 +112,22 @@ function notifyChoice() {
 }
 
 function clearGrant() {
+  withdrawalListener?.close();
+  withdrawalListener = undefined;
+  window.removeEventListener("pagehide", resetDocument);
   if (!grant) return;
   const { release } = grant;
   grant = undefined;
   if (documentChoice === "granted") documentChoice = null;
-  window.removeEventListener("pagehide", resetDocument);
+  window.removeEventListener("storage", reconcileGrant);
+  window.removeEventListener("pageshow", reconcileGrant);
+  window.removeEventListener("focus", reconcileGrant);
   release();
   notifyChoice();
+}
+
+function reconcileGrant() {
+  if (grant && denialChanged(grant.denial)) clearGrant();
 }
 
 function resetDocument() {
@@ -89,20 +137,23 @@ function resetDocument() {
 
 // Take a shared, in-memory grant for this document. Acquiring or revoking
 // grants is serialized with event dispatch through a separate decision lock.
-function openGrant(version: number) {
+function openGrant(version: number, denial: DenialState) {
   return navigator.locks.request(decisionLock, () => new Promise<boolean>(resolve => {
     let ownedGrant: typeof grant;
     void navigator.locks.request(grantLock, { mode: "shared" }, async () => {
       const currentLocks = await navigator.locks.query();
       const clientId = currentLocks.held?.find(lock => lock.name === decisionLock)?.clientId;
-      if (version !== decisionVersion || !clientId) {
+      if (version !== decisionVersion || !clientId || denialChanged(denial)) {
         resolve(false);
         return;
       }
       const held = new Promise<void>(release => {
-        ownedGrant = { clientId, release };
+        ownedGrant = { clientId, release, denial };
         grant = ownedGrant;
       });
+      window.addEventListener("storage", reconcileGrant);
+      window.addEventListener("pageshow", reconcileGrant);
+      window.addEventListener("focus", reconcileGrant);
       documentChoice = "granted";
       notifyChoice();
       resolve(true);
@@ -119,11 +170,25 @@ export async function setAnalyticsChoice(choice: Choice): Promise<boolean> {
   const version = ++decisionVersion;
   clearGrant();
   if (choice === "granted") {
+    // A fresh channel hears only withdrawals announced after this explicit attempt.
+    // Capture the previous denial before waiting for either Web Lock.
+    listenForWithdrawal(version);
+    const denial = readDenial();
     window.addEventListener("pagehide", resetDocument);
-    try { return await openGrant(version); } catch { return false; }
+    let opened = false;
+    try {
+      opened = await openGrant(version, denial);
+      return opened;
+    } catch {
+      return false;
+    } finally {
+      if (!opened && version === decisionVersion) clearGrant();
+    }
   }
 
   documentChoice = "denied";
+  // Announce once at the user's decision, never after an asynchronous lock failure.
+  announceWithdrawal();
   const recorded = saveDenial();
   try {
     // Steal all shared grants while holding the exclusive decision lock.
@@ -168,6 +233,12 @@ function send(name: "pageview" | AnalyticsEvent, url: string) {
     if (grant !== permittedGrant || !state.held?.some(lock =>
       lock.name === grantLock && lock.mode === "shared" && lock.clientId === permittedGrant.clientId)) return;
 
+    // The withdrawing document may have saved its denial while its lock request failed.
+    // Check again here even if this document has not processed a storage or focus event.
+    if (denialChanged(permittedGrant.denial)) {
+      clearGrant();
+      return;
+    }
     const referrer = name === "pageview" ? landingReferrer() : undefined;
     void fetch(endpoint, {
       method: "POST",

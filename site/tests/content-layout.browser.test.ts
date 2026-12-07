@@ -203,14 +203,15 @@ const buttons = Array.from({ length: 36 }, (_, index) =>
 function Content() {
   const { pathname } = useLocation();
   const privacy = pathname === "/tietosuoja/";
+  const testEvent = h("button", { key: "event", onClick: () => track("Recipe Search") }, "Try analytics event");
   return h("main", { id: "main", className: "container site-main", tabIndex: -1 },
     privacy
-      ? [h(PrivacyPage, { key: "privacy", locale }), h(Link, { key: "home", to: "/" }, "Recipe home")]
+      ? [h(PrivacyPage, { key: "privacy", locale }), h(Link, { key: "home", to: "/" }, "Recipe home"), testEvent]
       : [
         h("h1", { key: "title" }, "Recipe"),
         h("div", { key: "buttons", style: { display: "grid", gap: "1rem" } }, buttons),
         h(Link, { key: "privacy", to: "/tietosuoja/" }, "Privacy controls"),
-        h("button", { key: "event", onClick: () => track("Recipe Search") }, "Try analytics event")
+        testEvent
       ]);
 }
 createRoot(document.getElementById("fixture")).render(
@@ -488,6 +489,7 @@ createRoot(document.getElementById("fixture")).render(
               await tab.evaluate(() => fetch("/consent-test-check").then(response => response.status));
             }
             assert.equal(sends.length, sendsBeforeWithdrawal, "withdrawal stops page views and events in both open tabs");
+            await otherTab.close();
 
             // The patched prototype belongs to the previous document. Writes
             // now work again, but neither a reload nor a new tab may use the
@@ -507,14 +509,37 @@ createRoot(document.getElementById("fixture")).render(
             // other documents. Do not silently report successful withdrawal.
             // Exercise both lock-failure branches in existing FI fixtures.
             if (width === 390 || width === 360) {
+              // With a fixed writer clock the second genuine rejection can produce the
+              // identical record. Chromium does not emit a storage event for that write.
+              const clock = width === 390 ? await page.evaluateHandle(() => {
+                const original = Date.now;
+                const instant = original();
+                Date.now = () => instant;
+                return () => { Date.now = original; };
+              }) : null;
+              let priorDenial: string | null = null;
+              if (clock) {
+                await page.bringToFront();
+                await page.getByRole("button", { name: privacyCopy.fi.deny, exact: true }).click();
+                await page.locator(".analytics-prompt .privacy-choice").waitFor({ state: "detached" });
+                priorDenial = await page.evaluate(() => localStorage.getItem("recipavo-analytics-choice-v2"));
+                assert.match(priorDenial ?? "", /^denied:\d+$/);
+              }
               for (const tab of [page, newTab]) {
                 await tab.bringToFront();
-                const sentInTab = tab.waitForRequest(request => request.url() === "https://plausible.io/api/event");
-                await tab.getByRole("button", { name: privacyCopy.fi.allow, exact: true }).click();
-                await sentInTab;
                 await tab.getByRole("link", { name: "Privacy controls" }).click();
+                await tab.getByRole("button", { name: privacyCopy.fi.allow, exact: true }).click();
                 await tab.getByRole("button", { name: privacyCopy.fi.allow, exact: true })
                   .and(tab.locator('[aria-pressed="true"]')).waitFor();
+                const firstView = tab.waitForRequest(request => request.url() === "https://plausible.io/api/event");
+                await tab.getByRole("link", { name: "Recipe home" }).click();
+                assert.equal((await firstView).postDataJSON().name, "pageview");
+                const firstEvent = tab.waitForRequest(request => request.url() === "https://plausible.io/api/event");
+                await tab.getByRole("button", { name: "Try analytics event" }).click();
+                const event = await firstEvent;
+                assert.equal(event.frame().page(), tab);
+                assert.deepEqual(event.postDataJSON(), { domain: "recipavo.com", name: "Recipe Search", url: production.baseUrl + "/" });
+                await tab.getByRole("link", { name: "Privacy controls" }).click();
               }
               await page.bringToFront();
               await page.evaluate(`((mode) => {
@@ -534,15 +559,48 @@ createRoot(document.getElementById("fixture")).render(
                 });
               })(${JSON.stringify(width === 390 ? "decision" : "steal")})`);
               const failedDeny = page.getByRole("button", { name: privacyCopy.fi.deny, exact: true });
+              // Count starts inside each document too: a cross-origin request may reach the
+              // Playwright route later than a same-origin network checkpoint.
+              const attempts = await Promise.all([page, newTab].map(tab => tab.evaluateHandle(() => {
+                const original = window.fetch.bind(window);
+                let count = 0;
+                window.fetch = (...args) => {
+                  if (args[0] === "https://plausible.io/api/event") count++;
+                  return original(...args);
+                };
+                return () => count;
+              })));
+              const beforeFailedWithdrawal = sends.length;
               await failedDeny.click();
               await page.getByRole("status").filter({ hasText: privacyCopy.fi.saveFailed }).waitFor();
               assert.equal(await failedDeny.getAttribute("aria-pressed"), "true");
               assert.match(await page.evaluate(() => localStorage.getItem("recipavo-analytics-choice-v2") ?? ""), /^denied:\d+$/);
+              if (clock) {
+                assert.equal(await page.evaluate(() => localStorage.getItem("recipavo-analytics-choice-v2")), priorDenial);
+                await clock.evaluate(restore => restore());
+                await clock.dispose();
+              }
               await page.evaluate(() => {
                 if (!Reflect.deleteProperty(navigator.locks, "request")) throw Error("Cannot restore lock request");
               });
-              // A fresh successful rejection must clear the warning and
-              // revoke the sibling grant before either document can send.
+              // No retry yet. A real storage event (360) or anonymous message (390) must update the sibling controls
+              // even though the initiating document still correctly reports the lock failure.
+              await newTab.getByRole("button", { name: privacyCopy.fi.deny, exact: true })
+                .and(newTab.locator('[aria-pressed="true"]')).waitFor();
+              for (const [index, tab] of [page, newTab].entries()) {
+                await tab.bringToFront();
+                if (tab === newTab) await tab.getByRole("link", { name: "Recipe home" }).click();
+                await tab.getByRole("button", { name: "Try analytics event" }).click();
+                // An exclusive request settles after the earlier shared send decisions.
+                await tab.evaluate(() => navigator.locks.request("recipavo-analytics-decisions", () => {}));
+                await tab.evaluate(() => fetch("/consent-test-check").then(response => response.status));
+                assert.equal(await attempts[index].evaluate(read => read()), 0, "no pageview or event started in this document");
+                if (tab === newTab) await tab.getByRole("link", { name: "Privacy controls" }).click();
+              }
+              assert.equal(sends.length, beforeFailedWithdrawal, "no intercepted send after the failed withdrawal");
+              await page.bringToFront();
+              // The first attempt must remain a visible failure until a successful retry.
+              await page.getByRole("status").filter({ hasText: privacyCopy.fi.saveFailed }).waitFor();
               await failedDeny.click();
               await page.getByRole("status").filter({ hasText: privacyCopy.fi.saveFailed }).waitFor({ state: "hidden" });
               await newTab.getByRole("button", { name: privacyCopy.fi.allow, exact: true })
@@ -555,6 +613,25 @@ createRoot(document.getElementById("fixture")).render(
                 await tab.evaluate(() => fetch("/consent-test-check").then(response => response.status));
               }
               assert.equal(sends.length, beforeRetryCheck, "successful retry revokes both document grants");
+
+              // Only an explicit choice in this document can supersede the old denial.
+              const storedDenial = await newTab.evaluate(() => localStorage.getItem("recipavo-analytics-choice-v2"));
+              await newTab.getByRole("link", { name: "Privacy controls" }).click();
+              await newTab.getByRole("button", { name: privacyCopy.fi.allow, exact: true }).click();
+              await newTab.getByRole("button", { name: privacyCopy.fi.allow, exact: true })
+                .and(newTab.locator('[aria-pressed="true"]')).waitFor();
+              const nextView = newTab.waitForRequest(request => request.url() === "https://plausible.io/api/event");
+              await newTab.getByRole("link", { name: "Recipe home" }).click();
+              assert.equal((await nextView).postDataJSON().name, "pageview");
+              const nextEvent = newTab.waitForRequest(request => request.url() === "https://plausible.io/api/event");
+              await newTab.getByRole("button", { name: "Try analytics event" }).click();
+              assert.equal((await nextEvent).postDataJSON().name, "Recipe Search");
+              await page.getByRole("button", { name: "Try analytics event" }).click();
+              await page.evaluate(() => navigator.locks.request("recipavo-analytics-decisions", () => {}));
+              assert.equal(await attempts[0].evaluate(read => read()), 0, "the other document stays denied");
+              assert.equal(await attempts[1].evaluate(read => read()), 2);
+              assert.equal(await newTab.evaluate(() => localStorage.getItem("recipavo-analytics-choice-v2")), storedDenial);
+              await Promise.all(attempts.map(handle => handle.dispose()));
             }
           }
         } finally {
