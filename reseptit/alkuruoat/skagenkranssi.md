@@ -1,0 +1,115 @@
+---
+title: "Skagenkranssi"
+recipe_id: "skagenkranssi"
+url_slug: "skagenkranssi"
+category: "alkuruoka"
+language: "fi"
+status: "draft"
+servings: 8
+time_total_min: null
+gluten_free: false
+main_ingredient: ["katkarapu", "tuorejuusto"]
+cooking_method: ["uunissa paistaminen"]
+tags: ["juhlaruoka", "katkarapu", "skagen", "lehtitaikina"]
+carbs_net_per_serving_g: null
+carbs_total_per_serving_g: null
+protein_per_serving_g: null
+fat_per_serving_g: null
+translation_languages: []
+translation_status: {"en":"missing","sv":"missing","th":"missing"}
+ingredients:
+  - amount: 600
+    unit: "g"
+    item: "lehtitaikinaa"
+    note: "Pohja."
+  - amount: 1
+    unit: "kpl"
+    item: "kananmuna"
+    note: "Voiteluun."
+  - amount: 1
+    unit: "rkl"
+    item: "seesaminsiemeniä"
+    note: "Pohjan pinnalle."
+  - amount: 175
+    unit: "g"
+    item: "kuorittuja XL-katkarapuja"
+    note: "Täyte. Lähteen määrä 150–200 g; 175 g on alustava laskentamäärä. Käytä kypsiä, sellaisenaan syötäväksi tarkoitettuja katkarapuja."
+  - amount: 200
+    unit: "g"
+    item: "tuorejuustoa"
+    note: "Täyte."
+  - amount: 200
+    unit: "g"
+    item: "ranskankermaa"
+    note: "Täyte."
+  - amount: 1
+    unit: "rkl"
+    item: "majoneesia"
+    note: "Täyte."
+  - amount: null
+    unit: ""
+    item: "hienonnettua tilliä"
+    note: "Kourallinen täytteeseen."
+  - amount: 0.5
+    unit: "kpl"
+    item: "pieni punasipuli"
+    note: "Hienonnettuna."
+  - amount: 2
+    unit: "rkl"
+    item: "sitruunamehua"
+    note: "Tai maun mukaan."
+  - amount: null
+    unit: ""
+    item: "suolaa"
+    note: "Maun mukaan."
+  - amount: null
+    unit: ""
+    item: "pippuria"
+    note: "Maun mukaan."
+  - amount: null
+    unit: ""
+    item: "mätiä"
+    note: "Koristeluun."
+  - amount: 85
+    unit: "g"
+    item: "kuorittuja kypsiä katkarapuja"
+    note: "Koristeluun. Lähteen määrä noin 70–100 g; 85 g on alustava laskentamäärä."
+  - amount: null
+    unit: ""
+    item: "sitruunaviipaleita"
+    note: "Koristeluun."
+  - amount: null
+    unit: ""
+    item: "tilliä"
+    note: "Koristeluun."
+---
+
+# Skagenkranssi
+
+Rapea lehtitaikinakranssi ja sitruunalla maustettu kermainen katkaraputäyte sopivat juhlapöytään. Kranssin pinnalle asetellaan mätiä, katkarapuja, sitruunaa ja tilliä.
+
+## Valmistus
+
+1. Kauli sulatettu lehtitaikina kevyesti ja leikkaa siitä halkaisijaltaan noin 26 cm:n rengas.
+2. Voitele taikinan pinta vatkatulla kananmunalla ja lisää seesaminsiemenet. Siirrä rengas leivinpaperille pellille. Paista 200 °C:ssa ylä- ja alalämmöllä noin 25 minuuttia, kunnes pohja on kullanruskea. Jäähdytä kokonaan.
+3. Sulata kypsät katkaravut pakkauksen ohjeen mukaisesti. Lähde neuvoo sulattamaan ne juoksevassa kylmässä vedessä noin kaksi minuuttia; varmista sulaminen ennen käyttöä. Kuivaa ravut talouspaperilla.
+4. Yhdistä täytteeseen varatut katkaravut, tuorejuusto, ranskankerma, majoneesi, hienonnettu tilli ja punasipuli. Mausta sitruunamehulla, suolalla ja pippurilla.
+5. Leikkaa jäähtynyt kranssi vaakasuunnassa kahteen osaan. Levitä täytettä alaosaan ja nosta yläosa paikalleen. Varaa pieni määrä täytettä koristeiden kiinnittämiseen pinnalle.
+6. Koristele mätiä, katkarapuja, sitruunaviipaleita ja tilliä käyttäen. Säilytä jääkaapissa tarjoiluun asti.
+
+## Muistiinpanot
+
+- Lähteen saanto on yksi halkaisijaltaan noin 26 cm:n kranssi. Annosmäärää ei ilmoiteta. Luonnoksen 8 annosta on alustava annoslaskurin lähtöarvo, ei varmennettu lähdetieto.
+- Täytteen katkarapujen lähdemäärä on 150–200 g ja koristelun noin 70–100 g. Rakenteisessa aineslistassa käytetään niiden keskipisteitä 175 ja 85 g. Valittu määrä ja todellinen saanto tarkistetaan ravintolaskennan yhteydessä.
+- Paistoaika noin 25 minuuttia. Tarkkaa kokonaisaikaa ei ole ilmoitettu; jäähdytykseen on varattava aikaa.
+- Ruokaturvallisuustäsmennys luonnokseen: täyte ei käy uunissa. Käytä kypsiä, sellaisenaan syötäviä katkarapuja ja valmista täyte kylmänä. Varmista pakkauksen sulatusohje ja mädin käsittely; kaksi minuuttia ei takaa kaikkien rapujen sulamista.
+- Sisältää äyriäisiä, maitoa, kananmunaa, seesamia ja mädin vuoksi kalaa. Tavallinen lehtitaikina sisältää vehnää (gluteenia). Tarkista myös majoneesin ja muiden tuotteiden allergeenimerkinnät.
+- Kranssi on lähteen mukaan parhaimmillaan kokoamispäivänä. Pidä kylmässä tarjoiluun asti. Leipäveitsi helpottaa annospalojen leikkaamista.
+- Ravintoarvot ja glykeeminen kuorma (GK) ovat määrittämättä. Ei keto-, VHH- tai gluteenitonta luokitusta.
+
+## Lähde ja toimituksellinen tila
+
+- Lähde: [kerroksii – Skagenkranssi, Facebook-reel](https://www.facebook.com/reel/1896327491821965).
+- Käyttäjän 7.12.2026 toimittamissa kuvakaappauksissa näkyvät ainesosaluettelo ja kuusivaiheinen valmistusohje. Tämä on toimituksellinen mukaelma, ei lähteen sanasanainen kopio.
+- Koko videota tai ääntä ei ole tarkistettu. Recipavo ei ole itse valmistanut tai maistanut annosta.
+- HOLD ennen julkaisua: annosmäärä ja määrävälit, kypsien katkarapujen tuotetieto, sulatus ja kylmäsäilytys, allergeenit, ravinto/GK, hyväksytty kuva sekä riippumaton FI-lähdekatselmointi. Käännökset puuttuvat.
