@@ -334,6 +334,98 @@ createRoot(document.getElementById("fixture")).render(
           const grant = width === 390 || messageFailure !== null;
           const button = prompt.getByRole("button", { name: grant ? privacyCopy[locale].allow : privacyCopy[locale].deny, exact: true });
           await button.focus();
+          // Use one existing grant scenario per locale to exercise the real
+          // UI against an isolated, rejected Web Locks query. All network
+          // requests remain intercepted by the fixture.
+          if (width === 390) {
+            const status = prompt.getByRole("status");
+            assert.equal(await status.count(), 1, "live status exists before the failure");
+            await page.evaluate(`(() => {
+              if (Object.hasOwn(navigator.locks, "query")) throw Error("Unexpected own lock query");
+              Object.defineProperty(navigator.locks, "query", {
+                configurable: true,
+                value: async () => { throw new DOMException("Synthetic lock failure", "AbortError"); },
+              });
+            })()`);
+            await page.keyboard.press("Space");
+            await status.filter({ hasText: privacyCopy[locale].grantFailed }).waitFor();
+            assert.equal(await button.getAttribute("aria-pressed"), "false", "failed grant is not consent");
+            assert.equal(await button.evaluate(node => node === document.activeElement), true, "failed grant keeps focus");
+            assert.equal(await prompt.getByRole("button", { name: privacyCopy[locale].deny, exact: true }).count(), 1);
+            await page.evaluate(() => fetch("/consent-test-check").then(response => response.status));
+            assert.equal(sends.length, 0, "failed grant sends no analytics");
+            await page.evaluate(() => {
+              if (!Reflect.deleteProperty(navigator.locks, "query")) throw Error("Cannot restore lock query");
+            });
+          }
+          // Keep the existing banner and its live region mounted while a
+          // failed first denial updates the external consent store.
+          if (locale === "fi" && (width === 320 || width === 768)) {
+            const probe = await page.evaluateHandle<{ finish(): boolean }>(`((mode) => {
+              const banner = document.querySelector(".analytics-prompt .privacy-choice");
+              const status = banner?.querySelector('[role="status"]');
+              if (!banner || !status) throw Error("Consent probe targets missing");
+              let detached = false;
+              const inspect = (records) => {
+                for (const record of records) {
+                  for (const node of record.removedNodes) {
+                    if (node === banner || node === status || node.contains(banner) || node.contains(status)) detached = true;
+                  }
+                }
+              };
+              const observer = new MutationObserver(inspect);
+              let restore;
+              const failure = () => { throw new DOMException("Synthetic denial failure", "SecurityError"); };
+              if (mode === "storage") {
+                const storage = Object.getOwnPropertyDescriptor(Storage.prototype, "setItem");
+                const cookie = Object.getOwnPropertyDescriptor(Document.prototype, "cookie");
+                if (!storage || !cookie?.set) throw Error("Storage probe descriptors missing");
+                Object.defineProperty(Storage.prototype, "setItem", { ...storage, value: failure });
+                Object.defineProperty(Document.prototype, "cookie", { ...cookie, set: failure });
+                restore = () => {
+                  Object.defineProperty(Storage.prototype, "setItem", storage);
+                  Object.defineProperty(Document.prototype, "cookie", cookie);
+                };
+              } else {
+                const locks = navigator.locks;
+                const original = locks.request;
+                if (Object.hasOwn(locks, "request")) throw Error("Unexpected own lock request");
+                Object.defineProperty(locks, "request", {
+                  configurable: true,
+                  value: (name, ...args) => name === "recipavo-analytics-decisions"
+                    ? Promise.reject(new DOMException("Synthetic decision failure", "AbortError"))
+                    : Reflect.apply(original, locks, [name, ...args]),
+                });
+                restore = () => {
+                  if (!Reflect.deleteProperty(locks, "request")) throw Error("Cannot restore lock request");
+                };
+              }
+              observer.observe(document.body, { childList: true, subtree: true });
+              return {
+                finish() {
+                  inspect(observer.takeRecords());
+                  observer.disconnect();
+                  restore();
+                  return detached || !banner.isConnected || !status.isConnected;
+                },
+              };
+            })(${JSON.stringify(width === 320 ? "storage" : "decision")})`);
+            let detached = true;
+            try {
+              await page.keyboard.press("Enter");
+              await prompt.getByRole("status").filter({ hasText: privacyCopy.fi.saveFailed }).waitFor();
+              assert.equal(await button.getAttribute("aria-pressed"), "true");
+              assert.equal(await button.evaluate(node => node === document.activeElement), true, "failed denial keeps focus");
+              assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, "failure text reflows");
+              await page.evaluate(() => fetch("/consent-test-check").then(response => response.status));
+              assert.equal(sends.length, 0, "failed denial sends no analytics");
+            } finally {
+              try { detached = await probe.evaluate(handle => handle.finish()); }
+              finally { await probe.dispose(); }
+            }
+            assert.equal(detached, false, "failed denial never detaches the banner or live status");
+            // The unchanged success path below exercises the keyboard retry.
+          }
           const sent = grant ? page.waitForRequest(request => request.url() === "https://plausible.io/api/event" && request.method() === "POST") : null;
           await page.keyboard.press(grant ? "Space" : "Enter");
           await prompt.waitFor({ state: "detached" });
@@ -410,6 +502,60 @@ createRoot(document.getElementById("fixture")).render(
               assert.match(await tab.evaluate(() => localStorage.getItem("recipavo-analytics-choice-v2") ?? ""), /^granted:\d+$/);
             }
             assert.equal(sends.length, sendsBeforeWithdrawal, "failed withdrawal never resumes analytics on reload or in a new tab");
+
+            // A saved rejection can still fail to revoke grants held by
+            // other documents. Do not silently report successful withdrawal.
+            // Exercise both lock-failure branches in existing FI fixtures.
+            if (width === 390 || width === 360) {
+              for (const tab of [page, newTab]) {
+                await tab.bringToFront();
+                const sentInTab = tab.waitForRequest(request => request.url() === "https://plausible.io/api/event");
+                await tab.getByRole("button", { name: privacyCopy.fi.allow, exact: true }).click();
+                await sentInTab;
+                await tab.getByRole("link", { name: "Privacy controls" }).click();
+                await tab.getByRole("button", { name: privacyCopy.fi.allow, exact: true })
+                  .and(tab.locator('[aria-pressed="true"]')).waitFor();
+              }
+              await page.bringToFront();
+              await page.evaluate(`((mode) => {
+                const locks = navigator.locks;
+                const original = locks.request;
+                if (Object.hasOwn(locks, "request")) throw Error("Unexpected own lock request");
+                Object.defineProperty(locks, "request", {
+                  configurable: true,
+                  value: (name, ...args) => {
+                    const options = args[0];
+                    const failed = mode === "decision" ? name === "recipavo-analytics-decisions" :
+                      name === "recipavo-analytics-current-grants" && typeof options === "object" &&
+                      options !== null && "steal" in options && options.steal === true;
+                    if (failed) return Promise.reject(new DOMException("Synthetic withdrawal failure", "AbortError"));
+                    return Reflect.apply(original, locks, [name, ...args]);
+                  },
+                });
+              })(${JSON.stringify(width === 390 ? "decision" : "steal")})`);
+              const failedDeny = page.getByRole("button", { name: privacyCopy.fi.deny, exact: true });
+              await failedDeny.click();
+              await page.getByRole("status").filter({ hasText: privacyCopy.fi.saveFailed }).waitFor();
+              assert.equal(await failedDeny.getAttribute("aria-pressed"), "true");
+              assert.match(await page.evaluate(() => localStorage.getItem("recipavo-analytics-choice-v2") ?? ""), /^denied:\d+$/);
+              await page.evaluate(() => {
+                if (!Reflect.deleteProperty(navigator.locks, "request")) throw Error("Cannot restore lock request");
+              });
+              // A fresh successful rejection must clear the warning and
+              // revoke the sibling grant before either document can send.
+              await failedDeny.click();
+              await page.getByRole("status").filter({ hasText: privacyCopy.fi.saveFailed }).waitFor({ state: "hidden" });
+              await newTab.getByRole("button", { name: privacyCopy.fi.allow, exact: true })
+                .and(newTab.locator('[aria-pressed="false"]')).waitFor();
+              const beforeRetryCheck = sends.length;
+              for (const tab of [page, newTab]) {
+                await tab.bringToFront();
+                await tab.getByRole("link", { name: "Recipe home" }).click();
+                await tab.getByRole("button", { name: "Try analytics event" }).click();
+                await tab.evaluate(() => fetch("/consent-test-check").then(response => response.status));
+              }
+              assert.equal(sends.length, beforeRetryCheck, "successful retry revokes both document grants");
+            }
           }
         } finally {
           await context.close();

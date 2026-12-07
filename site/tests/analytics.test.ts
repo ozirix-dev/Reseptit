@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { applyAnalyticsChoice, type AnalyticsChoiceFailure } from "../src/features/privacy/choice-feedback";
+import { privacyCopy } from "../src/features/privacy/privacy-copy";
 
 test("Plausible sends only permitted production events after current consent", async (t) => {
   const origin = "https://www.recipavo.com";
@@ -183,4 +185,116 @@ test("Plausible sends only permitted production events after current consent", a
   assert.equal(persisted.trackPageview(null), null);
   await flushDispatch();
   assert.equal(sends.length, beforeWithdrawal + 1);
+});
+
+test("Analytics choice feedback distinguishes failures and ignores obsolete decisions", async (t) => {
+  const deferred = () => {
+    let settle: (saved: boolean) => void = () => { throw Error("not initialized"); };
+    const promise = new Promise<boolean>(resolve => { settle = resolve; });
+    return { promise, settle };
+  };
+  const makeFixture = () => {
+    const attempt = { current: 0 };
+    const feedback: AnalyticsChoiceFailure[] = [];
+    const pendingStates: boolean[] = [];
+    let focused = 0;
+    const run = (next: "granted" | "denied", save: () => Promise<boolean>) =>
+      applyAnalyticsChoice(attempt, next, save, value => feedback.push(value), () => { focused++; }, value => pendingStates.push(value));
+    return { attempt, feedback, pendingStates, run, focusCount: () => focused };
+  };
+
+  await t.test("failed grant is reported without moving focus; successful retry clears it", async () => {
+    const f = makeFixture();
+    await f.run("granted", async () => false);
+    assert.deepEqual(f.feedback, ["grant"]);
+    assert.equal(f.focusCount(), 0);
+    await f.run("granted", async () => true);
+    assert.deepEqual(f.feedback, ["grant", null]);
+    assert.equal(f.focusCount(), 1);
+  });
+
+  await t.test("failed denial retains its distinct feedback", async () => {
+    const f = makeFixture();
+    await f.run("denied", async () => false);
+    assert.deepEqual(f.feedback, ["denial"]);
+    assert.equal(f.focusCount(), 0);
+  });
+
+  await t.test("unexpected rejection fails without unhandled promise", async () => {
+    const f = makeFixture();
+    await f.run("granted", async () => { throw Error("synthetic"); });
+    assert.deepEqual(f.feedback, ["grant"]);
+    assert.equal(f.focusCount(), 0);
+  });
+
+  await t.test("older grant failure cannot replace a later successful denial", async () => {
+    const f = makeFixture();
+    const earlier = deferred();
+    const first = f.run("granted", () => earlier.promise);
+    await f.run("denied", async () => true);
+    earlier.settle(false);
+    await first;
+    assert.deepEqual(f.feedback, [null]);
+    assert.equal(f.focusCount(), 1);
+  });
+
+  await t.test("older successful grant cannot move focus after a later failed denial", async () => {
+    const f = makeFixture();
+    const earlier = deferred();
+    const first = f.run("granted", () => earlier.promise);
+    await f.run("denied", async () => false);
+    earlier.settle(true);
+    await first;
+    assert.deepEqual(f.feedback, ["denial"]);
+    assert.equal(f.focusCount(), 0);
+  });
+
+  await t.test("older denial failure cannot replace a later successful grant", async () => {
+    const f = makeFixture();
+    const earlier = deferred();
+    const first = f.run("denied", () => earlier.promise);
+    await f.run("granted", async () => true);
+    earlier.settle(false);
+    await first;
+    assert.deepEqual(f.feedback, [null]);
+    assert.equal(f.focusCount(), 1);
+  });
+
+  await t.test("component cleanup invalidates an outstanding result", async () => {
+    const f = makeFixture();
+    const earlier = deferred();
+    const first = f.run("granted", () => earlier.promise);
+    f.attempt.current++;
+    earlier.settle(true);
+    await first;
+    assert.deepEqual(f.feedback, []);
+    assert.equal(f.focusCount(), 0);
+  });
+
+  await t.test("only the latest choice can clear pending feedback", async () => {
+    const f = makeFixture();
+    const earlier = deferred();
+    const latest = deferred();
+    const first = f.run("granted", () => earlier.promise);
+    const second = f.run("denied", () => latest.promise);
+    assert.deepEqual(f.pendingStates, [true, true]);
+    earlier.settle(true);
+    await first;
+    assert.deepEqual(f.pendingStates, [true, true]);
+    assert.deepEqual(f.feedback, []);
+    assert.equal(f.focusCount(), 0);
+    latest.settle(false);
+    await second;
+    assert.deepEqual(f.pendingStates, [true, true, false]);
+    assert.deepEqual(f.feedback, ["denial"]);
+    assert.equal(f.focusCount(), 0);
+  });
+
+  await t.test("all four languages have distinct grant and denial failure copy", () => {
+    for (const labels of Object.values(privacyCopy)) {
+      assert.ok(labels.grantFailed.trim());
+      assert.notEqual(labels.grantFailed, labels.saveFailed);
+    }
+    assert.equal(Object.keys(privacyCopy).length, 4);
+  });
 });
