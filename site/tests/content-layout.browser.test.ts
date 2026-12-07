@@ -340,13 +340,13 @@ createRoot(document.getElementById("fixture")).render(
           if (width === 390) {
             const status = prompt.getByRole("status");
             assert.equal(await status.count(), 1, "live status exists before the failure");
-            await page.evaluate(() => {
+            await page.evaluate(`(() => {
               if (Object.hasOwn(navigator.locks, "query")) throw Error("Unexpected own lock query");
               Object.defineProperty(navigator.locks, "query", {
                 configurable: true,
                 value: async () => { throw new DOMException("Synthetic lock failure", "AbortError"); },
               });
-            });
+            })()`);
             await page.keyboard.press("Space");
             await status.filter({ hasText: privacyCopy[locale].grantFailed }).waitFor();
             assert.equal(await button.getAttribute("aria-pressed"), "false", "failed grant is not consent");
@@ -361,12 +361,12 @@ createRoot(document.getElementById("fixture")).render(
           // Keep the existing banner and its live region mounted while a
           // failed first denial updates the external consent store.
           if (locale === "fi" && (width === 320 || width === 768)) {
-            const probe = await page.evaluateHandle(mode => {
+            const probe = await page.evaluateHandle<{ finish(): boolean }>(`((mode) => {
               const banner = document.querySelector(".analytics-prompt .privacy-choice");
               const status = banner?.querySelector('[role="status"]');
               if (!banner || !status) throw Error("Consent probe targets missing");
               let detached = false;
-              const inspect = (records: MutationRecord[]) => {
+              const inspect = (records) => {
                 for (const record of records) {
                   for (const node of record.removedNodes) {
                     if (node === banner || node === status || node.contains(banner) || node.contains(status)) detached = true;
@@ -374,7 +374,7 @@ createRoot(document.getElementById("fixture")).render(
                 }
               };
               const observer = new MutationObserver(inspect);
-              let restore: () => void;
+              let restore;
               const failure = () => { throw new DOMException("Synthetic denial failure", "SecurityError"); };
               if (mode === "storage") {
                 const storage = Object.getOwnPropertyDescriptor(Storage.prototype, "setItem");
@@ -392,7 +392,7 @@ createRoot(document.getElementById("fixture")).render(
                 if (Object.hasOwn(locks, "request")) throw Error("Unexpected own lock request");
                 Object.defineProperty(locks, "request", {
                   configurable: true,
-                  value: (name: string, ...args: unknown[]) => name === "recipavo-analytics-decisions"
+                  value: (name, ...args) => name === "recipavo-analytics-decisions"
                     ? Promise.reject(new DOMException("Synthetic decision failure", "AbortError"))
                     : Reflect.apply(original, locks, [name, ...args]),
                 });
@@ -409,7 +409,7 @@ createRoot(document.getElementById("fixture")).render(
                   return detached || !banner.isConnected || !status.isConnected;
                 },
               };
-            }, width === 320 ? "storage" : "decision");
+            })(${JSON.stringify(width === 320 ? "storage" : "decision")})`);
             let detached = true;
             try {
               await page.keyboard.press("Enter");
@@ -517,13 +517,13 @@ createRoot(document.getElementById("fixture")).render(
                   .and(tab.locator('[aria-pressed="true"]')).waitFor();
               }
               await page.bringToFront();
-              await page.evaluate(mode => {
+              await page.evaluate(`((mode) => {
                 const locks = navigator.locks;
                 const original = locks.request;
                 if (Object.hasOwn(locks, "request")) throw Error("Unexpected own lock request");
                 Object.defineProperty(locks, "request", {
                   configurable: true,
-                  value: (name: string, ...args: unknown[]) => {
+                  value: (name, ...args) => {
                     const options = args[0];
                     const failed = mode === "decision" ? name === "recipavo-analytics-decisions" :
                       name === "recipavo-analytics-current-grants" && typeof options === "object" &&
@@ -532,7 +532,7 @@ createRoot(document.getElementById("fixture")).render(
                     return Reflect.apply(original, locks, [name, ...args]);
                   },
                 });
-              }, width === 390 ? "decision" : "steal");
+              })(${JSON.stringify(width === 390 ? "decision" : "steal")})`);
               const failedDeny = page.getByRole("button", { name: privacyCopy.fi.deny, exact: true });
               await failedDeny.click();
               await page.getByRole("status").filter({ hasText: privacyCopy.fi.saveFailed }).waitFor();
