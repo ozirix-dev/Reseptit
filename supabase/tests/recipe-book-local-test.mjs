@@ -303,3 +303,7 @@ try {
   globalThis.fetch = originalFetch;
 }
 console.log("PASS: protected server classification against the published corpus with real local auth and database");
+
+const { testEditorialHandoff } = await import('./recipe-book-editorial-handoff.mjs');
+await testEditorialHandoff({ api, publishable, author: a, editor: b, rpc, write, privileged });
+console.log("PASS: private editorial handoff, locked FI draft, replay protection and withdrawal");

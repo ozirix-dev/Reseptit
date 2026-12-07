@@ -64,9 +64,10 @@ BOOK_TEST_SERVICE_ROLE_JWT=$(jq -er '.SERVICE_ROLE_KEY | select(type == "string"
 export BOOK_TEST_PUBLISHABLE BOOK_TEST_SERVICE BOOK_TEST_SERVICE_ROLE_JWT
 if ! (cd site && node_modules/.bin/tsx ../supabase/tests/recipe-book-local-test.mjs) > "$work/integration.log" 2>&1; then
   echo 'Recipe-book Auth/PostgREST integration failed. Filtered diagnostics:' >&2
-  grep -oE 'recipe-book-local-test\.mjs:[0-9]+:[0-9]+|ERR_[A-Z_]+|/rest/v1/rpc/recipe_book_[a-z_]+( status [0-9]{3})?' \
+  grep -oE 'recipe-book-(local-test|editorial-handoff)\.mjs:[0-9]+:[0-9]+|ERR_[A-Z_]+|/rest/v1/rpc/recipe_book_[a-z_]+( status [0-9]{3})?' \
     "$work/integration.log" | sort -u >&2 || true
   exit 1
 fi
 grep -Fx 'PASS: two email OTP sessions, owner isolation, idempotency, revisions, locked snapshot, editorial authorization, withdrawal, deletion and no-store' "$work/integration.log"
 grep -Fx 'PASS: protected server classification against the published corpus with real local auth and database' "$work/integration.log"
+grep -Fx 'PASS: private editorial handoff, locked FI draft, replay protection and withdrawal' "$work/integration.log"

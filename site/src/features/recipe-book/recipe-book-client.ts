@@ -27,6 +27,15 @@ export interface EditorialProposal {
   libraryRevision: string;
 }
 export type EditorialDecision = "approved_for_preparation" | "changes_requested" | "rejected";
+interface ProposalVersion { id: string; revision: number; rightsVersion: string }
+interface DraftReceipt { proposalId: string; revision: number; rightsVersion: string; snapshotSha256: string; receiptSha256: string }
+interface DraftIdentity { recipe_id: string; url_slug: string; category: string }
+interface EditorialHandoff {
+  receipt: DraftReceipt;
+  draftId: string;
+  identity: DraftIdentity | null;
+  draft: Omit<RecipeContent, "notes"> & { status: "draft"; language: "fi" };
+}
 export type WriteAction = "create" | "update" | "delete" | "propose" | "withdraw";
 
 export interface BookConfig { url: string; key: string }
@@ -69,6 +78,13 @@ export function makeBookClient(config: BookConfig) {
     editorial: (token: string) => call<EditorialProposal[]>("/rest/v1/rpc/recipe_book_editorial", {}, token),
     decide: (token: string, proposal: EditorialProposal, decision: EditorialDecision) =>
       call("/rest/v1/rpc/recipe_book_editorial", { proposal_id: proposal.id, expected_revision: proposal.revision, decision }, token),
+    inspectHandoff: (token: string, proposal: ProposalVersion) =>
+      call<DraftReceipt>("/rest/v1/rpc/recipe_book_handoff", { action: "inspect", proposal_id: proposal.id,
+        expected_revision: proposal.revision, expected_rights: proposal.rightsVersion, expected_receipt_sha256: null }, token),
+    prepareHandoff: (token: string, receipt: DraftReceipt, identity: DraftIdentity | null = null) =>
+      call<EditorialHandoff>("/rest/v1/rpc/recipe_book_handoff", { action: "prepare", proposal_id: receipt.proposalId,
+        expected_revision: receipt.revision, expected_rights: receipt.rightsVersion,
+        expected_receipt_sha256: receipt.receiptSha256, expected_snapshot_sha256: receipt.snapshotSha256, editorial_identity: identity }, token),
     async check(token: string, id: string) {
       const response = await fetch("/api/recipe-book-check", {
         method: "POST", cache: "no-store", redirect: "error", signal: AbortSignal.timeout(30_000),
