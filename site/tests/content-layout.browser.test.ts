@@ -434,6 +434,60 @@ createRoot(document.getElementById("fixture")).render(
               assert.match(await tab.evaluate(() => localStorage.getItem("recipavo-analytics-choice-v2") ?? ""), /^granted:\d+$/);
             }
             assert.equal(sends.length, sendsBeforeWithdrawal, "failed withdrawal never resumes analytics on reload or in a new tab");
+
+            // A saved rejection can still fail to revoke grants held by
+            // other documents. Do not silently report successful withdrawal.
+            // Exercise both lock-failure branches in existing FI fixtures.
+            if (width === 390 || width === 360) {
+              for (const tab of [page, newTab]) {
+                await tab.bringToFront();
+                const sentInTab = tab.waitForRequest(request => request.url() === "https://plausible.io/api/event");
+                await tab.getByRole("button", { name: privacyCopy.fi.allow, exact: true }).click();
+                await sentInTab;
+                await tab.getByRole("link", { name: "Privacy controls" }).click();
+                await tab.getByRole("button", { name: privacyCopy.fi.allow, exact: true })
+                  .and(tab.locator('[aria-pressed="true"]')).waitFor();
+              }
+              await page.bringToFront();
+              await page.evaluate(mode => {
+                const locks = navigator.locks;
+                const original = locks.request;
+                if (Object.hasOwn(locks, "request")) throw Error("Unexpected own lock request");
+                Object.defineProperty(locks, "request", {
+                  configurable: true,
+                  value: (name: string, ...args: unknown[]) => {
+                    const options = args[0];
+                    const failed = mode === "decision" ? name === "recipavo-analytics-decisions" :
+                      name === "recipavo-analytics-current-grants" && typeof options === "object" &&
+                      options !== null && "steal" in options && options.steal === true;
+                    if (failed) return Promise.reject(new DOMException("Synthetic withdrawal failure", "AbortError"));
+                    return Reflect.apply(original, locks, [name, ...args]);
+                  },
+                });
+              }, width === 390 ? "decision" : "steal");
+              const failedDeny = page.getByRole("button", { name: privacyCopy.fi.deny, exact: true });
+              await failedDeny.click();
+              await page.getByRole("status").filter({ hasText: privacyCopy.fi.saveFailed }).waitFor();
+              assert.equal(await failedDeny.getAttribute("aria-pressed"), "true");
+              assert.match(await page.evaluate(() => localStorage.getItem("recipavo-analytics-choice-v2") ?? ""), /^denied:\d+$/);
+              await page.evaluate(() => {
+                if (!Reflect.deleteProperty(navigator.locks, "request")) throw Error("Cannot restore lock request");
+              });
+              // A fresh successful rejection must clear the warning and
+              // revoke the sibling grant before either document can send.
+              await failedDeny.click();
+              await page.getByRole("status").filter({ hasText: privacyCopy.fi.saveFailed }).waitFor({ state: "hidden" });
+              await newTab.getByRole("button", { name: privacyCopy.fi.allow, exact: true })
+                .and(newTab.locator('[aria-pressed="false"]')).waitFor();
+              const beforeRetryCheck = sends.length;
+              for (const tab of [page, newTab]) {
+                await tab.bringToFront();
+                await tab.getByRole("link", { name: "Recipe home" }).click();
+                await tab.getByRole("button", { name: "Try analytics event" }).click();
+                await tab.evaluate(() => fetch("/consent-test-check").then(response => response.status));
+              }
+              assert.equal(sends.length, beforeRetryCheck, "successful retry revokes both document grants");
+            }
           }
         } finally {
           await context.close();
