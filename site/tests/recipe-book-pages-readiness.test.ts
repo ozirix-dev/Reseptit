@@ -25,8 +25,17 @@ async function setup(t: import("node:test").TestContext, respond: RequestListene
 }
 
 function readiness(error: unknown) {
-  assert.ok(error instanceof Error && "readiness" in error);
+  assert.ok(error instanceof Error);
+  assert.ok("readiness" in error, error);
   return error.readiness as { status: string; detail: string; budgetMs: number };
+}
+
+function boundedTestClock(readTime: () => number) {
+  const deadline = performance.now() + 5000;
+  return () => {
+    assert.ok(performance.now() < deadline, "Readiness fixture did not complete within five seconds of real time");
+    return readTime();
+  };
 }
 
 function reply(response: ServerResponse, code: number) {
@@ -72,15 +81,52 @@ test("the unauthenticated POST cannot outlive the shared readiness budget", asyn
   const budgetMs = 1000;
   const start = performance.now();
   await assert.rejects(waitForPagesRuntime({ ...env, budgetMs }),
-    error => readiness(error).status === "http-unavailable" && readiness(error).budgetMs === budgetMs);
+    error => readiness(error).status === "http-unavailable" &&
+      readiness(error).detail === "No HTTP response to unauthenticated POST" && readiness(error).budgetMs === budgetMs);
   assert.ok(didPost);
   assert.ok(performance.now() - start < 3500, "A stalled POST must be aborted");
 });
 
-test("fails closed on a persistent 404", async t => {
-  const env = await setup(t, (_request, response) => reply(response, 404));
-  await assert.rejects(waitForPagesRuntime({ ...env, budgetMs: 1000 }),
+test("preserves a persistent 404 when the budget expires just before the next GET", async t => {
+  const budgetMs = 1000;
+  let elapsed = 0;
+  const methods: (string | undefined)[] = [];
+  const env = await setup(t, (request, response) => {
+    methods.push(request.method);
+    // Leave time for the poll delay and the loop guard, but none for the next probe.
+    if (methods.length === 2) elapsed = budgetMs - 2;
+    reply(response, 404);
+  });
+  const now = boundedTestClock(() => elapsed === 0 ? 0 : Math.min(elapsed++, budgetMs));
+  await assert.rejects(waitForPagesRuntime({ ...env, budgetMs, now }),
     error => readiness(error).status === "unexpected-function-response" && readiness(error).detail === "GET HTTP 404");
+  assert.deepEqual(methods, ["GET", "GET"]);
+});
+
+test("preserves the GET response when no budget remains to start the POST", async t => {
+  const budgetMs = 5000;
+  let elapsed = 0;
+  const methods: (string | undefined)[] = [];
+  const env = await setup(t, (request, response) => {
+    methods.push(request.method);
+    elapsed = budgetMs;
+    reply(response, 405);
+  });
+  await assert.rejects(waitForPagesRuntime({ ...env, budgetMs, now: boundedTestClock(() => elapsed) }),
+    error => readiness(error).status === "unexpected-function-response" && readiness(error).detail === "GET HTTP 405");
+  assert.deepEqual(methods, ["GET"]);
+});
+
+test("a valid POST response arriving at the deadline cannot signal readiness", async t => {
+  const budgetMs = 5000;
+  let elapsed = 0;
+  const env = await setup(t, (request, response) => {
+    if (request.method === "POST") elapsed = budgetMs;
+    reply(response, request.method === "GET" ? 405 : 401);
+  });
+  await assert.rejects(waitForPagesRuntime({ ...env, budgetMs, now: boundedTestClock(() => elapsed) }),
+    error => readiness(error).status === "unexpected-function-response" &&
+      readiness(error).detail === "GET HTTP 405; unauthenticated POST HTTP 401");
 });
 
 test("reports a GET timeout after an earlier 404", async t => {

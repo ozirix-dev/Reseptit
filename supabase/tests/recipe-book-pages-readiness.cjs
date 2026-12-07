@@ -4,9 +4,10 @@ const { setTimeout: delay } = require("node:timers/promises");
 const STARTUP_BUDGET_MS = 60_000;
 const REQUEST_BUDGET_MS = 1_200;
 const POLL_INTERVAL_MS = 200;
+const NOT_STARTED = Symbol("probe not started");
 
-async function waitForPagesRuntime({ worker, runtime, origin, budgetMs = STARTUP_BUDGET_MS }) {
-  const started = performance.now();
+async function waitForPagesRuntime({ worker, runtime, origin, budgetMs = STARTUP_BUDGET_MS, now = () => performance.now() }) {
+  const started = now();
   const stopped = new AbortController();
   const stop = () => stopped.abort();
   worker.once("error", stop);
@@ -14,8 +15,8 @@ async function waitForPagesRuntime({ worker, runtime, origin, budgetMs = STARTUP
 
   let status = "http-unavailable";
   let detail = "No HTTP response";
-  const remaining = () => Math.ceil(budgetMs - (performance.now() - started));
-  const evidence = () => ({ status, elapsedMs: Math.round(performance.now() - started), budgetMs, detail });
+  const remaining = () => Math.ceil(budgetMs - (now() - started));
+  const evidence = () => ({ status, elapsedMs: Math.round(now() - started), budgetMs, detail });
   const fail = () => {
     const readiness = evidence();
     throw Object.assign(new Error(`Pages readiness ${status} (${readiness.elapsedMs}/${budgetMs} ms): ${detail}`), {
@@ -32,7 +33,7 @@ async function waitForPagesRuntime({ worker, runtime, origin, budgetMs = STARTUP
 
   async function probe(method) {
     const timeLeft = remaining();
-    if (timeLeft <= 0) return null;
+    if (timeLeft <= 0) return NOT_STARTED;
     let response;
     try {
       response = await fetch(new URL("/api/recipe-book-check", runtime), {
@@ -56,6 +57,7 @@ async function waitForPagesRuntime({ worker, runtime, origin, budgetMs = STARTUP
       checkWorker();
       const get = await probe("GET");
       checkWorker();
+      if (get === NOT_STARTED) break;
       if (get) {
         status = "unexpected-function-response";
         detail = `GET HTTP ${get.code}`;
@@ -65,6 +67,7 @@ async function waitForPagesRuntime({ worker, runtime, origin, budgetMs = STARTUP
           if (get.code !== 405 || !get.contract) fail();
           const post = await probe("POST");
           checkWorker();
+          if (post === NOT_STARTED) break;
           if (!post) {
             status = "http-unavailable";
             detail = "No HTTP response to unauthenticated POST";
