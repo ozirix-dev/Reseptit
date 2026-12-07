@@ -334,6 +334,30 @@ createRoot(document.getElementById("fixture")).render(
           const grant = width === 390 || messageFailure !== null;
           const button = prompt.getByRole("button", { name: grant ? privacyCopy[locale].allow : privacyCopy[locale].deny, exact: true });
           await button.focus();
+          // Use one existing grant scenario per locale to exercise the real
+          // UI against an isolated, rejected Web Locks query. All network
+          // requests remain intercepted by the fixture.
+          if (width === 390) {
+            const status = prompt.getByRole("status");
+            assert.equal(await status.count(), 1, "live status exists before the failure");
+            await page.evaluate(() => {
+              if (Object.hasOwn(navigator.locks, "query")) throw Error("Unexpected own lock query");
+              Object.defineProperty(navigator.locks, "query", {
+                configurable: true,
+                value: async () => { throw new DOMException("Synthetic lock failure", "AbortError"); },
+              });
+            });
+            await page.keyboard.press("Space");
+            await status.filter({ hasText: privacyCopy[locale].grantFailed }).waitFor();
+            assert.equal(await button.getAttribute("aria-pressed"), "false", "failed grant is not consent");
+            assert.equal(await button.evaluate(node => node === document.activeElement), true, "failed grant keeps focus");
+            assert.equal(await prompt.getByRole("button", { name: privacyCopy[locale].deny, exact: true }).count(), 1);
+            await page.evaluate(() => fetch("/consent-test-check").then(response => response.status));
+            assert.equal(sends.length, 0, "failed grant sends no analytics");
+            await page.evaluate(() => {
+              if (!Reflect.deleteProperty(navigator.locks, "query")) throw Error("Cannot restore lock query");
+            });
+          }
           const sent = grant ? page.waitForRequest(request => request.url() === "https://plausible.io/api/event" && request.method() === "POST") : null;
           await page.keyboard.press(grant ? "Space" : "Enter");
           await prompt.waitFor({ state: "detached" });
