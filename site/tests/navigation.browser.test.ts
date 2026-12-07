@@ -317,7 +317,8 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
     const control = { lostWrite: false, failList: false, expireList: false, conflictWrite: false, failOpen: false, proposal: false, gate: null as Promise<void> | null,
       failPage: false, pageGate: null as Promise<void> | null, pageReads: 0,
       proposalCheckStatus: "owner_review_pending", proposalLink: false, extraProposalPage: false, failCheck: false,
-      checkGate: null as Promise<void> | null, checks: 0 };
+      checkGate: null as Promise<void> | null, checks: 0,
+      editorialAccess: true, listGate: null as Promise<void> | null, secondProposalStatus: null as string | null };
     const responses: Record<string, unknown> = {
       "/auth/v1/otp": {},
       "/auth/v1/verify": { access_token: "synthetic-navigation-token" },
@@ -343,14 +344,19 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
         const recipes = (otherAccount ? [] : [...saved.values()]).map(item => ({ id: item.id, revision: item.revision, title: item.content.title }));
         const proposals = !otherAccount && control.proposal ? [{ id: "synthetic-proposal", recipeId: "other-recipe", revision: 1, status: control.proposalCheckStatus,
           publicMatches: control.proposalLink ? [{ title: "Existing proposal link", path: "/fixture-proposal/" }] : [] }] : [];
+        if (!otherAccount && control.secondProposalStatus) {
+          proposals.push({ id: "second-proposal", recipeId: "other-recipe", revision: 1,
+            status: control.secondProposalStatus, publicMatches: [] });
+        }
         if (url.pathname === "/rest/v1/rpc/recipe_book_read") {
           if (body.recipe_id) {
             if (control.failOpen) { control.failOpen = false; return respond({}, 503); }
             return respond(otherAccount ? null : saved.get(body.recipe_id) ?? null);
           }
+          if (control.listGate) { const gate = control.listGate; control.listGate = null; await gate; }
           if (control.expireList) { control.expireList = false; return respond({}, 401); }
           if (control.failList) { control.failList = false; return respond({}, 503); }
-          return respond({ recipes, proposals, isEditor: pagination && !otherAccount });
+          return respond({ recipes, proposals, isEditor: pagination && control.editorialAccess && !otherAccount });
         }
         if (url.pathname === "/rest/v1/rpc/recipe_book_cursor_page") {
           if (pagination && !otherAccount) {
@@ -425,7 +431,9 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
         return route.fulfill({ json: {} });
       }
       if (url.origin === origin && request.method() === "GET") {
-        if (url.pathname === "/") return route.fulfill({ contentType: "text/html", body: built.html });
+        if (url.pathname === "/") {
+          return route.fulfill({ contentType: "text/html", body: built.html.replace('<html lang="fi">', `<html lang="${locale}">`) });
+        }
         const file = built.files.get(url.pathname);
         if (file) return route.fulfill(file);
       }
@@ -438,6 +446,104 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
     await page.locator(".site-primary-nav").waitFor();
     return { context, page, errors, requests, writes, saved, control };
   }
+  for (const [width, testCase] of [
+    [360, "editorial-removed"], [1280, "editorial-focus-moved"],
+    [1280, "refresh-expired-clean"], [360, "refresh-expired-dirty"],
+    [360, "refresh-error-dirty"],
+  ] as const) {
+    await t.test("Manual refresh: " + testCase, async () => {
+      const editorialCase = testCase.startsWith("editorial");
+      const { context, page, errors, requests, writes, control } = await createPage(enabled, "fi", editorialCase);
+      let releaseList: (() => void) | undefined;
+      try {
+        await page.setViewportSize({ width, height: 720 });
+        await page.locator(".site-footer .recipe-book-trigger").press("Enter");
+        const dialog = page.getByRole("dialog", { name: "Oma reseptikirja", exact: true });
+        const email = dialog.getByLabel("Sähköposti");
+        await email.fill("refresh@example.test");
+        await dialog.getByRole("button", { name: "Lähetä kertakoodi" }).press("Enter");
+        await dialog.getByLabel("Kertakoodi").fill("123456");
+        await dialog.getByRole("button", { name: "Kirjaudu", exact: true }).press("Enter");
+
+        const focused = page.locator(":focus");
+        const refresh = dialog.getByRole("button", { name: "Päivitä lista", exact: true });
+        const status = dialog.getByRole("status");
+        const title = dialog.getByLabel("Nimi", { exact: true });
+        const newRecipe = dialog.getByRole("button", { name: "Luo oma resepti", exact: true });
+        await newRecipe.and(focused).waitFor();
+        if (testCase.endsWith("dirty")) {
+          await newRecipe.press("Enter");
+          await title.fill("Synthetic unsaved manual refresh draft");
+        }
+        const previousReads = requests.filter(url => url === "/rest/v1/rpc/recipe_book_read").length;
+        control.listGate = new Promise<void>(resolve => { releaseList = resolve; });
+        await refresh.press("Enter");
+        await status.filter({ hasText: "Toimintoa käsitellään…" }).waitFor();
+        await refresh.and(focused).waitFor();
+
+        const editorialHeading = dialog.getByRole("heading", { name: "Toimituksen arvioitavat ehdotukset" });
+        const editorialMore = dialog.getByRole("button", { name: "Näytä lisää toimituksen ehdotuksia" });
+        const recipesMore = dialog.getByRole("button", { name: "Näytä lisää reseptejä", exact: true });
+        async function tabTo(target: Locator, key: "Tab" | "Shift+Tab") {
+          for (let step = 0; step < 12 && !(await target.and(focused).count()); step++) {
+            await page.keyboard.press(key);
+          }
+          await target.and(focused).waitFor({ timeout: 2500 });
+        }
+        if (editorialCase) {
+          await editorialHeading.waitFor();
+          await tabTo(editorialMore, "Tab");
+          if (testCase === "editorial-focus-moved") await tabTo(recipesMore, "Shift+Tab");
+          control.editorialAccess = false;
+        }
+        if (testCase.startsWith("refresh-expired")) control.expireList = true;
+        if (testCase === "refresh-error-dirty") control.failList = true;
+        releaseList?.();
+
+        if (editorialCase) {
+          await status.filter({ hasText: "Lista päivitettiin." }).waitFor();
+          await editorialHeading.waitFor({ state: "detached" });
+          await editorialMore.waitFor({ state: "detached" });
+          const target = testCase === "editorial-removed" ? refresh : recipesMore;
+          const actual = await page.evaluate(() => ({
+            tag: document.activeElement?.tagName,
+            name: document.activeElement?.tagName === "BODY" ? "" : document.activeElement?.textContent?.trim(),
+          }));
+          assert.equal(await target.and(focused).count(), 1, JSON.stringify(actual));
+          if (testCase === "editorial-removed") {
+            await page.keyboard.press("Tab");
+            await newRecipe.and(focused).waitFor();
+          }
+        } else if (testCase.startsWith("refresh-expired")) {
+          const message = testCase.endsWith("dirty")
+            ? "Istunto päättyi. Tallentamatonta sisältöä ei voitu säilyttää. Tarkista reseptikirjasi uudelleen kirjautumisen jälkeen."
+            : "Kirjaudu uudelleen.";
+          assert.equal((await status.filter({ hasText: message }).innerText()).trim(), message);
+          await email.and(focused).waitFor();
+          assert.equal(await title.count(), 0);
+          assert.equal(await refresh.count(), 0);
+          await email.fill("refresh@example.test");
+          await dialog.getByRole("button", { name: "Lähetä kertakoodi" }).press("Enter");
+          await dialog.getByLabel("Kertakoodi").fill("123456");
+          await dialog.getByRole("button", { name: "Kirjaudu", exact: true }).press("Enter");
+          await newRecipe.and(focused).waitFor();
+          await newRecipe.press("Enter");
+          assert.equal(await title.inputValue(), "");
+        } else {
+          assert.equal((await status.filter({ hasText: "Toiminto ei valmistunut." }).innerText()).trim(),
+            "Toiminto ei valmistunut. Tarkista tiedot ja yritä uudelleen.");
+          await refresh.and(focused).waitFor();
+          assert.equal(await title.inputValue(), "Synthetic unsaved manual refresh draft");
+        }
+        const reauthenticated = testCase.startsWith("refresh-expired");
+        assert.equal(requests.filter(url => url === "/rest/v1/rpc/recipe_book_read").length,
+          previousReads + (reauthenticated ? 2 : 1));
+        assert.deepEqual(writes, []);
+        assert.deepEqual(errors, []);
+      } finally { releaseList?.(); await context.close(); }
+    });
+  }
+
   const off = await createPage(disabled);
   try {
     assert.equal(await off.page.locator(".recipe-book-trigger").count(), 0, "disabled feature hides both entry points");
@@ -454,6 +560,7 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
       const summary = page.locator(".site-primary-menu > summary");
       const dialog = page.getByRole("dialog", { name: "Oma reseptikirja", exact: true });
       const close = dialog.getByRole("button", { name: "Sulje", exact: true });
+      assert.equal(await page.locator("html").getAttribute("lang"), locale);
       const assertFocused = async (target: Locator) => {
         await target.and(page.locator(":focus")).waitFor({ state: "visible" });
         assert.equal(await target.evaluate(node => node === document.activeElement), true, `${locale}: visible focus destination`);
@@ -463,6 +570,8 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
       assert.equal(await footer.getAttribute("lang"), "fi");
       await nav.press("Enter");
       await dialog.waitFor();
+      assert.equal(await dialog.getAttribute("lang"), "fi");
+      assert.equal(await dialog.getByRole("status").evaluate(node => node.closest("[lang]")?.getAttribute("lang")), "fi");
       assert.equal(await page.locator("dialog.recipe-book-dialog").count(), 1, `${locale}: shared dialog`);
       await assertFocused(close);
       const authBox = await dialog.boundingBox();
@@ -828,6 +937,119 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
       assert.deepEqual(errors, []);
       t.diagnostic(`Recipe book proposal retry: ${width}px, error then success, focus case ${focusCase}.`);
     } finally { releaseCheck?.(); await context.close(); }
+  }
+
+  for (const [width, testCase, expectedNotice] of [
+    [1280, "approval", "Ehdotuksen uusi tila: Hyväksytty jatkovalmisteluun"],
+    [360, "rejection", "Ehdotuksen uusi tila: Reseptiehdotusta ei hyväksytty julkiseen reseptikirjastoon. Kiitos ehdotuksesta."],
+    [360, "unchanged", "Lista päivitettiin."],
+    [360, "empty", "Lista päivitettiin."],
+    [360, "multiple", "Ehdotusten tilat päivitettiin."],
+    [360, "failure", "Toiminto ei valmistunut. Tarkista tiedot ja yritä uudelleen."],
+    [360, "keep-link", "Ehdotuksen uusi tila: Hyväksytty jatkovalmisteluun"],
+    [360, "removed-link", "Ehdotuksen uusi tila: Hyväksytty jatkovalmisteluun"],
+    [360, "removed-more", "Ehdotuksen uusi tila: Hyväksytty jatkovalmisteluun"],
+    [360, "kept-more", "Ehdotuksen uusi tila: Hyväksytty jatkovalmisteluun"],
+    [360, "moved-from-more", "Ehdotuksen uusi tila: Hyväksytty jatkovalmisteluun"],
+  ] as const) {
+    const { context, page, errors, requests, control } = await createPage(enabled);
+    let releaseList: (() => void) | undefined;
+    try {
+      control.proposal = testCase !== "empty";
+      control.failList = testCase === "empty";
+      const pagingFocus = testCase === "removed-more" || testCase === "kept-more" || testCase === "moved-from-more";
+      control.proposalLink = testCase === "keep-link" || testCase === "moved-from-more";
+      control.extraProposalPage = testCase === "removed-link" || pagingFocus;
+      if (testCase === "multiple") control.secondProposalStatus = "owner_review_pending";
+      await page.setViewportSize({ width, height: 720 });
+      await page.locator(".site-footer .recipe-book-trigger").press("Enter");
+      const dialog = page.getByRole("dialog", { name: "Oma reseptikirja", exact: true });
+      await dialog.getByLabel("Sähköposti").fill("refresh@example.test");
+      await dialog.getByRole("button", { name: "Lähetä kertakoodi" }).press("Enter");
+      await dialog.getByLabel("Kertakoodi").fill("123456");
+      await dialog.getByRole("button", { name: "Kirjaudu", exact: true }).press("Enter");
+
+      const refresh = dialog.getByRole("button", { name: "Päivitä lista", exact: true });
+      const status = dialog.getByRole("status");
+      const focused = page.locator(":focus");
+      const ready = refresh.and(page.locator('[aria-disabled="false"]'));
+      const rows = dialog.locator('[data-book-page-row="proposals"]');
+      const link = dialog.getByRole("link", { name: testCase === "removed-link" ? "Next-page proposal link" : "Existing proposal link" });
+      await ready.waitFor();
+      if (testCase === "empty") {
+        await status.filter({ hasText: "Toiminto ei valmistunut. Tarkista tiedot ja yritä uudelleen." }).waitFor();
+        assert.equal(await dialog.getByText("Sinulla ei vielä ole omia reseptejä.", { exact: false }).count(), 0);
+      }
+      const more = dialog.getByRole("button", { name: "Näytä lisää ehdotuksia", exact: true });
+      if (testCase === "removed-link") {
+        await more.press("Enter");
+        await link.waitFor();
+        await ready.waitFor();
+      }
+      const readsBeforeRefresh = requests.filter(path => path === "/rest/v1/rpc/recipe_book_read").length;
+      if (testCase === "failure") control.failList = true;
+      if (testCase === "rejection") control.proposalCheckStatus = "rejected";
+      if (pagingFocus || ["approval", "multiple", "keep-link", "removed-link"].includes(testCase)) {
+        control.proposalCheckStatus = "approved_for_preparation";
+      }
+      if (testCase === "multiple") control.secondProposalStatus = "changes_requested";
+      control.listGate = new Promise<void>(resolve => { releaseList = resolve; });
+
+      await refresh.press("Enter");
+      await status.filter({ hasText: "Toimintoa käsitellään…" }).waitFor();
+      await refresh.and(page.locator('[aria-disabled="true"]')).and(focused).waitFor();
+      await page.keyboard.press("Enter");
+      if (pagingFocus) {
+        if (testCase === "moved-from-more") {
+          await page.keyboard.press("Tab");
+          await link.and(focused).waitFor();
+        }
+        await page.keyboard.press("Tab");
+        await more.and(focused).waitFor();
+        if (testCase === "moved-from-more") {
+          await page.keyboard.press("Shift+Tab");
+          await link.and(focused).waitFor();
+        }
+        control.extraProposalPage = testCase === "kept-more";
+      } else if (testCase === "removed-link" || testCase === "keep-link") {
+        await page.keyboard.press("Tab");
+        await link.and(focused).waitFor();
+      }
+      releaseList?.();
+
+      await status.filter({ hasText: expectedNotice }).waitFor();
+      await ready.waitFor();
+      if (testCase === "removed-link") {
+        await link.waitFor({ state: "detached" });
+        await dialog.getByRole("heading", { name: "Omat ehdotukset" }).and(focused).waitFor();
+      } else if (testCase === "removed-more") {
+        await more.waitFor({ state: "detached" });
+        await dialog.getByRole("heading", { name: "Omat ehdotukset" }).and(focused).waitFor();
+        await page.keyboard.press("Tab");
+        await dialog.getByRole("button", { name: "Peru ehdotus", exact: true }).and(focused).waitFor();
+      } else if (testCase === "kept-more") {
+        await more.and(focused).waitFor();
+      } else if (testCase === "keep-link" || testCase === "moved-from-more") {
+        if (testCase === "moved-from-more") await more.waitFor({ state: "detached" });
+        await link.and(focused).waitFor();
+      } else {
+        await ready.and(focused).waitFor();
+      }
+      if (testCase === "empty") {
+        assert.equal(await rows.count(), 0);
+        await dialog.getByText("Sinulla ei vielä ole omia reseptejä.", { exact: false }).waitFor();
+      } else if (testCase === "multiple") {
+        await rows.filter({ hasText: "Hyväksytty jatkovalmisteluun" }).waitFor();
+        await rows.filter({ hasText: "Toimitus pyysi muutoksia" }).waitFor();
+      } else if (testCase === "unchanged" || testCase === "failure") {
+        await rows.filter({ hasText: "Toimituksen arvioitavana" }).waitFor();
+      }
+      assert.equal((await status.innerText()).trim(), expectedNotice);
+      assert.equal(requests.filter(path => path === "/rest/v1/rpc/recipe_book_read").length, readsBeforeRefresh + 1,
+        "repeat Enter during pending must not reissue the refresh");
+      assert.deepEqual(errors, []);
+      t.diagnostic(`Recipe book manual refresh: FI ${width}px, ${testCase}.`);
+    } finally { releaseList?.(); await context.close(); }
   }
 
   // Exercise pagination focus in the real dialog with a separate synthetic account.
