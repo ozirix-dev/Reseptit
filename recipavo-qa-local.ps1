@@ -211,6 +211,12 @@ try {
         return
     }
 
+    $glycemic = $receipt.checks | Where-Object task -eq 'glycemic'
+    if ($glycemic -and (-not $ImageRoot -or -not (Test-Path -LiteralPath $ImageRoot -PathType Container))) {
+        $glycemic.status = 'BLOCKED'
+        throw 'VERIFIED_IMAGE_ROOT_REQUIRED'
+    }
+
     foreach ($check in $receipt.checks) {
         $step = $tasks[$check.task]
         $source = Join-Path $root $step.file
@@ -228,10 +234,6 @@ try {
             throw 'LOCAL_DEPENDENCY_MISSING'
         }
         if ($check.task -eq 'glycemic') {
-            if (-not $ImageRoot -or -not (Test-Path -LiteralPath $ImageRoot -PathType Container)) {
-                $check.status = 'BLOCKED'
-                throw 'VERIFIED_IMAGE_ROOT_REQUIRED'
-            }
             $env:PROJECT_IMAGE_ROOT = (Resolve-Path -LiteralPath $ImageRoot).ProviderPath
             $env:RECIPE_SOURCE_ROOT = $null
             & python (Join-Path $root 'site/scripts/restore-image-inputs.py') --manifest (Join-Path $root 'assets/images.manifest.json') --project $project --verify-root $env:PROJECT_IMAGE_ROOT *> $null

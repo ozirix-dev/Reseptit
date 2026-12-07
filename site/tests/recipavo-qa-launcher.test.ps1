@@ -202,6 +202,13 @@ function Check-Case {
         $raw.Contains('SYNTHETIC_SECRET_SHOULD_STAY_PRIVATE')) {
         throw "$Name mismatch, exit $exitCodeSeen, guard $global:qa_guardCalls, receipt $raw"
     }
+    if ($Name -eq 'all-missing-image-root') {
+        $blocked = @($receipt.checks | Where-Object status -ne 'NOT_RUN')
+        if ($blocked.Count -ne 1 -or $blocked[0].task -ne 'glycemic' -or $blocked[0].status -ne 'BLOCKED' -or
+            @($receipt.checks | Where-Object { $null -ne $_.command }).Count) {
+            throw 'All must reject a missing image root before dispatching any check'
+        }
+    }
     if ($Name -eq 'runtime-timeout') {
         $recovery = $receipt.checks[0].recovery
         if ($recovery.status -ne 'UNVERIFIED' -or $recovery.file -cne "pagination-$($receipt.runId).json.recovery.jsonl") {
@@ -283,6 +290,7 @@ $global:qa_runtimeCalls = 0
 $global:qa_previewCalls = 0
 Check-Case whatif-no-runtime CHECKED NOT_REQUESTED $null 0 '' @{Task='browser';WhatIf=$true}
 Check-Case whatif-no-content-preparation CHECKED NOT_REQUESTED $null 0 '' @{Task='glycemic';WhatIf=$true}
+Check-Case all-missing-image-root BLOCKED NOT_REQUESTED VERIFIED_IMAGE_ROOT_REQUIRED 1 '' @{Task='all'}
 if ($global:qa_runtimeCalls -ne 0 -or $global:qa_previewCalls -ne 0) { throw 'WhatIf dispatched runtime work' }
 foreach ($fixture in @(
     @{mode='missing'; reason='RUNTIME_REPORT_MISSING'},
