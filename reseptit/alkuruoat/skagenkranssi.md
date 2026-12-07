@@ -99,17 +99,20 @@ Rapea lehtitaikinakranssi ja sitruunalla maustettu kermainen katkaraputäyte sop
 
 ## Muistiinpanot
 
-- Lähteen saanto on yksi halkaisijaltaan noin 26 cm:n kranssi. Annosmäärää ei ilmoiteta. Luonnoksen 8 annosta on alustava annoslaskurin lähtöarvo, ei varmennettu lähdetieto.
-- Täytteen katkarapujen lähdemäärä on 150–200 g ja koristelun noin 70–100 g. Rakenteisessa aineslistassa käytetään niiden keskipisteitä 175 ja 85 g. Valittu määrä ja todellinen saanto tarkistetaan ravintolaskennan yhteydessä.
 - Paistoaika noin 25 minuuttia. Tarkkaa kokonaisaikaa ei ole ilmoitettu; jäähdytykseen on varattava aikaa.
 - Ruokaturvallisuustäsmennys luonnokseen: täyte ei käy uunissa. Käytä kypsiä, sellaisenaan syötäviä katkarapuja ja valmista täyte kylmänä. Varmista pakkauksen sulatusohje ja mädin käsittely; kaksi minuuttia ei takaa kaikkien rapujen sulamista.
 - Sisältää äyriäisiä, maitoa, kananmunaa, seesamia ja mädin vuoksi kalaa. Tavallinen lehtitaikina sisältää vehnää (gluteenia). Tarkista myös majoneesin ja muiden tuotteiden allergeenimerkinnät.
 - Kranssi on lähteen mukaan parhaimmillaan kokoamispäivänä. Pidä kylmässä tarjoiluun asti. Leipäveitsi helpottaa annospalojen leikkaamista.
 - Ravintoarvot ja glykeeminen kuorma (GK) ovat määrittämättä. Ei keto-, VHH- tai gluteenitonta luokitusta.
 
-## Lähde ja toimituksellinen tila
+## Lähteet
 
 - Lähde: [kerroksii – Skagenkranssi, Facebook-reel](https://www.facebook.com/reel/1896327491821965).
 - Käyttäjän 7.12.2026 toimittamissa kuvakaappauksissa näkyvät ainesosaluettelo ja kuusivaiheinen valmistusohje. Tämä on toimituksellinen mukaelma, ei lähteen sanasanainen kopio.
 - Koko videota tai ääntä ei ole tarkistettu. Recipavo ei ole itse valmistanut tai maistanut annosta.
 - HOLD ennen julkaisua: annosmäärä ja määrävälit, kypsien katkarapujen tuotetieto, sulatus ja kylmäsäilytys, allergeenit, ravinto/GK, hyväksytty kuva sekä riippumaton FI-lähdekatselmointi. Käännökset puuttuvat.
+
+## Toimituksellinen alkuperä
+
+- Lähteen saanto on yksi halkaisijaltaan noin 26 cm:n kranssi. Annosmäärää ei ilmoiteta. Luonnoksen 8 annosta on alustava annoslaskurin lähtöarvo, ei varmennettu lähdetieto.
+- Täytteen katkarapujen lähdemäärä on 150–200 g ja koristelun noin 70–100 g. Rakenteisessa aineslistassa käytetään niiden keskipisteitä 175 ja 85 g. Valittu määrä ja todellinen saanto tarkistetaan ravintolaskennan yhteydessä.
