@@ -6,6 +6,7 @@ $global:qa_realNode = (Get-Command node.exe).Source
 $global:qa_testHead = $ExpectedHead
 $global:qa_fail = $false
 $global:qa_fixtureMode = 'valid'
+$global:qa_runtimeOutcome = 'success'
 $global:qa_wrongOrigin = $false
 $global:qa_hiddenPathFlag = $null
 $global:qa_indexProbeFails = $false
@@ -110,7 +111,16 @@ function New-Object {
         StartInfo = [Diagnostics.ProcessStartInfo]::new()
         StandardOutput = @{BaseStream=[IO.Stream]::Null}
         StandardError = @{BaseStream=[IO.Stream]::Null}
-        ExitCode = 0
+        ExitCode = if ($global:qa_runtimeOutcome -eq 'nonzero') { 19 } else { 0 }
+    }
+    if ($global:qa_runtimeOutcome -eq 'drain-timeout') {
+        # The process exits, but one output pipe never reaches EOF.
+        $stream = [pscustomobject]@{}
+        $stream | Add-Member ScriptMethod CopyToAsync {
+            param($Destination)
+            return [Threading.Tasks.Task]::Delay(-1)
+        }
+        $process.StandardOutput.BaseStream = $stream
     }
     $process | Add-Member ScriptMethod Start {
         $childArgs = $this.StartInfo.ArgumentList
@@ -120,7 +130,7 @@ function New-Object {
     $process | Add-Member ScriptMethod WaitForExit {
         param($Timeout)
         if ($Timeout -notin @(300000,5000)) { throw 'Unexpected runtime deadline' }
-        return ($Timeout -eq 5000 -or $global:qa_fixtureMode -ne 'timeout')
+        return ($Timeout -eq 5000 -or $global:qa_runtimeOutcome -ne 'timeout')
     }
     $process | Add-Member ScriptMethod Kill {
         param($EntireTree)
@@ -141,12 +151,16 @@ function Invoke-SyntheticChild {
     if ($global:qa_previewCalls -ne 1) { throw 'Preview was not checked before runtime dispatch' }
     $global:qa_runtimeCalls++
     $global:LASTEXITCODE = 0
-    if ($global:qa_fixtureMode -eq 'timeout') {
-        $record = '{"kind":"auth-request","identity":"qa-fixture@example.test"}'
-        [IO.File]::WriteAllText(($env:RECIPAVO_QA_CHILD_REPORT + '.recovery.jsonl'), $record)
-        return
+    if ($global:qa_runtimeOutcome -ne 'success' -and $global:qa_fixtureMode -ne 'missing') {
+        $ledgerPath = $env:RECIPAVO_QA_CHILD_REPORT + '.recovery.jsonl'
+        if ($global:qa_fixtureMode -eq 'ledger-is-directory') {
+            $null = [IO.Directory]::CreateDirectory($ledgerPath)
+        } else {
+            $record = @{at=[DateTimeOffset]::UtcNow.ToString('o'); runId=$env:RECIPAVO_QA_RUN_ID; kind='auth-request'; identity='qa-fixture@example.test'}
+            [IO.File]::WriteAllText($ledgerPath, ($record | ConvertTo-Json -Compress))
+        }
     }
-    if ($global:qa_fixtureMode -eq 'missing') { return }
+    if ($global:qa_fixtureMode -in @('missing','ledger-only')) { return }
     $test = if ($global:qa_runtimeFile -eq 'recipavo-qa-pagination.ps1') { 'recipe-book-browser-pagination' } else { 'recipe-book-editorial-browser' }
     $now = [DateTimeOffset]::UtcNow
     $report = [ordered]@{
@@ -209,14 +223,31 @@ function Check-Case {
             throw 'All must reject a missing image root before dispatching any check'
         }
     }
-    if ($Name -eq 'runtime-timeout') {
-        $recovery = $receipt.checks[0].recovery
-        if ($recovery.status -ne 'UNVERIFIED' -or $recovery.file -cne "pagination-$($receipt.runId).json.recovery.jsonl") {
-            throw 'Timeout receipt does not identify its private recovery ledger'
+    if ($global:qa_runtimeOutcome -ne 'success') {
+        $check = $receipt.checks[0]
+        $directory = Split-Path -Parent $line[2]
+        $reportName = "pagination-$($receipt.runId).json"
+        $expectedCode = if ($global:qa_runtimeOutcome -eq 'nonzero') { 19 } else { $null }
+        if ($check.status -cne 'FAIL' -or $check.exitCode -ne $expectedCode -or
+            $check.reportFile -cne $reportName -or $check.recovery.status -cne 'UNVERIFIED') {
+            throw "$Name did not preserve the failed process outcome and unverified cleanup"
         }
-        $file = Join-Path (Split-Path -Parent $line[2]) $recovery.file
-        if ($recovery.sha256 -cne (Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash.ToLowerInvariant()) {
-            throw 'Timeout recovery ledger digest mismatch'
+        $reportHash = $null
+        if ($global:qa_fixtureMode -in @('valid','cleanup-fail','ledger-is-directory')) {
+            $reportHash = (Get-FileHash -LiteralPath (Join-Path $directory $reportName) -Algorithm SHA256).Hash.ToLowerInvariant()
+        }
+        if ($check.reportSha256 -cne $reportHash) {
+            throw "$Name did not bind the expected child report"
+        }
+        $ledgerName = $null
+        $ledgerHash = $null
+        if ($global:qa_fixtureMode -notin @('missing','ledger-is-directory')) {
+            $ledgerName = $reportName + '.recovery.jsonl'
+            $ledgerHash = (Get-FileHash -LiteralPath (Join-Path $directory $ledgerName) -Algorithm SHA256).Hash.ToLowerInvariant()
+        }
+        if ($check.recovery.file -cne $ledgerName -or $check.recovery.sha256 -cne $ledgerHash -or
+            $raw.Contains('qa-fixture@example.test')) {
+            throw "$Name did not preserve the expected private ledger reference"
         }
     }
     "$Name PASS"
@@ -306,13 +337,26 @@ foreach ($fixture in @(
     @{mode='array-cleanup'; reason='RUNTIME_REPORT_CHECK_FAILED'},
     @{mode='wrong-app-build'; reason='RUNTIME_REPORT_CHECK_FAILED'},
     @{mode='cleanup-fail'; reason='RUNTIME_REPORT_CHECK_FAILED'},
-    @{mode='auth-cleanup-fail'; reason='RUNTIME_REPORT_CHECK_FAILED'},
-    @{mode='timeout'; reason='RUNTIME_PROCESS_TIMEOUT_CLEANUP_UNVERIFIED'}
+    @{mode='auth-cleanup-fail'; reason='RUNTIME_REPORT_CHECK_FAILED'}
 )) {
     $global:qa_fixtureMode = $fixture.mode
     $global:qa_previewCalls = 0
     $global:qa_runtimeCalls = 0
     Check-Case "runtime-$($fixture.mode)" FAIL BLOCKED $fixture.reason 1 'check' @{Task='browser';Publish=$true;PrNumber=41;Confirm=$false}
+}
+
+foreach ($outcome in @(
+    @{process='nonzero'; reason='TEST_EXIT_19'; modes=@('valid','cleanup-fail','missing','wrong-id','wrong-head','wrong-test','invalid','old','ledger-is-directory')},
+    @{process='timeout'; reason='RUNTIME_PROCESS_TIMEOUT_CLEANUP_UNVERIFIED'; modes=@('cleanup-fail','ledger-only')},
+    @{process='drain-timeout'; reason='RUNTIME_PROCESS_OUTPUT_DRAIN_TIMEOUT'; modes=@('cleanup-fail')}
+)) {
+    $global:qa_runtimeOutcome = $outcome.process
+    foreach ($mode in $outcome.modes) {
+        $global:qa_fixtureMode = $mode
+        $global:qa_previewCalls = 0
+        $global:qa_runtimeCalls = 0
+        Check-Case "runtime-$($outcome.process)-$mode" FAIL BLOCKED $outcome.reason 1 'check' @{Task='browser';Publish=$true;PrNumber=41;Confirm=$false}
+    }
 }
 
 if (-not $global:qa_timeoutTerminated) { throw "Runtime timeout did not terminate its owned process tree" }
