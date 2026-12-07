@@ -3,6 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import type { RecipeLocale } from "../../types/content";
 import { privacyCopy, privacyEmail, privacyLocaleFromPath, privacyPaths } from "./privacy-copy";
 import { feedbackPrivacy } from "../feedback/feedback-copy";
+import { applyAnalyticsChoice, type AnalyticsChoiceFailure } from "./choice-feedback";
 import { analyticsAvailable, getAnalyticsChoice, setAnalyticsChoice, subscribeToAnalyticsChoice, trackPageview } from "./analytics";
 
 const getServerChoice = () => null;
@@ -16,22 +17,27 @@ function useAnalyticsChoice() {
 function AnalyticsChoice({ locale, prompt = false }: { locale: RecipeLocale; prompt?: boolean }) {
   const available = useSyncExternalStore(subscribeToHydration, analyticsAvailable, getServerAvailability);
   const choice = useAnalyticsChoice();
-  const [saveFailed, setSaveFailed] = useState(false);
+  const [failure, setFailure] = useState<AnalyticsChoiceFailure>(null);
+  const [pending, setPending] = useState(false);
+  const attempt = useRef(0);
+  useEffect(() => () => { attempt.current++; }, []);
   const labels = privacyCopy[locale];
-  if (!available || (prompt && choice !== null && !saveFailed)) return null;
+  if (!available || (prompt && choice !== null && !failure && !pending)) return null;
 
   async function choose(next: "granted" | "denied") {
     // The prompt disappears after an explicit choice. Return focus to
     // the persistent main landmark.
-    const saved = await setAnalyticsChoice(next);
-    setSaveFailed(next === "denied" && !saved);
-    if (saved && prompt) document.getElementById("main")?.focus();
+    await applyAnalyticsChoice(attempt, next, setAnalyticsChoice, setFailure, () => {
+      if (prompt) document.getElementById("main")?.focus();
+    }, setPending);
   }
 
   return <div className="privacy-choice">
-    <p aria-live={prompt ? undefined : "polite"}>{choice === "granted" ? labels.enabled : choice === "denied" ? labels.disabled : labels.consent}
-      {prompt && <> <Link to={privacyPaths[locale]}>{labels.title}</Link></>}</p>
-    {saveFailed && <p role="status">{labels.saveFailed}</p>}
+    <div>
+      <p aria-live={prompt ? undefined : "polite"}>{choice === "granted" ? labels.enabled : choice === "denied" ? labels.disabled : labels.consent}
+        {prompt && <> <Link to={privacyPaths[locale]}>{labels.title}</Link></>}</p>
+      <p role="status">{failure === "grant" ? labels.grantFailed : failure === "denial" ? labels.saveFailed : ""}</p>
+    </div>
     <div className="recipe-actions">
       <button type="button" aria-pressed={choice === "granted"} onClick={() => choose("granted")}>{labels.allow}</button>
       <button type="button" aria-pressed={choice === "denied"} onClick={() => choose("denied")}>{labels.deny}</button>
