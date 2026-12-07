@@ -52,12 +52,15 @@ Oliang (โอเลี้ยง) on thaimaalainen, perinteisesti makeutettu mus
 - Oliang on tässä maidoton valmistustapa. Maitovariantti oliang yok lo (โอเลี้ยงยกล้อ) on erillinen muunnelma.
 - Kahviseoksen koostumus vaihtelee: esimerkiksi maissi, soija ja seesami ovat mahdollisia. Tarkista pakkauksen ainesosat, allergeenit ja haudutusohje. Älä oleta seosta gluteenittomaksi tai puhtaaksi kahviksi.
 - Ravintoarvot ja GK määrittämättä. Sokerimäärä ja seoksen mahdolliset imeytyvät hiilihydraatit on huomioitava. Ei keto/VHH/GF-luokitusta.
-- Recipavon nykyisessä skeemassa ei ole juomakategoriaa. Luonnos on välipaloissa, juoma-tagilla; luokitus arvioidaan ennen julkaisua.
-- Kokeilussa kirjataan käytetty kahviseos, kuivan seoksen ja veden määrät, suodatetun kahvin saanto, jää, sokerimäärä, maku ja kokonaisaika. Ei väitettä tehdystä maistelusta.
 
-## Lähde ja toimituksellinen tila
+## Lähteet
 
 - Idea: [Thai PBS World – Oliang, Facebook-reel](https://www.facebook.com/reel/2296995914420571). Käyttäjän 7.12.2026 toimittaman kuvakaappauksen teksti tunnistaa juoman, mutta ei sisällä valmistusreseptiä. Koko videota ja ääntä ei tarkistettu.
 - Reseptilähde: Pailin Chongchitnant, [Hot Thai Kitchen – 4 Thai Coffees You Didn't Know About, Thai Black Iced Coffee: O-liang](https://hot-thai-kitchen.com/thai-coffee-4-ways/). Annos 160 ml valmista kahvia, 2–3 tl sokeria, hieman suolaa ja jäätä. Luonnoksessa valitaan 2 tl, suola on valinnainen.
 - Taustalähde: [Temple of Thai – Thai Iced Coffee Recipe](https://www.templeofthai.com/recipes/iced_coffee_oliang.php). Kahviseoksen koostumus ja perinteinen kangassuodatus; sivun maitovarianttia ei ole siirretty mustan oliangin perusreseptiin.
 - HOLD: tarkka kuivaseoksen resepti ja haudutussaanto, riippumaton lähde- ja allergeenikatselmointi, annoksen ravinto/GK, hyväksytty kuva ja käännökset. Kokeilutoive kirjattu, ei valmistettu eikä julkaistu.
+
+## Toimituksellinen alkuperä
+
+- Recipavon nykyisessä skeemassa ei ole juomakategoriaa. Luonnos on välipaloissa, juoma-tagilla; luokitus arvioidaan ennen julkaisua.
+- Kokeilussa kirjataan käytetty kahviseos, kuivan seoksen ja veden määrät, suodatetun kahvin saanto, jää, sokerimäärä, maku ja kokonaisaika. Ei väitettä tehdystä maistelusta.

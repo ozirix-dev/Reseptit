@@ -36,13 +36,16 @@ Kananmunat kypsennetään kuorineen kiertoilmakypsentimessä ilman keitinvettä.
 
 ## Muistiinpanot
 
-- Lähde ei määritä munien määrää, kokoa, lähtölämpötilaa tai esilämmitystä. Luonnoksessa kaksi munaa on yksi alustava annos.
 - Lämpötilat ja 12 minuutin aika ovat lähteen kokeiluohjeita. Varmista todellinen kypsyys omalla laitteella. Riskiryhmille tarjoa vain kunnolla kypsennettyjä munia, joiden valkuainen ja keltuainen ovat hyytyneet.
 - Sisältää kananmunaa. Ravintoarvot ja GK määrittämättä; ei vielä erillistä ruokavalioluokitusta.
-- Kokeilussa kirjataan laitteen malli, munien koko ja lähtölämpötila, esilämmitys, todellinen kypsennysaika sekä valkuaisen ja keltuaisen koostumus.
 
-## Lähde ja toimituksellinen tila
+## Lähteet
 
 - [carnivorekake – Airfryer-kananmunat, Facebook-reel](https://www.facebook.com/reel/2360744441347600).
 - Käyttäjän 7.12.2026 toimittaman kuvakaappauksen ohjeen toimituksellinen mukaelma. Koko videota ja ääntä ei tarkistettu. Recipavo ei ole itse testannut asetuksia.
 - HOLD ennen julkaisua: laitekohtainen kypsyys ja turvallisuus, annosmäärä, ravinto/GK, riippumaton FI-katselmointi, kuva ja käännökset.
+
+## Toimituksellinen alkuperä
+
+- Lähde ei määritä munien määrää, kokoa, lähtölämpötilaa tai esilämmitystä. Luonnoksessa kaksi munaa on yksi alustava annos.
+- Kokeilussa kirjataan laitteen malli, munien koko ja lähtölämpötila, esilämmitys, todellinen kypsennysaika sekä valkuaisen ja keltuaisen koostumus.
