@@ -89,6 +89,6 @@ Chat 3 haki jokaisen alla olevan reseptitiedoston GitHubista kyseisen PR:n tarki
 
 - 12/12 lähdetiedostoa vastaa kolmen PR:n muuttuneiden tiedostojen listaa; kaikkien 12 recipe_id ja servings luettiin alkuperäisestä blobista.
 - Ainesosalista täsmää inventaarioriviin. Erityisesti avoimet null-/ripaus-/maun mukaan -määrät, optional-ainesosat, marinadi/dippi, pintakuorrute, voitelu ja tarjottu seesami pysyivät erillisinä. Yksiköitä ei muunnettu massaksi ilman yksilöityä annospainoa tai reseptin ilmoittamaa massaa.
-- Neljä ravintokenttää olivat null niissä kymmenessä tiedostossa, joissa ne oli määritelty. Muikunmäti-rieskarullien ja graavisiian etumatto-/raakilefrontmatterissa neljää kenttää ei ollut; puuttuva kenttä ei ole nolla eikä hyväksyntä.
+- Neljä ravintokenttää olivat null niissä kymmenessä tiedostossa, joissa ne oli määritelty. Muikunmäti-rieskarullien ja graavisiian frontmatterissa neljää kenttää ei ollut; puuttuva kenttä ei ole nolla eikä hyväksyntä.
 - Kahdeksan reseptin servings on alkuperäisen tiedoston tavoiteannos (1, 3, 4, 4, 5, 8, 8 tai 24); se ei todista toteutunutta saantoa. Simitin 8, lohikrokettien 4, tofutikkujen 4, paprikoiden 3, cantuccinin 30, gougèresien 24, uuniturskan 5 ja sardiinileivän 4 ovat lähdetiedoston ilmoittamia annos-/kappalemääriä.
 - Tämä on Chat-3:n oma lähdeblob-auditointi, ei riippumaton C2-PASS. C2 voi varmistaa samat tietueet taulukon HEAD/blob-SHA-sidoksista. Myöhempi muutos PR-lähdetiedostoon edellyttää vain muuttuneen rivin uudelleentarkistusta.
