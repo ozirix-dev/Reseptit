@@ -37,15 +37,15 @@ ingredients:
   - amount: 200
     unit: "g"
     item: "tuorejuustoa"
-    note: "Täyte."
+    note: "Täyte. Riskiryhmän annokseen pastöroidusta maidosta; vahvista pakkauksesta."
   - amount: 200
     unit: "g"
     item: "ranskankermaa"
-    note: "Täyte."
+    note: "Täyte. Riskiryhmän annokseen pastöroidusta maidosta; vahvista pakkauksesta."
   - amount: 1
     unit: "rkl"
     item: "majoneesia"
-    note: "Täyte."
+    note: "Täyte. Riskiryhmän annokseen käyttövalmis tuote; vahvista pakkauksesta."
   - amount: null
     unit: ""
     item: "hienonnettua tilliä"
@@ -101,7 +101,7 @@ Rapea lehtitaikinakranssi ja sitruunalla maustettu kermainen katkaraputäyte sop
 
 - Paistoaika noin 25 minuuttia. Tarkkaa kokonaisaikaa ei ole ilmoitettu; jäähdytykseen on varattava aikaa.
 - Täyte ei käy uunissa. Käytä kypsiä, sellaisenaan syötäviä katkarapuja, pidä täyte kylmänä ja kokoa se täysin jäähtyneelle pohjalle.
-- Ruokaviraston mukaan riskiryhmille pastöroimaton mäti ja kypsentämättömät äyriäiset sopivat vain vähintään 70 °C:een kauttaaltaan kuumennettuina. Tässä kylmässä ohjeessa käytä erilliseen annokseen vain kypsiä, sellaisenaan syötäviä rapuja ja jätä epävarma mäti kokonaan pois. Pidä erillinen annos puhtailla välineillä valmistettuna ja peitettynä erillään ristikontaminaation välttämiseksi.
+- Ruokaviraston mukaan riskiryhmille pastöroimaton mäti ja kypsentämättömät äyriäiset sopivat vain vähintään 70 °C:een kauttaaltaan kuumennettuina. Tässä kylmässä ohjeessa käytä erilliseen annokseen vain kypsiä, sellaisenaan syötäviä rapuja ja jätä epävarma mäti kokonaan pois. Valitse riskiryhmän annokseen tuorejuusto, ranskankerma ja majoneesi, joiden pakkaus vahvistaa pastöroidun maidon / käyttövalmiuden; tarkista myös katkarapujen käyttövalmius pakkauksesta. Pidä erillinen annos puhtailla välineillä valmistettuna ja peitettynä erillään ristikontaminaation välttämiseksi.
 - Sisältää äyriäisiä, maitoa, kananmunaa, seesamia ja mädin vuoksi kalaa. Tavallinen lehtitaikina sisältää vehnää (gluteenia). Tarkista myös majoneesin ja muiden tuotteiden allergeenimerkinnät.
 - Kranssi on lähteen mukaan parhaimmillaan kokoamispäivänä. Noudata mädin ja muiden helposti pilaantuvien tuotteiden tiukimpia säilytysohjeita. Säilytä mäti mieluiten 0–3 °C:ssa ja käytä pakastettu, sulatettu mäti vuorokauden kuluessa. Tämä ei takaa kootun kranssin säilyvyyttä vuorokaudeksi. Älä säilytä pitkään lämpimänä ollutta täytettä seuraavaan tarjoiluun. Leipäveitsi helpottaa annospalojen leikkaamista.
 - Ravintoarvot ja glykeeminen kuorma (GK) ovat määrittämättä. Ei keto-, VHH- tai gluteenitonta luokitusta.
