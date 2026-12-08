@@ -389,37 +389,70 @@ try {
             $check.status = 'FAIL'
             $receipt.overall = 'FAIL'
             if ($step.runtime) { Set-RuntimeFailureEvidence $check $step $started }
-            throw "CHILD_EXIT_$code"
+            throw "TEST_EXIT_$code"
+        }
+        if ($step.brave) {
+            try { Assert-BrowserPreview }
+            catch { $check.status = 'BLOCKED'; throw }
         }
         if ($step.runtime) {
             try { Assert-RuntimeReport $check $step $started }
-            catch {
-                $check.status = 'FAIL'
-                $receipt.overall = 'FAIL'
-                Set-RuntimeFailureEvidence $check $step $started
-                throw
-            }
+            catch { $check.status = 'FAIL'; $receipt.overall = 'FAIL'; throw }
         }
         $check.status = 'PASS'
     }
 
-    $receipt.overall = 'PASS'
+    Assert-Checkout
+    if ($PrNumber) { Assert-Pr }
+    $receipt.overall = if ($receipt.checks.Count) { 'PASS' } else { 'CHECKED' }
+    if ($Publish) {
+        $null = [IO.Directory]::CreateDirectory($directory)
+        $body = Join-Path $directory 'issue-comment.md'
+        $lines = @("Local QA PASS for PR #$PrNumber at $($receipt.expectedHead)", '')
+        $lines += $receipt.checks | ForEach-Object { '- {0} PASS ({1} ms)' -f $_.task, $_.durationMs }
+        [IO.File]::WriteAllLines($body, [string[]]$lines)
+        $guardArgs = @($guard, '--project', $project, '--path', $root, 'issue-comment',
+            '--issue-url', "https://github.com/$project/issues/1081", '--body-file', $body)
+        & python @guardArgs *> $null
+        if ($LASTEXITCODE -ne 0) { throw 'REPO_GUARD_PUBLICATION_PREFLIGHT_FAILED' }
+        if ($PSCmdlet.ShouldProcess("#1081, QA result for PR #$PrNumber", 'Publish through Repo Guard')) {
+            Assert-Checkout
+            Assert-Pr
+            $receipt.publication = 'UNCONFIRMED'
+            $publicationResult = & python @guardArgs --apply 2>$null
+            if ($LASTEXITCODE -ne 0) { throw 'REPO_GUARD_PUBLICATION_UNCONFIRMED' }
+            $publication = (($publicationResult -join [Environment]::NewLine) | ConvertFrom-Json)
+            if ($publication.status -notin @('created','exists') -or
+                $publication.url -notmatch '^https://github\.com/ozirix-dev/Reseptit/issues/1081#issuecomment-[1-9][0-9]*$') {
+                throw 'REPO_GUARD_PUBLICATION_UNCONFIRMED'
+            }
+            $receipt.publicationUrl = $publication.url
+            $receipt.publication = 'APPLIED'
+        } else {
+            $receipt.publication = 'SIMULATED'
+        }
+    }
 } catch {
-    $receipt.reason = $_.Exception.Message
-    if ($receipt.overall -eq 'BLOCKED') { $receipt.overall = 'BLOCKED' }
+    $message = $_.Exception.Message
+    $receipt.reason = if ($message -cmatch '^(?:[A-Z]+_)+[A-Z0-9_]+$') { $message } else { 'UNEXPECTED_QA_ERROR' }
+    if ($receipt.overall -ne 'FAIL' -and $receipt.publication -ne 'UNCONFIRMED') { $receipt.overall = 'BLOCKED' }
 } finally {
-    $receipt.finishedUtc = [DateTime]::UtcNow.ToString('o')
     $env:PROJECT_IMAGE_ROOT = $originalImageRoot
     $env:RECIPE_SOURCE_ROOT = $originalRecipeRoot
     $env:BRAVE_PATH = $originalBrave
     $env:RECIPAVO_PLAYWRIGHT_CORE = $originalPlaywright
     $env:RECIPAVO_QA_RUN_ID = $originalRunId
     $env:RECIPAVO_QA_CHILD_REPORT = $originalReport
-    if ($locked) { $mutex.ReleaseMutex() }
-    $mutex.Dispose()
-    if (Test-Path -LiteralPath $directory) {
-        Remove-Item -LiteralPath $directory -Recurse -Force -ErrorAction SilentlyContinue
+    try {
+        $receipt.finishedUtc = [DateTime]::UtcNow.ToString('o')
+        $null = [IO.Directory]::CreateDirectory($directory)
+        $out = Join-Path $directory 'receipt.json'
+        [IO.File]::WriteAllText($out, ($receipt | ConvertTo-Json -Depth 6))
+        $sha = (Get-FileHash -LiteralPath $out -Algorithm SHA256).Hash
+        Write-Output "$($receipt.overall) | publication=$($receipt.publication) | $out | SHA-256 $sha"
+    } finally {
+        if ($locked) { $mutex.ReleaseMutex() }
+        $mutex.Dispose()
     }
 }
-
-$receipt | ConvertTo-Json -Depth 10 -Compress
+if ($receipt.reason) { exit 1 }
