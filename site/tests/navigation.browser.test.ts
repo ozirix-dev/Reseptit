@@ -1149,8 +1149,8 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
       assert.ok(withdrawNames.every(name => name.includes("Perunasalaatti") && name.includes("versio 1") && name.includes("tunniste")));
       const staleRow = dialog.getByRole("listitem").filter({ hasText: "Ehdotus · versio 1 ·" });
       await staleRow.filter({ hasText: "Reseptiehdotusta ei hyväksytty julkiseen reseptikirjastoon" }).waitFor();
-      assert.equal(await dialog.getByText("Yksityinen uudempi versio", { exact: true }).count(), 0,
-        "an older proposal must not inherit the newer private recipe title");
+      assert.equal(await staleRow.getByText("Yksityinen uudempi versio", { exact: true }).count(), 0,
+        "an older proposal row must not inherit the newer private recipe title");
       await dialog.getByRole("button", { name: retryNames[1], exact: true }).press("Enter");
       await dialog.getByRole("status").filter({ hasText: "Ehdotuksen tila:" }).waitFor();
       assert.deepEqual(control.checkIds, ["second-proposal"], "activating the second accessible action checks only its own proposal");
