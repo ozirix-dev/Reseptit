@@ -235,12 +235,13 @@ function Check-Case {
             throw 'All must reject a missing image root before dispatching any check'
         }
     }
-    if ($Name -eq 'pages-missing-supabase-cli') {
+    if ($Name -eq 'runtime-missing-supabase-cli') {
         $blocked = @($receipt.checks | Where-Object status -ne 'NOT_RUN')
-        if ($blocked.Count -ne 1 -or $blocked[0].task -ne 'pages' -or $blocked[0].status -ne 'BLOCKED' -or
-            $global:qa_npxProbeCalls -ne 1 -or $global:qa_runtimeCalls -ne 0 -or
+        if ($blocked.Count -ne 1 -or $blocked[0].task -notin @('pages','integration','browser') -or
+            $blocked[0].status -ne 'BLOCKED' -or $global:qa_npxProbeCalls -ne 1 -or
+            $global:qa_runtimeCalls -ne 0 -or $global:qa_previewCalls -ne 0 -or
             $null -ne $blocked[0].command) {
-            throw 'Missing Supabase CLI must block Pages before runtime dispatch'
+            throw 'Missing Supabase CLI must block every runtime task before dispatch'
         }
     }
     if ($global:qa_runtimeOutcome -ne 'success') {
@@ -343,9 +344,12 @@ Check-Case whatif-no-runtime CHECKED NOT_REQUESTED $null 0 '' @{Task='browser';W
 Check-Case whatif-no-content-preparation CHECKED NOT_REQUESTED $null 0 '' @{Task='glycemic';WhatIf=$true}
 Check-Case all-missing-image-root BLOCKED NOT_REQUESTED VERIFIED_IMAGE_ROOT_REQUIRED 1 '' @{Task='all'}
 $global:qa_missingSupabaseCli = $true
-$global:qa_npxProbeCalls = 0
-$global:qa_runtimeCalls = 0
-Check-Case pages-missing-supabase-cli BLOCKED NOT_REQUESTED LOCAL_SUPABASE_CLI_UNAVAILABLE 1 '' @{Task='pages'}
+foreach ($task in 'pages','integration','browser') {
+    $global:qa_npxProbeCalls = 0
+    $global:qa_runtimeCalls = 0
+    $global:qa_previewCalls = 0
+    Check-Case runtime-missing-supabase-cli BLOCKED NOT_REQUESTED LOCAL_SUPABASE_CLI_UNAVAILABLE 1 '' @{Task=$task}
+}
 $global:qa_missingSupabaseCli = $false
 if ($global:qa_runtimeCalls -ne 0 -or $global:qa_previewCalls -ne 0) { throw 'WhatIf dispatched runtime work' }
 foreach ($fixture in @(
