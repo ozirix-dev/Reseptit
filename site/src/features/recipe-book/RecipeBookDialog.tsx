@@ -140,8 +140,9 @@ export default function RecipeBookDialog({ config, onClose }: { config: BookConf
     (target ?? heading ?? (kind === "editorial" ? refreshButton.current : null))?.focus();
   }, [pending, book, queue]);
 
-  // Dirty editor fieldset disable can eject focus during refresh. Restore only
-  // when focus escaped to body/disabled fieldset — never steal deliberate Tab.
+  // Dirty editor fieldset disable can eject focus during refresh — sometimes to
+  // body/fieldset, sometimes to the next focusable control. Reclaim once when
+  // pending starts; clear the flag on Tab so deliberate moves stay free.
   useLayoutEffect(() => {
     if (!pending) {
       keepRefreshFocus.current = false;
@@ -150,11 +151,23 @@ export default function RecipeBookDialog({ config, onClose }: { config: BookConf
     if (!keepRefreshFocus.current) return;
     const origin = refreshButton.current;
     if (!origin?.isConnected || !origin.getClientRects().length) return;
-    const active = document.activeElement;
-    if (active === origin) return;
-    const escaped = active === document.body ||
-      (active instanceof HTMLElement && !!active.closest("fieldset[disabled]"));
-    if (escaped) origin.focus({ preventScroll: true });
+
+    const reclaim = () => {
+      if (!keepRefreshFocus.current) return;
+      if (!origin.isConnected || !origin.getClientRects().length) return;
+      if (document.activeElement !== origin) origin.focus({ preventScroll: true });
+    };
+    reclaim();
+    const frame = requestAnimationFrame(reclaim);
+
+    const releaseOnTab = (event: KeyboardEvent) => {
+      if (event.key === "Tab") keepRefreshFocus.current = false;
+    };
+    document.addEventListener("keydown", releaseOnTab, true);
+    return () => {
+      cancelAnimationFrame(frame);
+      document.removeEventListener("keydown", releaseOnTab, true);
+    };
   }, [pending]);
 
   function restoreFocus(origin: HTMLElement | null) {
