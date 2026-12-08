@@ -235,7 +235,7 @@ function Check-Case {
             throw 'All must reject a missing image root before dispatching any check'
         }
     }
-    if ($Name -eq 'runtime-missing-supabase-cli') {
+    if ($Name -like 'runtime-*-missing-supabase-cli') {
         $blocked = @($receipt.checks | Where-Object status -ne 'NOT_RUN')
         if ($blocked.Count -ne 1 -or $blocked[0].task -cne $Extra.Task -or
             $blocked[0].status -ne 'BLOCKED' -or $global:qa_npxProbeCalls -ne 1 -or
