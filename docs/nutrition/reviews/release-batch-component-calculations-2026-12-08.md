@@ -99,10 +99,45 @@ Tofun 450 g on reseptissä nimenomaisesti valutettu paino. AFCD:n tällä hetkel
 | #1146 | Uuniturska | HOLD: turskan ja täsmätuotteiden tiedot sekä annosperuste |
 | #1146 | Sardiinileipä | HOLD: leivän paino, sardiinien valutettu massa ja Sipaisu-tuote |
 
-## Lähteet ja laskentatietueet
+
+## 5. Ylärajatut lisäainesosakomponentit – simit ja graavisiika
+
+Nämä laskelmat kuvaavat reseptiin tarjottuja tai lisättyjä määriä ennen syödyn osuuden varmistamista. Ne eivät ole reseptin lopullisia ravintoarvoja.
+
+### #1143 – Simit: pintaseokseen tarjotut seesaminsiemenet
+
+Reseptiblobi: `0bb41d705622e33a249647aaed4472da67505ae4`. Resepti ilmoittaa 155 g seesaminsiemeniä pintaseokseen. Fineli Release 20 -tietue `fineli-385-release-20` kuvaa kuorellisia seesaminsiemeniä (per 100 g: HH 0,9 g, kuitu 4,9 g, proteiini 23,5 g, rasva 54,8 g).
+
+| Ainesosa | Tarjottu massa | Yläraja, jos koko määrä kiinnittyisi ja tulisi syödyksi (HH / kuitu / P / R) |
+| --- | ---: | ---: |
+| Seesaminsiemenet, Fineli Release 20 #385 | 155 g | 1,395 / 7,595 / 36,425 / 84,940 g |
+
+155 g on reseptissä pintaan tarjottu määrä, ei osoitettu syöty määrä. Todellinen tarttunut ja syöty massa pitää punnita; taikinaan ja pellille jäävä osuus ei kuulu annoksen makroon. Rekisterin vanhempi poiminta `fineli-385-2026-10-24` ilmoitti kuiduksi 12,3 g/100 g, kun Release 20 -tietue `fineli-385-release-20` antaa 4,9 g/100 g. Käytän tässä vain yksilöityä Release 20 -arvoa ja merkitsen vanhan poiminnan ristiriidan; tuotekohtainen etiketti on silti tarkistettava.
+
+### #1143 – Simit: taikinaan lisätty sokeri
+
+Reseptiblobi: `0bb41d705622e33a249647aaed4472da67505ae4`. Reseptin sokeri 0,25 tl voidaan muuntaa 1,0 grammaksi käyttäen Fineli-tietuetta `fineli-1-2026-10-25` (4 g/tl); sokerikoostumus Fineli Release 20 #1 on 99,9 g hiilihydraattia/100 g.
+
+| Ainesosa | Lisätty massa | Lisätyn sokerin hiilihydraattikomponentti |
+| --- | ---: | ---: |
+| Sokeri | 1,0 g | 0,999 g |
+
+Tämä on taikinaan lisätty määrä. Hiivan käyttämän sokerin määrä ja kypsennyksen jälkeinen jäännös eivät ole tiedossa. Arvo ei ole valmisrinkelin tai annoksen mitattu hiilihydraattimäärä.
+
+### #1144 – Graavisiika: graavausseokseen lisätty sokeri
+
+Reseptiblobi: `3d26ab88755d4baac9d0d886cfe18f7f8d73f8c0`. Resepti lisää 14 g sokeria 500 g siikafileelle. Fineli Release 20 #1: 99,9 g hiilihydraattia/100 g.
+
+| Ainesosa | Lisätty massa | Lisätyn sokerin hiilihydraattikomponentti |
+| --- | ---: | ---: |
+| Sokeri | 14 g | 13,986 g |
+
+13,986 g on graavausseokseen lisätyn sokerin yläraja koko erälle, ei kalaan jäävä tai syöty hiilihydraattimäärä. Graavausnesteeseen jäävä ja pois valutettu sokeri sekä kalan pintaan/annoksiin jäävä osuus on vielä määrittämättä. Vastaavasti 22 g:n lisättyä suolaa ei voi kirjata suoraan syödyksi natriumiksi.
+
+## 6. Lähteet ja laskentatietueet
 
 Koostumusrekisterin alkuperäiset tietueet ovat tiedostossa `docs/nutrition/food-records.json` (THL/Fineli, CC BY 4.0 soveltuvissa tietueissa). Tässä käytetyt tunnisteet:
-- Täsmärekisteriblobissa käytetyt tietueet: `fineli-100-release-20` (täysjyväruisjauho), `fineli-110-release-20` (puolikarkea vehnäjauho), `fineli-689-2026-10-24` (täysmaito), `fineli-500-release-20` (voi), `fineli-1-release-20` (sokeri), `fineli-379-release-20` (manteli), `fineli-11087-2026-10-24` (vanha tahinipoiminta skenaariossa; ristiriita `fineli-11087-release-20`-poiminnan kanssa), `fineli-34255-search-snapshot-2026-10-22` (kasvatettu lohifilee) ja `fineli-835-release-20` (katkarapu).
+- Täsmärekisteriblobissa käytetyt tietueet: `fineli-100-release-20` (täysjyväruisjauho), `fineli-110-release-20` (puolikarkea vehnäjauho), `fineli-689-2026-10-24` (täysmaito), `fineli-500-release-20` (voi), `fineli-1-release-20` (sokeri), `fineli-379-release-20` (manteli), `fineli-11087-2026-10-24` (vanha tahinipoiminta skenaariossa; ristiriita `fineli-11087-release-20`-poiminnan kanssa), `fineli-385-release-20` (kuorellinen seesaminsiemen), `fineli-1-2026-10-25` (sokerin tl-massamuunnos), `fineli-34255-search-snapshot-2026-10-22` (kasvatettu lohifilee) ja `fineli-835-release-20` (katkarapu).
 - Pirkka puuroriisi EAN 6410405257864: K-Ruoka tuotetieto, ravintosisältö per 100 g. https://www.k-ruoka.fi/kauppa/tuote/pirkka-puuroriisi-1kg-6410405257864
 
 **Ei julkaistavia makroja tässä tiedostossa.** Reseptien neljä makrokenttää pysyvät null-arvoina ja GK määrittämättömänä, kunnes koko syötävä resepti, tuotteet, saannot, valmistus ja annosperusteet on vahvistettu ja C2/C1:n vaaditut portit täyttyvät.
@@ -111,3 +146,4 @@ Koostumusrekisterin alkuperäiset tietueet ovat tiedostossa `docs/nutrition/food
 ## Täsmärekisterin poimintaristiriita – tahini
 
 Koostumusrekisterissä on samalla Fineli-tuotetunnisteella kaksi eri sisältöpoimintaa: `fineli-11087-2026-10-24` (kuitu 12,3 g/100 g; sisältää annospainon 15 g/rkl) ja `fineli-11087-release-20` (kuitu 6,8 g/100 g; ei annospainoa). Hiilihydraatti, proteiini ja rasva ovat lähes samat. Tämä ero muuttaa 30 g:n kuitukomponentin 3,690 grammasta 2,040 grammaan. Siksi tahinin laskelmaa ei käytetä julkaistavana eikä hyväksyttynä ravintoarvona ennen kuin tuote punnitaan ja koostumuksen lähdeversio ratkaistaan.
+
