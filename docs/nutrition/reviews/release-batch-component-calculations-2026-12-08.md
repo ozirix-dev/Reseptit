@@ -72,15 +72,15 @@ Tämä on vain kolmen punnitun aineksen summa. Se ei sisällä 265 g vehnäjauho
 ## 4. #1143 – Rapeat tofutikut: tahinikomponentti
 
 Reseptiblobi: `de272f5c577fcf4961be71a511e95c5540a28712`.
-Aineslistan tahini 2 rkl voidaan muuntaa koostumusrekisterin omalla annospainolla 15 g/rkl: 30 g. Fineli #11087 on suolattomaksi ilmoitettu geneerinen tahini, joten tämä on ehdollinen tuotekohtainen vertailu, ei vahvistus käytetyn tahinin etiketistä.
+Aineslistan tahini 2 rkl voidaan muuntaa 30 grammaksi vain ehdollisena muunnoksena: vanha Fineli-poiminta `fineli-11087-2026-10-24` antaa 15 g/rkl, mutta samaan Fineli-tuotetunnisteeseen liittyvä Release 20 -tietue `fineli-11087-release-20` ei sisällä annospainoa. Lisäksi vanhan poiminnan kuitu on 12,3 g/100 g ja Release 20 -tietueen 6,8 g/100 g. Näitä eri poimintoja ei yhdistetä yhdeksi hyväksytyksi laskennaksi. Käytän alla vain vanhan tietueen sisäisesti johdonmukaista 30 g skenaariota, ja lähderistiriita pitää ratkaista punnitsemalla tahini sekä lukitsemalla tuotteen ajantasainen koostumus.
 
 | Ainesosa | Massa | Komponentti (HH / kuitu / P / R) |
 | --- | ---: | ---: |
-| Tahini, Fineli #11087 | 30 g | 0,270 / 2,040 / 6,543 / 17,400 g |
+| Tahini, vanha Fineli-poiminta `fineli-11087-2026-10-24` | 30 g (2 rkl × 15 g, ehdollinen) | 0,270 / 3,690 / 6,540 / 17,400 g |
 
 Tofun 450 g on reseptissä nimenomaisesti valutettu paino. AFCD:n tällä hetkellä rekisteröity kiinteä tofu -tietue kuvaa tuotetta ostomuodossa, joten sitä ei soviteta valutettuun 450 grammaan ilman valutus-/saantonäyttöä. Marinadin soijakastikkeen osa voi jäädä pois ja dippiä voi jäädä syömättä; niitä ei summata lisättyjen määrien perusteella.
 
-**C3-tulos:** tahinikomponentti laskettu ehdollisena; koko tofuannoksen ravintoarvo ja GK HOLD.
+**C3-tulos:** 30 g:n vanhan Fineli-poiminnan skenaario laskettu sisäisesti yhtenäisillä arvoilla; samaan tuotetunnisteeseen liittyy kuituarvoristiriita (vanha 12,3 vs. Release 20 6,8 g/100 g) ja käytetty tuote/punnitus puuttuu. Tahinin komponentti ja koko tofuannoksen ravintoarvo/GK jäävät HOLDiin.
 
 ## 5. Yhteenveto 12 reseptin laskennan etenemisestä
 
@@ -102,7 +102,12 @@ Tofun 450 g on reseptissä nimenomaisesti valutettu paino. AFCD:n tällä hetkel
 ## Lähteet ja laskentatietueet
 
 Koostumusrekisterin alkuperäiset tietueet ovat tiedostossa `docs/nutrition/food-records.json` (THL/Fineli, CC BY 4.0 soveltuvissa tietueissa). Tässä käytetyt tunnisteet:
-- Fineli Release 20 #100 (täysjyväruisjauho), #110 (puolikarkea vehnäjauho), #689 (täysmaito), #500 (voi), #1 (sokeri), #379 (manteli), #11087 (tahini), #34255 (kasvatettu lohifilee), #835 (katkarapu).
+- Täsmärekisteriblobissa käytetyt tietueet: `fineli-100-release-20` (täysjyväruisjauho), `fineli-110-release-20` (puolikarkea vehnäjauho), `fineli-689-2026-10-24` (täysmaito), `fineli-500-release-20` (voi), `fineli-1-release-20` (sokeri), `fineli-379-release-20` (manteli), `fineli-11087-2026-10-24` (vanha tahinipoiminta skenaariossa; ristiriita `fineli-11087-release-20`-poiminnan kanssa), `fineli-34255-search-snapshot-2026-10-22` (kasvatettu lohifilee) ja `fineli-835-release-20` (katkarapu).
 - Pirkka puuroriisi EAN 6410405257864: K-Ruoka tuotetieto, ravintosisältö per 100 g. https://www.k-ruoka.fi/kauppa/tuote/pirkka-puuroriisi-1kg-6410405257864
 
 **Ei julkaistavia makroja tässä tiedostossa.** Reseptien neljä makrokenttää pysyvät null-arvoina ja GK määrittämättömänä, kunnes koko syötävä resepti, tuotteet, saannot, valmistus ja annosperusteet on vahvistettu ja C2/C1:n vaaditut portit täyttyvät.
+
+
+## Täsmärekisterin poimintaristiriita – tahini
+
+Koostumusrekisterissä on samalla Fineli-tuotetunnisteella kaksi eri sisältöpoimintaa: `fineli-11087-2026-10-24` (kuitu 12,3 g/100 g; sisältää annospainon 15 g/rkl) ja `fineli-11087-release-20` (kuitu 6,8 g/100 g; ei annospainoa). Hiilihydraatti, proteiini ja rasva ovat lähes samat. Tämä ero muuttaa 30 g:n kuitukomponentin 3,690 grammasta 2,040 grammaan. Siksi tahinin laskelmaa ei käytetä julkaistavana eikä hyväksyttynä ravintoarvona ennen kuin tuote punnitaan ja koostumuksen lähdeversio ratkaistaan. 
