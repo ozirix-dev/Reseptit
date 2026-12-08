@@ -14,7 +14,10 @@
   are inherited. Scratch files are retained for diagnosis. This is not an OS
   sandbox: approved npm lifecycle/build code can still have side effects.
   A trusted OS installation and exclusive QA use are prerequisites.
-  A matching preview or inaccessible process/locked binding blocks Repair.
+  A QA process, unknown relevant runtime identity or locked/unreadable native
+  dependency binary blocks Repair. Exclusive-read probes can briefly contend
+  with another opener; they do not prove future delete access or exclude races.
+  Exclusive QA use remains required; no processes are terminated.
   No process is terminated by this script: stop the owned QA launcher normally
   and inspect again. npm ci replaces node_modules and can run lifecycle scripts;
   npm/build may also write caches and generated output. No reset, clean or deploy.
@@ -302,15 +305,45 @@ function Get-QaSnapshot([string]$Repo) {
     return [pscustomobject]@{ OriginOK=$true; TopLevelOK=$true; Branch=$branchName; Head=$headSha; DirtyCount=$changes.Count; HiddenTrackedCount=$hidden.Count }
 }
 
-function Get-QaPreviewCandidates([object[]]$Processes, [string]$Site) {
-    $vite = [regex]::Escape((Join-Path $Site 'node_modules\vite\bin\vite.js').Replace('/','\'))
-    $pattern = '(?i)(?:^|[ \t])(?:"' + $vite + '"|' + $vite + ')[ \t]+preview(?=[ \t]|$)'
+# Compare full path tokens, not arbitrary substrings or process names.
+# Normalization covers npm's .bin\..\vite shim and forward-slash spelling.
+function Test-QaSitePath([string]$Path,[string]$SitePrefix) {
+    if ([string]::IsNullOrWhiteSpace($Path)) { return $false }
+    try {
+        $value=$Path.Replace('/','\')
+        if (-not [IO.Path]::IsPathFullyQualified($value)) { return $false }
+        $full=[IO.Path]::GetFullPath($value).TrimEnd('\')
+        return [string]::Equals($full,$SitePrefix.TrimEnd('\'),[StringComparison]::OrdinalIgnoreCase) -or
+            $full.StartsWith($SitePrefix,[StringComparison]::OrdinalIgnoreCase)
+    } catch { return $false }
+}
+
+function Get-QaProcessCandidates([object[]]$Processes,[string]$Site) {
+    $prefix=[IO.Path]::GetFullPath($Site).TrimEnd('\') + '\'
     foreach ($p in $Processes) {
-        if ($p.Name -ine 'node.exe' -or [string]::IsNullOrWhiteSpace([string]$p.CommandLine)) { continue }
-        if ([string]$p.CommandLine.Replace('/','\') -match $pattern) {
-            [pscustomobject]@{ ProcessId=$p.ProcessId; CreationDate=$p.CreationDate }
+        $match=Test-QaSitePath ([string]$p.ExecutablePath) $prefix
+        if (-not $match) {
+            # Treat quoted arguments and unquoted whitespace-delimited tokens
+            # separately. Never execute, expand or print the command line.
+            foreach ($m in [regex]::Matches([string]$p.CommandLine,'"([^"]*)"|([^\s"]+)')) {
+                $token=if ($m.Groups[1].Success) { $m.Groups[1].Value } else { $m.Groups[2].Value }
+                if ($token -match '^--?[^=]+=') { $token=$token.Substring($token.IndexOf('=')+1) }
+                if (Test-QaSitePath $token $prefix) { $match=$true; break }
+            }
         }
+        if ($match) { [pscustomobject]@{ProcessId=$p.ProcessId;CreationDate=$p.CreationDate;Name=$p.Name} }
     }
+}
+
+function Get-QaUnknownProcessCount([object[]]$Processes) {
+    # Protected unrelated OS processes can hide metadata. Unknown identity
+    # for the relevant runtimes is a blocker; native-file probes also cover
+    # lockers that do not expose a site path in their command line.
+    return @($Processes | Where-Object {
+        $_.Name -in @('node.exe','workerd.exe','esbuild.exe','wrangler.exe','vite.exe','npm.exe') -and
+        ([string]::IsNullOrWhiteSpace([string]$_.CommandLine) -or
+         [string]::IsNullOrWhiteSpace([string]$_.ExecutablePath))
+    }).Count
 }
 
 function Get-BindingState([string]$Path) {
@@ -320,6 +353,36 @@ function Get-BindingState([string]$Path) {
         $stream = [IO.File]::Open($Path,[IO.FileMode]::Open,[IO.FileAccess]::Read,[IO.FileShare]::None)
         try { return 'EXCLUSIVE_READ_OK' } finally { $stream.Dispose() }
     } catch { return 'LOCKED_OR_UNREADABLE' }
+}
+
+# Inspect native binaries throughout the dependency tree without following
+# reparse points. Enumeration or probe failure is never a clean result.
+function Get-QaNativeLockState([string]$Site) {
+    $checked=0; $blocked=0
+    try {
+        $root=Join-Path $Site 'node_modules'
+        $null=Assert-PlainPath $Site
+        if (-not (Test-Path -LiteralPath $root -ErrorAction Stop)) {
+            return [pscustomobject]@{State='MISSING';Checked=0;Blocked=0}
+        }
+        $null=Assert-PlainPath $root
+        if (-not [IO.Directory]::Exists($root)) { throw 'Dependency root is not a directory' }
+        $pending=[System.Collections.Generic.Stack[string]]::new()
+        $pending.Push($root)
+        while ($pending.Count -gt 0) {
+            foreach ($item in Get-ChildItem -LiteralPath ($pending.Pop()) -Force -ErrorAction Stop) {
+                if ($item.Attributes -band [IO.FileAttributes]::ReparsePoint) { throw 'Redirected dependency path' }
+                if ($item.PSIsContainer) { $pending.Push($item.FullName); continue }
+                if ($item.Extension -notin @('.node','.exe')) { continue }
+                $checked++
+                if ((Get-BindingState $item.FullName) -ne 'EXCLUSIVE_READ_OK') { $blocked++ }
+            }
+        }
+        $state=if ($blocked -eq 0) { 'EXCLUSIVE_READ_OK' } else { 'LOCKED_OR_UNREADABLE' }
+        return [pscustomobject]@{State=$state;Checked=$checked;Blocked=$blocked}
+    } catch {
+        return [pscustomobject]@{State='LOCKED_OR_UNREADABLE';Checked=$checked;Blocked=($blocked+1)}
+    }
 }
 
 function Get-RepairBlockers($Snapshot, $Diag, [string]$Head, [string]$Node, [string]$Npm, [bool]$Approved, [string]$RuntimeSha) {
@@ -333,8 +396,8 @@ function Get-RepairBlockers($Snapshot, $Diag, [string]$Head, [string]$Node, [str
     if (-not $Approved) { 'NPM_CI_APPROVAL_REQUIRED' }
     if (-not $Diag.RuntimeOK -or $RuntimeSha -cnotmatch '^[a-f0-9]{64}$' -or $Diag.RuntimeDigest -cne $RuntimeSha) { 'APPROVED_RUNTIME_REQUIRED_OR_MISMATCH' }
     if (-not $Diag.RuntimeConfigOK) { 'RUNTIME_CONFIGURATION_BLOCKED' }
-    if (-not $Diag.ProcessScanOK -or $Diag.UnknownNodeCount -gt 0 -or $Diag.PreviewCount -gt 0) { 'PREVIEW_OR_PROCESS_IDENTITY_UNCERTAIN' }
-    if ($Diag.BindingState -notin @('MISSING','EXCLUSIVE_READ_OK')) { 'ROLLDOWN_LOCKED_OR_UNREADABLE' }
+    if (-not $Diag.ProcessScanOK -or $Diag.UnknownProcessCount -gt 0 -or $Diag.QaProcessCount -gt 0) { 'PREVIEW_OR_PROCESS_IDENTITY_UNCERTAIN' }
+    if ($Diag.NativeLockState -notin @('MISSING','EXCLUSIVE_READ_OK')) { 'NATIVE_DEPENDENCY_LOCKED_OR_UNREADABLE' }
     if (-not $Diag.LockfileOK) { 'PACKAGE_LOCK_MISSING_OR_UNREADABLE' }
 }
 
@@ -358,23 +421,32 @@ if ($SelfTest) {
     if ($Mode -ne 'Inspect' -or $ApproveNpmCi) { throw 'SelfTest cannot be combined with Repair' }
     $siteFixture = 'D:\Projects\Staging\KMC\Reseptit-QA\site'
     $viteFixture = Join-Path $siteFixture 'node_modules\vite\bin\vite.js'
+    $shimFixture=Join-Path $siteFixture 'node_modules\.bin\\..\vite\bin\vite.js'
+    $workerFixture=Join-Path $siteFixture 'node_modules\@cloudflare\workerd-windows-64\bin\workerd.exe'
     $processes = @(
-        [pscustomobject]@{Name='node.exe';CommandLine='"C:\node.exe" "'+$viteFixture+'" preview --host 127.0.0.1';ProcessId=101;CreationDate=[datetime]::UtcNow},
-        [pscustomobject]@{Name='node.exe';CommandLine='"C:\node.exe" "'+$viteFixture.Replace('Reseptit-QA','Reseptit-QA-other')+'" preview';ProcessId=102;CreationDate=[datetime]::UtcNow},
-        [pscustomobject]@{Name='node.exe';CommandLine='node D:\Projects\Products\Reseptit-Active\site\node_modules\vite\bin\vite.js preview';ProcessId=103;CreationDate=[datetime]::UtcNow},
-        [pscustomobject]@{Name='node.exe';CommandLine='node D:\Projects\Products\Reseptit\site\node_modules\vite\bin\vite.js preview';ProcessId=104;CreationDate=[datetime]::UtcNow},
-        [pscustomobject]@{Name='node.exe';CommandLine='node "'+$viteFixture+'" build';ProcessId=105;CreationDate=[datetime]::UtcNow}
+        [pscustomobject]@{Name='node.exe';ExecutablePath='C:\node.exe';CommandLine='"C:\node.exe" "'+$viteFixture+'" preview';ProcessId=101;CreationDate=[datetime]::UtcNow},
+        [pscustomobject]@{Name='node.exe';ExecutablePath='C:\node.exe';CommandLine='"C:\node.exe" "'+$viteFixture.Replace('Reseptit-QA','Reseptit-QA-other')+'" preview';ProcessId=102;CreationDate=[datetime]::UtcNow},
+        [pscustomobject]@{Name='node.exe';ExecutablePath='C:\node.exe';CommandLine='node D:\Projects\Products\Reseptit-Active\site\node_modules\vite\bin\vite.js preview';ProcessId=103;CreationDate=[datetime]::UtcNow},
+        [pscustomobject]@{Name='node.exe';ExecutablePath='C:\node.exe';CommandLine='node D:\Projects\Products\Reseptit\site\node_modules\vite\bin\vite.js preview';ProcessId=104;CreationDate=[datetime]::UtcNow},
+        [pscustomobject]@{Name='node.exe';ExecutablePath='C:\node.exe';CommandLine='node "'+$viteFixture+'" build';ProcessId=105;CreationDate=[datetime]::UtcNow},
+        [pscustomobject]@{Name='node.exe';ExecutablePath='C:\node.exe';CommandLine='node "'+$shimFixture+'" preview';ProcessId=106;CreationDate=[datetime]::UtcNow},
+        [pscustomobject]@{Name='workerd.exe';ExecutablePath=$workerFixture;CommandLine='workerd serve';ProcessId=107;CreationDate=[datetime]::UtcNow},
+        [pscustomobject]@{Name='esbuild.exe';ExecutablePath='C:\esbuild.exe';CommandLine='esbuild "'+(Join-Path $siteFixture 'node_modules\@esbuild\win32-x64\esbuild.exe')+'"';ProcessId=108;CreationDate=[datetime]::UtcNow},
+        [pscustomobject]@{Name='other.exe';ExecutablePath='C:\other.exe';CommandLine='other --prefix="'+$siteFixture.Replace('\','/')+'"';ProcessId=109;CreationDate=[datetime]::UtcNow},
+        [pscustomobject]@{Name='workerd.exe';ExecutablePath=$null;CommandLine=$null;ProcessId=110;CreationDate=[datetime]::UtcNow},
+        [pscustomobject]@{Name='system.exe';ExecutablePath=$null;CommandLine=$null;ProcessId=111;CreationDate=[datetime]::UtcNow}
     )
-    $found = @(Get-QaPreviewCandidates $processes $siteFixture)
-    Assert-Test ($found.Count -eq 1 -and $found[0].ProcessId -eq 101) 'exact QA Vite token; Active/Legacy/suffix/build excluded'
-    Assert-Test (@(Get-QaPreviewCandidates @() $siteFixture).Count -eq 0) 'no match'
+    $found = @(Get-QaProcessCandidates $processes $siteFixture)
+    Assert-Test (($found.ProcessId -join ',') -ceq '101,105,106,107,108,109') 'QA direct, shim, build, workerd, esbuild and path tokens; Active/Legacy/suffix excluded'
+    Assert-Test ((Get-QaUnknownProcessCount $processes) -eq 1) 'unknown relevant runtime blocks'
+    Assert-Test (@(Get-QaProcessCandidates @() $siteFixture).Count -eq 0) 'no match'
     $caught = $false
     try { $null = Assert-QaRoot 'D:\Projects\Products\Reseptit-Active' } catch { $caught=$true }
     Assert-Test $caught 'wrong path refused'
     $fixtureHead = 'a' * 40
     $fixtureRuntimeSha = 'c' * 64
     $snap = [pscustomobject]@{OriginOK=$true;TopLevelOK=$true;Branch='main';Head=$fixtureHead;DirtyCount=0;HiddenTrackedCount=0}
-    $diag = [pscustomobject]@{Node='v22.1.0';Npm='10.1.0';ProcessScanOK=$true;UnknownNodeCount=0;PreviewCount=0;BindingState='MISSING';LockfileOK=$true;RuntimeOK=$true;RuntimeConfigOK=$true;RuntimeDigest=$fixtureRuntimeSha}
+    $diag = [pscustomobject]@{Node='v22.1.0';Npm='10.1.0';ProcessScanOK=$true;UnknownProcessCount=0;QaProcessCount=0;NativeLockState='MISSING';LockfileOK=$true;RuntimeOK=$true;RuntimeConfigOK=$true;RuntimeDigest=$fixtureRuntimeSha}
     Assert-Test (@(Get-RepairBlockers $snap $diag $fixtureHead 'v22.1.0' '10.1.0' $true $fixtureRuntimeSha).Count -eq 0) 'clean repair gates'
     foreach ($case in @(
         @{Field='OriginOK';Value=$false;Code='REPOSITORY_IDENTITY'},
@@ -387,9 +459,9 @@ if ($SelfTest) {
         $snap.($case.Field)=$old
     }
     foreach ($case in @(
-        @{Field='PreviewCount';Value=1;Code='PREVIEW_OR_PROCESS_IDENTITY_UNCERTAIN'},
-        @{Field='UnknownNodeCount';Value=1;Code='PREVIEW_OR_PROCESS_IDENTITY_UNCERTAIN'},
-        @{Field='BindingState';Value='LOCKED_OR_UNREADABLE';Code='ROLLDOWN_LOCKED_OR_UNREADABLE'},
+        @{Field='QaProcessCount';Value=1;Code='PREVIEW_OR_PROCESS_IDENTITY_UNCERTAIN'},
+        @{Field='UnknownProcessCount';Value=1;Code='PREVIEW_OR_PROCESS_IDENTITY_UNCERTAIN'},
+        @{Field='NativeLockState';Value='LOCKED_OR_UNREADABLE';Code='NATIVE_DEPENDENCY_LOCKED_OR_UNREADABLE'},
         @{Field='LockfileOK';Value=$false;Code='PACKAGE_LOCK_MISSING_OR_UNREADABLE'},
         @{Field='RuntimeOK';Value=$false;Code='APPROVED_RUNTIME_REQUIRED_OR_MISMATCH'},
         @{Field='RuntimeConfigOK';Value=$false;Code='RUNTIME_CONFIGURATION_BLOCKED'}
@@ -438,6 +510,27 @@ if ($SelfTest) {
         finally { $stream.Dispose() }
         Assert-Test ((Get-BindingState $temp) -eq 'EXCLUSIVE_READ_OK') 'released lock'
     } finally { [IO.File]::Delete($temp) }
+    # Real file-sharing regressions, including a non-Rolldown native addon.
+    $lockFixture=Join-Path ([IO.Path]::GetTempPath()) ('kmc-native-lock-'+[guid]::NewGuid().ToString('N'))
+    [void][IO.Directory]::CreateDirectory($lockFixture)
+    try {
+        Assert-Test ((Get-QaNativeLockState $lockFixture).State -ceq 'MISSING') 'absent dependency tree'
+        $nativeDir=Join-Path $lockFixture 'node_modules\fixture\bin'
+        [void][IO.Directory]::CreateDirectory($nativeDir)
+        $worker=Join-Path $nativeDir 'workerd.exe'
+        $addon=Join-Path $nativeDir 'other.node'
+        [IO.File]::WriteAllText($worker,'fixture, never executed')
+        [IO.File]::WriteAllText($addon,'fixture, never executed')
+        foreach ($file in @($worker,$addon)) {
+            $stream=[IO.File]::Open($file,[IO.FileMode]::Open,[IO.FileAccess]::ReadWrite,[IO.FileShare]::None)
+            try {
+                $evidence=Get-QaNativeLockState $lockFixture
+                Assert-Test ($evidence.State -ceq 'LOCKED_OR_UNREADABLE' -and $evidence.Checked -eq 2 -and $evidence.Blocked -eq 1) 'locked dependency binary blocks'
+            } finally { $stream.Dispose() }
+        }
+        $evidence=Get-QaNativeLockState $lockFixture
+        Assert-Test ($evidence.State -ceq 'EXCLUSIVE_READ_OK' -and $evidence.Checked -eq 2 -and $evidence.Blocked -eq 0) 'released dependency binaries'
+    } finally { Remove-Item -LiteralPath $lockFixture -Recurse -Force -ErrorAction Stop }
     # Exercise the real read-only Git snapshot against a disposable local clone-shaped repo.
     $fixtureRepo=[IO.Path]::Combine([IO.Path]::GetTempPath(),('kmc-qa-git-'+[guid]::NewGuid().ToString('N')))
     [void][IO.Directory]::CreateDirectory($fixtureRepo)
@@ -552,7 +645,6 @@ $site=Join-Path $repo 'site'
 $null=Assert-PlainPath $site
 $lockfile=Join-Path $site 'package-lock.json'
 $package=Join-Path $site 'package.json'
-$binding=Join-Path $site 'node_modules\@rolldown\binding-win32-x64-msvc\rolldown-binding.win32-x64-msvc.node'
 $lockHash=$null
 $packageHash=$null
 try {
@@ -572,17 +664,20 @@ $runtimeConfigBlockers=@(Get-QaRuntimeEnvironmentBlockers @([Environment]::GetEn
 Write-Host "RUNTIME_STATIC_SHA256=$runtimeDigest"
 Write-Host "RUNTIME_CONFIGURATION_BLOCKERS=$($runtimeConfigBlockers -join ',')"
 Write-Host 'RUNTIME_VERSION_SOURCE=STATIC; no Node/npm executable invoked during Inspect'
-$scanOK=$false; $unknown=0; $preview=@()
+$scanOK=$false; $unknown=0; $candidates=@()
 try {
-    $nodes=@(Get-CimInstance Win32_Process -Filter "Name='node.exe'" -ErrorAction Stop)
-    $unknown=@($nodes | Where-Object { [string]::IsNullOrWhiteSpace([string]$_.CommandLine) }).Count
-    $preview=@(Get-QaPreviewCandidates $nodes $site)
+    $processes=@(Get-CimInstance Win32_Process -ErrorAction Stop)
+    $unknown=Get-QaUnknownProcessCount $processes
+    $candidates=@(Get-QaProcessCandidates $processes $site)
     $scanOK=$true
 } catch { Write-Host 'PROCESS_SCAN=UNAVAILABLE' }
-foreach ($p in $preview) { Write-Host "QA_VITE_CANDIDATE_PID=$($p.ProcessId) CREATED=$($p.CreationDate)" }
+foreach ($p in $candidates) { Write-Host "QA_PROCESS_CANDIDATE_PID=$($p.ProcessId) NAME=$($p.Name) CREATED=$($p.CreationDate)" }
+$nativeLocks=Get-QaNativeLockState $site
 $diag=[pscustomobject]@{
-    Node=$nodeVersion;Npm=$npmVersion;ProcessScanOK=$scanOK;UnknownNodeCount=$unknown
-    PreviewCount=$preview.Count;BindingState=(Get-BindingState $binding);LockfileOK=($null -ne $lockHash -and $null -ne $packageHash)
+    Node=$nodeVersion;Npm=$npmVersion;ProcessScanOK=$scanOK;UnknownProcessCount=$unknown
+    QaProcessCount=$candidates.Count;NativeLockState=$nativeLocks.State
+    NativeFilesChecked=$nativeLocks.Checked;NativeFilesBlocked=$nativeLocks.Blocked
+    LockfileOK=($null -ne $lockHash -and $null -ne $packageHash)
     RuntimeOK=($null -ne $runtime);RuntimeDigest=$runtimeDigest;RuntimeConfigOK=($runtimeConfigBlockers.Count -eq 0)
 }
 $diag | Format-List | Out-Host
@@ -609,11 +704,12 @@ function Assert-QaRepairPreflight {
     # Never follow redirected site contents during the check.
     Assert-PlainTree $site
     Assert-QaRepairSnapshot
-    $nodes=@(Get-CimInstance Win32_Process -Filter "Name='node.exe'" -ErrorAction Stop)
-    if (@($nodes | Where-Object { [string]::IsNullOrWhiteSpace([string]$_.CommandLine) }).Count -gt 0 -or
-        @(Get-QaPreviewCandidates $nodes $site).Count -gt 0 -or
-        (Get-BindingState $binding) -notin @('MISSING','EXCLUSIVE_READ_OK')) {
-        throw 'HOLD: preview/process/lock state changed; no process will be stopped'
+    $processes=@(Get-CimInstance Win32_Process -ErrorAction Stop)
+    $nativeLocks=Get-QaNativeLockState $site
+    if ((Get-QaUnknownProcessCount $processes) -gt 0 -or
+        @(Get-QaProcessCandidates $processes $site).Count -gt 0 -or
+        $nativeLocks.State -notin @('MISSING','EXCLUSIVE_READ_OK')) {
+        throw 'HOLD: QA process or native dependency lock state changed; no process will be stopped'
     }
     $configBlockers=@(Get-QaRuntimeEnvironmentBlockers @([Environment]::GetEnvironmentVariables('Process').Keys)) +
         @(Get-QaRuntimeConfigBlockers $repo $site)
