@@ -89,7 +89,7 @@ Tofun 450 g on reseptissä nimenomaisesti valutettu paino. AFCD:n tällä hetkel
 | #1143 | Muikunmäti-rieskarullat | HOLD: mädin ja rieskan täsmätuotteet/painot, annossaanto |
 | #1143 | Simit | Seesamin 155 g:n tarjotun määrän teoreettinen yläraja ja 0,25 tl sokerin lisäkomponentti laskettu; tarttunut/syöty seesami ja hiivan käyttämä sokeri HOLD; lisäksi pekmez-tuote ja pintaseoksen kulutus HOLD |
 | #1143 | Lohikroketit | HOLD: lohisäilykkeen valutettu massa, korppujauho ja öljy |
-| #1143 | Tofutikut | Tahinikomponentti laskettu; tofu-/marinadi-/kuorrutussyötteet HOLD |
+| #1143 | Tofutikut | Tahinin 30 g:n vanhan Fineli-poiminnan skenaariokomponentti laskettu; kuituarvon lähderistiriita ja tuotteen/painon varmennus HOLD; tofu-/marinadi-/kuorrutussyötteet HOLD |
 | #1144 | Graavisiika | 14 g lisätyn sokerin ylärajakomponentti 13,986 g HH laskettu; siian tuotetietue, graavauksen jälkeinen syöty suola/sokeri ja saanto HOLD |
 | #1144 | Raejuustoleipä | HOLD: raejuuston täsmätuote, munamassa ja parmesaanin paino |
 | #1144 | Lohi-katkarapupaprikat | Kala-/äyriäiskomponentti laskettu; koko resepti HOLD |
