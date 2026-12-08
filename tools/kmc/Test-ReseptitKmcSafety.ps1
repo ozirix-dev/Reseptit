@@ -46,22 +46,152 @@ try {
         'legacy exact must match'
     $results.Add([pscustomobject]@{ Test = 'path_component_boundary'; Pass = $true })
 
-    # Optional junction redirect (Windows)
+    # Junction redirect (Windows). Missing child and an existing child must both
+    # resolve through the intermediate junction, not only the leaf LinkTarget.
     $junctionOk = $false
     $junctionAlias = Join-Path $root 'legacy-alias'
+    $existingChild = Join-Path $legacy 'existing-child'
+    $legacyBefore = ''
     try {
-        New-Item -ItemType Directory -Path $legacy -Force | Out-Null
+        New-Item -ItemType Directory -Path $existingChild -Force | Out-Null
+        Set-Content -LiteralPath (Join-Path $existingChild 'keep.txt') -Value 'unchanged' -Encoding utf8
         cmd /c "mklink /J `"$junctionAlias`" `"$legacy`"" | Out-Null
         if ($LASTEXITCODE -eq 0 -and (Test-Path -LiteralPath $junctionAlias)) {
             $underAlias = Join-Path $junctionAlias 'child'
             Assert-True (Test-ReseptitPathIsLegacyTree -CandidatePath $underAlias -LegacyPath $legacy) `
                 'path under junction alias to Legacy must be rejected as Legacy tree'
+            $existingViaAlias = Join-Path $junctionAlias 'existing-child'
+            Assert-True (Test-Path -LiteralPath $existingViaAlias) 'existing child through junction must be visible'
+            Assert-True (Test-ReseptitPathIsLegacyTree -CandidatePath $existingViaAlias -LegacyPath $legacy) `
+                'existing child through junction alias must be rejected as Legacy tree'
+            $legacyCase = Join-Path $products 'RESEPTIT'
+            Assert-True (Test-ReseptitPathIsLegacyTree -CandidatePath $existingViaAlias -LegacyPath $legacyCase) `
+                'Legacy match must be case-insensitive'
+            $resolvedExisting = Get-ReseptitCanonicalPath -Path $existingViaAlias -AllowMissing
+            Assert-True (Test-ReseptitPathIsSameOrUnder -Candidate $resolvedExisting -Root $legacy) `
+                'canonical existing-child path must land under Legacy'
+            Assert-True (Test-ReseptitPathResolutionClear -Path $existingViaAlias) `
+                'existing-child through a live junction must resolve clearly'
             $junctionOk = $true
         }
     } catch {
-        Write-Host "Junction test skipped: $($_.Exception.Message)"
+        throw "Junction existing-child setup failed: $($_.Exception.Message)"
     }
-    $results.Add([pscustomobject]@{ Test = 'junction_redirect'; Pass = $true; Detail = $(if ($junctionOk) { 'ran' } else { 'skipped' }) })
+    Assert-True $junctionOk 'junction existing-child regression did not run'
+    $results.Add([pscustomobject]@{ Test = 'junction_redirect'; Pass = $true; Detail = 'ran' })
+    $results.Add([pscustomobject]@{ Test = 'junction_existing_child'; Pass = $true })
+
+    $relativeParent = Join-Path $root 'outside'
+    $relativeResolved = Resolve-ReseptitLinkTargetPath -LinkFullName (Join-Path $relativeParent 'link') -RawTarget '..\Products\Reseptit'
+    Assert-True (Test-ReseptitPathEquals -Left $relativeResolved -Right (ConvertTo-ReseptitNormalizedPath $legacy)) `
+        "relative link target must resolve from the link parent: $relativeResolved"
+    $absoluteResolved = Resolve-ReseptitLinkTargetPath -LinkFullName (Join-Path $relativeParent 'link') -RawTarget $legacy
+    Assert-True (Test-ReseptitPathEquals -Left $absoluteResolved -Right (ConvertTo-ReseptitNormalizedPath $legacy)) `
+        'absolute link target must stay on Legacy'
+    $results.Add([pscustomobject]@{ Test = 'link_target_relative_and_absolute'; Pass = $true })
+
+    $relativeAlias = Join-Path $root 'relative-alias'
+    Push-Location $root
+    try {
+        cmd /c "mklink /J relative-alias Products\Reseptit" | Out-Null
+    } finally {
+        Pop-Location
+    }
+    Assert-True ($LASTEXITCODE -eq 0) 'relative junction was not created'
+    $relativeExisting = Join-Path $relativeAlias 'existing-child'
+    Assert-True (Test-Path -LiteralPath $relativeExisting) 'existing child through a relative junction must be visible'
+    Assert-True (Test-ReseptitPathIsLegacyTree -CandidatePath $relativeExisting -LegacyPath $legacy) `
+        'existing child through a relative junction must be rejected as Legacy tree'
+    $resolvedRelative = Get-ReseptitCanonicalPath -Path $relativeExisting -AllowMissing
+    Assert-True (Test-ReseptitPathIsSameOrUnder -Candidate $resolvedRelative -Root $legacy) `
+        "relative junction must canonicalize under Legacy: $resolvedRelative"
+    $results.Add([pscustomobject]@{ Test = 'junction_relative_existing_child'; Pass = $true })
+
+    $symlinkAlias = Join-Path $root 'symlink-alias'
+    cmd /c "mklink /D `"$symlinkAlias`" `"$legacy`"" | Out-Null
+    if ($LASTEXITCODE -eq 0) {
+        $symlinkExisting = Join-Path $symlinkAlias 'existing-child'
+        Assert-True (Test-ReseptitPathIsLegacyTree -CandidatePath $symlinkExisting -LegacyPath $legacy) `
+            'existing child through a directory symlink must be rejected as Legacy tree'
+        $brokenSymlink = Join-Path $root 'broken-symlink'
+        $missingSymlinkTarget = Join-Path $root 'missing-symlink-target'
+        cmd /c "mklink /D `"$brokenSymlink`" `"$missingSymlinkTarget`"" | Out-Null
+        Assert-True ($LASTEXITCODE -eq 0) 'broken directory symlink was not created'
+        Assert-True (Test-ReseptitPathIsLegacyTree -CandidatePath $brokenSymlink -LegacyPath $legacy) `
+            'broken symlink must fail closed as Legacy'
+        Assert-True (-not (Test-ReseptitPathResolutionClear -Path $brokenSymlink)) `
+            'broken symlink must not count as a clear resolution'
+        Assert-True (-not (Test-Path -LiteralPath $missingSymlinkTarget)) 'broken-symlink test must not create the missing target'
+        $results.Add([pscustomobject]@{ Test = 'symlink_existing_child_and_broken'; Pass = $true; Detail = 'created' })
+    } else {
+        Assert-True ($LASTEXITCODE -eq 1) "symlink creation failed with an unexpected exit code: $LASTEXITCODE"
+        $results.Add([pscustomobject]@{ Test = 'symlink_existing_child_and_broken'; Pass = $true; Detail = 'PRIVILEGE_DENIED_SHARED_RESOLVER' })
+    }
+
+    $brokenAlias = Join-Path $root 'broken-junction'
+    $brokenTarget = Join-Path $root 'missing-junction-target'
+    cmd /c "mklink /J `"$brokenAlias`" `"$brokenTarget`"" | Out-Null
+    Assert-True ($LASTEXITCODE -eq 0) 'broken junction was not created'
+    Assert-True (Test-ReseptitPathIsLegacyTree -CandidatePath $brokenAlias -LegacyPath $legacy) `
+        'broken junction must fail closed as Legacy'
+    Assert-True (-not (Test-ReseptitPathResolutionClear -Path $brokenAlias)) 'broken junction must not count as a clear resolution'
+    Assert-True (-not (Test-Path -LiteralPath $brokenTarget)) 'broken-junction test must not create the missing target'
+    $results.Add([pscustomobject]@{ Test = 'broken_junction_fail_closed'; Pass = $true })
+
+    $cycleA = Join-Path $root 'cycle-a'
+    $cycleB = Join-Path $root 'cycle-b'
+    cmd /c "mklink /J `"$cycleA`" `"$cycleB`"" | Out-Null
+    cmd /c "mklink /J `"$cycleB`" `"$cycleA`"" | Out-Null
+    Assert-True (($LASTEXITCODE -eq 0) -and (Test-Path -LiteralPath $cycleA)) 'cycle junctions were not created'
+    Assert-True (Test-ReseptitPathIsLegacyTree -CandidatePath $cycleA -LegacyPath $legacy) `
+        'junction cycle must fail closed as Legacy'
+    Assert-True (-not (Test-ReseptitPathResolutionClear -Path $cycleA)) 'junction cycle must not count as a clear resolution'
+    $results.Add([pscustomobject]@{ Test = 'junction_cycle_fail_closed'; Pass = $true })
+
+    function Get-LegacySignature {
+        param([string] $Path)
+        @(Get-ChildItem -LiteralPath $Path -Recurse -Force | ForEach-Object { $_.FullName.Substring($Path.Length) } | Sort-Object) -join '|'
+    }
+    $legacyBefore = Get-LegacySignature -Path $legacy
+    $existingViaAlias = Join-Path $junctionAlias 'existing-child'
+
+    $rEnsureAlias = & pwsh -NoProfile -File $EnsureScript -ActivePath $existingViaAlias -LegacyPath $legacy -RepoUrl $remote -Branch main -Upstream origin/main 2>&1
+    $tEnsureAlias = @($rEnsureAlias | ForEach-Object { "$_" }) -join [Environment]::NewLine
+    Assert-True ($tEnsureAlias -match '(?m)^RESULT=HOLD\s*$') "existing-child junction Ensure expected HOLD`n$tEnsureAlias"
+    Assert-True ($tEnsureAlias -notmatch 'ls-remote') "existing-child junction Ensure must not reach ls-remote`n$tEnsureAlias"
+    Assert-True (-not (Test-Path -LiteralPath (Join-Path $legacy '.git'))) 'Ensure must not create Legacy .git via junction'
+    Assert-True ((Get-LegacySignature -Path $legacy) -eq $legacyBefore) 'Ensure must not change the Legacy tree via junction'
+    $results.Add([pscustomobject]@{ Test = 'ensure_existing_child_junction_hold'; Pass = $true })
+
+    $rSyncAlias = & pwsh -NoProfile -File $SyncScript -ActivePath $existingViaAlias -LegacyPath $legacy -RepoUrl $remote -Branch main -Upstream origin/main -FetchRetries 1 -FetchRetryDelaySeconds 1 2>&1
+    $tSyncAlias = @($rSyncAlias | ForEach-Object { "$_" }) -join [Environment]::NewLine
+    Assert-True ($tSyncAlias -match '(?m)^RESULT=HOLD\s*$') "existing-child junction Sync expected HOLD`n$tSyncAlias"
+    Assert-True ($tSyncAlias -notmatch 'git fetch') "existing-child junction Sync must not fetch`n$tSyncAlias"
+    Assert-True ((Get-LegacySignature -Path $legacy) -eq $legacyBefore) 'Sync must not change the Legacy tree via junction'
+    $results.Add([pscustomobject]@{ Test = 'sync_existing_child_junction_hold'; Pass = $true })
+
+    $rNewAlias = & pwsh -NoProfile -File $NewWtScript -BranchName 'codex/kmc-junction-hold' -WorktreePath $existingViaAlias -ActivePath $activeSibling -LegacyPath $legacy -RepoUrl $remote 2>&1
+    $tNewAlias = @($rNewAlias | ForEach-Object { "$_" }) -join [Environment]::NewLine
+    Assert-True ($tNewAlias -match '(?m)^RESULT=HOLD\s*$') "existing-child junction New-worktree expected HOLD`n$tNewAlias"
+    Assert-True ($tNewAlias -notmatch 'git fetch') "existing-child junction New-worktree must not fetch`n$tNewAlias"
+    Assert-True (-not (Test-Path -LiteralPath $activeSibling)) 'New-worktree must not create the sibling while the junction path is held'
+    Assert-True ((Get-LegacySignature -Path $legacy) -eq $legacyBefore) 'New-worktree must not change the Legacy tree via junction'
+    $results.Add([pscustomobject]@{ Test = 'new_worktree_existing_child_junction_hold'; Pass = $true })
+
+    $rBroken = & pwsh -NoProfile -File $EnsureScript -ActivePath $brokenAlias -LegacyPath $legacy -RepoUrl $remote -Branch main -Upstream origin/main 2>&1
+    $tBroken = @($rBroken | ForEach-Object { "$_" }) -join [Environment]::NewLine
+    Assert-True ($tBroken -match '(?m)^RESULT=HOLD\s*$') "broken junction Ensure expected HOLD`n$tBroken"
+    Assert-True ($tBroken -match 'ambiguous or broken') "broken junction Ensure missing fail-closed reason`n$tBroken"
+    Assert-True ($tBroken -notmatch 'ls-remote') "broken junction Ensure must not reach ls-remote`n$tBroken"
+    Assert-True (-not (Test-Path -LiteralPath $brokenTarget)) 'broken junction Ensure must not create the missing target'
+    $results.Add([pscustomobject]@{ Test = 'ensure_broken_junction_hold'; Pass = $true })
+
+    $rCycle = & pwsh -NoProfile -File $EnsureScript -ActivePath $cycleA -LegacyPath $legacy -RepoUrl $remote -Branch main -Upstream origin/main 2>&1
+    $tCycle = @($rCycle | ForEach-Object { "$_" }) -join [Environment]::NewLine
+    Assert-True ($tCycle -match '(?m)^RESULT=HOLD\s*$') "cycle junction Ensure expected HOLD`n$tCycle"
+    Assert-True ($tCycle -match 'ambiguous or broken') "cycle junction Ensure missing fail-closed reason`n$tCycle"
+    Assert-True ($tCycle -notmatch 'ls-remote') "cycle junction Ensure must not reach ls-remote`n$tCycle"
+    $results.Add([pscustomobject]@{ Test = 'ensure_cycle_junction_hold'; Pass = $true })
 
     # Seed bare remote
     & git init -b main --bare $remote | Out-Null
