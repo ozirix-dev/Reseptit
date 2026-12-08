@@ -5,8 +5,9 @@
 
 .DESCRIPTION
   - Refuses Legacy paths and Legacy-linked worktrees.
-  - Requires ROLE=TASK_WORKTREE via preflight.
+  - Requires preflight exit 0 + RESULT=PASS + ROLE=TASK_WORKTREE before any removal.
   - Requires dirty tree empty unless -AllowDirtyDiscard is set with -ConfirmYes.
+  - -DeleteBranch only for tool-owned chatN/ or codex/ branch names (`git branch -d --`).
   - Requires explicit -ConfirmYes (owner Kyllä). No mass delete. No --force unless -ForceUnlock.
 
 .EXAMPLE
@@ -79,14 +80,16 @@ $pf = & pwsh -NoProfile -File $PreflightScript `
     -LegacyPath $legacyFull `
     -AllowDirty `
     2>&1
+$pfExit = [int]$LASTEXITCODE
 $pfText = @($pf | ForEach-Object { "$_" }) -join [Environment]::NewLine
 Write-Host $pfText
 if ($pfText -match '(?m)^ROLE=REJECT_LEGACY\s*$') {
     Emit-Result -Result HOLD -Detail 'REJECT_LEGACY'
     exit 2
 }
-if ($pfText -notmatch '(?m)^ROLE=TASK_WORKTREE\s*$') {
-    Emit-Result -Result HOLD -Detail 'Not an Active TASK_WORKTREE.'
+# Fail-closed like New-ReseptitTaskWorktree: ROLE alone is not enough.
+if ($pfExit -ne 0 -or $pfText -notmatch '(?m)^RESULT=PASS\s*$' -or $pfText -notmatch '(?m)^ROLE=TASK_WORKTREE\s*$') {
+    Emit-Result -Result HOLD -Detail 'Preflight did not PASS as ROLE=TASK_WORKTREE.'
     exit 2
 }
 
@@ -98,9 +101,16 @@ if ($status.Count -gt 0 -and -not $AllowDirtyDiscard) {
     exit 2
 }
 
+$ownedBranch = $branch -match '^(chat\d+|codex)/[A-Za-z0-9._/-]+$'
+if ($DeleteBranch -and -not $ownedBranch) {
+    Write-Info "HOLD: -DeleteBranch refused for branch '$branch' (must match chatN/ or codex/)."
+    Emit-Result -Result HOLD -Detail 'DeleteBranch namespace refused before worktree remove.'
+    exit 2
+}
+
 if ($DryRun) {
     Write-Info "DRY: would git -C Active worktree remove `"$wtFull`""
-    if ($DeleteBranch) { Write-Info "DRY: would git branch -d `"$branch`"" }
+    if ($DeleteBranch) { Write-Info "DRY: would git branch -d -- `"$branch`"" }
     Emit-Result -Result DRY_RUN -Detail "WorktreePath=$wtFull Branch=$branch"
     exit 0
 }
@@ -115,7 +125,7 @@ if ($LASTEXITCODE -ne 0) {
 }
 
 if ($DeleteBranch) {
-    & git -C $activeFull branch -d $branch
+    & git -C $activeFull branch -d -- $branch
     if ($LASTEXITCODE -ne 0) {
         Write-Info "WARN: worktree removed but branch -d failed for $branch (may be unmerged). Branch kept."
         Emit-Result -Result REMOVED -Detail "WorktreePath=$wtFull BranchKept=$branch"

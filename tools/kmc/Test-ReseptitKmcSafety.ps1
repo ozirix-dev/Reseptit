@@ -1,4 +1,4 @@
-#Requires -Version 7
+﻿#Requires -Version 7
 <#
 .SYNOPSIS
   Regression harness for Chat 2 HOLD findings on PR #1136:
@@ -372,6 +372,143 @@ try {
     $staleCode = $LASTEXITCODE
     Assert-True ($staleCode -eq 0) 'stale refs/remotes/origin/stale-gone was pruned despite fetch.prune=true; Sync must use --no-prune'
     $results.Add([pscustomobject]@{ Test = 'sync_preserves_stale_remote_ref_with_fetch_prune_true'; Pass = $true })
+
+    # Remove preflight gate: ROLE=TASK_WORKTREE alone must not authorize removal.
+    $stubDir = Join-Path $root 'pf-stubs'
+    New-Item -ItemType Directory -Path $stubDir -Force | Out-Null
+    $wtStubTarget = Join-Path $root 'wt-remove-stub-target'
+    New-Item -ItemType Directory -Path $wtStubTarget -Force | Out-Null
+    Set-Content -LiteralPath (Join-Path $wtStubTarget 'keep.txt') -Value 'do-not-remove' -Encoding utf8
+
+    $stubHoldRole = Join-Path $stubDir 'preflight-hold-task.ps1'
+    Set-Content -LiteralPath $stubHoldRole -Value @'
+Write-Host 'ROLE=TASK_WORKTREE'
+Write-Host 'RESULT=HOLD'
+exit 2
+'@ -Encoding utf8
+    $rRmHold = & pwsh -NoProfile -File $RemoveScript `
+        -WorktreePath $wtStubTarget `
+        -ActivePath $activeSibling `
+        -LegacyPath $legacy `
+        -PreflightScript $stubHoldRole `
+        -ConfirmYes `
+        2>&1
+    $tRmHold = @($rRmHold | ForEach-Object { "$_" }) -join [Environment]::NewLine
+    Assert-True ($tRmHold -match '(?m)^RESULT=HOLD\s*$') "Remove ROLE=TASK_WORKTREE+RESULT=HOLD expected HOLD`n$tRmHold"
+    Assert-True ($tRmHold -match 'Preflight did not PASS') "Remove HOLD missing fail-closed detail`n$tRmHold"
+    Assert-True ($tRmHold -notmatch 'worktree remove') "Remove must not reach worktree remove on HOLD preflight`n$tRmHold"
+    Assert-True (Test-Path -LiteralPath (Join-Path $wtStubTarget 'keep.txt')) 'Remove HOLD must leave target intact'
+    $results.Add([pscustomobject]@{ Test = 'remove_preflight_hold_with_task_role'; Pass = $true })
+
+    $stubExitFail = Join-Path $stubDir 'preflight-exit-fail.ps1'
+    Set-Content -LiteralPath $stubExitFail -Value @'
+Write-Host 'ROLE=TASK_WORKTREE'
+Write-Host 'RESULT=PASS'
+exit 1
+'@ -Encoding utf8
+    $rRmExit = & pwsh -NoProfile -File $RemoveScript `
+        -WorktreePath $wtStubTarget `
+        -ActivePath $activeSibling `
+        -LegacyPath $legacy `
+        -PreflightScript $stubExitFail `
+        -ConfirmYes `
+        2>&1
+    $tRmExit = @($rRmExit | ForEach-Object { "$_" }) -join [Environment]::NewLine
+    Assert-True ($tRmExit -match '(?m)^RESULT=HOLD\s*$') "Remove nonzero preflight exit expected HOLD`n$tRmExit"
+    Assert-True ($tRmExit -notmatch 'worktree remove') "Remove must not remove on nonzero preflight exit`n$tRmExit"
+    Assert-True (Test-Path -LiteralPath (Join-Path $wtStubTarget 'keep.txt')) 'Remove exit-fail must leave target intact'
+    $results.Add([pscustomobject]@{ Test = 'remove_preflight_nonzero_exit_hold'; Pass = $true })
+
+    $stubWrongRole = Join-Path $stubDir 'preflight-wrong-role.ps1'
+    Set-Content -LiteralPath $stubWrongRole -Value @'
+Write-Host 'ROLE=ACTIVE'
+Write-Host 'RESULT=PASS'
+exit 0
+'@ -Encoding utf8
+    $rRmRole = & pwsh -NoProfile -File $RemoveScript `
+        -WorktreePath $wtStubTarget `
+        -ActivePath $activeSibling `
+        -LegacyPath $legacy `
+        -PreflightScript $stubWrongRole `
+        -ConfirmYes `
+        2>&1
+    $tRmRole = @($rRmRole | ForEach-Object { "$_" }) -join [Environment]::NewLine
+    Assert-True ($tRmRole -match '(?m)^RESULT=HOLD\s*$') "Remove wrong ROLE expected HOLD`n$tRmRole"
+    Assert-True ($tRmRole -notmatch 'worktree remove') "Remove must not remove on wrong ROLE`n$tRmRole"
+    $results.Add([pscustomobject]@{ Test = 'remove_preflight_wrong_role_hold'; Pass = $true })
+
+    $stubPassTask = Join-Path $stubDir 'preflight-pass-task.ps1'
+    Set-Content -LiteralPath $stubPassTask -Value @'
+Write-Host 'ROLE=TASK_WORKTREE'
+Write-Host 'RESULT=PASS'
+exit 0
+'@ -Encoding utf8
+
+    # Owned clean worktree: DryRun shows remove path; no side effects.
+    # Stub PASS preflight: harness remotes intentionally differ from production origin.
+    $wtOwned = Join-Path $root 'wt-remove-owned'
+    $newOwned = & pwsh -NoProfile -File $NewWtScript `
+        -BranchName 'chat1/kmc-remove-dry' `
+        -WorktreePath $wtOwned `
+        -ActivePath $activeSibling `
+        -LegacyPath $legacy `
+        -RepoUrl $remote `
+        2>&1
+    $tNewOwned = @($newOwned | ForEach-Object { "$_" }) -join [Environment]::NewLine
+    Assert-True ($tNewOwned -match '(?m)^RESULT=CREATED\s*$') "owned worktree create expected CREATED`n$tNewOwned"
+    Assert-True (Test-Path -LiteralPath $wtOwned) 'owned worktree path missing after create'
+    $rRmDry = & pwsh -NoProfile -File $RemoveScript `
+        -WorktreePath $wtOwned `
+        -ActivePath $activeSibling `
+        -LegacyPath $legacy `
+        -PreflightScript $stubPassTask `
+        -ConfirmYes `
+        -DeleteBranch `
+        -DryRun `
+        2>&1
+    $tRmDry = @($rRmDry | ForEach-Object { "$_" }) -join [Environment]::NewLine
+    Assert-True ($tRmDry -match '(?m)^RESULT=DRY_RUN\s*$') "owned Remove DryRun expected DRY_RUN`n$tRmDry"
+    Assert-True ($tRmDry -match 'would git -C Active worktree remove') "DryRun missing worktree remove plan`n$tRmDry"
+    Assert-True ($tRmDry -match 'would git branch -d --') "DryRun DeleteBranch must use branch -d --`n$tRmDry"
+    Assert-True (Test-Path -LiteralPath $wtOwned) 'DryRun must leave owned worktree in place'
+    $results.Add([pscustomobject]@{ Test = 'remove_owned_dryrun_deletebranch'; Pass = $true })
+
+    # Real preflight can HOLD with ROLE=TASK_WORKTREE (origin mismatch in harness):
+    # Remove must still refuse removal — the exact C2 fail-open scenario.
+    $rRmRealHold = & pwsh -NoProfile -File $RemoveScript `
+        -WorktreePath $wtOwned `
+        -ActivePath $activeSibling `
+        -LegacyPath $legacy `
+        -ConfirmYes `
+        -DeleteBranch `
+        2>&1
+    $tRmRealHold = @($rRmRealHold | ForEach-Object { "$_" }) -join [Environment]::NewLine
+    Assert-True ($tRmRealHold -match '(?m)^ROLE=TASK_WORKTREE\s*$') "real preflight should still classify TASK_WORKTREE`n$tRmRealHold"
+    Assert-True ($tRmRealHold -match '(?m)^RESULT=HOLD\s*$') "real preflight HOLD must stop Remove`n$tRmRealHold"
+    Assert-True ($tRmRealHold -match 'Preflight did not PASS') "real preflight HOLD missing fail-closed detail`n$tRmRealHold"
+    Assert-True (Test-Path -LiteralPath $wtOwned) 'real preflight HOLD must leave owned worktree'
+    $results.Add([pscustomobject]@{ Test = 'remove_real_preflight_hold_keeps_worktree'; Pass = $true })
+
+    # -DeleteBranch refused for non-owned branch before worktree remove.
+    $wtBadBranch = Join-Path $root 'wt-remove-bad-branch'
+    & git -C $activeSibling worktree add -b 'feature/not-tool-owned' $wtBadBranch | Out-Null
+    Assert-True (Test-Path -LiteralPath $wtBadBranch) 'bad-branch worktree was not created'
+    $rRmBad = & pwsh -NoProfile -File $RemoveScript `
+        -WorktreePath $wtBadBranch `
+        -ActivePath $activeSibling `
+        -LegacyPath $legacy `
+        -PreflightScript $stubPassTask `
+        -ConfirmYes `
+        -DeleteBranch `
+        2>&1
+    $tRmBad = @($rRmBad | ForEach-Object { "$_" }) -join [Environment]::NewLine
+    Assert-True ($tRmBad -match '(?m)^RESULT=HOLD\s*$') "DeleteBranch namespace refuse expected HOLD`n$tRmBad"
+    Assert-True ($tRmBad -match 'DeleteBranch namespace refused') "missing DeleteBranch namespace HOLD detail`n$tRmBad"
+    Assert-True ($tRmBad -notmatch 'would git -C Active worktree remove') "DeleteBranch refuse must not plan worktree remove`n$tRmBad"
+    Assert-True (Test-Path -LiteralPath $wtBadBranch) 'DeleteBranch refuse must leave worktree path'
+    & git -C $activeSibling show-ref --verify --quiet refs/heads/feature/not-tool-owned
+    Assert-True ($LASTEXITCODE -eq 0) 'DeleteBranch refuse must keep non-owned branch'
+    $results.Add([pscustomobject]@{ Test = 'remove_deletebranch_namespace_hold'; Pass = $true })
 
     # Preflight: Active + feature branch -> HOLD (not PASS ROLE=ACTIVE)
     & git -C $activeSibling checkout -b feature/kmc-safety-hold | Out-Null
