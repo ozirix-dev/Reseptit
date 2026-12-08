@@ -276,7 +276,11 @@ if ($SelfTest) {
         $caught=$false
         try { $null=Invoke-QaGit $fixtureRepo @('rev-parse','--verify','refs/heads/not-present') } catch { $caught=$_.Exception.Message -like 'HOLD: git rev-parse failed*' }
         Assert-Test $caught 'real failed Git command'
-    } finally { [IO.Directory]::Delete($fixtureRepo,$true) }
+    } finally {
+        # Git objects can have the Windows read-only attribute. This directory
+        # was created by this SelfTest with a unique random name; never clean a real checkout.
+        Remove-Item -LiteralPath $fixtureRepo -Recurse -Force -ErrorAction Stop
+    }
     Write-Output 'KMC QA NPM RECOVERY SELFTEST PASS (isolated fixtures; no real QA repair)'
     return
 }
