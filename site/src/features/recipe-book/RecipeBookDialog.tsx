@@ -142,8 +142,10 @@ export default function RecipeBookDialog({ config, onClose }: { config: BookConf
 
   // Dirty editor fieldset disable can eject focus during refresh — sometimes to
   // body/fieldset, sometimes to the next focusable control. Reclaim while the
-  // refresh control still owns focus intent; release on Tab, pointer, or any
-  // later focusin the user (or other UI) caused outside that reclaim.
+  // refresh control still owns focus intent. Clear that intent on deliberate
+  // Tab or pointerdown outside the refresh control so rAF reclaim cannot steal
+  // a later user focus move. Do not clear on bare focusin: fieldset ejection
+  // also fires focusin and must still be reclaimed.
   useLayoutEffect(() => {
     if (!pending) {
       keepRefreshFocus.current = false;
@@ -153,19 +155,10 @@ export default function RecipeBookDialog({ config, onClose }: { config: BookConf
     const origin = refreshButton.current;
     if (!origin?.isConnected || !origin.getClientRects().length) return;
 
-    let reclaiming = false;
-    let armed = false;
     const reclaim = () => {
       if (!keepRefreshFocus.current) return;
       if (!origin.isConnected || !origin.getClientRects().length) return;
-      if (document.activeElement === origin) {
-        armed = true;
-        return;
-      }
-      reclaiming = true;
-      origin.focus({ preventScroll: true });
-      reclaiming = false;
-      armed = true;
+      if (document.activeElement !== origin) origin.focus({ preventScroll: true });
     };
     reclaim();
     const frame = requestAnimationFrame(reclaim);
@@ -178,19 +171,12 @@ export default function RecipeBookDialog({ config, onClose }: { config: BookConf
       if (event.target instanceof Node && origin.contains(event.target)) return;
       release();
     };
-    const releaseOnFocusIn = (event: FocusEvent) => {
-      if (reclaiming || !armed || !keepRefreshFocus.current) return;
-      if (event.target === origin) return;
-      release();
-    };
     document.addEventListener("keydown", releaseOnTab, true);
     document.addEventListener("pointerdown", releaseOnPointer, true);
-    document.addEventListener("focusin", releaseOnFocusIn, true);
     return () => {
       cancelAnimationFrame(frame);
       document.removeEventListener("keydown", releaseOnTab, true);
       document.removeEventListener("pointerdown", releaseOnPointer, true);
-      document.removeEventListener("focusin", releaseOnFocusIn, true);
     };
   }, [pending]);
 
