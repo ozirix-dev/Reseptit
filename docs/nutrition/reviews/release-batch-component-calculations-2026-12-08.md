@@ -1,0 +1,108 @@
+# Deploy 17 – C3:n alustavat raaka-ainekomponenttien laskelmat
+
+Päiväys: 8.12.2026  
+Omistaja: Chat 3 – ravinto/GK  
+Lähtö-main: `f99f4235a6b0d2e9e19fa096d5d7bcb641f33619`  
+Syöteinventaario: PR #1150, HEAD `ed72a554e112ee72be7d89b48770030ebbe5ac95`  
+Koostumusrekisteri: `docs/nutrition/food-records.json`, blob `d7d6b83b45ed6b048582850f39425d08eb8d1ec6`
+
+## Päätös ja rajaus
+
+Tämä tiedosto kirjaa C3:n alustavat, raaka-ainekohtaiset laskelmat shortlist-erän nykyisistä reseptiblobeista. Se **ei** ole reseptikohtainen lopullinen ravintoarvio, GK-arvio, reseptimuutos, julkaisuvaltuus eikä frontmatter-arvojen hyväksyntä.
+
+Laskentakaava on `käytetty massa (g) × lähteen arvo / 100 g`. Käytän vain yksilöityjä koostumustietueita tai täsmäpakkaustietoa. Jos reseptin määrä, tuotteen vastaavuus, syötävä osuus tai saanto puuttuu, kyseistä ainesosaa ei täydennetä oletuksella. Komponenttisummia ei saa näyttää koko annoksen ravintosisältönä.
+
+C2:n aiempi katselmointi PR #1150:ssä (kommentti #7517074447) hyväksyi laskentarajauksen ja fail-closed-periaatteet, mutta ei erikseen kuitannut kaikkien 12 lähderivin täydellisyyttä eikä numeerisia laskelmia. Tämä uusi tiedosto on uusi HEAD-delta ja tarvitsee oman riippumattoman katselmointinsa ennen kuin laskelmia käytetään julkaisuun.
+
+## 1. #1144 – Karjalanpiirakat: tunnetun perusmassan syötekomponentti
+
+Reseptiblobi: `3f4e7ad00b8c597936ed151824e5506643af3627`.  
+Resepti ilmoittaa 24 piirakkaa ja seuraavat punnitut perusraaka-aineet: 210 g täysjyväruisjauhoa, 70 g puolikarkeaa vehnäjauhoa, 200 g kuivaa Pirkka-puuroriisiä ja 800 g täysmaitoa. Vesi ja suola eivät lisää hiilihydraattia, proteiinia tai rasvaa laskennan merkityksellisellä tarkkuudella. Erilliset 20 g kaulintajauhoa ja 30 g pintavoiteluvoita jätetään perussumman ulkopuolelle, koska resepti käskee punnita tarttuneen jauhon ja käytetyn voin erikseen.
+
+| Ainesosa | Massa | Käytetty tietue ja per 100 g (HH / kuitu / P / R) | Erän komponentti (HH / kuitu / P / R) |
+| --- | ---: | --- | --- |
+| Täysjyväruisjauho | 210 g | Fineli Release 20 #100: 59,391 / 13,6 / 9,56 / 1,93 g | 124,721 / 28,560 / 20,076 / 4,053 g |
+| Puolikarkea vehnäjauho | 70 g | Fineli Release 20 #110: 73,998 / 3,5 / 11,6 / 1,56 g | 51,799 / 2,450 / 8,120 / 1,092 g |
+| Pirkka puuroriisi, EAN 6410405257864 | 200 g | K-Ruoka tuotetieto: 77 / 0,8 / 7,4 / 0,7 g | 154,000 / 1,600 / 14,800 / 1,400 g |
+| Täysmaito, noin 3,5 % | 800 g | Fineli #689: 4,8 / 0 / 3,0 / 3,5 g | 38,400 / 0 / 24,000 / 28,000 g |
+| **Tunnetun perusmassan komponenttisumma** | | | **368,920 / 32,610 / 66,996 / 34,545 g** |
+
+Merkinnät: HH = EU:n käytettävissä oleva hiilihydraatti; P = proteiini; R = rasva. Kuitu esitetään erikseen eikä sitä vähennetä HH-luvusta uudelleen.
+
+Jos nämä neljä punnittua syötettä jaetaan reseptin 24 tavoitepiirakalle tasan, niiden **komponenttiosuus** olisi 15,372 g HH, 1,359 g kuitua, 2,792 g proteiinia ja 1,439 g rasvaa piirakkaa kohti. Tämä ei ole lopullinen piirakan ravintoarvo: siihen eivät sisälly tarttunut kaulintajauho, todellisuudessa piirakoihin jäävä voi, mahdolliset prosessijäännökset tai koeleivonnassa varmennettu paistosaanto.
+
+Lisäkomponentit, joita ei vielä lukita:
+- Kaulintaan varattu enintään 20 g ruisjauhoa voisi kokonaan piirakoihin tarttuessaan lisätä erään enintään 11,878 g HH, 2,720 g kuitua, 1,912 g proteiinia ja 0,386 g rasvaa. Todellinen tarttunut määrä on punnittava.
+- Pintavoiteluun varattu 30 g voi voisi kokonaan piirakoihin jäädessään lisätä enintään 0,240 g HH, 0 g kuitua, 0,357 g proteiinia ja 24,390 g rasvaa. Todellinen käyttöön jäävä määrä punnitaan ennen/jälkeen.
+- Puuroriisin tuotetieto on sidottu reseptin EANiin ja tuotteen ravintosisältöön, mutta tarkista käytetyn pakkauksen etiketti ennen laskennan lopullista hyväksyntää.
+
+**C3-tulos:** perusmassan lähdekomponentit laskettu; koko piirakan ravintoarvo ja GK HOLD. Lisäksi APT-/nimitys- ja koeleivontaportti pysyy erillisenä.
+
+## 2. #1144 – Lohi-katkaraputäytteiset paprikat: kala- ja äyriäiskomponentti
+
+Reseptiblobi: `3d64f88d7b8baeed94c72859ba70bce78fc4c50d`.  
+Reseptiin on kirjattu 225 g lohifileetä ja 225 g kuorittuja katkarapuja. Koostumusrekisterin soveltuvat vertailutietueet ovat Fineli #34255 (kasvatettu lohifilee, raaka syötävä filee) ja Fineli #835 (tavallinen katkarapu, raakamuotoinen syötävä osa).
+
+| Ainesosa | Massa | Lähdearvot per 100 g | Komponentti |
+| --- | ---: | --- | --- |
+| Kasvatettu lohifilee, Fineli #34255 | 225 g | HH 0 g, P 20 g, R 16,4 g | HH 0 g, P 45,000 g, R 36,900 g |
+| Katkarapu, Fineli #835 | 225 g | HH 0 g, P 14,44 g, R 0,8 g | HH 0 g, P 32,490 g, R 1,800 g |
+| **Kala- ja äyriäiskomponentti** | **450 g** | | **HH 0 g, P 77,490 g, R 38,700 g** |
+
+Jos komponentti jaettaisiin kolmelle reseptin suunnitellulle annokselle, kala/äyriäinen tuottaisi 25,830 g proteiinia ja 12,900 g rasvaa annosta kohti. Se ei sisällä paprikoita, kermaa, tuorejuustoa, sipulia, öljyä tai muita aineksia eikä ole koko aterian makroarvio. Lohitietue kuvaa kasvatettua lohta; tuotekohtainen vastaavuus varmistetaan. Katkaraputietueen polyolitieto on puuttuva, mutta koostumusrekisterin käytettävissä oleva hiilihydraatti on 0 g. Energiatietoa ei lasketa tälle yhteissummalle, koska käytetty katkaraputietue ei sisällä vastaavaa energiatietoa.
+
+**C3-tulos:** kala-/äyriäiskomponentin ehdollinen vertailulaskelma valmis; koko täytetyn paprikan ravintoarvo ja GK HOLD, kunnes tuotetiedot, paprikoiden syötävä massa ja kokonaissaanto vahvistetaan.
+
+## 3. #1146 – Cantuccini: täsmäpainotettujen kolmen raaka-aineen komponentti
+
+Reseptiblobi: `3cfdf66ccffbf0836c5e2e1deac7eba4e508e60d`.  
+Seuraavien kolmen aineksen määrä on reseptissä grammoina ja koostumustietue on saatavilla: sokeri 180 g (Fineli #1), mantelit 110 g (Fineli #379) ja voi 30 g (Fineli #500).
+
+| Ainesosa | Massa | Komponentti (HH / kuitu / P / R) |
+| --- | ---: | ---: |
+| Sokeri | 180 g | 179,820 / 0 / 0 / 0 g |
+| Manteli | 110 g | 7,260 / 7,920 / 26,466 / 56,364 g |
+| Voi | 30 g | 0,240 / 0 / 0,357 / 24,390 g |
+| **Kolmen ainesosan komponenttisumma** | | **187,320 / 7,920 / 26,823 / 80,754 g** |
+
+Tämä on vain kolmen punnitun aineksen summa. Se ei sisällä 265 g vehnäjauhoja, kananmunaa, voitelukeltuaista, Marsalaa eikä appelsiininkuorta. Vehnäjauhon täsmälaatu, munien syötävä massa, Marsalan koostumus/kypsennyksen jälkeinen jäämä, kuoriraasteen massa ja todellinen korppusaanto ovat avoinna. `servings: 30` on tavoitesaanto, ei mitattu saanto. Siksi erää tai annosta kohti ei esitetä kokonaisarvoa.
+
+**C3-tulos:** kolmen aineksen komponenttisumma laskettu; koko cantuccinin ravintoarvo ja GK HOLD.
+
+## 4. #1143 – Rapeat tofutikut: tahinikomponentti
+
+Reseptiblobi: `de272f5c577fcf4961be71a511e95c5540a28712`.  
+Aineslistan tahini 2 rkl voidaan muuntaa koostumusrekisterin omalla annospainolla 15 g/rkl: 30 g. Fineli #11087 on suolattomaksi ilmoitettu geneerinen tahini, joten tämä on ehdollinen tuotekohtainen vertailu, ei vahvistus käytetyn tahinin etiketistä.
+
+| Ainesosa | Massa | Komponentti (HH / kuitu / P / R) |
+| --- | ---: | ---: |
+| Tahini, Fineli #11087 | 30 g | 0,270 / 2,040 / 6,543 / 17,400 g |
+
+Tofun 450 g on reseptissä nimenomaisesti valutettu paino. AFCD:n tällä hetkellä rekisteröity kiinteä tofu -tietue kuvaa tuotetta ostomuodossa, joten sitä ei soviteta valutettuun 450 grammaan ilman valutus-/saantonäyttöä. Marinadin soijakastikkeen osa voi jäädä pois ja dippiä voi jäädä syömättä; niitä ei summata lisättyjen määrien perusteella.
+
+**C3-tulos:** tahinikomponentti laskettu ehdollisena; koko tofuannoksen ravintoarvo ja GK HOLD.
+
+## 5. Yhteenveto 12 reseptin laskennan etenemisestä
+
+| PR | Resepti | C3:n nykyinen tulos |
+| --- | --- | --- |
+| #1143 | Muikunmäti-rieskarullat | HOLD: mädin ja rieskan täsmätuotteet/painot, annossaanto |
+| #1143 | Simit | HOLD: pekmez-tuote ja seesamin todellinen tarttunut massa |
+| #1143 | Lohikroketit | HOLD: lohisäilykkeen valutettu massa, korppujauho ja öljy |
+| #1143 | Tofutikut | Tahinikomponentti laskettu; tofu-/marinadi-/kuorrutussyötteet HOLD |
+| #1144 | Graavisiika | HOLD: siian tuotetietue, graavauksen jälkeinen syöty suola/sokeri ja saanto |
+| #1144 | Raejuustoleipä | HOLD: raejuuston täsmätuote, munamassa ja parmesaanin paino |
+| #1144 | Lohi-katkarapupaprikat | Kala-/äyriäiskomponentti laskettu; koko resepti HOLD |
+| #1144 | Karjalanpiirakat | Perusmassan komponenttisumma laskettu; kaulintajauho, voi ja prosessisaanto HOLD |
+| #1146 | Cantuccini | Kolmen punnitun aineksen komponenttisumma laskettu; koko resepti HOLD |
+| #1146 | Gougères | HOLD: Gruyère-tuote, munamassa ja kappalesaanto |
+| #1146 | Uuniturska | HOLD: turskan ja täsmätuotteiden tiedot sekä annosperuste |
+| #1146 | Sardiinileipä | HOLD: leivän paino, sardiinien valutettu massa ja Sipaisu-tuote |
+
+## Lähteet ja laskentatietueet
+
+Koostumusrekisterin alkuperäiset tietueet ovat tiedostossa `docs/nutrition/food-records.json` (THL/Fineli, CC BY 4.0 soveltuvissa tietueissa). Tässä käytetyt tunnisteet:
+- Fineli Release 20 #100 (täysjyväruisjauho), #110 (puolikarkea vehnäjauho), #689 (täysmaito), #500 (voi), #1 (sokeri), #379 (manteli), #11087 (tahini), #34255 (kasvatettu lohifilee), #835 (katkarapu).
+- Pirkka puuroriisi EAN 6410405257864: K-Ruoka tuotetieto, ravintosisältö per 100 g. https://www.k-ruoka.fi/kauppa/tuote/pirkka-puuroriisi-1kg-6410405257864
+
+**Ei julkaistavia makroja tässä tiedostossa.** Reseptien neljä makrokenttää pysyvät null-arvoina ja GK määrittämättömänä, kunnes koko syötävä resepti, tuotteet, saannot, valmistus ja annosperusteet on vahvistettu ja C2/C1:n vaaditut portit täyttyvät.
