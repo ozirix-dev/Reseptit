@@ -41,7 +41,7 @@ Oliang (โอเลี้ยง) on thaimaalainen, perinteisesti makeutettu mus
 
 ## Valmistus
 
-1. Hauduta oliang-kahviseoksesta vahva kahvi pakkauksen ohjeen mukaan. Suodata purut pois ja mittaa 160 ml kahvia.
+1. Hauduta oliang-kahviseoksesta vahva kahvi pakkauksen ohjeen mukaan. Suodata purut pois ja mittaa 160 ml valmista, suodatettua kahvia. Älä käytä 160 ml:n vesimäärää haudutuksen saannon korvikkeena.
 2. Sekoita lämpimään kahviin sokeri ja halutessasi pieni hyppysellinen suolaa. Sekoita, kunnes sokeri liukenee.
 3. Täytä noin 480 ml:n lämmönkestävä tarjoilulasi jääkuutioilla.
 4. Kaada kahvi jään päälle ja tarjoile. Jos juoma on liian voimakas, lisää hieman vettä.
@@ -64,3 +64,5 @@ Oliang (โอเลี้ยง) on thaimaalainen, perinteisesti makeutettu mus
 
 - Recipavon nykyisessä skeemassa ei ole juomakategoriaa. Luonnos on välipaloissa, juoma-tagilla; luokitus arvioidaan ennen julkaisua.
 - Kokeilussa kirjataan käytetty kahviseos, kuivan seoksen ja veden määrät, suodatetun kahvin saanto, jää, sokerimäärä, maku ja kokonaisaika. Ei väitettä tehdystä maistelusta.
+
+- [C3:n lähde- ja koostumusarvio](https://github.com/ozirix-dev/Reseptit/pull/1133#issuecomment-7496493989): 160 ml tarkoittaa valmista suodatettua kahvia, ei kuivaseoksen tai syöttöveden määrää. Aiempi 2 tl sokerin laskennallinen 7,992 g hiilihydraattimäärä koskee lisättyä sokeria oletetulla punnitusmuunnoksella, ei koko juoman hiilihydraatteja. Koko juoman koostumus, saanto ja GK jäävät avoimiksi.

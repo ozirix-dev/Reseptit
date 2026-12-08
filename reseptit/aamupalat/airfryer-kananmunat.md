@@ -25,27 +25,30 @@ ingredients:
 
 # Airfryer-kananmunat
 
-Kananmunat kypsennetään kuorineen kiertoilmakypsentimessä ilman keitinvettä. Eri lämpötila-asetuksilla tavoitellaan erilaista keltuaisen koostumusta.
+Kananmunat kypsennetään kuorineen kiertoilmakypsentimessä ilman keitinvettä. Tässä toimituksellisessa mukaelmassa tavoitellaan kovaksi kypsennettyjä munia tunnistetun rinnakkaislähteen avulla.
 
 ## Valmistus
 
-1. Tarkista, että laitteen valmistaja sallii munien kypsentämisen kuorineen. Aseta ehjät kananmunat koriin väljästi.
-2. Kokeile lähteen asetuksia: 130 °C ja 12 minuuttia kiinteämpään keltuaiseen tai 120 °C ja 12 minuuttia löysempään keltuaiseen. Tulokseen vaikuttavat laitteen malli, munien koko ja lähtölämpötila.
-3. Siirrä munat varovasti kylmään veteen noin kolmeksi minuutiksi.
-4. Kuori ja tarkista kypsyys. Tarvittaessa jatka kypsennystä laitteen ohjeen mukaisesti. Älä pidä lähteen aikaa yleispätevänä kypsyystakuuna.
+1. Tarkista, että valmistaja sallii munien kypsentämisen kuorineen. Esilämmitä laite noin 132 °C:seen, jos laiteohje ja lämpötila-asetus sen sallivat. Aseta kaksi ehjää kananmunaa koriin väljästi.
+2. Aloita kovaksi kypsentämisen kokeilu 15 minuutin ajalla. Tämä lähtökohta perustuu suurehkoilla kananmunilla ja noin 3,3 litran laitteella julkaistuun ohjeeseen. Sovita kypsennys oman laitteen ja munien koon sekä lähtölämpötilan mukaan.
+3. Siirrä munat varovasti jääveteen noin kolmeksi minuutiksi tai kunnes niitä voi käsitellä turvallisesti.
+4. Tarkista koemunasta, että valkuainen ja keltuainen ovat kokonaan hyytyneet. Jos ne eivät ole, kypsennä munat loppuun turvallisella menetelmällä ennen tarjoilua. Aika ja lämpötila eivät yksin takaa kypsyyttä.
 
 ## Muistiinpanot
 
-- Lämpötilat ja 12 minuutin aika ovat lähteen kokeiluohjeita. Varmista todellinen kypsyys omalla laitteella. Riskiryhmille tarjoa vain kunnolla kypsennettyjä munia, joiden valkuainen ja keltuainen ovat hyytyneet.
+- Ensimmäisellä kerralla tee pieni koe-erä. Tämä ohje tavoittelee täyttä kypsyyttä myös riskiryhmien tarjoilua varten; noudata valmistajan käyttöohjetta. Pese kädet raakojen munien käsittelyn jälkeen ja vältä ristikontaminaatiota.
 - Sisältää kananmunaa. Ravintoarvot ja GK määrittämättä; ei vielä erillistä ruokavalioluokitusta.
 
 ## Lähteet
 
 - [carnivorekake – Airfryer-kananmunat, Facebook-reel](https://www.facebook.com/reel/2360744441347600).
-- Käyttäjän 7.12.2026 toimittaman kuvakaappauksen ohjeen toimituksellinen mukaelma. Koko videota ja ääntä ei tarkistettu. Recipavo ei ole itse testannut asetuksia.
+- Käyttäjän 7.12.2026 toimittama kuvakaappaus on reseptin idea. Koko videota ja ääntä ei tarkistettu.
+- Valmistuslähde: [Food Network Kitchen – Air Fryer Hard-Boiled Eggs](https://www.foodnetwork.com/recipes/food-network-kitchen/air-fryer-hard-boiled-eggs-5463232), esilämmitetty 3,5 qt laite, 270 °F (noin 132 °C), 15 min kovaksi kypsentämiseen. Toimituksellinen mukaelma, ei lähteen sanasanainen kopio.
+- [Air Fryer World](https://airfryerworld.com/air-fryer-hard-boiled-eggs/) raportoi neljän laitteen kokeen 270 °F / 15 min ja kylmät suuret munat; sivun varsinainen ohje ilman esilämmitystä on 15–18 min ja noin 5 min jäävedessä. Esilämmitetyn ja kylmän laitteen ohjeita ei pidä yhdistää yhdeksi varmennetuksi ajaksi. Recipavo ei ole itse testannut näitä asetuksia.
 - HOLD ennen julkaisua: laitekohtainen kypsyys ja turvallisuus, annosmäärä, ravinto/GK, riippumaton FI-katselmointi, kuva ja käännökset.
 
 ## Toimituksellinen alkuperä
 
-- Lähde ei määritä munien määrää, kokoa, lähtölämpötilaa tai esilämmitystä. Luonnoksessa kaksi munaa on yksi alustava annos.
+- Alkuperäisen kuvakaappauksen 130 °C / 12 min ja 120 °C / 12 min asetukset säilyvät lähdehistoriassa; ne eivät ole nyt valitun täysin kypsän munan varmennettu ohje. Kuvakaappaus ei määritä munien määrää, kokoa, lähtölämpötilaa tai esilämmitystä. Luonnoksessa kaksi munaa on yksi alustava annos.
+- Food Networkin esilämmitetty valmistusvaihtoehto on valittu C3:n lähdearvion perusteella. L-koon valmistusnäyttö ei määritä M-koon syötävää massaa tai annoksen ravintoarvoja.
 - Kokeilussa kirjataan laitteen malli, munien koko ja lähtölämpötila, esilämmitys, todellinen kypsennysaika sekä valkuaisen ja keltuaisen koostumus.
