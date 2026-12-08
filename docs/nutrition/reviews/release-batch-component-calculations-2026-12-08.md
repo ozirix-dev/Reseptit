@@ -182,11 +182,56 @@ Reseptiblobi: `c3848c197e996210a65f4d3ec552fdde7530d07d`. Resepti nimeää tuott
 
 Valmistaja ei ilmoita kuidun määrää; sitä ei kirjata nollaksi. K-Ruoka pyöristää tuotteen hiilihydraatti- ja proteiinitiedon 1 grammaan/100 g, mutta tässä komponentissa käytetään valmistajan tarkempaa `<1,0 g`-ilmaisua eikä pyöristettyä arvoa. Laskelma koskee ainoastaan reseptiin lisättyä levitettä; leivän, sardiinien ja yrttien tiedot, purkkien valutettu massa sekä tuntemattomat ripaus-/kaprismäärät ovat edelleen HOLDissa.
 
-## 9. Täsmärekisterin poimintaristiriita – tahini
+
+## 9. Täsmätuote-ehdokkaat puuttuville kala- ja kauratuotteille – ehdolliset skenaariot
+
+Nämä ovat ulkoisista tuotetiedoista löydettyjä **mahdollisia vastaavia tuotteita**, eivät todiste siitä, että reseptin tekijä käytti juuri niitä. Siksi alla olevia lukuja ei siirretä reseptien makroihin tai hyväksyttyihin laskentasyötteisiin ennen kuin tuote/EAN/pakkaus täsmää lähdereseptiin tai tekijän käyttämään tuotteeseen.
+
+### #1143 Muikunmäti-rieskarullat – Disas muikunmäti 100 g (EAN 6405405770000)
+
+K-Ruoka listaa Disas-muikunmädin, jossa on muikunmätiä ja suolaa 3 %. Tuotetiedon ravintoarvot per 100 g: 128 kcal, rasva 2,3 g, hiilihydraatit 1,5 g, proteiini 25 g ja suola 3 g. Tuotesivu: https://www.k-ruoka.fi/kauppa/tuote/disas-muikunmati-100g-6405405770000
+
+Jos reseptin 140 g muikunmäti olisi juuri tätä tuotetta, komponenttiskenaario olisi:
+
+| Määrä | Energia | HH | Proteiini | Rasva | Suola |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 140 g Disas-muikunmätiä | 179,2 kcal | 2,10 g | 35,00 g | 3,22 g | 4,20 g |
+
+**Tila: HOLD.** Tuotetta/EANia ei ole vahvistettu reseptin tekijältä. Suolakomponentti on merkittävä ja mäti on tuotekohtainen muuttuja. Tätä skenaariota ei saa tulkita yleiseksi muikunmädin koostumukseksi.
+
+### #1146 Uuniturska – Feldt's Blue ruodoton turskafilee, pakaste (EAN 7392497002111)
+
+K-Ruoka ilmoittaa tuotteen ainesosaksi 100 % turskafileetä. Ravintoarvot per 100 g: 78 kcal, rasva 0,5 g, hiilihydraatit 0 g, proteiini 18,2 g ja suola 0,2 g. Tuotesivu: https://www.k-ruoka.fi/kauppa/tuote/feldts-blue-turskafilee-5kg-msc-pa-7392497002111
+
+Jos reseptin 800 g turskafilee olisi tätä tuotetta ja punnitus vastaisi myyntimuotoista tuotetta, raaka-ainekomponentti olisi:
+
+| Määrä | Energia | HH | Proteiini | Rasva | Suola |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 800 g Feldt's Blue -turskaa | 624 kcal | 0 g | 145,60 g | 4,00 g | 1,60 g |
+
+**Tila: HOLD.** Tuotemerkkiä/EANia tai käytetyn fileen sulatus-/valutuspunnitusta ei ole vahvistettu. Laskelma koskee vain myyntimuotoisen tuotteen syötekomponenttia eikä uuniturskan valmista annosta. Kypsennyksen jälkeistä massaa ei korvata raakapainolla ilman saantonäyttöä.
+
+### #1146 Uuniturska – Pirkka kaura kasvirasvasekoite 16 % 2 dl (EAN 6410405178800)
+
+Tämä on täsmälleen 16 % rasvaa sisältävä kaurapohjainen ruoanvalmistustuote, joka vastaa reseptin tuotetyyppikuvausta mutta ei ole tekijän vahvistama valinta. K-Ruoan ravintoarvot per 100 g: 175 kcal, rasva 16 g, hiilihydraatit 6,6 g, proteiini 1 g ja suola 0,25 g. Ainesosaluettelossa on kaura; allergeenitiedoissa mainitaan kaura ja gluteenia sisältävät viljat. Tuotesivu: https://www.k-ruoka.fi/kauppa/tuote/pirkka-kaura-kasvirasvasekoite-2dl-16-6410405178800
+
+Resepti käyttää 4 dl, mutta tuotteen sivu ei anna grammoina massaa per desilitra. **En tee 4 dl → 400 g -oletusta.** Tuotekohtainen komponentti voidaan laskea, kun käytetyn pakkauksen nettomassa/tilavuus tai punnittu 4 dl:n massa on vahvistettu. 16 %:n rasvapitoisuuden vastaavuus ei yksin riitä.
+
+**Tila: HOLD tuotemassan ja tuotemerkin varmistukseen.** Tuote sisältää kauraa, joten gluteenittomuus ei seuraa pelkästä "kaurapohjainen"-nimityksestä.
+
+### #1146 Sardiinileipä – John West sardiinit oliiviöljyssä 120/90 g (EAN 5000171002808)
+
+K-Ruoka listaa John Westin oliiviöljysardiinit pakkausmerkinnällä 120 g / valutettu 90 g. Ravintoarvot tuotesivulla per 100 g: energia 218 kcal, rasva 14 g, hiilihydraatit <0 g, proteiini 23 g ja suola 1 g. Tuotesivu: https://www.k-ruoka.fi/kauppa/tuote/john-west-sardiini-12090g-oliivioljyssa-5000171002808
+
+Tämä on mahdollinen vastine reseptin kahdelle oliiviöljysardiinipurkille. Kahdesta pakkauksesta saataisiin nimellisesti 240 g myyntipainoa ja 180 g valutettua massaa, **jos** tämä EAN on käytetty tuote ja molempien pakkausten valutettu sisältö vastaa 90 g:aa. Tuotesivun "per 100 g" -ravintotiedon tarkkaa valutettu/myyntimuoto-perustetta ei kuitenkaan ole tässä eritelty, joten laskelmaa ei muodosteta vielä.
+
+**Tila: HOLD.** Tuote/EAN, ravintotiedon painoperuste ja reseptissä käytetty valutustapa on vahvistettava. Öljyn syötyä osuutta ei voi olettaa pakkauksen nimellispainosta.
+
+## 10. Täsmärekisterin poimintaristiriita – tahini
 
 Koostumusrekisterissä on samalla Fineli-tuotetunnisteella kaksi eri sisältöpoimintaa: `fineli-11087-2026-10-24` (kuitu 12,3 g/100 g; sisältää annospainon 15 g/rkl) ja `fineli-11087-release-20` (kuitu 6,8 g/100 g; ei annospainoa). Hiilihydraatti, proteiini ja rasva ovat lähes samat. Tämä ero muuttaa 30 g:n kuitukomponentin 3,690 grammasta 2,040 grammaan. Siksi tahinin laskelmaa ei käytetä julkaistavana eikä hyväksyttynä ravintoarvona ennen kuin tuote punnitaan ja koostumuksen lähdeversio ratkaistaan.
 
-## 10. Lähteet ja laskentatietueet
+## 11. Lähteet ja laskentatietueet
 
 Koostumusrekisterin alkuperäiset tietueet ovat tiedostossa `docs/nutrition/food-records.json` (THL/Fineli, CC BY 4.0 soveltuvissa tietueissa). Tässä käytetyt tunnisteet:
 - Täsmärekisteriblobissa käytetyt tietueet: `fineli-100-release-20` (täysjyväruisjauho), `fineli-110-release-20` (puolikarkea vehnäjauho), `fineli-689-2026-10-24` (täysmaito), `fineli-500-release-20` (voi), `fineli-1-release-20` (sokeri), `fineli-379-release-20` (manteli), `fineli-11087-2026-10-24` (vanha tahinipoiminta skenaariossa; ristiriita `fineli-11087-release-20`-poiminnan kanssa), `fineli-34234-2026-10-25` (punasipuli), `fineli-369-release-20` (tuore tilli), `fineli-11557-2026-10-25` (laimentamaton sitruunamehu), `fineli-631-2026-10-24` (38 % kuohukerma), `fineli-385-release-20` (kuorellinen seesaminsiemen), `fineli-1-2026-10-25` (sokerin tl-massamuunnos), `fineli-34255-search-snapshot-2026-10-22` (kasvatettu lohifilee) ja `fineli-835-release-20` (katkarapu).
