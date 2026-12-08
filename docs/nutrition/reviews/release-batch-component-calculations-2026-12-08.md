@@ -110,4 +110,4 @@ Koostumusrekisterin alkuperäiset tietueet ovat tiedostossa `docs/nutrition/food
 
 ## Täsmärekisterin poimintaristiriita – tahini
 
-Koostumusrekisterissä on samalla Fineli-tuotetunnisteella kaksi eri sisältöpoimintaa: `fineli-11087-2026-10-24` (kuitu 12,3 g/100 g; sisältää annospainon 15 g/rkl) ja `fineli-11087-release-20` (kuitu 6,8 g/100 g; ei annospainoa). Hiilihydraatti, proteiini ja rasva ovat lähes samat. Tämä ero muuttaa 30 g:n kuitukomponentin 3,690 grammasta 2,040 grammaan. Siksi tahinin laskelmaa ei käytetä julkaistavana eikä hyväksyttynä ravintoarvona ennen kuin tuote punnitaan ja koostumuksen lähdeversio ratkaistaan. 
+Koostumusrekisterissä on samalla Fineli-tuotetunnisteella kaksi eri sisältöpoimintaa: `fineli-11087-2026-10-24` (kuitu 12,3 g/100 g; sisältää annospainon 15 g/rkl) ja `fineli-11087-release-20` (kuitu 6,8 g/100 g; ei annospainoa). Hiilihydraatti, proteiini ja rasva ovat lähes samat. Tämä ero muuttaa 30 g:n kuitukomponentin 3,690 grammasta 2,040 grammaan. Siksi tahinin laskelmaa ei käytetä julkaistavana eikä hyväksyttynä ravintoarvona ennen kuin tuote punnitaan ja koostumuksen lähdeversio ratkaistaan.
