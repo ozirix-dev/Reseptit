@@ -59,10 +59,11 @@ function Assert-LocalOrigin {
     }
 }
 
-function Assert-RuntimeReport($check, $step, [DateTimeOffset]$started) {
+function Read-RuntimeReport($check, $step, [DateTimeOffset]$started) {
     $file = Join-Path $directory $check.reportFile
     if (-not (Test-Path -LiteralPath $file -PathType Leaf)) { throw 'RUNTIME_REPORT_MISSING' }
     try {
+        if ((Get-Item -LiteralPath $directory -Force).Attributes -band [IO.FileAttributes]::ReparsePoint) { throw 'Invalid directory' }
         $item = Get-Item -LiteralPath $file -Force
         if (($item.Attributes -band [IO.FileAttributes]::ReparsePoint) -or $item.Length -gt 1MB) { throw 'Invalid file' }
         $bytes = [IO.File]::ReadAllBytes($file)
@@ -87,6 +88,11 @@ function Assert-RuntimeReport($check, $step, [DateTimeOffset]$started) {
         throw 'RUNTIME_REPORT_STALE'
     }
     $check.reportSha256 = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($bytes)).ToLowerInvariant()
+    return $child
+}
+
+function Assert-RuntimeReport($check, $step, [DateTimeOffset]$started) {
+    $child = Read-RuntimeReport $check $step $started
     foreach ($field in $step.passes) {
         if ($child[$field] -isnot [string] -or $child[$field] -cne 'PASS') {
             throw 'RUNTIME_REPORT_CHECK_FAILED'
@@ -102,6 +108,26 @@ function Assert-RuntimeReport($check, $step, [DateTimeOffset]$started) {
         }
     }
 }
+
+function Set-RuntimeFailureEvidence($check, $step, [DateTimeOffset]$started) {
+    # A digest identifies the child's report. Only the success path evaluates its PASS fields.
+    try { $null = Read-RuntimeReport $check $step $started }
+    catch { $check.reportSha256 = $null }
+
+    $recovery = [ordered]@{status='UNVERIFIED'; file=$null; sha256=$null}
+    $check.recovery = $recovery
+    try {
+        if ((Get-Item -LiteralPath $directory -Force).Attributes -band [IO.FileAttributes]::ReparsePoint) { return }
+        $ledger = Get-Item -LiteralPath (Join-Path $directory ($check.reportFile + '.recovery.jsonl')) -Force -ErrorAction Stop
+        if ($ledger.PSIsContainer -or ($ledger.Attributes -band [IO.FileAttributes]::ReparsePoint) -or $ledger.Length -gt 1MB) { return }
+        $digest = Get-FileHash -LiteralPath $ledger.FullName -Algorithm SHA256 -ErrorAction Stop
+        $recovery.sha256 = $digest.Hash.ToLowerInvariant()
+        $recovery.file = $ledger.Name
+    } catch {
+        # An absent or unreadable ledger must not replace the process failure.
+    }
+}
+
 function Invoke-RuntimeChild([string]$Source, [string]$Head) {
     $process = New-Object System.Diagnostics.Process
     try {
@@ -228,10 +254,38 @@ try {
         $check.sourceSha256 = (Get-FileHash -LiteralPath $source -Algorithm SHA256).Hash.ToLowerInvariant()
         if (-not (Get-Command node -CommandType Application -ErrorAction SilentlyContinue) -or
             ($step.dependency -and -not (Test-Path -LiteralPath (Join-Path $root $step.dependency))) -or
-            ($step.runtime -and -not (Get-Command npx.cmd -ErrorAction SilentlyContinue)) -or
             ($step.npm -and -not (Get-Command npm.cmd -ErrorAction SilentlyContinue))) {
             $check.status = 'BLOCKED'
             throw 'LOCAL_DEPENDENCY_MISSING'
+        }
+        if ($step.runtime) {
+            # Runtime children invoke this exact command from the repository root.
+            # Resolve it here so a missing CLI is a preflight BLOCKED result, not a test FAIL.
+            if (-not (Get-Command npx.cmd -ErrorAction SilentlyContinue)) {
+                $check.status = 'BLOCKED'
+                throw 'LOCAL_SUPABASE_CLI_UNAVAILABLE'
+            }
+            $cliExit = 1
+            $cliOutput = ''
+            Push-Location -LiteralPath $root
+            try {
+                # Keep the version probe output in memory only; never put raw command output in receipts.
+                $cliLines = @(& npx.cmd --no-install supabase --version 2>&1)
+                $cliExit = $LASTEXITCODE
+                $cliOutput = [string]::Join([Environment]::NewLine, @($cliLines | ForEach-Object { [string]$_ }))
+            } catch {
+                $cliExit = 1
+                $cliOutput = ''
+            } finally {
+                Pop-Location
+            }
+            # Accept a semantic version, optionally with the standard Supabase CLI label.
+            # Do not pin a specific release: the preflight verifies command identity, not a version policy.
+            $versionPattern = '(?im)^\s*(?:Supabase CLI version\s+)?v?\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?\s*\z'
+            if ($cliExit -ne 0 -or $cliOutput -notmatch $versionPattern) {
+                $check.status = 'BLOCKED'
+                throw 'LOCAL_SUPABASE_CLI_UNAVAILABLE'
+            }
         }
         if ($check.task -eq 'glycemic') {
             $env:PROJECT_IMAGE_ROOT = (Resolve-Path -LiteralPath $ImageRoot).ProviderPath
@@ -299,16 +353,8 @@ try {
                 catch {
                     $check.status = 'FAIL'
                     $receipt.overall = 'FAIL'
-                    if ($_.Exception.Message -ceq 'RUNTIME_PROCESS_TIMEOUT_CLEANUP_UNVERIFIED') {
-                        $recovery = [ordered]@{status='UNVERIFIED'; file=$null; sha256=$null}
-                        $check.recovery = $recovery
-                        $file = Get-Item -LiteralPath ($env:RECIPAVO_QA_CHILD_REPORT + '.recovery.jsonl') -Force -ErrorAction SilentlyContinue
-                        if ($file -and -not $file.PSIsContainer -and
-                            -not ($file.Attributes -band [IO.FileAttributes]::ReparsePoint) -and $file.Length -le 1MB) {
-                            $recovery.file = $file.Name
-                            try { $recovery.sha256 = (Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash.ToLowerInvariant() }
-                            catch { $recovery.file = $null }
-                        }
+                    if ($_.Exception.Message -cin @('RUNTIME_PROCESS_TIMEOUT_CLEANUP_UNVERIFIED','RUNTIME_PROCESS_OUTPUT_DRAIN_TIMEOUT')) {
+                        Set-RuntimeFailureEvidence $check $step $started
                     }
                     throw
                 }
@@ -341,6 +387,7 @@ try {
         if ($code -ne 0) {
             $check.status = 'FAIL'
             $receipt.overall = 'FAIL'
+            if ($step.runtime) { Set-RuntimeFailureEvidence $check $step $started }
             throw "TEST_EXIT_$code"
         }
         if ($step.brave) {

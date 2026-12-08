@@ -6,11 +6,16 @@ $global:qa_realNode = (Get-Command node.exe).Source
 $global:qa_testHead = $ExpectedHead
 $global:qa_fail = $false
 $global:qa_fixtureMode = 'valid'
+$global:qa_runtimeOutcome = 'success'
 $global:qa_wrongOrigin = $false
 $global:qa_hiddenPathFlag = $null
 $global:qa_indexProbeFails = $false
 $global:qa_mockApplyStatus = $null
 $global:qa_missing = $false
+$global:qa_missingSupabaseCli = $false
+$global:qa_noNpxCommand = $false
+$global:qa_supabaseCliOutput = 'Supabase CLI version 3.4.0'
+$global:qa_npxProbeCalls = 0
 $global:qa_changeDuring = 0
 $global:qa_lookupCount = 0
 $global:qa_guardCalls = [Collections.Generic.List[string]]::new()
@@ -110,7 +115,16 @@ function New-Object {
         StartInfo = [Diagnostics.ProcessStartInfo]::new()
         StandardOutput = @{BaseStream=[IO.Stream]::Null}
         StandardError = @{BaseStream=[IO.Stream]::Null}
-        ExitCode = 0
+        ExitCode = if ($global:qa_runtimeOutcome -eq 'nonzero') { 19 } else { 0 }
+    }
+    if ($global:qa_runtimeOutcome -eq 'drain-timeout') {
+        # The process exits, but one output pipe never reaches EOF.
+        $stream = [pscustomobject]@{}
+        $stream | Add-Member ScriptMethod CopyToAsync {
+            param($Destination)
+            return [Threading.Tasks.Task]::Delay(-1)
+        }
+        $process.StandardOutput.BaseStream = $stream
     }
     $process | Add-Member ScriptMethod Start {
         $childArgs = $this.StartInfo.ArgumentList
@@ -120,7 +134,7 @@ function New-Object {
     $process | Add-Member ScriptMethod WaitForExit {
         param($Timeout)
         if ($Timeout -notin @(300000,5000)) { throw 'Unexpected runtime deadline' }
-        return ($Timeout -eq 5000 -or $global:qa_fixtureMode -ne 'timeout')
+        return ($Timeout -eq 5000 -or $global:qa_runtimeOutcome -ne 'timeout')
     }
     $process | Add-Member ScriptMethod Kill {
         param($EntireTree)
@@ -141,12 +155,16 @@ function Invoke-SyntheticChild {
     if ($global:qa_previewCalls -ne 1) { throw 'Preview was not checked before runtime dispatch' }
     $global:qa_runtimeCalls++
     $global:LASTEXITCODE = 0
-    if ($global:qa_fixtureMode -eq 'timeout') {
-        $record = '{"kind":"auth-request","identity":"qa-fixture@example.test"}'
-        [IO.File]::WriteAllText(($env:RECIPAVO_QA_CHILD_REPORT + '.recovery.jsonl'), $record)
-        return
+    if ($global:qa_runtimeOutcome -ne 'success' -and $global:qa_fixtureMode -ne 'missing') {
+        $ledgerPath = $env:RECIPAVO_QA_CHILD_REPORT + '.recovery.jsonl'
+        if ($global:qa_fixtureMode -eq 'ledger-is-directory') {
+            $null = [IO.Directory]::CreateDirectory($ledgerPath)
+        } else {
+            $record = @{at=[DateTimeOffset]::UtcNow.ToString('o'); runId=$env:RECIPAVO_QA_RUN_ID; kind='auth-request'; identity='qa-fixture@example.test'}
+            [IO.File]::WriteAllText($ledgerPath, ($record | ConvertTo-Json -Compress))
+        }
     }
-    if ($global:qa_fixtureMode -eq 'missing') { return }
+    if ($global:qa_fixtureMode -in @('missing','ledger-only')) { return }
     $test = if ($global:qa_runtimeFile -eq 'recipavo-qa-pagination.ps1') { 'recipe-book-browser-pagination' } else { 'recipe-book-editorial-browser' }
     $now = [DateTimeOffset]::UtcNow
     $report = [ordered]@{
@@ -182,6 +200,20 @@ function Invoke-SyntheticChild {
     }
     [IO.File]::WriteAllText($env:RECIPAVO_QA_CHILD_REPORT, ($report | ConvertTo-Json -Compress))
 }
+function Get-Command {
+    if (($args -contains 'npx.cmd') -and $global:qa_noNpxCommand) { return $null }
+    Microsoft.PowerShell.Core\Get-Command @args
+}
+function npx.cmd {
+    if (($args -join ' ') -cne '--no-install supabase --version') { throw 'Unexpected Supabase CLI preflight arguments' }
+    $global:qa_npxProbeCalls++
+    if ($global:qa_missingSupabaseCli) {
+        $global:LASTEXITCODE = 1
+        return
+    }
+    Write-Output $global:qa_supabaseCliOutput
+    $global:LASTEXITCODE = 0
+}
 function Check-Case {
     param($Name, $Overall, $Publication, $Reason, $ExitCode, $ExpectedGuardCalls, $Extra)
     $global:qa_guardCalls.Clear()
@@ -209,14 +241,58 @@ function Check-Case {
             throw 'All must reject a missing image root before dispatching any check'
         }
     }
-    if ($Name -eq 'runtime-timeout') {
-        $recovery = $receipt.checks[0].recovery
-        if ($recovery.status -ne 'UNVERIFIED' -or $recovery.file -cne "pagination-$($receipt.runId).json.recovery.jsonl") {
-            throw 'Timeout receipt does not identify its private recovery ledger'
+    if ($Name -like 'runtime-*-missing-supabase-cli') {
+        $blocked = @($receipt.checks | Where-Object status -ne 'NOT_RUN')
+        if ($blocked.Count -ne 1 -or $blocked[0].task -cne $Extra.Task -or
+            $blocked[0].status -ne 'BLOCKED' -or $global:qa_npxProbeCalls -ne 1 -or
+            $global:qa_runtimeCalls -ne 0 -or $global:qa_previewCalls -ne 0 -or
+            $null -ne $blocked[0].command) {
+            throw 'Missing Supabase CLI must block every runtime task before dispatch'
         }
-        $file = Join-Path (Split-Path -Parent $line[2]) $recovery.file
-        if ($recovery.sha256 -cne (Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash.ToLowerInvariant()) {
-            throw 'Timeout recovery ledger digest mismatch'
+    }
+    if ($Name -like 'runtime-*-npx-command-not-found') {
+        $blocked = @($receipt.checks | Where-Object status -ne 'NOT_RUN')
+        if ($blocked.Count -ne 1 -or $blocked[0].task -cne $Extra.Task -or
+            $blocked[0].status -ne 'BLOCKED' -or $global:qa_npxProbeCalls -ne 0 -or
+            $global:qa_runtimeCalls -ne 0 -or $global:qa_previewCalls -ne 0 -or
+            $null -ne $blocked[0].command) {
+            throw 'Unresolvable npx.cmd must block without invoking the CLI probe or runtime'
+        }
+    }
+    if ($Name -like 'runtime-*-invalid-supabase-cli-output') {
+        $blocked = @($receipt.checks | Where-Object status -ne 'NOT_RUN')
+        if ($blocked.Count -ne 1 -or $blocked[0].task -cne $Extra.Task -or
+            $blocked[0].status -ne 'BLOCKED' -or $global:qa_npxProbeCalls -ne 1 -or
+            $global:qa_runtimeCalls -ne 0 -or $global:qa_previewCalls -ne 0 -or
+            $null -ne $blocked[0].command) {
+            throw 'Invalid Supabase CLI version output must block before runtime dispatch'
+        }
+    }
+    if ($global:qa_runtimeOutcome -ne 'success') {
+        $check = $receipt.checks[0]
+        $directory = Split-Path -Parent $line[2]
+        $reportName = "pagination-$($receipt.runId).json"
+        $expectedCode = if ($global:qa_runtimeOutcome -eq 'nonzero') { 19 } else { $null }
+        if ($check.status -cne 'FAIL' -or $check.exitCode -ne $expectedCode -or
+            $check.reportFile -cne $reportName -or $check.recovery.status -cne 'UNVERIFIED') {
+            throw "$Name did not preserve the failed process outcome and unverified cleanup"
+        }
+        $reportHash = $null
+        if ($global:qa_fixtureMode -in @('valid','cleanup-fail','ledger-is-directory')) {
+            $reportHash = (Get-FileHash -LiteralPath (Join-Path $directory $reportName) -Algorithm SHA256).Hash.ToLowerInvariant()
+        }
+        if ($check.reportSha256 -cne $reportHash) {
+            throw "$Name did not bind the expected child report"
+        }
+        $ledgerName = $null
+        $ledgerHash = $null
+        if ($global:qa_fixtureMode -notin @('missing','ledger-is-directory')) {
+            $ledgerName = $reportName + '.recovery.jsonl'
+            $ledgerHash = (Get-FileHash -LiteralPath (Join-Path $directory $ledgerName) -Algorithm SHA256).Hash.ToLowerInvariant()
+        }
+        if ($check.recovery.file -cne $ledgerName -or $check.recovery.sha256 -cne $ledgerHash -or
+            $raw.Contains('qa-fixture@example.test')) {
+            throw "$Name did not preserve the expected private ledger reference"
         }
     }
     "$Name PASS"
@@ -291,6 +367,32 @@ $global:qa_previewCalls = 0
 Check-Case whatif-no-runtime CHECKED NOT_REQUESTED $null 0 '' @{Task='browser';WhatIf=$true}
 Check-Case whatif-no-content-preparation CHECKED NOT_REQUESTED $null 0 '' @{Task='glycemic';WhatIf=$true}
 Check-Case all-missing-image-root BLOCKED NOT_REQUESTED VERIFIED_IMAGE_ROOT_REQUIRED 1 '' @{Task='all'}
+$global:qa_missingSupabaseCli = $true
+foreach ($task in 'pages','integration','browser') {
+    $global:qa_npxProbeCalls = 0
+    $global:qa_runtimeCalls = 0
+    $global:qa_previewCalls = 0
+    Check-Case "runtime-$task-missing-supabase-cli" BLOCKED NOT_REQUESTED LOCAL_SUPABASE_CLI_UNAVAILABLE 1 '' @{Task=$task}
+}
+$global:qa_missingSupabaseCli = $false
+$global:qa_noNpxCommand = $true
+foreach ($task in 'pages','integration','browser') {
+    $global:qa_npxProbeCalls = 0
+    $global:qa_runtimeCalls = 0
+    $global:qa_previewCalls = 0
+    Check-Case "runtime-$task-npx-command-not-found" BLOCKED NOT_REQUESTED LOCAL_SUPABASE_CLI_UNAVAILABLE 1 '' @{Task=$task}
+}
+$global:qa_noNpxCommand = $false
+foreach ($badOutput in @('', 'not a Supabase CLI version')) {
+    $global:qa_supabaseCliOutput = $badOutput
+    foreach ($task in 'pages','integration','browser') {
+        $global:qa_npxProbeCalls = 0
+        $global:qa_runtimeCalls = 0
+        $global:qa_previewCalls = 0
+        Check-Case "runtime-$task-invalid-supabase-cli-output" BLOCKED NOT_REQUESTED LOCAL_SUPABASE_CLI_UNAVAILABLE 1 '' @{Task=$task}
+    }
+}
+$global:qa_supabaseCliOutput = 'Supabase CLI version 3.4.0'
 if ($global:qa_runtimeCalls -ne 0 -or $global:qa_previewCalls -ne 0) { throw 'WhatIf dispatched runtime work' }
 foreach ($fixture in @(
     @{mode='missing'; reason='RUNTIME_REPORT_MISSING'},
@@ -306,13 +408,26 @@ foreach ($fixture in @(
     @{mode='array-cleanup'; reason='RUNTIME_REPORT_CHECK_FAILED'},
     @{mode='wrong-app-build'; reason='RUNTIME_REPORT_CHECK_FAILED'},
     @{mode='cleanup-fail'; reason='RUNTIME_REPORT_CHECK_FAILED'},
-    @{mode='auth-cleanup-fail'; reason='RUNTIME_REPORT_CHECK_FAILED'},
-    @{mode='timeout'; reason='RUNTIME_PROCESS_TIMEOUT_CLEANUP_UNVERIFIED'}
+    @{mode='auth-cleanup-fail'; reason='RUNTIME_REPORT_CHECK_FAILED'}
 )) {
     $global:qa_fixtureMode = $fixture.mode
     $global:qa_previewCalls = 0
     $global:qa_runtimeCalls = 0
     Check-Case "runtime-$($fixture.mode)" FAIL BLOCKED $fixture.reason 1 'check' @{Task='browser';Publish=$true;PrNumber=41;Confirm=$false}
+}
+
+foreach ($outcome in @(
+    @{process='nonzero'; reason='TEST_EXIT_19'; modes=@('valid','cleanup-fail','missing','wrong-id','wrong-head','wrong-test','invalid','old','ledger-is-directory')},
+    @{process='timeout'; reason='RUNTIME_PROCESS_TIMEOUT_CLEANUP_UNVERIFIED'; modes=@('cleanup-fail','ledger-only')},
+    @{process='drain-timeout'; reason='RUNTIME_PROCESS_OUTPUT_DRAIN_TIMEOUT'; modes=@('cleanup-fail')}
+)) {
+    $global:qa_runtimeOutcome = $outcome.process
+    foreach ($mode in $outcome.modes) {
+        $global:qa_fixtureMode = $mode
+        $global:qa_previewCalls = 0
+        $global:qa_runtimeCalls = 0
+        Check-Case "runtime-$($outcome.process)-$mode" FAIL BLOCKED $outcome.reason 1 'check' @{Task='browser';Publish=$true;PrNumber=41;Confirm=$false}
+    }
 }
 
 if (-not $global:qa_timeoutTerminated) { throw "Runtime timeout did not terminate its owned process tree" }

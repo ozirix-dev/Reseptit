@@ -3,6 +3,23 @@
 Haararaportti ja paikallinen työpuutarkistin auttavat seuraamaan Git-repon
 ylläpitotarpeita kehityksen rinnalla.
 
+## Paikallinen juuri: ACTIVE vs LEGACY
+
+| Rooli | Polku | Käyttö |
+| --- | --- | --- |
+| ACTIVE | `D:\Projects\Products\Reseptit-Active` | Ainoa kirjoitusankkuri; uudet task-worktreet luodaan tästä |
+| LEGACY | `D:\Projects\Products\Reseptit` | Vain luku; ~historialliset worktreet. Ei uutta työtä, ei reset/sync |
+
+KMC-komennot (Windowsin Staging/KMC):
+
+- `Ensure-ReseptitActive.ps1` — luku/luonti (ei fetch)
+- `Sync-ReseptitActive.ps1` — eksplisiittinen ff-only Activeen
+- `Invoke-ReseptitKmcPreflight.ps1` — ROLE=ACTIVE|TASK_WORKTREE|REJECT_LEGACY
+- `New-ReseptitTaskWorktree.ps1` / `Remove-ReseptitTaskWorktree.ps1` — Active-rootilta
+
+Legacy-worktree-inventaario on erillinen myöhempi portti; hygiene-raportti
+Active-rootilla ei poista Legacy-työpuuta.
+
 ## GitHubin viikoittainen haararaportti
 
 `.github/workflows/repository-hygiene.yml` laskee etähaarat ja avoimet PR:t
@@ -17,7 +34,8 @@ GitHub Actions **ei näe paikallista Windows-konetta**. Työkalu
 mutta ei poista niitä, haaroja, tiedostoja, cachea eikä Gitin ohittamaa
 sisältöä. Ajo ei myöskään tee `git fetch`- tai `git prune` -muutoksia.
 
-Suorita Reseptit-repon juuresta:
+Suorita **ACTIVE**-repon juuresta (`D:\Projects\Products\Reseptit-Active`
+tai siitä luodusta task-worktreestä):
 
 ```powershell
 node tools/worktree-hygiene.mjs

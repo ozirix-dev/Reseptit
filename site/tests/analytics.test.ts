@@ -175,6 +175,78 @@ test("Plausible sends only permitted production events after current consent", a
   await flushDispatch();
   assert.equal(sends.length, beforeWithdrawal + 1);
 
+  await t.test("dispatch observes denial changes without a notification or a successful lock revocation", async () => {
+    const isolated = await loadDocument("dispatch-denial");
+    const older = "denied:" + (Date.now() + 60_000);
+    cookie = "";
+    stored.set(currentKey, older);
+    let expected = sends.length;
+    async function checkSend(permitted: boolean) {
+      isolated.track("Recipe Search");
+      await flushDispatch();
+      if (permitted) expected++;
+      assert.equal(sends.length, expected);
+    }
+    assert.equal(await isolated.setAnalyticsChoice("granted"), true);
+    await checkSend(true);
+    stored.set(currentKey, "denied:1"); // Expiry alone cannot withdraw a newer explicit choice.
+    await checkSend(true);
+    stored.set(currentKey, "denied:" + (Date.now() + 120_000));
+    await checkSend(false);
+    assert.equal(isolated.getAnalyticsChoice(), "denied");
+    assert.equal(await isolated.setAnalyticsChoice("granted"), true);
+    cookie = "__Host-recipavo-analytics-withdrawn=1";
+    await checkSend(false);
+    assert.equal(await isolated.setAnalyticsChoice("granted"), true);
+    storageFails = true;
+    await checkSend(false);
+    storageFails = false;
+    assert.equal(await isolated.setAnalyticsChoice("granted"), true);
+    await checkSend(true);
+    window.dispatchEvent(new Event("pagehide"));
+  });
+
+  await t.test("withdrawal messages invalidate pending grants and cannot invalidate a later explicit grant", async () => {
+    const original = Object.getOwnPropertyDescriptor(globalThis, "BroadcastChannel");
+    const channels: TestChannel[] = [];
+    const messages: string[] = [];
+    class TestChannel {
+      onmessage: ((event: { data: string }) => void) | null = null;
+      closed = false;
+      constructor() { channels.push(this); }
+      close() { this.closed = true; }
+      postMessage(value: string) {
+        messages.push(value);
+        throw new DOMException("Synthetic channel unavailability", "InvalidStateError");
+      }
+    }
+    Object.defineProperty(globalThis, "BroadcastChannel", { configurable: true, value: TestChannel });
+    try {
+      const isolated = await loadDocument("withdrawal-message");
+      const pending = isolated.setAnalyticsChoice("granted");
+      channels[0].onmessage!({ data: "withdraw" });
+      assert.equal(await pending, false);
+      assert.equal(channels[0].closed, true);
+      assert.equal(await isolated.setAnalyticsChoice("granted"), true);
+      const previous = channels[1];
+      assert.equal(await isolated.setAnalyticsChoice("denied"), true, "the lock still succeeds when posting throws");
+      assert.deepEqual(messages, ["withdraw"]);
+      assert.equal(previous.closed, true);
+      assert.equal(await isolated.setAnalyticsChoice("granted"), true);
+      previous.onmessage!({ data: "withdraw" });
+      const before = sends.length;
+      isolated.track("Recipe Search");
+      await flushDispatch();
+      assert.equal(sends.length, before + 1);
+      window.dispatchEvent(new Event("pagehide"));
+      assert.ok(channels.every(channel => channel.closed));
+    } finally {
+      if (original) Object.defineProperty(globalThis, "BroadcastChannel", original);
+      else Reflect.deleteProperty(globalThis, "BroadcastChannel");
+    }
+  });
+
+  const beforeWithoutLocks = sends.length;
   // Without an origin-wide lock manager, even an explicit click must fail
   // closed. A legacy affirmative record is still readable in this document.
   stored.set(currentKey, stale);
@@ -184,7 +256,7 @@ test("Plausible sends only permitted production events after current consent", a
   persisted.track("Recipe Search");
   assert.equal(persisted.trackPageview(null), null);
   await flushDispatch();
-  assert.equal(sends.length, beforeWithdrawal + 1);
+  assert.equal(sends.length, beforeWithoutLocks);
 });
 
 test("Analytics choice feedback distinguishes failures and ignores obsolete decisions", async (t) => {

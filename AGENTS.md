@@ -1,11 +1,15 @@
 # Repository routing
 
 - Recipe creation, drafts and recipe nutrition calculations belong to
-  `ozirix-dev/Reseptit` (local checkout: `D:\Projects\Products\Reseptit`).
+  `ozirix-dev/Reseptit` (local **ACTIVE** checkout: `D:\Projects\Products\Reseptit-Active`).
+- `D:\Projects\Products\Reseptit` is the **LEGACY** checkout: read-only anchor for
+  historical worktrees. Do not reset, sync, or start new Codex/KMC work there.
 - Before editing, committing or opening a recipe PR, verify `git remote get-url origin`.
   Do not infer repository identity from the Codex project label or current directory.
+  Prefer KMC preflight (`Invoke-ReseptitKmcPreflight.ps1`) so ROLE is `ACTIVE` or
+  `TASK_WORKTREE`, never `REJECT_LEGACY`.
 - `ozirix-dev/Ravinto` is a separate repository. A Codex project named Reseptit
-  may incorrectly point there; use the verified Reseptit checkout or its worktree.
+  may incorrectly point there; use the verified Active checkout or its worktree.
 - Keep unfinished recipes as `status: draft` and follow the README and recipe schema.
 
 ## Mandatory task initialization — GitHub-first and KMC
