@@ -97,7 +97,7 @@ Tofun 450 g on reseptissä nimenomaisesti valutettu paino. AFCD:n tällä hetkel
 | #1146 | Cantuccini | Kolmen punnitun aineksen komponenttisumma laskettu; koko resepti HOLD |
 | #1146 | Gougères | HOLD: Gruyère-tuote, munamassa ja kappalesaanto |
 | #1146 | Uuniturska | HOLD: turskan ja täsmätuotteiden tiedot sekä annosperuste |
-| #1146 | Sardiinileipä | HOLD: leivän paino, sardiinien valutettu massa ja Sipaisu-tuote |
+| #1146 | Sardiinileipä | 50 g Maitokolmio Sipaisu -komponentti laskettu tuotekohtaisella valmistajalähteellä; leivän paino, sardiinien valutettu massa ja tuntemattomat lisukemäärät HOLD |
 
 
 ## 6. Ylärajatut lisäainesosakomponentit – simit ja graavisiika
@@ -171,11 +171,22 @@ Reseptiblobi: `e7c4905eb3f6e3b17b867d687096b518d130bd43`. Reseptissä on 2,4 dl 
 
 Fineli-tietue antaa 100 g/dl:n massamuunnoksen. Tämä on lisätyn kerman laskennallinen komponentti, ei väite siitä että koko kastike tai kerma tulee syödyksi. Tuotteen pakkaus/rasvapitoisuus pitää tarkistaa käytetystä kermasta ennen lopullista reseptilaskentaa; 38 % vastaa yleistä kuohukermaa mutta reseptissä ei ole tuotemerkkiä.
 
-## 8. Täsmärekisterin poimintaristiriita – tahini
+
+## 8. #1146 – Sardiinileipä: Maitokolmion Sipaisu-rasvaseos
+
+Reseptiblobi: `c3848c197e996210a65f4d3ec552fdde7530d07d`. Resepti nimeää tuotteen täsmällisesti: 50 g Maitokolmion Sipaisu-rasvaseosta. Valmistajan tuotetiedon mukaan Sipaisu sisältää 80,0 g rasvaa, hiilihydraatteja alle 1,0 g, proteiinia alle 1,0 g ja suolaa 0,9 g / 100 g; energia 720 kcal / 100 g. Valmistajan sivu: https://www.maitokolmio.fi/tuotteet/sipaisu/ (tuotteen EAN 6417777032334).
+
+| Ainesosa | Massa | Tuotetiedon arvo / 100 g | 50 g:n komponentti |
+| --- | ---: | --- | --- |
+| Maitokolmio Sipaisu, EAN 6417777032334 | 50 g | rasva 80,0 g; HH <1,0 g; proteiini <1,0 g; suola 0,9 g; energia 720 kcal | rasva 40,0 g; HH <0,50 g; proteiini <0,50 g; suola 0,45 g; energia 360 kcal |
+
+Valmistaja ei ilmoita kuidun määrää; sitä ei kirjata nollaksi. K-Ruoka pyöristää tuotteen hiilihydraatti- ja proteiinitiedon 1 grammaan/100 g, mutta tässä komponentissa käytetään valmistajan tarkempaa `<1,0 g`-ilmaisua eikä pyöristettyä arvoa. Laskelma koskee ainoastaan reseptiin lisättyä levitettä; leivän, sardiinien ja yrttien tiedot, purkkien valutettu massa sekä tuntemattomat ripaus-/kaprismäärät ovat edelleen HOLDissa.
+
+## 9. Täsmärekisterin poimintaristiriita – tahini
 
 Koostumusrekisterissä on samalla Fineli-tuotetunnisteella kaksi eri sisältöpoimintaa: `fineli-11087-2026-10-24` (kuitu 12,3 g/100 g; sisältää annospainon 15 g/rkl) ja `fineli-11087-release-20` (kuitu 6,8 g/100 g; ei annospainoa). Hiilihydraatti, proteiini ja rasva ovat lähes samat. Tämä ero muuttaa 30 g:n kuitukomponentin 3,690 grammasta 2,040 grammaan. Siksi tahinin laskelmaa ei käytetä julkaistavana eikä hyväksyttynä ravintoarvona ennen kuin tuote punnitaan ja koostumuksen lähdeversio ratkaistaan.
 
-## 9. Lähteet ja laskentatietueet
+## 10. Lähteet ja laskentatietueet
 
 Koostumusrekisterin alkuperäiset tietueet ovat tiedostossa `docs/nutrition/food-records.json` (THL/Fineli, CC BY 4.0 soveltuvissa tietueissa). Tässä käytetyt tunnisteet:
 - Täsmärekisteriblobissa käytetyt tietueet: `fineli-100-release-20` (täysjyväruisjauho), `fineli-110-release-20` (puolikarkea vehnäjauho), `fineli-689-2026-10-24` (täysmaito), `fineli-500-release-20` (voi), `fineli-1-release-20` (sokeri), `fineli-379-release-20` (manteli), `fineli-11087-2026-10-24` (vanha tahinipoiminta skenaariossa; ristiriita `fineli-11087-release-20`-poiminnan kanssa), `fineli-34234-2026-10-25` (punasipuli), `fineli-369-release-20` (tuore tilli), `fineli-11557-2026-10-25` (laimentamaton sitruunamehu), `fineli-631-2026-10-24` (38 % kuohukerma), `fineli-385-release-20` (kuorellinen seesaminsiemen), `fineli-1-2026-10-25` (sokerin tl-massamuunnos), `fineli-34255-search-snapshot-2026-10-22` (kasvatettu lohifilee) ja `fineli-835-release-20` (katkarapu).
