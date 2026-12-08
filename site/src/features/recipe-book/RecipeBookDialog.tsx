@@ -145,10 +145,18 @@ export default function RecipeBookDialog({ config, onClose }: { config: BookConf
   // refresh control still owns focus intent. Clear that intent on deliberate
   // Tab or pointerdown outside the refresh control so rAF reclaim cannot steal
   // a later user focus move. Do not clear on bare focusin: fieldset ejection
-  // also fires focusin and must still be reclaimed.
+  // also fires focusin and must still be reclaimed. When the hold survives
+  // until pending ends, restore once — enabling the fieldset can otherwise
+  // park focus back in the dirty editor (refresh-success-dirty).
   useLayoutEffect(() => {
     if (!pending) {
-      keepRefreshFocus.current = false;
+      if (keepRefreshFocus.current) {
+        keepRefreshFocus.current = false;
+        const origin = refreshButton.current;
+        if (origin?.isConnected && origin.getClientRects().length && document.activeElement !== origin) {
+          origin.focus({ preventScroll: true });
+        }
+      }
       return;
     }
     if (!keepRefreshFocus.current) return;
