@@ -92,17 +92,18 @@ Rapea lehtitaikinakranssi ja sitruunalla maustettu kermainen katkaraputäyte sop
 
 1. Kauli sulatettu lehtitaikina kevyesti ja leikkaa siitä halkaisijaltaan noin 26 cm:n rengas.
 2. Voitele taikinan pinta vatkatulla kananmunalla ja lisää seesaminsiemenet. Siirrä rengas leivinpaperille pellille. Paista 200 °C:ssa ylä- ja alalämmöllä noin 25 minuuttia, kunnes pohja on kullanruskea. Jäähdytä kokonaan.
-3. Sulata kypsät katkaravut pakkauksen ohjeen mukaisesti. Lähde neuvoo sulattamaan ne juoksevassa kylmässä vedessä noin kaksi minuuttia; varmista sulaminen ennen käyttöä. Kuivaa ravut talouspaperilla.
+3. Sulata kypsät, sellaisenaan syötävät katkaravut pakkauksen ohjeen mukaisesti, mieluiten jääkaapissa ohjeen salliessa. Valuta sulaneet ravut ja kuivaa ne talouspaperilla. Pidä myös koristeluun varatut ravut kylmässä.
 4. Yhdistä täytteeseen varatut katkaravut, tuorejuusto, ranskankerma, majoneesi, hienonnettu tilli ja punasipuli. Mausta sitruunamehulla, suolalla ja pippurilla.
 5. Leikkaa jäähtynyt kranssi vaakasuunnassa kahteen osaan. Levitä täytettä alaosaan ja nosta yläosa paikalleen. Varaa pieni määrä täytettä koristeiden kiinnittämiseen pinnalle.
-6. Koristele mätiä, katkarapuja, sitruunaviipaleita ja tilliä käyttäen. Säilytä jääkaapissa tarjoiluun asti.
+6. Jos ruokailijoihin kuuluu raskaana olevia, iäkkäitä tai vastustuskyvyltään heikentyneitä, kokoa heille erillinen annos ilman pastöroimatonta tai pastöroinniltaan tuntematonta mätiä ennen muun kranssin koristelua. Koristele loput kranssista mädillä, kypsillä katkaravuilla, sitruunalla ja tillillä. Pidä annokset jääkaapissa tarjoiluun asti.
 
 ## Muistiinpanot
 
 - Paistoaika noin 25 minuuttia. Tarkkaa kokonaisaikaa ei ole ilmoitettu; jäähdytykseen on varattava aikaa.
-- Ruokaturvallisuustäsmennys luonnokseen: täyte ei käy uunissa. Käytä kypsiä, sellaisenaan syötäviä katkarapuja ja valmista täyte kylmänä. Varmista pakkauksen sulatusohje ja mädin käsittely; kaksi minuuttia ei takaa kaikkien rapujen sulamista.
+- Täyte ei käy uunissa. Käytä kypsiä, sellaisenaan syötäviä katkarapuja, pidä täyte kylmänä ja kokoa se täysin jäähtyneelle pohjalle.
+- Ruokaviraston mukaan riskiryhmille pastöroimaton mäti ja kypsentämättömät äyriäiset sopivat vain vähintään 70 °C:een kauttaaltaan kuumennettuina. Tässä kylmässä ohjeessa käytä erilliseen annokseen vain kypsiä, sellaisenaan syötäviä rapuja ja jätä epävarma mäti kokonaan pois.
 - Sisältää äyriäisiä, maitoa, kananmunaa, seesamia ja mädin vuoksi kalaa. Tavallinen lehtitaikina sisältää vehnää (gluteenia). Tarkista myös majoneesin ja muiden tuotteiden allergeenimerkinnät.
-- Kranssi on lähteen mukaan parhaimmillaan kokoamispäivänä. Pidä kylmässä tarjoiluun asti. Leipäveitsi helpottaa annospalojen leikkaamista.
+- Kranssi on lähteen mukaan parhaimmillaan kokoamispäivänä. Noudata mädin ja muiden helposti pilaantuvien tuotteiden tiukimpia säilytysohjeita. Säilytä mäti mieluiten 0–3 °C:ssa ja käytä pakastettu, sulatettu mäti vuorokauden kuluessa. Tämä ei takaa kootun kranssin säilyvyyttä vuorokaudeksi. Älä säilytä pitkään lämpimänä ollutta täytettä seuraavaan tarjoiluun. Leipäveitsi helpottaa annospalojen leikkaamista.
 - Ravintoarvot ja glykeeminen kuorma (GK) ovat määrittämättä. Ei keto-, VHH- tai gluteenitonta luokitusta.
 
 ## Lähteet
@@ -110,9 +111,13 @@ Rapea lehtitaikinakranssi ja sitruunalla maustettu kermainen katkaraputäyte sop
 - Lähde: [kerroksii – Skagenkranssi, Facebook-reel](https://www.facebook.com/reel/1896327491821965).
 - Käyttäjän 7.12.2026 toimittamissa kuvakaappauksissa näkyvät ainesosaluettelo ja kuusivaiheinen valmistusohje. Tämä on toimituksellinen mukaelma, ei lähteen sanasanainen kopio.
 - Koko videota tai ääntä ei ole tarkistettu. Recipavo ei ole itse valmistanut tai maistanut annosta.
+- Ruokaturvallisuuden lähteet: [Ruokaviraston turvallisen käytön ohjeet, maaliskuu 2025, s. 2](https://www.ruokavirasto.fi/globalassets/elintarvikkeet/ohjeita-kuluttajille/turvallisen-kayton-ohjeet/turvallisenkaytonohjeet_2025.pdf#page=2) ja [kylmäsäilytysohje](https://www.ruokavirasto.fi/elintarvikkeet/ohjeita-kuluttajille/kasittely-ja-sailyttaminen/jouluvinkkeja/sailyta-jouluruoat-riittavan-kylmassa/). Turvallisuustäsmennykset ovat Recipavon toimituksellisia lisäyksiä.
 - HOLD ennen julkaisua: annosmäärä ja määrävälit, kypsien katkarapujen tuotetieto, sulatus ja kylmäsäilytys, allergeenit, ravinto/GK, hyväksytty kuva sekä riippumaton FI-lähdekatselmointi. Käännökset puuttuvat.
 
 ## Toimituksellinen alkuperä
 
 - Lähteen saanto on yksi halkaisijaltaan noin 26 cm:n kranssi. Annosmäärää ei ilmoiteta. Luonnoksen 8 annosta on alustava annoslaskurin lähtöarvo, ei varmennettu lähdetieto.
 - Täytteen katkarapujen lähdemäärä on 150–200 g ja koristelun noin 70–100 g. Rakenteisessa aineslistassa käytetään niiden keskipisteitä 175 ja 85 g. Valittu määrä ja todellinen saanto tarkistetaan ravintolaskennan yhteydessä.
+
+- Lähteen noin kahden minuutin kylmävesisulatus säilytetään lähdetietona; se ei takaa sulamista eikä korvaa pakkausohjetta. Valmistuksessa noudatetaan tuotekohtaista sulatusohjetta.
+- Taikinaehdokas: [Myllyn Paras Iso Lehtitaikina 600 g](https://www.myllynparas.fi/tuotteet/iso-lehtitaikina-600-g), EAN 6416577028851. Valmistajan paisto-ohje on 225 °C, isoilla levypiirakoilla 25–35 min. Se ei vahvista tämän renkaan 200 °C / 25 min -ohjetta. Tuotetta ei ole tunnistettu alkuperäisestä videosta eikä valittu lopulliseksi. Punnitse käytetty raakataikina leikkaushukan jälkeen sekä sulatetut ja valutetut ravut. Tarkista taikinan kypsyys, tuotteiden allergeenit (mukaan lukien mahdolliset jäämät) ja mädin pastörointi pakkauksista ennen julkaisua. [Recipavo 11/10:n tuotetieto- ja turvallisuusarvio](https://github.com/ozirix-dev/Reseptit/pull/1132#issuecomment-7499558753).
