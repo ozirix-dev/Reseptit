@@ -5,9 +5,28 @@ Yhteinen toimitusprosessi, riskiluokat ja voimaantuloehto ovat
 [ominaisuuksien toimitusmallissa](architecture/recipavo-feature-delivery-model-v2.md).
 Tämä ohje täsmentää kirjoitusomistajuutta, GitHub-merkintöjä ja viestintää.
 
+## Väliaikainen omistajapäätös 8.12.2026
+
+[Chat 0–1 -jatkuvuusmalli](operations/recipavo-chat0-chat1-continuity-20261208.md) on
+käytössä, kunnes joko Codex tai Grok palaa aktiiviseen käyttöön. Chat 0 ja Chat 1
+voivat molemmat hoitaa C0–C5-osaamisalueiden tehtäviä; Chat 2–5 ovat reservissä.
+Chat 1 säilyttää integraatio- ja julkaisuvastuun. Riippumaton katselmoija ei
+ole osallistunut saman muutoksen toteutukseen. Yksi kirjoittaja per haara.
+
+Chat 0:n omassa PR:ssä väliaikaisesti sallitut merkinnät ovat täsmälleen
+`[Chat 0]`, `Työn omistaja: Chat 0` ja `chat0/<tehtava>`. Kaikkien kolmen
+on täsmättävä. Chat 1:n omistamassa PR:ssä Chat 0 voidaan ilmoittaa erikseen
+todellisena kirjoittajana. Aiemmat haarat eivät siirry automaattisesti.
+
+Metadata-tarkistimen `TEMPORARY_CHAT_ZERO_ENABLED` on tämän nimenomaisen
+päätöksen tekninen kytkin; se ei itsessään anna oikeuksia. Palattaessa vanhaan
+malliin sovitaan avoimien Chat 0 -töiden omistajuus ja poistetaan tilapäinen
+poikkeus katselmoidulla muutoksella. Historiallista positiivisten Chat-numeroiden
+yhteensopivuutta tai muiden porttien ehtoja ei muuteta.
+
 ## 1. Viisi aktiivista Chat-roolia ja todellinen suorittaja
 
-Aktiivisia projektikeskusteluja on enintään viisi: käyttäjän nimeämät Chat 1–5.
+Väliaikaisen päätöksen ulkopuolella aktiivisia projektikeskusteluja on enintään viisi: käyttäjän nimeämät Chat 1–5.
 Käytä nykyisiä aktiivisia keskusteluja. Älä hae, lue tai aktivoi 102 arkistoitua
 keskustelua. Keskustelun vaihtuminen ei siirrä PR:n tai haaran omistajuutta.
 Chat ei keksi numeroaan. Käytä jo annettua roolia; jos omistajaa ei voi
@@ -75,6 +94,8 @@ omistajailmoituksen ja Chat-merkintöjen johdonmukaisuutta.
 - PR:stä #792 alkaen Chat-otsikon, omistajarivin ja mahdollisen `chatN/`-haaran
   numeroiden pitää täsmätä. Usea omistajarivi tai ristiriitaiset Chat-numerot
   epäonnistuvat. Aiemmat PR:t #1–#791 säilyvät teknisesti ennallaan.
+- Väliaikaisessa mallissa tarkistin sallii myös Chat 0:n vain kolmen yhtäpitävän
+  otsikko-, omistaja- ja haaramerkinnän perusteella.
 - Tarkistin sallii yhä kaikki positiiviset Chat-numerot historiallista
   yhteensopivuutta varten. Se ei myönnä lupaa perustaa uusia aktiivisia
   Chat 6–n -keskusteluja tämän käyttäjäpäätöksen vastaisesti.

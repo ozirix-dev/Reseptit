@@ -1,60 +1,79 @@
-# Recipavo: Chat 0–1 -toimintamalli Grokin tauon ajaksi
+# Recipavo: väliaikainen Chat 0–1 -jatkuvuusmalli
 
-Päivitetty: 8.12.2026
-Tila: väliaikainen toimintatapa käyttäjän päätöksellä
-Soveltamisala: Reseptit / Recipavo -projektin aktiivinen työ
+Päivitetty: 8.12.2026  
+Tila: omistajan päätös, GitHub-ohjeen ja metadata-CI:n toteutus tässä PR:ssä  
+Soveltamisala: Reseptit / Recipavo
 
-## Päätös ja tavoite
+## Päätös
 
-Käyttäjän päätöksellä Recipavon työ jatkuu väliaikaisesti Chat 0:n ja Chat 1:n työparina Grokin ollessa tauolla. Tavoite on jatkaa kohti Deploy 17:ää ilman rinnakkaista tai päällekkäistä toteutusta.
+Käyttäjän 8.12.2026 päätös: Chat 0 ja Chat 1 ovat väliaikaisesti kaksi aktiivista
+toimijaa. Molemmilla on C0–C5-osaamisalueiden valtuudet. Tavoitteena on poistaa
+käyttäjän tarve välittää raportteja ja tehtäviä keskustelujen välillä. Tämä
+korvaa aiemman pelkkää Chat 0 -koordinaatiota koskevan tilapäisen rajauksen.
 
-Tämä merkintä selventää työnjakoa. Se ei perusta kuudetta aktiivista projektikeskustelua, muuta Chat 1:n integraatio- ja julkaisuvastuuta, siirrä olemassa olevien PR:ien tai haarojen omistajuutta eikä muuta katselmointi-, CI-, tietoturva- tai julkaisuehtoja.
+Järjestely on voimassa toistaiseksi, kunnes **joko Codex tai Grok saadaan takaisin
+aktiiviseen käyttöön**. Silloin palataan aikaisempaan malliin hallitusti;
+kirjataan palautuspäätös, keskeneräisten töiden omistajuudet ja täsmärevisiot
+ennen tilapäisen metadata-poikkeuksen poistamista.
 
-## Aktiivinen työnjako
+| Toimija | Valtuudet ja vastuu |
+| --- | --- |
+| Chat 0 | C0–C5; toteutus, suunnittelu, tutkimus, testaus, koordinointi ja katselmointi silloin kun riippumaton |
+| Chat 1 | C0–C5; samat tehtävävaltuudet sekä integraatio- ja julkaisuvastuu |
+| Chat 2–5 | Reservi; aktivoidaan todelliseen erikoisosaamis-, kapasiteetti- tai riippumattoman katselmoinnin tarpeeseen |
+| Codex ja Grok | Tauolla; nykyiset työt säilyvät eikä uusia tehtäviä anneta tauon aikana |
 
-| Toimija | Tehtävä nyt | Rajat |
-| --- | --- | --- |
-| **Chat 0 – koordinaatio ja tekninen valmistelu** | Ylläpitää yhteistä tilannekuvaa, tarkistaa Masterin ja GitHubin ohjeet, selvittää paikallisten kloonien ja worktreejen tilan, valmistelee rajattuja työpaketteja ja kirjaa päätökset näkyviin. | Ei ole ylimääräinen hyväksyntäporras. Ei ota Chat 1:n integraatiopäätöksiä eikä muiden kirjoittajien haaroja haltuun. Ei tee Ready-, merge- tai Deploy-päätöksiä Chat 1:n puolesta. |
-| **Chat 1 – pääkokki, integraatio ja julkaisu** | Omistaa projektin integraatiojärjestyksen, valitsee seuraavan integroitavan PR:n, koordinoi riippuvuudet, ratkaisee julkaisujonon ja tekee toimivaltansa mukaiset Ready-/merge-/julkaisupäätökset. | Säilyttää nykyisen integraatio- ja julkaisuvastuunsa. Yksi pääintegraatio kerrallaan. Käyttää voimassa olevaa näyttöä ja tarkistaa vain olennaiset deltat. |
-| **Chat 2 – riippumaton laatu, turvallisuus ja yksityisyys** | Jatkaa pyydettyjä riippumattomia katselmointeja, erityisesti #1150:n ja #1151:n sovittua rajausta. | Ei kirjoita toteuttajan haaraan. Katselmoi täsmällisen HEADin ja kirjaa PASSin tai löydökset samaan PR:ään. |
-| **Chat 3 – sisältö, ravinto ja GK** | Jatkaa ravinto-/GK-työtä ja #1150:n syötetaulukon soveltamista shortlist-erien sisältöön. | Puuttuva tai epävarma lähde/tuote/laskentaperuste pitää kyseisen kohdan HOLDissa. Ei muuta toisen Chatin PR:ää ilman erikseen sovittua kirjoittajuutta. |
-| **Chat 4 – sovellustekniikka, CI ja testiympäristö** | Jatkaa omia teknisiä tehtäviään, snapshot-CI:n selvitystä ja selaintestien kattavuussuunnitelmaa (#1155/#1156) nykyisillä omilla haaroillaan. | Ei rebasea, yhdistä tai muuta toisen omistajan haaraa ilman koordinointia ja nimenomaista omistajuuden siirtoa. |
-| **Chat 5 – UX ja saavutettavuus** | Jatkaa #1145:n ja muiden sovittujen UX-/saavutettavuustehtävien tukemista. | Säilyttää oman haaransa ja katselmointinäytön. Playwright-ajo ei korvaa riippumatonta saavutettavuusarviota. |
-| **Grok – tauolla** | Ei uusia tehtäviä tauon aikana. Olemassa olevat PR:t ja työpuut säilytetään. | Ei poisteta, suljeta, muuteta tai siirretä Grokin haaroja pelkän tauon vuoksi. Työn jatkaminen sovitaan erikseen, kun Grok palaa. |
+## Työn suoritus
 
-## Yhteiset toimintarajat
+- Nimeä tehtäväkohtaisesti todellinen omistaja ja yksi kirjoittaja. Valtuuksien
+  laajennus ei itsessään siirrä olemassa olevien PR:ien tai haarojen omistajuutta.
+- Chat 0 ja Chat 1 voivat vaihtaa toteuttajan ja katselmoijan tehtäviä.
+  Jos molemmat ovat osallistuneet saman muutoksen toteutukseen, käytä reservistä
+  pätevää riippumatonta katselmoijaa. Oma työ ei ole riippumaton katselmus.
+- GitHubin olemassa oleva PR/issue on yhteinen työjono ja näyttö. Kirjaa
+  tarkka HEAD, tulos ja seuraava toimi. Älä teetä Kenkurulla copy/paste-välitystä.
+  PR-kommentti ei itsestään käynnistä toista keskustelua; vastaanottoa tai
+  suoritusta ei väitetä ilman näyttöä.
+- Chat 1 tekee normaalit integraatio-, Ready-, merge- ja julkaisupäätökset.
+  Yksi integraatio kerrallaan. Vaaditut CI-, riippumattomuus-, ravinto/GK-,
+  lähde-, F25-, käännös-, turvallisuus- ja julkaisuportit pysyvät.
+- Repo Guardin tilapäistä keskeytystä sovelletaan vain nykyisen mainin
+  nimenomaisen omistajapäätöksen puitteissa. Ei väitettä Repo Guard PASSista
+  ilman todellista PASS-tulosta.
+- Chat 0:n omassa PR:ssä käytä yhtäpitäviä merkintöjä `[Chat 0]`,
+  `Työn omistaja: Chat 0`, `chat0/`. Chat 1:n omistamassa PR:ssä Chat 0
+  voidaan merkitä erilliseksi delegoiduksi kirjoittajaksi. Metadata-CI
+  tarkistaa vain merkinnät; se ei myönnä valtuuksia.
+- Älä kirjoita muiden omistajien tai tauolla olevien toimijoiden haaroihin
+  ilman sovittua siirtoa. Legacy on read-only. Ei reset/clean-toimia,
+  worktreejen poistamista tai haaran vaihtoa pelkän roolimuutoksen vuoksi.
 
-1. **Yksi kirjoittaja per haara.** PR:n ja haaran nykyinen omistaja säilyy. Keskustelun tai työvuoron vaihtuminen ei siirrä omistajuutta.
-2. **Lue ennen kirjoittamista.** Tarkista nykyinen Reseptit-main, avoimet PR:t, haaran etä-HEAD, PR-vaihe, työpuun tila, päällekkäiset tiedostopolut sekä sovellettavat HOLDit.
-3. **Chat 0 valmistelee, Chat 1 päättää integraation.** Chat 0 voi tehdä koordinaatiota ja sallittua teknistä selvitystä, mutta ei luo rinnakkaista integraatiojonoa.
-4. **Muut Chatit jatkavat vain omalla vastuualueellaan.** Heille tämä merkintä on tiedoksi ja oman työn rajauksen selvennykseksi, ei käsky aloittaa uutta toteutusta tai ottaa muiden PR:iä haltuun.
-5. **Grok-työ säilytetään.** Grokin #1151–#1154-haarat ja muut työpuut pysyvät ennallaan. Niiden nykyisiä tuloksia voidaan lukea, mutta haaraan kirjoittaminen vaatii omistajuuden erillisen sopimisen.
-6. **Draft pysyy Draftina.** Mikään tämän merkinnän perusteella ei muuta PR:ää Ready-tilaan, yhdistä sitä tai julkaise tuotantoon.
-7. **Laatuportteja ei kevennetä.** Vaaditut riippumattomat katselmoinnit, täsmä-HEADiin sidottu CI, ravinto/GK-, lähde-, F25-, käännös-, tietoturva- ja UX-portit säilyvät muutoksen vaikutuksen mukaan.
-8. **Ei massamuutoksia työpuihin.** Älä vaihda Active-kansion haaraa, älä synkronoi Legacy-kopiota, älä tee reset/clean-toimia äläkä poista worktreejä osana tätä työnjakomuutosta.
-9. **Kirjaa tila GitHubiin.** Päivitä nykyistä PR:ää: HEAD, toteutunut tarkistus, tulos, omistaja ja seuraava toimi. ReportHub täydentää GitHubia, ei korvaa sitä.
+## Tilannekuva 8.12.2026 – ei pysyvä ohje
 
-## Paikallisen työaseman havaittu tilanne 8.12.2026
+Tässä vaiheessa #1157 kirjaa mallin ja #1158:n Chat 0:n npm EPERM -työ on
+Draft/HOLD. #1158:n metadata-CI ei nykyisessä mainissa tunnista Chat 0:aa;
+tämän PR:n katselmoitu metadata-muutos ratkaisee ristiriidan vasta integroinnin
+jälkeen. #1158:n turvallisuus- ja Windows-testien portit ovat erillisiä.
 
-Nämä ovat käyttäjän PowerShell 7.7.0 -tulosteisiin perustuvia, aikaleimattuja havaintoja; tarkista tila uudelleen ennen myöhempää muutosta.
+#1150–#1156, #1143–#1146 ja #1131–#1133 säilyttävät omat nykyiset omistajansa.
+Niiden aiemmat PASS/HOLD-tiedot eivät ole automaattisesti uuden HEADin näyttöä.
+Tarkista aina nykyinen GitHub HEAD, CI, PR-kommentit ja riippuvuudet ennen
+toteutus-, integraatio- tai julkaisupäätöstä. Deploy 17 ei käynnisty tästä
+merkinnästä.
 
-- Legacy-klooni `D:\Projects\Products\Reseptit` sisältää keinotekoisen paikallisen CI selector -commitin `ff0a7be7`, on 1209 commitia jäljessä tuolloin käytettyä GitHub-main-viitettä ja sisältää paikallisen `.gitignore`-palautuksen sekä neljä Playwright MCP -tiedostoa. Se on vain historiallinen lukukopio; älä synkronoi tai käytä uutena kirjoitusankkurina.
-- Active-yhteisklooni `D:\Projects\Products\Reseptit-Active` on oikea yhteinen worktree-repo. Sen checkout oli Grokin #1154-haaralla `92e6ffc7`, työpuu puhdas ja PR #1154 Draft.
-- Active-repon rekisteröityjä worktreejä oli 14. Kolmetoista olivat puhtaita ja yksi Chat 1:n #1136-worktree sisälsi seuraamattoman tiedoston `tools/kmc/PR-1136-body-draft.md`; tiedosto säilytetään.
-- Active-repon paikallinen `main` oli `cb205b99`, GitHub-main `f99f4235`; paikallinen main oli täsmälleen 8 commitia jäljessä eikä edellä. Fetch päivitti etäviitteet, mutta mainia ei synkronoitu.
-- Grokin #1151-työpuun HEAD `485bfec6` vastasi GitHubin etähaaraa; sen työpuu oli puhdas. Täsmä-HEADin CI oli tarkistushetkellä 3/3 success. Uuden HEADin riippumaton C2-delta-arvio oli silti avoin.
-- Grokin #1152–#1154 ja muut omat haarat säilytetään. #1154 on Playwright-UX-testauksen ohjeskillin Draft-PR.
+Paikalliset työasemahavainnot ovat käyttäjän 8.12. PowerShell-tulosteita:
+Legacy-klooni on historiallinen lukukopio ja Active on erillinen worktree-repo.
+Active-kloonin paikallinen main synkronoitiin erillisellä fast-forward-ref-
+päivityksellä revisioon `f99f4235a6b0d2e9e19fa096d5d7bcb641f33619`; työpuuta
+tai Grokin haaroja ei muutettu. Tarkista työaseman nykytila erikseen ennen
+paikallisia toimia. Alkuperäinen tarkempi aikaleimattu inventaario on tämän
+PR:n aiemmassa commitissa `c0ee538150d6215e06c7977f401ec76a4dd382e2`.
 
-## Nykyinen julkaisu- ja integraatiolinja
+## Käyttöönotto ja paluu
 
-- Kaikki julkaisujonon PR:t pysyvät Draftina, kunnes niiden omat katselmointi-, CI- ja omistajuusportit ovat täyttyneet.
-- #1151 ja #1150 odottavat sovittuja C2-arvioita. #1145:n aiempi C2-PASS ei yksin ole Chat 1:n integraatiopäätös.
-- #1143, #1144 ja #1146 sekä #1131–#1133 säilyvät HOLDissa, kunnes niiden sisältö-, lähde-, ravinto/GK- ja riippuvuusportit ovat kunnossa.
-- Chat 1 valitsee seuraavan yhdistämisen vasta täsmä-HEADin CI:n, tarvittavan riippumattoman arvion ja nykyisen mainin tarkistuksen jälkeen.
-- Deploy 17 ei käynnisty tämän työnjakomerkinnän perusteella.
-
-## Seuraava askel
-
-Chat 1 lukee tämän PR:n, vahvistaa tai korjaa operatiivisen työnjaon ja kirjaa seuraavan yksittäisen integraatioaskeleen. Chat 0 jatkaa vain yhteistä tilannekuvaa ja turvallista teknistä valmistelua. Chat 2–5 jatkavat nykyisiä omia tehtäviään ja lukevat tämän rajauksen ennen uutta työtä.
-
-Tämä PR on tiedoksi ja katselmointiin. Draft-tila, olemassa olevat omistajuudet ja kaikki julkaisun hyväksyntäportit säilyvät.
+1. Katselmoi tämä normatiivinen muutos riippumattomasti ja tarkista täsmä-HEADin CI.
+2. Chat 1 integroi hyväksytyn version. Älä pidä Draftin sisältöä main-ohjeena.
+3. Tarkista #1158:n metadata ja muut portit uuden mainin perusteella.
+4. Kun Codex tai Grok palaa käyttöön, kirjaa palautus ja sovita avoimet Chat 0
+   -työt; kytke tilapäinen Chat 0 -metadata pois katselmoidulla muutoksella.
+   Säilytä työn historia ja nykyisten haarojen omistajuudet.
