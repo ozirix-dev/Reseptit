@@ -452,7 +452,7 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
     [360, "refresh-error-dirty"],
     [360, "refresh-error-dirty-pointer"],
     [360, "refresh-error-dirty-tab"],
-    [1280, "refresh-success-dirty"],
+    [360, "refresh-success-dirty"],
   ] as const) {
     await t.test("Manual refresh: " + testCase, async () => {
       const editorialCase = testCase.startsWith("editorial");
