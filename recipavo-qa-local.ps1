@@ -286,6 +286,7 @@ try {
                 $check.status = 'BLOCKED'
                 throw 'LOCAL_SUPABASE_CLI_UNAVAILABLE'
             }
+        }
         if ($check.task -eq 'glycemic') {
             $env:PROJECT_IMAGE_ROOT = (Resolve-Path -LiteralPath $ImageRoot).ProviderPath
             $env:RECIPE_SOURCE_ROOT = $null
