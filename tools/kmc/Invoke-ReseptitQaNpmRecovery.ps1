@@ -128,13 +128,17 @@ function Get-QaSnapshot([string]$Repo) {
     $top = Get-SingleLine @(Invoke-QaGit $Repo @('rev-parse','--show-toplevel')) 'Git root'
     $topOK = [string]::Equals([IO.Path]::GetFullPath($top).TrimEnd('\'),$Repo,[StringComparison]::OrdinalIgnoreCase)
     if (-not $originOK -or -not $topOK) {
-        return [pscustomobject]@{ OriginOK=$originOK; TopLevelOK=$topOK; Branch='NOT CHECKED'; Head='NOT CHECKED'; DirtyCount=-1 }
+        return [pscustomobject]@{ OriginOK=$originOK; TopLevelOK=$topOK; Branch='NOT CHECKED'; Head='NOT CHECKED'; DirtyCount=-1; HiddenTrackedCount=-1 }
     }
     $branchName = Get-SingleLine @(Invoke-QaGit $Repo @('rev-parse','--abbrev-ref','HEAD')) 'branch'
     $headSha = Get-SingleLine @(Invoke-QaGit $Repo @('rev-parse','--verify','HEAD')) 'HEAD'
     if ($headSha -cnotmatch '^[0-9a-f]{40}$') { throw 'HOLD: invalid HEAD output' }
     $changes = @(Invoke-QaGit $Repo @('status','--porcelain=v1','--untracked-files=normal','--ignore-submodules=none'))
-    return [pscustomobject]@{ OriginOK=$true; TopLevelOK=$true; Branch=$branchName; Head=$headSha; DirtyCount=$changes.Count }
+    # Reuse the existing QA launcher's index check: status can hide modified
+    # tracked files marked assume-unchanged or skip-worktree.
+    $indexed = @(Invoke-QaGit $Repo @('ls-files','-v','-z'))
+    $hidden = @((($indexed -join "`n") -split [char]0) | Where-Object { $_ -cmatch '^[a-zS] ' })
+    return [pscustomobject]@{ OriginOK=$true; TopLevelOK=$true; Branch=$branchName; Head=$headSha; DirtyCount=$changes.Count; HiddenTrackedCount=$hidden.Count }
 }
 
 function Get-QaPreviewCandidates([object[]]$Processes, [string]$Site) {
@@ -161,6 +165,7 @@ function Get-RepairBlockers($Snapshot, $Diag, [string]$Head, [string]$Node, [str
     if (-not $Snapshot.OriginOK -or -not $Snapshot.TopLevelOK) { 'REPOSITORY_IDENTITY' }
     if ($Snapshot.Branch -cne 'main') { 'NOT_MAIN' }
     if ($Snapshot.DirtyCount -ne 0) { 'DIRTY_OR_UNKNOWN' }
+    if ($Snapshot.HiddenTrackedCount -ne 0) { 'HIDDEN_TRACKED_FILES_OR_UNKNOWN' }
     if ($Head -cnotmatch '^[0-9a-f]{40}$' -or $Snapshot.Head -cne $Head) { 'EXPECTED_HEAD_REQUIRED_OR_MISMATCH' }
     if ($Node -cnotmatch '^v[0-9]+\.[0-9]+\.[0-9]+$' -or $Diag.Node -cne $Node) { 'EXPECTED_NODE_REQUIRED_OR_MISMATCH' }
     if ($Npm -cnotmatch '^[0-9]+\.[0-9]+\.[0-9]+$' -or $Diag.Npm -cne $Npm) { 'EXPECTED_NPM_REQUIRED_OR_MISMATCH' }
@@ -210,13 +215,14 @@ if ($SelfTest) {
     try { $null = Assert-QaRoot 'D:\Projects\Products\Reseptit-Active' } catch { $caught=$true }
     Assert-Test $caught 'wrong path refused'
     $fixtureHead = 'a' * 40
-    $snap = [pscustomobject]@{OriginOK=$true;TopLevelOK=$true;Branch='main';Head=$fixtureHead;DirtyCount=0}
+    $snap = [pscustomobject]@{OriginOK=$true;TopLevelOK=$true;Branch='main';Head=$fixtureHead;DirtyCount=0;HiddenTrackedCount=0}
     $diag = [pscustomobject]@{Node='v22.1.0';Npm='10.1.0';ProcessScanOK=$true;UnknownNodeCount=0;PreviewCount=0;BindingState='MISSING';LockfileOK=$true}
     Assert-Test (@(Get-RepairBlockers $snap $diag $fixtureHead 'v22.1.0' '10.1.0' $true).Count -eq 0) 'clean repair gates'
     foreach ($case in @(
         @{Field='OriginOK';Value=$false;Code='REPOSITORY_IDENTITY'},
         @{Field='Branch';Value='other';Code='NOT_MAIN'},
-        @{Field='DirtyCount';Value=1;Code='DIRTY_OR_UNKNOWN'}
+        @{Field='DirtyCount';Value=1;Code='DIRTY_OR_UNKNOWN'},
+        @{Field='HiddenTrackedCount';Value=1;Code='HIDDEN_TRACKED_FILES_OR_UNKNOWN'}
     )) {
         $old=$snap.($case.Field); $snap.($case.Field)=$case.Value
         Assert-Test (@(Get-RepairBlockers $snap $diag $fixtureHead 'v22.1.0' '10.1.0' $true) -contains $case.Code) $case.Code
@@ -260,10 +266,22 @@ if ($SelfTest) {
     [void][IO.Directory]::CreateDirectory($fixtureRepo)
     try {
         $null=Invoke-QaGit $fixtureRepo @('init','-q','-b','main')
-        $null=Invoke-QaGit $fixtureRepo @('-c','user.name=KMC fixture','-c','user.email=kmc@example.invalid','-c','commit.gpgsign=false','commit','--allow-empty','-qm','fixture')
+        [IO.File]::WriteAllText((Join-Path $fixtureRepo 'tracked.txt'),'fixture')
+        $null=Invoke-QaGit $fixtureRepo @('add','--','tracked.txt')
+        $null=Invoke-QaGit $fixtureRepo @('-c','user.name=KMC fixture','-c','user.email=kmc@example.invalid','-c','commit.gpgsign=false','commit','-qm','fixture')
         $null=Invoke-QaGit $fixtureRepo @('remote','add','origin','https://github.com/ozirix-dev/Reseptit.git')
         $clean=Get-QaSnapshot $fixtureRepo
-        Assert-Test ($clean.OriginOK -and $clean.TopLevelOK -and $clean.Branch -ceq 'main' -and $clean.DirtyCount -eq 0) 'real clean Git snapshot'
+        Assert-Test ($clean.OriginOK -and $clean.TopLevelOK -and $clean.Branch -ceq 'main' -and $clean.DirtyCount -eq 0 -and $clean.HiddenTrackedCount -eq 0) 'real clean Git snapshot'
+        foreach ($flag in @('assume-unchanged','skip-worktree')) {
+            $null=Invoke-QaGit $fixtureRepo @('update-index',"--$flag",'--','tracked.txt')
+            [IO.File]::WriteAllText((Join-Path $fixtureRepo 'tracked.txt'),'modified fixture')
+            $hidden=Get-QaSnapshot $fixtureRepo
+            Assert-Test ($hidden.HiddenTrackedCount -eq 1) "real hidden tracked file: $flag"
+            Assert-Test (@(Get-RepairBlockers $hidden $diag $hidden.Head 'v22.1.0' '10.1.0' $true) -contains 'HIDDEN_TRACKED_FILES_OR_UNKNOWN') "repair blocks hidden tracked file: $flag"
+            [IO.File]::WriteAllText((Join-Path $fixtureRepo 'tracked.txt'),'fixture')
+            $null=Invoke-QaGit $fixtureRepo @('update-index',"--no-$flag",'--','tracked.txt')
+        }
+        Assert-Test ((Get-QaSnapshot $fixtureRepo).HiddenTrackedCount -eq 0) 'index flags cleared in disposable fixture'
         [IO.File]::WriteAllText((Join-Path $fixtureRepo 'untracked.txt'),'fixture')
         $dirty=Get-QaSnapshot $fixtureRepo
         Assert-Test ($dirty.DirtyCount -eq 1 -and $dirty.Head -ceq $clean.Head) 'real dirty Git snapshot remains inspectable'
@@ -289,7 +307,7 @@ $repo=Assert-QaRoot $RepoPath
 $snapshot=Get-QaSnapshot $repo
 Write-Host "QA_REPO=$repo"
 Write-Host "ORIGIN_OK=$($snapshot.OriginOK) TOP_LEVEL_OK=$($snapshot.TopLevelOK)"
-Write-Host "BRANCH=$($snapshot.Branch) HEAD=$($snapshot.Head) DIRTY=$($snapshot.DirtyCount)"
+Write-Host "BRANCH=$($snapshot.Branch) HEAD=$($snapshot.Head) DIRTY=$($snapshot.DirtyCount) HIDDEN_TRACKED=$($snapshot.HiddenTrackedCount)"
 if (-not $snapshot.OriginOK -or -not $snapshot.TopLevelOK) { throw 'HOLD: repository identity mismatch' }
 $site=Join-Path $repo 'site'
 $null=Assert-PlainPath $site
@@ -297,10 +315,12 @@ $lockfile=Join-Path $site 'package-lock.json'
 $package=Join-Path $site 'package.json'
 $binding=Join-Path $site 'node_modules\@rolldown\binding-win32-x64-msvc\rolldown-binding.win32-x64-msvc.node'
 $lockHash=$null
+$packageHash=$null
 try {
     $null=Assert-PlainPath $lockfile
     $null=Assert-PlainPath $package
     $lockHash=(Get-FileHash -LiteralPath $lockfile -Algorithm SHA256).Hash
+    $packageHash=(Get-FileHash -LiteralPath $package -Algorithm SHA256).Hash
 } catch { Write-Host 'LOCKFILE_OR_PACKAGE=UNAVAILABLE' }
 $nodeVersion='UNKNOWN'; $npmVersion='UNKNOWN'; $npmFile=$null
 try {
@@ -321,7 +341,7 @@ try {
 foreach ($p in $preview) { Write-Host "QA_VITE_CANDIDATE_PID=$($p.ProcessId) CREATED=$($p.CreationDate)" }
 $diag=[pscustomobject]@{
     Node=$nodeVersion;Npm=$npmVersion;ProcessScanOK=$scanOK;UnknownNodeCount=$unknown
-    PreviewCount=$preview.Count;BindingState=(Get-BindingState $binding);LockfileOK=($null -ne $lockHash)
+    PreviewCount=$preview.Count;BindingState=(Get-BindingState $binding);LockfileOK=($null -ne $lockHash -and $null -ne $packageHash)
 }
 $diag | Format-List | Out-Host
 $blockers=@(Get-RepairBlockers $snapshot $diag $ExpectedHead $ExpectedNodeVersion $ExpectedNpmVersion ([bool]$ApproveNpmCi))
@@ -331,30 +351,46 @@ if ($Mode -eq 'Inspect') {
     return
 }
 if ($blockers.Count -gt 0) { throw "HOLD: $($blockers -join ',')" }
-# Reject redirected site contents before npm can replace or generate files.
-Assert-PlainTree $site
-$fresh=Get-QaSnapshot $repo
-if (-not $fresh.OriginOK -or -not $fresh.TopLevelOK -or $fresh.Branch -cne 'main' -or $fresh.Head -cne $ExpectedHead -or $fresh.DirtyCount -ne 0) {
-    throw 'HOLD: Git state changed before Repair'
+# Revalidate after confirmation, immediately before the destructive install.
+function Assert-QaRepairSnapshot {
+    $fresh=Get-QaSnapshot $repo
+    if (-not $fresh.OriginOK -or -not $fresh.TopLevelOK -or $fresh.Branch -cne 'main' -or
+        $fresh.Head -cne $ExpectedHead -or $fresh.DirtyCount -ne 0 -or $fresh.HiddenTrackedCount -ne 0) {
+        throw 'HOLD: Git state changed or tracked changes hidden before Repair'
+    }
+    if ((Get-FileHash -LiteralPath $lockfile -Algorithm SHA256).Hash -cne $lockHash -or
+        (Get-FileHash -LiteralPath $package -Algorithm SHA256).Hash -cne $packageHash) {
+        throw 'HOLD: package or lockfile changed'
+    }
 }
-if ((Get-FileHash -LiteralPath $lockfile -Algorithm SHA256).Hash -cne $lockHash) { throw 'HOLD: lockfile changed' }
-$nodes=@(Get-CimInstance Win32_Process -Filter "Name='node.exe'" -ErrorAction Stop)
-if (@($nodes | Where-Object { [string]::IsNullOrWhiteSpace([string]$_.CommandLine) }).Count -gt 0 -or
-    @(Get-QaPreviewCandidates $nodes $site).Count -gt 0 -or
-    (Get-BindingState $binding) -notin @('MISSING','EXCLUSIVE_READ_OK')) {
-    throw 'HOLD: preview/process/lock state changed; no process will be stopped'
+function Assert-QaRepairPreflight {
+    # Never follow redirected site contents during the check.
+    Assert-PlainTree $site
+    Assert-QaRepairSnapshot
+    $nodes=@(Get-CimInstance Win32_Process -Filter "Name='node.exe'" -ErrorAction Stop)
+    if (@($nodes | Where-Object { [string]::IsNullOrWhiteSpace([string]$_.CommandLine) }).Count -gt 0 -or
+        @(Get-QaPreviewCandidates $nodes $site).Count -gt 0 -or
+        (Get-BindingState $binding) -notin @('MISSING','EXCLUSIVE_READ_OK')) {
+        throw 'HOLD: preview/process/lock state changed; no process will be stopped'
+    }
+    if ((Get-SingleLine @(Invoke-CheckedOutput $nodeFile @('--version') 'node version') 'node version') -cne $ExpectedNodeVersion -or
+        (Get-SingleLine @(Invoke-CheckedOutput $npmFile @('--version') 'npm version') 'npm version') -cne $ExpectedNpmVersion) {
+        throw 'HOLD: approved tool version changed'
+    }
 }
 Push-Location -LiteralPath $site
 try {
     $result=Invoke-QANpmStages $site {
+        Assert-QaRepairPreflight
         Invoke-NativeStage $npmFile @('ci','--no-fund','--no-audit') 'npm ci'
-        if ((Get-FileHash -LiteralPath $lockfile -Algorithm SHA256).Hash -cne $lockHash) { throw 'HOLD: lockfile changed during npm ci' }
+        Assert-QaRepairSnapshot
     } {
         Invoke-NativeStage $npmFile @('run','build') 'npm run build'
     }
     if ($result -eq 'PASS') {
         $after=Get-QaSnapshot $repo
-        if (-not $after.OriginOK -or -not $after.TopLevelOK -or $after.Head -cne $ExpectedHead -or $after.Branch -cne 'main') { throw 'HOLD: Git identity changed during Repair' }
+        if (-not $after.OriginOK -or -not $after.TopLevelOK -or $after.Head -cne $ExpectedHead -or $after.Branch -cne 'main' -or
+            $after.DirtyCount -ne 0 -or $after.HiddenTrackedCount -ne 0) { throw 'HOLD: Git identity or tracked/untracked state changed during Repair; no reset performed' }
         Write-Host "RESULT=PASS QA_HEAD=$($after.Head) POST_BUILD_DIRTY=$($after.DirtyCount)"
     } else { Write-Host "RESULT=$result" }
 } finally { Pop-Location }
