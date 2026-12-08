@@ -212,6 +212,7 @@ export default function RecipeBookDialog({ config, onClose }: { config: BookConf
 
   function refreshBook() {
     const previous = new Map(book.proposals.map(item => [item.id, item.status]));
+    const origin = refreshButton.current;
     void execute(() => refresh(token, proposals => {
       const active = document.activeElement;
       if (active instanceof HTMLElement) {
@@ -227,6 +228,14 @@ export default function RecipeBookDialog({ config, onClose }: { config: BookConf
         setNotice("Ehdotuksen uusi tila: " + messages[changed[0].status]);
       } else setNotice("Ehdotusten tilat päivitettiin.");
     }));
+    // Keep visible focus on the refresh control while pending. Disabling the
+    // editor fieldset (dirty form) can otherwise drop focus before the gated
+    // list read resolves — flaky :focus wait in navigation.browser.test.ts.
+    requestAnimationFrame(() => {
+      if (origin?.isConnected && origin.getClientRects().length) {
+        origin.focus({ preventScroll: true });
+      }
+    });
   }
 
   function retryProposalCheck(id: string, origin: HTMLButtonElement) {
