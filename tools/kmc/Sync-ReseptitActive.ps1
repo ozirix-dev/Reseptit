@@ -10,7 +10,9 @@
   - RESULT=ALREADY_OK when clean and HEAD == origin/main == ls-remote tip.
   - RESULT=SYNCED after fetch + merge --ff-only when clean and behind.
   - RESULT=HOLD for dirty, diverged, wrong origin, linked worktree, or network errors.
-  - Never reset / clean / stash / prune. Never touches Legacy Reseptit.
+  - Never reset / clean / stash / prune. Fetch uses `git fetch --no-prune origin`
+    so config `fetch.prune=true` cannot delete remote-tracking refs.
+  - Never touches Legacy Reseptit.
 
 .EXAMPLE
   pwsh -NoProfile -File D:\Projects\Staging\KMC\Sync-ReseptitActive.ps1
@@ -28,6 +30,8 @@ param(
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
+
+. (Join-Path $PSScriptRoot 'ReseptitPathSafety.ps1')
 
 $script:HoldReasons = [System.Collections.Generic.List[string]]::new()
 
@@ -243,15 +247,15 @@ function Test-StructuralReady {
 
 # --- main -------------------------------------------------------------------
 
-$activeFull = [System.IO.Path]::GetFullPath($ActivePath)
-$legacyFull = [System.IO.Path]::GetFullPath($LegacyPath)
+$activeFull = Get-ReseptitCanonicalPath -Path $ActivePath -AllowMissing
+$legacyFull = Get-ReseptitCanonicalPath -Path $LegacyPath -AllowMissing
 Write-Info 'Sync-ReseptitActive (explicit ff-only)'
 Write-Info "ActivePath=$activeFull"
 Write-Info "LegacyPath=$legacyFull (never modified)"
 Write-Info "RepoUrl=$RepoUrl Branch=$Branch Upstream=$Upstream"
 
-if ($activeFull -eq $legacyFull) {
-    Add-Hold 'ActivePath and LegacyPath must differ.'
+if (Test-ReseptitPathIsLegacyTree -CandidatePath $activeFull -LegacyPath $legacyFull) {
+    Add-Hold (Get-ReseptitLegacyTreeHoldReason -CandidatePath $activeFull -LegacyPath $legacyFull -Label 'ActivePath')
     Emit-Result -Result HOLD
     exit 2
 }
@@ -302,7 +306,7 @@ Write-Info 'Fetching origin...'
 $fetched = $false
 $lastFetchError = $null
 for ($attempt = 1; $attempt -le [Math]::Max(1, $FetchRetries); $attempt++) {
-    $fetch = Invoke-GitText -RepoPath $activeFull -Arguments @('fetch', '--prune', 'origin')
+    $fetch = Invoke-GitText -RepoPath $activeFull -Arguments @('fetch', '--no-prune', 'origin')
     if ($fetch.ExitCode -eq 0) {
         $fetched = $true
         Write-Info "Fetch OK (attempt $attempt/$FetchRetries)"

@@ -20,6 +20,7 @@
   rename into place. RESULT=CREATED only after final verification succeeds.
 
   Legacy Reseptit and its worktrees are out of scope and never touched.
+  ActivePath under LegacyPath (exact or child, component-boundary) is HOLD.
 
 .EXAMPLE
   pwsh -NoProfile -File D:\Projects\Staging\KMC\Ensure-ReseptitActive.ps1
@@ -27,6 +28,7 @@
 [CmdletBinding()]
 param(
     [string] $ActivePath = 'D:\Projects\Products\Reseptit-Active',
+    [string] $LegacyPath = 'D:\Projects\Products\Reseptit',
     [string] $RepoUrl = 'https://github.com/ozirix-dev/Reseptit.git',
     [string] $Branch = 'main',
     [string] $Upstream = 'origin/main'
@@ -34,6 +36,8 @@ param(
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
+
+. (Join-Path $PSScriptRoot 'ReseptitPathSafety.ps1')
 
 $script:ResultCode = 'HOLD'
 $script:HoldReasons = [System.Collections.Generic.List[string]]::new()
@@ -325,10 +329,18 @@ function Remove-DirectorySafe {
 
 # --- main -------------------------------------------------------------------
 
-$activeFull = [System.IO.Path]::GetFullPath($ActivePath)
+$activeFull = Get-ReseptitCanonicalPath -Path $ActivePath -AllowMissing
+$legacyFull = Get-ReseptitCanonicalPath -Path $LegacyPath -AllowMissing
 Write-Info "Ensure-ReseptitActive (read-check or create)"
 Write-Info "ActivePath=$activeFull"
+Write-Info "LegacyPath=$legacyFull (never modified)"
 Write-Info "RepoUrl=$RepoUrl Branch=$Branch Upstream=$Upstream"
+
+if (Test-ReseptitPathIsLegacyTree -CandidatePath $activeFull -LegacyPath $legacyFull) {
+    Add-Hold (Get-ReseptitLegacyTreeHoldReason -CandidatePath $activeFull -LegacyPath $legacyFull -Label 'ActivePath')
+    Emit-Result -Result HOLD
+    exit 2
+}
 
 try {
     $remoteMainSha = Get-RemoteMainSha -Url $RepoUrl -BranchName $Branch

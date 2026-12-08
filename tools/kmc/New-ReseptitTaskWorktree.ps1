@@ -23,6 +23,7 @@ param(
 
     [string] $ActivePath = 'D:\Projects\Products\Reseptit-Active',
     [string] $LegacyPath = 'D:\Projects\Products\Reseptit',
+    [string] $RepoUrl = 'https://github.com/ozirix-dev/Reseptit.git',
     [string] $StartPoint = 'origin/main',
     [string] $PreflightScript = (Join-Path $PSScriptRoot 'Invoke-ReseptitKmcPreflight.ps1'),
     [switch] $FetchFirst,
@@ -31,6 +32,8 @@ param(
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
+
+. (Join-Path $PSScriptRoot 'ReseptitPathSafety.ps1')
 
 function Write-Info {
     param([Parameter(Mandatory)][string] $Message)
@@ -47,8 +50,8 @@ function Emit-Result {
     if ($Detail) { Write-Host "DETAIL=$Detail" }
 }
 
-$activeFull = [System.IO.Path]::GetFullPath($ActivePath)
-$legacyFull = [System.IO.Path]::GetFullPath($LegacyPath)
+$activeFull = Get-ReseptitCanonicalPath -Path $ActivePath -AllowMissing
+$legacyFull = Get-ReseptitCanonicalPath -Path $LegacyPath -AllowMissing
 
 if ($BranchName -notmatch '^(chat\d+|codex)/[A-Za-z0-9._/-]+$') {
     Write-Info "HOLD: BranchName '$BranchName' must start with chatN/ or codex/"
@@ -60,20 +63,31 @@ if (-not $WorktreePath) {
     $safe = ($BranchName -replace '[\\/]', '-')
     $WorktreePath = Join-Path 'D:\Projects\Worktrees' ("Reseptit-" + $safe)
 }
-$wtFull = [System.IO.Path]::GetFullPath($WorktreePath)
+$wtFull = Get-ReseptitCanonicalPath -Path $WorktreePath -AllowMissing
 
 Write-Info "New-ReseptitTaskWorktree Branch=$BranchName"
 Write-Info "WorktreePath=$wtFull"
 Write-Info "ActivePath=$activeFull StartPoint=$StartPoint"
 
-if ($wtFull.StartsWith($legacyFull, [System.StringComparison]::OrdinalIgnoreCase)) {
-    Write-Info 'HOLD: Refusing worktree path under Legacy.'
+if (Test-ReseptitPathIsLegacyTree -CandidatePath $activeFull -LegacyPath $legacyFull) {
+    Write-Info (Get-ReseptitLegacyTreeHoldReason -CandidatePath $activeFull -LegacyPath $legacyFull -Label 'ActivePath')
+    Emit-Result -Result HOLD -Detail "ActivePath=$activeFull"
+    exit 2
+}
+
+if (Test-ReseptitPathIsLegacyTree -CandidatePath $wtFull -LegacyPath $legacyFull) {
+    Write-Info (Get-ReseptitLegacyTreeHoldReason -CandidatePath $wtFull -LegacyPath $legacyFull -Label 'WorktreePath')
     Emit-Result -Result HOLD -Detail "WorktreePath=$wtFull"
     exit 2
 }
 
 # Preflight Active (must be PASS / ACTIVE)
-$pf = & pwsh -NoProfile -File $PreflightScript -RepoPath $activeFull -ActivePath $activeFull -LegacyPath $legacyFull 2>&1
+$pf = & pwsh -NoProfile -File $PreflightScript `
+    -RepoPath $activeFull `
+    -ActivePath $activeFull `
+    -LegacyPath $legacyFull `
+    -RepoUrl $RepoUrl `
+    2>&1
 $pfText = @($pf | ForEach-Object { "$_" }) -join [Environment]::NewLine
 Write-Host $pfText
 if ($pfText -notmatch '(?m)^RESULT=PASS\s*$' -or $pfText -notmatch '(?m)^ROLE=ACTIVE\s*$') {
@@ -98,9 +112,10 @@ if (-not (Test-Path -LiteralPath $parent)) {
 
 if ($FetchFirst) {
     if ($DryRun) {
-        Write-Info 'DRY: would git fetch --prune origin'
+        Write-Info 'DRY: would git fetch --no-prune origin'
     } else {
-        & git -C $activeFull fetch --prune origin
+        # Explicit --no-prune overrides fetch.prune=true in local/global config.
+        & git -C $activeFull fetch --no-prune origin
         if ($LASTEXITCODE -ne 0) {
             Emit-Result -Result HOLD -Detail 'git fetch failed'
             exit 2
@@ -132,7 +147,13 @@ if ($LASTEXITCODE -ne 0) {
 }
 
 # Verify task worktree preflight
-$pfWt = & pwsh -NoProfile -File $PreflightScript -RepoPath $wtFull -ActivePath $activeFull -LegacyPath $legacyFull -AllowDirty 2>&1
+$pfWt = & pwsh -NoProfile -File $PreflightScript `
+    -RepoPath $wtFull `
+    -ActivePath $activeFull `
+    -LegacyPath $legacyFull `
+    -RepoUrl $RepoUrl `
+    -AllowDirty `
+    2>&1
 $pfWtText = @($pfWt | ForEach-Object { "$_" }) -join [Environment]::NewLine
 Write-Host $pfWtText
 if ($pfWtText -notmatch '(?m)^RESULT=PASS\s*$' -or $pfWtText -notmatch '(?m)^ROLE=TASK_WORKTREE\s*$') {

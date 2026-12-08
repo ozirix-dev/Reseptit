@@ -14,13 +14,15 @@ GitHub-first local tooling for Recipavo / `ozirix-dev/Reseptit`.
 
 | Script | Purpose |
 | --- | --- |
-| `Ensure-ReseptitActive.ps1` | Read-check or create independent Active clone. No fetch/pull. `ALREADY_OK` / `CREATED` / `HOLD` |
-| `Sync-ReseptitActive.ps1` | Explicit `fetch` + `merge --ff-only` when clean. `ALREADY_OK` / `SYNCED` / `HOLD` |
-| `Invoke-ReseptitKmcPreflight.ps1` | Identity gate. `PASS`/`HOLD`, `ROLE=ACTIVE`/`TASK_WORKTREE`/`REJECT_LEGACY` |
-| `New-ReseptitTaskWorktree.ps1` | Create task worktree from Active |
+| `ReseptitPathSafety.ps1` | Shared Legacy-tree rejection (component boundary, case-insensitive, junction follow) |
+| `Ensure-ReseptitActive.ps1` | Read-check or create independent Active clone. No fetch/pull. Rejects Legacy tree. `ALREADY_OK` / `CREATED` / `HOLD` |
+| `Sync-ReseptitActive.ps1` | Explicit `fetch --no-prune origin` + `merge --ff-only` when clean. Rejects Legacy tree. `ALREADY_OK` / `SYNCED` / `HOLD` |
+| `Invoke-ReseptitKmcPreflight.ps1` | Identity gate. ACTIVE root fail-closed on `main` + tip. `PASS`/`HOLD`, `ROLE=ACTIVE`/`TASK_WORKTREE`/`REJECT_LEGACY` |
+| `New-ReseptitTaskWorktree.ps1` | Create task worktree from Active; refuses Legacy paths; fetch without prune |
 | `Remove-ReseptitTaskWorktree.ps1` | Remove Active task worktree (`-ConfirmYes` required) |
 | `Test-Ensure-ReseptitActive.ps1` | Isolated Ensure harness |
 | `Test-Sync-ReseptitActive.ps1` | Isolated Sync harness |
+| `Test-ReseptitKmcSafety.ps1` | Legacy / no-prune / ACTIVE feature-branch regressions |
 
 ## Typical chain
 

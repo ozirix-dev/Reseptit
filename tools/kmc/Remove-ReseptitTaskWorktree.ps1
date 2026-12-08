@@ -32,6 +32,8 @@ param(
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
+. (Join-Path $PSScriptRoot 'ReseptitPathSafety.ps1')
+
 function Write-Info {
     param([Parameter(Mandatory)][string] $Message)
     Write-Host ("[{0}] {1}" -f (Get-Date -Format 'HH:mm:ss'), $Message)
@@ -47,9 +49,9 @@ function Emit-Result {
     if ($Detail) { Write-Host "DETAIL=$Detail" }
 }
 
-$wtFull = [System.IO.Path]::GetFullPath($WorktreePath).TrimEnd('\')
-$activeFull = [System.IO.Path]::GetFullPath($ActivePath).TrimEnd('\')
-$legacyFull = [System.IO.Path]::GetFullPath($LegacyPath).TrimEnd('\')
+$wtFull = Get-ReseptitCanonicalPath -Path $WorktreePath -AllowMissing
+$activeFull = Get-ReseptitCanonicalPath -Path $ActivePath -AllowMissing
+$legacyFull = Get-ReseptitCanonicalPath -Path $LegacyPath -AllowMissing
 
 Write-Info "Remove-ReseptitTaskWorktree Path=$wtFull"
 Write-Info "ActivePath=$activeFull"
@@ -60,13 +62,13 @@ if (-not $ConfirmYes) {
     exit 2
 }
 
-if ($wtFull -eq $activeFull) {
+if (Test-ReseptitPathEquals -Left $wtFull -Right $activeFull) {
     Write-Info 'HOLD: Refusing to remove Active root.'
     Emit-Result -Result HOLD
     exit 2
 }
-if ($wtFull -eq $legacyFull -or $wtFull.StartsWith($legacyFull + '\', [System.StringComparison]::OrdinalIgnoreCase)) {
-    Write-Info 'HOLD: Refusing Legacy path.'
+if (Test-ReseptitPathIsLegacyTree -CandidatePath $wtFull -LegacyPath $legacyFull) {
+    Write-Info (Get-ReseptitLegacyTreeHoldReason -CandidatePath $wtFull -LegacyPath $legacyFull -Label 'WorktreePath')
     Emit-Result -Result HOLD
     exit 2
 }

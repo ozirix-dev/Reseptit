@@ -33,6 +33,8 @@ param(
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
+. (Join-Path $PSScriptRoot 'ReseptitPathSafety.ps1')
+
 $script:HoldReasons = [System.Collections.Generic.List[string]]::new()
 
 function Write-Info {
@@ -99,9 +101,9 @@ function Emit-Result {
 
 # --- main -------------------------------------------------------------------
 
-$repoFull = [System.IO.Path]::GetFullPath($RepoPath).TrimEnd('\')
-$activeFull = [System.IO.Path]::GetFullPath($ActivePath).TrimEnd('\')
-$legacyFull = [System.IO.Path]::GetFullPath($LegacyPath).TrimEnd('\')
+$repoFull = Get-ReseptitCanonicalPath -Path $RepoPath -AllowMissing
+$activeFull = Get-ReseptitCanonicalPath -Path $ActivePath -AllowMissing
+$legacyFull = Get-ReseptitCanonicalPath -Path $LegacyPath -AllowMissing
 
 Write-Info 'Invoke-ReseptitKmcPreflight (read-only)'
 Write-Info "RepoPath=$repoFull"
@@ -123,10 +125,10 @@ if ($inside.ExitCode -ne 0 -or $inside.Text -ne 'true') {
     exit 2
 }
 
-# Reject Legacy path and anything whose common dir is Legacy .git
-if ($repoFull -eq $legacyFull) {
+# Reject Legacy root and any path under Legacy (component-boundary).
+if (Test-ReseptitPathIsLegacyTree -CandidatePath $repoFull -LegacyPath $legacyFull) {
     $role = 'REJECT_LEGACY'
-    Add-Hold "RepoPath is Legacy ($legacyFull). Use Active or an Active task worktree."
+    Add-Hold (Get-ReseptitLegacyTreeHoldReason -CandidatePath $repoFull -LegacyPath $legacyFull -Label 'RepoPath')
     Emit-Result -Result HOLD -Role $role
     exit 2
 }
@@ -152,18 +154,21 @@ $resolvedCommonDir = Resolve-GitPath -RepoRoot $repoFull -GitReportedPath $commo
 $activeGitDir = [System.IO.Path]::GetFullPath((Join-Path $activeFull '.git'))
 $legacyGitDir = [System.IO.Path]::GetFullPath((Join-Path $legacyFull '.git'))
 
-if ($resolvedCommonDir -eq $legacyGitDir -or ($resolvedCommonDir.StartsWith($legacyFull + '\', [System.StringComparison]::OrdinalIgnoreCase))) {
+if ($resolvedCommonDir -and (
+        (Test-ReseptitPathEquals -Left $resolvedCommonDir -Right $legacyGitDir) -or
+        (Test-ReseptitPathIsSameOrUnder -Candidate $resolvedCommonDir -Root $legacyFull)
+    )) {
     $role = 'REJECT_LEGACY'
     Add-Hold "RepoPath shares Legacy git directory ($resolvedCommonDir)."
     Emit-Result -Result HOLD -Role $role
     exit 2
 }
 
-if ($repoFull -eq $activeFull -and $gitIsDir -and $resolvedCommonDir -eq $activeGitDir) {
+if ((Test-ReseptitPathEquals -Left $repoFull -Right $activeFull) -and $gitIsDir -and (Test-ReseptitPathEquals -Left $resolvedCommonDir -Right $activeGitDir)) {
     $role = 'ACTIVE'
-} elseif ($resolvedCommonDir -eq $activeGitDir) {
+} elseif (Test-ReseptitPathEquals -Left $resolvedCommonDir -Right $activeGitDir) {
     $role = 'TASK_WORKTREE'
-} elseif ($gitIsDir -and $resolvedCommonDir -eq $resolvedGitDir) {
+} elseif ($gitIsDir -and (Test-ReseptitPathEquals -Left $resolvedCommonDir -Right $resolvedGitDir)) {
     # Independent clone that is not Active and not Legacy — hold unless it matches expected Active
     $role = 'UNKNOWN'
     Add-Hold "Independent clone at $repoFull is not the Active root ($activeFull)."
@@ -199,7 +204,14 @@ if (-not $isClean -and -not $AllowDirty) {
     foreach ($line in ($dirtyLines | Select-Object -First 12)) { Write-Info "  dirty: $line" }
 }
 
-if ($RequireMainTip -or ($role -eq 'ACTIVE' -and $branchName -eq $ExpectedMainBranch)) {
+# ACTIVE root is fail-closed: must be on ExpectedMainBranch and match GitHub tip.
+if ($role -eq 'ACTIVE') {
+    if ($branchName -ne $ExpectedMainBranch) {
+        Add-Hold "ACTIVE root must be on '$ExpectedMainBranch', found '$branchName'. Refusing ROLE=ACTIVE PASS."
+    }
+}
+
+if ($RequireMainTip -or $role -eq 'ACTIVE') {
     try {
         $ls = Invoke-GitText -Arguments @('ls-remote', $RepoUrl, "refs/heads/$ExpectedMainBranch")
         if ($ls.ExitCode -ne 0 -or [string]::IsNullOrWhiteSpace($ls.Text)) {
