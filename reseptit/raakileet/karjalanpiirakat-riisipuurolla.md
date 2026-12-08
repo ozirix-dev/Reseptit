@@ -17,11 +17,6 @@ protein_per_serving_g: null
 fat_per_serving_g: null
 translation_languages: [en, sv, th]
 translation_status: {en: draft, sv: draft, th: draft}
-image:
-  src: leivonnaiset/karjalanpiirakat-riisipuurolla.webp
-  alt: "Perinteisiä karjalanpiirakoita, joissa on ohut rypytetty ruisreuna ja vaalea riisipuurotäyte"
-  width: 1600
-  height: 900
 ingredients:
   - amount: 210
     unit: g
@@ -94,7 +89,7 @@ Yksi annos on **yksi piirakka** ilman munavoita. Erä tuottaa 24 samankokoista p
 
 ## Muistiinpanot
 
-- Kuva on tekoälyllä tuotettu havainnekuva ruoasta, ei kuva tässä projektissa valmistetusta koeruoasta.
+- Kuva: Git-puusta puuttuu `kuvat/leivonnaiset/karjalanpiirakat-riisipuurolla.webp`; image-frontmatter poistettu luonnoksesta, kunnes tiedosto on versiossa. Kuva HOLD.
 - **Allergeenit:** ruis ja vehnä (gluteeni) sekä maito. Munavoi ei kuulu tähän reseptiin; erillisenä tarjoiltuna se sisältää myös kananmunaa.
 - **GK: HOLD.** Perinteistä kuorta tai riisipuuroa ei muuteta keinotekoisesti vähähiilihydraattiseksi. Lukitse puuroriisin tarkka lajike sekä kypsennystapa; tarkista GI-tutkimuksen vastaavuus. Muiden riisilajien tai yleisen ryhmäkeskiarvon GI:tä ei käytetä. Ruis- ja vehnäjauhojen GI:tä ei johdeta suoraan toisista leivistä tai jauhojen raaka-aineista. Selvitä soveltuva mitattu tuotteen/valmistustavan näyttö tai jätä GK estetyksi. Täysmaidon hiilihydraatit ja voitelun toteutunut imeytymä huomioitava; munavoita ei saa liittää laskuun huomaamatta.
 - Julkaisu vaatii koeleivonnan, APT-eritelmän tarkistuksen, tuotetietueet, hyväksyttävän GI-näytön tai näkyvän ei-laskettavissa-tilan, oman kuvan ja laaduntarkastetut käännökset.
