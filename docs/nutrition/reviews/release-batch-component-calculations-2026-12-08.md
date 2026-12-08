@@ -1,9 +1,9 @@
 # Deploy 17 – C3:n alustavat raaka-ainekomponenttien laskelmat
 
-Päiväys: 8.12.2026  
-Omistaja: Chat 3 – ravinto/GK  
-Lähtö-main: `f99f4235a6b0d2e9e19fa096d5d7bcb641f33619`  
-Syöteinventaario: PR #1150, HEAD `ed72a554e112ee72be7d89b48770030ebbe5ac95`  
+Päiväys: 8.12.2026
+Omistaja: Chat 3 – ravinto/GK
+Lähtö-main: `f99f4235a6b0d2e9e19fa096d5d7bcb641f33619`
+Syöteinventaario: PR #1150, HEAD `ed72a554e112ee72be7d89b48770030ebbe5ac95`
 Koostumusrekisteri: `docs/nutrition/food-records.json`, blob `d7d6b83b45ed6b048582850f39425d08eb8d1ec6`
 
 ## Päätös ja rajaus
@@ -16,7 +16,7 @@ C2:n aiempi katselmointi PR #1150:ssä (kommentti #7517074447) hyväksyi laskent
 
 ## 1. #1144 – Karjalanpiirakat: tunnetun perusmassan syötekomponentti
 
-Reseptiblobi: `3f4e7ad00b8c597936ed151824e5506643af3627`.  
+Reseptiblobi: `3f4e7ad00b8c597936ed151824e5506643af3627`.
 Resepti ilmoittaa 24 piirakkaa ja seuraavat punnitut perusraaka-aineet: 210 g täysjyväruisjauhoa, 70 g puolikarkeaa vehnäjauhoa, 200 g kuivaa Pirkka-puuroriisiä ja 800 g täysmaitoa. Vesi ja suola eivät lisää hiilihydraattia, proteiinia tai rasvaa laskennan merkityksellisellä tarkkuudella. Erilliset 20 g kaulintajauhoa ja 30 g pintavoiteluvoita jätetään perussumman ulkopuolelle, koska resepti käskee punnita tarttuneen jauhon ja käytetyn voin erikseen.
 
 | Ainesosa | Massa | Käytetty tietue ja per 100 g (HH / kuitu / P / R) | Erän komponentti (HH / kuitu / P / R) |
@@ -40,7 +40,7 @@ Lisäkomponentit, joita ei vielä lukita:
 
 ## 2. #1144 – Lohi-katkaraputäytteiset paprikat: kala- ja äyriäiskomponentti
 
-Reseptiblobi: `3d64f88d7b8baeed94c72859ba70bce78fc4c50d`.  
+Reseptiblobi: `3d64f88d7b8baeed94c72859ba70bce78fc4c50d`.
 Reseptiin on kirjattu 225 g lohifileetä ja 225 g kuorittuja katkarapuja. Koostumusrekisterin soveltuvat vertailutietueet ovat Fineli #34255 (kasvatettu lohifilee, raaka syötävä filee) ja Fineli #835 (tavallinen katkarapu, raakamuotoinen syötävä osa).
 
 | Ainesosa | Massa | Lähdearvot per 100 g | Komponentti |
@@ -55,7 +55,7 @@ Jos komponentti jaettaisiin kolmelle reseptin suunnitellulle annokselle, kala/ä
 
 ## 3. #1146 – Cantuccini: täsmäpainotettujen kolmen raaka-aineen komponentti
 
-Reseptiblobi: `3cfdf66ccffbf0836c5e2e1deac7eba4e508e60d`.  
+Reseptiblobi: `3cfdf66ccffbf0836c5e2e1deac7eba4e508e60d`.
 Seuraavien kolmen aineksen määrä on reseptissä grammoina ja koostumustietue on saatavilla: sokeri 180 g (Fineli #1), mantelit 110 g (Fineli #379) ja voi 30 g (Fineli #500).
 
 | Ainesosa | Massa | Komponentti (HH / kuitu / P / R) |
@@ -71,7 +71,7 @@ Tämä on vain kolmen punnitun aineksen summa. Se ei sisällä 265 g vehnäjauho
 
 ## 4. #1143 – Rapeat tofutikut: tahinikomponentti
 
-Reseptiblobi: `de272f5c577fcf4961be71a511e95c5540a28712`.  
+Reseptiblobi: `de272f5c577fcf4961be71a511e95c5540a28712`.
 Aineslistan tahini 2 rkl voidaan muuntaa koostumusrekisterin omalla annospainolla 15 g/rkl: 30 g. Fineli #11087 on suolattomaksi ilmoitettu geneerinen tahini, joten tämä on ehdollinen tuotekohtainen vertailu, ei vahvistus käytetyn tahinin etiketistä.
 
 | Ainesosa | Massa | Komponentti (HH / kuitu / P / R) |
