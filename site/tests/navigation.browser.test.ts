@@ -317,7 +317,7 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
     const control = { lostWrite: false, failList: false, expireList: false, conflictWrite: false, failOpen: false, proposal: false, gate: null as Promise<void> | null,
       failPage: false, pageGate: null as Promise<void> | null, pageReads: 0,
       proposalCheckStatus: "owner_review_pending", proposalLink: false, extraProposalPage: false, failCheck: false,
-      checkGate: null as Promise<void> | null, checks: 0, checkIds: [] as string[],
+      checkGate: null as Promise<void> | null, checks: 0, checkIds: [] as string[], withdrawIds: [] as string[],
       editorialAccess: true, listGate: null as Promise<void> | null, secondProposalStatus: null as string | null };
     const responses: Record<string, unknown> = {
       "/auth/v1/otp": {},
@@ -408,7 +408,9 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
             return respond({ code: "40001" }, 409);
           }
           if (write.action === "withdraw") {
-            assert.equal(write.target, "synthetic-proposal");
+            assert.ok(write.target && ["synthetic-proposal", "second-proposal"].includes(write.target),
+              "withdraw must target one of the known fixture proposals");
+            control.withdrawIds.push(write.target);
             control.proposal = false;
             const result = { id: write.target, revision: 2 };
             receipts.set(write.request_id, result);
@@ -1154,8 +1156,11 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
       await dialog.getByRole("button", { name: retryNames[1], exact: true }).press("Enter");
       await dialog.getByRole("status").filter({ hasText: "Ehdotuksen tila:" }).waitFor();
       assert.deepEqual(control.checkIds, ["second-proposal"], "activating the second accessible action checks only its own proposal");
+      await dialog.getByRole("button", { name: withdrawNames[1], exact: true }).press("Enter");
+      await dialog.getByRole("status").filter({ hasText: "Ehdotus peruttiin." }).waitFor();
+      assert.deepEqual(control.withdrawIds, ["second-proposal"], "activating the second withdraw action targets only its own proposal ID");
       assert.deepEqual(errors, []);
-      t.diagnostic("Duplicate proposal titles: retry/withdraw controls have distinct accessible names and retry routes to the selected proposal ID.");
+      t.diagnostic("Duplicate proposal titles: retry and withdraw controls have distinct accessible names and both keyboard actions target only the selected proposal ID.");
     } finally { await context.close(); }
   });
 
