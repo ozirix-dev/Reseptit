@@ -87,10 +87,10 @@ Tofun 450 g on reseptissä nimenomaisesti valutettu paino. AFCD:n tällä hetkel
 | PR | Resepti | C3:n nykyinen tulos |
 | --- | --- | --- |
 | #1143 | Muikunmäti-rieskarullat | HOLD: mädin ja rieskan täsmätuotteet/painot, annossaanto |
-| #1143 | Simit | HOLD: pekmez-tuote ja seesamin todellinen tarttunut massa |
+| #1143 | Simit | Seesamin 155 g:n tarjotun määrän teoreettinen yläraja ja 0,25 tl sokerin lisäkomponentti laskettu; tarttunut/syöty seesami ja hiivan käyttämä sokeri HOLD; lisäksi pekmez-tuote ja pintaseoksen kulutus HOLD |
 | #1143 | Lohikroketit | HOLD: lohisäilykkeen valutettu massa, korppujauho ja öljy |
 | #1143 | Tofutikut | Tahinikomponentti laskettu; tofu-/marinadi-/kuorrutussyötteet HOLD |
-| #1144 | Graavisiika | HOLD: siian tuotetietue, graavauksen jälkeinen syöty suola/sokeri ja saanto |
+| #1144 | Graavisiika | 14 g lisätyn sokerin ylärajakomponentti 13,986 g HH laskettu; siian tuotetietue, graavauksen jälkeinen syöty suola/sokeri ja saanto HOLD |
 | #1144 | Raejuustoleipä | HOLD: raejuuston täsmätuote, munamassa ja parmesaanin paino |
 | #1144 | Lohi-katkarapupaprikat | Kala-/äyriäiskomponentti laskettu; koko resepti HOLD |
 | #1144 | Karjalanpiirakat | Perusmassan komponenttisumma laskettu; kaulintajauho, voi ja prosessisaanto HOLD |
@@ -100,7 +100,7 @@ Tofun 450 g on reseptissä nimenomaisesti valutettu paino. AFCD:n tällä hetkel
 | #1146 | Sardiinileipä | HOLD: leivän paino, sardiinien valutettu massa ja Sipaisu-tuote |
 
 
-## 5. Ylärajatut lisäainesosakomponentit – simit ja graavisiika
+## 6. Ylärajatut lisäainesosakomponentit – simit ja graavisiika
 
 Nämä laskelmat kuvaavat reseptiin tarjottuja tai lisättyjä määriä ennen syödyn osuuden varmistamista. Ne eivät ole reseptin lopullisia ravintoarvoja.
 
@@ -134,7 +134,7 @@ Reseptiblobi: `3d26ab88755d4baac9d0d886cfe18f7f8d73f8c0`. Resepti lisää 14 g s
 
 13,986 g on graavausseokseen lisätyn sokerin yläraja koko erälle, ei kalaan jäävä tai syöty hiilihydraattimäärä. Graavausnesteeseen jäävä ja pois valutettu sokeri sekä kalan pintaan/annoksiin jäävä osuus on vielä määrittämättä. Vastaavasti 22 g:n lisättyä suolaa ei voi kirjata suoraan syödyksi natriumiksi.
 
-## 6. Lähteet ja laskentatietueet
+## 7. Lähteet ja laskentatietueet
 
 Koostumusrekisterin alkuperäiset tietueet ovat tiedostossa `docs/nutrition/food-records.json` (THL/Fineli, CC BY 4.0 soveltuvissa tietueissa). Tässä käytetyt tunnisteet:
 - Täsmärekisteriblobissa käytetyt tietueet: `fineli-100-release-20` (täysjyväruisjauho), `fineli-110-release-20` (puolikarkea vehnäjauho), `fineli-689-2026-10-24` (täysmaito), `fineli-500-release-20` (voi), `fineli-1-release-20` (sokeri), `fineli-379-release-20` (manteli), `fineli-11087-2026-10-24` (vanha tahinipoiminta skenaariossa; ristiriita `fineli-11087-release-20`-poiminnan kanssa), `fineli-385-release-20` (kuorellinen seesaminsiemen), `fineli-1-2026-10-25` (sokerin tl-massamuunnos), `fineli-34255-search-snapshot-2026-10-22` (kasvatettu lohifilee) ja `fineli-835-release-20` (katkarapu).
