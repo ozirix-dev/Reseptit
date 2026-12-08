@@ -6,10 +6,10 @@ category: "aamupala"
 language: "fi"
 status: "draft"
 time_total_min: null
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 0.33
+carbs_total_per_serving_g: 0.33
+protein_per_serving_g: 13.87
+fat_per_serving_g: 10.16
 translation_languages: []
 translation_status: {"en":"missing","sv":"missing","th":"missing"}
 servings: 1
@@ -20,7 +20,7 @@ ingredients:
   - amount: 2
     unit: "kpl"
     item: "kananmunaa"
-    note: "Ehjiä kuorineen; kaksi munaa on alustava annosmäärä."
+    note: "Ehjiä kuorineen; ravintovertailun annos on kaksi M-kokoista munaa (110 g syötävää). Todellinen massa vaihtelee; valmistuslähteen suuret munat eivät lukitse M-kokoa tai kypsennysaikaa."
 ---
 
 # Airfryer-kananmunat
@@ -37,7 +37,8 @@ Kananmunat kypsennetään kuorineen kiertoilmakypsentimessä ilman keitinvettä.
 ## Muistiinpanot
 
 - Ensimmäisellä kerralla tee pieni koe-erä. Tämä ohje tavoittelee täyttä kypsyyttä myös riskiryhmien tarjoilua varten; noudata valmistajan käyttöohjetta. Pese kädet, välineet, airfryer-kori/laitteen kosketuspinnat ja työtasot ennen ja jälkeen raakojen munien käsittelyn; vältä ristikontaminaatiota. FDA:n munaturvallisuusohje tukee tätä hygieniakäytäntöä sekä vaatimusta, että valkuainen ja keltuainen ovat kiinteät; se ei määritä tämän laitteen kypsennysaikaa.
-- Sisältää kananmunaa. Ravintoarvot ja GK määrittämättä; ei vielä erillistä ruokavalioluokitusta.
+- Sisältää kananmunaa. Ei erillistä ruokavalioluokitusta.
+- Ravintovertailu (C3 #7501218878, aritmetiikka #7501231475): Fineli Release 20 #8513 keitetty kuorittu muna; 110 g syötävää / annos (2 × M-koko 55 g). Per 100 g: CHO 0,3 g, kuitu 0, polyolit 0, P 12,61 g, F 9,24 g → annos HH/netto 0,330 g, P 13,871 g, F 10,164 g (frontmatter pyöristetty 0,33 / 13,87 / 10,16). Kuitu/polyolit 0, joten total=net tässä vertailussa. Todellinen munamassa vaihtelee; Food Networkin suuret munat eivät vahvista M-kokoa tai 15 min kypsennystä. GK: ei määritetty. RELEASE HOLD.
 
 ## Lähteet
 

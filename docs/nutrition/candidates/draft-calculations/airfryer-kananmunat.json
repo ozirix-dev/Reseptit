@@ -1,0 +1,53 @@
+{
+  "recipeId": "airfryer-kananmunat",
+  "calculatedAt": "2026-12-08",
+  "servings": 1,
+  "reviewerStatus": "C3 SCENARIO ONLY — not locked publication macros",
+  "scope": "Comparison portion: two M-size hard-cooked peeled eggs, 110 g edible total. Fineli Release 20 #8513. Does not prove Food Network large-egg cook time or device yield.",
+  "c3Comments": [
+    "https://github.com/ozirix-dev/Reseptit/pull/1133#issuecomment-7501218878",
+    "https://github.com/ozirix-dev/Reseptit/pull/1133#issuecomment-7501231475",
+    "https://github.com/ozirix-dev/Reseptit/pull/1133#issuecomment-7510134788"
+  ],
+  "carbohydrateOutput": "AVAILABLE_EXCLUDING_FIBRE",
+  "perServing": {
+    "carbohydrate_available_g": 0.33,
+    "carbohydrate_total_g": 0.33,
+    "protein_g": 13.87,
+    "fat_g": 10.16,
+    "fibre_g": 0,
+    "polyols_g": 0,
+    "glycemicLoad": null
+  },
+  "ingredients": [
+    {
+      "item": "kananmunaa, keitetty kuorittu",
+      "amount": 110,
+      "unit": "g",
+      "state": "hard-cooked, peeled edible",
+      "matchEvidence": "Fineli Release 20 food #8513; M-size edible 55 g × 2 as C3 comparison assumption.",
+      "edibleFraction": 1,
+      "retainedFraction": 1,
+      "record": {
+        "id": "fineli-8513-release-20",
+        "name": "KANANMUNA, KEITETTY, KUORITTU",
+        "sourceUrl": "https://fineli.fi/fineli/fi/elintarvikkeet/8513",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "basis": "per100g-edible",
+        "per100g": {
+          "carbohydrate": 0.3,
+          "fibre": 0,
+          "polyols": 0,
+          "protein": 12.61,
+          "fat": 9.24
+        }
+      }
+    }
+  ],
+  "holds": [
+    "Egg size/mass not locked to Food Network large eggs",
+    "Device-specific doneness still HOLD",
+    "GK unavailable",
+    "Draft only; not publication approval"
+  ]
+}
