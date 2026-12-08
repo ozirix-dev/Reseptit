@@ -237,7 +237,7 @@ function Check-Case {
     }
     if ($Name -eq 'runtime-missing-supabase-cli') {
         $blocked = @($receipt.checks | Where-Object status -ne 'NOT_RUN')
-        if ($blocked.Count -ne 1 -or $blocked[0].task -notin @('pages','integration','browser') -or
+        if ($blocked.Count -ne 1 -or $blocked[0].task -cne $Extra.Task -or
             $blocked[0].status -ne 'BLOCKED' -or $global:qa_npxProbeCalls -ne 1 -or
             $global:qa_runtimeCalls -ne 0 -or $global:qa_previewCalls -ne 0 -or
             $null -ne $blocked[0].command) {
@@ -348,7 +348,7 @@ foreach ($task in 'pages','integration','browser') {
     $global:qa_npxProbeCalls = 0
     $global:qa_runtimeCalls = 0
     $global:qa_previewCalls = 0
-    Check-Case runtime-missing-supabase-cli BLOCKED NOT_REQUESTED LOCAL_SUPABASE_CLI_UNAVAILABLE 1 '' @{Task=$task}
+    Check-Case "runtime-$task-missing-supabase-cli" BLOCKED NOT_REQUESTED LOCAL_SUPABASE_CLI_UNAVAILABLE 1 '' @{Task=$task}
 }
 $global:qa_missingSupabaseCli = $false
 if ($global:qa_runtimeCalls -ne 0 -or $global:qa_previewCalls -ne 0) { throw 'WhatIf dispatched runtime work' }
