@@ -86,6 +86,7 @@ export default function RecipeBookDialog({ config, onClose }: { config: BookConf
   const refreshButton = useRef<HTMLButtonElement>(null);
   const nextAuthFocus = useRef<"email" | "code" | "book" | null>(null);
   const nextPageFocus = useRef<{ kind: PageKind; origin: HTMLElement; index: number | null; onlyIfRemoved?: boolean } | null>(null);
+  const keepRefreshFocus = useRef(false);
   const continueButton = useRef<HTMLButtonElement>(null);
   const retryButton = useRef<HTMLButtonElement>(null);
   const lastRequest = useRef<PendingWrite | undefined>(undefined);
@@ -138,6 +139,23 @@ export default function RecipeBookDialog({ config, onClose }: { config: BookConf
     const heading = dialog.current?.querySelector<HTMLElement>(`[data-book-page-heading="${kind}"]`);
     (target ?? heading ?? (kind === "editorial" ? refreshButton.current : null))?.focus();
   }, [pending, book, queue]);
+
+  // Dirty editor fieldset disable can eject focus during refresh. Restore only
+  // when focus escaped to body/disabled fieldset — never steal deliberate Tab.
+  useLayoutEffect(() => {
+    if (!pending) {
+      keepRefreshFocus.current = false;
+      return;
+    }
+    if (!keepRefreshFocus.current) return;
+    const origin = refreshButton.current;
+    if (!origin?.isConnected || !origin.getClientRects().length) return;
+    const active = document.activeElement;
+    if (active === origin) return;
+    const escaped = active === document.body ||
+      (active instanceof HTMLElement && !!active.closest("fieldset[disabled]"));
+    if (escaped) origin.focus({ preventScroll: true });
+  }, [pending]);
 
   function restoreFocus(origin: HTMLElement | null) {
     requestAnimationFrame(() => {
@@ -212,7 +230,7 @@ export default function RecipeBookDialog({ config, onClose }: { config: BookConf
 
   function refreshBook() {
     const previous = new Map(book.proposals.map(item => [item.id, item.status]));
-    const origin = refreshButton.current;
+    keepRefreshFocus.current = true;
     void execute(() => refresh(token, proposals => {
       const active = document.activeElement;
       if (active instanceof HTMLElement) {
@@ -228,14 +246,6 @@ export default function RecipeBookDialog({ config, onClose }: { config: BookConf
         setNotice("Ehdotuksen uusi tila: " + messages[changed[0].status]);
       } else setNotice("Ehdotusten tilat päivitettiin.");
     }));
-    // Keep visible focus on the refresh control while pending. Disabling the
-    // editor fieldset (dirty form) can otherwise drop focus before the gated
-    // list read resolves — flaky :focus wait in navigation.browser.test.ts.
-    requestAnimationFrame(() => {
-      if (origin?.isConnected && origin.getClientRects().length) {
-        origin.focus({ preventScroll: true });
-      }
-    });
   }
 
   function retryProposalCheck(id: string, origin: HTMLButtonElement) {
