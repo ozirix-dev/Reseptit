@@ -8,7 +8,7 @@
   Repair requires an explicitly approved HEAD, static and actual tool versions,
   the full installed runtime-tree SHA-256, and -ApproveNpmCi.
   Nonstandard runtimes, ambient Node/npm/proxy overrides and project npmrc or
-  shrinkwrap overrides block Repair. Child npm receives an explicit environment
+  shrinkwrap overrides and Vite dotenv inputs block Repair. Child npm receives an explicit environment
   and fresh empty user/global config files, cache and home in a unique scratch
   directory. No user config, credentials, feature flags or image-root overrides
   are inherited. Scratch files are retained for diagnosis. This is not an OS
@@ -18,7 +18,8 @@
   No process is terminated by this script: stop the owned QA launcher normally
   and inspect again. npm ci replaces node_modules and can run lifecycle scripts;
   npm/build may also write caches and generated output. No reset, clean or deploy.
-  SelfTest uses only disposable fixtures and simulated install/build callbacks.
+  SelfTest uses disposable fixtures, simulated stage callbacks, and an offline
+  dependency-free npm child-process fixture; never the actual QA clone.
 #>
 [CmdletBinding(SupportsShouldProcess=$true, ConfirmImpact='High')]
 param(
@@ -149,6 +150,13 @@ function Get-QaRuntimeConfigBlockers([string]$Repo,[string]$Site) {
     foreach ($dir in @($Repo,$Site)) {
         if (Test-Path -LiteralPath (Join-Path $dir '.npmrc') -ErrorAction Stop) {
             'PROJECT_NPMRC_PRESENT'
+        }
+        # Vite build defaults to production mode and loads these files even
+        # when the child process inherits no VITE_* environment variables.
+        foreach ($name in @('.env','.env.local','.env.production','.env.production.local')) {
+            if (Test-Path -LiteralPath (Join-Path $dir $name) -ErrorAction Stop) {
+                'PROJECT_DOTENV_PRESENT'
+            }
         }
     }
     if (Test-Path -LiteralPath (Join-Path $Site 'npm-shrinkwrap.json') -ErrorAction Stop) {
@@ -447,6 +455,16 @@ if ($SelfTest) {
         Assert-Test (@(Get-QaRuntimeConfigBlockers $fixtureRepo $runtimeFixture) -contains 'PROJECT_NPMRC_PRESENT') 'project npmrc refused'
         [IO.File]::WriteAllText((Join-Path $runtimeFixture 'npm-shrinkwrap.json'),'{}')
         Assert-Test (@(Get-QaRuntimeConfigBlockers $fixtureRepo $runtimeFixture) -contains 'UNAPPROVED_SHRINKWRAP_PRESENT') 'shrinkwrap refused'
+        foreach ($dir in @($fixtureRepo,$runtimeFixture)) {
+            foreach ($name in @('.env','.env.local','.env.production','.env.production.local')) {
+                $dotenv=Join-Path $dir $name
+                [IO.File]::WriteAllText($dotenv,'VITE_RECIPAVO_BOOK_ENABLED=true')
+                Assert-Test (@(Get-QaRuntimeConfigBlockers $fixtureRepo $runtimeFixture) -contains 'PROJECT_DOTENV_PRESENT') "dotenv refused: $name"
+                [IO.File]::Delete($dotenv)
+            }
+        }
+        [IO.File]::WriteAllText((Join-Path $runtimeFixture '.env.example'),'example only')
+        Assert-Test (@(Get-QaRuntimeConfigBlockers $fixtureRepo $runtimeFixture) -notcontains 'PROJECT_DOTENV_PRESENT') 'example dotenv is not loaded by Vite'
         Remove-Item -LiteralPath $runtimeFixture -Recurse -Force -ErrorAction Stop
         [IO.File]::WriteAllText((Join-Path $fixtureRepo 'tracked.txt'),'fixture')
         $null=Invoke-QaGit $fixtureRepo @('add','--','tracked.txt')
@@ -476,6 +494,45 @@ if ($SelfTest) {
         $caught=$false
         try { $null=Invoke-QaGit $fixtureRepo @('rev-parse','--verify','refs/heads/not-present') } catch { $caught=$_.Exception.Message -like 'HOLD: git rev-parse failed*' }
         Assert-Test $caught 'real failed Git command'
+
+        # Real controlled npm process, restricted to a dependency-free,
+        # disposable offline fixture. PATH discovery is test-only; the actual
+        # Repair path still requires the approved standard runtime digest.
+        $testNode=(Get-Command node.exe -CommandType Application -ErrorAction Stop).Source
+        $testNode=Assert-PlainPath $testNode
+        $testRoot=Split-Path -Parent $testNode
+        $testCli=Assert-PlainPath (Join-Path $testRoot 'node_modules\npm\bin\npm-cli.js')
+        $testRuntime=[pscustomobject]@{Root=$testRoot;NodeFile=$testNode;NpmCli=$testCli}
+        $testSite=Join-Path $fixtureRepo 'npm-child-site'
+        $testScratch=Join-Path $fixtureRepo 'npm-child-scratch'
+        [void][IO.Directory]::CreateDirectory($testSite)
+        [void][IO.Directory]::CreateDirectory($testScratch)
+        foreach ($dir in @('home','appdata','localappdata','temp','cache')) {
+            [void][IO.Directory]::CreateDirectory((Join-Path $testScratch $dir))
+        }
+        foreach ($name in @('user.npmrc','global.npmrc')) {
+            [IO.File]::WriteAllText((Join-Path $testScratch $name),'')
+        }
+        [IO.File]::WriteAllText((Join-Path $testSite 'package.json'),
+            '{"name":"kmc-offline-fixture","version":"1.0.0","private":true,"scripts":{"build":"node fixture-build.cjs"}}')
+        [IO.File]::WriteAllText((Join-Path $testSite 'package-lock.json'),
+            '{"name":"kmc-offline-fixture","version":"1.0.0","lockfileVersion":3,"requires":true,"packages":{"":{"name":"kmc-offline-fixture","version":"1.0.0"}}}')
+        [IO.File]::WriteAllText((Join-Path $testSite 'fixture-build.cjs'),
+            'if (process.env.NODE_OPTIONS !== undefined || process.env.VITE_RECIPAVO_BOOK_ENABLED !== undefined) process.exit(19); require("node:fs").writeFileSync("build-marker.txt","controlled-child-ok");')
+        $savedNodeOptions=[Environment]::GetEnvironmentVariable('NODE_OPTIONS','Process')
+        $savedBookFlag=[Environment]::GetEnvironmentVariable('VITE_RECIPAVO_BOOK_ENABLED','Process')
+        try {
+            [Environment]::SetEnvironmentVariable('NODE_OPTIONS','--kmc-invalid-fixture-option','Process')
+            [Environment]::SetEnvironmentVariable('VITE_RECIPAVO_BOOK_ENABLED','true','Process')
+            $actual=Invoke-QaControlledNode $testRuntime $testScratch $testSite @('--version') 'fixture node version' $true
+            Assert-Test ($actual -match '^v[0-9]+\.[0-9]+\.[0-9]+$') 'real controlled Node process'
+            Invoke-QaControlledNode $testRuntime $testScratch $testSite @($testCli,'--prefix',$testSite,'ci','--offline','--no-fund','--no-audit') 'offline fixture npm ci'
+            Invoke-QaControlledNode $testRuntime $testScratch $testSite @($testCli,'--prefix',$testSite,'run','build','--offline') 'offline fixture npm build'
+            Assert-Test ([IO.File]::ReadAllText((Join-Path $testSite 'build-marker.txt')) -ceq 'controlled-child-ok') 'real npm lifecycle child and isolated environment'
+        } finally {
+            [Environment]::SetEnvironmentVariable('NODE_OPTIONS',$savedNodeOptions,'Process')
+            [Environment]::SetEnvironmentVariable('VITE_RECIPAVO_BOOK_ENABLED',$savedBookFlag,'Process')
+        }
     } finally {
         # Git objects can have the Windows read-only attribute. This directory
         # was created by this SelfTest with a unique random name; never clean a real checkout.
