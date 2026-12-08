@@ -255,6 +255,28 @@ if ($SelfTest) {
         finally { $stream.Dispose() }
         Assert-Test ((Get-BindingState $temp) -eq 'EXCLUSIVE_READ_OK') 'released lock'
     } finally { [IO.File]::Delete($temp) }
+    # Exercise the real read-only Git snapshot against a disposable local clone-shaped repo.
+    $fixtureRepo=[IO.Path]::Combine([IO.Path]::GetTempPath(),('kmc-qa-git-'+[guid]::NewGuid().ToString('N')))
+    [void][IO.Directory]::CreateDirectory($fixtureRepo)
+    try {
+        $null=Invoke-QaGit $fixtureRepo @('init','-q','-b','main')
+        $null=Invoke-QaGit $fixtureRepo @('-c','user.name=KMC fixture','-c','user.email=kmc@example.invalid','-c','commit.gpgsign=false','commit','--allow-empty','-qm','fixture')
+        $null=Invoke-QaGit $fixtureRepo @('remote','add','origin','https://github.com/ozirix-dev/Reseptit.git')
+        $clean=Get-QaSnapshot $fixtureRepo
+        Assert-Test ($clean.OriginOK -and $clean.TopLevelOK -and $clean.Branch -ceq 'main' -and $clean.DirtyCount -eq 0) 'real clean Git snapshot'
+        [IO.File]::WriteAllText((Join-Path $fixtureRepo 'untracked.txt'),'fixture')
+        $dirty=Get-QaSnapshot $fixtureRepo
+        Assert-Test ($dirty.DirtyCount -eq 1 -and $dirty.Head -ceq $clean.Head) 'real dirty Git snapshot remains inspectable'
+        $null=Invoke-QaGit $fixtureRepo @('checkout','-qb','fixture-branch')
+        $wrongBranch=Get-QaSnapshot $fixtureRepo
+        Assert-Test ($wrongBranch.Branch -ceq 'fixture-branch' -and $wrongBranch.DirtyCount -eq 1) 'real wrong branch remains inspectable'
+        $null=Invoke-QaGit $fixtureRepo @('config','--local','remote.origin.url','https://example.invalid/fixture.git')
+        $wrongOrigin=Get-QaSnapshot $fixtureRepo
+        Assert-Test (-not $wrongOrigin.OriginOK -and $wrongOrigin.Branch -ceq 'NOT CHECKED') 'real wrong origin refused'
+        $caught=$false
+        try { $null=Invoke-QaGit $fixtureRepo @('rev-parse','--verify','refs/heads/not-present') } catch { $caught=$_.Exception.Message -like 'HOLD: git rev-parse failed*' }
+        Assert-Test $caught 'real failed Git command'
+    } finally { [IO.Directory]::Delete($fixtureRepo,$true) }
     Write-Output 'KMC QA NPM RECOVERY SELFTEST PASS (isolated fixtures; no real QA repair)'
     return
 }
