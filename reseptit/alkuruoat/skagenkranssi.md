@@ -95,13 +95,13 @@ Rapea lehtitaikinakranssi ja sitruunalla maustettu kermainen katkaraputäyte sop
 3. Sulata kypsät, sellaisenaan syötävät katkaravut pakkauksen ohjeen mukaisesti, mieluiten jääkaapissa ohjeen salliessa. Valuta sulaneet ravut ja kuivaa ne talouspaperilla. Pidä myös koristeluun varatut ravut kylmässä.
 4. Yhdistä täytteeseen varatut katkaravut, tuorejuusto, ranskankerma, majoneesi, hienonnettu tilli ja punasipuli. Mausta sitruunamehulla, suolalla ja pippurilla.
 5. Leikkaa jäähtynyt kranssi vaakasuunnassa kahteen osaan. Levitä täytettä alaosaan ja nosta yläosa paikalleen. Varaa pieni määrä täytettä koristeiden kiinnittämiseen pinnalle.
-6. Jos ruokailijoihin kuuluu raskaana olevia, iäkkäitä tai vastustuskyvyltään heikentyneitä, kokoa heille erillinen annos ilman pastöroimatonta tai pastöroinniltaan tuntematonta mätiä ennen muun kranssin koristelua. Koristele loput kranssista mädillä, kypsillä katkaravuilla, sitruunalla ja tillillä. Pidä annokset jääkaapissa tarjoiluun asti.
+6. Jos ruokailijoihin kuuluu raskaana olevia, iäkkäitä tai vastustuskyvyltään heikentyneitä, kokoa heille erillinen annos ilman pastöroimatonta tai pastöroinniltaan tuntematonta mätiä ennen muun kranssin koristelua. Käytä puhtaita välineitä ja älä anna erillisen annoksen koskettaa mätillä koristeltua osaa. Peitä annos erillään ja pidä se selkeästi erillään tarjoiluun asti. Koristele loput kranssista mädillä, kypsillä katkaravuilla, sitruunalla ja tillillä. Pidä molemmat annokset jääkaapissa tarjoiluun asti.
 
 ## Muistiinpanot
 
 - Paistoaika noin 25 minuuttia. Tarkkaa kokonaisaikaa ei ole ilmoitettu; jäähdytykseen on varattava aikaa.
 - Täyte ei käy uunissa. Käytä kypsiä, sellaisenaan syötäviä katkarapuja, pidä täyte kylmänä ja kokoa se täysin jäähtyneelle pohjalle.
-- Ruokaviraston mukaan riskiryhmille pastöroimaton mäti ja kypsentämättömät äyriäiset sopivat vain vähintään 70 °C:een kauttaaltaan kuumennettuina. Tässä kylmässä ohjeessa käytä erilliseen annokseen vain kypsiä, sellaisenaan syötäviä rapuja ja jätä epävarma mäti kokonaan pois.
+- Ruokaviraston mukaan riskiryhmille pastöroimaton mäti ja kypsentämättömät äyriäiset sopivat vain vähintään 70 °C:een kauttaaltaan kuumennettuina. Tässä kylmässä ohjeessa käytä erilliseen annokseen vain kypsiä, sellaisenaan syötäviä rapuja ja jätä epävarma mäti kokonaan pois. Pidä erillinen annos puhtailla välineillä valmistettuna ja peitettynä erillään ristikontaminaation välttämiseksi.
 - Sisältää äyriäisiä, maitoa, kananmunaa, seesamia ja mädin vuoksi kalaa. Tavallinen lehtitaikina sisältää vehnää (gluteenia). Tarkista myös majoneesin ja muiden tuotteiden allergeenimerkinnät.
 - Kranssi on lähteen mukaan parhaimmillaan kokoamispäivänä. Noudata mädin ja muiden helposti pilaantuvien tuotteiden tiukimpia säilytysohjeita. Säilytä mäti mieluiten 0–3 °C:ssa ja käytä pakastettu, sulatettu mäti vuorokauden kuluessa. Tämä ei takaa kootun kranssin säilyvyyttä vuorokaudeksi. Älä säilytä pitkään lämpimänä ollutta täytettä seuraavaan tarjoiluun. Leipäveitsi helpottaa annospalojen leikkaamista.
 - Ravintoarvot ja glykeeminen kuorma (GK) ovat määrittämättä. Ei keto-, VHH- tai gluteenitonta luokitusta.
