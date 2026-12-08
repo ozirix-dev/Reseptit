@@ -254,10 +254,31 @@ try {
         $check.sourceSha256 = (Get-FileHash -LiteralPath $source -Algorithm SHA256).Hash.ToLowerInvariant()
         if (-not (Get-Command node -CommandType Application -ErrorAction SilentlyContinue) -or
             ($step.dependency -and -not (Test-Path -LiteralPath (Join-Path $root $step.dependency))) -or
-            ($step.runtime -and -not (Get-Command npx.cmd -ErrorAction SilentlyContinue)) -or
             ($step.npm -and -not (Get-Command npm.cmd -ErrorAction SilentlyContinue))) {
             $check.status = 'BLOCKED'
             throw 'LOCAL_DEPENDENCY_MISSING'
+        }
+        if ($check.task -eq 'pages') {
+            # The Pages runtime child invokes this exact command from the repository root.
+            # Resolve it here so a missing CLI is a preflight BLOCKED result, not a test FAIL.
+            if (-not (Get-Command npx.cmd -ErrorAction SilentlyContinue)) {
+                $check.status = 'BLOCKED'
+                throw 'LOCAL_SUPABASE_CLI_UNAVAILABLE'
+            }
+            $cliExit = 1
+            Push-Location -LiteralPath $root
+            try {
+                & npx.cmd --no-install supabase --version *> $null
+                $cliExit = $LASTEXITCODE
+            } catch {
+                $cliExit = 1
+            } finally {
+                Pop-Location
+            }
+            if ($cliExit -ne 0) {
+                $check.status = 'BLOCKED'
+                throw 'LOCAL_SUPABASE_CLI_UNAVAILABLE'
+            }
         }
         if ($check.task -eq 'glycemic') {
             $env:PROJECT_IMAGE_ROOT = (Resolve-Path -LiteralPath $ImageRoot).ProviderPath
