@@ -4,7 +4,16 @@
   Inspect or recover an npm EPERM failure in the isolated Recipavo QA clone.
 .DESCRIPTION
   Inspect is the default and does not install, build or terminate processes.
-  Repair requires an explicitly approved HEAD, tool versions and -ApproveNpmCi.
+  Inspect reads the standard Program Files Node installation without executing it.
+  Repair requires an explicitly approved HEAD, static and actual tool versions,
+  the full installed runtime-tree SHA-256, and -ApproveNpmCi.
+  Nonstandard runtimes, ambient Node/npm/proxy overrides and project npmrc or
+  shrinkwrap overrides block Repair. Child npm receives an explicit environment
+  and fresh empty user/global config files, cache and home in a unique scratch
+  directory. No user config, credentials, feature flags or image-root overrides
+  are inherited. Scratch files are retained for diagnosis. This is not an OS
+  sandbox: approved npm lifecycle/build code can still have side effects.
+  A trusted OS installation and exclusive QA use are prerequisites.
   A matching preview or inaccessible process/locked binding blocks Repair.
   No process is terminated by this script: stop the owned QA launcher normally
   and inspect again. npm ci replaces node_modules and can run lifecycle scripts;
@@ -18,6 +27,7 @@ param(
     [string]$ExpectedHead,
     [string]$ExpectedNodeVersion,
     [string]$ExpectedNpmVersion,
+    [string]$ExpectedRuntimeSha256,
     [switch]$ApproveNpmCi,
     [switch]$SelfTest
 )
@@ -79,8 +89,151 @@ function Get-SingleLine([object[]]$Lines, [string]$Label) {
     return ([string]$Lines[0]).Trim()
 }
 
+# Runtime identity is derived from the OS known folder, never PATH. Inspect
+# performs static reads only; it cannot start a PATH shim or NODE_OPTIONS preload.
+function Get-PlainTreeDigest([string]$Root) {
+    $rootPath=Assert-PlainPath $Root
+    Assert-PlainTree $rootPath
+    $paths=[string[]]@(Get-ChildItem -LiteralPath $rootPath -File -Recurse -Force -ErrorAction Stop |
+        ForEach-Object { [IO.Path]::GetRelativePath($rootPath,$_.FullName) })
+    if ($paths.Count -eq 0) { throw 'HOLD: empty runtime tree' }
+    [Array]::Sort($paths,[StringComparer]::Ordinal)
+    $records=foreach ($rel in $paths) {
+        $file=Assert-PlainPath (Join-Path $rootPath $rel)
+        $hash=(Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash.ToLowerInvariant()
+        $rel.Replace('\','/') + ' ' + $hash
+    }
+    $sha=[Security.Cryptography.SHA256]::Create()
+    try {
+        $bytes=[Text.Encoding]::UTF8.GetBytes(($records -join "`n") + "`n")
+        return [BitConverter]::ToString($sha.ComputeHash($bytes)).Replace('-','').ToLowerInvariant()
+    } finally { $sha.Dispose() }
+}
+
+function Get-QaRuntimeIdentity {
+    if (-not [Environment]::Is64BitProcess) { throw 'HOLD: 64-bit PS7 required' }
+    $programFiles=[Environment]::GetFolderPath([Environment+SpecialFolder]::ProgramFiles)
+    if ([string]::IsNullOrWhiteSpace($programFiles)) { throw 'HOLD: Program Files unavailable' }
+    $root=Assert-PlainPath (Join-Path $programFiles 'nodejs')
+    $node=Join-Path $root 'node.exe'
+    $cli=Join-Path $root 'node_modules\npm\bin\npm-cli.js'
+    $manifest=Join-Path $root 'node_modules\npm\package.json'
+    foreach ($file in @($node,$cli,$manifest,(Join-Path $root 'npm.cmd'))) {
+        $null=Assert-PlainPath $file
+        if (-not [IO.File]::Exists($file)) { throw 'HOLD: standard Node/npm installation incomplete' }
+    }
+    $version=[string][Diagnostics.FileVersionInfo]::GetVersionInfo($node).ProductVersion
+    if ($version -notmatch '^v?([0-9]+\.[0-9]+\.[0-9]+)(?:\.0)?$') {
+        throw 'HOLD: Node static version unavailable'
+    }
+    $nodeVersion='v'+$Matches[1]
+    $npmManifest=Get-Content -LiteralPath $manifest -Raw -ErrorAction Stop | ConvertFrom-Json -ErrorAction Stop
+    if ($npmManifest.name -cne 'npm' -or [string]$npmManifest.version -cnotmatch '^[0-9]+\.[0-9]+\.[0-9]+$') {
+        throw 'HOLD: npm static version unavailable'
+    }
+    return [pscustomobject]@{
+        Root=$root; NodeFile=$node; NpmCli=$cli; NodeVersion=$nodeVersion
+        NpmVersion=[string]$npmManifest.version; Digest=(Get-PlainTreeDigest $root)
+    }
+}
+
+function Get-QaRuntimeEnvironmentBlockers([string[]]$Names) {
+    # Never inspect or print values. Reject execution/configuration overrides;
+    # all other inherited variables are dropped from the actual npm child.
+    if (@($Names | Where-Object {
+        $_ -match '^(NODE(?:_|$)|NPM(?:_|$)|COREPACK_|NVM_|VOLTA_|(?:HTTP|HTTPS|ALL|NO)_PROXY$|SSL_CERT_(?:FILE|DIR)$|CURL_CA_BUNDLE$)'
+    }).Count -gt 0) { 'RUNTIME_ENVIRONMENT_OVERRIDE' }
+}
+
+function Get-QaRuntimeConfigBlockers([string]$Repo,[string]$Site) {
+    foreach ($dir in @($Repo,$Site)) {
+        if (Test-Path -LiteralPath (Join-Path $dir '.npmrc') -ErrorAction Stop) {
+            'PROJECT_NPMRC_PRESENT'
+        }
+    }
+    if (Test-Path -LiteralPath (Join-Path $Site 'npm-shrinkwrap.json') -ErrorAction Stop) {
+        'UNAPPROVED_SHRINKWRAP_PRESENT'
+    }
+}
+
+function Assert-QaRuntimeApproval($Runtime,[string]$Digest,[string]$Node,[string]$Npm) {
+    if ($null -eq $Runtime -or $Digest -cnotmatch '^[a-f0-9]{64}$' -or $Runtime.Digest -cne $Digest -or
+        $Runtime.NodeVersion -cne $Node -or $Runtime.NpmVersion -cne $Npm) {
+        throw 'HOLD: approved runtime identity or static versions differ'
+    }
+}
+
+function New-QaNpmSandbox {
+    $local=[Environment]::GetFolderPath([Environment+SpecialFolder]::LocalApplicationData)
+    if ([string]::IsNullOrWhiteSpace($local)) { throw 'HOLD: local app data unavailable' }
+    $parent=Assert-PlainPath (Join-Path $local 'Temp')
+    $root=Join-Path $parent ('kmc-qa-npm-recovery-'+[guid]::NewGuid().ToString('N'))
+    if (Test-Path -LiteralPath $root) { throw 'HOLD: scratch collision' }
+    [void][IO.Directory]::CreateDirectory($root)
+    $null=Assert-PlainPath $root
+    foreach ($dir in @('home','appdata','localappdata','temp','cache')) {
+        [void][IO.Directory]::CreateDirectory((Join-Path $root $dir))
+    }
+    foreach ($name in @('user.npmrc','global.npmrc')) {
+        $stream=[IO.File]::Open((Join-Path $root $name),[IO.FileMode]::CreateNew,[IO.FileAccess]::Write,[IO.FileShare]::None)
+        $stream.Dispose()
+    }
+    return $root
+}
+
+function New-QaNodeStartInfo($Runtime,[string]$Scratch,[string]$Site,[string[]]$Arguments,[bool]$Capture) {
+    $windows=[Environment]::GetFolderPath([Environment+SpecialFolder]::Windows)
+    $system=[Environment]::SystemDirectory
+    $programFiles=[Environment]::GetFolderPath([Environment+SpecialFolder]::ProgramFiles)
+    $cmd=Assert-PlainPath (Join-Path $system 'cmd.exe')
+    $psi=[Diagnostics.ProcessStartInfo]::new()
+    $psi.FileName=$Runtime.NodeFile
+    $psi.WorkingDirectory=$Site
+    $psi.UseShellExecute=$false
+    $psi.RedirectStandardOutput=$Capture
+    $psi.RedirectStandardError=$Capture
+    $psi.Environment.Clear()
+    # Allowlist only; npm's lifecycle scripts inherit this controlled context.
+    $values=@{
+        SystemRoot=$windows; windir=$windows; SystemDrive=([IO.Path]::GetPathRoot($windows).TrimEnd('\'))
+        ProgramFiles=$programFiles; ComSpec=$cmd; Path=($Runtime.Root+';'+$system+';'+$windows)
+        PATHEXT='.COM;.EXE;.BAT;.CMD'; NoDefaultCurrentDirectoryInExePath='1'
+        USERPROFILE=(Join-Path $Scratch 'home'); HOME=(Join-Path $Scratch 'home')
+        APPDATA=(Join-Path $Scratch 'appdata'); LOCALAPPDATA=(Join-Path $Scratch 'localappdata')
+        TEMP=(Join-Path $Scratch 'temp'); TMP=(Join-Path $Scratch 'temp')
+        NPM_CONFIG_USERCONFIG=(Join-Path $Scratch 'user.npmrc')
+        NPM_CONFIG_GLOBALCONFIG=(Join-Path $Scratch 'global.npmrc')
+        NPM_CONFIG_CACHE=(Join-Path $Scratch 'cache')
+        NPM_CONFIG_SCRIPT_SHELL=$cmd; NPM_CONFIG_GLOBAL='false'
+        NPM_CONFIG_REGISTRY='https://registry.npmjs.org/'; NPM_CONFIG_STRICT_SSL='true'
+        NPM_CONFIG_AUDIT='false'; NPM_CONFIG_FUND='false'
+    }
+    foreach ($name in $values.Keys) { $psi.Environment[$name]=[string]$values[$name] }
+    foreach ($arg in $Arguments) { [void]$psi.ArgumentList.Add($arg) }
+    return $psi
+}
+
+function Invoke-QaControlledNode($Runtime,[string]$Scratch,[string]$Site,[string[]]$Arguments,[string]$Label,[bool]$Capture=$false) {
+    $psi=New-QaNodeStartInfo $Runtime $Scratch $Site $Arguments $Capture
+    $proc=[Diagnostics.Process]::Start($psi)
+    try {
+        if ($Capture) {
+            $out=$proc.StandardOutput.ReadToEndAsync()
+            $err=$proc.StandardError.ReadToEndAsync()
+        }
+        $proc.WaitForExit()
+        if ($proc.ExitCode -ne 0) { throw "HOLD: $Label failed (exit $($proc.ExitCode))" }
+        if ($Capture) {
+            if (-not [string]::IsNullOrWhiteSpace($err.GetAwaiter().GetResult())) { throw "HOLD: unexpected $Label stderr" }
+            return $out.GetAwaiter().GetResult().Trim()
+        }
+    } finally { $proc.Dispose() }
+}
+
 function Invoke-QaGit([string]$Repo, [string[]]$Arguments) {
-    $git = Join-Path $env:ProgramFiles 'Git\cmd\git.exe'
+    $programFiles=[Environment]::GetFolderPath([Environment+SpecialFolder]::ProgramFiles)
+    $git = Join-Path $programFiles 'Git\cmd\git.exe'
+    $null=Assert-PlainPath $git
     if (-not [IO.File]::Exists($git)) { throw 'HOLD: trusted Git for Windows missing' }
     $saved = @{}
     foreach ($item in Get-ChildItem Env:GIT_*) { $saved[$item.Name] = $item.Value }
@@ -161,7 +314,7 @@ function Get-BindingState([string]$Path) {
     } catch { return 'LOCKED_OR_UNREADABLE' }
 }
 
-function Get-RepairBlockers($Snapshot, $Diag, [string]$Head, [string]$Node, [string]$Npm, [bool]$Approved) {
+function Get-RepairBlockers($Snapshot, $Diag, [string]$Head, [string]$Node, [string]$Npm, [bool]$Approved, [string]$RuntimeSha) {
     if (-not $Snapshot.OriginOK -or -not $Snapshot.TopLevelOK) { 'REPOSITORY_IDENTITY' }
     if ($Snapshot.Branch -cne 'main') { 'NOT_MAIN' }
     if ($Snapshot.DirtyCount -ne 0) { 'DIRTY_OR_UNKNOWN' }
@@ -170,6 +323,8 @@ function Get-RepairBlockers($Snapshot, $Diag, [string]$Head, [string]$Node, [str
     if ($Node -cnotmatch '^v[0-9]+\.[0-9]+\.[0-9]+$' -or $Diag.Node -cne $Node) { 'EXPECTED_NODE_REQUIRED_OR_MISMATCH' }
     if ($Npm -cnotmatch '^[0-9]+\.[0-9]+\.[0-9]+$' -or $Diag.Npm -cne $Npm) { 'EXPECTED_NPM_REQUIRED_OR_MISMATCH' }
     if (-not $Approved) { 'NPM_CI_APPROVAL_REQUIRED' }
+    if (-not $Diag.RuntimeOK -or $RuntimeSha -cnotmatch '^[a-f0-9]{64}$' -or $Diag.RuntimeDigest -cne $RuntimeSha) { 'APPROVED_RUNTIME_REQUIRED_OR_MISMATCH' }
+    if (-not $Diag.RuntimeConfigOK) { 'RUNTIME_CONFIGURATION_BLOCKED' }
     if (-not $Diag.ProcessScanOK -or $Diag.UnknownNodeCount -gt 0 -or $Diag.PreviewCount -gt 0) { 'PREVIEW_OR_PROCESS_IDENTITY_UNCERTAIN' }
     if ($Diag.BindingState -notin @('MISSING','EXCLUSIVE_READ_OK')) { 'ROLLDOWN_LOCKED_OR_UNREADABLE' }
     if (-not $Diag.LockfileOK) { 'PACKAGE_LOCK_MISSING_OR_UNREADABLE' }
@@ -185,12 +340,6 @@ function Invoke-QANpmStages {
     & $Install
     & $Build
     return 'PASS'
-}
-
-function Invoke-NativeStage([string]$File,[string[]]$Arguments,[string]$Label) {
-    & $File @Arguments | Out-Host
-    $code = $LASTEXITCODE
-    if ($code -ne 0) { throw "HOLD: $Label failed (exit $code)" }
 }
 
 function Assert-Test([bool]$Condition,[string]$Name) {
@@ -215,9 +364,10 @@ if ($SelfTest) {
     try { $null = Assert-QaRoot 'D:\Projects\Products\Reseptit-Active' } catch { $caught=$true }
     Assert-Test $caught 'wrong path refused'
     $fixtureHead = 'a' * 40
+    $fixtureRuntimeSha = 'c' * 64
     $snap = [pscustomobject]@{OriginOK=$true;TopLevelOK=$true;Branch='main';Head=$fixtureHead;DirtyCount=0;HiddenTrackedCount=0}
-    $diag = [pscustomobject]@{Node='v22.1.0';Npm='10.1.0';ProcessScanOK=$true;UnknownNodeCount=0;PreviewCount=0;BindingState='MISSING';LockfileOK=$true}
-    Assert-Test (@(Get-RepairBlockers $snap $diag $fixtureHead 'v22.1.0' '10.1.0' $true).Count -eq 0) 'clean repair gates'
+    $diag = [pscustomobject]@{Node='v22.1.0';Npm='10.1.0';ProcessScanOK=$true;UnknownNodeCount=0;PreviewCount=0;BindingState='MISSING';LockfileOK=$true;RuntimeOK=$true;RuntimeConfigOK=$true;RuntimeDigest=$fixtureRuntimeSha}
+    Assert-Test (@(Get-RepairBlockers $snap $diag $fixtureHead 'v22.1.0' '10.1.0' $true $fixtureRuntimeSha).Count -eq 0) 'clean repair gates'
     foreach ($case in @(
         @{Field='OriginOK';Value=$false;Code='REPOSITORY_IDENTITY'},
         @{Field='Branch';Value='other';Code='NOT_MAIN'},
@@ -225,20 +375,39 @@ if ($SelfTest) {
         @{Field='HiddenTrackedCount';Value=1;Code='HIDDEN_TRACKED_FILES_OR_UNKNOWN'}
     )) {
         $old=$snap.($case.Field); $snap.($case.Field)=$case.Value
-        Assert-Test (@(Get-RepairBlockers $snap $diag $fixtureHead 'v22.1.0' '10.1.0' $true) -contains $case.Code) $case.Code
+        Assert-Test (@(Get-RepairBlockers $snap $diag $fixtureHead 'v22.1.0' '10.1.0' $true $fixtureRuntimeSha) -contains $case.Code) $case.Code
         $snap.($case.Field)=$old
     }
     foreach ($case in @(
         @{Field='PreviewCount';Value=1;Code='PREVIEW_OR_PROCESS_IDENTITY_UNCERTAIN'},
         @{Field='UnknownNodeCount';Value=1;Code='PREVIEW_OR_PROCESS_IDENTITY_UNCERTAIN'},
         @{Field='BindingState';Value='LOCKED_OR_UNREADABLE';Code='ROLLDOWN_LOCKED_OR_UNREADABLE'},
-        @{Field='LockfileOK';Value=$false;Code='PACKAGE_LOCK_MISSING_OR_UNREADABLE'}
+        @{Field='LockfileOK';Value=$false;Code='PACKAGE_LOCK_MISSING_OR_UNREADABLE'},
+        @{Field='RuntimeOK';Value=$false;Code='APPROVED_RUNTIME_REQUIRED_OR_MISMATCH'},
+        @{Field='RuntimeConfigOK';Value=$false;Code='RUNTIME_CONFIGURATION_BLOCKED'}
     )) {
         $old=$diag.($case.Field); $diag.($case.Field)=$case.Value
-        Assert-Test (@(Get-RepairBlockers $snap $diag $fixtureHead 'v22.1.0' '10.1.0' $true) -contains $case.Code) $case.Code
+        Assert-Test (@(Get-RepairBlockers $snap $diag $fixtureHead 'v22.1.0' '10.1.0' $true $fixtureRuntimeSha) -contains $case.Code) $case.Code
         $diag.($case.Field)=$old
     }
-    Assert-Test (@(Get-RepairBlockers $snap $diag ('b'*40) 'v22.2.0' '10.2.0' $false).Count -eq 4) 'explicit HEAD, versions and approval'
+    Assert-Test (@(Get-RepairBlockers $snap $diag ('b'*40) 'v22.2.0' '10.2.0' $false $fixtureRuntimeSha).Count -eq 4) 'explicit HEAD, versions and approval'
+    Assert-Test (@(Get-RepairBlockers $snap $diag $fixtureHead 'v22.1.0' '10.1.0' $true ('d'*64)) -contains 'APPROVED_RUNTIME_REQUIRED_OR_MISMATCH') 'runtime digest mismatch blocks'
+    foreach ($name in @('NODE_OPTIONS','node_path','npm_config_script_shell','NPM_CONFIG_USERCONFIG','HTTPS_PROXY','SSL_CERT_FILE')) {
+        Assert-Test (@(Get-QaRuntimeEnvironmentBlockers @($name)) -contains 'RUNTIME_ENVIRONMENT_OVERRIDE') "ambient override blocked: $name"
+    }
+    Assert-Test (@(Get-QaRuntimeEnvironmentBlockers @('Path','USERNAME')).Count -eq 0) 'ordinary ambient names not blockers'
+    $fixtureRuntime=[pscustomobject]@{Root=$siteFixture;NodeFile=(Join-Path $siteFixture 'node.exe');NpmCli=(Join-Path $siteFixture 'npm-cli.js');NodeVersion='v22.1.0';NpmVersion='10.1.0';Digest=$fixtureRuntimeSha}
+    Assert-QaRuntimeApproval $fixtureRuntime $fixtureRuntimeSha 'v22.1.0' '10.1.0'
+    $caught=$false
+    try { Assert-QaRuntimeApproval $fixtureRuntime ('d'*64) 'v22.1.0' '10.1.0' } catch { $caught=$true }
+    Assert-Test $caught 'wrong runtime denied before child construction'
+    $psi=New-QaNodeStartInfo $fixtureRuntime $siteFixture $siteFixture @('--version') $true
+    Assert-Test ($psi.FileName -ceq $fixtureRuntime.NodeFile -and -not $psi.UseShellExecute) 'no PATH lookup or shell for Node'
+    Assert-Test (-not $psi.Environment.ContainsKey('NODE_OPTIONS') -and -not $psi.Environment.ContainsKey('NODE_PATH') -and
+        -not $psi.Environment.ContainsKey('RECIPE_SOURCE_ROOT') -and -not $psi.Environment.ContainsKey('VITE_RECIPAVO_BOOK_ENABLED') -and
+        $psi.Environment['NPM_CONFIG_USERCONFIG'] -ceq (Join-Path $siteFixture 'user.npmrc') -and
+        $psi.Environment['NPM_CONFIG_GLOBALCONFIG'] -ceq (Join-Path $siteFixture 'global.npmrc') -and
+        $psi.Environment['NPM_CONFIG_SCRIPT_SHELL'] -ceq (Join-Path ([Environment]::SystemDirectory) 'cmd.exe')) 'controlled child config'
     $script:installed=0; $script:built=0
     $install={ $script:installed++ }; $build={ $script:built++ }
     Assert-Test ((Invoke-QANpmStages 'fixture' $install $build -WhatIf) -eq 'WHATIF') 'WhatIf result'
@@ -266,6 +435,19 @@ if ($SelfTest) {
     [void][IO.Directory]::CreateDirectory($fixtureRepo)
     try {
         $null=Invoke-QaGit $fixtureRepo @('init','-q','-b','main')
+        $runtimeFixture=Join-Path $fixtureRepo 'runtime-fixture'
+        [void][IO.Directory]::CreateDirectory($runtimeFixture)
+        [IO.File]::WriteAllText((Join-Path $runtimeFixture 'node.exe'),'fixture only, never executed')
+        [IO.File]::WriteAllText((Join-Path $runtimeFixture 'npm-cli.js'),'fixture only')
+        $digest1=Get-PlainTreeDigest $runtimeFixture
+        Assert-Test ($digest1 -cmatch '^[a-f0-9]{64}$' -and (Get-PlainTreeDigest $runtimeFixture) -ceq $digest1) 'stable runtime tree digest'
+        [IO.File]::WriteAllText((Join-Path $runtimeFixture 'npm-cli.js'),'changed fixture')
+        Assert-Test ((Get-PlainTreeDigest $runtimeFixture) -cne $digest1) 'runtime module change invalidates digest'
+        [IO.File]::WriteAllText((Join-Path $runtimeFixture '.npmrc'),'script-shell=unapproved.exe')
+        Assert-Test (@(Get-QaRuntimeConfigBlockers $fixtureRepo $runtimeFixture) -contains 'PROJECT_NPMRC_PRESENT') 'project npmrc refused'
+        [IO.File]::WriteAllText((Join-Path $runtimeFixture 'npm-shrinkwrap.json'),'{}')
+        Assert-Test (@(Get-QaRuntimeConfigBlockers $fixtureRepo $runtimeFixture) -contains 'UNAPPROVED_SHRINKWRAP_PRESENT') 'shrinkwrap refused'
+        Remove-Item -LiteralPath $runtimeFixture -Recurse -Force -ErrorAction Stop
         [IO.File]::WriteAllText((Join-Path $fixtureRepo 'tracked.txt'),'fixture')
         $null=Invoke-QaGit $fixtureRepo @('add','--','tracked.txt')
         $null=Invoke-QaGit $fixtureRepo @('-c','user.name=KMC fixture','-c','user.email=kmc@example.invalid','-c','commit.gpgsign=false','commit','-qm','fixture')
@@ -277,7 +459,7 @@ if ($SelfTest) {
             [IO.File]::WriteAllText((Join-Path $fixtureRepo 'tracked.txt'),'modified fixture')
             $hidden=Get-QaSnapshot $fixtureRepo
             Assert-Test ($hidden.HiddenTrackedCount -eq 1) "real hidden tracked file: $flag"
-            Assert-Test (@(Get-RepairBlockers $hidden $diag $hidden.Head 'v22.1.0' '10.1.0' $true) -contains 'HIDDEN_TRACKED_FILES_OR_UNKNOWN') "repair blocks hidden tracked file: $flag"
+            Assert-Test (@(Get-RepairBlockers $hidden $diag $hidden.Head 'v22.1.0' '10.1.0' $true $fixtureRuntimeSha) -contains 'HIDDEN_TRACKED_FILES_OR_UNKNOWN') "repair blocks hidden tracked file: $flag"
             [IO.File]::WriteAllText((Join-Path $fixtureRepo 'tracked.txt'),'fixture')
             $null=Invoke-QaGit $fixtureRepo @('update-index',"--no-$flag",'--','tracked.txt')
         }
@@ -322,15 +504,17 @@ try {
     $lockHash=(Get-FileHash -LiteralPath $lockfile -Algorithm SHA256).Hash
     $packageHash=(Get-FileHash -LiteralPath $package -Algorithm SHA256).Hash
 } catch { Write-Host 'LOCKFILE_OR_PACKAGE=UNAVAILABLE' }
-$nodeVersion='UNKNOWN'; $npmVersion='UNKNOWN'; $npmFile=$null
+$nodeVersion='UNKNOWN'; $npmVersion='UNKNOWN'; $runtime=$null; $runtimeDigest='UNKNOWN'
 try {
-    $nodeFile=(Get-Command node.exe -CommandType Application -ErrorAction Stop | Select-Object -First 1).Source
-    $nodeVersion=Get-SingleLine @(Invoke-CheckedOutput $nodeFile @('--version') 'node version') 'node version'
-} catch { Write-Host 'NODE_VERSION=UNAVAILABLE' }
-try {
-    $npmFile=(Get-Command npm.cmd -CommandType Application -ErrorAction Stop | Select-Object -First 1).Source
-    $npmVersion=Get-SingleLine @(Invoke-CheckedOutput $npmFile @('--version') 'npm version') 'npm version'
-} catch { Write-Host 'NPM_VERSION=UNAVAILABLE' }
+    $runtime=Get-QaRuntimeIdentity
+    $nodeVersion=$runtime.NodeVersion; $npmVersion=$runtime.NpmVersion; $runtimeDigest=$runtime.Digest
+    Write-Host "RUNTIME_ROOT=$($runtime.Root)"
+} catch { Write-Host 'RUNTIME_IDENTITY=UNAVAILABLE_OR_UNSUPPORTED' }
+$runtimeConfigBlockers=@(Get-QaRuntimeEnvironmentBlockers @([Environment]::GetEnvironmentVariables('Process').Keys)) +
+    @(Get-QaRuntimeConfigBlockers $repo $site)
+Write-Host "RUNTIME_STATIC_SHA256=$runtimeDigest"
+Write-Host "RUNTIME_CONFIGURATION_BLOCKERS=$($runtimeConfigBlockers -join ',')"
+Write-Host 'RUNTIME_VERSION_SOURCE=STATIC; no Node/npm executable invoked during Inspect'
 $scanOK=$false; $unknown=0; $preview=@()
 try {
     $nodes=@(Get-CimInstance Win32_Process -Filter "Name='node.exe'" -ErrorAction Stop)
@@ -342,9 +526,10 @@ foreach ($p in $preview) { Write-Host "QA_VITE_CANDIDATE_PID=$($p.ProcessId) CRE
 $diag=[pscustomobject]@{
     Node=$nodeVersion;Npm=$npmVersion;ProcessScanOK=$scanOK;UnknownNodeCount=$unknown
     PreviewCount=$preview.Count;BindingState=(Get-BindingState $binding);LockfileOK=($null -ne $lockHash -and $null -ne $packageHash)
+    RuntimeOK=($null -ne $runtime);RuntimeDigest=$runtimeDigest;RuntimeConfigOK=($runtimeConfigBlockers.Count -eq 0)
 }
 $diag | Format-List | Out-Host
-$blockers=@(Get-RepairBlockers $snapshot $diag $ExpectedHead $ExpectedNodeVersion $ExpectedNpmVersion ([bool]$ApproveNpmCi))
+$blockers=@(Get-RepairBlockers $snapshot $diag $ExpectedHead $ExpectedNodeVersion $ExpectedNpmVersion ([bool]$ApproveNpmCi) $ExpectedRuntimeSha256)
 if ($Mode -eq 'Inspect') {
     Write-Host "REPAIR_BLOCKERS=$($blockers -join ',')"
     Write-Host 'RESULT=INSPECT_ONLY; no process terminated, no npm ci/build'
@@ -373,24 +558,36 @@ function Assert-QaRepairPreflight {
         (Get-BindingState $binding) -notin @('MISSING','EXCLUSIVE_READ_OK')) {
         throw 'HOLD: preview/process/lock state changed; no process will be stopped'
     }
-    if ((Get-SingleLine @(Invoke-CheckedOutput $nodeFile @('--version') 'node version') 'node version') -cne $ExpectedNodeVersion -or
-        (Get-SingleLine @(Invoke-CheckedOutput $npmFile @('--version') 'npm version') 'npm version') -cne $ExpectedNpmVersion) {
-        throw 'HOLD: approved tool version changed'
-    }
+    $configBlockers=@(Get-QaRuntimeEnvironmentBlockers @([Environment]::GetEnvironmentVariables('Process').Keys)) +
+        @(Get-QaRuntimeConfigBlockers $repo $site)
+    if ($configBlockers.Count -ne 0) { throw "HOLD: $($configBlockers -join ',')" }
+    $currentRuntime=Get-QaRuntimeIdentity
+    Assert-QaRuntimeApproval $currentRuntime $ExpectedRuntimeSha256 $ExpectedNodeVersion $ExpectedNpmVersion
+    return $currentRuntime
 }
-Push-Location -LiteralPath $site
-try {
-    $result=Invoke-QANpmStages $site {
-        Assert-QaRepairPreflight
-        Invoke-NativeStage $npmFile @('ci','--no-fund','--no-audit') 'npm ci'
-        Assert-QaRepairSnapshot
-    } {
-        Invoke-NativeStage $npmFile @('run','build') 'npm run build'
+$session=[pscustomobject]@{Runtime=$null;Scratch=$null}
+$result=Invoke-QANpmStages $site {
+    $session.Runtime=Assert-QaRepairPreflight
+    $session.Scratch=New-QaNpmSandbox
+    Write-Host "REPAIR_SCRATCH=$($session.Scratch)"
+    $nodeActual=Invoke-QaControlledNode $session.Runtime $session.Scratch $site @('--version') 'node version' $true
+    $npmActual=Invoke-QaControlledNode $session.Runtime $session.Scratch $site @($session.Runtime.NpmCli,'--version') 'npm version' $true
+    if ($nodeActual -cne $ExpectedNodeVersion -or $npmActual -cne $ExpectedNpmVersion) { throw 'HOLD: runtime version probe mismatch' }
+    Invoke-QaControlledNode $session.Runtime $session.Scratch $site @($session.Runtime.NpmCli,'--prefix',$site,'ci','--no-fund','--no-audit') 'npm ci'
+    Assert-QaRepairSnapshot
+} {
+    $session.Runtime=Assert-QaRepairPreflight
+    # npm ci may have changed its scratch configuration. User/global config must
+    # remain the empty files we created, with no redirection.
+    foreach ($name in @('user.npmrc','global.npmrc')) {
+        $configPath=Assert-PlainPath (Join-Path $session.Scratch $name)
+        if ((Get-Item -LiteralPath $configPath -Force).Length -ne 0) { throw 'HOLD: isolated npm config changed' }
     }
-    if ($result -eq 'PASS') {
-        $after=Get-QaSnapshot $repo
-        if (-not $after.OriginOK -or -not $after.TopLevelOK -or $after.Head -cne $ExpectedHead -or $after.Branch -cne 'main' -or
-            $after.DirtyCount -ne 0 -or $after.HiddenTrackedCount -ne 0) { throw 'HOLD: Git identity or tracked/untracked state changed during Repair; no reset performed' }
-        Write-Host "RESULT=PASS QA_HEAD=$($after.Head) POST_BUILD_DIRTY=$($after.DirtyCount)"
-    } else { Write-Host "RESULT=$result" }
-} finally { Pop-Location }
+    Invoke-QaControlledNode $session.Runtime $session.Scratch $site @($session.Runtime.NpmCli,'--prefix',$site,'run','build') 'npm run build'
+}
+if ($result -eq 'PASS') {
+    $after=Get-QaSnapshot $repo
+    if (-not $after.OriginOK -or -not $after.TopLevelOK -or $after.Head -cne $ExpectedHead -or $after.Branch -cne 'main' -or
+        $after.DirtyCount -ne 0 -or $after.HiddenTrackedCount -ne 0) { throw 'HOLD: Git identity or tracked/untracked state changed during Repair; no reset performed' }
+    Write-Host "RESULT=PASS QA_HEAD=$($after.Head) POST_BUILD_DIRTY=$($after.DirtyCount)"
+} else { Write-Host "RESULT=$result" }
