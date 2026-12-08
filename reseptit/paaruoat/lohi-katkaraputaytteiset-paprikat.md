@@ -89,16 +89,22 @@ Paprikapuolikkaat täytetään kermaisella lohi-katkarapuseoksella ja kypsennet�
 5. Aseta paprikapuolikkaat tarvittavaan määrään uunivuokia yhteen kerrokseen. Varaa kaksi puolikasta valittua annosta kohti ja jaa täytettä niihin tasaisesti. Älä ylitä paprikoiden tilavuutta; levitä mahdollinen ylijäävä täyte erilliseen matalaan, uuninkestävään vuokaan. Kypsennä paprikat ja mahdollinen erillinen lisätäyte alustavasti 15–18 minuuttia. Jatka tarvittaessa, kunnes paprikat ovat pehmeitä ja kaikkien käytettyjen vuokien täyte kauttaaltaan yli 70 °C. Mittaa jokaisen vuoan paksuimmista kohdista ja kalapaloista. Suurempi erä voi vaatia useampia vuokia ja pidemmän kypsennysajan.
 6. Jaa kaksi paprikapuolikasta annosta kohti sekä erikseen kypsennetty täyte tasan kaikille annoksille. Ripottele loppu persilja puhtailla välineillä päälle ja tarjoa heti.
 
-## Ravintoarvio per annos
-
-Ravintoarvoja ei ole vielä laskettu. Raaka-aineiden syötävät massat, käytetyt tuotteet, paistorasva ja täytteen todellinen saanto on sidottava laskentaan. Koko syötävä täyte, myös erillisessä vuoassa kypsennetty, kuuluu annoslaskennan perusohjeeseen; mahdollinen todellinen hävikki dokumentoidaan. Neljä ravintokenttää jätetään null-tilaan. Mahdolliset erilliset lisukkeet eivät kuulu perusohjeen ravintoarvioon.
-GK: ei määritetty.
-
 ## Muistiinpanot
 
 - Sisältää kalaa, äyriäisiä ja maitoa. Tarkista tuotteiden pakkausmerkinnät. Mausteiden ja tuorejuuston koostumus voi vaihdella.
 - Jäähdytä mahdolliset tähteet nopeasti ja säilytä jääkaapissa pakkauksissa annettuja ohjeita noudattaen. Kuumenna uudelleen kauttaaltaan yli 70 °C.
+- Ravintoarvoja ei ole vielä laskettu. Raaka-aineiden syötävät massat, käytetyt tuotteet, paistorasva ja täytteen todellinen saanto on sidottava laskentaan. Koko syötävä täyte, myös erillisessä vuoassa kypsennetty, kuuluu annoslaskennan perusohjeeseen; mahdollinen todellinen hävikki dokumentoidaan. Neljä ravintokenttää jätetään null-tilaan. Mahdolliset erilliset lisukkeet eivät kuulu perusohjeen ravintoarvioon. GK: ei määritetty.
+
+## Lähteet
+
 - Lähteen tilanne: [Fresh Flavors Seafood, Facebook Reel](https://www.facebook.com/reel/1395068852497170), julkaisu merkitty AI-sisällöksi. Näkyvä tekstikatkelma vahvisti kolme suurta paprikaa, 8 oz raakaa kuorittua katkarapua sekä 8 oz tuoretta lohifileetä. Alkuperäisen tekijän kommentissa oleva [Recipes by Kelly -ohje](https://www.recipesbykelly.com/shrimp-and-salmon-stuffed-bell-peppers) ei auennut 2.12.2026.
 - Täyte ja alustava paistotapa perustuvat erilliseen [Fit and Healthier -vertailuohjeeseen](https://fitandhealthier.org/savory-shrimp-salmon-cream-filled-bell-peppers/). Sen paprikamäärä (4 keskikokoista) ja ilmoitettu puolikkaiden saanto ovat ristiriidassa; niitä ei käytetä tämän luonnoksen saantona. Määrämuunnokset 8 oz ≈ 227 g (pyöristys 225 g), 4 oz ≈ 113 g (115 g), US cup ≈ 2,4 dl. Muutokset eivät ole alkuperäisessä Reelissä varmennettuja.
-- LÄHDE-/TOISTETTAVUUS-HOLD: kolmen ison paprikan tilavuuden, täytteen määräsuhteiden ja kypsennyksen toimivuus täsmäversiona ei ole varmennettu. Suorat avausyritykset 2.12.2026 eivät avanneet Recipes by Kellyn tai Fit and Healthierin ohjetta. C2:n aiempi vertailuhavainto koski indeksoitua vertailuohjetta, ei tämän sovituksen todistettua saantoa. Ei omaa koekeittiönäyttöä, eikä yhdistelmästä tehdä julkaisuhyväksyntää ennen riippumatonta lähde- ja toistettavuusnäyttöä. Ei ruokavalioluokitusta ennen reseptikohtaista arviointia.
 - Turvallisuusohjeet: [Ruokavirasto – ruokamyrkytysten ehkäisy](https://www.ruokavirasto.fi/elintarvikkeet/ohjeita-kuluttajille/ruokamyrkytykset/) ja [kypsentäminen](https://www.ruokavirasto.fi/elintarvikkeet/elintarvikeala/hygieeninen-toiminta/tuotanto--ja-kasittelyhygienia/kypsentaminen/).
+- LÄHDE-/TOISTETTAVUUS-HOLD: kolmen ison paprikan tilavuuden, täytteen määräsuhteiden ja kypsennyksen toimivuus täsmäversiona ei ole varmennettu. Suorat avausyritykset 2.12.2026 eivät avanneet Recipes by Kellyn tai Fit and Healthierin ohjetta. Ei omaa koekeittiönäyttöä. HOLD ennen julkaisua: lähde/toistettavuus, ravinto/GK, kuva, käännökset, FI-katselmointi.
+
+## Toimituksellinen alkuperä
+
+- Paprikan ja merenelävien määrät perustuvat osittaiseen Facebook-lähteeseen; muu täyte erilliseen vertailuohjeeseen.
+- Annosjako (kolme paprikaa / kolme annosta) on toimituksellinen ehdotus.
+- C2:n aiempi vertailuhavainto koski indeksoitua vertailuohjetta, ei tämän sovituksen todistettua saantoa.
+- Recipavo ei ole tehnyt omaa valmistuskokeetta.
