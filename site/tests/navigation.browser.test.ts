@@ -317,7 +317,7 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
     const control = { lostWrite: false, failList: false, expireList: false, conflictWrite: false, failOpen: false, proposal: false, gate: null as Promise<void> | null,
       failPage: false, pageGate: null as Promise<void> | null, pageReads: 0,
       proposalCheckStatus: "owner_review_pending", proposalLink: false, extraProposalPage: false, failCheck: false,
-      checkGate: null as Promise<void> | null, checks: 0,
+      checkGate: null as Promise<void> | null, checks: 0, checkIds: [] as string[],
       editorialAccess: true, listGate: null as Promise<void> | null, secondProposalStatus: null as string | null };
     const responses: Record<string, unknown> = {
       "/auth/v1/otp": {},
@@ -423,7 +423,9 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
         return respond(responses[url.pathname]);
       }
       if (url.origin === origin && url.pathname === "/api/recipe-book-check" && request.method() === "POST") {
-        assert.equal(request.postDataJSON().id, "synthetic-proposal");
+        const proposalId = request.postDataJSON().id as string;
+        assert.ok(["synthetic-proposal", "second-proposal"].includes(proposalId));
+        control.checkIds.push(proposalId);
         control.checks++;
         await control.checkGate;
         if (control.failCheck) return route.fulfill({ status: 503, json: {} });
@@ -718,7 +720,7 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
         await privateNotes.fill("Synthetic recovery notes");
         control.proposal = true;
         await dialog.getByRole("button", { name: "Päivitä lista", exact: true }).click();
-        const withdraw = dialog.getByRole("button", { name: "Peru ehdotus", exact: true });
+        const withdraw = dialog.getByRole("button", { name: /^Peru ehdotus:/ });
         await withdraw.waitFor();
         const save = dialog.getByRole("button", { name: "Tallenna yksityisenä", exact: true });
         let release!: () => void;
@@ -1026,7 +1028,7 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
         await more.waitFor({ state: "detached" });
         await dialog.getByRole("heading", { name: "Omat ehdotukset" }).and(focused).waitFor();
         await page.keyboard.press("Tab");
-        await dialog.getByRole("button", { name: "Peru ehdotus", exact: true }).and(focused).waitFor();
+        await dialog.getByRole("button", { name: /^Peru ehdotus:/ }).and(focused).waitFor();
       } else if (testCase === "kept-more") {
         await more.and(focused).waitFor();
       } else if (testCase === "keep-link" || testCase === "moved-from-more") {
@@ -1111,4 +1113,35 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
     assert.deepEqual(errors, []);
     t.diagnostic("Recipe book pagination focus: middle/final page, duplicate pending Enter, failed read and retry, proposal Tab order, editorial and intentional focus movement.");
   } finally { releasePage?.(); await context.close(); }
+  await t.test("recipe-book proposal actions have unique accessible names for duplicate titles", async () => {
+    const { context, page, errors, control } = await createPage(enabled);
+    try {
+      control.proposal = true;
+      control.proposalCheckStatus = "checking";
+      control.secondProposalStatus = "checking";
+      await page.setViewportSize({ width: 360, height: 720 });
+      await page.locator(".site-footer .recipe-book-trigger").press("Enter");
+      const dialog = page.getByRole("dialog", { name: "Oma reseptikirja", exact: true });
+      await dialog.getByLabel("Sähköposti").fill("duplicate-proposals@example.test");
+      await dialog.getByRole("button", { name: "Lähetä kertakoodi" }).press("Enter");
+      await dialog.getByLabel("Kertakoodi").fill("123456");
+      await dialog.getByRole("button", { name: "Kirjaudu", exact: true }).press("Enter");
+      const retry = dialog.getByRole("button", { name: /^Yritä tarkistusta uudelleen:/ });
+      const withdraw = dialog.getByRole("button", { name: /^Peru ehdotus:/ });
+      assert.equal(await retry.count(), 2);
+      assert.equal(await withdraw.count(), 2);
+      const retryNames = await retry.evaluateAll(nodes => nodes.map(node => node.getAttribute("aria-label") ?? ""));
+      const withdrawNames = await withdraw.evaluateAll(nodes => nodes.map(node => node.getAttribute("aria-label") ?? ""));
+      assert.equal(new Set(retryNames).size, 2, "retry actions distinguish proposals by their stable IDs");
+      assert.equal(new Set(withdrawNames).size, 2, "withdraw actions distinguish proposals by their stable IDs");
+      assert.ok(retryNames.every(name => name.includes("versio 1") && name.includes("tunniste")));
+      assert.ok(withdrawNames.every(name => name.includes("versio 1") && name.includes("tunniste")));
+      await dialog.getByRole("button", { name: retryNames[1], exact: true }).press("Enter");
+      await dialog.getByRole("status").filter({ hasText: "Ehdotuksen tila:" }).waitFor();
+      assert.deepEqual(control.checkIds, ["second-proposal"], "activating the second accessible action checks only its own proposal");
+      assert.deepEqual(errors, []);
+      t.diagnostic("Duplicate proposal titles: retry/withdraw controls have distinct accessible names and retry routes to the selected proposal ID.");
+    } finally { await context.close(); }
+  });
+
 });
