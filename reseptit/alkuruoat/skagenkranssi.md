@@ -95,7 +95,7 @@ Rapea lehtitaikinakranssi ja sitruunalla maustettu kermainen katkaraputäyte sop
 3. Sulata kypsät, sellaisenaan syötävät katkaravut pakkauksen ohjeen mukaisesti, mieluiten jääkaapissa ohjeen salliessa. Valuta sulaneet ravut ja kuivaa ne talouspaperilla. Pidä myös koristeluun varatut ravut kylmässä.
 4. Yhdistä täytteeseen varatut katkaravut, tuorejuusto, ranskankerma, majoneesi, hienonnettu tilli ja punasipuli. Mausta sitruunamehulla, suolalla ja pippurilla.
 5. Leikkaa jäähtynyt kranssi vaakasuunnassa kahteen osaan. Levitä täytettä alaosaan ja nosta yläosa paikalleen. Varaa pieni määrä täytettä koristeiden kiinnittämiseen pinnalle.
-6. Jos ruokailijoihin kuuluu raskaana olevia, iäkkäitä tai vastustuskyvyltään heikentyneitä, kokoa heille erillinen annos ilman pastöroimatonta tai pastöroinniltaan tuntematonta mätiä ennen muun kranssin koristelua. Käytä puhtaita välineitä ja älä anna erillisen annoksen koskettaa mätillä koristeltua osaa. Peitä annos erillään ja pidä se selkeästi erillään tarjoiluun asti. Koristele loput kranssista mädillä, kypsillä katkaravuilla, sitruunalla ja tillillä. Pidä molemmat annokset jääkaapissa tarjoiluun asti.
+6. Jos ruokailijoihin kuuluu raskaana olevia, iäkkäitä tai vastustuskyvyltään heikentyneitä, ota heille ensin erillinen annospala täytetystä kranssista puhtailla välineillä ennen kuin koristelet muun kranssin mädillä. Älä anna erillisen annoksen tai sen välineiden koskettaa mätillä koristeltua osaa. Peitä annos erikseen ja pidä se selkeästi erillään tarjoiluun asti. Koristele vasta tämän jälkeen muu kranssi mädillä, kypsillä katkaravuilla, sitruunalla ja tillillä. Pidä molemmat annokset jääkaapissa tarjoiluun asti.
 
 ## Muistiinpanot
 
