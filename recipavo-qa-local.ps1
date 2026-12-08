@@ -281,8 +281,11 @@ try {
             }
             # Accept a semantic version, optionally with the standard Supabase CLI label.
             # Do not pin a specific release: the preflight verifies command identity, not a version policy.
-            $versionPattern = '(?im)^\s*(?:Supabase CLI version\s+)?v?\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?\s*
-        }
+            $versionPattern = '(?im)^\s*(?:Supabase CLI version\s+)?v?\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?\s*\z'
+            if ($cliExit -ne 0 -or $cliOutput -notmatch $versionPattern) {
+                $check.status = 'BLOCKED'
+                throw 'LOCAL_SUPABASE_CLI_UNAVAILABLE'
+            }
         if ($check.task -eq 'glycemic') {
             $env:PROJECT_IMAGE_ROOT = (Resolve-Path -LiteralPath $ImageRoot).ProviderPath
             $env:RECIPE_SOURCE_ROOT = $null
