@@ -1,0 +1,125 @@
+﻿#Requires -Version 7
+<#
+.SYNOPSIS
+  Safely remove a Reseptit task worktree registered under Active.
+
+.DESCRIPTION
+  - Refuses Legacy paths and Legacy-linked worktrees.
+  - Requires ROLE=TASK_WORKTREE via preflight.
+  - Requires dirty tree empty unless -AllowDirtyDiscard is set with -ConfirmYes.
+  - Requires explicit -ConfirmYes (owner Kyllä). No mass delete. No --force unless -ForceUnlock.
+
+.EXAMPLE
+  pwsh -NoProfile -File D:\Projects\Staging\KMC\Remove-ReseptitTaskWorktree.ps1 `
+    -WorktreePath 'D:\Projects\Worktrees\Reseptit-codex-kmc-demo-20261207' `
+    -ConfirmYes
+#>
+[CmdletBinding()]
+param(
+    [Parameter(Mandatory)]
+    [string] $WorktreePath,
+
+    [string] $ActivePath = 'D:\Projects\Products\Reseptit-Active',
+    [string] $LegacyPath = 'D:\Projects\Products\Reseptit',
+    [string] $PreflightScript = (Join-Path $PSScriptRoot 'Invoke-ReseptitKmcPreflight.ps1'),
+    [switch] $ConfirmYes,
+    [switch] $AllowDirtyDiscard,
+    [switch] $DeleteBranch,
+    [switch] $ForceUnlock,
+    [switch] $DryRun
+)
+
+Set-StrictMode -Version Latest
+$ErrorActionPreference = 'Stop'
+
+function Write-Info {
+    param([Parameter(Mandatory)][string] $Message)
+    Write-Host ("[{0}] {1}" -f (Get-Date -Format 'HH:mm:ss'), $Message)
+}
+
+function Emit-Result {
+    param(
+        [Parameter(Mandatory)][ValidateSet('REMOVED', 'HOLD', 'DRY_RUN')][string] $Result,
+        [string] $Detail = ''
+    )
+    Write-Host ''
+    Write-Host "RESULT=$Result"
+    if ($Detail) { Write-Host "DETAIL=$Detail" }
+}
+
+$wtFull = [System.IO.Path]::GetFullPath($WorktreePath).TrimEnd('\')
+$activeFull = [System.IO.Path]::GetFullPath($ActivePath).TrimEnd('\')
+$legacyFull = [System.IO.Path]::GetFullPath($LegacyPath).TrimEnd('\')
+
+Write-Info "Remove-ReseptitTaskWorktree Path=$wtFull"
+Write-Info "ActivePath=$activeFull"
+
+if (-not $ConfirmYes) {
+    Write-Info 'HOLD: Owner confirmation missing. Pass -ConfirmYes after review.'
+    Emit-Result -Result HOLD -Detail 'ConfirmYes required.'
+    exit 2
+}
+
+if ($wtFull -eq $activeFull) {
+    Write-Info 'HOLD: Refusing to remove Active root.'
+    Emit-Result -Result HOLD
+    exit 2
+}
+if ($wtFull -eq $legacyFull -or $wtFull.StartsWith($legacyFull + '\', [System.StringComparison]::OrdinalIgnoreCase)) {
+    Write-Info 'HOLD: Refusing Legacy path.'
+    Emit-Result -Result HOLD
+    exit 2
+}
+
+$pf = & pwsh -NoProfile -File $PreflightScript `
+    -RepoPath $wtFull `
+    -ActivePath $activeFull `
+    -LegacyPath $legacyFull `
+    -AllowDirty `
+    2>&1
+$pfText = @($pf | ForEach-Object { "$_" }) -join [Environment]::NewLine
+Write-Host $pfText
+if ($pfText -match '(?m)^ROLE=REJECT_LEGACY\s*$') {
+    Emit-Result -Result HOLD -Detail 'REJECT_LEGACY'
+    exit 2
+}
+if ($pfText -notmatch '(?m)^ROLE=TASK_WORKTREE\s*$') {
+    Emit-Result -Result HOLD -Detail 'Not an Active TASK_WORKTREE.'
+    exit 2
+}
+
+$branch = (& git -C $wtFull rev-parse --abbrev-ref HEAD).Trim()
+$status = @(& git -C $wtFull status --porcelain=v1 -uall)
+if ($status.Count -gt 0 -and -not $AllowDirtyDiscard) {
+    Write-Info ("HOLD: Worktree dirty ({0} entries). Pass -AllowDirtyDiscard with -ConfirmYes to discard." -f $status.Count)
+    Emit-Result -Result HOLD -Detail 'Dirty worktree.'
+    exit 2
+}
+
+if ($DryRun) {
+    Write-Info "DRY: would git -C Active worktree remove `"$wtFull`""
+    if ($DeleteBranch) { Write-Info "DRY: would git branch -d `"$branch`"" }
+    Emit-Result -Result DRY_RUN -Detail "WorktreePath=$wtFull Branch=$branch"
+    exit 0
+}
+
+$removeArgs = @('-C', $activeFull, 'worktree', 'remove', $wtFull)
+if ($ForceUnlock) { $removeArgs += '--force' }
+
+& git @removeArgs
+if ($LASTEXITCODE -ne 0) {
+    Emit-Result -Result HOLD -Detail 'git worktree remove failed (locked or dirty?). Retry with -ForceUnlock only if reviewed.'
+    exit 2
+}
+
+if ($DeleteBranch) {
+    & git -C $activeFull branch -d $branch
+    if ($LASTEXITCODE -ne 0) {
+        Write-Info "WARN: worktree removed but branch -d failed for $branch (may be unmerged). Branch kept."
+        Emit-Result -Result REMOVED -Detail "WorktreePath=$wtFull BranchKept=$branch"
+        exit 0
+    }
+}
+
+Emit-Result -Result REMOVED -Detail "WorktreePath=$wtFull Branch=$branch"
+exit 0
