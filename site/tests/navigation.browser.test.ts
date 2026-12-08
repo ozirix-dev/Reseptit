@@ -1116,9 +1116,6 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
   await t.test("recipe-book proposal actions have unique accessible names for duplicate titles", async () => {
     const { context, page, errors, control } = await createPage(enabled);
     try {
-      control.proposal = true;
-      control.proposalCheckStatus = "checking";
-      control.secondProposalStatus = "checking";
       await page.setViewportSize({ width: 360, height: 720 });
       await page.locator(".site-footer .recipe-book-trigger").press("Enter");
       const dialog = page.getByRole("dialog", { name: "Oma reseptikirja", exact: true });
@@ -1126,6 +1123,11 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
       await dialog.getByRole("button", { name: "Lähetä kertakoodi" }).press("Enter");
       await dialog.getByLabel("Kertakoodi").fill("123456");
       await dialog.getByRole("button", { name: "Kirjaudu", exact: true }).press("Enter");
+      control.proposal = true;
+      control.proposalCheckStatus = "checking";
+      control.secondProposalStatus = "checking";
+      await dialog.getByRole("button", { name: "Päivitä lista", exact: true }).press("Enter");
+      await dialog.getByRole("status").filter({ hasText: "Lista päivitettiin." }).waitFor();
       const retry = dialog.getByRole("button", { name: /^Yritä tarkistusta uudelleen:/ });
       const withdraw = dialog.getByRole("button", { name: /^Peru ehdotus:/ });
       assert.equal(await retry.count(), 2);
