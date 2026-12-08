@@ -450,9 +450,13 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
     [360, "editorial-removed"], [1280, "editorial-focus-moved"],
     [1280, "refresh-expired-clean"], [360, "refresh-expired-dirty"],
     [360, "refresh-error-dirty"],
+    [360, "refresh-error-dirty-pointer"],
+    [360, "refresh-error-dirty-tab"],
+    [1280, "refresh-success-dirty"],
   ] as const) {
     await t.test("Manual refresh: " + testCase, async () => {
       const editorialCase = testCase.startsWith("editorial");
+      const intentionalMove = testCase === "refresh-error-dirty-pointer" || testCase === "refresh-error-dirty-tab";
       const { context, page, errors, requests, writes, control } = await createPage(enabled, "fi", editorialCase);
       let releaseList: (() => void) | undefined;
       try {
@@ -471,15 +475,45 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
         const title = dialog.getByLabel("Nimi", { exact: true });
         const newRecipe = dialog.getByRole("button", { name: "Luo oma resepti", exact: true });
         await newRecipe.and(focused).waitFor();
-        if (testCase.endsWith("dirty")) {
+        if (testCase.includes("dirty")) {
           await newRecipe.press("Enter");
           await title.fill("Synthetic unsaved manual refresh draft");
         }
         const previousReads = requests.filter(url => url === "/rest/v1/rpc/recipe_book_read").length;
         control.listGate = new Promise<void>(resolve => { releaseList = resolve; });
+        const probe = dialog.locator("[data-refresh-focus-probe]");
+        if (intentionalMove) {
+          await page.evaluate(() => {
+            const host = document.querySelector("dialog.recipe-book-dialog");
+            if (!host || host.querySelector("[data-refresh-focus-probe]")) return;
+            const button = document.createElement("button");
+            button.type = "button";
+            button.textContent = "Focus probe";
+            button.setAttribute("data-refresh-focus-probe", "1");
+            host.appendChild(button);
+          });
+          await probe.waitFor();
+        }
         await refresh.press("Enter");
         await status.filter({ hasText: "Toimintoa käsitellään…" }).waitFor();
-        await refresh.and(focused).waitFor();
+        if (intentionalMove) {
+          if (testCase === "refresh-error-dirty-pointer") {
+            // Race the reclaim rAF: pointer intent outside refresh must win.
+            await probe.dispatchEvent("pointerdown", { button: 0 });
+            await probe.focus();
+          } else {
+            await page.keyboard.press("Tab");
+            await probe.focus();
+          }
+          await page.evaluate(() => new Promise<void>(resolve => {
+            requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
+          }));
+          assert.equal(await probe.evaluate(node => node === document.activeElement), true,
+            testCase + ": deliberate focus must survive refresh reclaim rAF");
+          assert.equal(await refresh.and(focused).count(), 0, testCase + ": reclaim must not steal deliberate focus");
+        } else {
+          await refresh.and(focused).waitFor();
+        }
 
         const editorialHeading = dialog.getByRole("heading", { name: "Toimituksen arvioitavat ehdotukset" });
         const editorialMore = dialog.getByRole("button", { name: "Näytä lisää toimituksen ehdotuksia" });
@@ -497,7 +531,7 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
           control.editorialAccess = false;
         }
         if (testCase.startsWith("refresh-expired")) control.expireList = true;
-        if (testCase === "refresh-error-dirty") control.failList = true;
+        if (testCase.startsWith("refresh-error-dirty")) control.failList = true;
         releaseList?.();
 
         if (editorialCase) {
@@ -529,6 +563,17 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
           await newRecipe.and(focused).waitFor();
           await newRecipe.press("Enter");
           assert.equal(await title.inputValue(), "");
+        } else if (testCase === "refresh-success-dirty") {
+          assert.equal((await status.filter({ hasText: "Lista päivitettiin." }).innerText()).trim(),
+            "Lista päivitettiin.");
+          await refresh.and(focused).waitFor();
+          assert.equal(await title.inputValue(), "Synthetic unsaved manual refresh draft");
+        } else if (intentionalMove) {
+          assert.equal((await status.filter({ hasText: "Toiminto ei valmistunut." }).innerText()).trim(),
+            "Toiminto ei valmistunut. Tarkista tiedot ja yritä uudelleen.");
+          assert.equal(await probe.evaluate(node => node === document.activeElement), true,
+            testCase + ": deliberate focus remains after refresh error settles");
+          assert.equal(await title.inputValue(), "Synthetic unsaved manual refresh draft");
         } else {
           assert.equal((await status.filter({ hasText: "Toiminto ei valmistunut." }).innerText()).trim(),
             "Toiminto ei valmistunut. Tarkista tiedot ja yritä uudelleen.");
@@ -543,6 +588,31 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
       } finally { releaseList?.(); await context.close(); }
     });
   }
+
+  await t.test("menu navigation moves focus to #main and keeps deliberate focus", async () => {
+    const { context, page, errors } = await createPage(enabled, "fi");
+    try {
+      await page.setViewportSize({ width: 390, height: 844 });
+      await page.waitForFunction(() => !document.querySelector<HTMLDetailsElement>(".site-primary-menu")?.open);
+      const summary = page.locator(".site-primary-menu > summary");
+      const blog = page.locator('.site-primary-nav a[href="/ruokaopas/"]');
+      const main = page.locator("#main");
+      const brand = page.locator(".site-brand");
+      await summary.press("Enter");
+      await blog.press("Enter");
+      await page.waitForFunction(() => document.activeElement?.id === "main");
+      assert.equal(await main.evaluate(node => node === document.activeElement), true);
+
+      // After menu→#main, a deliberate move away from main must stick across rAF.
+      await brand.focus();
+      await page.evaluate(() => new Promise<void>(resolve => {
+        requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
+      }));
+      assert.equal(await brand.evaluate(node => node === document.activeElement), true,
+        "menu→#main must not steal deliberate focus after navigation settles");
+      assert.deepEqual(errors, []);
+    } finally { await context.close(); }
+  });
 
   const off = await createPage(disabled);
   try {
