@@ -1,7 +1,7 @@
 # Recipavo: väliaikainen Chat 0–1 -jatkuvuusmalli
 
-Päivitetty: 8.12.2026  
-Tila: omistajan päätös, GitHub-ohjeen ja metadata-CI:n toteutus tässä PR:ssä  
+Päivitetty: 8.12.2026
+Tila: omistajan päätös, GitHub-ohjeen ja metadata-CI:n toteutus tässä PR:ssä
 Soveltamisala: Reseptit / Recipavo
 
 ## Päätös
