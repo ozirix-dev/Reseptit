@@ -86,13 +86,13 @@ Tofun 450 g on reseptissä nimenomaisesti valutettu paino. AFCD:n tällä hetkel
 
 | PR | Resepti | C3:n nykyinen tulos |
 | --- | --- | --- |
-| #1143 | Muikunmäti-rieskarullat | HOLD: mädin ja rieskan täsmätuotteet/painot, annossaanto |
+| #1143 | Muikunmäti-rieskarullat | Punasipulin, tillin ja sitruunamehun komponenttisumma 3,019 / 1,030 / 1,338 / 0,177 g (HH/kuitu/P/R) laskettu; mädin ja rieskan täsmätuotteet/painot sekä annossaanto HOLD |
 | #1143 | Simit | Seesamin 155 g:n tarjotun määrän teoreettinen yläraja ja 0,25 tl sokerin lisäkomponentti laskettu; tarttunut/syöty seesami ja hiivan käyttämä sokeri HOLD; lisäksi pekmez-tuote ja pintaseoksen kulutus HOLD |
 | #1143 | Lohikroketit | HOLD: lohisäilykkeen valutettu massa, korppujauho ja öljy |
 | #1143 | Tofutikut | Tahinin 30 g:n vanhan Fineli-poiminnan skenaariokomponentti laskettu; kuituarvon lähderistiriita ja tuotteen/painon varmennus HOLD; tofu-/marinadi-/kuorrutussyötteet HOLD |
-| #1144 | Graavisiika | 14 g lisätyn sokerin ylärajakomponentti 13,986 g HH laskettu; siian tuotetietue, graavauksen jälkeinen syöty suola/sokeri ja saanto HOLD |
+| #1144 | Graavisiika | 14 g lisätyn sokerin yläraja 13,986 g HH ja 20 g tillin komponentti 0,180 / 0,560 / 0,738 / 0,160 g laskettu; siian tuotetietue, graavauksen jälkeinen syöty suola/sokeri ja saanto HOLD |
 | #1144 | Raejuustoleipä | HOLD: raejuuston täsmätuote, munamassa ja parmesaanin paino |
-| #1144 | Lohi-katkarapupaprikat | Kala-/äyriäiskomponentti laskettu; koko resepti HOLD |
+| #1144 | Lohi-katkarapupaprikat | Kala-/äyriäiskomponentti sekä 2,4 dl kuohukerman syötekomponentti 6,960 / 0 / 4,560 / 91,200 g laskettu; muut tuotteet ja kokonaissaanto HOLD |
 | #1144 | Karjalanpiirakat | Perusmassan komponenttisumma laskettu; kaulintajauho, voi ja prosessisaanto HOLD |
 | #1146 | Cantuccini | Kolmen punnitun aineksen komponenttisumma laskettu; koko resepti HOLD |
 | #1146 | Gougères | HOLD: Gruyère-tuote, munamassa ja kappalesaanto |
@@ -134,15 +134,53 @@ Reseptiblobi: `3d26ab88755d4baac9d0d886cfe18f7f8d73f8c0`. Resepti lisää 14 g s
 
 13,986 g on graavausseokseen lisätyn sokerin yläraja koko erälle, ei kalaan jäävä tai syöty hiilihydraattimäärä. Graavausnesteeseen jäävä ja pois valutettu sokeri sekä kalan pintaan/annoksiin jäävä osuus on vielä määrittämättä. Vastaavasti 22 g:n lisättyä suolaa ei voi kirjata suoraan syödyksi natriumiksi.
 
-## 7. Lähteet ja laskentatietueet
+## 10. Lähteet ja laskentatietueet
 
 Koostumusrekisterin alkuperäiset tietueet ovat tiedostossa `docs/nutrition/food-records.json` (THL/Fineli, CC BY 4.0 soveltuvissa tietueissa). Tässä käytetyt tunnisteet:
-- Täsmärekisteriblobissa käytetyt tietueet: `fineli-100-release-20` (täysjyväruisjauho), `fineli-110-release-20` (puolikarkea vehnäjauho), `fineli-689-2026-10-24` (täysmaito), `fineli-500-release-20` (voi), `fineli-1-release-20` (sokeri), `fineli-379-release-20` (manteli), `fineli-11087-2026-10-24` (vanha tahinipoiminta skenaariossa; ristiriita `fineli-11087-release-20`-poiminnan kanssa), `fineli-385-release-20` (kuorellinen seesaminsiemen), `fineli-1-2026-10-25` (sokerin tl-massamuunnos), `fineli-34255-search-snapshot-2026-10-22` (kasvatettu lohifilee) ja `fineli-835-release-20` (katkarapu).
+- Täsmärekisteriblobissa käytetyt tietueet: `fineli-100-release-20` (täysjyväruisjauho), `fineli-110-release-20` (puolikarkea vehnäjauho), `fineli-689-2026-10-24` (täysmaito), `fineli-500-release-20` (voi), `fineli-1-release-20` (sokeri), `fineli-379-release-20` (manteli), `fineli-11087-2026-10-24` (vanha tahinipoiminta skenaariossa; ristiriita `fineli-11087-release-20`-poiminnan kanssa), `fineli-34234-2026-10-25` (punasipuli), `fineli-369-release-20` (tuore tilli), `fineli-11557-2026-10-25` (laimentamaton sitruunamehu), `fineli-631-2026-10-24` (38 % kuohukerma), `fineli-385-release-20` (kuorellinen seesaminsiemen), `fineli-1-2026-10-25` (sokerin tl-massamuunnos), `fineli-34255-search-snapshot-2026-10-22` (kasvatettu lohifilee) ja `fineli-835-release-20` (katkarapu).
 - Pirkka puuroriisi EAN 6410405257864: K-Ruoka tuotetieto, ravintosisältö per 100 g. https://www.k-ruoka.fi/kauppa/tuote/pirkka-puuroriisi-1kg-6410405257864
 
 **Ei julkaistavia makroja tässä tiedostossa.** Reseptien neljä makrokenttää pysyvät null-arvoina ja GK määrittämättömänä, kunnes koko syötävä resepti, tuotteet, saannot, valmistus ja annosperusteet on vahvistettu ja C2/C1:n vaaditut portit täyttyvät.
 
 
-## Täsmärekisterin poimintaristiriita – tahini
+
+## 8. Muut täsmälliset ainesosakomponentit (ei koko reseptin makrot)
+
+Seuraavien rivien reseptimäärät ja tuotteet ovat täsmällisempiä kuin edellä olevissa HOLD-tapauksissa. Laskelmat kuvaavat kuitenkin edelleen yksittäisten ainesosien panosta koko valmistuserän syötepuolella. Ne eivät ratkaise muiden aineksien tuotetietoja, syötävää osuutta tai saantoa.
+
+### #1143 – Muikunmäti-rieskarullat: punasipuli, tilli ja sitruunamehu
+
+Reseptiblobi: `b3f9e4df41560d258677947dbdbbaafe681c199f`. Määrät: punasipuli 50 g, tuore tilli 15 g ja sitruunamehu 10 ml. Fineli-tietueiden annospaino muuntaa 10 ml sitruunamehua 10 grammaksi (2 × 5 g/tl); punasipuli ja tilli on ilmoitettu jo grammoina.
+
+| Ainesosa | Massa | Tietue per 100 g (HH / kuitu / P / R) | Komponentti (HH / kuitu / P / R) |
+| --- | ---: | --- | --- |
+| Punasipuli, `fineli-34234-2026-10-25` | 50 g | 5,447 / 1,2 / 1,506 / 0,114 g | 2,724 / 0,600 / 0,753 / 0,057 g |
+| Tilli, tuore, `fineli-369-release-20` | 15 g | 0,9 / 2,8 / 3,69 / 0,8 g | 0,135 / 0,420 / 0,554 / 0,120 g |
+| Sitruunamehu, laimentamaton, `fineli-11557-2026-10-25` | 10 g | 1,6 / 0,1 / 0,31 / 0 g | 0,160 / 0,010 / 0,031 / 0 g |
+| **Kolmen lisäaineksen komponenttisumma** | | | **3,019 / 1,030 / 1,338 / 0,177 g** |
+
+Sitruunatietueen massa: 5 g/tl, 15 g/rkl. Tämä antaa 10 ml:lle 10 g:n muunnoksen kahdella teelusikallisella. Muunnos käyttää tietueen annospainoa; mitattua punnitusta ei ole. Komponenttisumma ei sisällä rieskaa, muikunmätiä, tuorejuustoa tai smetanaa eikä ole kahdeksan annoksen ravintoarvo.
+
+### #1144 – Graavisiika: tuoreen tillin komponentti
+
+Reseptiblobi: `3d26ab88755d4baac9d0d886cfe18f7f8d73f8c0`. Tuoretta tilliä 20 g. Fineli Release 20 #369: HH 0,9 g, kuitu 2,8 g, proteiini 3,69 g ja rasva 0,8 g / 100 g.
+
+| Ainesosa | Massa | Komponentti (HH / kuitu / P / R) |
+| --- | ---: | ---: |
+| Tilli, tuore, Fineli #369 | 20 g | 0,180 / 0,560 / 0,738 / 0,160 g |
+
+Tämä on graavausseokseen lisätyn tillin komponentti. Kaikki tilli ei välttämättä jää syötävään kalaan, joten tämä ei ole syödyn annoksen lisäys eikä koko reseptin makro.
+
+### #1144 – Lohi-katkaraputäytteiset paprikat: kuohukerma
+
+Reseptiblobi: `e7c4905eb3f6e3b17b867d687096b518d130bd43`. Reseptissä on 2,4 dl kuohukermaa. Fineli #631 (38 % kuohukerma) antaa annospainon 100 g/dl, joten syöte-erä on 240 g. Käytetty tietue on `fineli-631-2026-10-24` (per 100 g: HH 2,9 g, kuitu 0 g, proteiini 1,9 g, rasva 38 g).
+
+| Ainesosa | Massa | Komponentti (HH / kuitu / P / R) |
+| --- | ---: | ---: |
+| Kuohukerma 38 %, Fineli #631 | 240 g | 6,960 / 0 / 4,560 / 91,200 g |
+
+Fineli-tietue antaa 100 g/dl:n massamuunnoksen. Tämä on lisätyn kerman laskennallinen komponentti, ei väite siitä että koko kastike tai kerma tulee syödyksi. Tuotteen pakkaus/rasvapitoisuus pitää tarkistaa käytetystä kermasta ennen lopullista reseptilaskentaa; 38 % vastaa yleistä kuohukermaa mutta reseptissä ei ole tuotemerkkiä.
+
+## 9. Täsmärekisterin poimintaristiriita – tahini
 
 Koostumusrekisterissä on samalla Fineli-tuotetunnisteella kaksi eri sisältöpoimintaa: `fineli-11087-2026-10-24` (kuitu 12,3 g/100 g; sisältää annospainon 15 g/rkl) ja `fineli-11087-release-20` (kuitu 6,8 g/100 g; ei annospainoa). Hiilihydraatti, proteiini ja rasva ovat lähes samat. Tämä ero muuttaa 30 g:n kuitukomponentin 3,690 grammasta 2,040 grammaan. Siksi tahinin laskelmaa ei käytetä julkaistavana eikä hyväksyttynä ravintoarvona ennen kuin tuote punnitaan ja koostumuksen lähdeversio ratkaistaan.
