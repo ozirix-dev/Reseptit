@@ -342,11 +342,20 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
         }
         const otherAccount = request.headers().authorization === "Bearer synthetic-other-token";
         const recipes = (otherAccount ? [] : [...saved.values()]).map(item => ({ id: item.id, revision: item.revision, title: item.content.title }));
-        const proposals = !otherAccount && control.proposal ? [{ id: "synthetic-proposal", recipeId: "other-recipe", revision: 1, status: control.proposalCheckStatus,
+        if (!otherAccount && control.proposal) {
+          recipes.push(
+            { id: "proposal-recipe-1", revision: 1, title: "Perunasalaatti" },
+            { id: "proposal-recipe-2", revision: 1, title: "Perunasalaatti" },
+            { id: "newer-private-recipe", revision: 2, title: "Yksityinen uudempi versio" },
+          );
+        }
+        const proposals = !otherAccount && control.proposal ? [{ id: "synthetic-proposal", recipeId: "proposal-recipe-1", revision: 1, status: control.proposalCheckStatus,
           publicMatches: control.proposalLink ? [{ title: "Existing proposal link", path: "/fixture-proposal/" }] : [] }] : [];
         if (!otherAccount && control.secondProposalStatus) {
-          proposals.push({ id: "second-proposal", recipeId: "other-recipe", revision: 1,
+          proposals.push({ id: "second-proposal", recipeId: "proposal-recipe-2", revision: 1,
             status: control.secondProposalStatus, publicMatches: [] });
+          proposals.push({ id: "stale-proposal", recipeId: "newer-private-recipe", revision: 1,
+            status: "rejected", publicMatches: [] });
         }
         if (url.pathname === "/rest/v1/rpc/recipe_book_read") {
           if (body.recipe_id) {
@@ -1136,8 +1145,12 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
       const withdrawNames = await withdraw.evaluateAll(nodes => nodes.map(node => node.getAttribute("aria-label") ?? ""));
       assert.equal(new Set(retryNames).size, 2, "retry actions distinguish proposals by their stable IDs");
       assert.equal(new Set(withdrawNames).size, 2, "withdraw actions distinguish proposals by their stable IDs");
-      assert.ok(retryNames.every(name => name.includes("versio 1") && name.includes("tunniste")));
-      assert.ok(withdrawNames.every(name => name.includes("versio 1") && name.includes("tunniste")));
+      assert.ok(retryNames.every(name => name.includes("Perunasalaatti") && name.includes("versio 1") && name.includes("tunniste")));
+      assert.ok(withdrawNames.every(name => name.includes("Perunasalaatti") && name.includes("versio 1") && name.includes("tunniste")));
+      const staleRow = dialog.getByRole("listitem").filter({ hasText: "Ehdotus · versio 1 ·" });
+      await staleRow.filter({ hasText: "Reseptiehdotusta ei hyväksytty julkiseen reseptikirjastoon" }).waitFor();
+      assert.equal(await dialog.getByText("Yksityinen uudempi versio", { exact: true }).count(), 0,
+        "an older proposal must not inherit the newer private recipe title");
       await dialog.getByRole("button", { name: retryNames[1], exact: true }).press("Enter");
       await dialog.getByRole("status").filter({ hasText: "Ehdotuksen tila:" }).waitFor();
       assert.deepEqual(control.checkIds, ["second-proposal"], "activating the second accessible action checks only its own proposal");
