@@ -9,8 +9,10 @@
   boundaries (not raw StartsWith prefix). Case-insensitive on Windows.
   Walks every existing path component and follows absolute or relative
   junction/symlink targets. Broken links, cycles, and unclear targets fail
-  closed: with -AllowMissing the path is recorded as unresolved and
-  Test-ReseptitPathIsLegacyTree returns true.
+  closed: with -AllowMissing the path is recorded as unresolved.
+  Test-ReseptitPathIsLegacyTree and Test-ReseptitPathIsSameOrUnder treat an
+  unresolved Candidate or an unresolved Root/LegacyPath as a boundary failure.
+  A later successful resolution of a different path does not inherit that mark.
 #>
 
 Set-StrictMode -Version Latest
@@ -186,6 +188,22 @@ function Test-ReseptitPathEquals {
     return [string]::Equals($Left, $Right, [System.StringComparison]::OrdinalIgnoreCase)
 }
 
+function Test-ReseptitSuppliedPathUnclear {
+    [CmdletBinding()]
+    param(
+        [Parameter(Mandatory)][string] $Original,
+        [string] $Canonical
+    )
+
+    if (Test-ReseptitPathResolutionFailed -Path $Original) {
+        return $true
+    }
+    if (-not [string]::IsNullOrWhiteSpace($Canonical) -and (Test-ReseptitPathResolutionFailed -Path $Canonical)) {
+        return $true
+    }
+    return $false
+}
+
 function Test-ReseptitPathIsSameOrUnder {
     [CmdletBinding()]
     param(
@@ -195,6 +213,11 @@ function Test-ReseptitPathIsSameOrUnder {
 
     $candidateCanon = Get-ReseptitCanonicalPath -Path $Candidate -AllowMissing
     $rootCanon = Get-ReseptitCanonicalPath -Path $Root -AllowMissing
+    if ((Test-ReseptitSuppliedPathUnclear -Original $Candidate -Canonical $candidateCanon) -or
+        (Test-ReseptitSuppliedPathUnclear -Original $Root -Canonical $rootCanon)) {
+        # An unresolved root must not become a raw string that misses the real tree.
+        return $true
+    }
 
     if (Test-ReseptitPathEquals -Left $candidateCanon -Right $rootCanon) {
         return $true
@@ -214,10 +237,12 @@ function Test-ReseptitPathIsLegacyTree {
     )
     try {
         $candidateCanon = Get-ReseptitCanonicalPath -Path $CandidatePath -AllowMissing
-        if ((Test-ReseptitPathResolutionFailed -Path $CandidatePath) -or (Test-ReseptitPathResolutionFailed -Path $candidateCanon)) {
+        $legacyCanon = Get-ReseptitCanonicalPath -Path $LegacyPath -AllowMissing
+        if ((Test-ReseptitSuppliedPathUnclear -Original $CandidatePath -Canonical $candidateCanon) -or
+            (Test-ReseptitSuppliedPathUnclear -Original $LegacyPath -Canonical $legacyCanon)) {
             return $true
         }
-        return (Test-ReseptitPathIsSameOrUnder -Candidate $candidateCanon -Root $LegacyPath)
+        return (Test-ReseptitPathIsSameOrUnder -Candidate $candidateCanon -Root $legacyCanon)
     } catch {
         # Fail closed: ambiguous resolution is treated as Legacy conflict.
         return $true
@@ -245,16 +270,13 @@ function Get-ReseptitLegacyTreeHoldReason {
         [string] $Label = 'Path'
     )
 
-    if (Test-ReseptitPathResolutionFailed -Path $CandidatePath) {
-        return "$Label path resolution is ambiguous or broken. Refusing."
-    }
-
     try {
         $candidateCanon = Get-ReseptitCanonicalPath -Path $CandidatePath -AllowMissing
-        if (Test-ReseptitPathResolutionFailed -Path $CandidatePath -or (Test-ReseptitPathResolutionFailed -Path $candidateCanon)) {
+        $legacyCanon = Get-ReseptitCanonicalPath -Path $LegacyPath -AllowMissing
+        if ((Test-ReseptitSuppliedPathUnclear -Original $CandidatePath -Canonical $candidateCanon) -or
+            (Test-ReseptitSuppliedPathUnclear -Original $LegacyPath -Canonical $legacyCanon)) {
             return "$Label path resolution is ambiguous or broken. Refusing."
         }
-        $legacyCanon = Get-ReseptitCanonicalPath -Path $LegacyPath -AllowMissing
         if (Test-ReseptitPathEquals -Left $candidateCanon -Right $legacyCanon) {
             return "$Label is Legacy root ($legacyCanon). Refusing."
         }

@@ -112,6 +112,14 @@ Write-Info "LegacyPath=$legacyFull"
 
 $role = 'UNKNOWN'
 
+if ((Test-ReseptitSuppliedPathUnclear -Original $RepoPath -Canonical $repoFull) -or
+    (Test-ReseptitSuppliedPathUnclear -Original $ActivePath -Canonical $activeFull) -or
+    (Test-ReseptitSuppliedPathUnclear -Original $LegacyPath -Canonical $legacyFull)) {
+    Add-Hold 'Preflight path resolution is ambiguous or broken. Refusing.'
+    Emit-Result -Result HOLD -Role REJECT_LEGACY
+    exit 2
+}
+
 if (-not (Test-Path -LiteralPath $repoFull)) {
     Add-Hold "RepoPath does not exist: $repoFull"
     Emit-Result -Result HOLD -Role REJECT_LEGACY

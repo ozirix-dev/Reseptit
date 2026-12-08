@@ -23,6 +23,7 @@ $EnsureScript = Join-Path $ToolsRoot 'Ensure-ReseptitActive.ps1'
 $SyncScript = Join-Path $ToolsRoot 'Sync-ReseptitActive.ps1'
 $PreflightScript = Join-Path $ToolsRoot 'Invoke-ReseptitKmcPreflight.ps1'
 $NewWtScript = Join-Path $ToolsRoot 'New-ReseptitTaskWorktree.ps1'
+$RemoveScript = Join-Path $ToolsRoot 'Remove-ReseptitTaskWorktree.ps1'
 
 $root = Join-Path ([System.IO.Path]::GetTempPath()) ("kmc-safety-" + [Guid]::NewGuid().ToString('N'))
 $remote = Join-Path $root 'remote.git'
@@ -148,6 +149,32 @@ try {
     Assert-True (-not (Test-ReseptitPathResolutionClear -Path $cycleA)) 'junction cycle must not count as a clear resolution'
     $results.Add([pscustomobject]@{ Test = 'junction_cycle_fail_closed'; Pass = $true })
 
+    $brokenLegacy = Join-Path $root 'broken-legacy-root'
+    $missingLegacyTarget = Join-Path $root 'missing-legacy-root-target'
+    cmd /c "mklink /J `"$brokenLegacy`" `"$missingLegacyTarget`"" | Out-Null
+    Assert-True ($LASTEXITCODE -eq 0) 'broken LegacyPath junction was not created'
+    Assert-True (Test-ReseptitPathIsLegacyTree -CandidatePath $existingChild -LegacyPath $brokenLegacy) `
+        'existing Legacy child must fail closed when LegacyPath is a broken junction'
+    Assert-True (Test-ReseptitPathIsSameOrUnder -Candidate $existingChild -Root $brokenLegacy) `
+        'unclear Legacy root must not be compared as a raw alias'
+    Assert-True (-not (Test-ReseptitPathResolutionClear -Path $brokenLegacy)) `
+        'broken LegacyPath must stay unresolved'
+    Assert-True (-not (Test-Path -LiteralPath $missingLegacyTarget)) 'broken LegacyPath test must not create the missing target'
+    Assert-True (Test-ReseptitPathIsLegacyTree -CandidatePath $existingChild -LegacyPath $cycleA) `
+        'cyclic LegacyPath must fail closed before the component comparison'
+    Assert-True (-not (Test-ReseptitPathIsLegacyTree -CandidatePath $activeSibling -LegacyPath $legacy)) `
+        'a later clear LegacyPath must not inherit an earlier unresolved LegacyPath'
+    Assert-True (-not (Test-ReseptitPathIsSameOrUnder -Candidate $activeSibling -Root $legacy)) `
+        'a later clear root comparison must not inherit an unresolved root'
+    Assert-True (Test-ReseptitPathResolutionClear -Path $legacy) `
+        'clear Legacy root must resolve after an earlier unresolved path'
+    Assert-True (Test-ReseptitPathResolutionClear -Path $activeSibling) `
+        'clear sibling must resolve after an earlier unresolved path'
+    Assert-True (Test-ReseptitPathIsLegacyTree -CandidatePath $existingChild -LegacyPath $brokenLegacy) `
+        'unresolved LegacyPath must still fail closed after a clear call'
+    $results.Add([pscustomobject]@{ Test = 'legacy_root_broken_and_cycle_fail_closed'; Pass = $true })
+    $results.Add([pscustomobject]@{ Test = 'legacy_root_failure_does_not_leak'; Pass = $true })
+
     function Get-LegacySignature {
         param([string] $Path)
         @(Get-ChildItem -LiteralPath $Path -Recurse -Force | ForEach-Object { $_.FullName.Substring($Path.Length) } | Sort-Object) -join '|'
@@ -192,6 +219,70 @@ try {
     Assert-True ($tCycle -match 'ambiguous or broken') "cycle junction Ensure missing fail-closed reason`n$tCycle"
     Assert-True ($tCycle -notmatch 'ls-remote') "cycle junction Ensure must not reach ls-remote`n$tCycle"
     $results.Add([pscustomobject]@{ Test = 'ensure_cycle_junction_hold'; Pass = $true })
+
+    $legacySigBeforeRoot = Get-LegacySignature -Path $legacy
+    $rEnsureBrokenLegacy = & pwsh -NoProfile -File $EnsureScript -ActivePath $existingChild -LegacyPath $brokenLegacy -RepoUrl $remote -Branch main -Upstream origin/main 2>&1
+    $tEnsureBrokenLegacy = @($rEnsureBrokenLegacy | ForEach-Object { "$_" }) -join [Environment]::NewLine
+    Assert-True ($tEnsureBrokenLegacy -match '(?m)^RESULT=HOLD\s*$') "broken LegacyPath Ensure expected HOLD`n$tEnsureBrokenLegacy"
+    Assert-True ($tEnsureBrokenLegacy -match 'ambiguous or broken') "broken LegacyPath Ensure missing fail-closed reason`n$tEnsureBrokenLegacy"
+    Assert-True ($tEnsureBrokenLegacy -notmatch 'ls-remote') "broken LegacyPath Ensure must not reach ls-remote`n$tEnsureBrokenLegacy"
+    Assert-True (-not (Test-Path -LiteralPath (Join-Path $legacy '.git'))) 'broken LegacyPath Ensure must not create Legacy .git'
+    Assert-True ((Get-LegacySignature -Path $legacy) -eq $legacySigBeforeRoot) 'broken LegacyPath Ensure must not change Legacy'
+    $results.Add([pscustomobject]@{ Test = 'ensure_broken_legacy_root_hold'; Pass = $true })
+
+    $rEnsureSiblingBoundary = & pwsh -NoProfile -File $EnsureScript -ActivePath $activeSibling -LegacyPath $brokenLegacy -RepoUrl $remote -Branch main -Upstream origin/main 2>&1
+    $tEnsureSiblingBoundary = @($rEnsureSiblingBoundary | ForEach-Object { "$_" }) -join [Environment]::NewLine
+    Assert-True ($tEnsureSiblingBoundary -match '(?m)^RESULT=HOLD\s*$') "unclear Legacy boundary Ensure expected HOLD`n$tEnsureSiblingBoundary"
+    Assert-True ($tEnsureSiblingBoundary -match 'ambiguous or broken') "unclear Legacy boundary Ensure missing fail-closed reason`n$tEnsureSiblingBoundary"
+    Assert-True ($tEnsureSiblingBoundary -notmatch 'ls-remote') "unclear Legacy boundary Ensure must not reach ls-remote`n$tEnsureSiblingBoundary"
+    Assert-True (-not (Test-Path -LiteralPath $activeSibling)) 'unclear Legacy boundary must not create the sibling Active path'
+    $results.Add([pscustomobject]@{ Test = 'ensure_unclear_legacy_boundary_hold'; Pass = $true })
+
+    $rSyncBrokenLegacy = & pwsh -NoProfile -File $SyncScript -ActivePath $existingChild -LegacyPath $brokenLegacy -RepoUrl $remote -Branch main -Upstream origin/main -FetchRetries 1 -FetchRetryDelaySeconds 1 2>&1
+    $tSyncBrokenLegacy = @($rSyncBrokenLegacy | ForEach-Object { "$_" }) -join [Environment]::NewLine
+    Assert-True ($tSyncBrokenLegacy -match '(?m)^RESULT=HOLD\s*$') "broken LegacyPath Sync expected HOLD`n$tSyncBrokenLegacy"
+    Assert-True ($tSyncBrokenLegacy -match 'ambiguous or broken') "broken LegacyPath Sync missing fail-closed reason`n$tSyncBrokenLegacy"
+    Assert-True ($tSyncBrokenLegacy -notmatch 'ls-remote') "broken LegacyPath Sync must not reach ls-remote`n$tSyncBrokenLegacy"
+    Assert-True ($tSyncBrokenLegacy -notmatch 'git fetch') "broken LegacyPath Sync must not fetch`n$tSyncBrokenLegacy"
+    Assert-True ((Get-LegacySignature -Path $legacy) -eq $legacySigBeforeRoot) 'broken LegacyPath Sync must not change Legacy'
+    $results.Add([pscustomobject]@{ Test = 'sync_broken_legacy_root_hold'; Pass = $true })
+
+    $wtBrokenLegacy = Join-Path $root 'wt-legacy-root-hold'
+    $rNewBrokenLegacy = & pwsh -NoProfile -File $NewWtScript -BranchName 'codex/kmc-legacy-root-hold' -WorktreePath $wtBrokenLegacy -ActivePath $activeSibling -LegacyPath $brokenLegacy -RepoUrl $remote 2>&1
+    $tNewBrokenLegacy = @($rNewBrokenLegacy | ForEach-Object { "$_" }) -join [Environment]::NewLine
+    Assert-True ($tNewBrokenLegacy -match '(?m)^RESULT=HOLD\s*$') "broken LegacyPath New-worktree expected HOLD`n$tNewBrokenLegacy"
+    Assert-True ($tNewBrokenLegacy -match 'ambiguous or broken') "broken LegacyPath New-worktree missing fail-closed reason`n$tNewBrokenLegacy"
+    Assert-True ($tNewBrokenLegacy -notmatch 'git fetch') "broken LegacyPath New-worktree must not fetch`n$tNewBrokenLegacy"
+    Assert-True ($tNewBrokenLegacy -notmatch 'worktree add') "broken LegacyPath New-worktree must not add a worktree`n$tNewBrokenLegacy"
+    Assert-True (-not (Test-Path -LiteralPath $wtBrokenLegacy)) 'broken LegacyPath New-worktree must not create the worktree path'
+    Assert-True (-not (Test-Path -LiteralPath $activeSibling)) 'broken LegacyPath New-worktree must not create Active'
+    $results.Add([pscustomobject]@{ Test = 'new_worktree_broken_legacy_root_hold'; Pass = $true })
+
+    $rRemoveBrokenLegacy = & pwsh -NoProfile -File $RemoveScript -WorktreePath $existingChild -ActivePath $activeSibling -LegacyPath $brokenLegacy -ConfirmYes 2>&1
+    $tRemoveBrokenLegacy = @($rRemoveBrokenLegacy | ForEach-Object { "$_" }) -join [Environment]::NewLine
+    Assert-True ($tRemoveBrokenLegacy -match '(?m)^RESULT=HOLD\s*$') "broken LegacyPath Remove expected HOLD`n$tRemoveBrokenLegacy"
+    Assert-True ($tRemoveBrokenLegacy -match 'ambiguous or broken') "broken LegacyPath Remove missing fail-closed reason`n$tRemoveBrokenLegacy"
+    Assert-True ($tRemoveBrokenLegacy -notmatch 'worktree remove') "broken LegacyPath Remove must not remove a worktree`n$tRemoveBrokenLegacy"
+    Assert-True (Test-Path -LiteralPath (Join-Path $existingChild 'keep.txt')) 'broken LegacyPath Remove must leave the Legacy child in place'
+    Assert-True ((Get-LegacySignature -Path $legacy) -eq $legacySigBeforeRoot) 'broken LegacyPath Remove must not change Legacy'
+    $results.Add([pscustomobject]@{ Test = 'remove_broken_legacy_root_hold'; Pass = $true })
+
+    $rPreflightBrokenLegacy = & pwsh -NoProfile -File $PreflightScript -RepoPath $legacy -ActivePath $activeSibling -LegacyPath $brokenLegacy -RepoUrl $remote 2>&1
+    $tPreflightBrokenLegacy = @($rPreflightBrokenLegacy | ForEach-Object { "$_" }) -join [Environment]::NewLine
+    Assert-True ($tPreflightBrokenLegacy -match '(?m)^RESULT=HOLD\s*$') "broken LegacyPath Preflight expected HOLD`n$tPreflightBrokenLegacy"
+    Assert-True ($tPreflightBrokenLegacy -match 'ambiguous or broken') "broken LegacyPath Preflight missing fail-closed reason`n$tPreflightBrokenLegacy"
+    Assert-True ($tPreflightBrokenLegacy -notmatch 'ls-remote') "broken LegacyPath Preflight must not reach ls-remote`n$tPreflightBrokenLegacy"
+    Assert-True ($tPreflightBrokenLegacy -notmatch 'git fetch') "broken LegacyPath Preflight must not fetch`n$tPreflightBrokenLegacy"
+    Assert-True ((Get-LegacySignature -Path $legacy) -eq $legacySigBeforeRoot) 'broken LegacyPath Preflight must not change Legacy'
+    $results.Add([pscustomobject]@{ Test = 'preflight_broken_legacy_root_hold'; Pass = $true })
+
+    $rEnsureCycleLegacy = & pwsh -NoProfile -File $EnsureScript -ActivePath $existingChild -LegacyPath $cycleA -RepoUrl $remote -Branch main -Upstream origin/main 2>&1
+    $tEnsureCycleLegacy = @($rEnsureCycleLegacy | ForEach-Object { "$_" }) -join [Environment]::NewLine
+    Assert-True ($tEnsureCycleLegacy -match '(?m)^RESULT=HOLD\s*$') "cyclic LegacyPath Ensure expected HOLD`n$tEnsureCycleLegacy"
+    Assert-True ($tEnsureCycleLegacy -match 'ambiguous or broken') "cyclic LegacyPath Ensure missing fail-closed reason`n$tEnsureCycleLegacy"
+    Assert-True ($tEnsureCycleLegacy -notmatch 'ls-remote') "cyclic LegacyPath Ensure must not reach ls-remote`n$tEnsureCycleLegacy"
+    Assert-True ((Get-LegacySignature -Path $legacy) -eq $legacySigBeforeRoot) 'cyclic LegacyPath Ensure must not change Legacy'
+    $results.Add([pscustomobject]@{ Test = 'ensure_cyclic_legacy_root_hold'; Pass = $true })
 
     # Seed bare remote
     & git init -b main --bare $remote | Out-Null
