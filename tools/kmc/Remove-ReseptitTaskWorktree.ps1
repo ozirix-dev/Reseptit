@@ -80,7 +80,8 @@ $pf = & pwsh -NoProfile -File $PreflightScript `
     -LegacyPath $legacyFull `
     -AllowDirty `
     2>&1
-$pfExit = [int]$LASTEXITCODE
+# Keep native type: [int]$null becomes 0 and would fail-open.
+$pfExit = $LASTEXITCODE
 $pfText = @($pf | ForEach-Object { "$_" }) -join [Environment]::NewLine
 Write-Host $pfText
 if ($pfText -match '(?m)^ROLE=REJECT_LEGACY\s*$') {
@@ -88,7 +89,7 @@ if ($pfText -match '(?m)^ROLE=REJECT_LEGACY\s*$') {
     exit 2
 }
 # Fail-closed like New-ReseptitTaskWorktree: ROLE alone is not enough.
-if ($pfExit -ne 0 -or $pfText -notmatch '(?m)^RESULT=PASS\s*$' -or $pfText -notmatch '(?m)^ROLE=TASK_WORKTREE\s*$') {
+if ($null -eq $pfExit -or $pfExit -ne 0 -or $pfText -notmatch '(?m)^RESULT=PASS\s*$' -or $pfText -notmatch '(?m)^ROLE=TASK_WORKTREE\s*$') {
     Emit-Result -Result HOLD -Detail 'Preflight did not PASS as ROLE=TASK_WORKTREE.'
     exit 2
 }

@@ -489,6 +489,22 @@ exit 0
     Assert-True (Test-Path -LiteralPath $wtOwned) 'real preflight HOLD must leave owned worktree'
     $results.Add([pscustomobject]@{ Test = 'remove_real_preflight_hold_keeps_worktree'; Pass = $true })
 
+    # Positive live remove in isolated temp git only (Chat 5 P2).
+    $rRmLive = & pwsh -NoProfile -File $RemoveScript `
+        -WorktreePath $wtOwned `
+        -ActivePath $activeSibling `
+        -LegacyPath $legacy `
+        -PreflightScript $stubPassTask `
+        -ConfirmYes `
+        -DeleteBranch `
+        2>&1
+    $tRmLive = @($rRmLive | ForEach-Object { "$_" }) -join [Environment]::NewLine
+    Assert-True ($tRmLive -match '(?m)^RESULT=REMOVED\s*$') "owned live Remove expected REMOVED`n$tRmLive"
+    Assert-True (-not (Test-Path -LiteralPath $wtOwned)) 'live Remove must delete owned worktree path'
+    & git -C $activeSibling show-ref --verify --quiet refs/heads/chat1/kmc-remove-dry
+    Assert-True ($LASTEXITCODE -ne 0) 'live Remove -DeleteBranch must delete owned branch'
+    $results.Add([pscustomobject]@{ Test = 'remove_owned_live_deletebranch'; Pass = $true })
+
     # -DeleteBranch refused for non-owned branch before worktree remove.
     $wtBadBranch = Join-Path $root 'wt-remove-bad-branch'
     & git -C $activeSibling worktree add -b 'feature/not-tool-owned' $wtBadBranch | Out-Null
