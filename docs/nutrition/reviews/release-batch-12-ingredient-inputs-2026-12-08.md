@@ -64,3 +64,31 @@ Päivitetty 8.12.2026. Chat 3 luki jokaisen alla olevan tiedoston GitHubista suo
 - Kaikki lähteissä olevat ainesosat ja määrät on sisällytetty yllä olevaan inventaarioon, mukaan lukien #1144 karjalanpiirakoiden 20 g kaulintajauho ja 30 g pintavoiteluvoi, #1143 lohikrokettien tuntematon öljysuihkemäärä, #1144 paprikoiden tuntematon vuoan voiteluöljy ja #1146 sardiinileivän neljä tuntematonta ripaus-/viimeistelymäärää.
 - Tilavuus- ja kappalemääriä ei muunnettu massaksi tässä lähdeauditoinnissa. Reseptin annosmäärä on reseptitiedoston ilmoittama tavoite-/annosluku, ei varmennettu toteutunut saanto.
 - Tämä on **C3:n itse tekemä lähdeblob-vertailu**, ei riippumaton C2-PASS. C2 voi toistaa rajatun tarkistuksen yllä olevista HEAD/blob-sidoksista. Reseptilähteiden myöhempi muuttuminen mitätöi tämän rivin vain muuttuneelta tiedostolta.
+
+
+## Täsmä-HEADien ja lähdeblobien auditointi (C3, 8.12.2026)
+
+Chat 3 haki jokaisen alla olevan reseptitiedoston GitHubista kyseisen PR:n tarkistetulla HEADilla, luki ainesosaluettelon kokonaan ja vertasi nimiä, määriä, yksiköitä, annosmäärää ja avoimia null-kohtia tämän dokumentin vastaavaan inventaarioriviin.
+
+| PR | recipe_id | Lähdetiedosto | PR HEAD | Tiedoston blob-SHA |
+| --- | --- | --- | --- | --- |
+| #1143 | muikunmati-rieskarullat | reseptit/alkuruoat/muikunmati-rieskarullat.md | de272f5c577fcf4961be71a511e95c5540a28712 | b3f9e4df41560d258677947dbdbbaafe681c199f |
+| #1143 | simit-seesamirinkelit | reseptit/leivonnaiset/simit-seesamirinkelit.md | de272f5c577fcf4961be71a511e95c5540a28712 | 0bb41d705622e33a249647aaed4472da67505ae4 |
+| #1143 | rapeat-lohikroketit-airfryerissa | reseptit/paaruoat/rapeat-lohikroketit-airfryerissa.md | de272f5c577fcf4961be71a511e95c5540a28712 | 18fbf5ff2120ec15fc823dbd11308d883a8cf390 |
+| #1143 | rapeat-tofutikut-seesamidipilla | reseptit/valipalat/rapeat-tofutikut-seesamidipilla.md | de272f5c577fcf4961be71a511e95c5540a28712 | 09a54f20968e06dcf2a58a440aa2f002652cdd67 |
+| #1144 | graavisiika-tillilla | reseptit/alkuruoat/graavisiika-tillilla.md | 3d64f88d7b8baeed94c72859ba70bce78fc4c50d | 3d26ab88755d4baac9d0d886cfe18f7f8d73f8c0 |
+| #1144 | ohut-raejuustoleipa | reseptit/leivonnaiset/ohut-raejuustoleipa.md | 3d64f88d7b8baeed94c72859ba70bce78fc4c50d | 641246ec974662a780f1f994f6031eb0f59d4e69 |
+| #1144 | lohi-katkaraputaytteiset-paprikat | reseptit/paaruoat/lohi-katkaraputaytteiset-paprikat.md | 3d64f88d7b8baeed94c72859ba70bce78fc4c50d | e7c4905eb3f6e3b17b867d687096b518d130bd43 |
+| #1144 | karjalanpiirakat-riisipuurolla | reseptit/raakileet/karjalanpiirakat-riisipuurolla.md | 3d64f88d7b8baeed94c72859ba70bce78fc4c50d | 3f4e7ad00b8c597936ed151824e5506643af3627 |
+| #1146 | cantuccini-mantelikorput | reseptit/leivonnaiset/cantuccini-mantelikorput.md | 9c666f416325f459e9aec75335c36bb350b7050a | 3cfdf66ccffbf0836c5e2e1deac7eba4e508e60d |
+| #1146 | gougeres-juustotuulihatut | reseptit/leivonnaiset/gougeres-juustotuulihatut.md | 9c666f416325f459e9aec75335c36bb350b7050a | d64f39e4356c8d8e3b2591211b34bad856a1de97 |
+| #1146 | uuniturska-pinaatti-juustokastikkeessa | reseptit/paaruoat/uuniturska-pinaatti-juustokastikkeessa.md | 9c666f416325f459e9aec75335c36bb350b7050a | a8e5831c3a968cc4520fc50b700f91ab6a971d2e |
+| #1146 | sardiinileipa | reseptit/valipalat/sardiinileipa.md | 9c666f416325f459e9aec75335c36bb350b7050a | c3848c197e996210a65f4d3ec552fdde7530d07d |
+
+### Auditoinnin yhteenveto
+
+- 12/12 lähdetiedostoa vastaa kolmen PR:n muuttuneiden tiedostojen listaa; kaikkien 12 recipe_id ja servings luettiin alkuperäisestä blobista.
+- Ainesosalista täsmää inventaarioriviin. Erityisesti avoimet null-/ripaus-/maun mukaan -määrät, optional-ainesosat, marinadi/dippi, pintakuorrute, voitelu ja tarjottu seesami pysyivät erillisinä. Yksiköitä ei muunnettu massaksi ilman yksilöityä annospainoa tai reseptin ilmoittamaa massaa.
+- Neljä ravintokenttää olivat null niissä kymmenessä tiedostossa, joissa ne oli määritelty. Muikunmäti-rieskarullien ja graavisiian etumatto-/raakilefrontmatterissa neljää kenttää ei ollut; puuttuva kenttä ei ole nolla eikä hyväksyntä.
+- Kahdeksan reseptin servings on alkuperäisen tiedoston tavoiteannos (1, 3, 4, 4, 5, 8, 8 tai 24); se ei todista toteutunutta saantoa. Simitin 8, lohikrokettien 4, tofutikkujen 4, paprikoiden 3, cantuccinin 30, gougèresien 24, uuniturskan 5 ja sardiinileivän 4 ovat lähdetiedoston ilmoittamia annos-/kappalemääriä.
+- Tämä on Chat-3:n oma lähdeblob-auditointi, ei riippumaton C2-PASS. C2 voi varmistaa samat tietueet taulukon HEAD/blob-SHA-sidoksista. Myöhempi muutos PR-lähdetiedostoon edellyttää vain muuttuneen rivin uudelleentarkistusta.
