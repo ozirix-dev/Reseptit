@@ -258,8 +258,8 @@ try {
             $check.status = 'BLOCKED'
             throw 'LOCAL_DEPENDENCY_MISSING'
         }
-        if ($check.task -eq 'pages') {
-            # The Pages runtime child invokes this exact command from the repository root.
+        if ($step.runtime) {
+            # Runtime children invoke this exact command from the repository root.
             # Resolve it here so a missing CLI is a preflight BLOCKED result, not a test FAIL.
             if (-not (Get-Command npx.cmd -ErrorAction SilentlyContinue)) {
                 $check.status = 'BLOCKED'
