@@ -36,7 +36,7 @@ Kananmunat kypsennetään kuorineen kiertoilmakypsentimessä ilman keitinvettä.
 
 ## Muistiinpanot
 
-- Ensimmäisellä kerralla tee pieni koe-erä. Tämä ohje tavoittelee täyttä kypsyyttä myös riskiryhmien tarjoilua varten; noudata valmistajan käyttöohjetta. Pese kädet raakojen munien käsittelyn jälkeen ja vältä ristikontaminaatiota.
+- Ensimmäisellä kerralla tee pieni koe-erä. Tämä ohje tavoittelee täyttä kypsyyttä myös riskiryhmien tarjoilua varten; noudata valmistajan käyttöohjetta. Pese kädet, välineet, airfryer-kori/laitteen kosketuspinnat ja työtasot ennen ja jälkeen raakojen munien käsittelyn; vältä ristikontaminaatiota. FDA:n munaturvallisuusohje tukee tätä hygieniakäytäntöä sekä vaatimusta, että valkuainen ja keltuainen ovat kiinteät; se ei määritä tämän laitteen kypsennysaikaa.
 - Sisältää kananmunaa. Ravintoarvot ja GK määrittämättä; ei vielä erillistä ruokavalioluokitusta.
 
 ## Lähteet
