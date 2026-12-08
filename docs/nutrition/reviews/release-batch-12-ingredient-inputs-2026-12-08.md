@@ -36,3 +36,31 @@ Alla oleva inventaario on tarkistettu lähde-PR:ien reseptitiedostoihin. Määr�
 8.12.2026 tehdyssä 12 reseptin lukutarkistuksessa `muikunmati-rieskarullat` ja `graavisiika-tillilla` eivät sisältäneet neljää eksplisiittistä `null`-makrokenttää; `karjalanpiirakat-riisipuurolla` on raakile ilman tavanomaista `## Lähteet`-otsikkoa. Näitä ei saa automaattisesti luokitella virheiksi ilman skeeman ja raakileiden rakennesopimuksen tarkistusta.
 
 **Ei uusia numeerisia ravintoarvoja, GI/GK-arvoja tai julkaisuvaltuuksia tässä dokumentissa.**
+
+
+## C3:n lähdeblob-auditointi – 12/12 shortlist-reseptiä
+
+Päivitetty 8.12.2026. Chat 3 luki jokaisen alla olevan tiedoston GitHubista suoraan kyseisen resepti-PR:n tarkistetusta HEADista. Ainesosanimet, määrät, yksiköt, annosmäärät sekä avoimet `null`-määrät täsmäytettiin tämän dokumentin inventaarioriviin. Tässä taulukossa oleva blob-SHA yksilöi luetun tiedoston sisällön; PR HEAD yksilöi lähdehaaran tarkistetun revision.
+
+| PR | recipe_id | Lähdetiedosto | PR HEAD | Tiedoston blob-SHA |
+| --- | --- | --- | --- | --- |
+| #1143 | `muikunmati-rieskarullat` | `reseptit/alkuruoat/muikunmati-rieskarullat.md` | `de272f5c577fcf4961be71a511e95c5540a28712` | `b3f9e4df41560d258677947dbdbbaafe681c199f` |
+| #1143 | `simit-seesamirinkelit` | `reseptit/leivonnaiset/simit-seesamirinkelit.md` | `de272f5c577fcf4961be71a511e95c5540a28712` | `0bb41d705622e33a249647aaed4472da67505ae4` |
+| #1143 | `rapeat-lohikroketit-airfryerissa` | `reseptit/paaruoat/rapeat-lohikroketit-airfryerissa.md` | `de272f5c577fcf4961be71a511e95c5540a28712` | `18fbf5ff2120ec15fc823dbd11308d883a8cf390` |
+| #1143 | `rapeat-tofutikut-seesamidipilla` | `reseptit/valipalat/rapeat-tofutikut-seesamidipilla.md` | `de272f5c577fcf4961be71a511e95c5540a28712` | `09a54f20968e06dcf2a58a440aa2f002652cdd67` |
+| #1144 | `graavisiika-tillilla` | `reseptit/alkuruoat/graavisiika-tillilla.md` | `3d64f88d7b8baeed94c72859ba70bce78fc4c50d` | `3d26ab88755d4baac9d0d886cfe18f7f8d73f8c0` |
+| #1144 | `ohut-raejuustoleipa` | `reseptit/leivonnaiset/ohut-raejuustoleipa.md` | `3d64f88d7b8baeed94c72859ba70bce78fc4c50d` | `641246ec974662a780f1f994f6031eb0f59d4e69` |
+| #1144 | `lohi-katkaraputaytteiset-paprikat` | `reseptit/paaruoat/lohi-katkaraputaytteiset-paprikat.md` | `3d64f88d7b8baeed94c72859ba70bce78fc4c50d` | `e7c4905eb3f6e3b17b867d687096b518d130bd43` |
+| #1144 | `karjalanpiirakat-riisipuurolla` | `reseptit/raakileet/karjalanpiirakat-riisipuurolla.md` | `3d64f88d7b8baeed94c72859ba70bce78fc4c50d` | `3f4e7ad00b8c597936ed151824e5506643af3627` |
+| #1146 | `cantuccini-mantelikorput` | `reseptit/leivonnaiset/cantuccini-mantelikorput.md` | `9c666f416325f459e9aec75335c36bb350b7050a` | `3cfdf66ccffbf0836c5e2e1deac7eba4e508e60d` |
+| #1146 | `gougeres-juustotuulihatut` | `reseptit/leivonnaiset/gougeres-juustotuulihatut.md` | `9c666f416325f459e9aec75335c36bb350b7050a` | `d64f39e4356c8d8e3b2591211b34bad856a1de97` |
+| #1146 | `uuniturska-pinaatti-juustokastikkeessa` | `reseptit/paaruoat/uuniturska-pinaatti-juustokastikkeessa.md` | `9c666f416325f459e9aec75335c36bb350b7050a` | `a8e5831c3a968cc4520fc50b700f91ab6a971d2e` |
+| #1146 | `sardiinileipa` | `reseptit/valipalat/sardiinileipa.md` | `9c666f416325f459e9aec75335c36bb350b7050a` | `c3848c197e996210a65f4d3ec552fdde7530d07d` |
+
+### Auditoinnin havainnot
+
+- Luettuja reseptitiedostoja: 12/12; kaikki 12 täsmäävät kyseisten PR:ien `list_pr_changed_filenames`-tulokseen.
+- Jokaisen tiedoston `recipe_id` ja `servings` luettiin alkuperäisestä blobista. Alkuperäiset neljä ravintokenttää olivat `null` niissä tiedostoissa, joissa ne oli määritelty; kahdessa vanhemmassa raakileessa (#1143 muikunmäti-rieskarullat ja #1144 graavisiika) neljää kenttää ei ollut lainkaan. Tätä puuttumista ei tulkita nollaksi tai hyväksytyksi makroksi.
+- Kaikki lähteissä olevat ainesosat ja määrät on sisällytetty yllä olevaan inventaarioon, mukaan lukien #1144 karjalanpiirakoiden 20 g kaulintajauho ja 30 g pintavoiteluvoi, #1143 lohikrokettien tuntematon öljysuihkemäärä, #1144 paprikoiden tuntematon vuoan voiteluöljy ja #1146 sardiinileivän neljä tuntematonta ripaus-/viimeistelymäärää.
+- Tilavuus- ja kappalemääriä ei muunnettu massaksi tässä lähdeauditoinnissa. Reseptin annosmäärä on reseptitiedoston ilmoittama tavoite-/annosluku, ei varmennettu toteutunut saanto.
+- Tämä on **C3:n itse tekemä lähdeblob-vertailu**, ei riippumaton C2-PASS. C2 voi toistaa rajatun tarkistuksen yllä olevista HEAD/blob-sidoksista. Reseptilähteiden myöhempi muuttuminen mitätöi tämän rivin vain muuttuneelta tiedostolta.
