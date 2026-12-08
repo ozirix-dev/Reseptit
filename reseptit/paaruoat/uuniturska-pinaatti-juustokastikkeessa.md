@@ -79,13 +79,14 @@ Vaalea turska kypsyy uunissa pinaattia, sulatejuustoa, currya ja inkivääriä s
 
 - Sisältää kalaa, maitoa, vehnää ja kauraa. Tarkista kasvirasvasekoitteen, sulatejuuston sekä curryjauheen mahdolliset muut allergeenit. Ei gluteenittomuusväitettä.
 - Noudata tuoreen ja sulatetun kalan pakkausohjeita. Jäähdytä tähteet nopeasti jääkaappilämpötilaan. Kaurasekoite ja vehnäjauho vaikuttavat hiilihydraatteihin; luokittelu vasta perustellun laskennan jälkeen.
-- Ravintoarvoja ei ole vielä laskettu. Laskentaan tarvitaan sulatejuuston ja kaurasekoitteen valittujen tuotteiden tiedot, öljyn kokonaismäärä ja jauhojen sekä mausteiden massa. Mahdolliset erilliset lisukkeet eivät kuulu perusohjeen ravintoarvioon. GK: ei määritetty.
+- Ravintoarvoja ei ole vielä laskettu. C3-esto (8.12.2026): nimeä 4 dl kaurapohjaisen kasvirasvasekoitteen (16 % rasvaa) sekä 250 g sulatejuuston täsmäpakkaukset ja /100 g -ravintoarvot ennen makrojen täyttöä; vaihtoehtoisesti dokumentoi rajatut tuotevaihtoehdot. 1 rkl vehnäjauhoa kuuluu laskentaan — älä merkitse GF/keto automaattisesti. Öljyn kokonaismäärä sekä jauhojen ja mausteiden massa vahvistettava. Lisukkeet eivät kuulu perusohjeen ravintoarvioon. GK: ei määritetty.
+- Annosmäärä `servings: 5` on toimituksellinen ("Perusohjeesta viisi annosta"); lähteen annoslukua ei ole sitovasti vahvistettu → HOLD ennen julkaisua.
 
 ## Lähteet
 
 - [K-Ruoka – Uuniturska](https://www.k-ruoka.fi/reseptit/uuniturska), resepti: Kalaasi-blogi.
 - Turvallisuusohjeet: [Ruokavirasto – ruokamyrkytysten ehkäisy](https://www.ruokavirasto.fi/elintarvikkeet/ohjeita-kuluttajille/ruokamyrkytykset/) ja [kypsentäminen](https://www.ruokavirasto.fi/elintarvikkeet/elintarvikeala/hygieeninen-toiminta/tuotanto--ja-kasittelyhygienia/kypsentaminen/).
-- HOLD ennen julkaisua: tuotteet, ravinto/GK, kuva, käännökset, FI-katselmointi.
+- HOLD ennen julkaisua: kaurasekoite- ja sulatejuustotuotteet (/100 g), annosvahvistus, ravinto/GK, kuva, käännökset, FI-katselmointi.
 
 ## Toimituksellinen alkuperä
 

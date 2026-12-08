@@ -87,15 +87,18 @@ lämmitetyt sardiinit ja kaprikset.
   allergeenit sen pakkauksesta. Reseptiä ei ole varmennettu gluteenittomaksi.
 - Käytä käyttövalmiita säilykesardiineja ja noudata avatun pakkauksen
   säilytysohjetta.
-- Ravintoarvoja ei ole laskettu, koska leivän tarkka tuote ja paino sekä
-  sardiinien valutettu määrä eivät ole tiedossa. GK: ei määritetty.
+- Ravintoarvoja ei ole laskettu. C3-esto (8.12.2026): lukitse neljän
+  maalaisleipäviipaleen tuote ja paino (HH/100 g), kahden sardiinipurkin
+  valutettu syötävä massa sekä Sipaisu-levitteen tuotetieto ennen koko
+  annoksen HH/GK-lukua. GK: ei määritetty.
 
 ## Lähteet
 
 - Lähde: [Maitokolmion sardiinileipä](https://www.maitokolmio.fi/reseptit/sardiinileipa/).
 - [Sipaisu](https://www.maitokolmio.fi/tuotteet/sipaisu/) on kermaa ja
   kasviöljyä sisältävä rasvaseos.
-- HOLD ennen julkaisua: leivän tuote/paino, ravinto/GK, kuva, käännökset, FI-katselmointi.
+- HOLD ennen julkaisua: leivän tuote/paino, sardiinien valutettu massa,
+  Sipaisu-tuotetieto, ravinto/GK, kuva, käännökset, FI-katselmointi.
 
 ## Toimituksellinen alkuperä
 

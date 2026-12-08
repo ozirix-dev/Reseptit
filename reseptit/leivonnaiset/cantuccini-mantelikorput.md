@@ -70,15 +70,15 @@ Kahdesti paistetut mantelikeksit maistuvat appelsiinilta ja Marsalalta.
 
 ## Muistiinpanot
 
-- Annosperuste: Yksi annos on yksi korppu. Perusohjeen tavoitesaanto 30.
+- Annosperuste: Yksi annos on yksi korppu. Perusohjeen tavoitesaanto 30 on toimituksellinen; korppujen määrä ja syötävä saanto lukittava ennen laskentaa (C3 8.12.2026).
 - Allergeenit: Kananmuna, maito, manteli, vehnä ja gluteeni; Marsala voi sisältää sulfiitteja.
 - Turvallisuus ja säilytys: Käytä elintarvikelaatuista kohotusainetta ja paista korput kuiviksi. Resepti sisältää viiniä.
-- Ravintoarvoja ei ole varmennettu. Saanto, munien syötävä massa ja käytetty voitelukeltuainen vahvistettava. Alkoholin täydellistä poistumista ei oleteta. GK: ei määritetty.
+- Ravintoarvoja ei ole varmennettu. C3-esto: 180 g sokeria, 265 g vehnäjauhoja, 110 g manteleita — lukitse saanto, munien syötävä massa, voitelukeltuainen sekä alkoholin käytön/kypsennyksen rajaus. Älä oleta nollaa imeytymiselle tai hävikille. GK: ei määritetty.
 
 ## Lähteet
 
 - Lähde: [GialloZafferano: Cantucci](https://www.giallozafferano.com/recipes/cantucci-almond-cookies.html).
-- HOLD ennen julkaisua: saanto, ravinto/GK, kuva, käännökset, FI-katselmointi.
+- HOLD ennen julkaisua: saanto, alkoholin rajaus, ravinto/GK, kuva, käännökset, FI-katselmointi.
 
 ## Toimituksellinen alkuperä
 
