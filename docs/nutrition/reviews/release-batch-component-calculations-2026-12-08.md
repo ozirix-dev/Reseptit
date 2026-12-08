@@ -134,7 +134,7 @@ Reseptiblobi: `3d26ab88755d4baac9d0d886cfe18f7f8d73f8c0`. Resepti lisää 14 g s
 
 13,986 g on graavausseokseen lisätyn sokerin yläraja koko erälle, ei kalaan jäävä tai syöty hiilihydraattimäärä. Graavausnesteeseen jäävä ja pois valutettu sokeri sekä kalan pintaan/annoksiin jäävä osuus on vielä määrittämättä. Vastaavasti 22 g:n lisättyä suolaa ei voi kirjata suoraan syödyksi natriumiksi.
 
-## 8. Muut täsmälliset ainesosakomponentit (ei koko reseptin makrot)
+## 7. Muut täsmälliset ainesosakomponentit (ei koko reseptin makrot)
 
 Seuraavien rivien reseptimäärät ja tuotteet ovat täsmällisempiä kuin edellä olevissa HOLD-tapauksissa. Laskelmat kuvaavat kuitenkin edelleen yksittäisten ainesosien panosta koko valmistuserän syötepuolella. Ne eivät ratkaise muiden aineksien tuotetietoja, syötävää osuutta tai saantoa.
 
@@ -171,11 +171,11 @@ Reseptiblobi: `e7c4905eb3f6e3b17b867d687096b518d130bd43`. Reseptissä on 2,4 dl 
 
 Fineli-tietue antaa 100 g/dl:n massamuunnoksen. Tämä on lisätyn kerman laskennallinen komponentti, ei väite siitä että koko kastike tai kerma tulee syödyksi. Tuotteen pakkaus/rasvapitoisuus pitää tarkistaa käytetystä kermasta ennen lopullista reseptilaskentaa; 38 % vastaa yleistä kuohukermaa mutta reseptissä ei ole tuotemerkkiä.
 
-## 9. Täsmärekisterin poimintaristiriita – tahini
+## 8. Täsmärekisterin poimintaristiriita – tahini
 
 Koostumusrekisterissä on samalla Fineli-tuotetunnisteella kaksi eri sisältöpoimintaa: `fineli-11087-2026-10-24` (kuitu 12,3 g/100 g; sisältää annospainon 15 g/rkl) ja `fineli-11087-release-20` (kuitu 6,8 g/100 g; ei annospainoa). Hiilihydraatti, proteiini ja rasva ovat lähes samat. Tämä ero muuttaa 30 g:n kuitukomponentin 3,690 grammasta 2,040 grammaan. Siksi tahinin laskelmaa ei käytetä julkaistavana eikä hyväksyttynä ravintoarvona ennen kuin tuote punnitaan ja koostumuksen lähdeversio ratkaistaan.
 
-## 10. Lähteet ja laskentatietueet
+## 9. Lähteet ja laskentatietueet
 
 Koostumusrekisterin alkuperäiset tietueet ovat tiedostossa `docs/nutrition/food-records.json` (THL/Fineli, CC BY 4.0 soveltuvissa tietueissa). Tässä käytetyt tunnisteet:
 - Täsmärekisteriblobissa käytetyt tietueet: `fineli-100-release-20` (täysjyväruisjauho), `fineli-110-release-20` (puolikarkea vehnäjauho), `fineli-689-2026-10-24` (täysmaito), `fineli-500-release-20` (voi), `fineli-1-release-20` (sokeri), `fineli-379-release-20` (manteli), `fineli-11087-2026-10-24` (vanha tahinipoiminta skenaariossa; ristiriita `fineli-11087-release-20`-poiminnan kanssa), `fineli-34234-2026-10-25` (punasipuli), `fineli-369-release-20` (tuore tilli), `fineli-11557-2026-10-25` (laimentamaton sitruunamehu), `fineli-631-2026-10-24` (38 % kuohukerma), `fineli-385-release-20` (kuorellinen seesaminsiemen), `fineli-1-2026-10-25` (sokerin tl-massamuunnos), `fineli-34255-search-snapshot-2026-10-22` (kasvatettu lohifilee) ja `fineli-835-release-20` (katkarapu).
