@@ -108,16 +108,22 @@ Korppujauho- ja pellavakuorrutus antaa uunissa paistetuille tofutikuille rapean 
 
 5. Vatkaa dipin tahini, soija, etikka, vesi ja sokeri yhteen. Lisää kevätsipuli. Jaa tikut ja dippi valittuun annosmäärään.
 
-## Ravintoarvio per annos
-
-Ravintoarvoja ei ole vielä varmennettu. Tofun syötävä paino, pellava- ja mantelimassat, soijatuote, tarttuneen kuorrutuksen ja marinadin määrä sekä dipin koostumus on dokumentoitava. GK: ei määritetty.
-
 ## Muistiinpanot
 
 - Annosperuste: Perusohjeessa neljä välipala-annosta; yksi annos on neljäsosa tikuista ja dipistä.
 - Allergeenit: Sisältää soijaa, mantelia, seesamia ja vehnää/gluteenia. Tarkista soijakastikkeen ja korppujauhojen pakkaus.
 - Turvallisuus ja säilytys: Jos ruokaa jää, jäähdytä se nopeasti ja säilytä jääkaapissa (+2–+6 °C). Pellavan ja tahinin yhteinen syötävä öljysiemenmäärä sekä pellavan tuotekohtainen käyttöraja on varmennettava ennen julkaisua. Arviointiin tarvitaan pellavarouheen ja tahinin grammapainot sekä kuorrutuksesta syötävä osuus; laskennallinen enimmäismäärä per annos on niiden koko yhteismassa jaettuna neljällä perusohjeessa. Ei oletettua hävikkiä. Käyttöraja HOLD.
-- [Ruokavirasto: öljysiementen käyttö](https://www.ruokavirasto.fi/elintarvikkeet/elintarvikeala/valvonta/tutkimukset-ja-projektit/vierasaineisiin-liittyvia-hankkeita/oljysiementen-kartoitus--ja-valvontahanke/) ja [pellavansiementen linamariini](https://www.ruokavirasto.fi/elintarvikkeet/elintarvikeala/vierasaineet-ja-jaamat/luontaiset-toksiinit/pellavansiementen-linamariini/).
+- Ravintoarvoja ei ole vielä varmennettu. Tofun syötävä paino, pellava- ja mantelimassat, soijatuote, tarttuneen kuorrutuksen ja marinadin määrä sekä dipin koostumus on dokumentoitava. GK: ei määritetty.
+
+## Lähteet
+
 - Lähde: [Atrium Health Wake Forest Baptist: Baked Tofu Sticks](https://www.wakehealth.edu/stories/recipes/baked-tofu-sticks).
-- Lähderajaus: Lähteen kuorrutus ja paistoperiaate; pellava käytetään kuorrutuksessa. Lisätty tahini ja vesi lähteen dippiin, jonka annostus on toimituksellinen ehdotus. Paistettu uunissa, ei väitettä omasta valmistuskokeesta.
+- [Ruokavirasto: öljysiementen käyttö](https://www.ruokavirasto.fi/elintarvikkeet/elintarvikeala/valvonta/tutkimukset-ja-projektit/vierasaineisiin-liittyvia-hankkeita/oljysiementen-kartoitus--ja-valvontahanke/) ja [pellavansiementen linamariini](https://www.ruokavirasto.fi/elintarvikkeet/elintarvikeala/vierasaineet-ja-jaamat/luontaiset-toksiinit/pellavansiementen-linamariini/).
 - [Ruokaviraston säilytyslämpötilaohje](https://www.ruokavirasto.fi/elintarvikkeet/ohjeita-kuluttajille/kasittely-ja-sailyttaminen/lampotila/).
+- HOLD ennen julkaisua: öljysiemenraja, ravinto/GK, hyväksytty kuva, käännökset sekä riippumaton FI-katselmointi. Recipavo ei ole tehnyt omaa valmistuskokeetta.
+
+## Toimituksellinen alkuperä
+
+- Lähteen kuorrutus ja paistoperiaate säilytetään. Pellava käytetään kuorrutuksessa.
+- Tahini ja vesi on lisätty lähteen dippiin; dipin annostus on toimituksellinen ehdotus.
+- Paisto uunissa; ei väitettä omasta valmistuskokeesta.
