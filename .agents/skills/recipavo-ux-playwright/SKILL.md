@@ -25,10 +25,24 @@ C2-katselmointia, Readyä, mergeä tai Deployta.
 
 CI-malli: `site/scripts/run-browser-suites.mjs` + `BROWSER_SUITES`.
 
-| Tarve | Komento (`site/`) |
+Paikallisesti selain on aina asennettu **Brave** (Masterin AGENTS.md). Aseta
+ja varmista se ennen jokaista alla olevaa komentoa (sama polku kuin
+`recipavo-qa-local.ps1`:n Brave-tarkistuksessa):
+
+```powershell
+$env:PLAYWRIGHT_BROWSER_CHANNEL = $null
+$brave = Join-Path $env:ProgramFiles 'BraveSoftware/Brave-Browser/Application/brave.exe'
+if (-not (Test-Path -LiteralPath $brave -PathType Leaf)) { throw 'INSTALLED_BRAVE_MISSING' }
+$env:PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH = $brave
+```
+
+Jos Brave puuttuu, tulos on **INFRA / NOT RUN**. Älä vaihda Chromeen tai
+Playwrightin oletus-Chromiumiin.
+
+| Tarve | Komento (`site/`, Brave asetettu yllä) |
 | --- | --- |
-| Fokus + Enter→`#main` + recipe-book | `$env:PLAYWRIGHT_BROWSER_CHANNEL='chrome'; node --import tsx --test --test-concurrency=1 tests/navigation.browser.test.ts` |
-| Koko UI-suite (CI `ui`) | `$env:BROWSER_SUITES='ui'; $env:PLAYWRIGHT_BROWSER_CHANNEL='chrome'; node scripts/run-browser-suites.mjs` |
+| Fokus + Enter→`#main` + recipe-book | `node --import tsx --test --test-concurrency=1 tests/navigation.browser.test.ts` |
+| Koko UI-suite (CI `ui`) | `$env:BROWSER_SUITES='ui'; node scripts/run-browser-suites.mjs` |
 | Vain search-retry fokus | `node --import tsx --test --test-concurrency=1 tests/search-retry-focus.browser.test.ts` |
 
 `navigation.browser.test.ts` sisältää:
@@ -37,8 +51,9 @@ CI-malli: `site/scripts/run-browser-suites.mjs` + `BROWSER_SUITES`.
 - recipe-book `Päivitä lista` dirty/expired refresh -fokus
 - Tab / tahallinen fokus siirto (ei varasteta)
 
-Käynnistin: `tests/launch-browser.ts` (Chrome-kanava kun
-`PLAYWRIGHT_BROWSER_CHANNEL=chrome`).
+Käynnistin: `tests/launch-browser.ts`. Paikallisesti se käyttää
+`PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH`-arvoa (Brave). `PLAYWRIGHT_BROWSER_CHANNEL=chrome`
+kuuluu vain GitHub-runnerin CI:hin, ei paikalliseen ajoon.
 
 ## Esiehdot (fail-closed)
 
@@ -48,8 +63,10 @@ Käynnistin: `tests/launch-browser.ts` (Chrome-kanava kun
    puuttuu.
 3. Täysi `npm run build` vaatii `kuvat/` (tai CI:n verified image overlay).
    Jos `Recipe image file does not exist: kuvat\...`:
-   - käytä Active/main-työpuuta jossa kuvat ovat, **tai**
-   - aja repon olemassa oleva image-bootstrap / overlay-menettely,
+   - aja repon olemassa oleva varmennettu image-bootstrap / overlay-menettely
+     samassa omistetussa testityöpuussa, **tai** merkitse tulos INFRA / NOT RUN,
+   - **älä** siirry toisen checkoutin (esim. Active/main) buildiin äläkä raportoi
+     sitä kohde-HEADin näyttönä,
    - **älä** keksi kuvia äläkä ohita julkaisuportteja.
 4. Portti `4182` vapaa (navigation-testin preview).
 
@@ -57,9 +74,8 @@ Suositeltu järjestys:
 
 ```powershell
 cd <worktree>\site
-# kuvat/overlay OK →
+# kuvat/overlay OK samassa työpuussa, Brave asetettu (ks. yllä) →
 npm run build
-$env:PLAYWRIGHT_BROWSER_CHANNEL = 'chrome'
 node --import tsx --test --test-concurrency=1 tests/navigation.browser.test.ts
 ```
 
@@ -70,7 +86,7 @@ node --import tsx --test --test-concurrency=1 tests/navigation.browser.test.ts
 | **PASS** | Enter→`#main`; refresh-expired-dirty fokus | Kirjaa HEAD + komento + kesto |
 | **REAL FAILURE** | Fokus assertion fail samalla HEADilla toistuvasti | Korjaa omassa haarassa; älä merkitse C2 PASS |
 | **FLAKY** | Satunnainen timeout, uusinta PASS | Merkitse FLAKY; älä väitä korjatuksi pelkällä uusinnalla |
-| **INFRA / NOT RUN** | `Vite preview exited early`, puuttuva `kuvat/`, Chrome puuttuu | Korjaa infra; älä raportoi tuotevirheenä |
+| **INFRA / NOT RUN** | `Vite preview exited early`, puuttuva `kuvat/`, Brave puuttuu | Korjaa infra; älä raportoi tuotevirheenä |
 | **UNKNOWN** | Epäselvä exit | Älä päättele; kerää loki |
 
 Erota aina: tuotteen fokusvirhe ≠ build/image/portti-este.
@@ -81,7 +97,7 @@ Erota aina: tuotteen fokusvirhe ≠ build/image/portti-este.
 ## UX Playwright (local)
 - HEAD: `<40hex>`
 - Suite: `navigation.browser.test.ts` (tai `BROWSER_SUITES=ui`)
-- Channel: chrome
+- Browser: Brave (`<brave.exe-polku ja versio>`)
 - Result: PASS | FAIL | FLAKY | INFRA
 - Key cases: Enter→#main; refresh-expired-dirty; …
 - Notes: …
