@@ -106,8 +106,10 @@ export function minimizeBeaconPayload(body: unknown, siteOrigin: string): string
 export interface BeaconGrant {
   // Synchronous pre-check: false means the payload is dropped at once.
   granted: () => boolean;
-  // Runs the transmission only while the grant lock is still held.
-  whenGrantHeld: (action: () => void) => Promise<boolean>;
+  // Opaque identity of the current grant, captured when a report is issued.
+  current: () => object | undefined;
+  // Runs the transmission only while that same grant's lock is still held.
+  whenGrantHeld: (action: () => void, expected: object | undefined) => Promise<boolean>;
 }
 
 function onPrivacyPage() {
@@ -130,11 +132,17 @@ function installGuard(grant: BeaconGrant, siteOrigin: string) {
   // forwarded through the native transport. Dropped reports look delivered
   // so that the beacon does not retry by other means.
   const forward = (data: unknown, transmit: (body: string) => void) => {
-    if (!grant.granted()) return;
+    // Bind the report to the page and grant at the moment it was issued.
+    if (onPrivacyPage() || !grant.granted()) return;
+    const issuedUnder = grant.current();
+    if (!issuedUnder) return;
     const text = typeof Blob !== "undefined" && data instanceof Blob ? data.text() : Promise.resolve(data);
     void text.then(value => {
       const body = reportBody(value, siteOrigin);
-      if (body !== null) return grant.whenGrantHeld(() => transmit(body));
+      if (body !== null) return grant.whenGrantHeld(() => {
+        // Re-check the route under the lock, just before the native send.
+        if (!onPrivacyPage()) transmit(body);
+      }, issuedUnder);
     }).catch(() => {});
   };
 

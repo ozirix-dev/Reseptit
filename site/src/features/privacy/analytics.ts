@@ -62,6 +62,11 @@ function hasWithdrawalCookie() {
   return document.cookie.split(";").some(cookie => cookie.trim() === withdrawalCookie + "=1");
 }
 
+// Opaque identity of the current grant, or undefined.
+export function currentGrant(): object | undefined {
+  return grant;
+}
+
 // True only while this document holds an explicit, unwithdrawn grant.
 export function hasCurrentGrant() {
   if (!grant || documentChoice !== "granted") return false;
@@ -176,6 +181,12 @@ function openGrant(version: number, denial: DenialState) {
   }));
 }
 
+function startBeacon() {
+  try {
+    startCloudflareBeacon({ granted: hasCurrentGrant, current: currentGrant, whenGrantHeld }, siteTarget.baseUrl);
+  } catch { /* The beacon is optional; Plausible's grant stands on its own. */ }
+}
+
 export async function setAnalyticsChoice(choice: Choice): Promise<boolean> {
   if (!analyticsAvailable()) return false;
   const version = ++decisionVersion;
@@ -190,11 +201,7 @@ export async function setAnalyticsChoice(choice: Choice): Promise<boolean> {
     try {
       opened = await openGrant(version, denial);
       // The Cloudflare beacon follows the same current grant as Plausible.
-      if (opened) {
-        try {
-          startCloudflareBeacon({ granted: hasCurrentGrant, whenGrantHeld }, siteTarget.baseUrl);
-        } catch { /* The beacon is optional; Plausible's grant stands on its own. */ }
-      }
+      if (opened) startBeacon();
       return opened;
     } catch {
       return false;
@@ -246,9 +253,11 @@ function landingReferrer() {
 // checked under the same decision lock that serializes grants and withdrawals.
 // A withdrawal in another tab steals the grant lock, which stops this before
 // this document has processed any storage, focus or broadcast signal.
-export function whenGrantHeld(action: () => void): Promise<boolean> {
+// Pass `expected` (from currentGrant()) to bind a deferred action to the grant
+// that existed when it was issued; a later grant never runs it.
+export function whenGrantHeld(action: () => void, expected: object | undefined = grant): Promise<boolean> {
   const permittedGrant = grant;
-  if (!permittedGrant) return Promise.resolve(false);
+  if (!permittedGrant || permittedGrant !== expected) return Promise.resolve(false);
   return navigator.locks.request(decisionLock, { mode: "shared" }, async () => {
     const state = await navigator.locks.query();
     if (grant !== permittedGrant || !state.held?.some(lock =>
@@ -299,6 +308,8 @@ export function track(event: AnalyticsEvent) {
 
 export function trackPageview(previous: string | null) {
   const page = currentPage();
+  // A grant given on a privacy page starts the beacon on the next public route.
+  if (page) startBeacon();
   if (page && page !== previous) send("pageview", page);
   return page;
 }

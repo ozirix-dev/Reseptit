@@ -87,11 +87,13 @@ test("Cloudflare beacon loads only after a grant and sends only while the grant 
   const { startCloudflareBeacon } = await import("../src/features/privacy/cloudflare-beacon");
   let granted = false;
   let lockHeld = true;
+  let grantId = {};
   const grant = {
     granted: () => granted,
-    whenGrantHeld: async (action: () => void) => {
+    current: () => granted ? grantId : undefined,
+    whenGrantHeld: async (action: () => void, expected: object | undefined) => {
       await Promise.resolve();
-      if (!granted || !lockHeld) return false;
+      if (!granted || !lockHeld || expected !== grantId) return false;
       action();
       return true;
     },
@@ -142,6 +144,22 @@ test("Cloudflare beacon loads only after a grant and sends only while the grant 
   await flush();
   location.pathname = "/";
   assert.deepEqual(count(), before, "no reports naming or sent from a privacy page");
+
+  // A report issued on a public route is not sent once the page is a privacy page.
+  navigator.sendBeacon(report, payload);
+  location.pathname = "/tietosuoja/";
+  await flush();
+  location.pathname = "/";
+  assert.deepEqual(count(), before, "route is re-checked under the lock before sending");
+
+  // A slow Blob report issued under one grant never runs under a newer one.
+  let release!: (text: string) => void;
+  const slowBlob = Object.assign(new Blob([payload]), { text: () => new Promise<string>(resolve => { release = resolve; }) });
+  navigator.sendBeacon(report, slowBlob);
+  grantId = {};
+  release(payload);
+  await flush();
+  assert.deepEqual(count(), before, "report bound to the grant at issue time");
 
   // Another tab stole the grant lock; this document has not yet noticed.
   lockHeld = false;
