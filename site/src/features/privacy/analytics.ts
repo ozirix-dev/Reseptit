@@ -204,6 +204,18 @@ export async function setAnalyticsChoice(choice: Choice): Promise<boolean> {
   return recorded;
 }
 
+// Synchronous check for third-party code that cannot wait for the decision lock.
+// The grant disappears as soon as this document withdraws, loses its shared
+// grant lock to another tab's withdrawal, or sees a new saved denial.
+export function analyticsPermitted() {
+  if (!grant || documentChoice !== "granted") return false;
+  if (denialChanged(grant.denial)) {
+    clearGrant();
+    return false;
+  }
+  return true;
+}
+
 export function subscribeToAnalyticsChoice(callback: () => void) {
   window.addEventListener(storageKey, callback);
   window.addEventListener("storage", callback);
