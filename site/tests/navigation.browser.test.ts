@@ -1147,6 +1147,9 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
       await dialog.getByRole("button", { name: "Lähetä kertakoodi" }).press("Enter");
       await dialog.getByLabel("Kertakoodi").fill("123456");
       await dialog.getByRole("button", { name: "Kirjaudu", exact: true }).press("Enter");
+      // Sign-in reads the book; a refresh pressed while that read is pending is
+      // ignored by design, so wait until sign-in has settled focus first.
+      await dialog.getByRole("button", { name: "Luo oma resepti", exact: true }).and(page.locator(":focus")).waitFor();
       control.proposal = true;
       control.proposalCheckStatus = "checking";
       control.secondProposalStatus = "checking";
