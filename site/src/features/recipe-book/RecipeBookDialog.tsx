@@ -61,6 +61,7 @@ export default function RecipeBookDialog({ config, onClose }: { config: BookConf
   const [sent, setSent] = useState(false);
   const [token, setToken] = useState("");
   const [book, setBook] = useState<Book>(initialBook);
+  const [bookLoaded, setBookLoaded] = useState(false);
   const [queue, setQueue] = useState<EditorialProposal[]>([]);
   type Cursor = { kind: "recipes" | "proposals" | "editorial"; at: string; id: string } | null;
   const [recipeCursor, setRecipeCursor] = useState<Cursor>(null);
@@ -82,6 +83,7 @@ export default function RecipeBookDialog({ config, onClose }: { config: BookConf
   const emailInput = useRef<HTMLInputElement>(null);
   const codeInput = useRef<HTMLInputElement>(null);
   const newRecipeButton = useRef<HTMLButtonElement>(null);
+  const refreshButton = useRef<HTMLButtonElement>(null);
   const nextAuthFocus = useRef<"email" | "code" | "book" | null>(null);
   const nextPageFocus = useRef<{ kind: PageKind; origin: HTMLElement; index: number | null; onlyIfRemoved?: boolean } | null>(null);
   const continueButton = useRef<HTMLButtonElement>(null);
@@ -133,7 +135,8 @@ export default function RecipeBookDialog({ config, onClose }: { config: BookConf
     const row = index === null ? null
       : dialog.current?.querySelectorAll<HTMLElement>(`[data-book-page-row="${kind}"]`)[index];
     const target = kind === "recipes" ? row?.querySelector<HTMLElement>("button:not(:disabled)") ?? row : row;
-    (target ?? dialog.current?.querySelector<HTMLElement>(`[data-book-page-heading="${kind}"]`))?.focus();
+    const heading = dialog.current?.querySelector<HTMLElement>(`[data-book-page-heading="${kind}"]`);
+    (target ?? heading ?? (kind === "editorial" ? refreshButton.current : null))?.focus();
   }, [pending, book, queue]);
 
   function restoreFocus(origin: HTMLElement | null) {
@@ -167,7 +170,7 @@ export default function RecipeBookDialog({ config, onClose }: { config: BookConf
   function resetSession() {
     nextAuthFocus.current = "email";
     nextPageFocus.current = null;
-    setToken(""); setBook(initialBook); setQueue([]); setRecipe(null); setFields(editable());
+    setToken(""); setBook(initialBook); setBookLoaded(false); setQueue([]); setRecipe(null); setFields(editable());
     setRecipeCursor(null); setProposalCursor(null); setEditorCursor(null);
     setRights(false); setDeleteConfirm(false); setSent(false); setCode(""); lastRequest.current = undefined;
     setBadInput(false); setUnresolved(false); setIntent(null);
@@ -200,10 +203,30 @@ export default function RecipeBookDialog({ config, onClose }: { config: BookConf
       : { items: [] as EditorialProposal[], nextCursor: null };
     beforeUpdate?.(proposals.items);
     setBook({ ...current, recipes: recipes.items, proposals: proposals.items });
+    setBookLoaded(true);
     setRecipeCursor(recipes.nextCursor); setProposalCursor(proposals.nextCursor);
     setMoreRecipes(recipes.nextCursor !== null); setMoreProposals(proposals.nextCursor !== null);
     setQueue(editorial.items); setEditorCursor(editorial.nextCursor);
     setMoreEditorial(editorial.nextCursor !== null);
+  }
+
+  function refreshBook() {
+    const previous = new Map(book.proposals.map(item => [item.id, item.status]));
+    void execute(() => refresh(token, proposals => {
+      const active = document.activeElement;
+      if (active instanceof HTMLElement) {
+        const pageControl = active.closest<HTMLElement>("[data-book-page-row], [data-book-page-more]");
+        const kind = pageControl?.dataset.bookPageRow ?? pageControl?.dataset.bookPageMore;
+        if (kind === "recipes" || kind === "proposals" || kind === "editorial") {
+          nextPageFocus.current = { kind, origin: active, index: null, onlyIfRemoved: true };
+        }
+      }
+      const changed = proposals.filter(item => previous.has(item.id) && previous.get(item.id) !== item.status);
+      if (changed.length === 0) setNotice("Lista päivitettiin.");
+      else if (changed.length === 1 && messages[changed[0].status]) {
+        setNotice("Ehdotuksen uusi tila: " + messages[changed[0].status]);
+      } else setNotice("Ehdotusten tilat päivitettiin.");
+    }));
   }
 
   function retryProposalCheck(id: string, origin: HTMLButtonElement) {
@@ -401,9 +424,9 @@ export default function RecipeBookDialog({ config, onClose }: { config: BookConf
         <p id="recipe-book-retry-description">Uusinta lähettää saman pyynnön samalla tunnisteella. Muut kirjoitukset ja muokkaus ovat estettyjä, kunnes tulos selviää.</p>
         <button type="button" ref={retryButton} disabled={pending} aria-describedby="recipe-book-retry-description" onClick={retryWrite}>Yritä samaa kirjoitusta uudelleen</button>
       </section>}
-      <button type="button" disabled={pending} onClick={() => void execute(() => refresh(token))}>Päivitä lista</button>
+      <button type="button" ref={refreshButton} aria-disabled={pending} onClick={refreshBook}>Päivitä lista</button>
       <h3 data-book-page-heading="recipes" tabIndex={-1}>Omat reseptit</h3>
-      {!pending && !notice && book.recipes.length === 0 && <p>Sinulla ei vielä ole omia reseptejä. Aloita luomalla ensimmäinen reseptisi.</p>}
+      {bookLoaded && !pending && book.recipes.length === 0 && <p>Sinulla ei vielä ole omia reseptejä. Aloita luomalla ensimmäinen reseptisi.</p>}
       <button type="button" ref={newRecipeButton} disabled={pending || unresolved} onClick={() => requestExit("luo uusi resepti", () => {
         open(null); requestAnimationFrame(() => recipeTitle.current?.focus());
       })}>Luo oma resepti</button>
