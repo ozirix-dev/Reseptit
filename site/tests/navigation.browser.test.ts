@@ -453,8 +453,10 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
     [360, "refresh-error-dirty-pointer"],
     [360, "refresh-error-dirty-tab"],
     [360, "refresh-success-dirty"],
+    // Original failing desktop case: keep it alongside the 360 px variant.
+    [1280, "refresh-success-dirty"],
   ] as const) {
-    await t.test("Manual refresh: " + testCase, async () => {
+    await t.test("Manual refresh: " + testCase + " @" + width + "px", async () => {
       const editorialCase = testCase.startsWith("editorial");
       const intentionalMove = testCase === "refresh-error-dirty-pointer" || testCase === "refresh-error-dirty-tab";
       const { context, page, errors, requests, writes, control } = await createPage(enabled, "fi", editorialCase);
