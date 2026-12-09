@@ -411,7 +411,9 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
             assert.ok(write.target && ["synthetic-proposal", "second-proposal"].includes(write.target),
               "withdraw must target one of the known fixture proposals");
             control.withdrawIds.push(write.target);
-            control.proposal = false;
+            // Update only the targeted proposal; recipe rows and the other proposal stay as they were.
+            if (write.target === "second-proposal") control.secondProposalStatus = "withdrawn";
+            else control.proposal = false;
             const result = { id: write.target, revision: 2 };
             receipts.set(write.request_id, result);
             return respond(result);
@@ -440,7 +442,8 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
         control.checks++;
         await control.checkGate;
         if (control.failCheck) return route.fulfill({ status: 503, json: {} });
-        control.proposalCheckStatus = "owner_review_pending";
+        if (proposalId === "second-proposal") control.secondProposalStatus = "owner_review_pending";
+        else control.proposalCheckStatus = "owner_review_pending";
         return route.fulfill({ json: {} });
       }
       if (url.origin === origin && request.method() === "GET") {
@@ -1156,9 +1159,20 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
       await dialog.getByRole("button", { name: retryNames[1], exact: true }).press("Enter");
       await dialog.getByRole("status").filter({ hasText: "Ehdotuksen tila:" }).waitFor();
       assert.deepEqual(control.checkIds, ["second-proposal"], "activating the second accessible action checks only its own proposal");
+      assert.equal(control.proposalCheckStatus, "checking", "checking the second proposal leaves the first unchanged");
+      assert.equal(control.secondProposalStatus, "owner_review_pending", "only the second proposal advances after its check");
       await dialog.getByRole("button", { name: withdrawNames[1], exact: true }).press("Enter");
       await dialog.getByRole("status").filter({ hasText: "Ehdotus peruttiin." }).waitFor();
       assert.deepEqual(control.withdrawIds, ["second-proposal"], "activating the second withdraw action targets only its own proposal ID");
+      assert.equal(control.proposal, true, "withdrawing the second proposal keeps the first proposal and recipe rows");
+      assert.equal(control.proposalCheckStatus, "checking", "the first proposal status is unchanged by the second withdraw");
+      assert.equal(control.secondProposalStatus, "withdrawn", "only the targeted proposal becomes withdrawn");
+      assert.deepEqual(await retry.evaluateAll(nodes => nodes.map(node => node.getAttribute("aria-label") ?? "")), [retryNames[0]],
+        "the first proposal keeps its own retry action after the second is withdrawn");
+      assert.deepEqual(await withdraw.evaluateAll(nodes => nodes.map(node => node.getAttribute("aria-label") ?? "")), [withdrawNames[0]],
+        "only the first proposal remains withdrawable");
+      assert.equal(await dialog.getByRole("listitem").filter({ hasText: "Peruttu" }).count(), 1,
+        "the withdrawn second proposal is listed with its withdrawn status");
       assert.deepEqual(errors, []);
       t.diagnostic("Duplicate proposal titles: retry and withdraw controls have distinct accessible names and both keyboard actions target only the selected proposal ID.");
     } finally { await context.close(); }
