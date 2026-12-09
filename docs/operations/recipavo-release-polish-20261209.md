@@ -31,8 +31,15 @@ Tarkistushetken main:
   [#1156](https://github.com/ozirix-dev/Reseptit/pull/1156) ovat yhdistettyjä
   suunnitelmia. Suunnitelmien toteutus-HOLD säilyy.
 
-Avoimia PR:iä oli tarkistushetkellä nolla ennen tämän suunnitelman avaamista.
-Tuotannon julkaisu ja jälkivarmennus eivät sisälly yllä olevaan CI-näyttöön.
+Avoimia PR:iä oli alkuperäisellä tarkistushetkellä nolla ennen tämän
+suunnitelman avaamista. Päivitys 9.12.2026: tuotantojulkaisu on varmennettu
+[ajossa 48320313700](https://github.com/ozirix-dev/Reseptit/actions/runs/48320313700).
+Julkaistu SHA `a27493da6e9aa14e22ee21c8bf69b660e8568c0d`, live-SHA sama
+9.12. klo 19.12.58 EET. Suojattu portti, build, deploy ja jälkivarmennus
+SUCCESS; bookMode off ja feedback GET 405 (ei POST-kutsua).
+[Vertailu nykyiseen mainiin](https://github.com/ozirix-dev/Reseptit/compare/a27493da6e9aa14e22ee21c8bf69b660e8568c0d...cc470e65791977663c0be7e9c8088ab0493b494c)
+sisältää vain `tools/kmc/Invoke-ReseptitQaNpmRecovery.ps1`-muutoksen.
+Ei uutta sivustodeployta pelkästään tämän eron vuoksi.
 
 ## 2. P0 – nykyinen julkaisu ja todellinen Windows-QA
 
@@ -40,7 +47,8 @@ Chat 1 koordinoi. Claude Cowork ja Chat 4 ovat ehdotetut Windows-QA:n
 suorittaja ja tekninen tuki. Ensin tarkistetaan, onko tarvittava näyttö jo
 olemassa; hyväksyttyä ajoa ei toisteta ilman syytä.
 
-- [ ] Varmista julkaisukohteen täsmällinen SHA ja sen vaaditut main-CI-ajot.
+- [x] Varmista toteutuneen julkaisun SHA ja sen suojattu julkaisuportti.
+  Nykyinen main-CI SUCCESS; julkaistun revision näyttö edellä.
 - [ ] Tarkista oikea Windowsin QA-klooni, työpuun tila, runtime ja nykyisen
   ohjeen mukainen Repo Guard -tila. Älä koske LEGACY-klooniin.
 - [ ] Tee tarvittava oikean ympäristön QA/Repair voimassa olevalla
@@ -49,9 +57,9 @@ olemassa; hyväksyttyä ajoa ei toisteta ilman syytä.
   Ei suojausten ohitusta, tuotannon salaisuuksia tai tuhoavia toimia.
 - [ ] Tallenna ajojen todellinen tulos, SHA, ympäristö, lokiviitteet
   ja mahdollinen rajattu blocker. Pelkkä simulaatio ei ole oikean ajon PASS.
-- [ ] Chat 1 vahvistaa soveltuvat olemassa olevat julkaisuportit, suorittaa
-  hyväksytyn deployn ja varmentaa tuotannon. Kirjaa julkaistu SHA,
-  reitit, kuvat sekä soveltuvat savukokeet.
+- [x] Nykyinen tuotantojulkaisu ja sen jälkivarmennus: SUCCESS.
+  Uusi deploy vain, kun seuraava hyväksytty julkaistava muutos sitä edellyttää.
+  Chat 1 säilyttää julkaisu- ja integraatiovastuun.
 
 Tämä lista ei lisää uusia pakollisia julkaisuportteja. Windows-QA:n
 mahdollinen vaikutus nykyiseen julkaisuun ratkaistaan voimassa olevien
@@ -156,8 +164,10 @@ Suunnitelman laatimisessa luetut ohjeet:
   AGENTS.md blob `b7288c4c2dfc4f55f29d9c3d58b660397363589c`.
 - Master main `328b2856d035be63dff427ee9298c62b878c688a`.
 - Repo Guardin read-only-identiteettitarkistus palautti PASS;
-  paikallista QA/Repair-ajoa ei tehty eikä paikallista julkaisutilaa
-  varmennettu. #1087:n tilapäinen menettely on edelleen voimassa.
+  tarkistus palautti LEGACY-kloonin polun, ei aktiivisen QA-kloonin näyttöä.
+  Todellinen Windows-QA/Repair on edelleen NOT VERIFIED; KMC hoitaa
+  tarvittavan paikallisvaiheen hyväksytyllä menettelyllä. #1087:n
+  tilapäinen menettely on edelleen voimassa.
 
 Tämä PR sisältää vain tämän suunnitelman. Ei resepti-, CI-, sovellus-,
 kuva-, julkaisu- tai käyttöoikeusmuutoksia.
