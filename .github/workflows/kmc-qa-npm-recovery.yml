@@ -1,0 +1,39 @@
+name: KMC QA npm recovery selftest
+on:
+  pull_request:
+    paths:
+      - 'tools/kmc/Invoke-ReseptitQaNpmRecovery.ps1'
+      - '.github/workflows/kmc-qa-npm-recovery.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'tools/kmc/Invoke-ReseptitQaNpmRecovery.ps1'
+      - '.github/workflows/kmc-qa-npm-recovery.yml'
+permissions:
+  contents: read
+jobs:
+  isolated-windows-fixtures:
+    runs-on: windows-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - name: Parse PowerShell and run isolated regression fixtures
+        run: |
+          $path = Join-Path (Get-Location) 'tools/kmc/Invoke-ReseptitQaNpmRecovery.ps1'
+          $tokens = $null
+          $errors = $null
+          $null = [System.Management.Automation.Language.Parser]::ParseFile($path,[ref]$tokens,[ref]$errors)
+          if ($errors.Count -ne 0) { throw ($errors | Out-String) }
+          # Isolate intentional failing native commands from the Actions shell's
+          # automatic LASTEXITCODE handling. The child exits nonzero on any
+          # terminating test error; require its success marker as well.
+          $output = @(& (Join-Path $PSHOME 'pwsh.exe') -NoProfile -File $path -SelfTest 2>&1)
+          $code = $LASTEXITCODE
+          $output | Out-Host
+          if ($code -ne 0) { throw "SelfTest child failed (exit $code)" }
+          if (($output -join "\n") -notmatch 'KMC QA NPM RECOVERY SELFTEST PASS') { throw 'SelfTest success marker missing' }
