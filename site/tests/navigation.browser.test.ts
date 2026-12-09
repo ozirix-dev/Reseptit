@@ -496,8 +496,30 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
           });
           await probe.waitFor();
         }
+        await page.evaluate(`(() => {
+          window.__focusLog = [];
+          var d = function (n) { return n instanceof Element
+            ? n.tagName + (n.id ? "#" + n.id : "") + "[" + (n.getAttribute("aria-label") || n.textContent || "").slice(0, 30) + "]" + (n.matches(":disabled") ? ":disabled" : "")
+            : String(n); };
+          ["focusin", "focusout", "pointerdown", "keydown", "blur"].forEach(function (type) {
+            document.addEventListener(type, function (event) {
+              window.__focusLog.push(performance.now().toFixed(1) + " " + type + " " + d(event.target) + " -> " + d(event.relatedTarget || null) + " active=" + d(document.activeElement));
+            }, true);
+          });
+        })()`);
         await refresh.press("Enter");
         await status.filter({ hasText: "Toimintoa käsitellään…" }).waitFor();
+        if (!intentionalMove) {
+          try { await refresh.and(focused).waitFor({ timeout: 5000 }); }
+          catch (error) {
+            const log = await page.evaluate(() => (window as unknown as { __focusLog: string[] }).__focusLog);
+            const active = await page.evaluate("document.activeElement ? document.activeElement.outerHTML.slice(0, 200) : 'null'");
+            console.log("FOCUSDIAG " + testCase + " @" + width + " active=" + active + "\n" + log.join("\n"));
+            throw error;
+          }
+          const log = await page.evaluate(() => (window as unknown as { __focusLog: string[] }).__focusLog);
+          console.log("FOCUSDIAG-OK " + testCase + " @" + width + "\n" + log.join("\n"));
+        }
         if (intentionalMove) {
           if (testCase === "refresh-error-dirty-pointer") {
             // Race the reclaim rAF: pointer intent outside refresh must win.
