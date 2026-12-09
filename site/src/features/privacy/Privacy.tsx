@@ -72,6 +72,7 @@ export function PrivacyPage({ locale }: { locale: RecipeLocale }) {
     <p>{labels.technical} <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a></p>
     <h2>{labels.analytics}</h2>
     <p>{labels.measurement} <a href="https://plausible.io/data-policy">Plausible</a></p>
+    <p>{labels.rum} <a href="https://www.cloudflare.com/web-analytics/">Cloudflare Web Analytics</a></p>
     <AnalyticsChoice locale={locale} />
     <h2>{feedbackPrivacy[locale].heading}</h2>
     <p>{feedbackPrivacy[locale].body}</p>

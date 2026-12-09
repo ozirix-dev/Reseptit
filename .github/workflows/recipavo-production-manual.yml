@@ -79,6 +79,7 @@ jobs:
       FEEDBACK_PUBLIC_SITE_KEY: ${{ vars.RECIPAVO_FEEDBACK_PUBLIC_SITE_KEY }}
       FEEDBACK_PRODUCTION_DB_ID: ${{ vars.RECIPAVO_FEEDBACK_PRODUCTION_DB_ID }}
       FEEDBACK_PREVIEW_DB_ID: ${{ vars.RECIPAVO_FEEDBACK_PREVIEW_DB_ID }}
+      CF_BEACON_TOKEN: ${{ vars.RECIPAVO_CF_BEACON_TOKEN }}
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -155,6 +156,14 @@ jobs:
             false) ;;
             *) echo 'HOLD: Missing validated recipe book mode' >&2; exit 1 ;;
           esac
+          # Public Cloudflare Web Analytics site token. The app loads the beacon only
+          # after explicit analytics consent; an empty or invalid value disables it.
+          unset VITE_RECIPAVO_CF_BEACON_TOKEN
+          if [[ "${CF_BEACON_TOKEN:-}" =~ ^[0-9a-f]{32}$ ]]; then
+            export VITE_RECIPAVO_CF_BEACON_TOKEN="$CF_BEACON_TOKEN"
+          elif [[ -n "${CF_BEACON_TOKEN:-}" ]]; then
+            echo 'HOLD: RECIPAVO_CF_BEACON_TOKEN is not a 32-character hex site token' >&2; exit 1
+          fi
           npm run build:production
           if [[ "$VITE_RECIPAVO_BOOK_ENABLED" == 'true' ]]; then
             node scripts/verify-recipe-book-corpus.mjs

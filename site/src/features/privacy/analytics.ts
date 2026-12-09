@@ -1,5 +1,6 @@
 import { privacyLocaleFromPath } from "./privacy-copy";
 import { siteTarget } from "../../content/site-target";
+import { startCloudflareBeacon } from "./cloudflare-beacon";
 
 export const analyticsEvents = [
   "Recipe Search", "Search Without Results", "Filter Recipes", "Reset Filters",
@@ -59,6 +60,16 @@ function isStoredDenial(value: string | null) {
 
 function hasWithdrawalCookie() {
   return document.cookie.split(";").some(cookie => cookie.trim() === withdrawalCookie + "=1");
+}
+
+// True only while this document holds an explicit, unwithdrawn grant.
+export function hasCurrentGrant() {
+  if (!grant || documentChoice !== "granted") return false;
+  if (denialChanged(grant.denial)) {
+    clearGrant();
+    return false;
+  }
+  return true;
 }
 
 // Compare only existing denial signals. An explicit grant can follow an older denial.
@@ -178,6 +189,8 @@ export async function setAnalyticsChoice(choice: Choice): Promise<boolean> {
     let opened = false;
     try {
       opened = await openGrant(version, denial);
+      // The Cloudflare beacon follows the same current grant as Plausible.
+      if (opened) startCloudflareBeacon(hasCurrentGrant, siteTarget.baseUrl);
       return opened;
     } catch {
       return false;
