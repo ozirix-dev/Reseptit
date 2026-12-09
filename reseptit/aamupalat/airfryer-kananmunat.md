@@ -38,7 +38,7 @@ Kananmunat kypsennetään kuorineen kiertoilmakypsentimessä ilman keitinvettä.
 
 - Ensimmäisellä kerralla tee pieni koe-erä. Tämä ohje tavoittelee täyttä kypsyyttä myös riskiryhmien tarjoilua varten; noudata valmistajan käyttöohjetta. Pese kädet, välineet, airfryer-kori/laitteen kosketuspinnat ja työtasot ennen ja jälkeen raakojen munien käsittelyn; vältä ristikontaminaatiota. FDA:n munaturvallisuusohje tukee tätä hygieniakäytäntöä sekä vaatimusta, että valkuainen ja keltuainen ovat kiinteät; se ei määritä tämän laitteen kypsennysaikaa.
 - Sisältää kananmunaa. Ei erillistä ruokavalioluokitusta.
-- Ravintovertailu (C3 #7501218878, aritmetiikka #7501231475): Fineli Release 20 #8513 keitetty kuorittu muna; 110 g syötävää / annos (2 × M-koko 55 g). Per 100 g: CHO 0,3 g, kuitu 0, polyolit 0, P 12,61 g, F 9,24 g → annos HH/netto 0,330 g, P 13,871 g, F 10,164 g (frontmatter pyöristetty 0,33 / 13,87 / 10,16). Kuitu/polyolit 0, joten total=net tässä vertailussa. Todellinen munamassa vaihtelee; Food Networkin suuret munat eivät vahvista M-kokoa tai 15 min kypsennystä. GK: ei määritetty. RELEASE HOLD.
+- Ravintovertailu (C3 #7501218878, aritmetiikka #7501231475): Fineli Release 20 #8513 keitetty kuorittu muna; 110 g syötävää / annos (2 × M-koko 55 g). Per 100 g: CHO 0,3 g, kuitu 0, polyolit 0, P 12,61 g, F 9,24 g → annos HH/netto 0,330 g, P 13,871 g, F 10,164 g (vertailuskenaarion pyöristetyt arvot 0,33 / 13,87 / 10,16; julkaisu-frontmatter null). Kuitu/polyolit 0, joten total=net tässä vertailussa. Todellinen munamassa vaihtelee; Food Networkin suuret munat eivät vahvista M-kokoa tai 15 min kypsennystä. GK: ei määritetty. RELEASE HOLD.
 
 ## Lähteet
 
