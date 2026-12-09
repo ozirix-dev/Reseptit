@@ -488,7 +488,17 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
         const newRecipe = dialog.getByRole("button", { name: "Luo oma resepti", exact: true });
         await newRecipe.and(focused).waitFor();
         if (testCase.endsWith("dirty")) {
-          await newRecipe.press("Enter");
+          // Regression for the CI flake: open the editor and move focus to
+          // "Päivitä lista" before the next frame. The deferred editor focus
+          // must not steal it back (Enter would then submit the editor form).
+          await page.evaluate(`(() => {
+            const buttons = [...document.querySelectorAll("dialog button")];
+            buttons.find(node => node.textContent === "Luo oma resepti").click();
+            buttons.find(node => node.textContent === "Päivitä lista").focus();
+            return new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+          })()`);
+          assert.equal(await refresh.evaluate(node => node === document.activeElement), true,
+            testCase + ": deferred new-recipe focus must not steal a later focus move");
           await title.fill("Synthetic unsaved manual refresh draft");
         }
         const previousReads = requests.filter(url => url === "/rest/v1/rpc/recipe_book_read").length;
