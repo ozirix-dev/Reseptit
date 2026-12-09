@@ -190,7 +190,11 @@ export async function setAnalyticsChoice(choice: Choice): Promise<boolean> {
     try {
       opened = await openGrant(version, denial);
       // The Cloudflare beacon follows the same current grant as Plausible.
-      if (opened) startCloudflareBeacon(hasCurrentGrant, siteTarget.baseUrl);
+      if (opened) {
+        try {
+          startCloudflareBeacon({ granted: hasCurrentGrant, whenGrantHeld }, siteTarget.baseUrl);
+        } catch { /* The beacon is optional; Plausible's grant stands on its own. */ }
+      }
       return opened;
     } catch {
       return false;
@@ -238,20 +242,31 @@ function landingReferrer() {
   return attributionHosts.has(host) ? `https://${host}/` : undefined;
 }
 
-function send(name: "pageview" | AnalyticsEvent, url: string) {
+// Run `action` only while this document still holds its shared grant lock,
+// checked under the same decision lock that serializes grants and withdrawals.
+// A withdrawal in another tab steals the grant lock, which stops this before
+// this document has processed any storage, focus or broadcast signal.
+export function whenGrantHeld(action: () => void): Promise<boolean> {
   const permittedGrant = grant;
-  if (!permittedGrant) return;
-  void navigator.locks.request(decisionLock, { mode: "shared" }, async () => {
+  if (!permittedGrant) return Promise.resolve(false);
+  return navigator.locks.request(decisionLock, { mode: "shared" }, async () => {
     const state = await navigator.locks.query();
     if (grant !== permittedGrant || !state.held?.some(lock =>
-      lock.name === grantLock && lock.mode === "shared" && lock.clientId === permittedGrant.clientId)) return;
+      lock.name === grantLock && lock.mode === "shared" && lock.clientId === permittedGrant.clientId)) return false;
 
     // The withdrawing document may have saved its denial while its lock request failed.
     // Check again here even if this document has not processed a storage or focus event.
     if (denialChanged(permittedGrant.denial)) {
       clearGrant();
-      return;
+      return false;
     }
+    action();
+    return true;
+  }).catch(() => false);
+}
+
+function send(name: "pageview" | AnalyticsEvent, url: string) {
+  void whenGrantHeld(() => {
     const referrer = name === "pageview" ? landingReferrer() : undefined;
     void fetch(endpoint, {
       method: "POST",
@@ -262,7 +277,7 @@ function send(name: "pageview" | AnalyticsEvent, url: string) {
       headers: { "Content-Type": "text/plain" },
       body: JSON.stringify({ domain: "recipavo.com", name, url, referrer }),
     }).catch(() => {});
-  }).catch(() => {});
+  });
 }
 
 // The SEO code creates this URL from published routes. Query strings, fragments,

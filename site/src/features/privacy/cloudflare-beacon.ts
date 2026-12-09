@@ -4,11 +4,14 @@
 // consent. Automatic edge injection stays off; this is the manual snippet.
 //
 // Every beacon transmission passes a guard that
-//   1. drops the payload unless this document still holds a current grant, so a
-//      withdrawal in this or another tab stops later measurements, and
+//   1. sends the payload only while this document still holds its grant lock,
+//      checked like Plausible's send(), so a withdrawal in this or another tab
+//      stops later measurements; privacy pages are never measured, and
 //   2. reduces URLs in the payload to origin + path, so search terms (?q=),
 //      filter values and fragments never reach Cloudflare. External referrers
 //      are reduced to their origin. A payload that cannot be parsed is dropped.
+
+import { privacyLocaleFromPath } from "./privacy-copy";
 
 const scriptSource = "https://static.cloudflareinsights.com/beacon.min.js";
 const reportHost = "cloudflareinsights.com";
@@ -59,25 +62,58 @@ export function minimizeBeaconPayload(body: unknown, siteOrigin: string): string
   }
 }
 
-function installGuard(permitted: () => boolean, siteOrigin: string) {
+export interface BeaconGrant {
+  // Synchronous pre-check: false means the payload is dropped at once.
+  granted: () => boolean;
+  // Runs the transmission only while the grant lock is still held.
+  whenGrantHeld: (action: () => void) => Promise<boolean>;
+}
+
+function onPrivacyPage() {
+  const path = window.location?.pathname;
+  // Unknown location counts as a privacy page: fail closed.
+  return typeof path !== "string" || privacyLocaleFromPath(path) !== undefined;
+}
+
+// Minimize the payload and refuse any that is unreadable, issued on a privacy
+// page, or names a privacy route (as location, landing path or referrer).
+export function reportBody(body: unknown, siteOrigin: string): string | null {
+  if (onPrivacyPage()) return null;
+  const minimized = minimizeBeaconPayload(body, siteOrigin);
+  if (minimized === null) return null;
+  const urls = minimized.match(/https?:\/\/[^"\s]+/gi) ?? [];
+  return urls.some(value => {
+    try {
+      const url = new URL(value);
+      return url.origin === siteOrigin && privacyLocaleFromPath(url.pathname) !== undefined;
+    } catch {
+      return false;
+    }
+  }) ? null : minimized;
+}
+
+function installGuard(grant: BeaconGrant, siteOrigin: string) {
   if (guardInstalled) return;
   guardInstalled = true;
+
+  // Every report is re-checked asynchronously under the grant lock, then
+  // forwarded through the native transport. Dropped reports look delivered
+  // so that the beacon does not retry by other means.
+  const forward = (data: unknown, transmit: (body: string) => void) => {
+    if (!grant.granted()) return;
+    const text = typeof Blob !== "undefined" && data instanceof Blob ? data.text() : Promise.resolve(data);
+    void text.then(value => {
+      const body = reportBody(value, siteOrigin);
+      if (body !== null) return grant.whenGrantHeld(() => transmit(body));
+    }).catch(() => {});
+  };
 
   const nativeSendBeacon = navigator.sendBeacon?.bind(navigator);
   if (nativeSendBeacon) {
     navigator.sendBeacon = (url: string | URL, data?: BodyInit | null) => {
       if (!isBeaconReport(url)) return nativeSendBeacon(url, data);
-      if (typeof Blob !== "undefined" && data instanceof Blob) {
-        // Read the Blob, then forward only a minimized copy under a current grant.
-        void data.text().then(text => {
-          const body = permitted() ? minimizeBeaconPayload(text, siteOrigin) : null;
-          if (body !== null) nativeSendBeacon(url, body);
-        }).catch(() => {});
-        return true;
-      }
-      const body = permitted() ? minimizeBeaconPayload(data, siteOrigin) : null;
-      // Report success for a dropped payload so the beacon does not retry by other means.
-      return body === null ? true : nativeSendBeacon(url, body);
+      forward(data, body => { nativeSendBeacon(url, body); });
+      return true;
     };
   }
 
@@ -92,8 +128,7 @@ function installGuard(permitted: () => boolean, siteOrigin: string) {
     } as XMLHttpRequest["open"];
     xhr.send = function (this: XMLHttpRequest, data?: Document | XMLHttpRequestBodyInit | null) {
       if (!reports.has(this)) return nativeSend.call(this, data);
-      const body = permitted() ? minimizeBeaconPayload(data, siteOrigin) : null;
-      if (body !== null) nativeSend.call(this, body);
+      forward(data, body => { nativeSend.call(this, body); });
     };
   }
 
@@ -102,17 +137,17 @@ function installGuard(permitted: () => boolean, siteOrigin: string) {
     window.fetch = (input: RequestInfo | URL, init?: RequestInit) => {
       const target = input instanceof Request ? input.url : input;
       if (!isBeaconReport(target)) return nativeFetch(input, init);
-      const body = permitted() && !(input instanceof Request) ? minimizeBeaconPayload(init?.body, siteOrigin) : null;
-      return body === null ? Promise.resolve(new Response(null, { status: 204 })) : nativeFetch(input, { ...init, body });
+      if (!(input instanceof Request)) forward(init?.body, body => { void nativeFetch(input, { ...init, body }).catch(() => {}); });
+      return Promise.resolve(new Response(null, { status: 204 }));
     };
   }
 }
 
-// Load the beacon once per document, after an explicit grant. `permitted`
-// must reflect the current grant at the moment of each transmission.
-export function startCloudflareBeacon(permitted: () => boolean, siteOrigin: string, token = cloudflareBeaconToken()) {
-  if (started || !token || !permitted()) return false;
-  installGuard(permitted, siteOrigin);
+// Load the beacon once per document, after an explicit grant, never on a
+// privacy page. `grant` must reflect the current grant at each transmission.
+export function startCloudflareBeacon(grant: BeaconGrant, siteOrigin: string, token = cloudflareBeaconToken()) {
+  if (started || !token || onPrivacyPage() || !grant.granted()) return false;
+  installGuard(grant, siteOrigin);
   const script = document.createElement("script");
   script.type = "module";
   script.src = scriptSource;

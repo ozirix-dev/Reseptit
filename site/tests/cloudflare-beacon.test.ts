@@ -33,15 +33,16 @@ test("Cloudflare beacon payload keeps only paths for site URLs and origins for o
   assert.equal(minimizeBeaconPayload(new URLSearchParams("q=x"), origin), null, "non-text payload is dropped");
 });
 
-test("Cloudflare beacon loads only after a grant and sends nothing after withdrawal", async (t) => {
+test("Cloudflare beacon loads only after a grant and sends only while the grant lock is held", async (t) => {
   const appended: { src: string; type: string; attrs: Map<string, string> }[] = [];
   const beacons: { url: string; data: unknown }[] = [];
   const fetches: unknown[] = [];
   const xhrSends: unknown[] = [];
+  const location = { href: origin + "/", pathname: "/" };
   class FakeXhr { open(_method: string, _url: string) {} send(data?: unknown) { xhrSends.push(data); } }
   const values = {
     navigator: { sendBeacon: (url: string, data?: unknown) => { beacons.push({ url: String(url), data }); return true; } },
-    window: { location: { href: origin + "/" }, XMLHttpRequest: FakeXhr, fetch: async (input: unknown) => { fetches.push(input); return new Response(); } },
+    window: { location, XMLHttpRequest: FakeXhr, fetch: async (input: unknown) => { fetches.push(input); return new Response(); } },
     document: {
       createElement: () => {
         const attrs = new Map<string, string>();
@@ -57,15 +58,28 @@ test("Cloudflare beacon loads only after a grant and sends nothing after withdra
   }
   const { startCloudflareBeacon } = await import("../src/features/privacy/cloudflare-beacon");
   let granted = false;
-  const permitted = () => granted;
+  let lockHeld = true;
+  const grant = {
+    granted: () => granted,
+    whenGrantHeld: async (action: () => void) => {
+      await Promise.resolve();
+      if (!granted || !lockHeld) return false;
+      action();
+      return true;
+    },
+  };
+  const flush = () => new Promise(resolve => setTimeout(resolve, 10));
 
-  assert.equal(startCloudflareBeacon(permitted, origin, token), false, "no beacon before consent");
-  assert.equal(startCloudflareBeacon(() => true, origin, null), false, "no beacon without a configured token");
+  assert.equal(startCloudflareBeacon(grant, origin, token), false, "no beacon before consent");
+  assert.equal(startCloudflareBeacon({ ...grant, granted: () => true }, origin, null), false, "no beacon without a configured token");
+  granted = true;
+  location.pathname = "/tietosuoja/";
+  assert.equal(startCloudflareBeacon(grant, origin, token), false, "no beacon on a privacy page");
+  location.pathname = "/";
   assert.equal(appended.length, 0);
 
-  granted = true;
-  assert.equal(startCloudflareBeacon(permitted, origin, token), true);
-  assert.equal(startCloudflareBeacon(permitted, origin, token), false, "loaded once per document");
+  assert.equal(startCloudflareBeacon(grant, origin, token), true);
+  assert.equal(startCloudflareBeacon(grant, origin, token), false, "loaded once per document");
   assert.equal(appended.length, 1);
   assert.equal(appended[0].src, "https://static.cloudflareinsights.com/beacon.min.js");
   assert.equal(appended[0].type, "module");
@@ -74,31 +88,47 @@ test("Cloudflare beacon loads only after a grant and sends nothing after withdra
   const report = "https://cloudflareinsights.com/cdn-cgi/rum";
   const payload = JSON.stringify({ location: origin + "/?q=private-search" });
   assert.equal(navigator.sendBeacon(report, payload), true);
+  assert.equal(beacons.length, 0, "reports wait for the grant-lock check");
+  await flush();
   assert.deepEqual(beacons.map(b => JSON.parse(String(b.data)).location), [origin + "/"]);
   navigator.sendBeacon("https://example.com/other", "untouched");
   assert.equal(beacons.at(-1)!.data, "untouched", "other beacons pass unchanged");
 
   navigator.sendBeacon(report, new Blob([payload]));
-  await new Promise(resolve => setTimeout(resolve, 10));
+  await flush();
   assert.equal(JSON.parse(String(beacons.at(-1)!.data)).location, origin + "/", "Blob payloads are minimized too");
 
   const xhr = new (window.XMLHttpRequest as unknown as typeof FakeXhr)();
   xhr.open("POST", report);
   xhr.send(payload);
-  assert.equal(JSON.parse(String(xhrSends.at(-1))).location, origin + "/");
-
   await window.fetch(report, { method: "POST", body: payload });
+  await flush();
+  assert.equal(JSON.parse(String(xhrSends.at(-1))).location, origin + "/");
   assert.equal(fetches.length, 1);
 
+  const count = () => ({ beacons: beacons.length, xhr: xhrSends.length, fetches: fetches.length });
+  let before = count();
+  navigator.sendBeacon(report, JSON.stringify({ location: origin + "/", referrer: origin + "/en/privacy/" }));
+  location.pathname = "/sv/integritet/";
+  navigator.sendBeacon(report, payload);
+  await flush();
+  location.pathname = "/";
+  assert.deepEqual(count(), before, "no reports naming or sent from a privacy page");
+
+  // Another tab stole the grant lock; this document has not yet noticed.
+  lockHeld = false;
+  navigator.sendBeacon(report, payload);
+  await flush();
+  assert.deepEqual(count(), before, "a lost grant lock stops reports before revocation is processed");
+
   granted = false;
-  const before = { beacons: beacons.length, xhr: xhrSends.length, fetches: fetches.length };
+  before = count();
   assert.equal(navigator.sendBeacon(report, payload), true, "dropped payload reports success to avoid fallbacks");
   navigator.sendBeacon(report, new Blob([payload]));
-  await new Promise(resolve => setTimeout(resolve, 10));
   const withdrawn = new (window.XMLHttpRequest as unknown as typeof FakeXhr)();
   withdrawn.open("POST", report);
   withdrawn.send(payload);
   await window.fetch(report, { method: "POST", body: payload });
-  assert.deepEqual({ beacons: beacons.length, xhr: xhrSends.length, fetches: fetches.length }, before,
-    "no Cloudflare beacon transmission after withdrawal");
+  await flush();
+  assert.deepEqual(count(), before, "no Cloudflare beacon transmission after withdrawal");
 });
