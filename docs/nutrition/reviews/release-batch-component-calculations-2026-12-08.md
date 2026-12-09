@@ -40,7 +40,7 @@ Lisäkomponentit, joita ei vielä lukita:
 
 ## 2. #1144 – Lohi-katkaraputäytteiset paprikat: kala- ja äyriäiskomponentti
 
-Reseptiblobi: `3d64f88d7b8baeed94c72859ba70bce78fc4c50d`.
+Reseptiblobi: `e7c4905eb3f6e3b17b867d687096b518d130bd43`.
 Reseptiin on kirjattu 225 g lohifileetä ja 225 g kuorittuja katkarapuja. Koostumusrekisterin soveltuvat vertailutietueet ovat Fineli #34255 (kasvatettu lohifilee, raaka syötävä filee) ja Fineli #835 (tavallinen katkarapu, raakamuotoinen syötävä osa).
 
 | Ainesosa | Massa | Lähdearvot per 100 g | Komponentti |
@@ -71,7 +71,7 @@ Tämä on vain kolmen punnitun aineksen summa. Se ei sisällä 265 g vehnäjauho
 
 ## 4. #1143 – Rapeat tofutikut: tahinikomponentti
 
-Reseptiblobi: `de272f5c577fcf4961be71a511e95c5540a28712`.
+Reseptiblobi: `09a54f20968e06dcf2a58a440aa2f002652cdd67`.
 Aineslistan tahini 2 rkl voidaan muuntaa 30 grammaksi vain ehdollisena muunnoksena: vanha Fineli-poiminta `fineli-11087-2026-10-24` antaa 15 g/rkl, mutta samaan Fineli-tuotetunnisteeseen liittyvä Release 20 -tietue `fineli-11087-release-20` ei sisällä annospainoa. Lisäksi vanhan poiminnan kuitu on 12,3 g/100 g ja Release 20 -tietueen 6,8 g/100 g. Näitä eri poimintoja ei yhdistetä yhdeksi hyväksytyksi laskennaksi. Käytän alla vain vanhan tietueen sisäisesti johdonmukaista 30 g skenaariota, ja lähderistiriita pitää ratkaista punnitsemalla tahini sekä lukitsemalla tuotteen ajantasainen koostumus.
 
 | Ainesosa | Massa | Komponentti (HH / kuitu / P / R) |
@@ -221,7 +221,13 @@ Resepti käyttää 4 dl, mutta tuotteen sivu ei anna grammoina massaa per desili
 
 ### #1146 Sardiinileipä – John West sardiinit oliiviöljyssä 120/90 g (EAN 5000171002808)
 
-K-Ruoka listaa John Westin oliiviöljysardiinit pakkausmerkinnällä 120 g / valutettu 90 g. Ravintoarvot tuotesivulla per 100 g: energia 218 kcal, rasva 14 g, hiilihydraatit <0 g, proteiini 23 g ja suola 1 g. Tuotesivu: https://www.k-ruoka.fi/kauppa/tuote/john-west-sardiini-12090g-oliivioljyssa-5000171002808
+K-Ruoka listaa John Westin oliiviöljysardiinit pakkausmerkinnällä 120 g / valutettu 90 g. Tuotesivu: https://www.k-ruoka.fi/kauppa/tuote/john-west-sardiini-12090g-oliivioljyssa-5000171002808
+
+**Hylätty lähdehavainto:** K-Ruoan tuotesivun hiilihydraattimerkintä `< 0 g` ei ole kelvollinen ravintoarvo, eikä sitä käytetä syötteenä tai tulkita nollaksi.
+
+**Ehdollinen tuoteskenaario (ei lukittu syöte):** sama EAN [S-kaupoissa](https://www.s-kaupat.fi/tuote/john-west-sardiinit-oliivioljyssa-12090g/5000171002808) per 100 g: 218 kcal, rasva 14 g, hiilihydraatit 0 g, proteiini 23 g, suola 1 g. [BB Foodservice](https://www.bbfoodservice.co.uk/product/808556-1) ilmoittaa samalle EANille samat arvot nimenomaan valutetulle 100 g:lle. Valmistajan Suomen pakkauksen etikettiä ei ole varmennettu.
+
+**Lukittu syöte:** hiilihydraatit ja muut ravintoarvot = `unknown`, kunnes valmistajan tai pakkauksen merkintä ja sen painoperuste on vahvistettu.
 
 Tämä on mahdollinen vastine reseptin kahdelle oliiviöljysardiinipurkille. Kahdesta pakkauksesta saataisiin nimellisesti 240 g myyntipainoa ja 180 g valutettua massaa, **jos** tämä EAN on käytetty tuote ja molempien pakkausten valutettu sisältö vastaa 90 g:aa. Tuotesivun "per 100 g" -ravintotiedon tarkkaa valutettu/myyntimuoto-perustetta ei kuitenkaan ole tässä eritelty, joten laskelmaa ei muodosteta vielä.
 
