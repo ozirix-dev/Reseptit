@@ -1,10 +1,10 @@
 # Recipavo – laajennetun selain-QA:n kattavuussuunnitelma
 
-**Päiväys:** 8.12.2026  
-**Tila:** SUUNNITELMA / DRAFT ONLY / EI TESTIAJOJA TÄNÄÄN  
-**Omistaja:** Chat 4 – sovellustekniikka, testit ja toimitusympäristö  
-**Integraatio ja julkaisu:** Chat 1  
-**Riippumaton katselmointi:** Chat 2, kun suunnitelma ja sen rajaus on tarkistettu  
+**Päiväys:** 8.12.2026\
+**Tila:** SUUNNITELMA / DRAFT ONLY / EI MANUAALISIA TESTIAJOJA\
+**Omistaja:** Chat 4 – sovellustekniikka, testit ja toimitusympäristö\
+**Integraatio ja julkaisu:** Chat 1\
+**Riippumaton katselmointi:** Chat 2, kun suunnitelma ja sen rajaus on tarkistettu\
 **Perusrevisio:** `f99f4235a6b0d2e9e19fa096d5d7bcb641f33619`
 
 ## 1. Tavoite
@@ -13,7 +13,7 @@ Laajentaa Recipavon selainregressiotestausta nykyisestä Chromium-painotteisesta
 
 Omistajan ilmaistu laatutoive on mieluummin laaja kuin niukka testikattavuus. Tämä suunnitelma sisältää 48 uutta testiehdokasta. Ne ovat testisuunnittelun backlog, eivät väite siitä, että kyseiset testit olisi jo toteutettu tai hyväksytty. Ennen kunkin testin kirjoittamista verrataan sen tarkka väite nykyisiin testeihin ja avoimiin PR:iin, jotta olemassa olevaa näyttöä ei kopioida.
 
-**Tänään ei ajeta testejä, buildia, preview'tä eikä CI:tä.** PR tallentaa suunnitelman ja ehdotetun toteutusjärjestyksen. Se ei muuta testikoodia, workflow'ta, riippuvuuksia, reseptidataa tai tuotantoa.
+**Tästä suunnitelmasta ei käynnistetä manuaalisia testiajoja, buildia, preview'tä eikä CI-dispatchia; PR:n automaattinen CI ajetaan normaalisti.** PR tallentaa suunnitelman ja ehdotetun toteutusjärjestyksen. Se ei muuta testikoodia, workflow'ta, riippuvuuksia, reseptidataa tai tuotantoa.
 
 ## 2. Nykyinen lähtötaso
 
