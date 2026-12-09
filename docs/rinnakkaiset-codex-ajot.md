@@ -40,6 +40,14 @@ päätösaineisto säilyy Reseptit-repossa. ReportHub toimii raportointi- ja
 luovutustasona, josta viitataan täsmälliseen aineistoversioon. Se ei korvaa
 repon lähdekatalogia tai hyväksyntäkirjausta.
 
+## Paikallinen ACTIVE-juuri
+
+Uudet Codex-ajot kiinnitetään itsenäiseen Active-kloniin
+`D:\Projects\Products\Reseptit-Active` (origin `ozirix-dev/Reseptit`).
+Task-worktreet luodaan Active-rootilta (`git worktree add` / KMC
+`New-ReseptitTaskWorktree.ps1`). Legacy-polku
+`D:\Projects\Products\Reseptit` ei ole uusi työankkuri.
+
 ## Istunto, worktree, haara ja PR:n vastuullinen
 
 | Käsite | Merkitys |

@@ -79,11 +79,6 @@ lämmitetyt sardiinit ja kaprikset.
 3. Levitä maustettu rasvaseos paahdetuille leiville ja jaa sardiinit niiden
    päälle. Viimeistele kapriksilla ja tillillä tai ruohosipulilla.
 
-## Ravintoarvio per annos
-
-Ravintoarvoja ei ole laskettu, koska leivän tarkka tuote ja paino sekä
-sardiinien valutettu määrä eivät ole tiedossa. GK: ei määritetty.
-
 ## Muistiinpanot
 
 - Perusohjeesta tulee neljä leipää. Annoslaskurin yksi annos tarkoittaa yhtä
@@ -92,7 +87,21 @@ sardiinien valutettu määrä eivät ole tiedossa. GK: ei määritetty.
   allergeenit sen pakkauksesta. Reseptiä ei ole varmennettu gluteenittomaksi.
 - Käytä käyttövalmiita säilykesardiineja ja noudata avatun pakkauksen
   säilytysohjetta.
+- Ravintoarvoja ei ole laskettu. C3-esto (8.12.2026): lukitse neljän
+  maalaisleipäviipaleen tuote ja paino (HH/100 g), kahden sardiinipurkin
+  valutettu syötävä massa sekä Sipaisu-levitteen tuotetieto ennen koko
+  annoksen HH/GK-lukua. GK: ei määritetty.
+
+## Lähteet
+
 - Lähde: [Maitokolmion sardiinileipä](https://www.maitokolmio.fi/reseptit/sardiinileipa/).
-  Määrät ja valmistustapa perustuvat lähteeseen; ohje on kirjoitettu omin sanoin.
 - [Sipaisu](https://www.maitokolmio.fi/tuotteet/sipaisu/) on kermaa ja
-  kasviöljyä sisältävä rasvaseos. Tässä ohjeessa sitä ei ole korvattu voilla.
+  kasviöljyä sisältävä rasvaseos.
+- HOLD ennen julkaisua: leivän tuote/paino, sardiinien valutettu massa,
+  Sipaisu-tuotetieto, ravinto/GK, kuva, käännökset, FI-katselmointi.
+
+## Toimituksellinen alkuperä
+
+- Määrät ja valmistustapa perustuvat lähteeseen; ohje on kirjoitettu omin sanoin.
+- Sipaisua ei ole korvattu voilla tässä ohjeessa.
+- Recipavo ei ole tehnyt omaa valmistuskokeetta.

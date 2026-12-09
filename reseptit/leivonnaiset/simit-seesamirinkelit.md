@@ -67,15 +67,21 @@ Kierretyt hiivataikinarenkaat saavat rapean pinnan rypälesiirapista ja seesamin
 
 5. Paista 220 °C:ssa noin 15–18 minuuttia, kunnes rinkelit ovat kauniin ruskeita ja kypsiä. Jäähdytä ritilällä.
 
-## Ravintoarvio per annos
-
-Ravintoarvoja ei ole vielä varmennettu. Pekmezin koostumus ja pintaan jäävä siirapin sekä seesaminsiementen massa pitää selvittää; kaikkea kastoseosta ei oleteta syödyksi. GK: ei määritetty.
-
 ## Muistiinpanot
 
 - Annosperuste: Yksi annos on yksi rinkeli; perusohjeessa kahdeksan rinkeliä.
 - Allergeenit: Sisältää vehnää/gluteenia ja seesamia.
 - Turvallisuus ja säilytys: Käytä paistolämpötilaan sopivaa leivinpaperia ja jäähdytä rinkelit ritilällä. Seesamin syötävä määrä on varmennettava ennen julkaisua; 155 g / 8 = 19,375 g per rinkeli on enimmäismäärä, jos kaikki kuorrute tarttuisi, ei mitattu saanto. Ruokaviraston öljysiemenohje koskee päivän kokonaiskäyttöä ja eri ikäryhmiä. Käyttöraja HOLD, ei oletettua kuorrutehukkaa.
-- [Ruokavirasto: öljysiementen käyttö](https://www.ruokavirasto.fi/elintarvikkeet/elintarvikeala/valvonta/tutkimukset-ja-projektit/vierasaineisiin-liittyvia-hankkeita/oljysiementen-kartoitus--ja-valvontahanke/).
+- Ravintoarvoja ei ole vielä varmennettu. Pekmezin koostumus ja pintaan jäävä siirapin sekä seesaminsiementen massa pitää selvittää; kaikkea kastoseosta ei oleteta syödyksi. GK: ei määritetty.
+
+## Lähteet
+
 - Lähde: [Özlem Warren: Simit](https://ozlemsturkishtable.com/2012/02/simit-sesame-encrusted-bread-rings/).
-- Lähderajaus: Lähteen kahdeksan rinkelin taikina, 370 ml taikinavesi ja 125 ml pekmez. Sokeriripaukselle ja kulhon öljylle annettu toimituksellinen lähtömäärä. Kokonaisaika sisältää kohotukset.
+- [Ruokavirasto: öljysiementen käyttö](https://www.ruokavirasto.fi/elintarvikkeet/elintarvikeala/valvonta/tutkimukset-ja-projektit/vierasaineisiin-liittyvia-hankkeita/oljysiementen-kartoitus--ja-valvontahanke/).
+- HOLD ennen julkaisua: seesamin käyttöraja, ravinto/GK, hyväksytty kuva, käännökset sekä riippumaton FI-katselmointi.
+
+## Toimituksellinen alkuperä
+
+- Lähteen kahdeksan rinkelin taikina, 370 ml taikinavesi ja 125 ml pekmez säilytetään.
+- Sokeriripaukselle ja kulhon öljylle on annettu toimituksellinen lähtömäärä.
+- Kokonaisaika sisältää kohotukset. Recipavo ei ole tehnyt omaa valmistuskokeetta.

@@ -12,6 +12,10 @@ $global:qa_hiddenPathFlag = $null
 $global:qa_indexProbeFails = $false
 $global:qa_mockApplyStatus = $null
 $global:qa_missing = $false
+$global:qa_missingSupabaseCli = $false
+$global:qa_noNpxCommand = $false
+$global:qa_supabaseCliOutput = 'Supabase CLI version 3.4.0'
+$global:qa_npxProbeCalls = 0
 $global:qa_changeDuring = 0
 $global:qa_lookupCount = 0
 $global:qa_guardCalls = [Collections.Generic.List[string]]::new()
@@ -196,6 +200,20 @@ function Invoke-SyntheticChild {
     }
     [IO.File]::WriteAllText($env:RECIPAVO_QA_CHILD_REPORT, ($report | ConvertTo-Json -Compress))
 }
+function Get-Command {
+    if (($args -contains 'npx.cmd') -and $global:qa_noNpxCommand) { return $null }
+    Microsoft.PowerShell.Core\Get-Command @args
+}
+function npx.cmd {
+    if (($args -join ' ') -cne '--no-install supabase --version') { throw 'Unexpected Supabase CLI preflight arguments' }
+    $global:qa_npxProbeCalls++
+    if ($global:qa_missingSupabaseCli) {
+        $global:LASTEXITCODE = 1
+        return
+    }
+    Write-Output $global:qa_supabaseCliOutput
+    $global:LASTEXITCODE = 0
+}
 function Check-Case {
     param($Name, $Overall, $Publication, $Reason, $ExitCode, $ExpectedGuardCalls, $Extra)
     $global:qa_guardCalls.Clear()
@@ -221,6 +239,33 @@ function Check-Case {
         if ($blocked.Count -ne 1 -or $blocked[0].task -ne 'glycemic' -or $blocked[0].status -ne 'BLOCKED' -or
             @($receipt.checks | Where-Object { $null -ne $_.command }).Count) {
             throw 'All must reject a missing image root before dispatching any check'
+        }
+    }
+    if ($Name -like 'runtime-*-missing-supabase-cli') {
+        $blocked = @($receipt.checks | Where-Object status -ne 'NOT_RUN')
+        if ($blocked.Count -ne 1 -or $blocked[0].task -cne $Extra.Task -or
+            $blocked[0].status -ne 'BLOCKED' -or $global:qa_npxProbeCalls -ne 1 -or
+            $global:qa_runtimeCalls -ne 0 -or $global:qa_previewCalls -ne 0 -or
+            $null -ne $blocked[0].command) {
+            throw 'Missing Supabase CLI must block every runtime task before dispatch'
+        }
+    }
+    if ($Name -like 'runtime-*-npx-command-not-found') {
+        $blocked = @($receipt.checks | Where-Object status -ne 'NOT_RUN')
+        if ($blocked.Count -ne 1 -or $blocked[0].task -cne $Extra.Task -or
+            $blocked[0].status -ne 'BLOCKED' -or $global:qa_npxProbeCalls -ne 0 -or
+            $global:qa_runtimeCalls -ne 0 -or $global:qa_previewCalls -ne 0 -or
+            $null -ne $blocked[0].command) {
+            throw 'Unresolvable npx.cmd must block without invoking the CLI probe or runtime'
+        }
+    }
+    if ($Name -like 'runtime-*-invalid-supabase-cli-output') {
+        $blocked = @($receipt.checks | Where-Object status -ne 'NOT_RUN')
+        if ($blocked.Count -ne 1 -or $blocked[0].task -cne $Extra.Task -or
+            $blocked[0].status -ne 'BLOCKED' -or $global:qa_npxProbeCalls -ne 1 -or
+            $global:qa_runtimeCalls -ne 0 -or $global:qa_previewCalls -ne 0 -or
+            $null -ne $blocked[0].command) {
+            throw 'Invalid Supabase CLI version output must block before runtime dispatch'
         }
     }
     if ($global:qa_runtimeOutcome -ne 'success') {
@@ -322,6 +367,32 @@ $global:qa_previewCalls = 0
 Check-Case whatif-no-runtime CHECKED NOT_REQUESTED $null 0 '' @{Task='browser';WhatIf=$true}
 Check-Case whatif-no-content-preparation CHECKED NOT_REQUESTED $null 0 '' @{Task='glycemic';WhatIf=$true}
 Check-Case all-missing-image-root BLOCKED NOT_REQUESTED VERIFIED_IMAGE_ROOT_REQUIRED 1 '' @{Task='all'}
+$global:qa_missingSupabaseCli = $true
+foreach ($task in 'pages','integration','browser') {
+    $global:qa_npxProbeCalls = 0
+    $global:qa_runtimeCalls = 0
+    $global:qa_previewCalls = 0
+    Check-Case "runtime-$task-missing-supabase-cli" BLOCKED NOT_REQUESTED LOCAL_SUPABASE_CLI_UNAVAILABLE 1 '' @{Task=$task}
+}
+$global:qa_missingSupabaseCli = $false
+$global:qa_noNpxCommand = $true
+foreach ($task in 'pages','integration','browser') {
+    $global:qa_npxProbeCalls = 0
+    $global:qa_runtimeCalls = 0
+    $global:qa_previewCalls = 0
+    Check-Case "runtime-$task-npx-command-not-found" BLOCKED NOT_REQUESTED LOCAL_SUPABASE_CLI_UNAVAILABLE 1 '' @{Task=$task}
+}
+$global:qa_noNpxCommand = $false
+foreach ($badOutput in @('', 'not a Supabase CLI version')) {
+    $global:qa_supabaseCliOutput = $badOutput
+    foreach ($task in 'pages','integration','browser') {
+        $global:qa_npxProbeCalls = 0
+        $global:qa_runtimeCalls = 0
+        $global:qa_previewCalls = 0
+        Check-Case "runtime-$task-invalid-supabase-cli-output" BLOCKED NOT_REQUESTED LOCAL_SUPABASE_CLI_UNAVAILABLE 1 '' @{Task=$task}
+    }
+}
+$global:qa_supabaseCliOutput = 'Supabase CLI version 3.4.0'
 if ($global:qa_runtimeCalls -ne 0 -or $global:qa_previewCalls -ne 0) { throw 'WhatIf dispatched runtime work' }
 foreach ($fixture in @(
     @{mode='missing'; reason='RUNTIME_REPORT_MISSING'},

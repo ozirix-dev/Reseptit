@@ -2,6 +2,7 @@
 param(
     [Parameter(Mandatory)][string]$RepoPath,
     [Parameter(Mandatory)][ValidatePattern('^[0-9a-f]{40}$')][string]$ExpectedHead,
+    [Alias('Tasks')]
     [ValidateSet('status','pages-safety','pages','integration','browser','nutrition','glycemic','all')]
     [string]$Task = 'status',
     [ValidateRange(1,2147483647)][int]$PrNumber,
@@ -254,10 +255,38 @@ try {
         $check.sourceSha256 = (Get-FileHash -LiteralPath $source -Algorithm SHA256).Hash.ToLowerInvariant()
         if (-not (Get-Command node -CommandType Application -ErrorAction SilentlyContinue) -or
             ($step.dependency -and -not (Test-Path -LiteralPath (Join-Path $root $step.dependency))) -or
-            ($step.runtime -and -not (Get-Command npx.cmd -ErrorAction SilentlyContinue)) -or
             ($step.npm -and -not (Get-Command npm.cmd -ErrorAction SilentlyContinue))) {
             $check.status = 'BLOCKED'
             throw 'LOCAL_DEPENDENCY_MISSING'
+        }
+        if ($step.runtime) {
+            # Runtime children invoke this exact command from the repository root.
+            # Resolve it here so a missing CLI is a preflight BLOCKED result, not a test FAIL.
+            if (-not (Get-Command npx.cmd -ErrorAction SilentlyContinue)) {
+                $check.status = 'BLOCKED'
+                throw 'LOCAL_SUPABASE_CLI_UNAVAILABLE'
+            }
+            $cliExit = 1
+            $cliOutput = ''
+            Push-Location -LiteralPath $root
+            try {
+                # Keep the version probe output in memory only; never put raw command output in receipts.
+                $cliLines = @(& npx.cmd --no-install supabase --version 2>&1)
+                $cliExit = $LASTEXITCODE
+                $cliOutput = [string]::Join([Environment]::NewLine, @($cliLines | ForEach-Object { [string]$_ }))
+            } catch {
+                $cliExit = 1
+                $cliOutput = ''
+            } finally {
+                Pop-Location
+            }
+            # Accept a semantic version, optionally with the standard Supabase CLI label.
+            # Do not pin a specific release: the preflight verifies command identity, not a version policy.
+            $versionPattern = '(?im)^\s*(?:Supabase CLI version\s+)?v?\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?\s*\z'
+            if ($cliExit -ne 0 -or $cliOutput -notmatch $versionPattern) {
+                $check.status = 'BLOCKED'
+                throw 'LOCAL_SUPABASE_CLI_UNAVAILABLE'
+            }
         }
         if ($check.task -eq 'glycemic') {
             $env:PROJECT_IMAGE_ROOT = (Resolve-Path -LiteralPath $ImageRoot).ProviderPath
