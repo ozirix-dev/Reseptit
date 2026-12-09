@@ -10,8 +10,12 @@
   Nonstandard runtimes, ambient Node/npm/proxy overrides and project npmrc or
   shrinkwrap overrides and Vite dotenv inputs block Repair. Child npm receives an explicit environment
   and fresh empty user/global config files, cache and home in a unique scratch
-  directory. No user config, credentials, feature flags or image-root overrides
-  are inherited. Scratch files are retained for diagnosis. This is not an OS
+  directory. No user config, credentials, feature flags or ambient image-root
+  overrides are inherited. An explicit -ImageRoot may name the verified KMC
+  staging image root. Both image manifests are read from the exact QA HEAD;
+  all approved input paths, lengths and SHA-256 values must match before install
+  and build. Only the build child receives PROJECT_IMAGE_ROOT. No image download,
+  copy into Git, or deletion is performed. Scratch files are retained. This is not an OS
   sandbox: approved npm lifecycle/build code can still have side effects.
   A trusted OS installation and exclusive QA use are prerequisites.
   A QA process, unknown relevant runtime identity or locked/unreadable native
@@ -32,6 +36,7 @@ param(
     [string]$ExpectedNodeVersion,
     [string]$ExpectedNpmVersion,
     [string]$ExpectedRuntimeSha256,
+    [string]$ImageRoot,
     [switch]$ApproveNpmCi,
     [switch]$SelfTest
 )
@@ -192,7 +197,7 @@ function New-QaNpmSandbox {
     return $root
 }
 
-function New-QaNodeStartInfo($Runtime,[string]$Scratch,[string]$Site,[string[]]$Arguments,[bool]$Capture) {
+function New-QaNodeStartInfo($Runtime,[string]$Scratch,[string]$Site,[string[]]$Arguments,[bool]$Capture,[string]$ApprovedImageRoot) {
     $windows=[Environment]::GetFolderPath([Environment+SpecialFolder]::Windows)
     $system=[Environment]::SystemDirectory
     $programFiles=[Environment]::GetFolderPath([Environment+SpecialFolder]::ProgramFiles)
@@ -220,12 +225,15 @@ function New-QaNodeStartInfo($Runtime,[string]$Scratch,[string]$Site,[string[]]$
         NPM_CONFIG_AUDIT='false'; NPM_CONFIG_FUND='false'
     }
     foreach ($name in $values.Keys) { $psi.Environment[$name]=[string]$values[$name] }
+    if (-not [string]::IsNullOrWhiteSpace($ApprovedImageRoot)) {
+        $psi.Environment['PROJECT_IMAGE_ROOT']=$ApprovedImageRoot
+    }
     foreach ($arg in $Arguments) { [void]$psi.ArgumentList.Add($arg) }
     return $psi
 }
 
-function Invoke-QaControlledNode($Runtime,[string]$Scratch,[string]$Site,[string[]]$Arguments,[string]$Label,[bool]$Capture=$false) {
-    $psi=New-QaNodeStartInfo $Runtime $Scratch $Site $Arguments $Capture
+function Invoke-QaControlledNode($Runtime,[string]$Scratch,[string]$Site,[string[]]$Arguments,[string]$Label,[bool]$Capture=$false,[string]$ApprovedImageRoot) {
+    $psi=New-QaNodeStartInfo $Runtime $Scratch $Site $Arguments $Capture $ApprovedImageRoot
     $proc=[Diagnostics.Process]::Start($psi)
     try {
         if ($Capture) {
@@ -263,6 +271,80 @@ function Invoke-QaGit([string]$Repo, [string[]]$Arguments) {
         }
         foreach ($name in $saved.Keys) {
             [Environment]::SetEnvironmentVariable($name,$saved[$name],'Process')
+        }
+    }
+}
+
+# Reuse the two CI manifests as authority. No image transport is implemented here.
+function New-QaImagePlan($Manifest,$Overlay) {
+    if ($Manifest.schemaVersion -ne 1 -or $Manifest.repository -cne 'ozirix-dev/Reseptit' -or
+        $Manifest.migrationBlocked -ne $false -or $Overlay.schema_version -ne 1 -or
+        $Overlay.repository -cne 'ozirix-dev/Reseptit') { throw 'HOLD: image manifest identity or migration state' }
+    $primary=@(foreach ($item in $Manifest.files) {
+        if ($item.build -isnot [bool] -or $item.approved -isnot [bool] -or -not $item.approved) {
+            throw 'HOLD: invalid image build or approval flag'
+        }
+        if ($item.build) {
+            if ($item.role -cne 'production-source') { throw 'HOLD: unsupported image input role' }
+            $item
+        }
+    })
+    $overlays=@($Overlay.files)
+    if ($primary.Count -eq 0 -or $overlays.Count -eq 0) { throw 'HOLD: empty image input manifest' }
+    foreach ($item in $overlays) {
+        if ($item.source -cne 'git-tracked' -or $item.approved -isnot [bool] -or -not $item.approved) {
+            throw 'HOLD: unapproved image overlay'
+        }
+    }
+    $entries=[System.Collections.Generic.Dictionary[string,object]]::new([StringComparer]::OrdinalIgnoreCase)
+    foreach ($item in ($primary + $overlays)) {
+        $rel=[string]$item.path
+        if ($rel -cnotmatch '^[a-z0-9][a-z0-9_/-]*\.webp$' -or $rel.Contains('//') -or
+            ($rel -split '/' | Where-Object { $_ -match '^(CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])(?:\.|$)' })) {
+            throw 'HOLD: unsafe image input path'
+        }
+        if (($item.bytes -isnot [int] -and $item.bytes -isnot [long]) -or $item.bytes -le 0 -or
+            [string]$item.sha256 -cnotmatch '^[0-9a-f]{64}$') { throw 'HOLD: invalid image input size or hash' }
+        if (-not $entries.TryAdd($rel.Replace('/','\'),$item)) { throw 'HOLD: duplicate image input path' }
+    }
+    return [pscustomobject]@{Entries=$entries;Count=$entries.Count}
+}
+
+function Get-QaImagePlan([string]$Repo,[string]$Head) {
+    if ($Head -cnotmatch '^[0-9a-f]{40}$') { throw 'HOLD: invalid image manifest source revision' }
+    # Read committed blobs, not checkout files subject to CRLF conversion.
+    $primary=(Invoke-QaGit $Repo @('show',"${Head}:assets/images.manifest.json")) -join [char]10
+    $overlay=(Invoke-QaGit $Repo @('show',"${Head}:assets/images.tracked-overlays.json")) -join [char]10
+    $primaryData=ConvertFrom-Json -InputObject $primary -AsHashtable -Depth 100
+    $overlayData=ConvertFrom-Json -InputObject $overlay -AsHashtable -Depth 100
+    return (New-QaImagePlan $primaryData $overlayData)
+}
+
+function Get-QaImageRootCandidate([string]$Repo,[string]$Requested) {
+    if ([string]::IsNullOrWhiteSpace($Requested)) { return (Join-Path $Repo 'kuvat') }
+    if (-not [IO.Path]::IsPathFullyQualified($Requested)) { throw 'HOLD: absolute image root required' }
+    $full=[IO.Path]::GetFullPath($Requested).TrimEnd('\')
+    $local=Join-Path $Repo 'kuvat'
+    if ([string]::Equals($full,$local,[StringComparison]::OrdinalIgnoreCase)) { return $full }
+    # Only the existing isolated KMC restoration layout is accepted.
+    if ($full -notmatch '\AD:\\Projects\\Staging\\KMC\\Recipavo-Images-Verified\\image-inputs-[a-z0-9_-]+\\images\z') {
+        throw 'HOLD: image root outside approved KMC staging'
+    }
+    return $full
+}
+
+function Assert-QaVerifiedImageRoot([string]$Root,$Plan) {
+    $rootPath=Assert-PlainPath $Root
+    if (-not [IO.Directory]::Exists($rootPath)) { throw 'HOLD: image root unavailable' }
+    Assert-PlainTree $rootPath
+    $actual=@(Get-ChildItem -LiteralPath $rootPath -File -Recurse -Force -ErrorAction Stop)
+    if ($actual.Count -ne $Plan.Count) { throw 'HOLD: image input file set differs from manifests' }
+    foreach ($entry in $Plan.Entries.GetEnumerator()) {
+        $file=Assert-PlainPath (Join-Path $rootPath $entry.Key)
+        $item=Get-Item -LiteralPath $file -Force -ErrorAction Stop
+        if ($item.PSIsContainer -or $item.Length -ne $entry.Value.bytes -or
+            (Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash -ine $entry.Value.sha256) {
+            throw 'HOLD: image input size or SHA-256 mismatch'
         }
     }
 }
@@ -399,6 +481,7 @@ function Get-RepairBlockers($Snapshot, $Diag, [string]$Head, [string]$Node, [str
     if (-not $Diag.ProcessScanOK -or $Diag.UnknownProcessCount -gt 0 -or $Diag.QaProcessCount -gt 0) { 'PREVIEW_OR_PROCESS_IDENTITY_UNCERTAIN' }
     if ($Diag.NativeLockState -notin @('MISSING','EXCLUSIVE_READ_OK')) { 'NATIVE_DEPENDENCY_LOCKED_OR_UNREADABLE' }
     if (-not $Diag.LockfileOK) { 'PACKAGE_LOCK_MISSING_OR_UNREADABLE' }
+    if (-not $Diag.ImageInputsOK) { 'VERIFIED_IMAGE_INPUTS_REQUIRED' }
 }
 
 function Invoke-QANpmStages {
@@ -446,7 +529,7 @@ if ($SelfTest) {
     $fixtureHead = 'a' * 40
     $fixtureRuntimeSha = 'c' * 64
     $snap = [pscustomobject]@{OriginOK=$true;TopLevelOK=$true;Branch='main';Head=$fixtureHead;DirtyCount=0;HiddenTrackedCount=0}
-    $diag = [pscustomobject]@{Node='v22.1.0';Npm='10.1.0';ProcessScanOK=$true;UnknownProcessCount=0;QaProcessCount=0;NativeLockState='MISSING';LockfileOK=$true;RuntimeOK=$true;RuntimeConfigOK=$true;RuntimeDigest=$fixtureRuntimeSha}
+    $diag = [pscustomobject]@{Node='v22.1.0';Npm='10.1.0';ProcessScanOK=$true;UnknownProcessCount=0;QaProcessCount=0;NativeLockState='MISSING';LockfileOK=$true;ImageInputsOK=$true;RuntimeOK=$true;RuntimeConfigOK=$true;RuntimeDigest=$fixtureRuntimeSha}
     Assert-Test (@(Get-RepairBlockers $snap $diag $fixtureHead 'v22.1.0' '10.1.0' $true $fixtureRuntimeSha).Count -eq 0) 'clean repair gates'
     foreach ($case in @(
         @{Field='OriginOK';Value=$false;Code='REPOSITORY_IDENTITY'},
@@ -463,6 +546,7 @@ if ($SelfTest) {
         @{Field='UnknownProcessCount';Value=1;Code='PREVIEW_OR_PROCESS_IDENTITY_UNCERTAIN'},
         @{Field='NativeLockState';Value='LOCKED_OR_UNREADABLE';Code='NATIVE_DEPENDENCY_LOCKED_OR_UNREADABLE'},
         @{Field='LockfileOK';Value=$false;Code='PACKAGE_LOCK_MISSING_OR_UNREADABLE'},
+        @{Field='ImageInputsOK';Value=$false;Code='VERIFIED_IMAGE_INPUTS_REQUIRED'},
         @{Field='RuntimeOK';Value=$false;Code='APPROVED_RUNTIME_REQUIRED_OR_MISMATCH'},
         @{Field='RuntimeConfigOK';Value=$false;Code='RUNTIME_CONFIGURATION_BLOCKED'}
     )) {
@@ -483,7 +567,8 @@ if ($SelfTest) {
     Assert-Test $caught 'wrong runtime denied before child construction'
     $psi=New-QaNodeStartInfo $fixtureRuntime $siteFixture $siteFixture @('--version') $true
     Assert-Test ($psi.FileName -ceq $fixtureRuntime.NodeFile -and -not $psi.UseShellExecute) 'no PATH lookup or shell for Node'
-    Assert-Test (-not $psi.Environment.ContainsKey('NODE_OPTIONS') -and -not $psi.Environment.ContainsKey('NODE_PATH') -and
+    Assert-Test (-not $psi.Environment.ContainsKey('PROJECT_IMAGE_ROOT') -and
+        -not $psi.Environment.ContainsKey('NODE_OPTIONS') -and -not $psi.Environment.ContainsKey('NODE_PATH') -and
         -not $psi.Environment.ContainsKey('RECIPE_SOURCE_ROOT') -and -not $psi.Environment.ContainsKey('VITE_RECIPAVO_BOOK_ENABLED') -and
         $psi.Environment['NPM_CONFIG_USERCONFIG'] -ceq (Join-Path $siteFixture 'user.npmrc') -and
         $psi.Environment['NPM_CONFIG_GLOBALCONFIG'] -ceq (Join-Path $siteFixture 'global.npmrc') -and
@@ -588,6 +673,67 @@ if ($SelfTest) {
         try { $null=Invoke-QaGit $fixtureRepo @('rev-parse','--verify','refs/heads/not-present') } catch { $caught=$_.Exception.Message -like 'HOLD: git rev-parse failed*' }
         Assert-Test $caught 'real failed Git command'
 
+        # Disposable fixture: manifest approval, exact file set and real SHA-256.
+        $fixtureImages=Join-Path $fixtureRepo 'image-input-fixture'
+        $imgDir=Join-Path $fixtureImages 'aamupalat'
+        [void][IO.Directory]::CreateDirectory($imgDir)
+        $imgA=Join-Path $imgDir 'a.webp'; $imgB=Join-Path $imgDir 'b.webp'
+        [IO.File]::WriteAllText($imgA,'a fixture')
+        [IO.File]::WriteAllText($imgB,'b fixture')
+        $entryA=@{path='aamupalat/a.webp';approved=$true;build=$true;role='production-source';
+            bytes=(Get-Item -LiteralPath $imgA).Length;sha256=(Get-FileHash -LiteralPath $imgA -Algorithm SHA256).Hash.ToLowerInvariant()}
+        $entryB=@{path='aamupalat/b.webp';approved=$true;source='git-tracked';
+            bytes=(Get-Item -LiteralPath $imgB).Length;sha256=(Get-FileHash -LiteralPath $imgB -Algorithm SHA256).Hash.ToLowerInvariant()}
+        $primary=@{schemaVersion=1;repository='ozirix-dev/Reseptit';migrationBlocked=$false;files=@($entryA)}
+        $overlay=@{schema_version=1;repository='ozirix-dev/Reseptit';files=@($entryB)}
+        $assets=Join-Path $fixtureRepo 'assets'
+        [void][IO.Directory]::CreateDirectory($assets)
+        $primaryFile=Join-Path $assets 'images.manifest.json'
+        [IO.File]::WriteAllText($primaryFile,($primary | ConvertTo-Json -Depth 10))
+        [IO.File]::WriteAllText((Join-Path $assets 'images.tracked-overlays.json'),($overlay | ConvertTo-Json -Depth 10))
+        $null=Invoke-QaGit $fixtureRepo @('add','--','assets/images.manifest.json','assets/images.tracked-overlays.json')
+        $null=Invoke-QaGit $fixtureRepo @('-c','user.name=KMC fixture','-c','user.email=kmc@example.invalid','-c','commit.gpgsign=false','commit','-qm','image fixture')
+        $manifestHead=Get-SingleLine (Invoke-QaGit $fixtureRepo @('rev-parse','HEAD')) 'fixture HEAD'
+        [IO.File]::WriteAllText($primaryFile,'local changed manifest, must not be used')
+        $plan=Get-QaImagePlan $fixtureRepo $manifestHead
+        Assert-QaVerifiedImageRoot $fixtureImages $plan
+        Assert-Test ($plan.Count -eq 2) 'exact two committed image manifests, checkout alteration ignored'
+        foreach ($kind in @('changed','missing','extra')) {
+            switch ($kind) {
+                'changed' { [IO.File]::WriteAllText($imgA,'z fixture') }
+                'missing' { [IO.File]::Move($imgA,(Join-Path $fixtureRepo 'fixture-hold.webp')) }
+                'extra' { [IO.File]::WriteAllText((Join-Path $imgDir 'extra.webp'),'fixture') }
+            }
+            $caught=$false
+            try { Assert-QaVerifiedImageRoot $fixtureImages $plan } catch { $caught=$true }
+            Assert-Test $caught "image gate rejects $kind"
+            switch ($kind) {
+                'changed' { [IO.File]::WriteAllText($imgA,'a fixture') }
+                'missing' { [IO.File]::Move((Join-Path $fixtureRepo 'fixture-hold.webp'),$imgA) }
+                'extra' { [IO.File]::Delete((Join-Path $imgDir 'extra.webp')) }
+            }
+        }
+        $oldPath=$entryB.path
+        foreach ($bad in @('aamupalat/a.webp','../escape.webp','aamupalat//b.webp','nul.webp')) {
+            $entryB.path=$bad
+            $caught=$false
+            try { $null=New-QaImagePlan $primary $overlay } catch { $caught=$true }
+            Assert-Test $caught 'duplicate or unsafe image path rejected'
+        }
+        $entryB.path=$oldPath
+        $entryB.approved=$false
+        $caught=$false
+        try { $null=New-QaImagePlan $primary $overlay } catch { $caught=$true }
+        Assert-Test $caught 'unapproved image rejected'
+        $entryB.approved=$true
+        $allowedRoot='D:\Projects\Staging\KMC\Recipavo-Images-Verified\image-inputs-fixture\images'
+        Assert-Test ((Get-QaImageRootCandidate 'D:\Projects\Staging\KMC\Reseptit-QA' $allowedRoot) -ceq $allowedRoot) 'isolated image root accepted'
+        foreach ($badRoot in @('D:\Projects\Products\Reseptit-Active\kuvat','D:\Projects\Staging\KMC\Reseptit-QA\site\public\kuvat','relative\images')) {
+            $caught=$false
+            try { $null=Get-QaImageRootCandidate 'D:\Projects\Staging\KMC\Reseptit-QA' $badRoot } catch { $caught=$true }
+            Assert-Test $caught 'unapproved image root rejected'
+        }
+
         # Real controlled npm process, restricted to a dependency-free,
         # disposable offline fixture. PATH discovery is test-only; the actual
         # Repair path still requires the approved standard runtime digest.
@@ -611,20 +757,25 @@ if ($SelfTest) {
         [IO.File]::WriteAllText((Join-Path $testSite 'package-lock.json'),
             '{"name":"kmc-offline-fixture","version":"1.0.0","lockfileVersion":3,"requires":true,"packages":{"":{"name":"kmc-offline-fixture","version":"1.0.0"}}}')
         [IO.File]::WriteAllText((Join-Path $testSite 'fixture-build.cjs'),
-            'if (process.env.NODE_OPTIONS !== undefined || process.env.VITE_RECIPAVO_BOOK_ENABLED !== undefined) process.exit(19); require("node:fs").writeFileSync("build-marker.txt","controlled-child-ok");')
+            'if (process.env.NODE_OPTIONS !== undefined || process.env.VITE_RECIPAVO_BOOK_ENABLED !== undefined || process.env.PROJECT_IMAGE_ROOT !== require("node:path").resolve(process.cwd(),"..","image-input-fixture")) process.exit(19); require("node:fs").writeFileSync("build-marker.txt","controlled-child-ok");')
         $savedNodeOptions=[Environment]::GetEnvironmentVariable('NODE_OPTIONS','Process')
         $savedBookFlag=[Environment]::GetEnvironmentVariable('VITE_RECIPAVO_BOOK_ENABLED','Process')
+        $savedImageRoot=[Environment]::GetEnvironmentVariable('PROJECT_IMAGE_ROOT','Process')
         try {
             [Environment]::SetEnvironmentVariable('NODE_OPTIONS','--kmc-invalid-fixture-option','Process')
             [Environment]::SetEnvironmentVariable('VITE_RECIPAVO_BOOK_ENABLED','true','Process')
+            [Environment]::SetEnvironmentVariable('PROJECT_IMAGE_ROOT','C:\unapproved-images','Process')
+            $installPsi=New-QaNodeStartInfo $testRuntime $testScratch $testSite @('ci') $false
+            Assert-Test (-not $installPsi.Environment.ContainsKey('PROJECT_IMAGE_ROOT')) 'install does not inherit image root'
             $actual=Invoke-QaControlledNode $testRuntime $testScratch $testSite @('--version') 'fixture node version' $true
             Assert-Test ($actual -match '^v[0-9]+\.[0-9]+\.[0-9]+$') 'real controlled Node process'
             Invoke-QaControlledNode $testRuntime $testScratch $testSite @($testCli,'--prefix',$testSite,'ci','--offline','--no-fund','--no-audit') 'offline fixture npm ci'
-            Invoke-QaControlledNode $testRuntime $testScratch $testSite @($testCli,'--prefix',$testSite,'run','build','--offline') 'offline fixture npm build'
+            Invoke-QaControlledNode $testRuntime $testScratch $testSite @($testCli,'--prefix',$testSite,'run','build','--offline') 'offline fixture npm build' -ApprovedImageRoot $fixtureImages
             Assert-Test ([IO.File]::ReadAllText((Join-Path $testSite 'build-marker.txt')) -ceq 'controlled-child-ok') 'real npm lifecycle child and isolated environment'
         } finally {
             [Environment]::SetEnvironmentVariable('NODE_OPTIONS',$savedNodeOptions,'Process')
             [Environment]::SetEnvironmentVariable('VITE_RECIPAVO_BOOK_ENABLED',$savedBookFlag,'Process')
+            [Environment]::SetEnvironmentVariable('PROJECT_IMAGE_ROOT',$savedImageRoot,'Process')
         }
     } finally {
         # Git objects can have the Windows read-only attribute. This directory
@@ -673,12 +824,21 @@ try {
 } catch { Write-Host 'PROCESS_SCAN=UNAVAILABLE' }
 foreach ($p in $candidates) { Write-Host "QA_PROCESS_CANDIDATE_PID=$($p.ProcessId) NAME=$($p.Name) CREATED=$($p.CreationDate)" }
 $nativeLocks=Get-QaNativeLockState $site
+$imageInputsOK=$false; $imagePlan=$null; $verifiedImageRoot=$null
+try {
+    $verifiedImageRoot=Get-QaImageRootCandidate $repo $ImageRoot
+    $imagePlan=Get-QaImagePlan $repo $snapshot.Head
+    Assert-QaVerifiedImageRoot $verifiedImageRoot $imagePlan
+    $imageInputsOK=$true
+    Write-Host "IMAGE_INPUTS=PASS COUNT=$($imagePlan.Count)"
+} catch { Write-Host 'IMAGE_INPUTS=HOLD; root or committed manifests not verified' }
 $diag=[pscustomobject]@{
     Node=$nodeVersion;Npm=$npmVersion;ProcessScanOK=$scanOK;UnknownProcessCount=$unknown
     QaProcessCount=$candidates.Count;NativeLockState=$nativeLocks.State
     NativeFilesChecked=$nativeLocks.Checked;NativeFilesBlocked=$nativeLocks.Blocked
     LockfileOK=($null -ne $lockHash -and $null -ne $packageHash)
     RuntimeOK=($null -ne $runtime);RuntimeDigest=$runtimeDigest;RuntimeConfigOK=($runtimeConfigBlockers.Count -eq 0)
+    ImageInputsOK=$imageInputsOK
 }
 $diag | Format-List | Out-Host
 $blockers=@(Get-RepairBlockers $snapshot $diag $ExpectedHead $ExpectedNodeVersion $ExpectedNpmVersion ([bool]$ApproveNpmCi) $ExpectedRuntimeSha256)
@@ -704,6 +864,7 @@ function Assert-QaRepairPreflight {
     # Never follow redirected site contents during the check.
     Assert-PlainTree $site
     Assert-QaRepairSnapshot
+    Assert-QaVerifiedImageRoot $verifiedImageRoot $imagePlan
     $processes=@(Get-CimInstance Win32_Process -ErrorAction Stop)
     $nativeLocks=Get-QaNativeLockState $site
     if ((Get-QaUnknownProcessCount $processes) -gt 0 -or
@@ -736,7 +897,8 @@ $result=Invoke-QANpmStages $site {
         $configPath=Assert-PlainPath (Join-Path $session.Scratch $name)
         if ((Get-Item -LiteralPath $configPath -Force).Length -ne 0) { throw 'HOLD: isolated npm config changed' }
     }
-    Invoke-QaControlledNode $session.Runtime $session.Scratch $site @($session.Runtime.NpmCli,'--prefix',$site,'run','build') 'npm run build'
+    Invoke-QaControlledNode $session.Runtime $session.Scratch $site @($session.Runtime.NpmCli,'--prefix',$site,'run','build') 'npm run build' -ApprovedImageRoot $verifiedImageRoot
+    Assert-QaVerifiedImageRoot $verifiedImageRoot $imagePlan
 }
 if ($result -eq 'PASS') {
     $after=Get-QaSnapshot $repo
