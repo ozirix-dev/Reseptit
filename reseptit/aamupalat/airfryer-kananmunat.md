@@ -6,10 +6,10 @@ category: "aamupala"
 language: "fi"
 status: "draft"
 time_total_min: null
-carbs_net_per_serving_g: 0.33
-carbs_total_per_serving_g: 0.33
-protein_per_serving_g: 13.87
-fat_per_serving_g: 10.16
+carbs_net_per_serving_g: null
+carbs_total_per_serving_g: null
+protein_per_serving_g: null
+fat_per_serving_g: null
 translation_languages: []
 translation_status: {"en":"missing","sv":"missing","th":"missing"}
 servings: 1
