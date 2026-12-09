@@ -60,11 +60,20 @@ Graavisiika tillillä on toimituksellinen suomalainen alkuruokaluonnos. Määrä
 
 ## Muistiinpanot
 
-- **Tila:** Draft / HOLD, ei julkaisuvaltuutta. Reseptin identiteetti tarkistettu mainin reseptitiedostonimistä ja tämänhetkisistä avoimista PR:istä; lopullinen sisältö- ja semanttinen duplikaattitarkistus odottaa.
-- **Lähde- ja valmistusnäyttö:** Mittasuhteet ovat Chat-4:n alustava toimituksellinen ehdotus. Ulkoiset valmistuslähteet, ainesosien olomuoto, saanto ja ajat varmennettava ennen julkaisua.
-- **Ruokaturva:** Käytä vain raakakäyttöön soveltuvaa siikaa ja noudata Ruokaviraston jäädytysohjetta sekä tuotteen pakkaus- ja säilytysohjeita. Erillistä valmistajakirjettä ei automaattisesti vaadita. Pelkkä pakaste-merkintä tai paistettavaksi tarkoitettu filee ei yksin vahvista raakakäyttökelpoisuutta. Graavaus ja pakastaminen eivät tuhoa listeriaa; riskiryhmille ei kuumentamatonta graavisiikaa. Resepti pysyy Draftina muihin julkaisuehtoihin asti.
+- **Tila:** Draft / HOLD, ei julkaisuvaltuutta. Reseptin identiteetti tarkistettu mainin reseptitiedostonimistä; lopullinen semanttinen duplikaattitarkistus odottaa.
+- **Ruokaturva:** Käytä vain raakakäyttöön soveltuvaa siikaa ja noudata Ruokaviraston jäädytysohjetta sekä tuotteen pakkaus- ja säilytysohjeita. Erillistä valmistajakirjettä ei automaattisesti vaadita. Pelkkä pakaste-merkintä tai paistettavaksi tarkoitettu filee ei yksin vahvista raakakäyttökelpoisuutta. Graavaus ja pakastaminen eivät tuhoa listeriaa; riskiryhmille ei kuumentamatonta graavisiikaa.
 - **Ravintoarvot:** Ei laskettu; numeerisia makroja ei julkaista. GK: ei määritetty.
-- **Kuva ja käännökset:** AI-havainnekuva on luotu 720 × 720 WebP-muotoon ja sen SHA-256 on luovutusmanifestissa; kuvatiedosto on Git-versionhallinnassa ja sen image-metatiedot on kirjattu. Kuva on AI-havainnekuva, ei valmistetun annoksen valokuva. Kuva on tarkistettava ennen julkaisua. EN/SV/TH ovat luonnoksia. Käännösten merkityskatselmointi puuttuu.
+- **Kuva ja käännökset:** AI-havainnekuva on luotu 720 × 720 WebP-muotoon; kuvatiedosto on Git-versionhallinnassa. Kuva on AI-havainnekuva, ei valmistetun annoksen valokuva. Kuva on tarkistettava ennen julkaisua. EN/SV/TH ovat luonnoksia. Käännösten merkityskatselmointi puuttuu.
 
-- **Valmistusnäyttö:** 500 g siikafileetä ja noin vuorokauden graavaus vastaavat julkaistun vertailureseptin suuruusluokkaa: https://www.k-ruoka.fi/reseptit/graavisiika . Valion ohjeessa graavaus on 1–2 vuorokautta: https://www.valio.fi/reseptit/graavisiika/ . Tässä käytetään 24 tunnin toimituksellista versiota; pakastuskäsittely on itsenäinen ehdoton turvallisuusedellytys.
+## Lähteet
+
+- Valmistusvertailu: 500 g siikafileetä ja noin vuorokauden graavaus vastaavat julkaistun vertailureseptin suuruusluokkaa: https://www.k-ruoka.fi/reseptit/graavisiika . Valion ohjeessa graavaus on 1–2 vuorokautta: https://www.valio.fi/reseptit/graavisiika/ .
 - **Ruokavirasto:** https://www.ruokavirasto.fi/elintarvikkeet/ohjeita-kuluttajille/kasittely-ja-sailyttaminen/hygienia-kotikeittiossa/kala/ . Ennen raakakäyttöä siian loisriskikäsittely on varmennettava, eikä graavaus tuhoa loisia. Raskaana oleville ja muille listeriariskiryhmille kuumentamaton graavisiika ei sovi.
+- HOLD ennen julkaisua: tuotekohtainen ruokaturva, ravinto/GK, kuvan hyväksyntä, käännösten merkityskatselmointi sekä riippumaton FI-katselmointi.
+
+## Toimituksellinen alkuperä
+
+- Mittasuhteet ovat Chat-4:n alustava toimituksellinen ehdotus.
+- Tässä käytetään 24 tunnin toimituksellista graavausaikaa; pakastuskäsittely on itsenäinen ehdoton turvallisuusedellytys.
+- Ulkoiset valmistuslähteet, ainesosien olomuoto, saanto ja ajat varmennettava ennen julkaisua.
+- Recipavo ei ole tehnyt omaa valmistuskokeetta.

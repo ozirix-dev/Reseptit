@@ -428,7 +428,18 @@ export default function RecipeBookDialog({ config, onClose }: { config: BookConf
       <h3 data-book-page-heading="recipes" tabIndex={-1}>Omat reseptit</h3>
       {bookLoaded && !pending && book.recipes.length === 0 && <p>Sinulla ei vielä ole omia reseptejä. Aloita luomalla ensimmäinen reseptisi.</p>}
       <button type="button" ref={newRecipeButton} disabled={pending || unresolved} onClick={() => requestExit("luo uusi resepti", () => {
-        open(null); requestAnimationFrame(() => recipeTitle.current?.focus());
+        // Move focus to the new editor only if nothing else took it before the
+        // frame: a later focus move (e.g. to "Päivitä lista") must not be
+        // stolen, or its Enter would submit the editor form instead.
+        const origin = document.activeElement;
+        open(null);
+        requestAnimationFrame(() => {
+          const active = document.activeElement;
+          // The discard-intent path restores focus to this button first.
+          if (active === origin || active === newRecipeButton.current || active === null || active === document.body) {
+            recipeTitle.current?.focus();
+          }
+        });
       })}>Luo oma resepti</button>
       <ul>{book.recipes.map(item => <li key={item.id} data-book-page-row="recipes" tabIndex={-1}><button type="button" disabled={pending || unresolved} onClick={event => {
         const opener = event.currentTarget;

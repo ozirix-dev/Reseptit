@@ -120,6 +120,13 @@ function classifyPaths(paths, { forceFull = false, classificationFailed = false,
       plan.runContent = true;
       continue;
     }
+    // The raw-fish inventory binds exact bytes of both FI sources and all
+    // three draft translations. Keep normal content/build selection below.
+    if (file === "docs/reviews/new-recipes/chat4-raw-fish-evidence-inventory.json" ||
+        /^(?:reseptit|kaannokset\/(?:en|sv|th))\/alkuruoat\/(?:graavisiika-tillilla|muikunmati-rieskarullat)\.md$/.test(file)) {
+      plan.unitTests.add("tests/chat4-raw-fish-evidence-gate.test.ts");
+      plan.needsNode = true;
+    }
     // Review prose can also be a sealed approval input.
     if (file.startsWith("docs/research/")) return fallback();
     if (/^reseptit\/.+\.md$/i.test(file)) {
