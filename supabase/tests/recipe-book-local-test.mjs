@@ -125,8 +125,15 @@ const newer = { ...payload, title: "Yksityinen uudempi versio" };
 const final = (await rpc("write", write("update", first.id, 2, newer), a)).result;
 assert.equal(final.revision, 3);
 assert.equal((await privileged("check_input", checkArgs)).result.snapshot.title, changed.title);
-assert.equal((await privileged("check_finish", { ...checkArgs, queue_revision: input.queueRevision,
-  assessment: "owner_review_pending", corpus_revision: "7".repeat(40), public_matches: [], review_detail: { fixture: true } })).result, true);
+const finishArgs = { ...checkArgs, assessment: "owner_review_pending", corpus_revision: "7".repeat(40),
+  public_matches: [], review_detail: { fixture: true } };
+assert.match(input.queueRevision, /^[0-9]+$/);
+for (const revision of [null, (BigInt(input.queueRevision) - 1n).toString()]) {
+  assert.equal((await privileged("check_finish", { ...finishArgs, queue_revision: revision })).result, false);
+  // check_input only returns the owner's still-checking proposal, its snapshot and the current queue revision.
+  assert.deepEqual((await privileged("check_input", checkArgs)).result, input);
+}
+assert.equal((await privileged("check_finish", { ...finishArgs, queue_revision: input.queueRevision })).result, true);
 
 assert.match(b.user.id, /^[0-9a-f-]{36}$/);
 execFileSync("psql", ["-X","-v","ON_ERROR_STOP=1","-q","-c", "insert into recipe_book.editorial_users values ('" + b.user.id + "')"],
