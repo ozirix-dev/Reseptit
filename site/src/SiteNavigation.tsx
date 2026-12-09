@@ -98,15 +98,33 @@ export function SiteNavigation({ pathname, locale, availableLocales, translation
   }, []);
 
   // Only a committed menu navigation that still owns focus can move it to main.
+  // Do not clear pendingFocus on an idle tick before the location commits, or the
+  // main focus restore is lost and CI flakes on waitForFunction(#main).
   useEffect(() => {
     const pending = pendingFocus.current;
-    if (pending && navigation.state === "idle") {
+    if (!pending || navigation.state !== "idle") return;
+    if (pending.from === location.key) return;
+
+    const normalize = (path: string) => path.replace(/\/+$/, "") || "/";
+    if (normalize(pending.path) !== normalize(pathname)) {
       pendingFocus.current = null;
-      if (pending.from !== location.key && pending.path === pathname &&
-          document.activeElement === pending.summary) {
+      return;
+    }
+
+    if (document.activeElement === pending.summary) {
+      pendingFocus.current = null;
+      document.getElementById("main")?.focus({ preventScroll: true });
+      return;
+    }
+
+    const frame = requestAnimationFrame(() => {
+      if (pendingFocus.current !== pending) return;
+      if (document.activeElement === pending.summary) {
         document.getElementById("main")?.focus({ preventScroll: true });
       }
-    }
+      pendingFocus.current = null;
+    });
+    return () => cancelAnimationFrame(frame);
   }, [location.key, navigation.state, pathname]);
 
   useEffect(() => {
