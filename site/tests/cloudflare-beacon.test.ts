@@ -33,6 +33,34 @@ test("Cloudflare beacon payload keeps only paths for site URLs and origins for o
   assert.equal(minimizeBeaconPayload(new URLSearchParams("q=x"), origin), null, "non-text payload is dropped");
 });
 
+test("Cloudflare beacon payload normalizes relative and encoded URLs and drops unsafe reports", () => {
+  const one = (fields: Record<string, unknown>) => {
+    const result = minimizeBeaconPayload(JSON.stringify(fields), origin);
+    return result === null ? null : JSON.parse(result);
+  };
+  assert.deepEqual(one({ landingPath: "/haku/?q=synthetic-secret" }), { landingPath: "/haku/" });
+  assert.deepEqual(one({ path: "/haku/#synthetic-secret" }), { path: "/haku/" });
+  assert.deepEqual(one({ location: "//www.recipavo.com/?q=synthetic-secret" }), { location: origin + "/" });
+  assert.deepEqual(one({ location: encodeURIComponent(origin + "/?q=synthetic-secret") }), { location: origin + "/" });
+  assert.deepEqual(one({ referrer: "//evil.example/path?q=synthetic-secret" }), { referrer: "https://evil.example/" });
+  assert.deepEqual(one({ lcp: { element: "div#main > img.hero" }, nt: "navigate" }), { lcp: { element: "div#main > img.hero" }, nt: "navigate" },
+    "selectors and plain values pass");
+  for (const unsafe of [
+    { referrer: "/tietosuoja/" },
+    { landingPath: "/en/privacy" },
+    { landingPath: encodeURIComponent("/sv/integritet/") },
+    { location: origin + "/th/privacy/?x=1" },
+    { location: encodeURIComponent(encodeURIComponent(origin + "/tietosuoja/")) },
+    { search: "synthetic-secret" },
+    { nested: { q: "synthetic-secret" } },
+    { nested: { searchTerm: "synthetic-secret" } },
+    { free: "page?q=synthetic-secret" },
+    { free: "%E0%A4%A" },
+  ]) {
+    assert.equal(one(unsafe), null, JSON.stringify(unsafe));
+  }
+});
+
 test("Cloudflare beacon loads only after a grant and sends only while the grant lock is held", async (t) => {
   const appended: { src: string; type: string; attrs: Map<string, string> }[] = [];
   const beacons: { url: string; data: unknown }[] = [];

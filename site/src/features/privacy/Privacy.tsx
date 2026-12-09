@@ -4,6 +4,7 @@ import type { RecipeLocale } from "../../types/content";
 import { privacyCopy, privacyEmail, privacyLocaleFromPath, privacyPaths } from "./privacy-copy";
 import { feedbackPrivacy } from "../feedback/feedback-copy";
 import { applyAnalyticsChoice, type AnalyticsChoiceFailure } from "./choice-feedback";
+import { cloudflareBeaconConfigured } from "./cloudflare-beacon";
 import { analyticsAvailable, getAnalyticsChoice, setAnalyticsChoice, subscribeToAnalyticsChoice, trackPageview } from "./analytics";
 
 const getServerChoice = () => null;
@@ -22,6 +23,8 @@ function AnalyticsChoice({ locale, prompt = false }: { locale: RecipeLocale; pro
   const attempt = useRef(0);
   useEffect(() => () => { attempt.current++; }, []);
   const labels = privacyCopy[locale];
+  // Name Cloudflare only when this build can actually load its beacon.
+  const rum = cloudflareBeaconConfigured();
   if (!available || (prompt && choice !== null && !failure && !pending)) return null;
 
   async function choose(next: "granted" | "denied") {
@@ -34,7 +37,8 @@ function AnalyticsChoice({ locale, prompt = false }: { locale: RecipeLocale; pro
 
   return <div className="privacy-choice">
     <div>
-      <p aria-live={prompt ? undefined : "polite"}>{choice === "granted" ? labels.enabled : choice === "denied" ? labels.disabled : labels.consent}
+      <p aria-live={prompt ? undefined : "polite"}>{choice === "granted" ? (rum ? labels.enabledRum : labels.enabled)
+        : choice === "denied" ? (rum ? labels.disabledRum : labels.disabled) : rum ? labels.consentRum : labels.consent}
         {prompt && <> <Link to={privacyPaths[locale]}>{labels.title}</Link></>}</p>
       <p role="status">{failure === "grant" ? labels.grantFailed : failure === "denial" ? labels.saveFailed : ""}</p>
     </div>
@@ -72,7 +76,7 @@ export function PrivacyPage({ locale }: { locale: RecipeLocale }) {
     <p>{labels.technical} <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a></p>
     <h2>{labels.analytics}</h2>
     <p>{labels.measurement} <a href="https://plausible.io/data-policy">Plausible</a></p>
-    <p>{labels.rum} <a href="https://www.cloudflare.com/web-analytics/">Cloudflare Web Analytics</a></p>
+    {cloudflareBeaconConfigured() && <p>{labels.rum} <a href="https://www.cloudflare.com/web-analytics/">Cloudflare Web Analytics</a></p>}
     <AnalyticsChoice locale={locale} />
     <h2>{feedbackPrivacy[locale].heading}</h2>
     <p>{feedbackPrivacy[locale].body}</p>

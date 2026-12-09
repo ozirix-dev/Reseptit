@@ -7,9 +7,11 @@
 //   1. sends the payload only while this document still holds its grant lock,
 //      checked like Plausible's send(), so a withdrawal in this or another tab
 //      stops later measurements; privacy pages are never measured, and
-//   2. reduces URLs in the payload to origin + path, so search terms (?q=),
-//      filter values and fragments never reach Cloudflare. External referrers
-//      are reduced to their origin. A payload that cannot be parsed is dropped.
+//   2. reduces URLs and paths in the payload (absolute, relative or encoded) to
+//      origin + path, so search terms (?q=), filter values and fragments never
+//      reach Cloudflare. External referrers are reduced to their origin. A
+//      payload that cannot be parsed, names a privacy route, has a
+//      search-like key or still carries a query string is dropped whole.
 
 import { privacyLocaleFromPath } from "./privacy-copy";
 
@@ -20,6 +22,11 @@ const tokenPattern = /^[0-9a-f]{32}$/;
 let started = false;
 let guardInstalled = false;
 
+// Build-time constant, identical in prerendered HTML and in the browser.
+export function cloudflareBeaconConfigured() {
+  return cloudflareBeaconToken() !== null;
+}
+
 export function cloudflareBeaconToken(raw: unknown = import.meta.env?.VITE_RECIPAVO_CF_BEACON_TOKEN) {
   return typeof raw === "string" && tokenPattern.test(raw) ? raw : null;
 }
@@ -27,27 +34,61 @@ export function cloudflareBeaconToken(raw: unknown = import.meta.env?.VITE_RECIP
 export function isBeaconReport(target: string | URL) {
   try {
     const url = new URL(String(target), window.location.href);
-    return url.hostname === reportHost && url.pathname.startsWith("/cdn-cgi/rum");
+    // Manual snippet reports to cloudflareinsights.com; a proxied zone would use
+    // the site's own /cdn-cgi/rum. Both go through the guard.
+    return (url.hostname === reportHost || url.origin === window.location.origin) &&
+      url.pathname.startsWith("/cdn-cgi/rum");
   } catch {
     return false;
   }
 }
 
-function minimizeUrl(value: string, siteOrigin: string) {
-  if (!/^https?:\/\//i.test(value)) return value;
-  try {
-    const url = new URL(value);
-    return url.origin === siteOrigin ? url.origin + url.pathname : url.origin + "/";
-  } catch {
+class DropReport extends Error {}
+
+// Keys that could only carry user input. A report naming one is dropped.
+const forbiddenKey = /search|query|term|keyword|^q$/i;
+
+function decodeFully(value: string) {
+  let current = value;
+  for (let i = 0; i < 4; i++) {
+    let next: string;
+    try { next = decodeURIComponent(current); } catch { throw new DropReport(); }
+    if (next === current) return current;
+    current = next;
+  }
+  throw new DropReport();
+}
+
+// A string that is a URL or a path (absolute, protocol-relative, root-relative
+// or percent-encoded) is reduced to origin + path for this site, or origin for
+// other sites. Privacy routes, query strings and fragments are never kept:
+// a report that names a privacy route, or any other string still carrying a
+// query, is dropped as a whole.
+function minimizeString(value: string, siteOrigin: string) {
+  const decoded = decodeFully(value.trim());
+  const urlLike = /^(?:[a-z][a-z0-9+.-]*:)?\/\//i.test(decoded) || decoded.startsWith("/");
+  if (!urlLike) {
+    if (decoded.includes("?")) throw new DropReport();
     return value;
   }
+  let url: URL;
+  try { url = new URL(decoded, siteOrigin + "/"); } catch { throw new DropReport(); }
+  if (url.protocol !== "https:" && url.protocol !== "http:") throw new DropReport();
+  const external = url.origin !== siteOrigin;
+  const path = decodeFully(url.pathname);
+  if (!external && privacyLocaleFromPath(path) !== undefined) throw new DropReport();
+  if (external) return url.origin + "/";
+  return decoded.startsWith("/") && !decoded.startsWith("//") ? url.pathname : url.origin + url.pathname;
 }
 
 function minimizeValue(value: unknown, siteOrigin: string): unknown {
-  if (typeof value === "string") return minimizeUrl(value, siteOrigin);
+  if (typeof value === "string") return minimizeString(value, siteOrigin);
   if (Array.isArray(value)) return value.map(item => minimizeValue(item, siteOrigin));
   if (value && typeof value === "object") {
-    return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, minimizeValue(item, siteOrigin)]));
+    return Object.fromEntries(Object.entries(value).map(([key, item]) => {
+      if (forbiddenKey.test(key)) throw new DropReport();
+      return [key, minimizeValue(item, siteOrigin)];
+    }));
   }
   return value;
 }
@@ -76,20 +117,9 @@ function onPrivacyPage() {
 }
 
 // Minimize the payload and refuse any that is unreadable, issued on a privacy
-// page, or names a privacy route (as location, landing path or referrer).
+// page, or names a privacy route in any form (see minimizeString).
 export function reportBody(body: unknown, siteOrigin: string): string | null {
-  if (onPrivacyPage()) return null;
-  const minimized = minimizeBeaconPayload(body, siteOrigin);
-  if (minimized === null) return null;
-  const urls = minimized.match(/https?:\/\/[^"\s]+/gi) ?? [];
-  return urls.some(value => {
-    try {
-      const url = new URL(value);
-      return url.origin === siteOrigin && privacyLocaleFromPath(url.pathname) !== undefined;
-    } catch {
-      return false;
-    }
-  }) ? null : minimized;
+  return onPrivacyPage() ? null : minimizeBeaconPayload(body, siteOrigin);
 }
 
 function installGuard(grant: BeaconGrant, siteOrigin: string) {
