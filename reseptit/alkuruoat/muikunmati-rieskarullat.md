@@ -66,10 +66,20 @@ Muikunmäti-rieskarullat on toimituksellinen suomalainen alkuruokaluonnos. Mää
 
 ## Muistiinpanot
 
-- **Tila:** Draft / HOLD, ei julkaisuvaltuutta. Reseptin identiteetti tarkistettu mainin reseptitiedostonimistä ja tämänhetkisistä avoimista PR:istä; lopullinen sisältö- ja semanttinen duplikaattitarkistus odottaa.
-- **Lähde- ja valmistusnäyttö:** Mittasuhteet ovat Chat-4:n alustava toimituksellinen ehdotus. Ulkoiset valmistuslähteet, ainesosien olomuoto, saanto ja ajat varmennettava ennen julkaisua.
-- **Ruokaturva:** Käytä vain sellaisenaan syötäväksi tarkoitettua muikunmätiä ja noudata tuotteen pakkausmerkintöjä, kylmäketjua ja Ruokaviraston loisriskiohjetta. Erillistä valmistajakirjettä ei automaattisesti vaadita, mutta ilman tietoa asianmukaisesta käsittelystä ei tule syödä mätiä kuumentamatta. Pakastaminen ei tuhoa listeriaa; raskaana olevien ja muiden riskiryhmien tulee välttää kuumentamatonta mätiä. Resepti pysyy Draftina muihin julkaisuehtoihin asti.
+- **Tila:** Draft / HOLD, ei julkaisuvaltuutta.
+- **Ruokaturva:** Käytä vain sellaisenaan syötäväksi tarkoitettua muikunmätiä ja noudata tuotteen pakkausmerkintöjä, kylmäketjua ja Ruokaviraston loisriskiohjetta. Erillistä valmistajakirjettä ei automaattisesti vaadita, mutta ilman tietoa asianmukaisesta käsittelystä ei tule syödä mätiä kuumentamatta. Pakastaminen ei tuhoa listeriaa; raskaana olevien ja muiden riskiryhmien tulee välttää kuumentamatonta mätiä.
 - **Ravintoarvot:** Ei laskettu; numeerisia makroja ei julkaista. GK: ei määritetty.
-- **Kuva ja käännökset:** AI-havainnekuva on luotu 720 × 720 WebP-muotoon ja sen SHA-256 on luovutusmanifestissa; kuvatiedosto on Git-versionhallinnassa ja sen image-metatiedot on kirjattu. Kuva on AI-havainnekuva, ei valmistetun annoksen valokuva. Kuva on tarkistettava ennen julkaisua. EN/SV/TH ovat luonnoksia. Käännösten merkityskatselmointi puuttuu.
+- **Kuva ja käännökset:** AI-havainnekuva on luotu 720 × 720 WebP-muotoon; kuvatiedosto on Git-versionhallinnassa ja image-metatiedot on kirjattu. Kuva on AI-havainnekuva, ei valmistetun annoksen valokuva. Kuva on tarkistettava ennen julkaisua. EN/SV/TH ovat luonnoksia. Käännösten merkityskatselmointi puuttuu.
+- Allergeenit: sisältää kalaa (mäti) ja maitoa; rieskan gluteeni riippuu tuotteesta. Tarkista pakkausmerkinnät.
+
+## Lähteet
 
 - **Ruokavirasto:** Makeanveden muikunmädin loisriski on hallittava jäädytyksellä eikä pakastaminen tuhoa listeriaa. https://www.ruokavirasto.fi/elintarvikkeet/elintarvikeala/tuote--ja-toimialakohtaiset-vaatimukset/kalat-ja-kalastustuotteet/jaadytysvaatimus/ . Valitse kylmänä nautittavaksi tarkoitettu tuote, noudata pakkauksen käyttö- ja säilytysohjeita ja varmista vaadittu käsittely; valmistajakirje ei ole automaattinen julkaisuehto.
+- HOLD ennen julkaisua: ulkoisten valmistuslähteiden ja saannon varmennus, tuotekohtainen ruokaturva, ravinto/GK, kuvan hyväksyntä sekä käännösten merkityskatselmointi.
+
+## Toimituksellinen alkuperä
+
+- Mittasuhteet ovat Chat-4:n alustava toimituksellinen ehdotus.
+- Ulkoiset valmistuslähteet, ainesosien olomuoto, saanto ja ajat varmennettava ennen julkaisua.
+- Reseptin identiteetti tarkistettu mainin reseptitiedostonimistä; lopullinen semanttinen duplikaattitarkistus odottaa.
+- Recipavo ei ole tehnyt omaa valmistuskokeetta.

@@ -119,8 +119,26 @@ test("one-sided declarations are a failed check, not a silent default", () => {
   }
 });
 
-test("Chat 0, leading zeros, placeholders and huge integers are rejected", () => {
-  for (const marker of ["0", "01", "N", "99999999999999999999999999"]) {
+test("temporary Chat 0 requires all three matching markers; rollback restores rejection", () => {
+  const valid = pr(1158, "[Chat 0] KMC recovery", "Työn omistaja: Chat 0", "chat0/kmc-recovery");
+  assert.deepEqual(checkChatOwner(valid), { status: "pass", errors: [], warnings: [] });
+  assert.equal(checkChatOwner(valid, { allowChatZero: false }).status, "fail");
+  for (const value of [
+    pr(1158, "[Chat 0] task", "Työn omistaja: Chat 1", "chat0/task"),
+    pr(1158, "[Chat 1] task", "Työn omistaja: Chat 0", "chat1/task"),
+    pr(1158, "[Chat 0] task", "Työn omistaja: Chat 0", "chat1/task"),
+    pr(1158, "[Chat 0] task", "Työn omistaja: Chat 0", "other/task"),
+    pr(1158, "[Chat 0] task", "", "chat0/task"),
+    pr(1158, "[Chat 0] task", "Työn omistaja: Chat 0", "chat0/"),
+    pr(1158, "[Chat 4 review] task", "Työn omistaja: Chat 0", "chat0/task"),
+    pr(1158, "Maintenance", "Työn omistaja: Human", "chat0/task"),
+  ]) assert.equal(checkChatOwner(value).status, "fail");
+  assert.equal(checkChatOwner(pr(1157, "[Chat 1] coordination",
+    "Työn omistaja: Chat 1\nKirjoittaja: Chat 0", "chat1/coordination")).status, "pass");
+});
+
+test("leading zeros, placeholders and huge integers are rejected", () => {
+  for (const marker of ["00", "01", "N", "99999999999999999999999999"]) {
     const result = checkChatOwner(pr(792,
       "[Chat " + marker + "] task", "Työn omistaja: Chat " + marker,
       "chat" + marker + "/task"));

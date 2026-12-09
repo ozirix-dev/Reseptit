@@ -40,7 +40,7 @@ jobs:
           EVENT_SHA: ${{ github.sha }}
         run: bash .github/scripts/select-recipe-ci-revision.sh
 
-      - uses: actions/setup-node@v7.1.0
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version: 22
           cache: npm
@@ -413,6 +413,20 @@ jobs:
         if: steps.select.outputs.run_build == 'true'
         run: npm run build
         working-directory: site
+
+      - name: Test recipe-book migrations with local Supabase Auth and PostgREST
+        if: >-
+          github.event_name == 'pull_request' &&
+          (steps.select.outputs.classification_error == 'true' ||
+          contains(steps.select.outputs.changed_paths, 'supabase/migrations/') ||
+          contains(steps.select.outputs.changed_paths, 'supabase/config.jsonc') ||
+          contains(steps.select.outputs.changed_paths, 'supabase/templates/recipe-book-otp.html') ||
+          contains(steps.select.outputs.changed_paths, 'supabase/tests/recipe-book-missing-queue-revision.sql') ||
+          contains(steps.select.outputs.changed_paths, 'supabase/tests/recipe-book-local-test.mjs') ||
+          contains(steps.select.outputs.changed_paths, 'site/functions/api/recipe-book-check.ts') ||
+          contains(steps.select.outputs.changed_paths, '.github/scripts/test-recipe-book-integration.sh'))
+        timeout-minutes: 20
+        run: bash .github/scripts/test-recipe-book-integration.sh
 
       - name: Compare FI editorial source and public display
         if: steps.select.outputs.run_editorial_audit == 'true'

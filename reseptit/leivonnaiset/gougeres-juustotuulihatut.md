@@ -58,15 +58,20 @@ Gruyèrejuustolla maustetut pienet suolaiset tuulihatut.
 
 5. Paista 220 °C:ssa viisi minuuttia, laske lämpö 190 °C:seen ja jatka 20–25 minuuttia, kunnes hatut ovat kypsiä ja kullanruskeita.
 
-## Ravintoarvio per annos
-
-Ravintoarvoja ei ole varmennettu. Munien syötävä massa, juuston tuote ja toteutunut saanto vahvistettava. GK: ei määritetty.
-
 ## Muistiinpanot
 
-- Annosperuste: Yksi annos on yksi tuulihattu. Perusohjeen tavoitesaanto 24.
+- Annosperuste: Yksi annos on yksi tuulihattu. Perusohjeen tavoitesaanto 24 on toimituksellinen; toteutunut kappalesaanto vahvistettava ennen per-annosarvoa (C3 8.12.2026).
 - Allergeenit: Maito, kananmuna, vehnä ja gluteeni.
 - Turvallisuus ja säilytys: Paista munataikina kauttaaltaan kypsäksi. Jäähdytä nopeasti ja säilytä jääkaapissa +2–+6 °C.
+- Ravintoarvoja ei ole varmennettu. C3-esto: jauhot 70 g, voi 40 g, juusto 90 g ja 2 isoa munaa — lukitse juustotuote, munien syötävä massa ja toteutunut saanto ennen makrojen täyttöä. GK: ei määritetty.
+
+## Lähteet
+
 - Lähde: [David Lebovitz: Gougères](https://www.davidlebovitz.com/gougeres-french-cheese-puffs/).
-- Lähderajaus: Metrinen lähdeohje; pippurimäärä, juustovalinta, 24 kappaleen tavoite ja kokonaisaika toimituksellisia.
 - [Ruokaviraston säilytyslämpötilaohje](https://www.ruokavirasto.fi/elintarvikkeet/ohjeita-kuluttajille/kasittely-ja-sailyttaminen/lampotila/).
+- HOLD ennen julkaisua: saanto, juustotuote, ravinto/GK, kuva, käännökset, FI-katselmointi.
+
+## Toimituksellinen alkuperä
+
+- Metrinen lähdeohje; pippurimäärä, juustovalinta, 24 kappaleen tavoite ja kokonaisaika ovat toimituksellisia.
+- Recipavo ei ole tehnyt omaa valmistuskokeetta.

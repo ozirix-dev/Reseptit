@@ -477,15 +477,21 @@ export default function RecipeBookDialog({ config, onClose }: { config: BookConf
           })))}>Poista resepti</button>
       </>}
       <h3 data-book-page-heading="proposals" tabIndex={-1}>Omat ehdotukset</h3>
-      <ul>{book.proposals.map(item => <li key={item.id} data-book-page-row="proposals" tabIndex={-1}>
-        {book.recipes.find(entry => entry.id === item.recipeId)?.title ?? "Resepti"} · versio {item.revision} · {messages[item.status]}
-        {item.publicMatches?.map(match => <p key={match.path}><a href={match.path}>{match.title}</a></p>)}
-        {item.status === "checking" && <button type="button" disabled={unresolved} aria-disabled={pending || unresolved}
-          onClick={event => retryProposalCheck(item.id, event.currentTarget)}>Yritä tarkistusta uudelleen</button>}
-        {["checking","duplicate_blocked","clarification_needed","owner_review_pending","changes_requested","approved_for_preparation"].includes(item.status) &&
-          <button type="button" disabled={pending || unresolved} onClick={() => void execute(() =>
-            write("withdraw", item.id, item.revision, null, () => "Ehdotus peruttiin."))}>Peru ehdotus</button>}
-      </li>)}</ul>
+      <ul>{book.proposals.map(item => {
+        // The current private recipe title may belong to a newer revision than this locked proposal.
+        const matchingRecipe = book.recipes.find(entry => entry.id === item.recipeId && entry.revision === item.revision);
+        const identity = `${matchingRecipe?.title ?? "Ehdotus"}, versio ${item.revision}, tunniste ${item.id}`;
+        return <li key={item.id} data-book-page-row="proposals" tabIndex={-1}>
+          {matchingRecipe?.title ?? "Ehdotus"} · versio {item.revision} · {messages[item.status]}
+          {item.publicMatches?.map(match => <p key={match.path}><a href={match.path}>{match.title}</a></p>)}
+          {item.status === "checking" && <button type="button" disabled={unresolved} aria-disabled={pending || unresolved}
+            aria-label={`Yritä tarkistusta uudelleen: ${identity}`}
+            onClick={event => retryProposalCheck(item.id, event.currentTarget)}>Yritä tarkistusta uudelleen</button>}
+          {["checking","duplicate_blocked","clarification_needed","owner_review_pending","changes_requested","approved_for_preparation"].includes(item.status) &&
+            <button type="button" disabled={pending || unresolved} aria-label={`Peru ehdotus: ${identity}`} onClick={() => void execute(() =>
+              write("withdraw", item.id, item.revision, null, () => "Ehdotus peruttiin."))}>Peru ehdotus</button>}
+        </li>;
+      })}</ul>
       {moreProposals && <button type="button" aria-disabled={pending} data-book-page-more="proposals" onClick={event => loadMore("proposals", event.currentTarget)}>Näytä lisää ehdotuksia</button>}
       {book.isEditor && <><h3 data-book-page-heading="editorial" tabIndex={-1}>Toimituksen arvioitavat ehdotukset</h3>
         {queue.map(item => <article key={item.id} data-book-page-row="editorial" tabIndex={-1}>

@@ -2,6 +2,7 @@
 param(
     [Parameter(Mandatory)][string]$RepoPath,
     [Parameter(Mandatory)][ValidatePattern('^[0-9a-f]{40}$')][string]$ExpectedHead,
+    [Alias('Tasks')]
     [ValidateSet('status','pages-safety','pages','integration','browser','nutrition','glycemic','all')]
     [string]$Task = 'status',
     [ValidateRange(1,2147483647)][int]$PrNumber,

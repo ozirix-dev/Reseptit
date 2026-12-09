@@ -75,15 +75,6 @@ paistoaika riippuu laitteesta ja pihvien paksuudesta.
    kypsentämistä ja tarkista uudelleen. Paista loput samalla tavalla.
 6. Tarjoa lämpiminä esimerkiksi salaatin kanssa.
 
-## Ravintoarvio per annos
-
-Ravintoarvoja ei ole vielä laskettu. Laskentaa varten tarvitaan
-lohisäilykkeen valutettu massa, kananmunan syötävä massa,
-korppujauhojen ja öljyn todelliset määrät sekä raaka-aineiden
-ravintolähteet. Lisukkeet eivät kuulu perusohjeen laskentaan.
-
-GK: ei määritetty.
-
 ## Muistiinpanot
 
 - Sisältää kalaa, kananmunaa ja tavallisten vehnäkorppujauhojen
@@ -92,6 +83,14 @@ GK: ei määritetty.
   asianmukaista reseptikohtaista näyttöä.
 - Kypsennä riittävästi. Jos annoksia jää yli, jäähdytä ne nopeasti
   ja säilytä jääkaapissa +2–+6 °C:ssa. Noudata pakkausohjeita.
+- Ravintoarvoja ei ole vielä laskettu. Laskentaa varten tarvitaan
+  lohisäilykkeen valutettu massa, kananmunan syötävä massa,
+  korppujauhojen ja öljyn todelliset määrät sekä raaka-aineiden
+  ravintolähteet. Lisukkeet eivät kuulu perusohjeen laskentaan.
+  GK: ei määritetty.
+
+## Lähteet
+
 - Ensisijainen valmistuslähde: [Paula Deen – Air Fryer Salmon Croquettes](https://www.pauladeen.com/recipe/air-fryer-salmon-croquettes/).
   Yhdysvaltalainen 14,75 unssin säilykepakkaus on noin 418 g
   (luonnoksessa pyöristetty 420 g:aan) ja puoli US-kuppia on noin
@@ -107,3 +106,10 @@ GK: ei määritetty.
   eikä rasvattomasta valmistuksesta. Ei omaa koekeittiötestiä.
 - Turvallisuus: [Ruokavirasto – kypsentäminen](https://www.ruokavirasto.fi/elintarvikkeet/elintarvikeala/hygieeninen-toiminta/tuotanto--ja-kasittelyhygienia/kypsentaminen/)
   ja [Ruokavirasto – ruokamyrkytysten ehkäisy](https://www.ruokavirasto.fi/elintarvikkeet/ohjeita-kuluttajille/ruokamyrkytykset/).
+- HOLD ennen julkaisua: reel-vastaavuus, ravinto/GK, hyväksytty kuva, käännökset sekä riippumaton FI-katselmointi.
+
+## Toimituksellinen alkuperä
+
+- Paula Deenin julkaistu ohje on ensisijainen valmistuspohja.
+- Facebook-reeli on inspiraatio; sen ainesosia ei ole lukittu tähän luonnokseen.
+- Annosjako (neljä pihviä) on toimituksellinen valinta lähteen saannon perusteella.
