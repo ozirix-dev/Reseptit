@@ -69,13 +69,6 @@ lähde ei ilmoita tarkkaa kokonaisaikaa.
 5. Anna levyn jäähtyä hetki ennen irrottamista ja leikkaamista.
    Tarjoa haluamillasi päällisillä.
 
-## Ravintoarvio per annos
-
-Ravintoarvoja ei ole laskettu. Raejuuston ja parmesaanin täsmälliset
-tuotetiedot, munien syötävä massa, parmesaanin paino ja annosjako
-puuttuvat. Päälliset eivät kuulu perusohjeeseen.
-GK: ei määritetty.
-
 ## Muistiinpanot
 
 - Sisältää maitoa ja kananmunaa. Tarkista pakattujen ainesten
@@ -88,9 +81,21 @@ GK: ei määritetty.
 - Maitotuotteita sallivaan karnivore-ruokavalioon sopiva versio
   edellyttää soveltuvia raaka-aineita ja mausteiden sekä päällisten
   valintaa ruokavalion mukaan.
+- Ravintoarvoja ei ole laskettu. Raejuuston ja parmesaanin täsmälliset
+  tuotetiedot, munien syötävä massa, parmesaanin paino ja annosjako
+  puuttuvat. Päälliset eivät kuulu perusohjeeseen. GK: ei määritetty.
+
+## Lähteet
+
 - Lähde: carnivorekake, Facebook-julkaisu "CARNIVORE FLATBREAD",
   käyttäjän toimittama teksti ja kuvakaappaus 2.12.2026.
   Tarkka julkaisun pysyvä osoite ei ole vielä varmennettu.
-  Ohje on toimituksellinen uudelleenmuotoilu alkuperäisestä.
 - Turvallisuusohjeet: [Ruokavirasto – kypsentäminen](https://www.ruokavirasto.fi/elintarvikkeet/elintarvikeala/hygieeninen-toiminta/tuotanto--ja-kasittelyhygienia/kypsentaminen/)
   ja [Ruokavirasto – lämpötila](https://www.ruokavirasto.fi/elintarvikkeet/ohjeita-kuluttajille/kasittely-ja-sailyttaminen/lampotila/).
+- HOLD ennen julkaisua: pysyvä lähde-URL, ravinto/GK, hyväksytty kuva, käännökset sekä riippumaton FI-katselmointi.
+
+## Toimituksellinen alkuperä
+
+- Ohje on toimituksellinen uudelleenmuotoilu käyttäjän toimittamasta tekstistä ja kuvakaappauksesta.
+- Parmesanin grammapainoa ja levyn mittoja ei ole keksitty; ne jäävät avoimiksi.
+- Recipavo ei ole tehnyt omaa valmistuskokeetta.

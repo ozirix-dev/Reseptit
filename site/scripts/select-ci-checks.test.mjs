@@ -47,6 +47,65 @@ test("karnivore import and publication evidence changes run changed-content vali
   assert.equal(classifyPaths(["docs/reviews/new-recipes/editorial-note.md"]).runContent, false);
 });
 
+test("raw-fish evidence inputs always select their existing SHA-bound inventory regression", () => {
+  const gate = "tests/chat4-raw-fish-evidence-gate.test.ts";
+  const inventory = "docs/reviews/new-recipes/chat4-raw-fish-evidence-inventory.json";
+  const inputs = ["reseptit", "kaannokset/en", "kaannokset/sv", "kaannokset/th"]
+    .flatMap(root => ["graavisiika-tillilla", "muikunmati-rieskarullat"]
+      .map(slug => root + "/alkuruoat/" + slug + ".md"));
+  const inventoryFiles = Object.keys(JSON.parse(readFileSync(
+    new URL("../../" + inventory, import.meta.url), "utf8")).files);
+  assert.deepEqual([...inputs].sort(), inventoryFiles.sort(), "selector covers every bound path");
+  for (const event of ["pull_request", "push", "workflow_dispatch"]) {
+    for (const file of [inventory, ...inputs, inputs[0].replaceAll("/", "\\")]) {
+      const plan = applyEventPolicy(classifyPaths([file]), event);
+      assert.equal(plan.full, false, file);
+      assert.equal(plan.needsNode, true, file);
+      assert.deepEqual(plan.unitTests, [gate], file);
+      assert.equal(plan.runBrowser, false, file);
+      assert.equal(plan.runNutrition, false, file);
+      assert.equal(plan.runGlycemic, false, file);
+      if (file.startsWith("reseptit")) {
+        assert.equal(plan.runContent, true, file);
+        assert.equal(plan.runBuild, true, file);
+      } else if (file.startsWith("kaannokset")) {
+        assert.equal(plan.runContent, true, file);
+        assert.equal(plan.runTranslationReview, true, file);
+      }
+    }
+    const mixed = applyEventPolicy(classifyPaths([inventory, ...inputs]), event);
+    assert.deepEqual(mixed.unitTests, [gate], "mixed changes run the gate once");
+    assert.equal(mixed.runContent, true);
+    assert.equal(mixed.runTranslationReview, true);
+    for (const file of ["docs/reviews/new-recipes/editorial-note.md",
+      "reseptit/alkuruoat/other-fish.md", "kaannokset/en/alkuruoat/other-fish.md"]) {
+      assert.ok(!applyEventPolicy(classifyPaths([file]), event).unitTests.includes(gate), file);
+    }
+  }
+  assert.deepEqual(classifyPaths([inventory], { forceFull: true }).unitTests, ["*"]);
+});
+
+test("raw-fish inventory-only change emits the gate in the real CI selector outputs", () => {
+  const root = mkdtempSync(path.join(tmpdir(), "recipe-raw-fish-selector-"));
+  const output = path.join(root, "github-output.txt");
+  try {
+    execFileSync(process.execPath, [fileURLToPath(new URL("./select-ci-checks.mjs", import.meta.url))], {
+      encoding: "utf8",
+      env: {
+        ...process.env,
+        CHANGED_PATHS_JSON: JSON.stringify(["docs/reviews/new-recipes/chat4-raw-fish-evidence-inventory.json"]),
+        GITHUB_OUTPUT: output, EVENT_NAME: "pull_request", FORCE_FULL: "false",
+      },
+    });
+    const rows = readFileSync(output, "utf8");
+    assert.match(rows, /^needs_node=true$/m);
+    assert.match(rows, /^unit_tests=tests\/chat4-raw-fish-evidence-gate\.test\.ts$/m);
+    assert.match(rows, /^run_browser=false$/m);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
 test("exact quarantine JSON changes force the FI parity audit but not unrelated JSON", () => {
   const path = "site/scripts/public-recipe-quarantine.json";
   assert.equal(shouldRunFiEditorialAudit([path]), true);
