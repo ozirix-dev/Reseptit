@@ -125,13 +125,38 @@ the linked project workflow instructions.
   view. If a work cycle is scheduled, carry this decision into its existing
   instructions and record any management-tool blocker in the work queue.
 
+## Temporary two-agent continuity — owner decision 2026-12-08
+
+- Until either Codex or Grok returns to active use, Chat 0 and Chat 1 are the
+  two active Recipavo agents. Both may execute the C0–C5 competence areas.
+  Chat 2–5 are reserve capacity, activated only for actual need (especially
+  independent review if both active agents authored the change).
+- Chat 1 retains integration and release coordination. For each task record
+  the actual owner, single writer, and independent reviewer. No conversation
+  switch or competence-area assignment transfers an existing branch.
+- Chat 0 is an explicitly authorized temporary implementation owner and writer.
+  Use `[Chat 0]`, `Työn omistaja: Chat 0` and `chat0/` consistently when
+  Chat 0 actually owns a PR. An existing Chat 1-owned PR may name Chat 0 as
+  its delegated writer. Do not invent a different owner or alter a check to
+  disguise inconsistent metadata. See the [continuity decision](docs/operations/recipavo-chat0-chat1-continuity-20261208.md).
+- Exchange tasks, evidence, and decisions in the existing GitHub PR/issue.
+  No owner-mediated copy/paste handoff; no extra per-step acknowledgement gate.
+  GitHub comments do not automatically start another conversation.
+- All existing repository, review, CI, safety, nutrition, and publication gates
+  remain. Dormant Codex/Grok and other agents' branches remain untouched
+  unless their writer is explicitly transferred.
+- When either Codex or Grok is usable again, record the return to the previous
+  model and reconcile open Chat 0-owned work before disabling temporary Chat 0
+  metadata support. No automatic ownership transfer or stale approval reuse.
+
 ## Feature delivery: Chat and Codex 1–5
 
 - Use the [shared feature delivery model](docs/architecture/recipavo-feature-delivery-model-v2.md)
   for ownership, impact-based review, evidence reuse, delivery states and the
   three-delivery pilot. Its adoption takes effect when PR #1087 is merged after
   review of the final adoption diff; a draft branch does not activate the model.
-- There are at most five active project chats, Chat 1–5, using the conversations
+- Outside the temporary two-agent continuity decision above, there are at most
+  five active project chats, Chat 1–5, using the conversations
   designated by the user. Do not fetch, read or reactivate the 102 archived chats.
   Preserve existing PR and branch ownership when a conversation changes.
 - The five areas are: 1 product/integration/release, 2 independent
@@ -153,7 +178,8 @@ the linked project workflow instructions.
   Preserve work and coordinate a single owner before continuing.
 - Record the real owner, writer, branch and scope in the PR description.
   New Chat-owned PRs use [Chat N], `Työn omistaja: Chat N` and preferably
-  `chatN/`, with N in 1–5. Named Codex 1–5 and existing Kokki-Codex work use
+  `chatN/`, with N in 1–5 (Chat 0 only under the temporary decision above).
+  Named Codex 1–5 and existing Kokki-Codex work use
   their actual names; see the [ownership and metadata guide](docs/rinnakkaisten-chatien-omistajuus.md).
   Do not rename or take over existing work automatically.
 - Local Codex work keeps separate worktrees, branches and bounded file scopes.

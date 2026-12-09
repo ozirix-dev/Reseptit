@@ -9,14 +9,19 @@ import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
 export const LEGACY_LAST_PR = 791;
+// Owner decision 2026-12-08: temporary Chat 0/1 continuity.
+// This is metadata consistency only; disable after the return decision and
+// reconciliation of outstanding Chat 0 work. Never use as authorization.
+export const TEMPORARY_CHAT_ZERO_ENABLED = true;
 
-function positiveInt(raw) {
+function chatNumber(raw, allowChatZero) {
+  if (raw === "0" && allowChatZero) return 0;
   if (!/^[1-9][0-9]*$/u.test(raw ?? "")) return null;
   const value = Number(raw);
   return Number.isSafeInteger(value) ? value : null;
 }
 
-function ownerFromBody(body, errors) {
+function ownerFromBody(body, errors, allowChatZero) {
   const lines = body.split(/\r?\n/u).map(line => line.trim());
   const declarations = lines.filter(line => /^(?:\*\*)?Työn omistaja:/iu.test(line));
   if (declarations.length > 1) {
@@ -28,12 +33,12 @@ function ownerFromBody(body, errors) {
   const value = match?.[1]?.replace(/\*\*$/u, "").trim() ?? "";
   if (!/^Chat\b/iu.test(value)) return { number: null, name: value || null };
   const chat = /^Chat[ \t]+([^\s]+)$/u.exec(value);
-  const n = positiveInt(chat?.[1]);
-  if (n === null) errors.push("PR owner declaration must use Chat followed by a positive integer.");
+  const n = chatNumber(chat?.[1], allowChatZero);
+  if (n === null) errors.push("PR owner declaration must use Chat followed by an allowed canonical integer.");
   return { number: n, name: value };
 }
 
-export function checkChatOwner(pr) {
+export function checkChatOwner(pr, { allowChatZero = TEMPORARY_CHAT_ZERO_ENABLED } = {}) {
   if (!pr || typeof pr !== "object" || !Number.isSafeInteger(pr.number) ||
       pr.number <= 0 || typeof pr.title !== "string" ||
       typeof pr.head?.ref !== "string") {
@@ -51,21 +56,28 @@ export function checkChatOwner(pr) {
 
   const titleLooksChat = /^\[\s*Chat\b/iu.test(title);
   const titleCandidate = /^\[Chat[ \t]+([^\]]+)\](?:[ \t]|$)/u.exec(title);
-  const titleNumber = positiveInt(titleCandidate?.[1]);
+  const titleNumber = chatNumber(titleCandidate?.[1], allowChatZero);
   if (titleLooksChat && titleNumber === null) {
-    errors.push("PR title Chat marker must be [Chat N] with a positive integer.");
+    errors.push("PR title Chat marker must be [Chat N] with an allowed canonical integer.");
   }
 
   const bodyErrors = [];
-  const bodyOwner = ownerFromBody(body, bodyErrors);
+  const bodyOwner = ownerFromBody(body, bodyErrors, allowChatZero);
   const bodyNumber = bodyOwner?.number ?? null;
   errors.push(...bodyErrors);
 
   const branchLikeChat = /^chat[0-9]+(?:\/|$)/u.test(branch);
   const branchMatch = /^chat([0-9]+)\//u.exec(branch);
-  const branchNumber = positiveInt(branchMatch?.[1]);
+  const branchNumber = chatNumber(branchMatch?.[1], allowChatZero);
   if (branchLikeChat && branchNumber === null) {
-    errors.push("Chat-number branch prefix must be chatN/ with a positive integer.");
+    errors.push("Chat-number branch prefix must be chatN/ with an allowed canonical integer.");
+  }
+
+  // Chat 0 is only permitted with a fully consistent, explicit identity.
+  if ([titleNumber, bodyNumber, branchNumber].includes(0) &&
+      (titleNumber !== 0 || bodyNumber !== 0 || branchNumber !== 0 ||
+       !/^chat0\/[^\s]+$/u.test(branch))) {
+    errors.push("Temporary Chat 0 ownership requires matching title, owner and chat0/ branch.");
   }
 
   const chatIndicated = titleLooksChat || titleNumber !== null ||
