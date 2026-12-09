@@ -77,67 +77,84 @@ test("Cloudflare beacon loads and reports only while this document holds analyti
   const beacon = await import("../src/features/privacy/cloudflare-beacon");
   const token = "0123456789abcdef0123456789abcdef";
   const report = "https://cloudflareinsights.com/cdn-cgi/rum";
-  const sendAll = () => {
-    navigator.sendBeacon(report, "{}");
-    void window.fetch(report).catch(() => {});
+  const settle = async () => { for (let i = 0; i < 5; i++) await new Promise(resolve => setImmediate(resolve)); };
+  const counts = () => [beacons.length, fetches.length, xhrs.length];
+  const sendAll = (body: XMLHttpRequestBodyInit = JSON.stringify({ landingPath: origin + "/", referrer: "" })) => {
+    navigator.sendBeacon(report, body);
+    void window.fetch(report, { method: "POST", body }).catch(() => {});
     const xhr = new XMLHttpRequest();
     xhr.open("POST", report);
-    xhr.send("{}");
+    xhr.send(body);
   };
 
-  assert.equal(beacon.cloudflareWebAnalyticsToken, "", "the beacon stays off until a site token is configured");
-  assert.equal(beacon.startCloudflareBeacon(), false);
-  assert.equal(beacon.startCloudflareBeacon(token), false, "no consent, no beacon");
+  // OFF/ON configuration: the shipped constant decides, the tests below pass a token.
+  assert.equal(beacon.cloudflareBeaconConfigured, beacon.validBeaconToken(beacon.cloudflareWebAnalyticsToken));
+  if (!beacon.cloudflareBeaconConfigured) assert.equal(await beacon.startCloudflareBeacon(), false);
+  assert.equal(await beacon.startCloudflareBeacon(token), false, "no consent, no beacon");
   assert.equal(scripts.length, 0);
 
   assert.equal(await setAnalyticsChoice("granted"), true);
-  assert.equal(beacon.startCloudflareBeacon("not-a-token"), false);
+  assert.equal(await beacon.startCloudflareBeacon("not-a-token"), false);
   pathname = "/tietosuoja/";
-  assert.equal(beacon.startCloudflareBeacon(token), false, "privacy pages never load the beacon");
+  assert.equal(await beacon.startCloudflareBeacon(token), false, "privacy pages never load the beacon");
   pathname = "/";
-  assert.equal(beacon.startCloudflareBeacon(token), true);
-  assert.equal(beacon.startCloudflareBeacon(token), false, "one beacon per document");
-  assert.equal(scripts.length, 1);
+  assert.equal(await beacon.startCloudflareBeacon(token), true);
+  assert.equal(await beacon.startCloudflareBeacon(token), true, "already started");
+  assert.equal(scripts.length, 1, "one beacon per document");
   assert.equal(scripts[0].src, beacon.beaconSource);
   assert.equal(scripts[0].defer, true);
   assert.deepEqual(JSON.parse(scripts[0].attributes.get("data-cf-beacon")!), { token, spa: true });
 
   sendAll();
-  await new Promise(resolve => setImmediate(resolve));
-  assert.deepEqual([beacons.length, fetches.length, xhrs.length], [1, 1, 1], "reports pass with consent");
+  await settle();
+  assert.deepEqual(counts(), [1, 1, 1], "reports pass with consent");
+  sendAll(new Blob([JSON.stringify({ landingPath: origin + "/menemen/" })]));
+  await settle();
+  assert.deepEqual(counts(), [2, 2, 2], "Blob bodies are read and checked");
 
   pathname = "/en/privacy/";
   sendAll();
   pathname = "/";
-  await new Promise(resolve => setImmediate(resolve));
-  assert.deepEqual([beacons.length, fetches.length, xhrs.length], [1, 1, 1], "privacy pages are never reported");
+  await settle();
+  assert.deepEqual(counts(), [2, 2, 2], "nothing is reported while a privacy page is open");
+  for (const leak of [
+    { landingPath: origin + "/tietosuoja/" },
+    { referrer: origin + "/sv/integritet/" },
+    { url: encodeURIComponent(origin + "/th/privacy/") },
+  ]) sendAll(JSON.stringify(leak));
+  sendAll(new ArrayBuffer(4));
+  await settle();
+  assert.deepEqual(counts(), [2, 2, 2], "reports naming a privacy page or with unreadable bodies are dropped");
 
   // Another tab saves a denial without any event reaching this document.
   stored.set("recipavo-analytics-choice-v2", "denied:" + (Date.now() + 60_000));
   sendAll();
-  await new Promise(resolve => setImmediate(resolve));
-  assert.deepEqual([beacons.length, fetches.length, xhrs.length], [1, 1, 1], "a saved denial stops reports at once");
+  await settle();
+  assert.deepEqual(counts(), [2, 2, 2], "a saved denial stops reports");
 
   stored.clear();
   assert.equal(await setAnalyticsChoice("granted"), true);
   sendAll();
-  await new Promise(resolve => setImmediate(resolve));
-  assert.deepEqual([beacons.length, fetches.length, xhrs.length], [2, 2, 2], "a new explicit grant resumes reports");
+  await settle();
+  assert.deepEqual(counts(), [3, 3, 3], "a new explicit grant resumes reports");
 
-  // Another tab withdraws by stealing the shared grant lock.
-  await locks.request("recipavo-analytics-current-grants", { steal: true }, () => {});
-  await new Promise(resolve => setImmediate(resolve));
+  // The shared grant lock is gone, but this document has not run its revocation
+  // callback and sees no denial signal: reports must still stop immediately.
+  for (const lock of held) if (lock.name === "recipavo-analytics-current-grants") held.delete(lock);
   sendAll();
-  await new Promise(resolve => setImmediate(resolve));
-  assert.deepEqual([beacons.length, fetches.length, xhrs.length], [2, 2, 2], "a revoked grant stops reports");
+  await settle();
+  assert.deepEqual(counts(), [3, 3, 3], "a lost grant lock stops reports before the callback runs");
 
+  // This document withdraws; Cloudflare reports stop, other requests do not.
   assert.equal(await setAnalyticsChoice("granted"), true);
   assert.equal(await setAnalyticsChoice("denied"), true);
+  const afterRace = counts();
+  assert.deepEqual(afterRace, [3, 3, 3]);
   sendAll();
   navigator.sendBeacon("https://www.recipavo.com/api/other", "{}");
   void window.fetch("https://plausible.io/api/event");
-  await new Promise(resolve => setImmediate(resolve));
-  assert.deepEqual(beacons, [report, report, "https://www.recipavo.com/api/other"], "only Cloudflare reports are filtered");
-  assert.deepEqual(fetches, [report, report, "https://plausible.io/api/event"]);
-  assert.deepEqual(xhrs, [report, report]);
+  await settle();
+  assert.deepEqual(counts(), [afterRace[0] + 1, afterRace[1] + 1, afterRace[2]], "only Cloudflare reports are filtered");
+  assert.equal(beacons.at(-1), "https://www.recipavo.com/api/other");
+  assert.equal(fetches.at(-1), "https://plausible.io/api/event");
 });

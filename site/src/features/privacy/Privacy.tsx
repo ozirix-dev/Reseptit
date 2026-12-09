@@ -5,7 +5,7 @@ import { privacyCopy, privacyEmail, privacyLocaleFromPath, privacyPaths } from "
 import { feedbackPrivacy } from "../feedback/feedback-copy";
 import { applyAnalyticsChoice, type AnalyticsChoiceFailure } from "./choice-feedback";
 import { analyticsAvailable, getAnalyticsChoice, setAnalyticsChoice, subscribeToAnalyticsChoice, trackPageview } from "./analytics";
-import { startCloudflareBeacon } from "./cloudflare-beacon";
+import { cloudflareBeaconConfigured, startCloudflareBeacon } from "./cloudflare-beacon";
 
 const getServerChoice = () => null;
 const subscribeToHydration = () => () => {};
@@ -35,7 +35,7 @@ function AnalyticsChoice({ locale, prompt = false }: { locale: RecipeLocale; pro
 
   return <div className="privacy-choice">
     <div>
-      <p aria-live={prompt ? undefined : "polite"}>{choice === "granted" ? labels.enabled : choice === "denied" ? labels.disabled : labels.consent}
+      <p aria-live={prompt ? undefined : "polite"}>{choice === "granted" ? labels.enabled : choice === "denied" ? labels.disabled : cloudflareBeaconConfigured ? labels.consentCloudflare : labels.consent}
         {prompt && <> <Link to={privacyPaths[locale]}>{labels.title}</Link></>}</p>
       <p role="status">{failure === "grant" ? labels.grantFailed : failure === "denial" ? labels.saveFailed : ""}</p>
     </div>
@@ -54,7 +54,7 @@ export function AnalyticsPrompt({ locale }: { locale: RecipeLocale }) {
 
   useEffect(() => {
     previous.current = choice === "granted" && !onPrivacyPage ? trackPageview(previous.current) : null;
-    if (choice === "granted" && !onPrivacyPage) startCloudflareBeacon();
+    if (choice === "granted" && !onPrivacyPage) void startCloudflareBeacon();
   }, [pathname, choice, onPrivacyPage]);
 
   if (onPrivacyPage) return null;
@@ -74,7 +74,7 @@ export function PrivacyPage({ locale }: { locale: RecipeLocale }) {
     <p>{labels.technical} <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a></p>
     <h2>{labels.analytics}</h2>
     <p>{labels.measurement} <a href="https://plausible.io/data-policy">Plausible</a></p>
-    <p>{labels.performance} <a href="https://www.cloudflare.com/web-analytics/">Cloudflare Web Analytics</a></p>
+    {cloudflareBeaconConfigured && <p>{labels.performance} <a href="https://www.cloudflare.com/web-analytics/">Cloudflare Web Analytics</a></p>}
     <AnalyticsChoice locale={locale} />
     <h2>{feedbackPrivacy[locale].heading}</h2>
     <p>{feedbackPrivacy[locale].body}</p>

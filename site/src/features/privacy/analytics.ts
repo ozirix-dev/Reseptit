@@ -204,18 +204,6 @@ export async function setAnalyticsChoice(choice: Choice): Promise<boolean> {
   return recorded;
 }
 
-// Synchronous check for third-party code that cannot wait for the decision lock.
-// The grant disappears as soon as this document withdraws, loses its shared
-// grant lock to another tab's withdrawal, or sees a new saved denial.
-export function analyticsPermitted() {
-  if (!grant || documentChoice !== "granted") return false;
-  if (denialChanged(grant.denial)) {
-    clearGrant();
-    return false;
-  }
-  return true;
-}
-
 export function subscribeToAnalyticsChoice(callback: () => void) {
   window.addEventListener(storageKey, callback);
   window.addEventListener("storage", callback);
@@ -237,20 +225,31 @@ function landingReferrer() {
   return attributionHosts.has(host) ? `https://${host}/` : undefined;
 }
 
-function send(name: "pageview" | AnalyticsEvent, url: string) {
+// Run an action only while this document still holds its shared grant lock.
+// The check is serialized with decisions through the decision lock, so a
+// withdrawal in any tab wins even before this document hears about it.
+// The action runs synchronously inside the check; it must not await.
+export function whenGrantHeld(action: () => void): Promise<boolean> {
   const permittedGrant = grant;
-  if (!permittedGrant) return;
-  void navigator.locks.request(decisionLock, { mode: "shared" }, async () => {
+  if (!permittedGrant) return Promise.resolve(false);
+  return navigator.locks.request(decisionLock, { mode: "shared" }, async () => {
     const state = await navigator.locks.query();
     if (grant !== permittedGrant || !state.held?.some(lock =>
-      lock.name === grantLock && lock.mode === "shared" && lock.clientId === permittedGrant.clientId)) return;
+      lock.name === grantLock && lock.mode === "shared" && lock.clientId === permittedGrant.clientId)) return false;
 
     // The withdrawing document may have saved its denial while its lock request failed.
     // Check again here even if this document has not processed a storage or focus event.
     if (denialChanged(permittedGrant.denial)) {
       clearGrant();
-      return;
+      return false;
     }
+    action();
+    return true;
+  }).catch(() => false);
+}
+
+function send(name: "pageview" | AnalyticsEvent, url: string) {
+  void whenGrantHeld(() => {
     const referrer = name === "pageview" ? landingReferrer() : undefined;
     void fetch(endpoint, {
       method: "POST",
@@ -261,7 +260,7 @@ function send(name: "pageview" | AnalyticsEvent, url: string) {
       headers: { "Content-Type": "text/plain" },
       body: JSON.stringify({ domain: "recipavo.com", name, url, referrer }),
     }).catch(() => {});
-  }).catch(() => {});
+  });
 }
 
 // The SEO code creates this URL from published routes. Query strings, fragments,
