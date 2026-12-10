@@ -4,11 +4,12 @@
 // Ajo (PowerShell tai cmd, ei vaadi admin-oikeuksia):
 //   node beacon-capture.mjs
 // Valinnat:
-//   --workdir <polku>     Työhakemisto (oletus %TEMP%\recipavo-beacon-capture)
+//   --workdir <polku>     Uusi, olematon työhakemisto olemassa olevan Git-työpuun ulkopuolella
+//                         (oletus: uusi yksilöllinen hakemisto järjestelmän tempissä)
 //   --sha <commit>        Testattava commit (oletus PR #1170:n HEAD alla)
 //   --image-root <polku>  Valmis kuvat-kansio, jos build ei saa kuvia muualta (vain luku)
-//   --skip-build          Käytä työhakemistossa jo olevaa dist-buildia
-//   --dist <polku>        Käytä valmista dist-hakemistoa (ohittaa kloonauksen ja buildin)
+//   --self-test-workspace Testaa eristys ja SHA-pinnit synteettisellä paikallisella Git-fixturella
+//   --dist <polku>        Vain diagnostiikka: valmiin distin alkuperä NOT VERIFIED; ei --sha-valintaa
 //   --headed              Näytä selainikkuna
 //   --chrome              Käytä koneen Google Chromea Playwrightin Chromiumin sijaan
 //   --only a,b,...        Aja vain nämä skenaariot
@@ -24,7 +25,8 @@
 // klooni on oma, väliaikainen kopionsa.
 
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, lstatSync, mkdtempSync, mkdirSync, realpathSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 import os from "node:os";
 import path from "node:path";
@@ -39,18 +41,110 @@ const PRIVACY_PATHS = ["/tietosuoja/", "/en/privacy/", "/sv/integritet/", "/th/p
 const NON_RECIPE = new Set(["/", "/reseptit/", "/ruokaopas/", "/glykeeminen-kuorma/", ...PRIVACY_PATHS]);
 const isWin = process.platform === "win32";
 
+function assertOutsideGit(directory) {
+  for (let current = directory; ; current = path.dirname(current)) {
+    if (lstatSync(path.join(current, ".git"), { throwIfNoEntry: false })) {
+      throw new Error("HOLD: työhakemisto on Git-työpuussa");
+    }
+    if (path.dirname(current) === current) return;
+  }
+}
+function createCaptureWorkspace(requested, tempRoot = os.tmpdir()) {
+  if (!requested) {
+    const parent = realpathSync(tempRoot);
+    assertOutsideGit(parent);
+    return mkdtempSync(path.join(parent, "recipavo-beacon-capture-"));
+  }
+  const target = path.resolve(requested);
+  const parent = realpathSync(path.dirname(target));
+  assertOutsideGit(parent);
+  const fresh = path.join(parent, path.basename(target));
+  mkdirSync(fresh, { mode: 0o700 }); // Atomic: refuses existing files, directories and links.
+  return fresh;
+}
+function captureGit(args, cwd, allowFail = false) {
+  const env = Object.fromEntries(Object.entries(process.env).filter(([key]) => !/^GIT_/i.test(key)));
+  const r = spawnSync("git", args, { cwd, env, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
+  if (r.error) throw r.error;
+  if (r.status !== 0 && !allowFail) throw new Error(`git ${args[0]} epäonnistui: ${r.stderr.trim()}`);
+  return r;
+}
+function validateCaptureMode({ sha, explicitSha, dist, skipBuild }) {
+  if (skipBuild) throw new Error("HOLD: --skip-build ei ole sallittu; uusi ajo vaatii uuden buildin");
+  if (dist && explicitSha) throw new Error("HOLD: --dist ei ole SHA-varmennettu build; älä yhdistä --sha-valintaan");
+  if (!dist && !/^[0-9a-f]{40}$/.test(sha)) throw new Error("HOLD: odotetaan täyttä commit-SHA:ta");
+}
+function checkoutCaptureRevision(repoDir, repoUrl, sha) {
+  validateCaptureMode({ sha });
+  const parent = realpathSync(path.dirname(repoDir));
+  assertOutsideGit(parent);
+  if (lstatSync(repoDir, { throwIfNoEntry: false })) throw new Error("HOLD: kloonin kohde on jo olemassa");
+  captureGit(["clone", "--filter=blob:none", "--no-checkout", "--", repoUrl, repoDir], parent);
+  const root = realpathSync(repoDir);
+  if (realpathSync(captureGit(["rev-parse", "--show-toplevel"], root).stdout.trim()) !== root ||
+      captureGit(["remote", "get-url", "origin"], root).stdout.trim() !== repoUrl) {
+    throw new Error("HOLD: kloonin Git-juuri tai origin ei täsmää");
+  }
+  if (captureGit(["cat-file", "-e", `${sha}^{commit}`], root, true).status !== 0) {
+    captureGit(["fetch", "--no-tags", "origin", sha], root);
+  }
+  captureGit(["checkout", "--detach", sha], root);
+  const actual = captureGit(["rev-parse", "--verify", "HEAD"], root).stdout.trim();
+  if (actual !== sha || captureGit(["status", "--porcelain"], root).stdout.trim()) {
+    throw new Error("HOLD: checkoutin SHA tai työpuun tila ei täsmää");
+  }
+  return actual;
+}
+function selfTestWorkspace() {
+  const fixture = createCaptureWorkspace();
+  const first = createCaptureWorkspace(undefined, fixture);
+  const second = createCaptureWorkspace(undefined, fixture);
+  assert.notEqual(first, second);
+  const source = createCaptureWorkspace(path.join(fixture, "source"));
+  captureGit(["init", "-q"], source);
+  const marker = path.join(source, "fixture.txt");
+  writeFileSync(marker, "committed\n");
+  captureGit(["add", "fixture.txt"], source);
+  captureGit(["-c", "user.name=Capture fixture", "-c", "user.email=fixture@example.invalid", "-c", "commit.gpgsign=false", "commit", "-qm", "fixture"], source);
+  const sha = captureGit(["rev-parse", "HEAD"], source).stdout.trim();
+  writeFileSync(marker, "uncommitted\n");
+  assert.throws(() => createCaptureWorkspace(source), /EEXIST/);
+  assert.throws(() => createCaptureWorkspace(path.join(source, "new-run")), /Git-työpuussa/);
+  assert.throws(() => checkoutCaptureRevision(source, source, sha), /jo olemassa/);
+  assert.equal(readFileSync(marker, "utf8"), "uncommitted\n");
+  const clone = path.join(first, "Reseptit");
+  assert.equal(checkoutCaptureRevision(clone, source, sha), sha);
+  assert.equal(readFileSync(path.join(clone, "fixture.txt"), "utf8"), "committed\n");
+  assert.equal(readFileSync(marker, "utf8"), "uncommitted\n");
+  assert.throws(() => checkoutCaptureRevision(path.join(second, "Reseptit"), source, "main"), /commit-SHA/);
+  assert.throws(() => validateCaptureMode({ sha, skipBuild: true }), /skip-build/);
+  assert.throws(() => validateCaptureMode({ sha, explicitSha: true, dist: "old-dist" }), /SHA-varmennettu/);
+  validateCaptureMode({ sha, dist: "old-dist" });
+  console.log("PASS: workspace isolation, existing/dirty repo protection, pinned checkout and build provenance. Synthetic fixtures:", fixture);
+}
+
 // ---------------------------------------------------------------- argumentit
 const argv = process.argv.slice(2);
 const flag = name => argv.includes(name);
-const opt = name => { const i = argv.indexOf(name); return i >= 0 ? argv[i + 1] : undefined; };
-const workdir = path.resolve(opt("--workdir") ?? path.join(os.tmpdir(), "recipavo-beacon-capture"));
-const sha = opt("--sha") ?? DEFAULT_SHA;
+const opt = name => {
+  const i = argv.indexOf(name);
+  if (i < 0) return undefined;
+  const value = argv[i + 1];
+  if (!value || value.startsWith("--")) throw new Error(`HOLD: ${name} vaatii arvon`);
+  return value;
+};
+if (flag("--self-test-workspace")) { selfTestWorkspace(); process.exit(0); }
+const explicitSha = opt("--sha");
+const sha = explicitSha ?? DEFAULT_SHA;
+const distInput = opt("--dist");
+validateCaptureMode({ sha, explicitSha, dist: distInput, skipBuild: flag("--skip-build") });
+const workdir = createCaptureWorkspace(opt("--workdir"));
 const imageRoot = opt("--image-root");
 const stubBeacon = opt("--stub-beacon");
 const only = opt("--only")?.split(",").map(s => s.trim());
 const repoDir = path.join(workdir, "Reseptit");
 const siteDir = path.join(repoDir, "site");
-let distDir = opt("--dist") ? path.resolve(opt("--dist")) : path.join(siteDir, "dist");
+let distDir = distInput ? path.resolve(distInput) : path.join(siteDir, "dist");
 const reportPath = path.join(workdir, "report.md");
 const capturePath = path.join(workdir, "capture.json");
 
@@ -69,20 +163,13 @@ function run(cmd, args, { cwd, env, allowFail = false } = {}) {
 
 // ---------------------------------------------------------------- 1-2: klooni ja build
 function prepare() {
-  mkdirSync(workdir, { recursive: true });
-  if (opt("--dist")) { buildNotes.push(`Käytettiin valmista dist-hakemistoa: ${distDir}`); return; }
-  if (!existsSync(path.join(repoDir, ".git"))) {
-    run("git", ["clone", "--filter=blob:none", "--no-checkout", REPO_URL, repoDir]);
-  } else {
-    log("Käytetään työhakemiston aiempaa kloonia", repoDir);
-  }
-  run("git", ["fetch", "origin", "+refs/pull/1170/head:refs/remotes/origin/pr-1170", sha], { cwd: repoDir, allowFail: true });
-  run("git", ["checkout", "--force", "--detach", sha], { cwd: repoDir });
-  buildNotes.push(`Commit: ${sha}`);
-  if (flag("--skip-build") && existsSync(path.join(distDir, "index.html"))) {
-    buildNotes.push("Build ohitettiin (--skip-build), käytettiin aiempaa dist-hakemistoa.");
+  log("Uusi eristetty työhakemisto:", workdir);
+  if (distInput) {
+    buildNotes.push(`DIAGNOSTIC ONLY — build revision NOT VERIFIED: ${distDir}`);
     return;
   }
+  const actual = checkoutCaptureRevision(repoDir, REPO_URL, sha);
+  buildNotes.push(`Commit: ${actual}`);
   if (!existsSync(path.join(siteDir, "node_modules"))) run("npm", ["ci", "--no-audit", "--no-fund"], { cwd: siteDir });
   const env = { ...process.env, RECIPAVO_BUILD_TARGET: "production", VITE_RECIPAVO_CF_BEACON_TOKEN: FAKE_TOKEN };
   for (const k of ["CI", "GITHUB_ACTIONS", "RECIPAVO_PREVIEW_ORIGIN", "IMAGE_CI_ACCESS_KEY_ID", "IMAGE_CI_SECRET_ACCESS_KEY", "IMAGE_CI_SESSION_TOKEN"]) delete env[k];
@@ -93,7 +180,7 @@ function prepare() {
   const plain = run("npm", ["run", "build"], { cwd: siteDir, env, allowFail: true });
   if (plain !== 0) throw new Error(`Build epäonnistui (build:production ${prod}, build ${plain}). Katso virhe yltä. ` +
     "Jos virhe koskee kuvia, aja uudelleen valinnalla --image-root <olemassa olevan kloonin kuvat-kansio>.");
-  buildNotes.push("npm run build: OK");
+  buildNotes.push("npm run build: OK (DIAGNOSTIC ONLY — production build NOT VERIFIED)");
 }
 
 // ---------------------------------------------------------------- dist-palvelin
@@ -591,7 +678,6 @@ try {
   log("Valmis. Raportti:", reportPath);
   log("Raakadata:", capturePath);
 } catch (e) {
-  mkdirSync(workdir, { recursive: true });
   writeFileSync(reportPath, `# Beacon-sieppaus keskeytyi\n\n## Build\n\n${buildNotes.map(n => `- ${n}`).join("\n")}\n\n## Virhe\n\n\`\`\`\n${e && e.stack || e}\n\`\`\`\n`);
   console.error("[beacon-capture] VIRHE:", e && e.message || e);
   console.error("[beacon-capture] Virhe kirjattu:", reportPath);
