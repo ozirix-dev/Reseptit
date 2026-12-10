@@ -8,6 +8,7 @@ import { localeIndexes } from "../src/content/route-data";
 import { resolveSiteTarget } from "../src/content/site-target";
 import { recipeLibraryPagePath, recipeLibraryPageSize } from "../src/features/recipes/recipe-pagination";
 import { activeScripts, blockedByRobots, inspectNotFound, tags } from "./seo-audit";
+import publicSecurityHeaders from "../../scripts/recipavo-public-security-headers.json" with { type: "json" };
 
 const revisionHeader = "x-recipavo-commit";
 const commitSha = /^[a-f0-9]{40}$/;
@@ -111,7 +112,12 @@ export async function verifyProductionRelease(
     assert.equal(response.status, status, route);
     assert.equal(response.headers.get(revisionHeader), expectedSha, route + " revision");
     assert.match(response.headers.get("content-type") ?? "", /text\/html/i, route);
-    if (status === 200) assert.ok(!noIndex(response.headers.get("x-robots-tag") ?? ""), route + " header indexing policy");
+    if (status === 200) {
+      assert.ok(!noIndex(response.headers.get("x-robots-tag") ?? ""), route + " header indexing policy");
+      for (const [name, expected] of Object.entries(publicSecurityHeaders)) {
+        assert.equal(response.headers.get(name), expected, `${route} ${name}`);
+      }
+    }
     summaries.push({ route, revision: expectedSha });
     return response.text();
   };

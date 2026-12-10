@@ -4,6 +4,7 @@ import os from "node:os";
 import path from "node:path";
 import test from "node:test";
 import { verifyProductionRelease } from "../scripts/verify-production-release";
+import publicSecurityHeaders from "../../scripts/recipavo-public-security-headers.json" with { type: "json" };
 
 test("production verification distinguishes stale headers from wrong bytes or pages", async t => {
   const dir = await mkdtemp(path.join(os.tmpdir(), "recipavo-release-test-"));
@@ -64,7 +65,8 @@ test("production verification distinguishes stale headers from wrong bytes or pa
   type Fault = "entry-mismatch" | "entry-missing" | "bootstrap-mismatch" | "bootstrap-hidden" |
     "js-mime" | "cached-js-mime" |
     "robots-bytes" | "robots-revision" | "html-revision" |
-    "recipe-ingredients" | "recipe-instructions" | "recipe-revision" | "recipe-http";
+    "recipe-ingredients" | "recipe-instructions" | "recipe-revision" | "recipe-http" |
+    "missing-report-only-csp" | "weakened-frame-policy" | "duplicated-hsts";
   const requestWithFault = (fault?: Fault): typeof fetch => async input => {
     const { pathname, search } = new URL(String(input));
     const staleRevision = (pathname === "/robots.txt" && (!search || fault === "robots-revision")) ||
@@ -75,6 +77,14 @@ test("production verification distinguishes stale headers from wrong bytes or pa
       "content-type": pathname.endsWith("/") ? "text/html" : "text/plain",
       "X-Recipavo-Commit": staleRevision ? old : sha,
     });
+    if (pathname.endsWith("/") && pathname !== missing) {
+      for (const [name, value] of Object.entries(publicSecurityHeaders)) headers.set(name, value);
+    }
+    if (pathname === "/" && fault === "missing-report-only-csp") headers.delete("Content-Security-Policy-Report-Only");
+    if (pathname === english && fault === "weakened-frame-policy") headers.set("X-Frame-Options", "SAMEORIGIN");
+    if (pathname === changedRecipeRoute && fault === "duplicated-hsts") {
+      headers.append("Strict-Transport-Security", "max-age=0");
+    }
     if (pathname === asset && fault !== "js-mime" && (search || fault !== "cached-js-mime")) {
       headers.set("content-type", "Text/JavaScript; charset=UTF-8");
     }
@@ -124,6 +134,12 @@ test("production verification distinguishes stale headers from wrong bytes or pa
     assert.deepEqual(result.summaries.filter(entry => entry.route === asset), [{ route: asset, revision: sha }]);
     assert.equal(result.summaries.filter(entry => recipeRoutes.some(([, route]) => route === entry.route)).length, 8,
       "Two approved-source recipe identities must have all four language routes checked");
+  });
+
+  await t.test("rejects missing, weakened or duplicated security headers on the correct revision", async () => {
+    await assert.rejects(verify("missing-report-only-csp"), /Content-Security-Policy-Report-Only/);
+    await assert.rejects(verify("weakened-frame-policy"), /\/en\/recipes\/ X-Frame-Options/);
+    await assert.rejects(verify("duplicated-hsts"), /pinaatti-fetashakshuka.*Strict-Transport-Security/);
   });
 
   await t.test("rejects a modified or inactive inline home bootstrap", async () => {

@@ -10,6 +10,8 @@ import {REPOSITORY,ENVIRONMENT,PROJECT,CONFIRMATION,assertDispatch,assertEnviron
   assertCiRuns,assertCloudflareProject,githubPreflight,cloudflarePreflight,
   FEEDBACK_PREVIEW_PROJECT,assertFeedbackPreviewProject,feedbackReleaseConfig,readLiveRevision,verifyArtifact,verifyPagesFunctions,bookReleaseConfig,assertBookRuntime,verifyBookLive} from './recipavo-actions-release-gate.mjs';
 
+import publicSecurityHeaders from './recipavo-public-security-headers.json' with { type: 'json' };
+
 const sha='a'.repeat(40);
 const dispatch={repository:REPOSITORY,ref:'refs/heads/main',workflowSha:sha,inputSha:sha,confirmation:CONFIRMATION};
 const environment={name:ENVIRONMENT,can_admins_bypass:false,
@@ -224,6 +226,38 @@ test('production artifact stamp is idempotent; wrong, duplicate, preview stamps 
     await assert.rejects(()=>verifyArtifact(folder,sha),/noindex/);
   }finally{await rm(folder,{recursive:true,force:true});}
 });
+test('production stamping installs public security headers in the global static rule', async t => {
+  const dist = await mkdtemp(join(tmpdir(), 'recipavo-security-headers-'));
+  t.after(() => rm(dist, { recursive: true, force: true }));
+  await writeFile(join(dist, 'index.html'), '<link rel="canonical" href="https://www.recipavo.com/">');
+  await writeFile(join(dist, 'robots.txt'), 'Sitemap: https://www.recipavo.com/sitemap.xml\n');
+  await writeFile(join(dist, 'sitemap.xml'), '<url><loc>https://www.recipavo.com/</loc></url>');
+  const headerFile = join(dist, '_headers');
+  const revision = `/*\n  X-Recipavo-Commit: ${sha}\n`;
+  const assets = '/assets/*\n  Cache-Control: public, max-age=3600\n';
+  await writeFile(headerFile, revision + assets);
+
+  await assert.rejects(verifyArtifact(dist, sha), /Missing public security headers/);
+  await verifyArtifact(dist, sha, { stamp: true });
+  const emitted = await readFile(headerFile, 'utf8');
+  const global = Object.entries(publicSecurityHeaders).map(([name, value]) => `  ${name}: ${value}\n`).join('');
+  assert.equal(emitted, '/*\n' + global + revision.slice(3) + assets);
+  await verifyArtifact(dist, sha, { stamp: true });
+  await verifyArtifact(dist, sha);
+  assert.equal(await readFile(headerFile, 'utf8'), emitted);
+
+  for (const invalid of [
+    emitted + 'x-frame-options: DENY\n',
+    emitted + '  ! Content-Security-Policy\n',
+    emitted.replace('Strict-Transport-Security: max-age=86400', 'Strict-Transport-Security: max-age=0'),
+    revision + assets + global,
+  ]) {
+    await writeFile(headerFile, invalid);
+    await assert.rejects(verifyArtifact(dist, sha, { stamp: true }), /Invalid or duplicated public security header/);
+    assert.equal(await readFile(headerFile, 'utf8'), invalid);
+  }
+});
+
 test('robots release verification rejects a directory before stamping headers', async t => {
   const folder = await fixture();
   t.after(() => rm(folder, {recursive: true, force: true}));
