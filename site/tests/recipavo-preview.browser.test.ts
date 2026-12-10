@@ -11,6 +11,10 @@ import { recipeLibraryPagePath, recipeLibraryPageSize } from "../src/features/re
 const production = process.env.RECIPAVO_BUILD_TARGET === "production";
 const base = "http://127.0.0.1:4181";
 const indexes = { fi: "/", en: "/en/recipes/", sv: "/sv/recept/", th: "/th/recipes/" } as const;
+const expectedHomePickRoutes: Partial<Record<keyof typeof indexes, readonly string[]>> = {
+  fi: ["/linssimakaronilaatikko/", "/pohjoisafrikkalainen-maakouda/", "/meheva-suklaakakku/"],
+  sv: ["/sv/recept/nasi-lemak/", "/sv/recept/pohjoisafrikkalainen-maakouda/", "/sv/recept/meheva-suklaakakku/"],
+};
 
 test("branded HTML keeps the target indexing policy, search and library working in every locale", async () => {
   assert.ok(production || process.env.VITE_RECIPAVO_HERO_PREVIEW === "true", "Build and test must use the same branded target");
@@ -47,6 +51,10 @@ test("branded HTML keeps the target indexing policy, search and library working 
       }
       if (homePicksExpected) {
         assert.equal(await noJs.locator(".home-preview__picks > .recipe-card-grid .recipe-card").count(), 9, locale);
+        for (const href of expectedHomePickRoutes[locale] ?? []) {
+          const link = noJs.locator(`.home-preview__picks .recipe-card__link[href="${href}"]`);
+          assert.equal(await link.count(), 1, `${locale}: expected homepage recipe ${href}`);
+        }
         await noJs.locator(".recipe-library-link a").click();
         assert.equal(new URL(noJs.url()).pathname, recipeLibraryPagePath(locale));
         assert.equal(await noJs.locator(".recipe-card").count(), recipeLibraryPageSize);
