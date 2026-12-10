@@ -100,6 +100,8 @@ Need ($artifactSha -eq $ExpectedSha) 'Build artifact SHA differs from approved m
 # Production must be built with RECIPAVO_BUILD_TARGET=production.
 # A preview dist is noindex and must NEVER be repurposed for production.
 Need (-not ($headers -match '(?im)^\s*X-Robots-Tag:\s*noindex\b')) 'Preview noindex header is present; build production target from scratch'
+& node (Join-Path $resolvedRepo 'scripts/recipavo-actions-release-gate.mjs') artifact $ExpectedSha $dist
+Need ($LASTEXITCODE -eq 0) 'Production artifact verification failed before Wrangler.'
 $homeHtml=Get-Content -LiteralPath (Join-Path $dist 'index.html') -Raw
 Need ($homeHtml -notmatch '(?i)<meta[^>]+(?:name=["'']robots["''][^>]+content=["'']noindex|content=["'']noindex[^>]+name=["'']robots)') 'Preview noindex meta tag present in homepage'
 Need ($homeHtml -match 'https://www\.recipavo\.com/') 'Homepage does not identify the production canonical origin'

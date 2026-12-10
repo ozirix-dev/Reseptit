@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {mkdtemp,mkdir,writeFile,readFile,rename,symlink,rm} from 'node:fs/promises';
+import {mkdtemp,mkdir,writeFile,readFile,rename,symlink,rm,copyFile} from 'node:fs/promises';
+import {spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {createServer} from 'node:http';
 import {join} from 'node:path';
@@ -256,6 +257,55 @@ test('production stamping installs public security headers in the global static 
     await assert.rejects(verifyArtifact(dist, sha, { stamp: true }), /Invalid or duplicated public security header/);
     assert.equal(await readFile(headerFile, 'utf8'), invalid);
   }
+});
+
+test('Windows release preflight rejects an unstamped security policy before calling Wrangler', async t => {
+  const repository = await mkdtemp(join(tmpdir(), 'recipavo-windows-release-'));
+  t.after(() => rm(repository, { recursive: true, force: true }));
+  const dist = join(repository, 'site', 'dist');
+  await Promise.all(['.git', 'scripts', 'site/dist', 'site/functions/api']
+    .map(directory => mkdir(join(repository, directory), { recursive: true })));
+  await writeFile(join(repository, 'site', 'functions', 'api', 'feedback.ts'), '// Fixture');
+  await writeFile(join(dist, 'index.html'), '<link rel="canonical" href="https://www.recipavo.com/">');
+  await writeFile(join(dist, 'robots.txt'), 'Sitemap: https://www.recipavo.com/sitemap.xml\n');
+  await writeFile(join(dist, 'sitemap.xml'), '<url><loc>https://www.recipavo.com/</loc></url>');
+  for (const file of ['recipavo-actions-release-gate.mjs', 'recipavo-public-security-headers.json']) {
+    await copyFile(new URL('./' + file, import.meta.url), join(repository, 'scripts', file));
+  }
+  const headerFile = join(dist, '_headers');
+  await writeFile(headerFile, `/*\n  X-Recipavo-Commit: ${sha}\n`);
+
+  const wrapper = join(repository, 'check-release.ps1');
+  await writeFile(wrapper, [
+    'param([string]$Launcher,[string]$Repo,[string]$Sha)',
+    'function git {',
+    '  $global:LASTEXITCODE=0',
+    '  switch ($args[2]) {',
+    '    remote { "https://github.com/ozirix-dev/Reseptit.git" }',
+    '    rev-parse { $Sha }',
+    '    ls-remote { "$Sha refs/heads/main" }',
+    '    status {}',
+    '    default { throw "Unexpected git call" }',
+    '  }',
+    '}',
+    'function npx.cmd { throw "WRANGLER_REACHED_WITHOUT_NETWORK" }',
+    'Remove-Item Env:RELEASE_FEEDBACK_MODE,Env:RELEASE_BOOK_MODE -ErrorAction SilentlyContinue',
+    '& $Launcher -ExpectedSha $Sha -Repo $Repo',
+  ].join('\n'));
+  const check = () => spawnSync('pwsh', ['-NoProfile', '-NonInteractive', '-File', wrapper,
+    fileURLToPath(new URL('./recipavo-pages-production.ps1', import.meta.url)), repository, sha], { encoding: 'utf8' });
+  const invalid = check();
+  assert.ifError(invalid.error);
+  assert.notEqual(invalid.status, 0);
+  assert.match(invalid.stderr, /Missing public security headers/);
+  assert.doesNotMatch(invalid.stderr, /WRANGLER_REACHED_WITHOUT_NETWORK/);
+
+  await verifyArtifact(dist, sha, { stamp: true });
+  const valid = check();
+  assert.ifError(valid.error);
+  assert.notEqual(valid.status, 0);
+  assert.match(valid.stdout, /PASS:/);
+  assert.match(valid.stderr, /WRANGLER_REACHED_WITHOUT_NETWORK/);
 });
 
 test('robots release verification rejects a directory before stamping headers', async t => {
