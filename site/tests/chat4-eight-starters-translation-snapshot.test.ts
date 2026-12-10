@@ -37,6 +37,12 @@ const pinnedDraftGroups: Readonly<Record<string, readonly string[] | undefined>>
     "f29e6edffe3361f9ffec05c46b31412f7cb185b7",
     "51a4c3c2afe0b828ea009b22742f9c0995f07113",
   ],
+  "uunissa-paistetut-silakkarullat": [
+    "19683cf7a1d29005a7879ac3634466f5f6c462a3",
+    "19a2b58cbe75827bf3f35fb744f3574f582f0c66",
+    "ef9474e8f6d0f4012f9d1900eb900db31b6f0038",
+    "909caa14c825c4cf1bc7bcb9fa39d9a931ea8d26",
+  ],
 };
 
 function gitBlobSha(bytes: Buffer): string {

@@ -52,11 +52,13 @@ Draft English adaptation for editorial review, not a tested Recipavo recipe.
 1. Preheat the oven to 200 °C. Check the Baltic herring fillets for any remaining bones and pat dry.
 2. Finely chop the onion and dill and combine with mustard. Spread a little onto the inner side of each fillet.
 3. Roll the fillets up and arrange tightly in a small buttered baking dish. Season and pour the cream around them.
-4. Bake for about 35–40 minutes depending on thickness, until the fish is fully cooked. Serve warm as a small starter.
+4. Bake for about 35–40 minutes depending on the size of the fillets, until the fish is fully cooked. Serve warm as a small starter.
 
 ## Safety notes
 
-Keep raw fish chilled and cook thoroughly. Check current origin-specific advice on Baltic herring consumption.
+Keep raw fish chilled and cook it thoroughly. Check the origin and size category of the Baltic herring on the packaging or with the seller. Follow the [Finnish Food Authority’s fish consumption advice](https://www.ruokavirasto.fi/kalansyontisuositus) for the origin, size category and group you belong to. If the origin or the size category of the whole fish is unknown, do not assume the herring falls into the smaller category. If needed, choose a product whose suitability for your group can be confirmed. Fillet length does not establish the size category of the original ungutted fish.
+
+**Allergens:** Contains fish (Baltic herring), mustard and milk (butter and cream). Check the labels of the mustard and other packaged ingredients for any other allergens.
 
 ## Editorial notes
 

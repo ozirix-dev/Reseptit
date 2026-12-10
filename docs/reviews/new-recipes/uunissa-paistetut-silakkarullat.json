@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "uunissa-paistetut-silakkarullat",
   "source_path": "reseptit/alkuruoat/uunissa-paistetut-silakkarullat.md",
-  "source_sha256": "9fe95e410c8bb33ee27b992da95c80172ea36104a7a373e498965919fafca367",
+  "source_sha256": "6595d0847f7dd835b529992996bb55b0a439955c84d6e2b5082849a2a455e8b2",
   "decision": "approved",
   "reviewed_by": "ChatGPT Chat 4 – lähteistetty kirjallinen toimituksellinen katselmointi",
   "reviewed_at": "2026-11-21",
@@ -51,5 +51,14 @@
     "image_review": "SHA-256-varmennettu 720 × 720 tekoälyhavainnekuva; ei valmistetun annoksen valokuva.",
     "physical_cook_test": false,
     "translation_status": "EN/SV/TH remain draft; no publication claim for those languages."
+  },
+  "source_revision_reconciliation": {
+    "previous_reviewed_source_sha256": "9fe95e410c8bb33ee27b992da95c80172ea36104a7a373e498965919fafca367",
+    "current_reviewed_source_sha256": "6595d0847f7dd835b529992996bb55b0a439955c84d6e2b5082849a2a455e8b2",
+    "delta": "Näkyvä kala-, sinappi- ja maitoallergeenimerkintä sekä pakkaustarkistus. Silakan alkuperä ja kokoluokka varmistetaan pakkauksesta tai myyjältä. Kylmäketju ja läpikypsyys säilyvät. FI pysyy julkaistuna ja EN, SV ja TH luonnoksina. Tuotekohtainen näyttö, ravinto/GK ja kielijulkaisu jäävät HOLDiin.",
+    "independent_delta_review": "Kokki-Codex 1, FI/EN/SV/TH rajattu allergeeni- ja turvallisuusdelta PASS 4/4",
+    "reference": "https://github.com/ozirix-dev/ReportHub/blob/75afc37e813b567d5a7e368c6c58835a17e4e7f7/reports/active/2026-11-29-recipavo-tuotannon-reseptimaara.md#L507",
+    "owner_decision_reference": "https://chatgpt.com/g/g-p-6ad73c78d0248191b460c5be315478a6-reseptit/c/6b0c2ff9-0bbc-83ed-83b0-ed183ac256c3",
+    "owner_decision_dispatch": "RH261-C3-SILAKKARULLAT-OWNER-957D9252"
   }
 }
