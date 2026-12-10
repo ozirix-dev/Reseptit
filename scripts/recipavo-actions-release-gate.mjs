@@ -2,6 +2,7 @@
 import { readFile, writeFile, readdir, lstat } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import publicSecurityHeaders from './recipavo-public-security-headers.json' with { type: 'json' };
 
 export const REPOSITORY = 'ozirix-dev/Reseptit';
 export const ENVIRONMENT = 'recipavo-production';
@@ -301,6 +302,35 @@ function verifyBookCorpus(contents,sha) {
     corpus.recipes.length>0, 'Recipe book corpus must match the release SHA and contain public recipes');
 }
 
+function preparePublicSecurityHeaders(headers, stamp) {
+  const expected = new Map(Object.entries(publicSecurityHeaders).map(([name, value]) => [name.toLowerCase(), value]));
+  const found = new Set();
+  let rule;
+  for (const line of headers.split(/\r?\n/)) {
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.startsWith('#')) continue;
+    if (/^(?:\/|[^\s]+:\/\/)/.test(trimmed)) {
+      rule = trimmed;
+      continue;
+    }
+    const header = /^(?<detach>!\s+)?(?<name>[\w-]+)(?::(?<value>.*))?$/.exec(trimmed)?.groups;
+    const name = header?.name.toLowerCase();
+    if (!expected.has(name)) continue;
+    must(!header.detach && !found.has(name) && rule === '/*' &&
+      header.value?.trim() === expected.get(name),
+    `Invalid or duplicated public security header: ${header.name}`);
+    found.add(name);
+  }
+  const missing = Object.entries(publicSecurityHeaders).filter(([name]) => !found.has(name.toLowerCase()));
+  if (missing.length === 0) return headers;
+  must(stamp, `Missing public security headers: ${missing.map(([name]) => name).join(', ')}`);
+  must(headers.split(/\r?\n/).filter(line => /^\/\*[ \t]*$/.test(line)).length === 1,
+    'Expected one global /* headers section for public security headers');
+  const newline = headers.includes('\r\n') ? '\r\n' : '\n';
+  return headers.replace(/^\/\*[ \t]*(?=\r?$)/m, ruleLine =>
+    [ruleLine, ...missing.map(([name, value]) => `  ${name}: ${value}`)].join(newline));
+}
+
 export async function verifyArtifact(dist,sha,{stamp=false,feedbackMode,bookMode}={}) {
   assertSha(sha);
   const robotsFile = path.join(dist, 'robots.txt');
@@ -314,13 +344,18 @@ export async function verifyArtifact(dist,sha,{stamp=false,feedbackMode,bookMode
   }
   must(!/^\s*X-Robots-Tag:\s*noindex\b/im.test(headers),
     'Preview noindex HTTP header in production artifact');
-  const matches=[...headers.matchAll(shaHeader)].map(m=>m[1]);
+  const securedHeaders = preparePublicSecurityHeaders(headers, stamp);
+  const matches=[...securedHeaders.matchAll(shaHeader)].map(m=>m[1]);
   if(stamp && matches.length===0) {
-    must(!/X-Recipavo-Commit\s*:/i.test(headers),'Malformed existing release SHA header');
-    must(/^\/\*\s*$/m.test(headers),'Expected global /* headers section');
-    headers=headers.replace(/^\/\*\s*$/m,`/*\n  X-Recipavo-Commit: ${sha}`);
+    must(!/X-Recipavo-Commit\s*:/i.test(securedHeaders),'Malformed existing release SHA header');
+    must(/^\/\*[ \t]*$/m.test(securedHeaders),'Expected global /* headers section');
+    headers=securedHeaders.replace(/^\/\*[ \t]*$/m,`/*\n  X-Recipavo-Commit: ${sha}`);
     await writeFile(headersFile,headers,'utf8');
-  } else must(matches.length===1 && matches[0]===sha,'Release SHA header missing, duplicated or wrong');
+  } else {
+    must(matches.length===1 && matches[0]===sha,'Release SHA header missing, duplicated or wrong');
+    if (securedHeaders !== headers) await writeFile(headersFile, securedHeaders, 'utf8');
+    headers = securedHeaders;
+  }
   if (feedbackMode!==undefined) {
     must(feedbackMode==='off'||feedbackMode==='on','Invalid artifact feedback mode');
     const feedbackHeaders=[...headers.matchAll(/^\s*X-Recipavo-Feedback-Mode:[ \t]*([^\r\n]*)$/gim)];
