@@ -42,15 +42,17 @@ Lyhenteet: **Rav** = neljä makrokenttää ja GK, **Käänn** = EN/SV/TH,
 | `graavisiika-tillilla` | draft | kentät puuttuvat frontmatterista | luonnokset EN/SV/TH, ei katselmointinäyttöä | AI-havainnekuva, WebP versioitu | Raaka kala: siian loisriskikäsittely; semanttinen duplikaattitarkistus kesken; natrium vain syödystä suolasta |
 | `ohut-raejuustoleipa` | draft | null | ei tiedostoja | ei | **Ainoa lähde Facebook-julkaisu ja kuvakaappaus**, pysyvä URL puuttuu |
 | `lohi-katkaraputaytteiset-paprikat` | draft | null | ei tiedostoja | ei | Facebook-reel on merkitty AI-sisällöksi; täyte vertailuohjeesta; määräsuhteiden toistettavuus HOLD |
-| `karjalanpiirakat-riisipuurolla` (raakileet) | draft | null | draft-merkintä | sama `src` kuin julkaistulla versiolla; WebP ei ole Git-puussa (ulkoinen kuvajuuri, ks. README) | **Sama recipe_id on jo julkaistu** tiedostossa `reseptit/leivonnaiset/` (ks. 2.2) |
+| `karjalanpiirakat-riisipuurolla` (raakileet) | draft | null | raakileen frontmatterissa `draft`; kielitiedostot ovat julkaistun version (`published`) eivätkä koske raakiletta | sama `src` kuin julkaistulla versiolla; WebP ei ole Git-puussa (ulkoinen kuvajuuri, ks. README) | **Sama recipe_id on jo julkaistu** tiedostossa `reseptit/leivonnaiset/` (ks. 2.2) |
 | `cantuccini-mantelikorput` | draft | null | ei tiedostoja | ei | Saanto (30 kpl toimituksellinen); Marsalan alkoholijäännös |
 | `gougeres-juustotuulihatut` | draft | null | ei tiedostoja | ei | Saanto (24 kpl toimituksellinen); Gruyère-tuote |
 | `uuniturska-pinaatti-juustokastikkeessa` | draft | null | ei tiedostoja | ei | Kaurasekoite 4 dl ilman massanäyttöä; sulatejuuston tuote; `servings: 5` toimituksellinen |
 | `sardiinileipa` | draft | null | ei tiedostoja | ei | Leivän paino ja sardiinien valutettu massa puuttuvat lähteestä; neljä ripausmäärää |
 
-`meta/kaannokset/codex-review-evidence.json` ei sisällä yhtään näistä
-recipe_id:istä, joten yhdelläkään erän käännöksellä ei ole kirjattua
-riippumatonta katselmointia.
+`meta/kaannokset/codex-review-evidence.json` ei sisällä tietueita yhdellekään
+erän 11 avoimesta luonnoksesta, joten niiden käännöksillä ei ole kirjattua
+riippumatonta katselmointia. Rekisterissä on kolme kielikohtaista tietuetta
+tunnisteelle `karjalanpiirakat-riisipuurolla`, mutta ne koskevat julkaistua
+versiota (`reseptit/leivonnaiset/`). Niitä ei sovelleta FI-raakileeseen.
 
 ### 2.1 Johtopäätös: mikään erän resepti ei ole julkaisuvalmis
 
