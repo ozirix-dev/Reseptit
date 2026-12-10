@@ -2,16 +2,16 @@
 // Recipavo #1108 / PR #1170: Cloudflare Web Analytics -beaconin sieppaustesti.
 //
 // Ajo (PowerShell tai cmd, ei vaadi admin-oikeuksia):
-//   node beacon-capture.mjs
+//   node beacon-capture.mjs --sha <full-commit-sha>
 // Valinnat:
 //   --workdir <polku>     Uusi, olematon työhakemisto olemassa olevan Git-työpuun ulkopuolella
 //                         (oletus: uusi yksilöllinen hakemisto järjestelmän tempissä)
-//   --sha <commit>        Testattava commit (oletus PR #1170:n HEAD alla)
+//   --sha <commit>        Testattava täysi Git-SHA (pakollinen ilman --dist-valintaa)
 //   --image-root <polku>  Valmis kuvat-kansio, jos build ei saa kuvia muualta (vain luku)
 //   --self-test-workspace Testaa eristys ja SHA-pinnit synteettisellä paikallisella Git-fixturella
 //   --dist <polku>        Vain diagnostiikka: valmiin distin alkuperä NOT VERIFIED; ei --sha-valintaa
 //   --headed              Näytä selainikkuna
-//   --chrome              Käytä koneen Google Chromea Playwrightin Chromiumin sijaan
+//   --brave <polku>       Braven suoritustiedosto, jos se ei ole Windowsin vakiopolussa
 //   --only a,b,...        Aja vain nämä skenaariot
 //   --stub-beacon <tied>  Vain skriptin omaan testaukseen: korvaa oikea beacon.min.js
 //
@@ -31,7 +31,6 @@ import { createRequire } from "node:module";
 import os from "node:os";
 import path from "node:path";
 
-const DEFAULT_SHA = "6a4b391e53770f987b9f387e7396fce4ac440bac";
 const REPO_URL = "https://github.com/ozirix-dev/Reseptit.git";
 const FAKE_TOKEN = "0123456789abcdef0123456789abcdef";
 const ORIGIN = "https://www.recipavo.com";
@@ -95,7 +94,7 @@ function checkoutCaptureRevision(repoDir, repoUrl, sha) {
   }
   return actual;
 }
-function selfTestWorkspace() {
+function selfTestWorkspace(eol) {
   const fixture = createCaptureWorkspace();
   const first = createCaptureWorkspace(undefined, fixture);
   const second = createCaptureWorkspace(undefined, fixture);
@@ -104,7 +103,8 @@ function selfTestWorkspace() {
   captureGit(["init", "-q"], source);
   const marker = path.join(source, "fixture.txt");
   writeFileSync(marker, "committed\n");
-  captureGit(["add", "fixture.txt"], source);
+  writeFileSync(path.join(source, ".gitattributes"), "fixture.txt text eol=" + eol + "\n");
+  captureGit(["add", ".gitattributes", "fixture.txt"], source);
   captureGit(["-c", "user.name=Capture fixture", "-c", "user.email=fixture@example.invalid", "-c", "commit.gpgsign=false", "commit", "-qm", "fixture"], source);
   const sha = captureGit(["rev-parse", "HEAD"], source).stdout.trim();
   writeFileSync(marker, "uncommitted\n");
@@ -114,13 +114,17 @@ function selfTestWorkspace() {
   assert.equal(readFileSync(marker, "utf8"), "uncommitted\n");
   const clone = path.join(first, "Reseptit");
   assert.equal(checkoutCaptureRevision(clone, source, sha), sha);
-  assert.equal(readFileSync(path.join(clone, "fixture.txt"), "utf8"), "committed\n");
+  const [, worktreeEol] = captureGit(["ls-files", "--eol", "fixture.txt"], clone).stdout.trim().split(/\s+/);
+  assert.equal(worktreeEol, "w/" + eol);
+  // Git for Windows can convert the checkout to CRLF. Check the content without
+  // weakening the byte-exact assertions on the source's uncommitted changes.
+  assert.equal(readFileSync(path.join(clone, "fixture.txt"), "utf8").replaceAll("\r\n", "\n"), "committed\n");
   assert.equal(readFileSync(marker, "utf8"), "uncommitted\n");
   assert.throws(() => checkoutCaptureRevision(path.join(second, "Reseptit"), source, "main"), /commit-SHA/);
   assert.throws(() => validateCaptureMode({ sha, skipBuild: true }), /skip-build/);
   assert.throws(() => validateCaptureMode({ sha, explicitSha: true, dist: "old-dist" }), /SHA-varmennettu/);
   validateCaptureMode({ sha, dist: "old-dist" });
-  console.log("PASS: workspace isolation, existing/dirty repo protection, pinned checkout and build provenance. Synthetic fixtures:", fixture);
+  console.log("PASS:", eol, "workspace isolation, existing/dirty repo protection, pinned checkout and build provenance. Synthetic fixtures:", fixture);
 }
 
 // ---------------------------------------------------------------- argumentit
@@ -133,11 +137,30 @@ const opt = name => {
   if (!value || value.startsWith("--")) throw new Error(`HOLD: ${name} vaatii arvon`);
   return value;
 };
-if (flag("--self-test-workspace")) { selfTestWorkspace(); process.exit(0); }
-const explicitSha = opt("--sha");
-const sha = explicitSha ?? DEFAULT_SHA;
+if (flag("--self-test-workspace")) {
+  for (const eol of ["lf", "crlf"]) selfTestWorkspace(eol);
+  process.exit(0);
+}
+function resolveBravePath(requested) {
+  const relativePath = ["BraveSoftware", "Brave-Browser", "Application", "brave.exe"];
+  const candidates = requested ? [requested] : isWin
+    ? [process.env.ProgramFiles, process.env["ProgramFiles(x86)"], process.env.LOCALAPPDATA]
+        .filter(Boolean).map(root => path.join(root, ...relativePath))
+    : [];
+  for (const candidate of candidates) {
+    if (!isFile(candidate)) continue;
+    const executable = realpathSync(candidate);
+    if (/^(?:brave(?:-browser)?(?:\.exe)?|Brave Browser)$/i.test(path.basename(executable))) return executable;
+  }
+  throw new Error("HOLD: anna asennetun Braven suoritustiedosto valinnalla --brave <polku>");
+}
+const sha = opt("--sha");
 const distInput = opt("--dist");
-validateCaptureMode({ sha, explicitSha, dist: distInput, skipBuild: flag("--skip-build") });
+validateCaptureMode({ sha, explicitSha: sha, dist: distInput, skipBuild: flag("--skip-build") });
+if (flag("--chrome") || process.env.BEACON_CAPTURE_CHROME) {
+  throw new Error("HOLD: Chrome-valinta ei ole käytössä. Käytä --brave <polku>.");
+}
+const bravePath = resolveBravePath(opt("--brave"));
 const workdir = createCaptureWorkspace(opt("--workdir"));
 const imageRoot = opt("--image-root");
 const stubBeacon = opt("--stub-beacon");
@@ -333,16 +356,8 @@ async function capture() {
   if (!/recipavo\.com/.test(distIndex)) buildNotes.push("Varoitus: dist/index.html ei mainitse recipavo.com-osoitetta; onko build tuotantokohteelle?");
 
   const launchArgs = ["--host-resolver-rules=MAP www.recipavo.com 127.0.0.1, MAP recipavo.com 127.0.0.1, MAP cloudflareinsights.com 127.0.0.1, MAP plausible.io 127.0.0.1"];
-  const launch = { headless: !flag("--headed"), args: launchArgs, ...(flag("--chrome") ? { channel: "chrome" } : {}) };
-  if (process.env.BEACON_CAPTURE_CHROME) Object.assign(launch, { executablePath: process.env.BEACON_CAPTURE_CHROME, channel: undefined });
-  let browser;
-  try { browser = await chromium.launch(launch); } catch (e) {
-    if (flag("--chrome")) throw e;
-    log("Chromium puuttuu, asennetaan: npx playwright install chromium");
-    run("npx", ["playwright", "install", "chromium"], { cwd: existsSync(siteDir) ? siteDir : undefined });
-    browser = await chromium.launch(launch);
-  }
-  buildNotes.push(`Selain: ${browser.version()} (${flag("--chrome") ? "Chrome" : "Playwright Chromium"})${stubBeacon ? " — HUOM: korvikebeacon (--stub-beacon), ei oikea Cloudflare-skripti" : ""}`);
+  const browser = await chromium.launch({ executablePath: bravePath, headless: !flag("--headed"), args: launchArgs });
+  buildNotes.push(`Selain: Brave (${browser.version()})${stubBeacon ? " — HUOM: korvikebeacon (--stub-beacon), ei oikea Cloudflare-skripti" : ""}`);
 
   const scenarios = [];
   const all = {
