@@ -184,6 +184,14 @@ export const moreBlogPosts: BlogPost[] = [
     ],
     "related": [
       {
+        "title": "Malesialainen nasi lemak",
+        "path": "/nasi-lemak/"
+      },
+      {
+        "title": "Kiinalainen congee-riisipuuro",
+        "path": "/congee-riisipuuro/"
+      },
+      {
         "title": "Karjalanpiirakat riisipuurolla",
         "path": "/karjalanpiirakat-riisipuurolla/"
       },
@@ -246,6 +254,10 @@ export const moreBlogPosts: BlogPost[] = [
       }
     ],
     "related": [
+      {
+        "title": "Linssimakaronilaatikko",
+        "path": "/linssimakaronilaatikko/"
+      },
       {
         "title": "Miksi eri ravintoarvolaskurit näyttävät eri tuloksia?",
         "path": "/ruokaopas/ravintoarvolaskurit-eri-tulokset/"
@@ -491,6 +503,10 @@ export const moreBlogPosts: BlogPost[] = [
     ],
     "related": [
       {
+        "title": "Pizza Pofiber-pohjalla",
+        "path": "/ketopizza-pofiber-pohjalla/"
+      },
+      {
         "title": "Pizza margherita hiivataikinasta",
         "path": "/pizza-margherita/"
       },
@@ -557,6 +573,14 @@ export const moreBlogPosts: BlogPost[] = [
       }
     ],
     "related": [
+      {
+        "title": "Som tam kurkusta",
+        "path": "/som-tam-vhh-kurkkuna/"
+      },
+      {
+        "title": "Kookosriisi mangolla ja seesamilla",
+        "path": "/thai-kookosriisi-mangolla/"
+      },
       {
         "title": "Panang-curry kanalla",
         "path": "/panang-curry-kanalla-vhh/"

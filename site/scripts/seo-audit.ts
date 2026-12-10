@@ -7,6 +7,7 @@ import { recipePageTitle, siteTitle, websiteJsonLd } from "../src/content/site-m
 import { paginateRecipeLibrary, parseRecipeLibraryPagePath } from "../src/features/recipes/recipe-pagination";
 import { libraryCopy, librarySeoDescription, libraryTitle } from "../src/features/recipes/home-preview";
 import { siteTarget } from "../src/content/site-target";
+import { withRelatedRecipes } from "../src/content/recipe-related-routes";
 import { recipavoHeroCopy, recipavoHomeTitle } from "../src/features/recipes/recipavo-hero";
 import { articles, articlePath, blogRoot, blogPosts, blogJsonLd } from "../src/features/blog/blog-data";
 import { glycemicLoadMeta, glycemicLoadPath, recipeUi } from "../src/features/recipes/recipe-i18n";
@@ -43,6 +44,7 @@ export function expectedPages(recipes: RecipeEntry[]): ExpectedPage[] {
     result["x-default"] = result.fi ?? result[entries[0].locale];
     return result;
   };
+  const recipesByPath = new Map(recipes.map(recipe => [recipe.routePath, recipe]));
   const indexes = locales.map((locale) => ({ locale, routePath: localeIndexes[locale] }));
   const glycemicPages = (Object.keys(glycemicLoadMeta) as RecipeLocale[]).map((locale) => ({ locale, routePath: glycemicLoadPath(locale) }));
   const privacyPages = (Object.keys(privacyPaths) as RecipeLocale[]).map(locale => ({ locale, routePath: privacyPaths[locale] }));
@@ -69,7 +71,7 @@ export function expectedPages(recipes: RecipeEntry[]): ExpectedPage[] {
     ...glycemicPages.map(({ locale, routePath }) => ({
       route: routePath, locale, ...glycemicLoadMeta[locale], alternates: alternateMap(glycemicPages),
     })),
-    ...recipes.map((recipe) => ({ route: recipe.routePath, locale: recipe.locale, h1: recipe.title, title: recipePageTitle(recipe), description: recipe.seoDescription || recipe.description || recipeUi[recipe.locale].intro, alternates: alternateMap(recipes.filter((r) => r.recipeId === recipe.recipeId)), recipe })),
+    ...recipes.map((recipe) => ({ route: recipe.routePath, locale: recipe.locale, h1: recipe.title, title: recipePageTitle(recipe), description: recipe.seoDescription || recipe.description || recipeUi[recipe.locale].intro, alternates: alternateMap(recipes.filter((r) => r.recipeId === recipe.recipeId)), recipe: withRelatedRecipes(recipe, recipesByPath) })),
   ];
 }
 

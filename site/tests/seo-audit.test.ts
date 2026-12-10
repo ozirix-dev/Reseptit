@@ -4,6 +4,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { auditSeo, expectedPages, inspectPage, inspectDiscovery, blockedByRobots, inspectNotFound, siteBase } from "../scripts/seo-audit";
 import { recipeSeoDescriptions } from "../scripts/recipe-seo-descriptions";
+import { relatedRecipeRoutes } from "../src/content/recipe-related-routes";
 import { siteTarget } from "../src/content/site-target";
 import { siteContent } from "../src/generated/content.generated";
 import { contentManifest } from "../src/generated/routes.generated";
@@ -35,6 +36,32 @@ test("all generated routes, images, sitemap and metadata match published source"
   assert.deepEqual(report.findings, []);
   assert.equal(report.routes, Object.keys(contentManifest).length);
 });
+test("contextual links point to published recipes in the same language", async () => {
+  const guideLinks = {
+    "/ruokaopas/riisin-keitto-eri-lajikkeet/": ["/nasi-lemak/", "/congee-riisipuuro/"],
+    "/ruokaopas/thaimaalaiset-raaka-aineet-suomessa/": ["/som-tam-vhh-kurkkuna/", "/thai-kookosriisi-mangolla/"],
+    "/ruokaopas/pizzapohjien-vertailu/": ["/ketopizza-pofiber-pohjalla/"],
+    "/ruokaopas/annoskoon-mittaaminen/": ["/linssimakaronilaatikko/"],
+  };
+  const published = new Map(siteContent.recipes.map(recipe => [recipe.routePath, recipe.locale]));
+  const cases = [
+    { routes: guideLinks, locale: "fi", section: /<aside class="blog-related"[^>]*>([\s\S]*?)<\/aside>/ },
+    { routes: relatedRecipeRoutes, locale: "sv", section: /<section[^>]*aria-labelledby="related-recipes-title"[^>]*>([\s\S]*?)<\/section>/ },
+  ];
+  for (const { routes, locale, section } of cases) {
+    for (const [source, targets] of Object.entries(routes)) {
+      assert.ok(targets?.length, source);
+      const html = await readFile(path.join(dist, source.slice(1), "index.html"), "utf8");
+      const links = html.match(section)?.[1];
+      assert.ok(links, source);
+      for (const target of targets) {
+        assert.equal(published.get(target), locale, source + " " + target);
+        assert.ok(links.includes('href="' + target + '"'), source + " " + target);
+      }
+    }
+  }
+});
+
 test("the Search Console examples have named steps with working canonical fragments", async () => {
   const pages = expectedPages(siteContent.recipes);
   for (const slug of ["avokado-banaanijaatelo", "bataattiletut"]) {

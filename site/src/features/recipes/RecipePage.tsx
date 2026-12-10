@@ -263,6 +263,13 @@ function RecipePageContent({ entry, visit }: { entry: string | null; visit: stri
         originalRecipe={recipe} alternatives={portionEvidence?.versionAlternatives} />)}
       <ChocolateComparison recipeId={recipe.recipeId} locale={recipe.locale} hasGlVariant={hasGkVariant} />
       {notesHtml ? <section className="recipe-panel recipe-notes"><h2>{labels.notes}</h2><div className="rich-text" dangerouslySetInnerHTML={{ __html: notesHtml }} /></section> : null}
+      {recipe.locale === "sv" && Boolean(recipe.relatedRecipes?.length) &&
+        <section className="recipe-panel" aria-labelledby="related-recipes-title">
+          <h2 id="related-recipes-title">Liknande recept</h2>
+          <ul>{recipe.relatedRecipes?.map(link =>
+            <li key={link.routePath}><Link to={link.routePath}>{link.title}</Link></li>
+          )}</ul>
+        </section>}
       {relatedGuides.length > 0 && <section className="recipe-panel" aria-labelledby="related-guides-title">
         <h2 id="related-guides-title">Aiheesta Ruokaoppaassa</h2>
         <ul>{relatedGuides.map(article => <li key={article.slug}><Link to={articlePath(article)}>{article.title}</Link></li>)}</ul>
