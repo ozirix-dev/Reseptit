@@ -442,6 +442,8 @@ test('release workflow can only be launched manually, with a protected environme
   assert.equal(text.split('cloudflare "$RELEASE_SHA"').length - 1,2);
   assert.match(text,/--yes wrangler@4\.165\.0 pages deploy/);
   assert.match(text,/recipavo-actions-release-gate\.mjs functions site/);
+  assert.match(text,/CF_BEACON_TOKEN: \$\{\{ vars\.RECIPAVO_CF_BEACON_TOKEN \}\}/);
+  assert.ok(text.indexOf('export VITE_RECIPAVO_CF_BEACON_TOKEN') < text.indexOf('npm run build:production'));
 });
 
 test('Recipe book activation requires explicit ON authorization for the exact SHA and locked runtime',async()=>{
