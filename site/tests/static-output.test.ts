@@ -36,6 +36,22 @@ const brandedHome = siteTarget.production || process.env.VITE_RECIPAVO_HERO_PREV
 const indexIntro = (locale: keyof typeof recipavoHeroCopy) =>
   brandedHome ? recipavoHeroCopy[locale].intro : recipeUi[locale].intro;
 
+test("Finnish and Swedish homepage picks link directly to the audited recipes in static HTML", async () => {
+  if (!brandedHome) return;
+  const cases = [
+    ["index.html", ["/linssimakaronilaatikko/", "/pohjoisafrikkalainen-maakouda/", "/meheva-suklaakakku/"]],
+    ["sv/recept/index.html", ["/sv/recept/nasi-lemak/", "/sv/recept/pohjoisafrikkalainen-maakouda/", "/sv/recept/meheva-suklaakakku/"]],
+  ] as const;
+  for (const [file, routes] of cases) {
+    const html = await readFile(path.join(dist, file), "utf8");
+    const picks = html.match(/<section class="home-preview__picks"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+    assert.ok(picks, file);
+    for (const route of routes) {
+      assert.ok(picks.includes('href="' + route + '"'), route);
+    }
+  }
+});
+
 test("Finnish cabbage soup and casserole have dish-specific descriptions and retain their reviewed nutrition notes", async () => {
   const cases = [
     ["jauheliha-kaalikeitto-vhh", "Tomaattimurska antaa lihaliemelle täyteläisyyttä."],
