@@ -20,6 +20,7 @@ const reportHost = "cloudflareinsights.com";
 const tokenPattern = /^[0-9a-f]{32}$/;
 
 let started = false;
+let pendingGrant: object | undefined;
 let guardInstalled = false;
 
 // Build-time constant, identical in prerendered HTML and in the browser.
@@ -181,17 +182,31 @@ function installGuard(grant: BeaconGrant, siteOrigin: string) {
   }
 }
 
-// Load the beacon once per document, after an explicit grant, never on a
-// privacy page. `grant` must reflect the current grant at each transmission.
-export function startCloudflareBeacon(grant: BeaconGrant, siteOrigin: string, token = cloudflareBeaconToken()) {
+// The script request itself needs the same live grant as later reports.
+export async function startCloudflareBeacon(grant: BeaconGrant, siteOrigin: string, token = cloudflareBeaconToken()) {
   if (started || !token || onPrivacyPage() || !grant.granted()) return false;
-  installGuard(grant, siteOrigin);
-  const script = document.createElement("script");
-  script.type = "module";
-  script.src = scriptSource;
-  script.referrerPolicy = "strict-origin";
-  script.setAttribute("data-cf-beacon", JSON.stringify({ token, spa: true }));
-  document.head.appendChild(script);
-  started = true;
-  return true;
+  const expected = grant.current();
+  if (!expected || pendingGrant === expected) return false;
+
+  pendingGrant = expected;
+  let appended = false;
+  try {
+    await grant.whenGrantHeld(() => {
+      if (started || onPrivacyPage() || grant.current() !== expected) return;
+      installGuard(grant, siteOrigin);
+      const script = document.createElement("script");
+      script.type = "module";
+      script.src = scriptSource;
+      script.referrerPolicy = "strict-origin";
+      script.setAttribute("data-cf-beacon", JSON.stringify({ token, spa: true }));
+      document.head.appendChild(script);
+      started = true;
+      appended = true;
+    }, expected);
+    return appended;
+  } catch {
+    return false;
+  } finally {
+    if (pendingGrant === expected) pendingGrant = undefined;
+  }
 }
