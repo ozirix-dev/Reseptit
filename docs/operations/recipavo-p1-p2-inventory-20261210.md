@@ -69,9 +69,15 @@ keksitty arvoja.
 draft. Raakileversio sisältää julkaistua tarkemman GK/julkaisuesteosion.
 Julkaistussa versiossa ravinto ja GK on näkyvästi merkitty puuttuviksi.
 [#1161](https://github.com/ozirix-dev/Reseptit/pull/1161) poisti
-karjalanpiirakan julkaisuerästä 2. **Ehdotus:** C3/Chat 1 päättää, säilyykö
-raakile työkopiona vai poistetaanko se erillisessä siivous-PR:ssä. Tämä
-inventaario ei muuta kumpaakaan tiedostoa.
+karjalanpiirakan julkaisuerästä 2.
+
+**Ehdotus:** poista raakile erillisessä, rajatussa siivous-PR:ssä. Siirrä sitä
+ennen julkaistuun versioon raakileen ainoa lisäsisältö eli GK/julkaisuesteiden
+erittely (puuroriisin lajike ja GI-näyttö, voitelun imeytymä, munavoin rajaus)
+Muistiinpanoihin. Silloin samalla recipe_id:llä on yksi lähdetiedosto. Ravinto
+ja GK pysyvät julkaistussa versiossa näkyvästi puuttuvina. C3 vahvistaa
+siirrettävän tekstin ja Chat 1 integroi. Tämä inventaario ei muuta kumpaakaan
+tiedostoa.
 
 ### 2.3 Seuraavat P1-työt omistajittain
 
@@ -97,6 +103,17 @@ rajattuina PR-erinä, ei yhtä PR:ää per resepti.
 6. **Chat 4 (kuvat):** yhdeksältä reseptiltä puuttuu kuva. AI-havainnekuvat
    merkitään havainnekuviksi nykyisen kuvapolitiikan mukaan.
 
+### 2.4 Ravintoarvopohja
+
+Projektin tiedostoihin on laadittu täytettävä taulukko
+`julkaisuera-12-ravintopohja-20261210.xlsx`. Se ei kulje Gitissä. Siinä on
+yksi rivi kutakin 12 reseptin 115 ainesosariviä kohden suoraan
+reseptitiedostoista, ja #1150:n tuote-ehdokkaat on merkitty huomioihin.
+Pohjassa ei ole ravintoarvoja. Omistaja täyttää tuotteet, EAN:t, punnitukset,
+syödyn osuuden ja pakkausarvot. Annoskohtaiset summat lasketaan vasta, kun
+reseptin kaikki rivit on täytetty. Täytetty pohja on C3:n laskennan syöte
+eikä yksin hyväksy makroja tai GK:ta.
+
 ## 3. P2 – suljettujen PR:ien haarat
 
 Kaikki kolme haaraa ovat yhä olemassa (`delete_branch_on_merge` on pois
@@ -112,8 +129,11 @@ työpuita ei voitu tarkistaa tästä ympäristöstä (**NOT VERIFIED**).
 Avoimia PR:iä on yksi ([#1175](https://github.com/ozirix-dev/Reseptit/pull/1175),
 silakkarullat). Se ei koske näitä haaroja eikä erän 12 reseptiä.
 
-**Poistoja ei tehty.** Julkaisusuunnitelman luvun 5 ja AGENTS.md:n
-hygieniaohjeen mukaan poisto vaatii omistajan nimenomaisen hyväksynnän.
+**Päivitys 10.12.2026:** omistaja hyväksyi #1152:n ja #1159:n haarojen
+poiston. HEADit tarkistettiin ennen poistoa (`d773b65d`, `d048f61e`, ei
+avoimia PR:iä). Tämän työympäristön GitHub-yhteys kuitenkin esti poiston
+(HTTP 403), eikä estoa kierretty. Haarat ovat yhä olemassa. Omistaja voi
+poistaa ne suljetun PR:n "Delete branch" -painikkeella. #1151:n haara säilyy.
 
 ## 4. Mitä tämä ei tee
 
