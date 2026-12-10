@@ -182,9 +182,9 @@ function openGrant(version: number, denial: DenialState) {
 }
 
 function startBeacon() {
-  try {
-    startCloudflareBeacon({ granted: hasCurrentGrant, current: currentGrant, whenGrantHeld }, siteTarget.baseUrl);
-  } catch { /* The beacon is optional; Plausible's grant stands on its own. */ }
+  // Optional: Plausible's grant stands on its own.
+  void startCloudflareBeacon({ granted: hasCurrentGrant, current: currentGrant, whenGrantHeld }, siteTarget.baseUrl)
+    .catch(() => {});
 }
 
 export async function setAnalyticsChoice(choice: Choice): Promise<boolean> {

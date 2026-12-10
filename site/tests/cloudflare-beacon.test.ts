@@ -88,28 +88,68 @@ test("Cloudflare beacon loads only after a grant and sends only while the grant 
   let granted = false;
   let lockHeld = true;
   let grantId = {};
+  let lockWait = Promise.resolve();
+  let lockError: Error | undefined;
+  const pauseLock = () => {
+    let resume!: () => void;
+    lockWait = new Promise<void>(resolve => { resume = resolve; });
+    return resume;
+  };
   const grant = {
     granted: () => granted,
     current: () => granted ? grantId : undefined,
-    whenGrantHeld: async (action: () => void, expected: object | undefined) => {
-      await Promise.resolve();
-      if (!granted || !lockHeld || expected !== grantId) return false;
-      action();
-      return true;
+    whenGrantHeld: (action: () => void, expected: object | undefined) => {
+      if (lockError) throw lockError;
+      return lockWait.then(() => {
+        if (!granted || !lockHeld || expected !== grantId) return false;
+        action();
+        return true;
+      });
     },
   };
   const flush = () => new Promise(resolve => setTimeout(resolve, 10));
 
-  assert.equal(startCloudflareBeacon(grant, origin, token), false, "no beacon before consent");
-  assert.equal(startCloudflareBeacon({ ...grant, granted: () => true }, origin, null), false, "no beacon without a configured token");
+  assert.equal(await startCloudflareBeacon(grant, origin, token), false, "no beacon before consent");
+  assert.equal(await startCloudflareBeacon({ ...grant, granted: () => true }, origin, null), false, "no beacon without a configured token");
   granted = true;
   location.pathname = "/tietosuoja/";
-  assert.equal(startCloudflareBeacon(grant, origin, token), false, "no beacon on a privacy page");
+  assert.equal(await startCloudflareBeacon(grant, origin, token), false, "no beacon on a privacy page");
   location.pathname = "/";
-  assert.equal(appended.length, 0);
 
-  assert.equal(startCloudflareBeacon(grant, origin, token), true);
-  assert.equal(startCloudflareBeacon(grant, origin, token), false, "loaded once per document");
+  const resumeAfterWithdrawal = pauseLock();
+  const withdrawnStart = startCloudflareBeacon(grant, origin, token);
+  assert.equal(appended.length, 0, "the script waits for a verified grant");
+  lockHeld = false;
+  resumeAfterWithdrawal();
+  assert.equal(await withdrawnStart, false, "a lost shared lock stops the first script request");
+  assert.equal(appended.length, 0);
+  lockHeld = true;
+
+  const resumeAfterNavigation = pauseLock();
+  const publicStart = startCloudflareBeacon(grant, origin, token);
+  location.pathname = "/tietosuoja/";
+  resumeAfterNavigation();
+  assert.equal(await publicStart, false, "a privacy route stops a pending script request");
+  assert.equal(appended.length, 0);
+  location.pathname = "/";
+
+  lockError = new Error("Lock request failed before returning a promise");
+  assert.equal(await startCloudflareBeacon(grant, origin, token), false);
+  assert.equal(appended.length, 0);
+  lockError = undefined;
+
+  const resumeObsolete = pauseLock();
+  const obsoleteStart = startCloudflareBeacon(grant, origin, token);
+  grantId = {};
+  const resumeCurrent = pauseLock();
+  const currentStart = startCloudflareBeacon(grant, origin, token);
+  resumeObsolete();
+  assert.equal(await obsoleteStart, false, "an older attempt does not inherit a new grant");
+  assert.equal(appended.length, 0);
+  assert.equal(await startCloudflareBeacon(grant, origin, token), false, "the newer grant already has a pending attempt");
+  resumeCurrent();
+  assert.equal(await currentStart, true, "the new grant appends under its own lock");
+  assert.equal(await startCloudflareBeacon(grant, origin, token), false, "loaded once per document");
   assert.equal(appended.length, 1);
   assert.equal(appended[0].src, "https://static.cloudflareinsights.com/beacon.min.js");
   assert.equal(appended[0].type, "module");
