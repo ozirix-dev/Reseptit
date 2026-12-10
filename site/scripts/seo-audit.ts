@@ -28,7 +28,7 @@ export const decodeHtml = (value: string) => value.replace(/&(?:amp|quot|apos|lt
 });
 const attrs = (tag: string) => Object.fromEntries([...tag.matchAll(/([\w-]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/g)].map((m) => [m[1].toLowerCase(), decodeHtml(m[2] ?? m[3])]));
 const activeDocument = (html: string) => html.replace(/<!--[\s\S]*?(?:-->|$)/g, "").replace(/<template\b[^>]*>[\s\S]*?<\/template>/gi, "");
-const activeMarkup = (html: string) => activeDocument(html).replace(/<(script|style|textarea|xmp|iframe|noembed|noframes)\b[^>]*>[\s\S]*?<\/\1>/gi, "");
+export const activeMarkup = (html: string) => activeDocument(html).replace(/<(script|style|textarea|xmp|iframe|noembed|noframes)\b[^>]*>[\s\S]*?<\/\1>/gi, "");
 // Consume complete raw-text elements before selecting scripts: a script-looking
 // string inside one of these elements is text, not structured/hydration data.
 export const activeScripts = (html: string) => [...activeDocument(html).matchAll(/<(script|style|textarea|title|xmp|iframe|noembed|noframes|noscript)\b([^>]*)>([\s\S]*?)(?:<\/\1\s*>|$)/gi)]

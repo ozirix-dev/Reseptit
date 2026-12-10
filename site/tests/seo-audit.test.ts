@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import { auditSeo, expectedPages, inspectPage, inspectDiscovery, blockedByRobots, inspectNotFound, siteBase, tags } from "../scripts/seo-audit";
+import { auditSeo, expectedPages, inspectPage, inspectDiscovery, blockedByRobots, inspectNotFound, siteBase, tags, activeMarkup } from "../scripts/seo-audit";
 import { recipeSeoDescriptions } from "../scripts/recipe-seo-descriptions";
 import { siteTarget } from "../src/content/site-target";
 import { siteContent } from "../src/generated/content.generated";
@@ -38,7 +38,7 @@ test("all generated routes, images, sitemap and metadata match published source"
 const relatedRecipeSection = /<section[^>]*\saria-labelledby="related-recipes-title"[^>]*>([\s\S]*?)<\/section>/;
 
 function contextualHrefs(html: string, group: RegExp): string[] {
-  const section = html.match(group)?.[1] ?? "";
+  const section = activeMarkup(html).match(group)?.[1] ?? "";
   return tags(section, "a(?=[\\s>])").flatMap(({ href }) => href ? [href] : []);
 }
 
@@ -88,6 +88,8 @@ test("contextual links require active anchors in the related recipe section", ()
     group('<a data-href="' + target + '">Shakshuka</a>'),
     group('<a-placeholder href="' + target + '">Shakshuka</a-placeholder>'),
     group("<template>" + anchor + "</template>"),
+    "<!--" + group(anchor) + "-->",
+    "<template>" + group(anchor) + "</template>",
   ]) {
     assert.deepEqual(contextualHrefs(html, relatedRecipeSection), [], html);
   }
