@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef } from "react";
-import { createBrowserRouter, createMemoryRouter, Link, Outlet, ScrollRestoration, useLocation, type Location, type RouteObject } from "react-router-dom";
+import { createBrowserRouter, createMemoryRouter, Link, Outlet, ScrollRestoration, useLocation, useNavigationType, type Location, type RouteObject } from "react-router-dom";
 import { RecipeAbout } from "@/features/recipes/recipe-tools";
 import { RecipeLibraryPage, RecipesPage } from "@/features/recipes/RecipesPage";
 import { recipeLibraryPagePattern, recipeLibraryRoots } from "@/features/recipes/recipe-pagination";
@@ -19,6 +19,18 @@ import type { RecipeLocale } from "@/types/content";
 function SiteLayout() {
   const location = useLocation();
   const { pathname } = location;
+  const navigationType = useNavigationType();
+  const privacyFocus = useRef<{ from: string; link: HTMLAnchorElement; locale: RecipeLocale } | null>(null);
+  useLayoutEffect(() => {
+    const pending = privacyFocus.current;
+    if (!pending || pending.from === location.key) return;
+    privacyFocus.current = null;
+    if (navigationType === "PUSH" && privacyLocaleFromPath(pathname) === pending.locale &&
+        document.activeElement === pending.link) {
+      document.getElementById("main")?.focus({ preventScroll: true });
+    }
+  }, [location.key, navigationType, pathname]);
+
   // Keep the previous committed entry available through loader and hydration renders.
   const committed = useRef<{ current: Location; previous: Location | null }>({ current: location, previous: null });
   const previousLocation = committed.current.current.key === location.key
@@ -47,7 +59,12 @@ function SiteLayout() {
       </header>
       <main id="main" className="site-main" tabIndex={-1}><Outlet context={previousLocation} /></main>
       <AnalyticsPrompt locale={locale} />
-      <footer className="site-footer"><div className="container"><p>{previewCopy?.footer ?? labels.footer}</p><p className="site-footer__contact"><Link to={privacyPaths[locale]}>{privacyCopy[locale].title}</Link><a href={`mailto:${privacyEmail}`}>{privacyEmail}</a><FeedbackFooterButton locale={locale} /><RecipeBookButton /></p><RecipeAbout locale={locale} /></div></footer>
+      <footer className="site-footer"><div className="container"><p>{previewCopy?.footer ?? labels.footer}</p><p className="site-footer__contact"><Link to={privacyPaths[locale]} onClick={event => {
+        privacyFocus.current = null;
+        if (privacyLocaleFromPath(pathname) === locale || event.defaultPrevented ||
+            event.button !== 0 || event.metaKey || event.altKey || event.ctrlKey || event.shiftKey) return;
+        privacyFocus.current = { from: location.key, link: event.currentTarget, locale };
+      }}>{privacyCopy[locale].title}</Link><a href={`mailto:${privacyEmail}`}>{privacyEmail}</a><FeedbackFooterButton locale={locale} /><RecipeBookButton /></p><RecipeAbout locale={locale} /></div></footer>
       <ScrollRestoration />
       </div>
       </RecipeBookProvider>
