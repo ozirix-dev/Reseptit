@@ -48,14 +48,23 @@ function assertOutsideGit(directory) {
     if (path.dirname(current) === current) return;
   }
 }
+// Windows can expose 8.3 short names (C:\Users\RUNNER~1\...) and differing
+// letter case for the same directory. The native realpath expands short names,
+// and Windows paths compare case-insensitively, so Git's long-form toplevel
+// matches the workspace we created.
+const canonicalPath = target => realpathSync.native(target);
+const samePath = (a, b) => {
+  const [left, right] = [canonicalPath(a), canonicalPath(b)];
+  return isWin ? left.toLowerCase() === right.toLowerCase() : left === right;
+};
 function createCaptureWorkspace(requested, tempRoot = os.tmpdir()) {
   if (!requested) {
-    const parent = realpathSync(tempRoot);
+    const parent = canonicalPath(tempRoot);
     assertOutsideGit(parent);
     return mkdtempSync(path.join(parent, "recipavo-beacon-capture-"));
   }
   const target = path.resolve(requested);
-  const parent = realpathSync(path.dirname(target));
+  const parent = canonicalPath(path.dirname(target));
   assertOutsideGit(parent);
   const fresh = path.join(parent, path.basename(target));
   mkdirSync(fresh, { mode: 0o700 }); // Atomic: refuses existing files, directories and links.
@@ -75,12 +84,12 @@ function validateCaptureMode({ sha, explicitSha, dist, skipBuild }) {
 }
 function checkoutCaptureRevision(repoDir, repoUrl, sha) {
   validateCaptureMode({ sha });
-  const parent = realpathSync(path.dirname(repoDir));
+  const parent = canonicalPath(path.dirname(repoDir));
   assertOutsideGit(parent);
   if (lstatSync(repoDir, { throwIfNoEntry: false })) throw new Error("HOLD: kloonin kohde on jo olemassa");
   captureGit(["clone", "--filter=blob:none", "--no-checkout", "--", repoUrl, repoDir], parent);
-  const root = realpathSync(repoDir);
-  if (realpathSync(captureGit(["rev-parse", "--show-toplevel"], root).stdout.trim()) !== root ||
+  const root = canonicalPath(repoDir);
+  if (!samePath(captureGit(["rev-parse", "--show-toplevel"], root).stdout.trim(), root) ||
       captureGit(["remote", "get-url", "origin"], root).stdout.trim() !== repoUrl) {
     throw new Error("HOLD: kloonin Git-juuri tai origin ei täsmää");
   }
@@ -99,6 +108,7 @@ function selfTestWorkspace(eol) {
   const first = createCaptureWorkspace(undefined, fixture);
   const second = createCaptureWorkspace(undefined, fixture);
   assert.notEqual(first, second);
+  assert.ok(samePath(first, isWin ? first.toUpperCase() : first));
   const source = createCaptureWorkspace(path.join(fixture, "source"));
   captureGit(["init", "-q"], source);
   const marker = path.join(source, "fixture.txt");

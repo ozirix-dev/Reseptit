@@ -1,0 +1,38 @@
+name: KMC beacon capture workspace selftest
+on:
+  pull_request:
+    paths:
+      - 'tools/kmc/recipavo-beacon-capture.mjs'
+      - '.github/workflows/kmc-beacon-capture-selftest.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'tools/kmc/recipavo-beacon-capture.mjs'
+      - '.github/workflows/kmc-beacon-capture-selftest.yml'
+permissions:
+  contents: read
+jobs:
+  workspace-selftest:
+    # Windows runners use an 8.3 short TEMP path (RUNNER~1), which exercises
+    # the Git toplevel comparison that a Linux run cannot reach.
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: '22'
+      - name: Synthetic Git fixtures only (no clone, build or browser)
+        shell: bash
+        run: |
+          set -euo pipefail
+          node -e "const fs=require('fs'),os=require('os');const t=os.tmpdir();console.log('tmpdir',t,'native',fs.realpathSync.native(t))"
+          out=$(node tools/kmc/recipavo-beacon-capture.mjs --self-test-workspace 2>&1) || { echo "$out"; exit 1; }
+          echo "$out"
+          test "$(grep -c '^PASS:' <<<"$out")" -eq 2
