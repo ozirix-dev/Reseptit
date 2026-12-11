@@ -5,6 +5,7 @@ import path from "node:path";
 import { build } from "vite";
 import react from "@vitejs/plugin-react";
 import { launchBrowser } from "./launch-browser";
+import { localImageServer } from "./helpers/local-image-server";
 import type { Locator, Page } from "playwright";
 
 const base = "http://127.0.0.1:4182";
@@ -225,6 +226,39 @@ test("navigation keeps separate menus and restores scroll correctly across all l
       }
     } finally {
       await noJs.close();
+    }
+  }
+});
+
+test("footer privacy navigation moves keyboard focus to the new content", async t => {
+  const server = await localImageServer("dist");
+  t.after(() => server.close());
+  const browser = await launchBrowser();
+  t.after(() => browser.close());
+
+  const cases = [
+    { locale: "fi", profile: "fi-FI", home: "/", privacy: "/tietosuoja/", title: "Tietosuoja ja yhteystiedot" },
+    { locale: "th", profile: "th-TH", home: "/th/recipes/", privacy: "/th/privacy/", title: "ความเป็นส่วนตัวและการติดต่อ" },
+  ] as const;
+  for (const { locale, profile, home, privacy, title } of cases) {
+    const page = await browser.newPage({ locale: profile, viewport: { width: 390, height: 844 }, serviceWorkers: "block" });
+    try {
+      await page.route("**/*", route => new URL(route.request().url()).origin === server.base ? route.continue() : route.abort());
+      await page.goto(server.base + home);
+      await page.getByRole("searchbox").waitFor();
+      const link = page.locator("footer").getByRole("link", { name: title, exact: true });
+      await link.press("Enter");
+      await page.waitForURL(server.base + privacy);
+      const main = page.locator("main#main");
+      await main.getByRole("heading", { name: title, exact: true, level: 1 }).waitFor();
+      assert.equal(await page.locator("html").getAttribute("lang"), locale);
+      await main.and(page.locator(":focus")).waitFor();
+      await page.waitForFunction(() => window.scrollY < 8);
+      assert.ok(await main.evaluate(node => { const rect = node.getBoundingClientRect(); return rect.top < innerHeight && rect.bottom > 0; }));
+      await page.keyboard.press("Tab");
+      await main.locator('a[href^="mailto:"]:focus').waitFor();
+    } finally {
+      await page.close();
     }
   }
 });
