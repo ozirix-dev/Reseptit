@@ -379,8 +379,8 @@ async function buildRecipes(): Promise<RecipeEntry[]> {
   assertQuantifiedCriticalIngredients(recipes);
   for (const recipe of recipes) Object.assign(recipe, sourceFacets.get(recipe.recipeId) ?? { cuisine: null, ingredientGroups: [] });
   const imageUrlPrefix = `${baseUrl}/kuvat/`;
-  const homepageImagePaths = new Set(Object.keys(localeIndexes).flatMap((locale) =>
-    homepagePicks(recipes.filter((recipe) => recipe.locale === locale))
+  const homepageImagePaths = new Set((Object.keys(localeIndexes) as RecipeLocale[]).flatMap((locale) =>
+    homepagePicks(recipes.filter((recipe) => recipe.locale === locale), { locale })
       .flatMap(({ image }) => image ? [image.src.slice(imageUrlPrefix.length)] : []),
   ));
   const images = await rebuildPublishedImages(

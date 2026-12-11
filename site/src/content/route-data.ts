@@ -81,7 +81,7 @@ export function contentForRoute(recipes: RecipeEntry[], route: string, featured 
   }
   const entries = indexLocale ? recipes.filter(entry => entry.locale === indexLocale) : [];
   return { path, locales, recipe,
-    recipes: (featured ? homepagePicks(entries) : entries.slice(0, recipeLibraryPageSize)).map(summarizeRecipe),
+    recipes: (featured ? homepagePicks(entries, { locale: indexLocale }) : entries.slice(0, recipeLibraryPageSize)).map(summarizeRecipe),
     translations: recipe ? recipes.filter((entry) => entry.recipeId === recipe.recipeId).map(({ locale, routePath }) => ({ locale, routePath })) : [],
   };
 }

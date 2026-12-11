@@ -6,20 +6,31 @@ import { recipeMatchesCategory } from "@/content/recipe-categories";
 const categoryOrder: RecipeSummary["category"][] = ["paaruoka", "leivonnainen", "aamupala", "valipala", "alkuruoka", "jalkiruoka"];
 export const homepagePickLimit = 9;
 
-/**
- * Stable, source-derived examples: not popularity, ratings or publication order.
- * Prefer illustrated, published items and rotate between recipe categories.
- */
-export function homepagePicks<T extends Pick<RecipeSummary, "recipeId" | "category" | "image">>(
+const homepagePriorityRoutes: Partial<Record<RecipeLocale, readonly string[]>> = {
+  fi: ["/linssimakaronilaatikko/", "/pohjoisafrikkalainen-maakouda/", "/meheva-suklaakakku/"],
+  sv: ["/sv/recept/nasi-lemak/", "/sv/recept/pohjoisafrikkalainen-maakouda/", "/sv/recept/meheva-suklaakakku/"],
+};
+
+/** Rotate between published recipe categories and prefer illustrated recipes. */
+export function homepagePicks<T extends Pick<RecipeSummary, "recipeId" | "category" | "image" | "routePath">>(
   recipes: readonly T[],
-  limit = homepagePickLimit,
+  { locale, limit = homepagePickLimit }: { locale?: RecipeLocale; limit?: number } = {},
 ): T[] {
   const picks: T[] = [];
   const used = new Set<string>();
   const sorted = [...recipes].sort((a, b) => a.recipeId.localeCompare(b.recipeId));
+  const priorityRoutes = new Set(locale ? homepagePriorityRoutes[locale] : undefined);
+  const priority = (recipe: T) => Number(recipe.image !== null && priorityRoutes.has(recipe.routePath));
 
   function addFrom(rows: T[]) {
-    const pools = categoryOrder.map((category) => rows.filter((recipe) => recipe.category === category));
+    const pools = categoryOrder.map((category, index) => {
+      const pool = rows.filter((recipe) => recipe.category === category);
+      // The first card is also the preloaded image on the landing page.
+      const lead = index === 0 && picks.length === 0 ? pool.shift() : undefined;
+      pool.sort((a, b) => priority(b) - priority(a));
+      if (lead) pool.unshift(lead);
+      return pool;
+    });
     while (picks.length < limit) {
       let added = false;
       for (const pool of pools) {

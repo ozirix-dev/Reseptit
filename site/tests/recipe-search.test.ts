@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { siteContent } from "../src/generated/content.generated";
 import { emptyRecipeFilters, filterRecipes, normalizeSearchText, parseRecipeFilters, recipeFiltersToSearch, recipeSearchEntry, type RecipeCategory, type RecipeFilters, type SearchRecipe } from "../src/features/recipes/recipe-search";
-import { summarizeRecipe } from "../src/content/route-data";
+import { contentForRoute, localeIndexes, summarizeRecipe } from "../src/content/route-data";
 import { recipeFacets } from "../src/content/recipe-facets";
 import { isRecipavoHeroPreviewEnabled, recipavoHeroCopy } from "../src/features/recipes/recipavo-hero";
 import { homepageLabels, homepagePickLimit, homepagePicks, homepageTopics } from "../src/features/recipes/home-preview";
@@ -216,9 +216,12 @@ test("Recipavo homepage preview examples are deterministic, localized and all li
   for (const locale of ["fi", "en", "sv", "th"] as const) {
     const recipes = siteContent.recipes.filter((item) => item.locale === locale);
     const originalOrder = recipes.map((item) => item.recipeId);
-    const picks = homepagePicks(recipes);
+    const picks = homepagePicks(recipes, { locale });
     assert.equal(picks.length, Math.min(homepagePickLimit, recipes.length), locale);
-    assert.deepEqual(homepagePicks([...recipes].reverse()).map((item) => item.recipeId), picks.map((item) => item.recipeId), locale);
+    assert.deepEqual(homepagePicks([...recipes].reverse(), { locale }).map((item) => item.recipeId), picks.map((item) => item.recipeId), locale);
+    assert.equal(picks[0]?.recipeId, homepagePicks(recipes)[0]?.recipeId, locale);
+    assert.deepEqual(contentForRoute(siteContent.recipes, localeIndexes[locale], true).recipes.map((item) => item.routePath),
+      picks.map((item) => item.routePath), locale);
     assert.equal(new Set(picks.map((item) => item.recipeId)).size, picks.length, locale);
     assert.ok(picks.every((item) => item.locale === locale && item.routePath.startsWith("/") && recipes.includes(item)), locale);
     assert.ok(new Set(picks.map((item) => item.category)).size >= 3, locale);
@@ -234,12 +237,12 @@ test("Recipavo homepage preview examples are deterministic, localized and all li
 test("homepage preview keeps unillustrated recipes reachable when insufficient image picks exist", () => {
   const illustrated = finnishRecipes.find((item) => item.image !== null)!;
   const sample = [
-    { recipeId: "third", category: "aamupala" as const, image: null },
-    { recipeId: "first", category: "paaruoka" as const, image: illustrated.image },
-    { recipeId: "second", category: "jalkiruoka" as const, image: null },
+    { recipeId: "third", routePath: "/third/", category: "aamupala" as const, image: null },
+    { recipeId: "first", routePath: "/first/", category: "paaruoka" as const, image: illustrated.image },
+    { recipeId: "second", routePath: "/second/", category: "jalkiruoka" as const, image: null },
   ];
-  assert.deepEqual(homepagePicks(sample, 3).map((item) => item.recipeId), ["first", "third", "second"]);
-  assert.deepEqual(homepagePicks(sample, 0), []);
+  assert.deepEqual(homepagePicks(sample, { limit: 3 }).map((item) => item.recipeId), ["first", "third", "second"]);
+  assert.deepEqual(homepagePicks(sample, { limit: 0 }), []);
 });
 
 
