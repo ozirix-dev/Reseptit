@@ -7,6 +7,7 @@ import { glycemicLoadAdditionalResults, glycemicLoadPendingRecipeIds, glycemicLo
 import { glycemicLoadFilterCategories } from "../src/generated/glycemic-load-filters.generated";
 import { contentForRoute, localeIndexes, recipeLibraryRoutes, summarizeRecipe, type RecipeCatalog, type RouteContent } from "../src/content/route-data";
 import { siteTarget } from "../src/content/site-target";
+import { withRelatedRecipes } from "../src/content/recipe-related-routes";
 import { articles, articlePath, blogRoot } from "../src/features/blog/blog-data";
 import { privacyPaths } from "../src/features/privacy/privacy-copy";
 import { homepageTopics } from "../src/features/recipes/home-preview";
@@ -20,6 +21,7 @@ import { loadReviewedPortions, wholeCarbohydrateLocaleHash } from "./gk-portion-
 const siteDir = path.resolve(import.meta.dirname, "..");
 const publicDir = path.join(siteDir, "public");
 const { recipes } = siteContent;
+const recipesByPath = new Map(recipes.map(recipe => [recipe.routePath, recipe]));
 const locales = (Object.keys(localeIndexes) as RecipeLocale[]).filter(locale => recipes.some(recipe => recipe.locale === locale));
 const featured = siteTarget.production || process.env.VITE_RECIPAVO_HERO_PREVIEW === "true";
 const indexLocales = new Map(locales.map(locale => [localeIndexes[locale], locale]));
@@ -125,6 +127,7 @@ for (const route of routes) {
   if (locale) data.catalog = catalogs.get(locale)!;
   if (data.recipe) {
     const { recipeId: id, locale, notesHtml } = data.recipe;
+    data.recipe = withRelatedRecipes(data.recipe, recipesByPath);
     const portionEvidence = glycemicLoadPortions[id];
     const review = reviewedPortions[id];
     const standalone = portionEvidence?.availableCarbs ? review?.wholeCarbohydrateOnly : undefined;

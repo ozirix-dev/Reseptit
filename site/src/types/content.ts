@@ -64,6 +64,7 @@ export interface RecipeEntry {
   /** Explicit editorial verification only; absence never implies gluten-free. */
   glutenFree?: boolean;
   routePath: string;
+  relatedRecipes?: { routePath: string; title: string }[];
   image: RecipeImage | null;
   description: string;
   seoDescription?: string;

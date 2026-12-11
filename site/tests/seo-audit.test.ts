@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import { auditSeo, expectedPages, inspectPage, inspectDiscovery, blockedByRobots, inspectNotFound, siteBase } from "../scripts/seo-audit";
+import { auditSeo, expectedPages, inspectPage, inspectDiscovery, blockedByRobots, inspectNotFound, siteBase, tags, activeMarkup } from "../scripts/seo-audit";
 import { recipeSeoDescriptions } from "../scripts/recipe-seo-descriptions";
 import { siteTarget } from "../src/content/site-target";
 import { siteContent } from "../src/generated/content.generated";
@@ -35,6 +35,66 @@ test("all generated routes, images, sitemap and metadata match published source"
   assert.deepEqual(report.findings, []);
   assert.equal(report.routes, Object.keys(contentManifest).length);
 });
+const relatedRecipeSection = /<section[^>]*\saria-labelledby="related-recipes-title"[^>]*>([\s\S]*?)<\/section>/;
+
+function contextualHrefs(html: string, group: RegExp): string[] {
+  const section = activeMarkup(html).match(group)?.[1] ?? "";
+  return tags(section, "a(?=[\\s>])").flatMap(({ href }) => href ? [href] : []);
+}
+
+test("contextual links point to published recipes in the same language", async () => {
+  const guideLinks = {
+    "/ruokaopas/riisin-keitto-eri-lajikkeet/": ["/nasi-lemak/", "/congee-riisipuuro/"],
+    "/ruokaopas/thaimaalaiset-raaka-aineet-suomessa/": ["/som-tam-vhh-kurkkuna/", "/thai-kookosriisi-mangolla/"],
+    "/ruokaopas/pizzapohjien-vertailu/": ["/ketopizza-pofiber-pohjalla/"],
+    "/ruokaopas/annoskoon-mittaaminen/": ["/linssimakaronilaatikko/"],
+  };
+  // Keep the published set explicit so removing implementation entries fails this test.
+  const swedishRecipeLinks = {
+    "/sv/recept/pohjoisafrikkalainen-harissa-shakshuka/": [
+      "/sv/recept/shakshuka/", "/sv/recept/lahi-ita-kikherne-shakshuka/", "/sv/recept/valimerellinen-pinaatti-fetashakshuka/",
+    ],
+    "/sv/recept/menemen/": ["/sv/recept/lahi-ita-menemen-sumakilla/", "/sv/recept/valimerellinen-menemen-fetalla/"],
+    "/sv/recept/karibia-kookosriisi-pavuilla/": ["/sv/recept/nasi-lemak/", "/sv/recept/malesialainen-nasi-lemak-aamiaisella/"],
+    "/sv/recept/suklaa-raejuustokakku/": ["/sv/recept/meheva-suklaakakku/", "/sv/recept/punajuuri-suklaakakku/"],
+    "/sv/recept/kurpitsa-salviarisotto-sv/": ["/sv/recept/punajuuririsotto/"],
+    "/sv/recept/thai-mango-sticky-rice-tahmariisilla/": ["/sv/recept/thai-kookosriisi-mangolla/"],
+  };
+  const published = new Map(siteContent.recipes.map(recipe => [recipe.routePath, recipe.locale]));
+  const cases = [
+    { routes: guideLinks, locale: "fi", group: /<aside class="blog-related"[^>]*>([\s\S]*?)<\/aside>/ },
+    { routes: swedishRecipeLinks, locale: "sv", group: relatedRecipeSection },
+  ];
+  for (const { routes, locale, group } of cases) {
+    for (const [source, targets] of Object.entries(routes)) {
+      const html = await readFile(path.join(dist, source.slice(1), "index.html"), "utf8");
+      const links = contextualHrefs(html, group);
+      const relevantLinks = locale === "fi" ? links.filter(href => targets.includes(href)) : links;
+      assert.deepEqual(relevantLinks.sort(), [...targets].sort(), source);
+      for (const target of targets) assert.equal(published.get(target), locale, source + " " + target);
+    }
+  }
+});
+
+test("contextual links require active anchors in the related recipe section", () => {
+  const target = "/sv/recept/shakshuka/";
+  const group = (content: string) => '<section aria-labelledby="related-recipes-title">' + content + "</section>";
+  const anchor = '<a href="' + target + '">Shakshuka</a>';
+  assert.deepEqual(contextualHrefs(group(anchor), relatedRecipeSection), [target]);
+  for (const html of [
+    anchor,
+    group(""),
+    group('<span data-href="' + target + '">Shakshuka</span>'),
+    group('<a data-href="' + target + '">Shakshuka</a>'),
+    group('<a-placeholder href="' + target + '">Shakshuka</a-placeholder>'),
+    group("<template>" + anchor + "</template>"),
+    "<!--" + group(anchor) + "-->",
+    "<template>" + group(anchor) + "</template>",
+  ]) {
+    assert.deepEqual(contextualHrefs(html, relatedRecipeSection), [], html);
+  }
+});
+
 test("the Search Console examples have named steps with working canonical fragments", async () => {
   const pages = expectedPages(siteContent.recipes);
   for (const slug of ["avokado-banaanijaatelo", "bataattiletut"]) {
