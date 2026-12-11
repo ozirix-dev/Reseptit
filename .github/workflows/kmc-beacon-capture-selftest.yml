@@ -32,7 +32,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          echo "TEMP=${TEMP:-} RUNNER_TEMP=${RUNNER_TEMP}"
+          node -e "const fs=require('fs'),os=require('os');const t=os.tmpdir();console.log('tmpdir',t,'native',fs.realpathSync.native(t))"
           out=$(node tools/kmc/recipavo-beacon-capture.mjs --self-test-workspace 2>&1) || { echo "$out"; exit 1; }
           echo "$out"
           test "$(grep -c '^PASS:' <<<"$out")" -eq 2
