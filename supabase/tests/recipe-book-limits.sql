@@ -86,6 +86,33 @@ begin
 end $$;
 
 
+-- Total proposals: withdrawn rows still count. Fill member 1 up to the total
+-- with withdrawn history; a new proposal is rejected although few are open,
+-- and deleting the recipe that holds the history frees the total again.
+do $$
+declare holder uuid; fresh record; open_count integer; p record;
+begin
+  -- Free one open slot first, so only the total limit can reject below.
+  select id, recipe_revision into p from recipe_book.proposals where status <> 'withdrawn' order by created_at, id limit 1;
+  perform public.recipe_book_write('withdraw', p.id, p.recipe_revision, null, gen_random_uuid(), null);
+  select r.id into holder from recipe_book.recipes r order by r.id desc limit 1;
+  insert into recipe_book.proposals (recipe_id, owner_id, recipe_revision, snapshot, rights_version, status)
+  select holder, '20000000-0000-4000-8000-000000000001', 100000 + n, '{}', 'recipe-proposal-v1', 'withdrawn'
+  from generate_series(1, recipe_book.max_proposals() -
+    (select count(*)::integer from recipe_book.proposals where owner_id = '20000000-0000-4000-8000-000000000001')) n;
+  select count(*) into open_count from recipe_book.proposals where status <> 'withdrawn';
+  if open_count >= recipe_book.max_open_proposals() then raise exception 'SEC02_TOTAL_FIXTURE_HAS_NO_OPEN_SLOT'; end if;
+  select r.id, r.revision into fresh from recipe_book.recipes r
+    where r.id <> holder and not exists (select 1 from recipe_book.proposals q where q.recipe_id = r.id) order by r.id limit 1;
+  begin
+    perform public.recipe_book_write('propose', fresh.id, fresh.revision, null, gen_random_uuid(), 'recipe-proposal-v1');
+    raise exception 'SEC02_TOTAL_PROPOSAL_LIMIT_NOT_ENFORCED';
+  exception when sqlstate '23R01' then null;
+  end;
+  perform public.recipe_book_write('delete', holder, (select revision from recipe_book.recipes where id = holder), null, gen_random_uuid(), null);
+  perform public.recipe_book_write('propose', fresh.id, fresh.revision, null, gen_random_uuid(), 'recipe-proposal-v1');
+end $$;
+
 -- Every write expired member 2's 31-day receipt and kept the 29-day receipt.
 do $$
 begin
@@ -97,6 +124,37 @@ begin
   end if;
   if exists (select 1 from recipe_book.receipts where created_at is null) then
     raise exception 'SEC02_RECEIPT_WITHOUT_TIMESTAMP';
+  end if;
+end $$;
+
+-- Member 1's own expired receipt is removed by member 1's next write even
+-- when 250 older receipts of member 2 fill the bounded global batch, and that
+-- expired request id is then processed as a new request.
+do $$
+declare
+  stale uuid := gen_random_uuid();
+  created jsonb;
+begin
+  insert into recipe_book.receipts (owner_id, request_id, fingerprint, response, projection_version, created_at)
+  select '20000000-0000-4000-8000-000000000002', gen_random_uuid(), '\x00', '{}', 1, now() - interval '40 days'
+  from generate_series(1, 250);
+  insert into recipe_book.receipts (owner_id, request_id, fingerprint, response, projection_version, created_at)
+  values ('20000000-0000-4000-8000-000000000001', stale, '\x01', '{"id":"stale"}', 1, now() - interval '31 days');
+  created := public.recipe_book_write('update',
+    (select id from recipe_book.recipes order by updated_at desc, id limit 1),
+    (select revision from recipe_book.recipes order by updated_at desc, id limit 1),
+    '{"title":"Oma kuitti","ingredients":[],"instructions":[]}', gen_random_uuid(), null);
+  if exists (select 1 from recipe_book.receipts where request_id = stale) then
+    raise exception 'SEC02_OWN_EXPIRED_RECEIPT_RETAINED';
+  end if;
+  if (select count(*) from recipe_book.receipts where owner_id = '20000000-0000-4000-8000-000000000002'
+      and created_at < now() - recipe_book.receipt_retention()) <> 50 then
+    raise exception 'SEC02_GLOBAL_BATCH_NOT_BOUNDED_TO_200';
+  end if;
+  created := public.recipe_book_write('create', null, null,
+    '{"title":"Vanhentunut tunniste","ingredients":[],"instructions":[]}', stale, null);
+  if created->>'id' is null or created->>'id' = 'stale' then
+    raise exception 'SEC02_EXPIRED_REQUEST_ID_REPLAYED';
   end if;
 end $$;
 

@@ -3,6 +3,7 @@ begin;
 -- SEC-02 (#1189): application-level bounds for the private recipe book.
 -- Limits are per signed-in member and are checked under the existing
 -- per-member advisory lock in write_book, so concurrent writes cannot pass them.
+-- Receipt retention is write-bound, not a scheduled deadline: see write_book.
 create function recipe_book.max_recipes() returns integer language sql immutable set search_path = '' as $$ select 500 $$;
 create function recipe_book.max_proposals() returns integer language sql immutable set search_path = '' as $$ select 1000 $$;
 create function recipe_book.max_open_proposals() returns integer language sql immutable set search_path = '' as $$ select 20 $$;
@@ -32,19 +33,21 @@ begin
   end if;
   request_hash := sha256(convert_to(jsonb_build_array(action,target,expected_revision,value,rights_version)::text,'UTF8'));
   perform pg_advisory_xact_lock(hashtextextended(actor::text, 59126));
+  -- SEC-02: idempotency receipts serve only client retries. Retention is tied
+  -- to writes: every write first removes this member's receipts older than
+  -- 30 days and a bounded batch of anyone's, skipping rows another write holds.
+  -- An expired request id is therefore processed as a new request.
+  delete from recipe_book.receipts r where r.owner_id = actor and r.created_at < now() - recipe_book.receipt_retention();
+  delete from recipe_book.receipts r where (r.owner_id, r.request_id) in (
+    select old.owner_id, old.request_id from recipe_book.receipts old
+    where old.created_at < now() - recipe_book.receipt_retention()
+    order by old.created_at limit 200 for update skip locked);
   select * into prior from recipe_book.receipts r where r.owner_id = actor and r.request_id = write_book.request_id;
   if found then
     if prior.fingerprint <> request_hash then raise exception using errcode = '22023', message = 'Request already used'; end if;
     return case when prior.projection_version = 1 then prior.response
       else recipe_book.legacy_write_projection(prior.response) || jsonb_build_object('projectionVersion',1) end;
   end if;
-
-  -- SEC-02: idempotency receipts are needed only for client retries. Expire
-  -- this member's receipts and a bounded batch of anyone's after 30 days.
-  delete from recipe_book.receipts r where r.owner_id = actor and r.created_at < now() - recipe_book.receipt_retention();
-  delete from recipe_book.receipts r where (r.owner_id, r.request_id) in (
-    select old.owner_id, old.request_id from recipe_book.receipts old
-    where old.created_at < now() - recipe_book.receipt_retention() order by old.created_at limit 200);
 
   if action = 'withdraw' then
     select * into proposal from recipe_book.proposals p where p.id = target and p.owner_id = actor for update;
