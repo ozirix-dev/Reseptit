@@ -2,17 +2,20 @@
 
 - Päivä: 10.12.2026. Kirjoittaja: Claude (Ossin pyynnöstä).
 - Peruste: [julkaisusuunnitelman](recipavo-release-polish-20261209.md) luku 2.
-- Pin: main `91327756db04a8c244e6c4bcda1619e0868e04fa`.
-- Tila: korjausehdokkaan synteettiset vastakokeet on ajettu. Varsinainen Windows-QA
-  on edelleen **NOT VERIFIED**.
+- Päivitys: 12.12.2026, Chat 4.
+- Ajon pinni: koordinoijan vahvistama täysi main-SHA, ei oletusarvoa.
+- Skriptien tiivisteet tarkistettu mainilla `5115220c79ca3c67aecb971d70f003f8e0eba6a8`.
+- Tila: aikaisemman ajolohkon synteettiset vastakokeet on ajettu.
+  Uuden revisioesitarkistuksen Windows-ajon näyttö ja varsinainen Windows-QA
+  ovat edelleen **NOT VERIFIED**.
 
 ## Mitä lohko tekee
 
 1. Varmistaa Windowsin ja PowerShell 7:n sekä eristetyn KMC QA -kloonin polun,
    originin, main-haaran, puhtaan työpuun ja näkyvän Git-indeksin.
-2. Jos paikallinen HEAD poikkeaa pinnistä, tarkistaa ensin etämainin täsmä-SHA:n
-   ja Repo Guardin tunnistuksen. Fetchin jälkeen tarkistaa haetun SHA:n ja tekee
-   vain fast-forward-päivityksen. Jo pinnattu checkout ei tarvitse Git-päivitystä.
+2. Vaatii nimenomaisen täyden `ExpectedHead`-SHA:n. Tarkistaa paikallisen
+   HEADin ja etämainin täsmäävyyden siihen ennen Inspectiä ja testejä.
+   Eri revisio pysäyttää ajon. QA-lohko ei päivitä Git-työpuuta.
 3. Vertaa ajettavien skriptien SHA-256-summia pinnattuihin LF- ja CRLF-arvoihin.
 4. Ajaa Inspectin samalla HEAD-odotteella. Ajovirhe, puuttuva Inspect-näyttö tai
    ajoa estävä diagnostiikka keskeyttää jonon. Puuttuva kuvajuuri ja pelkät
@@ -24,21 +27,35 @@
 6. Tallentaa tarkistetut tiedostot yksilölliseen kansioon KMC:n qa-results-
    hakemiston alle. SHA256SUMS.txt ja summary.json syntyvät samaan kansioon.
 
-Aja vain omalla, vapaaksi varmennetulla QA-vuorolla. Lohko ei asenna
-riippuvuuksia, aja Repairia eikä julkaise. Kuvajuurta vaativat koonnit,
+Aja vain omalla, vapaaksi varmennetulla QA-vuorolla. Chat 1 koordinoi
+revisiopinniä ja QA-kloonin valmistelua. Jos klooni on jäljessä, nykyinen
+omistaja tekee mahdollisen synkronoinnin erillisenä valtuutettuna vaiheena
+voimassa olevan Repo Guard -politiikan mukaisesti. Teknistä eväystä ei ohiteta.
+QA-ajolohko ei tee fetch-, checkout-, merge- tai muita Git-päivityksiä.
+Jos voimassa oleva ohje vaatii Repo Guard -tarkistuksen myös testiajolle,
+koordinoija varmistaa sen ennen kutsua. Tämä ei ole lupa ohittaa Repo Guardia
+tai muuttaa QA-kloonia ilman voimassa olevaa valtuutta.
+
+Lohko ei asenna riippuvuuksia, aja Repairia eikä julkaise. Kuvajuurta vaativat koonnit,
 glycemic sekä varsinaiset Pages-, integraatio- ja selaintestit ajetaan erikseen
 niiden omilla edellytyksillä.
 
 ## Lohko
 
-Liitä koko lohko PowerShell 7 -ikkunaan.
+KMC-toimitus sisältää alla olevan funktion ja samassa PowerShell 7 -lohkossa
+kutsun `Invoke-RecipavoP0Qa -ExpectedHead <vahvistettu-täysi-main-SHA>`.
+Ajon SHA on tarkistettava GitHubista ennen toimitusta; pelkkä funktion
+määrittely ei käynnistä testiä. Jos main muuttuu ennen ajoa, vanha pinni
+hylätään. Tulokset sidotaan aina testattuun SHA:han, ei liikkuvaan mainiin.
 
 ```powershell
 # Recipavo P0 Windows-QA. Aja vain omalla, vapaaksi varmennetulla KMC QA -vuorolla.
-& {
+function Invoke-RecipavoP0Qa {
+param([string]$ExpectedHead)
 $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $false
-$pin = '91327756db04a8c244e6c4bcda1619e0868e04fa'
+if ($ExpectedHead -cnotmatch '^[0-9a-f]{40}$') { throw 'QA_EXPECTED_HEAD_REQUIRED' }
+$pin = $ExpectedHead
 $root = 'D:\Projects\Staging\KMC\Reseptit-QA'
 $inspectPath = 'tools/kmc/Invoke-ReseptitQaNpmRecovery.ps1'
 $launcherPath = 'recipavo-qa-local.ps1'
@@ -187,34 +204,10 @@ function Get-QaCheckoutHead([string]$Root) {
   return $head[0]
 }
 
-function Assert-QaUpdateGuard([string]$Root) {
-  $guard = Join-Path $env:USERPROFILE '.codex/repo-guard/repo_guard.py'
-  if (-not (Test-Path -LiteralPath $guard -PathType Leaf)) { throw 'QA_REPO_GUARD_MISSING' }
-  $probe = @(& python $guard --project ozirix-dev/Reseptit --path $Root check 2>&1)
-  $probeExit = $LASTEXITCODE
-  if ($probeExit -ne 0) { throw "QA_REPO_GUARD_EXIT_$probeExit" }
-  $identity = ($probe -join [Environment]::NewLine) | ConvertFrom-Json -AsHashtable
-  if ($identity.result -cne 'PASS' -or $identity.expected -cne 'ozirix-dev/reseptit' -or
-      -not [string]::Equals($identity.git_root, $Root, [StringComparison]::OrdinalIgnoreCase)) {
-    throw 'QA_REPO_GUARD_IDENTITY_MISMATCH'
-  }
-}
-
-function Sync-QaPinnedCheckout([string]$Root, [string]$Pin, [string]$Before) {
-  if ($Before -ceq $Pin) { return }
+function Assert-QaRemoteMainPin([string]$Root, [string]$Pin) {
   $remote = @(Invoke-QaGit $Root @('ls-remote', '--exit-code', 'origin', 'refs/heads/main'))
   $expectedRef = "$Pin" + [char]9 + 'refs/heads/main'
   if ($remote.Count -ne 1 -or $remote[0] -cne $expectedRef) { throw 'QA_REMOTE_MAIN_PIN_MISMATCH' }
-
-  # An already pinned checkout does not need a Git update. A checkout update
-  # must first pass Repo Guard and retain the same clean, verified checkout.
-  Assert-QaUpdateGuard $Root
-  if ((Get-QaCheckoutHead $Root) -cne $Before) { throw 'QA_CHECKOUT_CHANGED_BEFORE_FETCH' }
-  $null = Invoke-QaGit $Root @('fetch', '--no-prune', '--no-tags', '--no-recurse-submodules', 'origin', 'refs/heads/main')
-  if ((Invoke-QaGit $Root @('rev-parse', 'FETCH_HEAD')) -cne $Pin) { throw 'QA_FETCHED_PIN_MISMATCH' }
-  if ((Get-QaCheckoutHead $Root) -cne $Before) { throw 'QA_CHECKOUT_CHANGED_BEFORE_MERGE' }
-  $null = Invoke-QaGit $Root @('merge-base', '--is-ancestor', $Before, $Pin)
-  $null = Invoke-QaGit $Root @('merge', '--ff-only', $Pin)
 }
 
 function Invoke-QaProcess([string]$Executable, [string[]]$Arguments) {
@@ -236,7 +229,9 @@ try {
     $entry = $entry.Parent
   }
   $log.headBefore = Get-QaCheckoutHead $root
-  Sync-QaPinnedCheckout $root $pin $log.headBefore
+  if ($log.headBefore -cne $pin) { throw "QA_CHECKOUT_PIN_MISMATCH: expected $pin, actual $($log.headBefore)" }
+  Assert-QaRemoteMainPin $root $pin
+  $log.remoteMainAtStart = $pin
   $log.head = Get-QaCheckoutHead $root
   if ($log.head -cne $pin) { throw 'QA_FINAL_HEAD_MISMATCH' }
   foreach ($relative in $scriptHashes.Keys) {
@@ -280,7 +275,12 @@ if ($log.result -cne 'PASS') { throw "Windows-QA: $($log.result)" }
 }
 ```
 
-Kun main etenee, pin ja tarkistussummat päivitetään tähän dokumenttiin ennen
-seuraavaa ajoa. Summat on laskettu Git-blobeista
-`6c04921c…` (`recipavo-qa-local.ps1`) ja `6dfd2d0d…`
-(`Invoke-ReseptitQaNpmRecovery.ps1`).
+Kun main etenee, koordinoija vahvistaa uuden ajon `ExpectedHead`-arvon
+ja tarkistaa ajettavien skriptien blobit ja LF/CRLF-tiivisteet. Dokumenttia
+päivitetään vain, jos skriptien sisältö tai testisopimus muuttuu.
+Tarkistussummat on laskettu Git-blobeista
+`6c04921c10cee1fca7d98b28814f4280db73a88f` (`recipavo-qa-local.ps1`) ja
+`6dfd2d0d64458f2c24a279693c2e3d19fe3e22a6`
+(`Invoke-ReseptitQaNpmRecovery.ps1`). Etämainin täsmäys kertoo ajon
+aloitushetken tilasta; mahdollinen myöhempi main-muutos ei muuta
+SHA-sidotun testikuitin revisiota.
