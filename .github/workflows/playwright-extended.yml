@@ -7,6 +7,7 @@ on:
       - ".github/workflows/playwright-extended.yml"
       - ".github/scripts/prepare-verified-browser-images.ps1"
       - ".github/scripts/test_prepare_verified_browser_images.py"
+      - "site/tests/launch-browser.ts"
   schedule:
     - cron: "17 2 * * 0"
   pull_request:
@@ -15,6 +16,7 @@ on:
       - ".github/workflows/playwright-extended.yml"
       - ".github/scripts/prepare-verified-browser-images.ps1"
       - ".github/scripts/test_prepare_verified_browser_images.py"
+      - "site/tests/launch-browser.ts"
   workflow_dispatch:
 
 permissions:
@@ -62,3 +64,51 @@ jobs:
           path: tmp/v15/
           if-no-files-found: ignore
           retention-days: 7
+
+  # CI-03 (#1189): bounded second-engine smoke. Same essential UI smoke as the
+  # required build, on Playwright's own Firefox and WebKit builds pinned by
+  # site/package-lock.json. Non-deploy and not a required check.
+  second-engine-smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [firefox, webkit]
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - name: Prepare SHA-verified browser image inputs
+        shell: pwsh
+        env:
+          IMAGE_CI_PUBLIC_ONLY: ${{ github.event_name == 'pull_request' && (github.event.pull_request.head.repo.full_name != github.repository || github.actor == 'dependabot[bot]') }}
+          IMAGE_CI_ACCESS_KEY_ID: ${{ !(github.event_name == 'pull_request' && (github.event.pull_request.head.repo.full_name != github.repository || github.actor == 'dependabot[bot]')) && secrets.IMAGE_CI_ACCESS_KEY_ID || '' }}
+          IMAGE_CI_SECRET_ACCESS_KEY: ${{ !(github.event_name == 'pull_request' && (github.event.pull_request.head.repo.full_name != github.repository || github.actor == 'dependabot[bot]')) && secrets.IMAGE_CI_SECRET_ACCESS_KEY || '' }}
+        run: ./.github/scripts/prepare-verified-browser-images.ps1
+      - name: Install dependencies
+        working-directory: site
+        run: npm ci
+      - name: Install pinned Playwright ${{ matrix.engine }}
+        working-directory: site
+        run: npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Record tested revision and browser version
+        working-directory: site
+        env:
+          PLAYWRIGHT_BROWSER_ENGINE: ${{ matrix.engine }}
+        run: |
+          echo "TESTED_SHA=$(git rev-parse HEAD)"
+          npx playwright --version
+          npx tsx -e 'import("./tests/launch-browser.ts").then(async ({ launchBrowser }) => { const b = await launchBrowser(); console.log(process.env.PLAYWRIGHT_BROWSER_ENGINE + " " + b.version()); await b.close(); })'
+      - name: Build local publishable site (no deployment)
+        working-directory: site
+        run: npm run build
+      - name: Run essential smoke on ${{ matrix.engine }}
+        working-directory: site
+        env:
+          PLAYWRIGHT_BROWSER_ENGINE: ${{ matrix.engine }}
+          BROWSER_SUITES: smoke
+        run: node scripts/run-browser-suites.mjs
