@@ -1198,7 +1198,11 @@ test("WP-05 four-language recipe printing preserves selections, nutrition and co
         assert.ok(pages > 0 && boxes.length > 0, locale + ": PDF page dictionaries");
         assert.ok(boxes.every(box => Math.abs(Number(box[1]) - 595.28) < 2 && Math.abs(Number(box[2]) - 841.89) < 2), locale + ": A4");
         await page.emulateMedia({ media: "screen" });
-        assert.equal(await selection.isVisible(), false);
+        assert.equal(await selection.count(), 1, locale + ": one full selection description after print");
+        assert.ok(await selection.isVisible(), locale + ": full selection remains visible after print");
+        assert.equal(await selection.innerText(), portionCopy[locale].title + " · " + chosen);
+        assert.equal(await portion.getAttribute("aria-describedby"), descriptionId,
+          locale + ": selection remains associated after print");
         assert.ok(await portion.isVisible());
         assert.equal(await portion.inputValue(), "1.5");
         assert.deepEqual(await nutrition.locator("[data-recipe-nutrient] dd").allInnerTexts(), macroValues);
