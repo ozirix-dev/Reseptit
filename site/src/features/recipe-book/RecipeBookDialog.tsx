@@ -179,6 +179,7 @@ export default function RecipeBookDialog({ config, onClose }: { config: BookConf
 
   async function execute(work: () => Promise<void>) {
     if (busy.current) return;
+    const origin = document.activeElement;
     busy.current = true;
     setPending(true); setNotice("");
     try { await work(); }
@@ -188,7 +189,10 @@ export default function RecipeBookDialog({ config, onClose }: { config: BookConf
         resetSession(); setNotice(lost ? "Istunto päättyi. Tallentamatonta sisältöä ei voitu säilyttää. Tarkista reseptikirjasi uudelleen kirjautumisen jälkeen." : "Kirjaudu uudelleen.");
       } else if (lastRequest.current) {
         setNotice("Kirjoituksen tulos jäi epäselväksi. Selvitä edellinen pyyntö ennen uutta kirjoitusta.");
-        requestAnimationFrame(() => retryButton.current?.focus());
+        requestAnimationFrame(() => {
+          const active = document.activeElement;
+          if (active === origin || active === null || active === document.body) retryButton.current?.focus();
+        });
       } else if (error instanceof BookError && error.code === "40001") {
         setNotice("Resepti tai ehdotus on muuttunut. Avaa ajantasainen versio uudelleen.");
       } else setNotice("Toiminto ei valmistunut. Tarkista tiedot ja yritä uudelleen.");
@@ -341,7 +345,12 @@ export default function RecipeBookDialog({ config, onClose }: { config: BookConf
   function retryWrite() {
     const request = lastRequest.current;
     if (!request) return;
+    const origin = document.activeElement;
     void execute(request.retry).then(() => requestAnimationFrame(() => {
+      // A retry can remove its button. Restore that lost focus, but preserve
+      // a later user choice made before this deferred callback runs.
+      const active = document.activeElement;
+      if (active !== origin && active !== null && active !== document.body) return;
       if (lastRequest.current) retryButton.current?.focus();
       else (recipeTitle.current ?? emailInput.current ?? closeButton.current)?.focus();
     }));
