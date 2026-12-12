@@ -3,6 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import type { RecipeLocale } from "../../types/content";
 import { privacyCopy, privacyEmail, privacyLocaleFromPath, privacyPaths } from "./privacy-copy";
 import { feedbackPrivacy } from "../feedback/feedback-copy";
+import { recipeBookPrivacy } from "./recipe-book-privacy";
 import { applyAnalyticsChoice, type AnalyticsChoiceFailure } from "./choice-feedback";
 import { cloudflareBeaconConfigured } from "./cloudflare-beacon";
 import { analyticsAvailable, getAnalyticsChoice, setAnalyticsChoice, subscribeToAnalyticsChoice, trackPageview } from "./analytics";
@@ -80,6 +81,10 @@ export function PrivacyPage({ locale }: { locale: RecipeLocale }) {
     <AnalyticsChoice locale={locale} />
     <h2>{feedbackPrivacy[locale].heading}</h2>
     <p>{feedbackPrivacy[locale].body}</p>
+    <h2>{recipeBookPrivacy[locale].heading}</h2>
+    <p>{recipeBookPrivacy[locale].account} <a href="https://supabase.com/privacy">Supabase</a></p>
+    <p>{recipeBookPrivacy[locale].recipes}</p>
+    <p>{recipeBookPrivacy[locale].retention}</p>
     <h2>{labels.rights}</h2>
     <p>{labels.exercise} <a href="https://tietosuoja.fi/">{labels.regulator}</a></p>
   </div></article>;
