@@ -15,7 +15,7 @@ import { Link, useLocation, useNavigate, useNavigationType, useOutletContext, ty
 import { useContent } from "@/lib/content";
 import { glycemicLoadPath, recipeIndexPath, recipeLocaleFromPath, recipeUi } from "./recipe-i18n";
 import { formatRecipeIngredient, hasFractionalEgg, ingredientNumberLocales, nextServingCount } from "./servings";
-import { toolUi } from "./recipe-tools";
+import { NutritionEvidenceDisclosure, toolUi } from "./recipe-tools";
 import { recipeInstructionId } from "./instruction-metadata";
 import { publishedGlycemicLoadForRecipe } from "./glycemic-load-display";
 import { sourceReviewNotice } from "./source-review-notices";
@@ -143,7 +143,7 @@ function RecipePageContent({ entry, visit }: { entry: string | null; visit: stri
     </Link>
   </p>;
   const portionWords = portionCopy[locale];
-  const portionCarbs = withholdNutrition ? null : originalPortionCarbs(recipe.nutrition, portionEvidence);
+  const portionCarbs = withholdNutrition ? null : originalPortionCarbs(recipe.nutrition, portionEvidence, recipe.nutritionEvidenceStatus);
   const scaled = glycemicLoad ? originalPortionGk(glycemicLoad, eatenPortion) : null;
   const display = scaled ? formatOriginalPortionGk(scaled.estimate, numberLocale, !!glycemicLoad?.assessmentType, scaled.rangeOnly) : null;
   const glValue = display?.value ? `${glApprox}${display.value}` : "";
@@ -211,7 +211,10 @@ function RecipePageContent({ entry, visit }: { entry: string | null; visit: stri
       <section className="recipe-panel recipe-nutrition" data-nutrition-scope="ORIGINAL_RECIPE"><h2>{hasGkVariant ? gkScopeUi[locale].originalNutrition : tools.nutritionAndGk}</h2>{hasGkVariant?<p className="recipe-disclosure" data-macro-separation="gk-only"><strong>{gkScopeUi[locale].macroNotice}</strong></p>:null}
         <section className="recipe-nutrition__serving" aria-labelledby="recipe-nutrition-serving-title" data-print-recipe-nutrition>
           <h3 id="recipe-nutrition-serving-title">{tools.nutritionPerRecipeServing}</h3>
-          <p className="recipe-disclosure" data-f25-nutrition-status={withholdNutrition ? "SOURCE_REVIEW_WITHHELD" : undefined}>{withholdNutrition ? "Ravintoarvojen julkaisu on keskeytetty, koska annoksen ainesosakohtainen laskenta tai tuotematch ei ole vielä hyväksyttävä. Lähtöarvoja ei näytetä virheellisen tarkkoina. Katso reseptin lähdehuomautus." : nutritionItems.length ? tools.nutrition : tools.missing}</p>
+          {withholdNutrition ? <p className="recipe-disclosure" data-f25-nutrition-status="SOURCE_REVIEW_WITHHELD">Ravintoarvojen julkaisu on keskeytetty, koska annoksen ainesosakohtainen laskenta tai tuotematch ei ole vielä hyväksyttävä. Lähtöarvoja ei näytetä virheellisen tarkkoina. Katso reseptin lähdehuomautus.</p> : <>
+            <NutritionEvidenceDisclosure recipe={recipe} />
+            {nutritionItems.length ? <p className="recipe-disclosure">{tools.nutrition}</p> : null}
+          </>}
           {!withholdNutrition ? <>
             <dl className="nutrition-list">
               {/* The public recipe contract has no approved energy or micronutrient fields yet. */}

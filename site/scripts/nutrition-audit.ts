@@ -1,55 +1,18 @@
-import {isScopedPolyolEvidence,loadScopedPolyolC} from './gk80-polyol-c';
-import {isRecoveryEvidence,loadRecovery} from "./gk80-uunikanapasta";
-import { readFile, writeFile, mkdir, readdir } from "node:fs/promises";
+import { isScopedPolyolEvidence } from './gk80-polyol-c';
+import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { nutritionProvenance } from "./nutrition-provenance";
 import path from "node:path";
 import { auditTranslations } from "./translation-audit";
 import { calculate, type Calculation, type IngredientInput } from "./nutrition-model";
-import { verifyNutritionEvidence } from "./nutrition-evidence";
-import { nutritionKeys, resolveNutritionFieldApproval, type NutritionBatchRecipe } from "./nutrition-field-approval";
+import { createNutritionEvidenceChecker } from "./nutrition-evidence-check";
+import { nutritionKeys } from "./nutrition-field-approval";
 const root = path.resolve(import.meta.dirname, "../..");
 const audit = await auditTranslations();
 const calculatedAt = new Date().toISOString().slice(0, 10);
 const provenance = await nutritionProvenance(root);
 const sourceHashes: Record<string, string> = Object.fromEntries(await Promise.all(audit.publishedSources.map(async (recipe) => [recipe.path, createHash("sha256").update((await readFile(path.join(root, recipe.path), "utf8")).replaceAll("\r\n", "\n")).digest("hex")] as const)));
-const batchDirectory = path.join(root, "docs/nutrition/batches");
-const batchFiles = await readdir(batchDirectory).catch((error: NodeJS.ErrnoException) => error.code === "ENOENT" ? [] : Promise.reject(error));
-const batches = new Map<string, Map<string, NutritionBatchRecipe>>();
-for (const filename of batchFiles.filter((name) => name.endsWith(".json"))) {
-  const batch = JSON.parse(await readFile(path.join(batchDirectory, filename), "utf8")) as { batchId?: string; recipes?: NutritionBatchRecipe[] };
-  if (!batch.batchId || filename !== `${batch.batchId}.json` || !Array.isArray(batch.recipes) || batches.has(batch.batchId)) throw new Error(`Invalid or duplicate nutrition batch manifest: ${filename}`);
-  const entries = new Map<string, NutritionBatchRecipe>();
-  for (const entry of batch.recipes) {
-    const previous = entry.recipeId ? entries.get(entry.recipeId) : undefined;
-    if ((entry.partialNutrition !== undefined && (!entry.recipeId || previous))
-        || previous?.partialNutrition !== undefined) {
-      throw Error("Invalid or duplicate partial nutrition batch entry: " + filename);
-    }
-    if (entry.recipeId) entries.set(entry.recipeId, entry);
-  }
-  batches.set(batch.batchId, entries);
-}
-const evidenceDirectory = path.join(root, "docs/nutrition/calculations");
-const evidenceFiles = await readdir(evidenceDirectory).catch((error: NodeJS.ErrnoException) => error.code === "ENOENT" ? [] : Promise.reject(error));
-const evidenceByRecipe = new Map<string, Calculation>();
-for (const filename of evidenceFiles.filter((name) => name.endsWith(".json"))) {
-  const evidence = JSON.parse(await readFile(path.join(evidenceDirectory, filename), "utf8")) as Calculation;
-  if (!evidence.recipeId || evidenceByRecipe.has(evidence.recipeId)) throw new Error(`Duplicate or invalid nutrition evidence recipeId in ${filename}`);
-  if (filename !== `${evidence.recipeId}.json`) throw new Error(`Nutrition evidence filename must match recipeId: ${filename}`);
-  if (isRecoveryEvidence(evidence)) await loadRecovery(root,evidence.recipeId);
-  if (isScopedPolyolEvidence(evidence)) await loadScopedPolyolC(root,evidence.recipeId);
-  evidenceByRecipe.set(evidence.recipeId, evidence);
-}
-const publishedRecipeIds = new Set(audit.publishedSources.map((recipe) => recipe.data.recipe_id));
-for (const recipeId of evidenceByRecipe.keys()) if (!publishedRecipeIds.has(recipeId)) throw new Error(`Nutrition evidence has no published source recipe: ${recipeId}`);
-for (const [batchId, entries] of batches) {
-  for (const [recipeId, entry] of entries) {
-    if (entry.partialNutrition !== undefined && evidenceByRecipe.get(recipeId)?.batchId !== batchId) {
-      throw Error("Partial nutrition approval has no matching calculation: " + recipeId);
-    }
-  }
-}
+const checkNutrition = await createNutritionEvidenceChecker(root, new Set(audit.publishedSources.map(recipe => recipe.data.recipe_id)));
 const translationsByRecipe = new Map<string, typeof audit.publishedTranslations>();
 for (const translation of audit.publishedTranslations) {
   const group = translationsByRecipe.get(translation.data.recipe_id) ?? [];
@@ -58,17 +21,8 @@ for (const translation of audit.publishedTranslations) {
 }
 const inventory = await Promise.all(audit.publishedSources.map(async (recipe) => {
   const translations = translationsByRecipe.get(recipe.data.recipe_id) ?? [];
-  const evidence = evidenceByRecipe.get(recipe.data.recipe_id) ?? null;
-  const batchEntry = evidence?.batchId ? batches.get(evidence.batchId)?.get(recipe.data.recipe_id) : undefined;
-  const approval = evidence ? await resolveNutritionFieldApproval(root, evidence, batchEntry?.partialNutrition) : undefined;
-  const checked = verifyNutritionEvidence(recipe.data, evidence, translations, approval);
-  const { values } = checked;
-  const batchErrors = evidence && !batchEntry
-    ? [`calculation evidence is not listed in a matching batch manifest (${evidence.batchId ?? "missing batchId"})`]
-    : [];
-  const evidenceErrors = [...checked.errors, ...batchErrors];
-  const conflicts = values.carbs_net_per_serving_g != null && values.carbs_total_per_serving_g != null && values.carbs_net_per_serving_g > values.carbs_total_per_serving_g;
-  const status = conflicts || (evidence !== null && evidenceErrors.length > 0) ? "CONFLICT REQUIRES REVIEW" : checked.status;
+  const checked = await checkNutrition(recipe.data, translations);
+  const { values, evidence, status, evidenceErrors } = checked;
   const complete = status === "ESTIMATE WITH EVIDENCE";
   const partial = status === "PARTIAL ESTIMATE WITH EVIDENCE";
   const evidencePath = evidence ? `docs/nutrition/calculations/${recipe.data.recipe_id}.json` : null;

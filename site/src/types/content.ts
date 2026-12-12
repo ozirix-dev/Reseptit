@@ -20,6 +20,7 @@ export interface ArticleEntry {
 }
 
 export type RecipeLocale = "fi" | "en" | "sv" | "th";
+export type RecipeNutritionEvidenceStatus = "current_estimate" | "partial_estimate" | "unverified_estimate" | "unavailable" | "review_required";
 export type RecipeCategoryName = "alkuruoka" | "paaruoka" | "jalkiruoka" | "leivonnainen" | "aamupala" | "valipala";
 export type RecipeDietClass = "keto" | "vhh_tiukka" | "vhh_valjempi";
 /** Independently reviewed dietary compatibility, never inferred from keto or VHH. */
@@ -80,6 +81,8 @@ export interface RecipeEntry {
   timeTotalMin: number | null;
   difficulty: string | null;
   tags: string[];
+  /** Derived from canonical FI calculation evidence; absent older payloads remain unverified. */
+  nutritionEvidenceStatus?: RecipeNutritionEvidenceStatus;
   nutrition: {
     carbsNetG: number | null;
     carbsTotalG: number | null;

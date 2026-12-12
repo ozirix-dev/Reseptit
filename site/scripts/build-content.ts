@@ -6,6 +6,7 @@ import { projectEggMethod, projectIngredientList } from "./public-ingredient-lis
 import { siteTarget } from "../src/content/site-target";
 import { recipeDifficultyLabel } from "../src/features/recipes/recipe-i18n";
 import { createHash } from "node:crypto";
+import { createNutritionEvidenceChecker, nutritionEvidenceDisplayStatus } from "./nutrition-evidence-check";
 import { execFileSync } from "node:child_process";
 import { marked } from "marked";
 import { publicRecipeQualityHold } from "./recipe-quality-holds";
@@ -249,14 +250,31 @@ async function buildRecipes(): Promise<RecipeEntry[]> {
   const published = [];
   for (const filePath of paths) {
     const relativePath = path.relative(repoDir, filePath).replaceAll("\\", "/");
-    const parsed = parseMarkdown(projectPublishedMarkdown(relativePath, await readFile(filePath, "utf8")));
+    const canonicalMarkdown = await readFile(filePath, "utf8");
+    const canonicalParsed = parseMarkdown(canonicalMarkdown);
+    const projectedMarkdown = projectPublishedMarkdown(relativePath, canonicalMarkdown);
+    const parsed = projectedMarkdown === canonicalMarkdown ? canonicalParsed : parseMarkdown(projectedMarkdown);
     if (!parsed) continue;
     if (parsed.data.status === "draft") continue;
     // Exact safety quarantine retains sealed source/GK evidence while suppressing public routes.
     if (isPublicRecipeQuarantined(String(parsed.data.recipe_id ?? ""))) continue;
     if (parsed.data.status !== "published") throw new Error(`Recipe status must be draft or published: ${filePath}`);
     const data = recipeFrontmatterSchema.parse(parsed.data);
-    published.push({ filePath, relativePath, parsed, data });
+    // Calculation hashes bind the canonical accounting inputs, not public copy edits.
+    const canonicalData = parsed === canonicalParsed ? data : recipeFrontmatterSchema.parse(canonicalParsed?.data);
+    published.push({ filePath, relativePath, parsed, data, canonicalData });
+  }
+  const checkNutrition = await createNutritionEvidenceChecker(repoDir);
+  const nutritionStates = new Map<string, RecipeEntry["nutritionEvidenceStatus"]>();
+  for (const { canonicalData } of published.filter(({ canonicalData }) => canonicalData.language === "fi")) {
+    const translations = published.filter(entry => entry.canonicalData.recipe_id === canonicalData.recipe_id
+      && entry.canonicalData.language !== "fi").map(entry => ({ path: entry.relativePath, data: entry.canonicalData }));
+    const checked = await checkNutrition(canonicalData, translations);
+    const status = nutritionEvidenceDisplayStatus(checked);
+    if (status === "review_required") {
+      throw new Error(`Conflicting published nutrition evidence for ${canonicalData.recipe_id}: ${checked.evidenceErrors.join("; ")}`);
+    }
+    nutritionStates.set(canonicalData.recipe_id, status);
   }
   const finnishBySlug = new Map(published.filter(({data}) => data.language === "fi")
     .map(({data}) => [data.url_slug, data.recipe_id]));
@@ -268,6 +286,8 @@ async function buildRecipes(): Promise<RecipeEntry[]> {
   const localizedRoutes = new Map(published.map(({data}) =>
     [data.recipe_id + ":" + data.language, routeForRecipe(data.language, data.url_slug)]));
   for (const { filePath, relativePath, parsed, data } of published) {
+    const nutritionEvidenceStatus = nutritionStates.get(data.recipe_id);
+    if (!nutritionEvidenceStatus) throw new Error(`Published recipe has no canonical Finnish nutrition source: ${relativePath}`);
     // Preserve the reviewed Markdown bytes. Resolve historical self-links in
     // the public projection using the same published routes as the site.
     const publicMarkdown = parsed.content.replace(
@@ -369,6 +389,7 @@ async function buildRecipes(): Promise<RecipeEntry[]> {
         sizes: data.image.sizes ?? null,
         srcSet: data.image.srcset?.map((item) => `${baseUrl}/kuvat/${item.src} ${item.width}w`).join(", ") ?? null,
       } : null,
+      nutritionEvidenceStatus,
       nutrition: {
         carbsNetG: data.carbs_net_per_serving_g ?? null, carbsTotalG: data.carbs_total_per_serving_g ?? null,
         proteinG: data.protein_per_serving_g ?? null, fatG: data.fat_per_serving_g ?? null,

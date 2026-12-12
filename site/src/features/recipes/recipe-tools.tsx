@@ -1,5 +1,49 @@
-import type { RecipeLocale } from "@/types/content";
+import type { RecipeEntry, RecipeLocale, RecipeNutritionEvidenceStatus } from "@/types/content";
 import { RecipeCopyright } from "./recipe-copyright";
+
+export const nutritionEvidenceUi: Record<RecipeLocale, Record<RecipeNutritionEvidenceStatus, string>> = {
+  fi: {
+    current_estimate: "Ravintoarvio perustuu tämän reseptin dokumentoituun laskelmaan.",
+    partial_estimate: "Osittainen ravintoarvio: laskentaperuste on saatavilla vain osalle arvoista.",
+    unverified_estimate: "Ravintoarvio: laskentaperustetta ei ole vahvistettu nykyiselle reseptille.",
+    unavailable: "Tämän reseptin ravintoarvoja ei tällä hetkellä näytetä.",
+    review_required: "Ravintoarvion laskentaperuste vaatii tarkistuksen.",
+  },
+  en: {
+    current_estimate: "Nutrition estimate based on a documented calculation for this recipe.",
+    partial_estimate: "Partial nutrition estimate: a calculation basis is available for only some values.",
+    unverified_estimate: "Nutrition estimate: the calculation basis has not been verified for the current recipe.",
+    unavailable: "Nutrition values are currently unavailable for this recipe.",
+    review_required: "The calculation basis for this nutrition estimate requires review.",
+  },
+  sv: {
+    current_estimate: "Näringsuppskattning baserad på en dokumenterad beräkning för det här receptet.",
+    partial_estimate: "Partiell näringsuppskattning: beräkningsunderlag finns endast för vissa värden.",
+    unverified_estimate: "Näringsuppskattning: beräkningsunderlaget har inte verifierats för det aktuella receptet.",
+    unavailable: "Näringsvärdena för det här receptet visas för närvarande inte.",
+    review_required: "Beräkningsunderlaget för näringsuppskattningen behöver granskas.",
+  },
+  th: {
+    current_estimate: "ค่าประมาณโภชนาการอ้างอิงการคำนวณที่มีเอกสารประกอบสำหรับสูตรนี้",
+    partial_estimate: "ค่าประมาณโภชนาการบางรายการ: มีข้อมูลรองรับการคำนวณเพียงบางค่า",
+    unverified_estimate: "ค่าประมาณโภชนาการ: ยังไม่ได้ยืนยันข้อมูลที่ใช้คำนวณสำหรับสูตรปัจจุบัน",
+    unavailable: "ขณะนี้ยังไม่แสดงข้อมูลโภชนาการของสูตรนี้",
+    review_required: "ข้อมูลที่ใช้คำนวณค่าประมาณโภชนาการนี้ต้องได้รับการตรวจสอบ",
+  },
+};
+
+export function publicNutritionEvidenceStatus(recipe: Pick<RecipeEntry, "nutrition" | "nutritionEvidenceStatus">): RecipeNutritionEvidenceStatus {
+  // Older payloads must not gain a calculation claim merely by having numbers.
+  return recipe.nutritionEvidenceStatus
+    ?? (Object.values(recipe.nutrition).some(value => value !== null) ? "unverified_estimate" : "unavailable");
+}
+
+export function NutritionEvidenceDisclosure({ recipe }: { recipe: RecipeEntry }) {
+  const status = publicNutritionEvidenceStatus(recipe);
+  return <p className="recipe-disclosure" data-nutrition-evidence={status}>
+    {nutritionEvidenceUi[recipe.locale][status]}
+  </p>;
+}
 
 export const toolUi = {
   fi: {

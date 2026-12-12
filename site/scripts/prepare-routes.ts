@@ -90,7 +90,7 @@ const coverageRows = originalRecipes.map(recipe => {
     recipeId: recipe.recipeId,
     numeric: !withheld && result?.status === "CALCULATED",
     recordedOmissions: (result?.omittedAvailableCarbohydratePerServingG ?? 0) > 0,
-    carbs: withheld ? null : originalPortionCarbs(recipe.nutrition, evidence),
+    carbs: withheld ? null : originalPortionCarbs(recipe.nutrition, evidence, recipe.nutritionEvidenceStatus),
     evidence: withheld && evidence ? { driver: evidence.driver, ingredientPortion: evidence.ingredientPortion } : evidence,
     pending: pending.has(recipe.recipeId),
   };

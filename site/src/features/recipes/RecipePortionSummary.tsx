@@ -2,6 +2,7 @@ import { RecipePrintFallback } from "@/features/glycemic-load/GlycemicLoadEviden
 import { Link } from "react-router-dom";
 import { useId, useState } from "react";
 import type { RecipeEntry, RecipeLocale } from "../../types/content";
+import { NutritionEvidenceDisclosure } from "./recipe-tools";
 import { eatenPortions, reviewedIngredientPortions, scalePortionRange, verbalGkForPortion, type CarbohydrateChoice, type CarbohydrateComparison, type IngredientPortion, type NamedGkAlternative, type originalPortionGk, type PortionCarbs, type PortionEvidence, type SideCarbohydrate } from "./gk-portion";
 import type { GkRange } from "./gk-estimate";
 import { formatGlycemicLoadNumber } from "./gk80-format";
@@ -370,6 +371,7 @@ export function RecipePortionSummary({ recipe, evidence, carbs, multiplier, batc
         <div><dt>{t.carbs}</dt><dd data-portion-carbohydrate={carbs.definition}>{t.about} {describeCarbs(scalePortionRange(carbs.range, multiplier), locale)} {locale === "th" ? "กรัม" : "g"}</dd></div>
       </dl> : <p className="recipe-disclosure">{t.missingCarbs}</p>}
       {carbs ? <p className="recipe-disclosure">{t[carbs.definition]}</p> : null}
+      {carbs?.source === "recipe_nutrition" ? <NutritionEvidenceDisclosure recipe={recipe} /> : null}
       {ingredientPortions.map((ingredientPortion, index) =>
         <IngredientPortionDetails key={index} ingredient={ingredientPortion} locale={locale} multiplier={multiplier} />)}
     </div>
