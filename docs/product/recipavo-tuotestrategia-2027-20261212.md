@@ -23,9 +23,10 @@ mittauksen tai tutkimuksen.
    FI-reseptiä, 517 käännöstä kolmelle kielelle, 12 ruoka-opasartikkelia,
    GK-opas, monipuolinen haku (kategoria, ruokavalio, gluteeniton, aika,
    keittiö, raaka-aineryhmä, GK-luokka), annoslaskuri, työvaiheiden ruksaus ja
-   tulostus. Etusivun ensimmäinen näkymä on kuitenkin otsikko ”Reseptit” ja
-   aakkosjärjestetty lista aamupaloja. Valmis Recipavo-hero, reseptikirja ja
-   palautelomake ovat tuotannossa pois päältä.
+   tulostus. Etusivun lupaus on kuitenkin ”Maailman makuja kotikeittiöön”:
+   GK ja lasketut hiilihydraatit mainitaan vasta toisessa kappaleessa
+   (”osasta reseptejä”). Reseptikirja ja palautelomake ovat tuotannossa
+   pois päältä.
 2. **Kehitys on painottunut prosessiin, ei käyttäjään.** [V] Viimeisten 40
    yhdistetyn PR:n joukossa on noin 5 suoraan käyttäjälle näkyvää muutosta;
    loput ovat reseptien lähdenäyttöä, CI:tä, beaconin työpuutestejä,
@@ -45,8 +46,8 @@ mittauksen tai tutkimuksen.
    Recipavon ristiinlöydettävyys sekä (b) yksi merkitty kumppanuus- tai
    affiliate-kokeilu VHH-segmentissä. Maksullinen ”Plus” vasta, kun
    palaavia käyttäjiä on mitattu.
-5. **P0 (7–14 pv):** (1) Etusivun arvolupaus ja kuratoidut aloituspolut
-   tuotantoon, (2) kuluttajan ”Suosikit” ilman kirjautumista
+5. **P0 (7–14 pv):** (1) Etusivun nykyisen lupauksen terävöittäminen ja
+   ravintoon perustuvat aloituspolut, (2) kuluttajan ”Suosikit” ilman kirjautumista
    (selaimen localStorage) ja keittiötila (näyttö hereillä), (3) mittauksen
    lähtötaso (Search Console + Plausible + Cloudflare) ennen tavoitteita.
 
@@ -118,7 +119,7 @@ julkisesta ravintosopimuksesta.
 | Recipe-JSON-LD (nimi, kuva, aika, annokset, ainekset, HowToStep) | **Tuotannossa** [V]; ei `nutrition.calories`, `recipeCuisine` eikä arvioita | `aloo-paratha/index.html` |
 | Plausible-tapahtumat suostumuksella (12 tapahtumaa, mm. haku, nollahaku, Start/Complete Cooking) | **Koodissa**; tuotannon tapahtumavirtaa ei varmennettu [V/H] | `analytics.ts`, #1108 |
 | Aiheeseen liittyvät reseptilinkit (#1178, #1180) | **Mainissa, ei vielä tuotannossa** [V] | 17 committia tuotantoa edellä |
-| Recipavo-hero + etusivun esikatselu | **Valmis, mutta kovakoodattu pois tuotannosta** (`!siteTarget.production`) [V] | `recipavo-hero.ts:67` |
+| Recipavo-hero, kuratoidut ”Kokeile näitä” -reseptit ja kategoriapolut (myös Keto, VHH) | **Tuotannossa** [V] (`isRecipavoHeroEnabled()` palauttaa tuotannossa `true`; julkaisu käyttää `RECIPAVO_BUILD_TARGET=production`). Vain esikatselukytkin on estetty tuotannossa. | `recipavo-hero.ts:66–72`, julkaisuloki |
 | Palautelomake (Turnstile + D1) | **Valmis, tuotannossa `off`** [V] | julkaisuloki: `RELEASE_FEEDBACK_MODE: off` |
 | Oma reseptikirja (Supabase, kirjautuminen) | **Pilotti, tuotannossa `off`** [V] | julkaisuloki: `RELEASE_BOOK_MODE: off` |
 | Cloudflare Web Analytics -beacon suostumuksella | **Valmis, token tyhjä** [V] | julkaisuloki: `CF_BEACON_TOKEN:` tyhjä |
@@ -128,16 +129,26 @@ julkisesta ravintosopimuksesta.
 
 ### 2.3 Etusivu käyttäjän silmin [V]
 
-Esirenderöidyn FI-etusivun järjestys: brändirivi ”Reseptit – Selkeitä
-reseptejä arkeen”, valikko (Reseptit, Ruokaopas, Verensokeri ja ruoka),
-H1 **”Reseptit”**, yksi kuvauslause, hakukenttä ja suodattimet, ”Löytyi 560
-reseptiä” ja sen jälkeen aakkosjärjestyksessä aamupalat (Aamiaisquesadilla,
-Aamiaistostadat, Aloo paratha, …). Title on ”Reseptit | Recipavo”.
+Tuotantokohteella (`RECIPAVO_BUILD_TARGET=production`) esirenderöidyn
+FI-etusivun järjestys: brändirivi ”Recipavo – Reseptejä joka päivään”,
+valikko (Reseptit, Ruokaopas, Verensokeri ja ruoka), H1 **”Maailman makuja
+kotikeittiöön”**, kaksi kappaletta (haku ja annosmäärä; neljä kieltä ja
+”osasta reseptejä” ravintoarvot ja GK-arvio), hakukenttä ja suodattimet,
+”Kokeile näitä reseptejä” (9 kuratoitua korttia), ”Selaa kaikkia reseptejä
+(560)” sekä ”Mitä tänään kokattaisiin?” -linkit (Pääruoat, Aamupalat,
+Välipalat, Leivonnaiset, Jälkiruoat, Keto, VHH). Title on ”Maailman makuja
+kotikeittiöön | Recipavo”.
 
-[P] Ensikertalainen ei näe, miksi Recipavo on erilainen: GK, lasketut
-hiilihydraatit, neljä kieltä tai VHH-valikoima eivät näy ensimmäisessä
-näkymässä. Etusivun HTML on 16,7 kB ja JS 157 kB gzipattuna (budjetit 32 kB ja
-220 kB), joten nopeus ei ole este.
+*Korjaus 12.12.: ensimmäinen versio kuvasi tämän kohdan väärin paikallisesta
+ei-tuotantobuildista (H1 ”Reseptit” ja aakkoslista). Riippumaton katselmointi
+osoitti virheen; tämä kuvaus on tarkistettu tuotantokohteen buildista.*
+
+[P] Etusivu on toimiva, mutta lupaus ”Maailman makuja” on sama kuin monella
+kansainvälisellä reseptisivustolla. Recipavon erottava tieto (lasketut
+hiilihydraatit, GK) on toissijaisessa kappaleessa, ja aloituspoluista puuttuvat
+ravintoon perustuvat polut (matala GK, netto-CHO-raja) ja nopeus (alle 30 min).
+Kuratoiduissa korteissa ei näy ravintotietoa. Etusivun HTML on 14,1 kB ja JS
+157 kB gzipattuna (budjetit 32 kB ja 220 kB), joten nopeus ei ole este.
 
 ### 2.4 Testit ja build tässä arviossa [V]
 
@@ -180,7 +191,7 @@ parannus 2).
 
 ### Heikkoudet [V/P]
 
-- Arvolupaus ei näy; etusivu on lista.
+- Etusivun lupaus (”Maailman makuja”) ei kerro Recipavon erosta; ravintotieto on toissijaisena.
 - **Ei mitään syytä palata:** ei suosikkeja ilman kirjautumista, ei
   kokoelmia, ei ostoslistaa, ei sähköpostia.
 - Keittiökäyttö puutteellinen: näyttö sammuu, ei ajastimia, ohjetekstin
@@ -242,7 +253,7 @@ lukuun 14.
 | --- | --- | --- | --- |
 | Ensikontakti | Hakukoneesta reseptisivulle | ✓ | Recipe-JSON-LD, sivukartta, hreflang. Lisää `nutrition.calories`, kun kcal hyväksytään, ja `recipeCuisine` (Googlen suositus). |
 | | Somesta | ◐ | Ei jakopainiketta eikä Pinterest-ystävällistä pystykuvaa. [H] |
-| | Etusivu ja ensimmäiset sekunnit | ✗ | H1 ”Reseptit” ja aakkoslista. **P0: arvolupaus + 4–6 aloituspolkua.** |
+| | Etusivu ja ensimmäiset sekunnit | ◐ | Hero, kuratoidut reseptit ja kategoriapolut ovat tuotannossa; lupaus ei kerro ravintotiedon erosta. **P0: terävöitä lupaus ja lisää ravinto- ja aikapolut.** |
 | | Luottamus | ◐ | Tietoa resepteistä -osio kertoo tekoälystä ja testauksen puutteesta rehellisesti. Lisää ”Miten laskemme” -sivu (GK-opas on jo olemassa). |
 | Löytäminen | Haku, kategoriat, ruokavalio, aika | ✓ | Kilpailijatasoa. |
 | | Käytettävissä olevat ainekset | ◐ | Raaka-aineryhmä (7) ja tekstihaku AND-ehdolla. ”Mitä kaapista” -haku on deterministisesti toteutettavissa (luku 8). |
@@ -330,16 +341,16 @@ Tuotantosivua ei voitu katsoa selaimella.
 
 | Osa-alue | Arvio | Suurin parannus |
 | --- | --- | --- |
-| Brändi | ◐ Header sanoo ”Reseptit”, title ”Recipavo”. Hero, joka korjaa tämän, on valmis mutta pois. | Ota hero käyttöön (P0) |
+| Brändi | ✓ Recipavo-brändi ja hero tuotannossa; lupaus ”Maailman makuja” ei erotu | Terävöitä lupaus (P0) |
 | Värit ja typografia | ✓ Rauhallinen vihreä, serif-otsikot, system-ui. Ohje kieltää turhan uudistuksen. | Ei muutosta |
 | Ruokakuvat | ◐ Paljon tekoälykuvitusta, merkitty. [H] luottamusvaikutus. | Oikeat kuvat 20 suosituimpaan (P2) |
-| Etusivu | ✗ Lista, ei polkuja | P0 |
+| Etusivu | ◐ Hero, 9 kuratoitua reseptiä ja kategoriapolut; ei ravinto- eikä aikapolkuja | P0 |
 | Reseptikortit | ◐ Kategoria, aika, vaikeus, kuvaus | Netto-CHO/GK-merkki, suosikkisydän (P0–P1) |
 | Navigointi | ✓ 3 kohtaa + kielivalinta | Lisää ”Suosikit” P0:ssa |
 | Mobiili | ✓ responsiivinen, 44 px kosketus (ohje) | keittiötila |
 | Saavutettavuus | ✓ vahva (fokuksen hallinta, aria, testit) | säilytä portti |
 | Johdonmukaisuus | ✓ | – |
-| Kansainvälinen uskottavuus | ◐ EN/SV/TH-etusivut ovat samaa listaa | Kielikohtainen hero ja aloituspolut |
+| Kansainvälinen uskottavuus | ◐ Hero on käännetty neljälle kielelle | Kielikohtaiset ravintopolut |
 
 ---
 
@@ -481,7 +492,7 @@ erillisiä portteja.
 | # | Ehdotus | KA | Kaup | Pal | Hank | Ero | Tot | Yll | **Yht** | Vaihe |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
 | 1 | Search Console + mittauksen lähtötaso | 10 | 12 | 5 | 9 | 2 | 10 | 5 | **53** | P0 (edellytys) |
-| 2 | Etusivun arvolupaus + aloituspolut (hero on valmis) | 24 | 10 | 8 | 8 | 8 | 9 | 5 | **72** | P0 |
+| 2 | Etusivun lupauksen terävöitys + ravinto- ja aikapolut (hero on jo tuotannossa) | 22 | 10 | 8 | 8 | 8 | 10 | 5 | **71** | P0 |
 | 3 | Suosikit ilman tiliä (localStorage) + Suosikit-sivu | 25 | 8 | 14 | 3 | 3 | 9 | 5 | **67** | P0 |
 | 4 | Keittiötila: näyttö hereillä | 20 | 2 | 6 | 2 | 3 | 10 | 5 | **48** | P0 |
 | 5 | Ruokavalio- ja kokoelmalaskeutumissivut (4 kieltä) | 22 | 12 | 6 | 10 | 8 | 8 | 4 | **70** | P1 |
@@ -503,7 +514,7 @@ erillisiä portteja.
 | 21 | Tekoälyavustaja | 15 | 6 | 6 | 3 | 5 | 2 | 1 | **38** | P3 |
 | 22 | Mainokset | 0 | 6 | 0 | 0 | 0 | 6 | 3 | **15** | STOP nyt |
 
-**Suuri arvo pienellä työllä:** #2 (hero on jo koodissa), #3, #4, #15, #11.
+**Suuri arvo pienellä työllä:** #2 (muutetaan olemassa olevaa heroa), #3, #4, #15, #11.
 
 ---
 
@@ -521,15 +532,17 @@ Jokainen kohta on oma rajattu PR ja kulkee nykyiset portit.
   Start Cooking, tulostukset. Ei uusia työkaluja.
 
 **P0-B. Etusivu kertoo, miksi Recipavo** (toteutus: Codex; UX: Chat 5; julkaisu: Chat 1)
-- Ota olemassa oleva Recipavo-hero tuotantoon. Hyväksymisehto: H1 kertoo
-  lupauksen, esim. FI ”Reseptit, joiden hiilihydraatit on laskettu”
-  (lopullinen sanamuoto Chat 5 + Chat 3; ei terveysväitettä).
-- 4–6 aloituspolkua olemassa oleviin suodattimiin: *Matalan GK:n reseptit*,
-  *Keto ja VHH*, *Valmis alle 30 minuutissa*, *Aamupalat*, *Kansainväliset
-  keittiöt*. Polut ovat linkkejä nykyisiin suodatin-URL:eihin, ei uutta
-  hakua.
-- Oletusjärjestys: ”Suositellut” (toimituksellinen lista, mm. #1178:n kuusi
-  auditoitua reseptiä) aakkosten sijaan.
+- Muuta tuotannossa olevan heron lupausta (nyt ”Maailman makuja
+  kotikeittiöön”) niin, että ravintotiedon ero näkyy H1:ssä tai sen
+  välittömässä alaotsikossa, esim. FI ”Maailman makuja – hiilihydraatit ja
+  GK laskettuna” (lopullinen sanamuoto Chat 5 + Chat 3; ei terveysväitettä;
+  rehellinen kattavuus, koska arvot ovat vain osalla resepteistä).
+- Lisää nykyisiin ”Mitä tänään kokattaisiin?” -polkuihin (Pääruoat, Aamupalat,
+  Välipalat, Leivonnaiset, Jälkiruoat, Keto, VHH) puuttuvat *Matala GK* ja
+  *Valmis alle 30 minuutissa*. Polut ovat linkkejä nykyisiin suodatin-URL:eihin,
+  ei uutta hakua.
+- ”Kokeile näitä reseptejä” -kortteihin netto-CHO tai GK-luokka niille,
+  joilla hyväksytty arvo on (Chat 3:n hyväksymät kentät).
 - Portit: saavutettavuus (fokus, 320 px, 200 % zoom), suorituskykybudjetti,
   neljä kieltä, SEO-otsikot.
 
@@ -648,7 +661,7 @@ ilman omistajan aktivointipäätöstä.
 | localStorage-suosikit ja tietosuoja | Ei siirry palvelimelle; selosteeseen maininta; Chat 2 |
 | Affiliate heikentää luottamusta | Selkeä merkintä, ei ravintoväitteitä, ei vaikutusta luokituksiin |
 | Analytiikka ja suostumus | #1108:n rajat ja KHO:2026:64; ei suostumuksen ohitusta |
-| Hero muuttaa SEO-otsikoita | Canonical, hreflang ja title tarkistetaan; Chat 4 |
+| Heron lupauksen muutos muuttaa etusivun title-tagia | Canonical, hreflang ja title tarkistetaan; Chat 4 |
 | Prosessikuorma hidastaa P0:aa | Luokka B/C kevyt katselmointi mallin mukaan; ei uusia portteja |
 
 Turvallisuus, tietosuoja, saavutettavuus ja sisällön oikeellisuus ovat
@@ -694,9 +707,9 @@ Omistajan hyväksyttäväksi:
 
 1. **Hyväksy identiteetti, segmentit ja STOP-lista** (luvut 4, 5, 16).
 2. **Aktivoi P0-B + P0-C Codexille** yhtenä tai kahtena rajattuna PR:nä:
-   - `site/src/features/recipes/recipavo-hero.ts`: tuotantokytkin hallitusti
-     (ei enää `!siteTarget.production`), kielikohtaiset lupaukset ja
-     aloituspolut nykyisiin suodatin-URL:eihin.
+   - `site/src/features/recipes/recipavo-hero.ts`: kielikohtaisen lupauksen
+     terävöitys (copy), sekä etusivun polkuihin Matala GK ja alle 30 min
+     nykyisiin suodatin-URL:eihin.
    - Uusi `site/src/features/favorites/` (localStorage, ei verkkoa),
      sydänpainike `RecipesPage.tsx`-kortteihin ja `RecipePage.tsx`:ään,
      reitti `/suosikit/` + `/en/favorites/`, `/sv/favoriter/`, `/th/favorites/`.
