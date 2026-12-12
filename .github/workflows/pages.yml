@@ -432,6 +432,8 @@ jobs:
           contains(steps.select.outputs.changed_paths, 'supabase/templates/recipe-book-otp.html') ||
           contains(steps.select.outputs.changed_paths, 'supabase/tests/recipe-book-missing-queue-revision.sql') ||
           contains(steps.select.outputs.changed_paths, 'supabase/tests/recipe-book-projection-upgrade.sql') ||
+          contains(steps.select.outputs.changed_paths, 'supabase/tests/recipe-book-limits.sql') ||
+          contains(steps.select.outputs.changed_paths, 'supabase/tests/recipe-book-limits-upgrade.sql') ||
           contains(steps.select.outputs.changed_paths, 'supabase/tests/recipe-book-local-test.mjs') ||
           contains(steps.select.outputs.changed_paths, 'site/functions/api/recipe-book-check.ts') ||
           contains(steps.select.outputs.changed_paths, '.github/scripts/test-recipe-book-integration.sh'))
