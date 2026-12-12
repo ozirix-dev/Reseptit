@@ -1133,7 +1133,13 @@ test("WP-05 four-language recipe printing preserves selections, nutrition and co
         assert.deepEqual(await nutrition.locator("[data-recipe-nutrient] dd").allInnerTexts(), macroValues, locale + ": eaten portion leaves one-serving nutrition unchanged");
         const chosen = await portion.locator("option:checked").innerText();
         const selection = page.locator("[data-print-eaten-portion]");
-        assert.equal(await selection.isVisible(), false, locale + ": no duplicate selection on screen");
+        assert.equal(await selection.count(), 1, locale + ": one full selection description on screen");
+        assert.ok(await selection.isVisible(), locale + ": full selection remains readable beside the native control");
+        assert.equal(await selection.innerText(), portionCopy[locale].title + " · " + chosen);
+        const descriptionId = await selection.getAttribute("id");
+        assert.ok(descriptionId, locale + ": selection description has an id");
+        assert.equal(await portion.getAttribute("aria-describedby"), descriptionId,
+          locale + ": full selection describes its control");
         const carbs = page.locator("[data-portion-carbohydrate]");
         const gl = page.locator("[data-portion-gk]");
         const omissions = page.locator("[data-gk-omissions]");

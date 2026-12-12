@@ -242,10 +242,47 @@ test("multilingual content, image loading, responsive layout and JavaScript-free
         }
         assert.equal(reflow.documentWidth <= reflow.viewportWidth, true,
           sample.routePath + ": evidence reflow\n" + JSON.stringify(reflow, null, 2));
+        const selectionDescription = page.locator(".recipe-nutrition__portion [data-print-eaten-portion]");
+        assert.equal(await selectionDescription.count(), 1, sample.routePath + ": one full portion description");
+        assert.ok(await selectionDescription.isVisible(), sample.routePath + ": visible full portion description");
+        const portionSelect = page.locator("#eaten-recipe-portion");
+        if (await portionSelect.count()) {
+          const chosen = await portionSelect.locator("option:checked").textContent();
+          const title = await page.locator("#recipe-eaten-portion-title").textContent();
+          assert.equal(await selectionDescription.textContent(), title + " · " + chosen,
+            sample.routePath + ": complete current selection");
+          const descriptionId = await selectionDescription.getAttribute("id");
+          assert.ok(descriptionId, sample.routePath + ": selection description has an id");
+          assert.equal(await portionSelect.getAttribute("aria-describedby"), descriptionId,
+            sample.routePath + ": selection describes its control");
+        }
+        const descriptionLayout = await selectionDescription.evaluate(node => {
+          const box = node.getBoundingClientRect();
+          const style = getComputedStyle(node);
+          const range = document.createRange();
+          range.selectNodeContents(node);
+          const textBoxes = [...range.getClientRects()];
+          return {
+            inViewport: box.left >= -1 && box.right <= innerWidth + 1,
+            completeText: textBoxes.length > 0 && textBoxes.every(text =>
+              text.left >= box.left - 1 && text.right <= box.right + 1 &&
+              text.top >= box.top - 1 && text.bottom <= box.bottom + 1),
+            overflowX: style.overflowX, overflowY: style.overflowY,
+            fontSize: style.fontSize, rootFontSize: getComputedStyle(document.documentElement).fontSize,
+          };
+        });
+        assert.ok(descriptionLayout.inViewport && descriptionLayout.completeText,
+          sample.routePath + ": full selection wraps inside its box at 320px/200%\n" + JSON.stringify(descriptionLayout));
+        assert.equal(descriptionLayout.overflowX, "visible");
+        assert.equal(descriptionLayout.overflowY, "visible");
+        assert.equal(descriptionLayout.fontSize, descriptionLayout.rootFontSize,
+          sample.routePath + ": selection keeps the enlarged reading size");
         await page.evaluate(() => { document.documentElement.style.fontSize = ""; });
         await page.emulateMedia({ media: "print" });
         assert.ok(await servingStatus.isVisible(), sample.routePath + ": printed evidence");
         if (carbs?.source === "recipe_nutrition") assert.ok(await portionStatus.isVisible(), sample.routePath + ": printed portion evidence");
+        assert.equal(await selectionDescription.count(), 1, sample.routePath + ": one printed portion description");
+        assert.ok(await selectionDescription.isVisible(), sample.routePath + ": printed full portion description");
         await page.emulateMedia({ media: "screen" });
       }
 
