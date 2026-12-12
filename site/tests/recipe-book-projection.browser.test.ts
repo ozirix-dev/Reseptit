@@ -9,6 +9,10 @@ import type { BrowserContext, Locator, Page } from "playwright";
 import type { Proposal } from "../src/features/recipe-book/recipe-book-client";
 import { launchBrowser } from "./launch-browser";
 
+interface RetryFrameWindow extends Window {
+  __bookRetryFrames?: { count(): number; release(): Promise<number> };
+}
+
 // Render the real dialog and client without enabling the site's private pilot.
 // These controlled HTTP fixtures prove visible behavior and contract failures;
 // the separate disposable Supabase test proves actual Auth/RLS/SQL behavior.
@@ -67,6 +71,7 @@ root.render(<RecipeBookDialog config={{url:location.origin+"/__book_test_api__",
       const recipes = proposals.map((proposal, index) => ({ id: proposal.recipeId, revision: 1, title: "Synteettinen ehdotus " + (index + 1) }));
       const state = { legacyList: false, legacyPage: false, legacyCheck: false, legacyWrite: false };
       const errors: string[] = [], writes: string[] = [];
+      const proposalPages: boolean[] = [];
       const receipts = new Map<string, { id: string; revision: number; status: string }>();
       const cursor = { kind: "proposals", at: "2026-12-12T00:00:00Z", id: proposals[0].id };
       const legacy = { ...proposals[1], status: "clarification_needed",
@@ -95,6 +100,7 @@ root.render(<RecipeBookDialog config={{url:location.origin+"/__book_test_api__",
         if (target.pathname === "/__book_test_api__/rest/v1/rpc/recipe_book_cursor_page") {
           if (body.kind === "recipes") { await json({ items: recipes, nextCursor: null, projectionVersion: 1 }); return; }
           if (body.kind === "proposals") {
+            proposalPages.push(Boolean(body.after_cursor));
             await json(body.after_cursor
               ? state.legacyPage ? { items: [legacy], nextCursor: null }
                 : { items: [proposals[1]], nextCursor: null, projectionVersion: 1 }
@@ -139,7 +145,7 @@ root.render(<RecipeBookDialog config={{url:location.origin+"/__book_test_api__",
       }
       const row = (index: number) => dialog.locator('[data-book-page-row="proposals"]')
         .filter({ has: page.getByRole("button", { name: new RegExp(proposals[index].id) }) });
-      return { page, dialog, login, row, state, proposals, errors, writes };
+      return { page, dialog, login, row, state, proposals, errors, writes, proposalPages };
     }
     async function safeView(row: Locator) {
       await row.filter({ hasText: "Vastaanotettu käsiteltäväksi" }).waitFor();
@@ -158,6 +164,49 @@ root.render(<RecipeBookDialog config={{url:location.origin+"/__book_test_api__",
     async function focusedProposal(page: Page, id: string) {
       await page.waitForFunction(proposalId => document.activeElement?.matches('[data-book-page-row="proposals"]') &&
         !!document.activeElement.querySelector('button[aria-label*="' + proposalId + '"]'), id);
+    }
+
+    async function retryWithHeldFrames(retry: Locator) {
+      // Hold only this fixture's retry completion frames. Replay every callback,
+      // without selecting one by its source, after the next focus choice is set.
+      await retry.evaluate(button => {
+        const view = window as RetryFrameWindow;
+        if (view.__bookRetryFrames) throw new Error("Retry frame gate is already active");
+        const request = view.requestAnimationFrame;
+        const cancel = view.cancelAnimationFrame;
+        const pending = new Map<number, FrameRequestCallback>();
+        let nextId = 0;
+        view.requestAnimationFrame = callback => {
+          const id = --nextId;
+          pending.set(id, callback);
+          return id;
+        };
+        view.cancelAnimationFrame = id => {
+          if (!pending.delete(id)) cancel.call(view, id);
+        };
+        view.__bookRetryFrames = {
+          count() { return pending.size; },
+          release() {
+            view.requestAnimationFrame = request;
+            view.cancelAnimationFrame = cancel;
+            const callbacks = [...pending.values()];
+            pending.clear();
+            delete view.__bookRetryFrames;
+            return new Promise<number>((resolve, reject) => request.call(view, timestamp => {
+              try { for (const callback of callbacks) callback(timestamp); }
+              catch (error) { reject(error); return; }
+              request.call(view, () => resolve(callbacks.length));
+            }));
+          },
+        };
+        // A synchronous activation avoids requiring an animation frame for
+        // Playwright's click-stability check while that frame is held here.
+        (button as HTMLButtonElement).click();
+      });
+    }
+
+    async function releaseRetryFrames(page: Page) {
+      return page.evaluate(() => (window as RetryFrameWindow).__bookRetryFrames?.release() ?? 0);
     }
 
     await t.test("equal visible labels and actions survive refresh, cursor paging, check retry and reload", async () => {
@@ -246,6 +295,69 @@ root.render(<RecipeBookDialog config={{url:location.origin+"/__book_test_api__",
         assert.deepEqual(f.errors, []);
       } finally { await context.close(); }
     });
+
+    for (const outcome of ["confirmed", "unconfirmed"] as const) for (const moved of [false, true]) {
+      await t.test(`write retry focus: ${outcome}, ${moved ? "later user choice" : "normal return"}`, async () => {
+        const context = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: "block" });
+        let page: Page | undefined;
+        try {
+          const f = await fixture(context);
+          page = f.page;
+          await f.login();
+          await safeView(f.row(0));
+          await loadMore(f.page, f.dialog);
+          await safeView(f.row(1));
+          f.state.legacyWrite = true;
+          await f.row(1).getByRole("button", { name: /Peru ehdotus/ }).click();
+          const retry = f.dialog.getByRole("button", { name: "Yritä samaa kirjoitusta uudelleen" });
+          const status = f.dialog.getByRole("status");
+          await status.filter({ hasText: "Kirjoituksen tulos jäi epäselväksi." }).waitFor();
+          await retry.and(f.page.locator(":focus")).waitFor();
+          assert.equal(await retry.isEnabled(), true);
+
+          f.state.legacyWrite = outcome === "unconfirmed";
+          await retryWithHeldFrames(retry);
+          await status.filter({ hasText: outcome === "confirmed"
+            ? "Ehdotus peruttiin." : "Kirjoituksen tulos jäi epäselväksi." }).waitFor();
+          // The gate intentionally holds rAF, so observe its queue without
+          // using Playwright's default animation-frame polling.
+          await f.page.waitForFunction(() => ((window as RetryFrameWindow).__bookRetryFrames?.count() ?? 0) > 0,
+            undefined, { polling: 10 });
+          assert.equal(f.writes.length, 2);
+          assert.equal(f.writes[0], f.writes[1], "Focus handling must preserve the unresolved write id");
+          const laterTarget = f.dialog.getByRole("button", { name: outcome === "confirmed"
+            ? "Näytä lisää ehdotuksia" : "Päivitä lista", exact: true });
+          if (moved) await laterTarget.focus();
+          assert.ok(await releaseRetryFrames(f.page) > 0, "The deferred callbacks actually ran");
+          const expected = moved ? laterTarget : outcome === "confirmed"
+            ? f.dialog.getByLabel("Nimi", { exact: true }) : retry;
+          const active = await f.page.evaluate(() => ({
+            tag: document.activeElement?.tagName, id: document.activeElement?.id,
+            pageMore: document.activeElement?.getAttribute("data-book-page-more"),
+          }));
+          assert.equal(await expected.evaluate(node => node === document.activeElement), true,
+            `${outcome}: ${moved ? "preserve the later focus choice" : "restore useful focus"}; ${JSON.stringify(active)}`);
+          if (outcome === "confirmed") {
+            assert.equal(await retry.count(), 0);
+            if (!moved) await laterTarget.focus();
+            const pagesBeforeEnter = f.proposalPages.length;
+            await f.page.keyboard.press("Enter");
+            await f.dialog.locator('[data-book-page-row="proposals"]').filter({ hasText: "Synteettinen ehdotus 2" })
+              .filter({ hasText: "Peruttu" }).waitFor();
+            assert.equal(f.proposalPages.length, pagesBeforeEnter + 1, "Enter requests exactly one cursor page");
+            assert.equal(f.proposalPages.at(-1), true);
+          } else {
+            assert.equal(await retry.isEnabled(), true);
+            assert.equal(await f.dialog.getByRole("button", { name: "Luo oma resepti" }).isDisabled(), true);
+          }
+          assert.equal(await f.dialog.getByText("Legacy comparison must stay hidden").count(), 0);
+          assert.deepEqual(f.errors, []);
+        } finally {
+          try { if (page) await releaseRetryFrames(page); }
+          finally { await context.close(); }
+        }
+      });
+    }
   } finally {
     await browser.close();
   }
