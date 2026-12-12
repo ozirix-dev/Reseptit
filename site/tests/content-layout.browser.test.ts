@@ -200,7 +200,48 @@ test("multilingual content, image loading, responsive layout and JavaScript-free
         }
         await page.setViewportSize({ width: 320, height: 900 });
         await page.evaluate(() => { document.documentElement.style.fontSize = "200%"; });
-        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, sample.routePath + ": evidence reflow");
+        const measureReflow = () => {
+          const viewportWidth = innerWidth;
+          const overflowing = [...document.querySelectorAll<HTMLElement>("body *")].flatMap(node => {
+            const box = node.getBoundingClientRect();
+            const style = getComputedStyle(node);
+            if (!box.width || !box.height || style.visibility === "hidden") return [];
+            const outside = box.right > viewportWidth + 1 || box.left < -1;
+            const spills = style.overflowX === "visible" && node.scrollWidth > node.clientWidth + 1;
+            if (!outside && !spills) return [];
+            return [{
+              element: node.tagName.toLowerCase(), id: node.id, class: node.className,
+              left: Math.round(box.left * 10) / 10, right: Math.round(box.right * 10) / 10,
+              width: Math.round(box.width * 10) / 10,
+              clientWidth: node.clientWidth, scrollWidth: node.scrollWidth,
+              display: style.display, minWidth: style.minWidth, fontSize: style.fontSize,
+              whiteSpace: style.whiteSpace, gridColumns: style.gridTemplateColumns,
+              flexWrap: style.flexWrap, overflowX: style.overflowX,
+            }];
+          }).sort((a, b) => b.right - a.right || b.scrollWidth - b.clientWidth - (a.scrollWidth - a.clientWidth));
+          return {
+            viewportWidth, documentWidth: document.documentElement.scrollWidth,
+            fontSize: getComputedStyle(document.documentElement).fontSize,
+            menus: [...document.querySelectorAll<HTMLDetailsElement>(".site-header__navigation details")]
+              .map(menu => ({ class: menu.className, open: menu.open })),
+            overflowing: overflowing.slice(0, 12),
+          };
+        };
+        const initialReflow = await page.evaluate(measureReflow);
+        if (initialReflow.documentWidth > initialReflow.viewportWidth) {
+          t.diagnostic(sample.routePath + ": immediate 320px/200% overflow\n" + JSON.stringify(initialReflow, null, 2));
+        }
+        // The previous search case ends at desktop width. Wait for the real
+        // matchMedia handler to finish its mobile transition before asserting.
+        await page.waitForFunction(() =>
+          document.querySelector<HTMLDetailsElement>(".site-primary-menu")?.open === false &&
+          document.querySelector<HTMLDetailsElement>(".site-language-menu")?.open === false);
+        const reflow = await page.evaluate(measureReflow);
+        if (initialReflow.documentWidth > initialReflow.viewportWidth) {
+          t.diagnostic(sample.routePath + ": after mobile transition\n" + JSON.stringify(reflow, null, 2));
+        }
+        assert.equal(reflow.documentWidth <= reflow.viewportWidth, true,
+          sample.routePath + ": evidence reflow\n" + JSON.stringify(reflow, null, 2));
         await page.evaluate(() => { document.documentElement.style.fontSize = ""; });
         await page.emulateMedia({ media: "print" });
         assert.ok(await servingStatus.isVisible(), sample.routePath + ": printed evidence");
