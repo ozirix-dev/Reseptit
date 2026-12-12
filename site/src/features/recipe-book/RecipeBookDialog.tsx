@@ -8,6 +8,7 @@ const initialBook: Book = { recipes: [], proposals: [], isEditor: false };
 const messages: Record<string, string> = {
   checking: "Päällekkäisyyttä tarkistetaan", duplicate_blocked: "Samankaltainen resepti löytyi",
   clarification_needed: "Ehdotus tarvitsee tarkennusta", owner_review_pending: "Toimituksen arvioitavana",
+  review_pending: "Vastaanotettu käsiteltäväksi",
   withdrawn: "Peruttu", changes_requested: "Toimitus pyysi muutoksia",
   rejected: "Reseptiehdotusta ei hyväksytty julkiseen reseptikirjastoon. Kiitos ehdotuksesta.",
   approved_for_preparation: "Hyväksytty jatkovalmisteluun",
@@ -498,7 +499,7 @@ export default function RecipeBookDialog({ config, onClose }: { config: BookConf
           {item.status === "checking" && <button type="button" disabled={unresolved} aria-disabled={pending || unresolved}
             aria-label={`Yritä tarkistusta uudelleen: ${identity}`}
             onClick={event => retryProposalCheck(item.id, event.currentTarget)}>Yritä tarkistusta uudelleen</button>}
-          {["checking","duplicate_blocked","clarification_needed","owner_review_pending","changes_requested","approved_for_preparation"].includes(item.status) &&
+          {["checking","review_pending","duplicate_blocked","clarification_needed","owner_review_pending","changes_requested","approved_for_preparation"].includes(item.status) &&
             <button type="button" disabled={pending || unresolved} aria-label={`Peru ehdotus: ${identity}`} onClick={() => void execute(() =>
               write("withdraw", item.id, item.revision, null, () => "Ehdotus peruttiin."))}>Peru ehdotus</button>}
         </li>;

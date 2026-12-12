@@ -56,10 +56,14 @@ export function classifyProposal(input: CheckInput, published: readonly Similari
       ?? published.find(item => item.recipeId === match.recipeId);
     if (recipe?.sourcePath) publicMatches.set(match.recipeId, { title: recipe.title, path: recipe.sourcePath });
   }
-  const result = all.some(entry => entry.publicStatus === "MATERIAL_DUPLICATE") ? "duplicate_blocked"
-    : all.some(entry => entry.publicStatus === "UNCERTAIN") ? "clarification_needed" : "owner_review_pending";
+  const publicResult = all.some(entry => entry.publicStatus === "MATERIAL_DUPLICATE") ? "duplicate_blocked"
+    : all.some(entry => entry.publicStatus === "UNCERTAIN") ? "clarification_needed" : "review_pending";
+  // Private-only matches keep the existing internal hold. The submitter's
+  // projection must never be used to admit an item to the editorial queue.
+  const result = publicResult === "duplicate_blocked" ? "duplicate_blocked"
+    : all.some(entry => entry.internal.status !== "NO_MATERIAL_MATCH") ? "clarification_needed" : "owner_review_pending";
   return {
-    result, publicMatches: [...publicMatches.values()].slice(0,8),
+    result, publicResult, publicMatches: [...publicMatches.values()].slice(0,8),
     detail: all.map((entry, index) => ({
       locale: locales[index], status: entry.internal.status, comparedRecipes: entry.internal.comparedRecipes,
       warnings: entry.internal.warnings, matches: entry.internal.matches.map(match => ({
@@ -150,11 +154,12 @@ export async function onRequest({ request, env }: Context) {
       if (!input) return reply(404, {});
       stage = "classification";
       const assessment = classifyProposal(input, corpus.recipes);
-      const saved = await rpc("check_finish", {
+      const saved = await rpc("check_finish_v2", {
         ...args, queue_revision: input.queueRevision, assessment: assessment.result,
+        visible_assessment: assessment.publicResult,
         corpus_revision: env.RECIPAVO_BOOK_RELEASE_SHA, public_matches: assessment.publicMatches, review_detail: assessment.detail,
       });
-      if (saved === true) return reply(200, { status: assessment.result });
+      if (saved === true) return reply(200, { status: assessment.publicResult, projectionVersion: 1 });
     }
     return reply(409, {});
   } catch (error) {

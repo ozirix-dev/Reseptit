@@ -27,8 +27,10 @@ async function request(path, body, { token, key = publishable, status = 200 } = 
     body: JSON.stringify(body),
   });
   const result = await response.json().catch(() => null);
-  if (Array.isArray(status)) assert.ok(status.includes(response.status), path + " status " + response.status);
-  else assert.equal(response.status, status, path + (typeof result?.code === "string" ? " (" + result.code + ")" : ""));
+  const code = typeof result?.code === "string" && /^(?:[A-Z0-9]{5}|PGRST[A-Z0-9]{3})$/.test(result.code) ? result.code : null;
+  const diagnostic = path + " status " + response.status + (code ? " code " + code : "");
+  if (Array.isArray(status)) assert.ok(status.includes(response.status), diagnostic);
+  else assert.equal(response.status, status, diagnostic);
   return { result, cache: response.headers.get("Cache-Control") };
 }
 async function session() {
@@ -40,8 +42,18 @@ async function session() {
 }
 const a = await session(), b = await session();
 assert.notEqual(a.user.id, b.user.id);
-const rpc = (name, body, user, status = 200) => request("/rest/v1/rpc/recipe_book_" + name, body, { token: user?.access_token, status });
-const privileged = (name, body) => request("/rest/v1/rpc/recipe_book_" + name, body, { key: service });
+const rpc = async (name, body, user, status = 200) => {
+  const response = await request("/rest/v1/rpc/recipe_book_" + name, body, { token: user?.access_token, status });
+  if (status === 200 && ["read", "write", "cursor_page"].includes(name) && response.result !== null) {
+    assert.equal(response.result.projectionVersion, 1, name + " must identify the projected response");
+  }
+  if (status === 200 && name === "page") {
+    assert.ok(Array.isArray(response.result));
+    for (const row of response.result) assert.equal(row.projectionVersion, 1, "Every nonempty page row must be projected");
+  }
+  return response;
+};
+const privileged = (name, body, status = 200) => request("/rest/v1/rpc/recipe_book_" + name, body, { key: service, status });
 const payload = { title: "Savuinen porkkana", ingredients: [{ item: "porkkana", amount: null, unit: "" }],
   instructions: ["Kypsennä ja tarjoa."], servings: null, sourceUrl: null, notes: "Yksityiset muistiinpanot" };
 const write = (action, target, revision, value, request_id = randomUUID(), rights_version = null) =>
@@ -105,7 +117,9 @@ await rpc("read", {}, null, [401, 403, 404]);
 await rpc("editorial", {}, b, [401, 403, 404]);
 
 const changed = { ...payload, title: "Paahdetut porkkanat" };
-const updated = (await rpc("write", write("update", first.id, 1, changed), a)).result;
+const updateRequest = write("update", first.id, 1, changed);
+const updated = (await rpc("write", updateRequest, a)).result;
+assert.deepEqual((await rpc("write", updateRequest, a)).result, updated);
 assert.equal(updated.revision, 2);
 await rpc("write", write("update", first.id, 1, payload), a, [409, 500]);
 await rpc("write", write("propose", first.id, 2, null), a, 400);
@@ -125,15 +139,15 @@ const newer = { ...payload, title: "Yksityinen uudempi versio" };
 const final = (await rpc("write", write("update", first.id, 2, newer), a)).result;
 assert.equal(final.revision, 3);
 assert.equal((await privileged("check_input", checkArgs)).result.snapshot.title, changed.title);
-const finishArgs = { ...checkArgs, assessment: "owner_review_pending", corpus_revision: "7".repeat(40),
+const finishArgs = { ...checkArgs, assessment: "owner_review_pending", visible_assessment: "review_pending", corpus_revision: "7".repeat(40),
   public_matches: [], review_detail: { fixture: true } };
 assert.match(input.queueRevision, /^[0-9]+$/);
 for (const revision of [null, (BigInt(input.queueRevision) - 1n).toString()]) {
-  assert.equal((await privileged("check_finish", { ...finishArgs, queue_revision: revision })).result, false);
+  assert.equal((await privileged("check_finish_v2", { ...finishArgs, queue_revision: revision })).result, false);
   // check_input only returns the owner's still-checking proposal, its snapshot and the current queue revision.
   assert.deepEqual((await privileged("check_input", checkArgs)).result, input);
 }
-assert.equal((await privileged("check_finish", { ...finishArgs, queue_revision: input.queueRevision })).result, true);
+assert.equal((await privileged("check_finish_v2", { ...finishArgs, queue_revision: input.queueRevision })).result, true);
 
 assert.match(b.user.id, /^[0-9a-f-]{36}$/);
 execFileSync("psql", ["-X","-v","ON_ERROR_STOP=1","-q","-c", "insert into recipe_book.editorial_users values ('" + b.user.id + "')"],
@@ -154,9 +168,9 @@ for (let index = 0; index < 101; index++) {
   const input = (await privileged("check_input", {
     proposal_id: submitted.id, submitter: a.user.id
   })).result;
-  assert.equal((await privileged("check_finish", {
+  assert.equal((await privileged("check_finish_v2", {
     proposal_id: submitted.id, submitter: a.user.id, queue_revision: input.queueRevision,
-    assessment: "owner_review_pending", corpus_revision: "7".repeat(40),
+    assessment: "owner_review_pending", visible_assessment: "review_pending", corpus_revision: "7".repeat(40),
     public_matches: [], review_detail: { fixture: true }
   })).result, true);
   proposalFixtures.push({ recipeId: draft.id, proposalId: submitted.id });
@@ -215,9 +229,9 @@ for (const editorialDecision of ["changes_requested", "rejected"]) {
   const submitted = (await rpc("write", write("propose", draft.id, 1, null,
     undefined, "recipe-proposal-v1"), a)).result;
   const check = (await privileged("check_input", { proposal_id: submitted.id, submitter: a.user.id })).result;
-  assert.equal((await privileged("check_finish", {
+  assert.equal((await privileged("check_finish_v2", {
     proposal_id: submitted.id, submitter: a.user.id, queue_revision: check.queueRevision,
-    assessment: "owner_review_pending", corpus_revision: "7".repeat(40),
+    assessment: "owner_review_pending", visible_assessment: "review_pending", corpus_revision: "7".repeat(40),
     public_matches: [], review_detail: { fixture: true }
   })).result, true);
   const review = (await rpc("editorial", {}, b)).result;
@@ -232,10 +246,14 @@ for (const editorialDecision of ["changes_requested", "rejected"]) {
   await rpc("write", write("delete", draft.id, 1, null), a);
 }
 
-await rpc("write", write("withdraw", proposal.id, 2, null), a);
+const withdrawRequest = write("withdraw", proposal.id, 2, null);
+const withdrawn = (await rpc("write", withdrawRequest, a)).result;
+assert.deepEqual((await rpc("write", withdrawRequest, a)).result, withdrawn);
 assert.equal((await rpc("read", {}, a)).result.proposals[0].status, "withdrawn");
 assert.equal((await rpc("editorial", {}, b)).result.length, 0);
-await rpc("write", write("delete", first.id, 3, null), a);
+const deleteRequest = write("delete", first.id, 3, null);
+const deleted = (await rpc("write", deleteRequest, a)).result;
+assert.deepEqual((await rpc("write", deleteRequest, a)).result, deleted);
 const own = (await rpc("read", {}, a)).result;
 assert.equal(own.recipes.length, 0);
 assert.equal(own.proposals.length, 0);
@@ -299,6 +317,139 @@ try {
   assert.ok(ownProposal.publicMatches.some(item => item.path === known.routePath));
   assert.equal((await rpc("editorial", {}, b)).result.length, 0);
   await rpc("write", write("delete", saved.id, 1, null), a);
+
+  // Real Auth/PostgREST non-interference, including stored state and old clients.
+  // This uses only this disposable stack and synthetic recipes/accounts.
+  const projectionContent = {
+    title: "Synteettinen sämpylä", servings: 4, sourceUrl: null,
+    ingredients: [
+      { item: "vehnäjauho", amount: 400, unit: "g" }, { item: "maito", amount: 200, unit: "ml" },
+      { item: "kananmuna", amount: 80, unit: "g" }, { item: "voi", amount: 40, unit: "g" },
+      { item: "kuivahiiva", amount: 8, unit: "g" }, { item: "suola", amount: 4, unit: "g" },
+    ], instructions: ["Vaivaa, kohota ja paista uunissa."],
+  };
+  const projectionCorpus = [{
+    recipeId: "projection-public", title: "Synteettinen kalakeitto", locale: "fi", servings: 4,
+    ingredients: [{ item: "lohi", amount: 600, unit: "g" }, { item: "peruna", amount: 800, unit: "g" },
+      { item: "porkkana", amount: 300, unit: "g" }, { item: "vesi", amount: 1000, unit: "ml" }],
+    instructions: ["Keitä perunat ja kypsennä kala."], sourcePath: "/fi/paaruoat/projection-public/",
+  }];
+  const projectionEnv = { ...env, ASSETS: { fetch: async () =>
+    Response.json({ schemaVersion: 1, revision, recipes: projectionCorpus }) } };
+  const projectionRecipes = [];
+  const visible = row => ({ status: row.status, publicMatches: row.publicMatches });
+  const expectedProjection = { status: "review_pending", publicMatches: [] };
+  const sql = command => execFileSync("psql", ["-X","-v","ON_ERROR_STOP=1","-At","-c",command],
+    { env: { ...process.env, PGHOST: "127.0.0.1", PGPORT: "58522", PGUSER: "postgres", PGDATABASE: "postgres", PGPASSWORD: "postgres" }, encoding: "utf8", stdio: ["ignore","pipe","pipe"] }).trim();
+  function fixtureId(id) { assert.match(id, /^[0-9a-f-]{36}$/); return "'" + id + "'"; }
+  async function createProjectionRecipe(session, content = projectionContent) {
+    const recipe = (await rpc("write", write("create", null, null, content), session)).result;
+    projectionRecipes.push({ session, recipe });
+    const proposeRequest = write("propose", recipe.id, 1, null, undefined, "recipe-proposal-v1");
+    const proposal = (await rpc("write", proposeRequest, session)).result;
+    return { recipe, proposal, proposeRequest };
+  }
+  async function checkProjection(item, session) {
+    const result = await callChecker(item.proposal.id, session, projectionEnv);
+    assert.equal(result.status, 200);
+    assert.match(result.headers.get("Cache-Control") ?? "", /private.*no-store/);
+    assert.deepEqual(await result.json(), { status: "review_pending", projectionVersion: 1 });
+  }
+  async function assertProjectionViews(id, offset = 0, expected = expectedProjection) {
+    const ownRead = await rpc("read", {}, a);
+    assert.match(ownRead.cache ?? "", /private.*no-store/);
+    const fromRead = ownRead.result.proposals.find(row => row.id === id);
+    if (offset === 0) { assert.ok(fromRead); assert.deepEqual(visible(fromRead), expected); }
+    else assert.equal(fromRead, undefined, "The fixture must really be beyond the first page");
+    const fromOffset = await rpc("page", { kind: "proposals", page_offset: offset }, a);
+    assert.match(fromOffset.cache ?? "", /private.*no-store/);
+    const offsetRow = fromOffset.result.find(row => row.id === id);
+    assert.ok(offsetRow); assert.deepEqual(visible(offsetRow), expected);
+    let cursor = (await rpc("cursor_page", { kind: "proposals", after_cursor: null }, a)).result;
+    if (offset) {
+      assert.equal(cursor.items.length, 100); assert.ok(cursor.nextCursor);
+      cursor = (await rpc("cursor_page", { kind: "proposals", after_cursor: cursor.nextCursor }, a)).result;
+    }
+    const cursorRow = cursor.items.find(row => row.id === id);
+    assert.ok(cursorRow); assert.deepEqual(visible(cursorRow), expected);
+    assert.equal(cursorRow.reviewDetail, undefined);
+    assert.equal(cursorRow.review_detail, undefined);
+  }
+  try {
+    const baseline = await createProjectionRecipe(a);
+    await checkProjection(baseline, a);
+    await assertProjectionViews(baseline.proposal.id);
+    assert.equal(sql("select status from recipe_book.proposals where id=" + fixtureId(baseline.proposal.id)), "owner_review_pending");
+    // Remove the baseline from the internal comparison queue before varying B.
+    await rpc("write", write("withdraw", baseline.proposal.id, 1, null), a);
+    const privateOther = await createProjectionRecipe(b);
+    await checkProjection(privateOther, b);
+    const held = await createProjectionRecipe(a);
+    await checkProjection(held, a);
+    await assertProjectionViews(held.proposal.id);
+    await assertProjectionViews(held.proposal.id); // reload retains exactly the same projection
+    assert.equal(sql("select status from recipe_book.proposals where id=" + fixtureId(held.proposal.id)), "clarification_needed");
+    assert.ok(!(await rpc("editorial", {}, b)).result.some(row => row.id === held.proposal.id), "Internal hold must survive the visible projection");
+    // PostgREST maps the existing SQLSTATE 40001 (transaction rollback) to HTTP 500.
+    // Assert the exact database rejection as well, so an unrelated 500 cannot pass.
+    const heldDecision = await rpc("editorial", { proposal_id: held.proposal.id, expected_revision: 1, decision: "approved_for_preparation" }, b, 500);
+    assert.equal(heldDecision.result?.code, "40001");
+    assert.equal(sql("select status from recipe_book.proposals where id=" + fixtureId(held.proposal.id)), "clarification_needed");
+    const repeated = write("propose", held.recipe.id, 1, null, undefined, "recipe-proposal-v1");
+    const repeatedResult = (await rpc("write", repeated, a)).result;
+    assert.equal(repeatedResult.status, "review_pending");
+    assert.deepEqual((await rpc("write", repeated, a)).result, repeatedResult, "New receipts preserve exact idempotent responses");
+    assert.deepEqual((await rpc("write", held.proposeRequest, a)).result, held.proposal, "The original checking receipt remains idempotent");
+    assert.equal((await callChecker(held.proposal.id, b, projectionEnv)).status, 404);
+    await rpc("read", {}, undefined, [401,403,404]);
+    assert.equal((await rpc("read", {}, b)).result.proposals.some(row => row.id === held.proposal.id), false);
+
+    // Simulate records and idempotency receipts written before this migration.
+    const legacyMatches = JSON.stringify([{ title: "Legacy comparison", path: "/fi/paaruoat/projection-public/" }]);
+    for (const oldStatus of ["clarification_needed", "duplicate_blocked", "owner_review_pending"]) {
+      sql("update recipe_book.proposals set status='" + oldStatus + "', public_status=null, public_matches='" + legacyMatches + "'::jsonb where id=" + fixtureId(held.proposal.id));
+      sql("update recipe_book.receipts set projection_version=0, response=(response - 'projectionVersion') || jsonb_build_object('status','" + oldStatus + "','publicMatches','" + legacyMatches + "'::jsonb) where owner_id=" + fixtureId(a.user.id) + " and request_id=" + fixtureId(repeated.request_id));
+      await assertProjectionViews(held.proposal.id);
+      const oldReceipt = (await rpc("write", repeated, a)).result;
+      assert.equal(oldReceipt.status, "review_pending");
+      assert.equal(oldReceipt.publicMatches, undefined);
+      assert.deepEqual((await rpc("write", repeated, a)).result, oldReceipt);
+      const newRequest = write("propose", held.recipe.id, 1, null, undefined, "recipe-proposal-v1");
+      assert.equal((await rpc("write", newRequest, a)).result.status, "review_pending");
+    }
+
+    // Put the legacy target beyond both the offset and keyset page boundaries.
+    for (let index = 0; index < 100; index++) {
+      await createProjectionRecipe(a, { ...projectionContent, title: "Projection page fixture " + index });
+    }
+    await assertProjectionViews(held.proposal.id, 100);
+    const decided = await rpc("editorial", { proposal_id: held.proposal.id, expected_revision: 1, decision: "changes_requested" }, b);
+    assert.equal(decided.result.status, "changes_requested");
+    await assertProjectionViews(held.proposal.id, 100, { status: "changes_requested", publicMatches: [] });
+    await rpc("write", write("withdraw", held.proposal.id, 1, null), a);
+    await assertProjectionViews(held.proposal.id, 100, { status: "withdrawn", publicMatches: [] });
+
+    const oldWriter = await createProjectionRecipe(a);
+    const oldArgs = { proposal_id: oldWriter.proposal.id, submitter: a.user.id };
+    const oldInput = (await privileged("check_input", oldArgs)).result;
+    const oldFinish = { ...oldArgs, queue_revision: oldInput.queueRevision, assessment: "owner_review_pending",
+      corpus_revision: revision, public_matches: [], review_detail: {} };
+    await privileged("check_finish", oldFinish, 400);
+    assert.deepEqual((await privileged("check_input", oldArgs)).result, oldInput, "An old server must not mutate or receive successful completion");
+    await privileged("check_finish_v2", oldFinish, [400,404]);
+    await privileged("check_finish_v2", { ...oldFinish, visible_assessment: null }, 400);
+    await privileged("check_finish_v2", { ...oldFinish, visible_assessment: "owner_review_pending" }, 400);
+    await privileged("check_finish_v2", { ...oldFinish, visible_assessment: "clarification_needed" }, 400);
+    await privileged("check_finish_v2", { ...oldFinish, visible_assessment: "review_pending", public_matches: { invalid: true } }, 400);
+    await rpc("check_finish_v2", { ...oldFinish, visible_assessment: "review_pending" }, a, [401,403,404]);
+    await rpc("check_finish_v2", { ...oldFinish, visible_assessment: "review_pending" }, b, [401,403,404]);
+    assert.deepEqual((await privileged("check_input", oldArgs)).result, oldInput);
+    console.log("PASS: submitter projection, private queue isolation, legacy records and receipts, pagination, editor decisions and versioned writes");
+  } finally {
+    for (const { session, recipe } of projectionRecipes.reverse()) {
+      await rpc("write", write("delete", recipe.id, recipe.revision, null), session);
+    }
+  }
 } finally {
   globalThis.fetch = originalFetch;
 }

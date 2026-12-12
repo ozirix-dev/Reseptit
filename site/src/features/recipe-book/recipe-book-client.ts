@@ -38,6 +38,12 @@ export class BookError extends Error {
 }
 
 export function makeBookClient(config: BookConfig) {
+  function projected<T>(value: T): T {
+    if (!value || typeof value !== "object" || !("projectionVersion" in value) || value.projectionVersion !== 1) {
+      throw new BookError(503, "BOOK_PROJECTION_REQUIRED");
+    }
+    return value;
+  }
   async function call<T>(path: string, body: unknown, token?: string): Promise<T> {
     const response = await fetch(config.url + path, {
       method: "POST", cache: "no-store", credentials: "omit", redirect: "error", signal: AbortSignal.timeout(30_000),
@@ -54,18 +60,25 @@ export function makeBookClient(config: BookConfig) {
     sendOtp: (email: string) => call("/auth/v1/otp", { email, create_user: true }),
     verifyOtp: (email: string, otp: string) => call<{ access_token: string }>("/auth/v1/verify", { email, token: otp, type: "email" }),
     signOut: (token: string) => call("/auth/v1/logout?scope=local", {}, token),
-    list: (token: string) => call<Book>("/rest/v1/rpc/recipe_book_read", {}, token),
-    page: <T>(token: string, kind: "recipes" | "proposals" | "editorial", offset: number) =>
-      call<T[]>("/rest/v1/rpc/recipe_book_page", { kind, page_offset: offset }, token),
+    list: (token: string) => call<Book>("/rest/v1/rpc/recipe_book_read", {}, token).then(projected),
+    async page<T>(token: string, kind: "recipes" | "proposals" | "editorial", offset: number) {
+      const rows = await call<T[]>("/rest/v1/rpc/recipe_book_page", { kind, page_offset: offset }, token);
+      if (!Array.isArray(rows)) throw new BookError(503, "BOOK_PROJECTION_REQUIRED");
+      // Empty legacy pages disclose no fields. Every returned row must use the
+      // new projection before callers can append it to an already-loaded list.
+      rows.forEach(projected);
+      return rows;
+    },
     cursorPage: <T>(token: string, kind: "recipes" | "proposals" | "editorial", cursor: { kind: "recipes" | "proposals" | "editorial"; at: string; id: string } | null) =>
       call<{ items: T[]; nextCursor: { kind: "recipes" | "proposals" | "editorial"; at: string; id: string } | null }>(
-        "/rest/v1/rpc/recipe_book_cursor_page", { kind, after_cursor: cursor }, token),
-    open: (token: string, id: string) => call<Recipe | null>("/rest/v1/rpc/recipe_book_read", { recipe_id: id }, token),
+        "/rest/v1/rpc/recipe_book_cursor_page", { kind, after_cursor: cursor }, token).then(projected),
+    open: (token: string, id: string) => call<Recipe | null>("/rest/v1/rpc/recipe_book_read", { recipe_id: id }, token)
+      .then(value => value === null ? null : projected(value)),
     write: (token: string, action: WriteAction, id: string | null, revision: number | null, content: RecipeContent | null, requestId: string) =>
       call<{ id: string; revision: number; status?: string }>("/rest/v1/rpc/recipe_book_write", {
         action, target: id, expected_revision: revision, value: content, request_id: requestId,
         rights_version: action === "propose" ? "recipe-proposal-v1" : null,
-      }, token),
+      }, token).then(projected),
     editorial: (token: string) => call<EditorialProposal[]>("/rest/v1/rpc/recipe_book_editorial", {}, token),
     decide: (token: string, proposal: EditorialProposal, decision: EditorialDecision) =>
       call("/rest/v1/rpc/recipe_book_editorial", { proposal_id: proposal.id, expected_revision: proposal.revision, decision }, token),
@@ -76,6 +89,7 @@ export function makeBookClient(config: BookConfig) {
         body: JSON.stringify({ id }),
       });
       if (!response.ok) throw new BookError(response.status);
+      projected(await response.json());
     },
   };
 }

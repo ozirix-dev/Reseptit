@@ -408,26 +408,27 @@ export function checkPublicRecipeSubmission(
   published: readonly SimilarityRecipe[],
   pending: readonly SimilarityRecipe[],
 ): { internal: SimilarityAssessment; publicStatus: SimilarityStatus; publicMatches: Pick<SimilarityMatch, "recipeId" | "title" | "reasons">[] } {
-  const idCollision = [...published, ...pending].some((recipe) => recipe.recipeId === submission.recipeId);
+  // Assess the submitter-visible result independently. Filtering a combined,
+  // truncated match list still lets private matches change its status or links.
+  const visible = assessRecipeSimilarity(submission,
+    published.map((recipe) => ({ ...recipe, scope: "published" as const })));
   const internal = assessRecipeSimilarity(submission, [
     ...published.map((recipe) => ({ ...recipe, scope: "published" as const })),
     ...pending.map((recipe) => ({ ...recipe, scope: "pending" as const })),
   ]);
   // Callers must assign trusted submission IDs. A colliding user-supplied ID
   // could otherwise skip its source recipe as a "translation" and pass as new.
-  if (idCollision) {
+  if ([...published, ...pending].some((recipe) => recipe.recipeId === submission.recipeId)) {
     internal.warnings.push("Reseptitunniste on jo käytössä: omistajan tarkistus vaaditaan.");
     if (internal.status === "NO_MATERIAL_MATCH") internal.status = "UNCERTAIN";
   }
-  // Pending-only material matches must not reveal whether another user has
-  // submitted this formula. The client receives an ordinary review-required state.
-  const hasVisibleMaterial = internal.matches.some((match) =>
-    match.scope === "published" && match.kind === "MATERIAL_DUPLICATE");
-  const publicStatus: SimilarityStatus = internal.status === "MATERIAL_DUPLICATE" && !hasVisibleMaterial ?
-    "UNCERTAIN" : internal.status;
+  if (published.some((recipe) => recipe.recipeId === submission.recipeId)) {
+    visible.warnings.push("Reseptitunniste on jo käytössä: omistajan tarkistus vaaditaan.");
+    if (visible.status === "NO_MATERIAL_MATCH") visible.status = "UNCERTAIN";
+  }
   return {
-    internal, publicStatus,
-    publicMatches: internal.matches.filter((match) => match.scope === "published").map((match) => ({
+    internal, publicStatus: visible.status,
+    publicMatches: visible.matches.map((match) => ({
       recipeId: match.recipeId, title: match.title, reasons: match.reasons,
     })),
   };
