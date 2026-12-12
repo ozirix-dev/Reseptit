@@ -9,6 +9,7 @@ import {scopedPolyolDisclosure} from '../recipes/scoped-polyol-disclosure';
 import {recoveryDisclosure} from '../recipes/recovery-disclosure';
 import { formatOriginalPortionGk } from "../recipes/gk80-format";
 import { describeCarbs, GkAlternatives, IngredientPortionDetails, ingredientPortionLinksTo, OriginalCarbohydrateComparison, originalGkClassDisclosure, portionCopy as recipePortionCopy, ReviewedPortionSource, SideCarbohydrateReference, WholeCarbohydrateChoices } from "../recipes/RecipePortionSummary";
+import { nutritionEvidenceUi } from "../recipes/recipe-tools";
 import {originalPortionGk, reviewedIngredientPortions, verbalGkForPortion} from '../recipes/gk-portion';
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
@@ -273,6 +274,9 @@ function GlycemicLoadOverview({ data }: { data: NonNullable<RouteContent["glycem
         <WholeCarbohydrateChoices choices={carbs.choices} locale={locale} />
         <p>{portionWords[carbs.definition]}</p>
       </> : carbs ? <p>{portionText.grams(describeCarbs(carbs.range, numberLocale))} · {portionWords[carbs.definition]}</p> : null}
+      {carbs?.source === "recipe_nutrition" ? <p className="recipe-disclosure" data-nutrition-evidence={carbs.nutritionEvidenceStatus ?? "unverified_estimate"}>
+        {nutritionEvidenceUi[locale][carbs.nutritionEvidenceStatus ?? "unverified_estimate"]}
+      </p> : null}
       {ingredientPortions.map((ingredientPortion, index) =>
         <IngredientPortionDetails key={index} ingredient={ingredientPortion} locale={locale} />)}
       {knownIngredient ? <p data-gk-known-ingredient>{portionWords.known(knownIngredient)}</p> : null}

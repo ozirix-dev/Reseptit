@@ -150,10 +150,11 @@ button { font: inherit; }
 .recipe-layout > .recipe-ingredients, .recipe-layout > .recipe-instructions { grid-column: auto; }
 .recipe-panel { display: grid; align-content: start; gap: .75rem; }
 .recipe-nutrition__serving, .recipe-nutrition__portion { display: grid; gap: .65rem; min-width: 0; }
-.recipe-nutrition__portion { border-top: 1px solid var(--line); padding-top: 1.1rem; margin-top: .35rem; }
+/* Native portion options must not widen the single nutrition reading column. */
+.recipe-nutrition__portion { grid-template-columns: minmax(0, 1fr); border-top: 1px solid var(--line); padding-top: 1.1rem; margin-top: .35rem; }
 .recipe-nutrition h3 { font-size: 1.1rem; line-height: 1.4; }
 .recipe-nutrition p, .recipe-nutrition ul { max-width: 72ch; }
-.recipe-nutrition__portion .recipe-portion { margin-top: 0; }
+.recipe-nutrition__portion .recipe-portion { min-width: 0; margin-top: 0; }
 /* The visible section heading already names the portion. Keep the select's label for assistive technology. */
 .recipe-nutrition__portion .recipe-portion__control label[for="eaten-recipe-portion"] { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .recipe-nutrition .gk-evidence__confidence strong { color: inherit; }
@@ -202,7 +203,7 @@ button { font: inherit; }
 .recipe-disclosure { color: var(--ink-soft); font-size: .9rem; }
 .recipe-portion { margin-top: 1rem; }
 .recipe-portion__control { display: flex; flex-wrap: wrap; gap: .4rem .75rem; align-items: center; font-weight: 700; }
-.recipe-portion__control select { font: inherit; color: inherit; background: var(--surface); border: 1px solid var(--line); border-radius: .35rem; min-height: 2.5rem; padding-inline: .5rem; max-width: 100%; }
+.recipe-portion__control select { font: inherit; color: inherit; background: var(--surface); border: 1px solid var(--line); border-radius: .35rem; min-height: 2.5rem; min-width: 0; padding-inline: .5rem; max-width: 100%; }
 .recipe-portion__control select:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .recipe-portion p { margin-block: .4rem; }
 .recipe-glycemic-load { display: grid; gap: .35rem; margin-top: .5rem; padding-top: .45rem; border-top: 1px solid var(--line); }

@@ -28,7 +28,7 @@ test("three legacy totals retain their definition alongside weighed ingredient e
     assert.match(ingredient.source!, /^https:\/\/fineli\.fi\/fineli\/api\/v1\/foods\//);
     assert.deepEqual(Object.keys(ingredient.name).sort(), ["en", "fi", "sv", "th"]);
     assert.deepEqual(originalPortionCarbs({ carbsTotalG: total, carbsNetG: net, fatG: null, proteinG: null }, portion),
-      { range: { min: total, max: total }, definition: "total" });
+      { range: { min: total, max: total }, definition: "total", source: "recipe_nutrition" });
   }
 });
 
@@ -44,8 +44,8 @@ test("approved recipe-specific net models take precedence over total carbohydrat
     assert.equal(portion.availableCarbs, undefined);
     assert.deepEqual(Object.keys(portion.carbohydrateScope ?? {}).sort(), ["en", "fi", "sv", "th"]);
     const nutrition = { carbsTotalG: total, carbsNetG: net, fatG: null, proteinG: null };
-    assert.deepEqual(originalPortionCarbs(nutrition, portion), { range: { min: net, max: net }, definition: "net" });
-    assert.deepEqual(originalPortionCarbs(nutrition), { range: { min: total, max: total }, definition: "total" });
+    assert.deepEqual(originalPortionCarbs(nutrition, portion), { range: { min: net, max: net }, definition: "net", source: "portion_evidence" });
+    assert.deepEqual(originalPortionCarbs(nutrition), { range: { min: total, max: total }, definition: "total", source: "recipe_nutrition" });
     await assert.rejects(projectPortionEvidence(root, id, markdown + "\n"), /approved net carbohydrate model/);
   }
 });

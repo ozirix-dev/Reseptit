@@ -2,11 +2,14 @@ import path from "node:path";
 import { nutritionCalculationFingerprint, resolveNutritionFieldApproval } from "../scripts/nutrition-field-approval";
 import test from "node:test";
 import { readFileSync } from "node:fs";
+import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
 import { parseMarkdown } from "../src/content/markdown";
 import { recipeFrontmatterSchema } from "../src/content/schema";
 import assert from "node:assert/strict";
 import { calculate } from "../scripts/nutrition-model";
 import { recipeNutritionInputHash, verifyNutritionEvidence } from "../scripts/nutrition-evidence";
+import { assessNutritionEvidence, createNutritionEvidenceChecker, nutritionEvidenceDisplayStatus } from "../scripts/nutrition-evidence-check";
 import { updateNutritionFrontmatter } from "../scripts/nutrition-markdown";
 import type { Calculation, FoodRecord } from "../scripts/nutrition-model";
 
@@ -277,4 +280,107 @@ test("partial nutrition rejects unknown totals, unproved labels and unbounded om
   };
   assert.match(verifyNutritionEvidence({ ...original, protein_per_serving_g: 12 }, withOmission, [],
     approval(withOmission, "protein_per_serving_g")).errors.join(), /bounded omissions/);
+});
+
+test("public nutrition evidence states preserve the audit verdict, zero and missing values", async () => {
+  const full = { ...evidence(), batchId: "batch-1" };
+  const entry = { recipeId: recipe.recipe_id };
+  const source = published();
+  const before = structuredClone(source);
+  const check = (data: typeof source, input: Calculation | null = full, batch: Parameters<typeof assessNutritionEvidence>[3] = entry) =>
+    assessNutritionEvidence("", data, input, batch);
+  const current = await check(source);
+  assert.equal(current.status, "ESTIMATE WITH EVIDENCE");
+  assert.equal(nutritionEvidenceDisplayStatus(current), "current_estimate");
+  assert.deepEqual(source, before);
+  assert.deepEqual(current.values, {
+    carbs_net_per_serving_g: source.carbs_net_per_serving_g,
+    carbs_total_per_serving_g: source.carbs_total_per_serving_g,
+    protein_per_serving_g: source.protein_per_serving_g,
+    fat_per_serving_g: source.fat_per_serving_g,
+  });
+
+  const unverified = await check(source, null);
+  assert.equal(nutritionEvidenceDisplayStatus(unverified), "unverified_estimate");
+  assert.deepEqual(unverified.values, current.values);
+  const { source: empty, e: incomplete } = incompleteWithholdingFixture();
+  incomplete.batchId = "batch-1";
+  assert.equal(nutritionEvidenceDisplayStatus(await check(empty, null)), "unavailable");
+  assert.equal(nutritionEvidenceDisplayStatus(await check(empty, incomplete)), "unavailable");
+  const zero = await check({ ...empty, fat_per_serving_g: 0 }, null);
+  assert.equal(nutritionEvidenceDisplayStatus(zero), "unverified_estimate");
+  assert.equal(zero.values.fat_per_serving_g, 0);
+  assert.equal(zero.values.carbs_net_per_serving_g, null);
+
+  incomplete.ingredients[0]!.record!.per100g.fat = 0;
+  const partialSource = { ...empty, protein_per_serving_g: 12, fat_per_serving_g: 0 };
+  const partialEntry = { ...entry, partialNutrition: {
+    evidenceSha256: nutritionCalculationFingerprint(incomplete),
+    fields: ["protein_per_serving_g", "fat_per_serving_g"],
+  } };
+  const partial = await check(partialSource, incomplete, partialEntry);
+  assert.equal(nutritionEvidenceDisplayStatus(partial), "partial_estimate");
+  assert.deepEqual(partial.values, { carbs_net_per_serving_g: null, carbs_total_per_serving_g: null,
+    protein_per_serving_g: 12, fat_per_serving_g: 0 });
+  assert.equal(nutritionEvidenceDisplayStatus(await check(partialSource, incomplete)), "review_required");
+  assert.equal(nutritionEvidenceDisplayStatus(await check(partialSource, null)), "unverified_estimate");
+
+  // Missing batch membership and stale evidence must never become a benign
+  // historical/unverified label, even when every published value is null.
+  assert.equal(nutritionEvidenceDisplayStatus(await assessNutritionEvidence("", source, full, undefined)), "review_required");
+  assert.equal(nutritionEvidenceDisplayStatus(await assessNutritionEvidence("", source, full, { recipeId: "another-recipe" })), "review_required");
+  assert.equal(nutritionEvidenceDisplayStatus(await check({ ...empty, servings: 3 })), "review_required");
+  assert.equal(nutritionEvidenceDisplayStatus(await check({ ...source, carbs_net_per_serving_g: 13,
+    carbs_total_per_serving_g: 12 }, null)), "review_required");
+  const translated = await assessNutritionEvidence("", source, full, entry, [
+    { path: "translation.md", data: { ...source, fat_per_serving_g: null } },
+  ]);
+  assert.equal(nutritionEvidenceDisplayStatus(translated), "review_required");
+});
+
+test("shared nutrition reader retains batch identity, canonical inputs and variant gates", async () => {
+  const root = await mkdtemp(path.join(tmpdir(), "nutrition-evidence-display-"));
+  const write = async (file: string, value: unknown) => {
+    const target = path.join(root, file);
+    await mkdir(path.dirname(target), { recursive: true });
+    await writeFile(target, JSON.stringify(value));
+  };
+  const full = { ...evidence(), batchId: "batch-1" };
+  const batch = { batchId: "batch-1", recipes: [{ recipeId: recipe.recipe_id }] };
+  const evidenceFile = `docs/nutrition/calculations/${recipe.recipe_id}.json`;
+  const batchFile = "docs/nutrition/batches/batch-1.json";
+  try {
+    await write(evidenceFile, full);
+    await write(batchFile, batch);
+    const check = await createNutritionEvidenceChecker(root, new Set([recipe.recipe_id]));
+    assert.equal(nutritionEvidenceDisplayStatus(await check(published())), "current_estimate");
+    const publicCopy = published();
+    publicCopy.ingredients[0]!.item = "A public display name";
+    assert.equal(nutritionEvidenceDisplayStatus(await check(publicCopy)), "review_required");
+    await assert.rejects(createNutritionEvidenceChecker(root, new Set()), /no published source recipe/);
+
+    await write(batchFile, { ...batch, batchId: "batch-2" });
+    await assert.rejects(createNutritionEvidenceChecker(root), /Invalid or duplicate nutrition batch manifest/);
+    await write(batchFile, batch);
+    await write(evidenceFile, { ...full, recipeId: "different-recipe" });
+    await assert.rejects(createNutritionEvidenceChecker(root), /filename must match recipeId/);
+    await write(evidenceFile, { ...full, recoveryC: {} });
+    await assert.rejects(createNutritionEvidenceChecker(root), /RECOVERY_RECIPE_NOT_APPROVED/);
+    await write(evidenceFile, { ...full, scopedPolyolC: {} });
+    await assert.rejects(createNutritionEvidenceChecker(root), /SCOPED_C_RECIPE_NOT_APPROVED/);
+
+    await write(evidenceFile, full);
+    const partialEntry = { recipeId: recipe.recipe_id, partialNutrition: {
+      evidenceSha256: nutritionCalculationFingerprint(full), fields: ["protein_per_serving_g"],
+    } };
+    await write(batchFile, { ...batch, recipes: [partialEntry, partialEntry] });
+    await assert.rejects(createNutritionEvidenceChecker(root), /Invalid or duplicate partial nutrition batch entry/);
+    await write(batchFile, { ...batch, recipes: [{ ...partialEntry, recipeId: "missing-calculation" }] });
+    await assert.rejects(createNutritionEvidenceChecker(root), /Partial nutrition approval has no matching calculation/);
+    await write(batchFile, { ...batch, recipes: [] });
+    const noMembership = await createNutritionEvidenceChecker(root);
+    assert.equal(nutritionEvidenceDisplayStatus(await noMembership(published())), "review_required");
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
 });

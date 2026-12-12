@@ -8,9 +8,14 @@ import { spawn } from "node:child_process";
 import path from "node:path";
 import { launchBrowser } from "./launch-browser";
 import { siteContent } from "../src/generated/content.generated";
+import { glycemicLoadAdditionalResults, glycemicLoadPendingRecipeIds, glycemicLoadPilotResults, glycemicLoadPortions } from "../src/generated/glycemic-load-pilot.generated";
+import { nutritionEvidenceUi } from "../src/features/recipes/recipe-tools";
+import { originalPortionCarbs } from "../src/features/recipes/gk-portion";
+import { glycemicLoadPath } from "../src/features/recipes/recipe-i18n";
+import { withholdF25Nutrition } from "../src/features/recipes/f25-nutrition-withhold";
 const localeIndexes = { fi: "/", en: "/en/recipes/", sv: "/sv/recept/", th: "/th/recipes/" };
 
-test("multilingual content, image loading, responsive layout and JavaScript-free HTML", async () => {
+test("multilingual content, image loading, responsive layout and JavaScript-free HTML", async (t) => {
   const base = "http://127.0.0.1:4175";
   const server = spawn(process.execPath, [path.resolve("node_modules/vite/bin/vite.js"), "preview", "--host", "127.0.0.1", "--port", "4175", "--strictPort"], { stdio: "pipe" });
   let output = "";
@@ -171,7 +176,146 @@ test("multilingual content, image loading, responsive layout and JavaScript-free
       await noJs.locator(".recipe-card__link").first().click();
       assert.ok(await noJs.locator(".ingredient-list li").count() > 0);
       assert.ok(await noJs.locator(".rich-text").count() > 0);
+      assert.ok(await noJs.locator(".recipe-nutrition__serving [data-nutrition-evidence]").isVisible());
       await noJs.close();
+
+      // C-01: use a real built page for each state present in this language.
+      // Conflicts are rejected by the build and covered by the unit fixtures.
+      for (const status of ["current_estimate", "partial_estimate", "unverified_estimate", "unavailable"] as const) {
+        const sample = siteContent.recipes.find(entry => entry.locale === locale && entry.nutritionEvidenceStatus === status);
+        if (!sample) continue;
+        const expected = nutritionEvidenceUi[sample.locale][status];
+        await page.goto(`${base}${sample.routePath}`);
+        const servingStatus = page.locator(".recipe-nutrition__serving [data-nutrition-evidence]");
+        assert.equal(await servingStatus.textContent().then(text => text?.trim()), expected, sample.routePath);
+        const carbs = originalPortionCarbs(sample.nutrition, glycemicLoadPortions[sample.recipeId]);
+        const portionStatus = page.locator(".recipe-nutrition__portion [data-nutrition-evidence]");
+        if (carbs?.source === "recipe_nutrition") {
+          await page.locator("#eaten-recipe-portion").selectOption("2");
+          await page.locator("#eaten-recipe-portion").focus();
+          assert.equal(await page.locator("#eaten-recipe-portion").evaluate(node => node === document.activeElement), true);
+          assert.equal(await portionStatus.textContent().then(text => text?.trim()), expected, sample.routePath);
+        } else {
+          assert.equal(await portionStatus.count(), 0, sample.routePath + ": separate portion basis");
+        }
+        await page.setViewportSize({ width: 320, height: 900 });
+        await page.evaluate(() => { document.documentElement.style.fontSize = "200%"; });
+        const measureReflow = () => {
+          const viewportWidth = innerWidth;
+          const overflowing = [...document.querySelectorAll<HTMLElement>("body *")].flatMap(node => {
+            const box = node.getBoundingClientRect();
+            const style = getComputedStyle(node);
+            if (!box.width || !box.height || style.visibility === "hidden") return [];
+            const outside = box.right > viewportWidth + 1 || box.left < -1;
+            const spills = style.overflowX === "visible" && node.scrollWidth > node.clientWidth + 1;
+            if (!outside && !spills) return [];
+            return [{
+              element: node.tagName.toLowerCase(), id: node.id, class: node.className,
+              left: Math.round(box.left * 10) / 10, right: Math.round(box.right * 10) / 10,
+              width: Math.round(box.width * 10) / 10,
+              clientWidth: node.clientWidth, scrollWidth: node.scrollWidth,
+              display: style.display, minWidth: style.minWidth, fontSize: style.fontSize,
+              whiteSpace: style.whiteSpace, gridColumns: style.gridTemplateColumns,
+              flexWrap: style.flexWrap, overflowX: style.overflowX,
+            }];
+          }).sort((a, b) => b.right - a.right || b.scrollWidth - b.clientWidth - (a.scrollWidth - a.clientWidth));
+          return {
+            viewportWidth, documentWidth: document.documentElement.scrollWidth,
+            fontSize: getComputedStyle(document.documentElement).fontSize,
+            menus: [...document.querySelectorAll<HTMLDetailsElement>(".site-header__navigation details")]
+              .map(menu => ({ class: menu.className, open: menu.open })),
+            overflowing: overflowing.slice(0, 12),
+          };
+        };
+        const initialReflow = await page.evaluate(measureReflow);
+        if (initialReflow.documentWidth > initialReflow.viewportWidth) {
+          t.diagnostic(sample.routePath + ": immediate 320px/200% overflow\n" + JSON.stringify(initialReflow, null, 2));
+        }
+        // The previous search case ends at desktop width. Wait for the real
+        // matchMedia handler to finish its mobile transition before asserting.
+        await page.waitForFunction(() =>
+          document.querySelector<HTMLDetailsElement>(".site-primary-menu")?.open === false &&
+          document.querySelector<HTMLDetailsElement>(".site-language-menu")?.open === false);
+        const reflow = await page.evaluate(measureReflow);
+        if (initialReflow.documentWidth > initialReflow.viewportWidth) {
+          t.diagnostic(sample.routePath + ": after mobile transition\n" + JSON.stringify(reflow, null, 2));
+        }
+        assert.equal(reflow.documentWidth <= reflow.viewportWidth, true,
+          sample.routePath + ": evidence reflow\n" + JSON.stringify(reflow, null, 2));
+        const selectionDescription = page.locator(".recipe-nutrition__portion [data-print-eaten-portion]");
+        assert.equal(await selectionDescription.count(), 1, sample.routePath + ": one full portion description");
+        assert.ok(await selectionDescription.isVisible(), sample.routePath + ": visible full portion description");
+        const portionSelect = page.locator("#eaten-recipe-portion");
+        if (await portionSelect.count()) {
+          const chosen = await portionSelect.locator("option:checked").textContent();
+          const title = await page.locator("#recipe-eaten-portion-title").textContent();
+          assert.equal(await selectionDescription.textContent(), title + " · " + chosen,
+            sample.routePath + ": complete current selection");
+          const descriptionId = await selectionDescription.getAttribute("id");
+          assert.ok(descriptionId, sample.routePath + ": selection description has an id");
+          assert.equal(await portionSelect.getAttribute("aria-describedby"), descriptionId,
+            sample.routePath + ": selection describes its control");
+        }
+        const descriptionLayout = await selectionDescription.evaluate(node => {
+          const box = node.getBoundingClientRect();
+          const style = getComputedStyle(node);
+          const range = document.createRange();
+          range.selectNodeContents(node);
+          const textBoxes = [...range.getClientRects()];
+          return {
+            inViewport: box.left >= -1 && box.right <= innerWidth + 1,
+            completeText: textBoxes.length > 0 && textBoxes.every(text =>
+              text.left >= box.left - 1 && text.right <= box.right + 1 &&
+              text.top >= box.top - 1 && text.bottom <= box.bottom + 1),
+            overflowX: style.overflowX, overflowY: style.overflowY,
+            fontSize: style.fontSize, rootFontSize: getComputedStyle(document.documentElement).fontSize,
+          };
+        });
+        assert.ok(descriptionLayout.inViewport && descriptionLayout.completeText,
+          sample.routePath + ": full selection wraps inside its box at 320px/200%\n" + JSON.stringify(descriptionLayout));
+        assert.equal(descriptionLayout.overflowX, "visible");
+        assert.equal(descriptionLayout.overflowY, "visible");
+        assert.equal(descriptionLayout.fontSize, descriptionLayout.rootFontSize,
+          sample.routePath + ": selection keeps the enlarged reading size");
+        await page.evaluate(() => { document.documentElement.style.fontSize = ""; });
+        await page.emulateMedia({ media: "print" });
+        assert.ok(await servingStatus.isVisible(), sample.routePath + ": printed evidence");
+        if (carbs?.source === "recipe_nutrition") assert.ok(await portionStatus.isVisible(), sample.routePath + ": printed portion evidence");
+        assert.equal(await selectionDescription.count(), 1, sample.routePath + ": one printed portion description");
+        assert.ok(await selectionDescription.isVisible(), sample.routePath + ": printed full portion description");
+        await page.emulateMedia({ media: "screen" });
+      }
+
+      // Method results and pending rows can differ from the first recipe of a
+      // state. Select an actually reachable macro value using the same FI
+      // source and F25/portion selector as the generated overview.
+      const originals = new Map(siteContent.recipes.filter(entry => entry.locale === "fi").map(entry => [entry.recipeId, entry]));
+      const methodIds = new Set([
+        ...glycemicLoadPilotResults.map(result => result.recipeId),
+        ...glycemicLoadAdditionalResults.map(result => result.recipeId),
+        ...glycemicLoadPendingRecipeIds.filter(id => originals.has(id)),
+      ]);
+      const methodCandidates = siteContent.recipes.filter(entry => {
+        const source = originals.get(entry.recipeId);
+        return entry.locale === locale && methodIds.has(entry.recipeId) && source
+          && !withholdF25Nutrition(source.recipeId, source.locale)
+          && originalPortionCarbs(source.nutrition, glycemicLoadPortions[source.recipeId], source.nutritionEvidenceStatus)?.source === "recipe_nutrition";
+      });
+      const methodSample = methodCandidates.find(entry => entry.nutritionEvidenceStatus === "unverified_estimate") ?? methodCandidates[0];
+      if (methodSample) {
+        const status = methodSample.nutritionEvidenceStatus;
+        assert.ok(status, methodSample.routePath + ": built nutrition evidence state");
+        await page.goto(`${base}${glycemicLoadPath(methodSample.locale)}#${methodSample.recipeId}`);
+        const methodRow = page.locator(`.glycemic-pilot__recipe[id="${methodSample.recipeId}"]`);
+        assert.equal(await methodRow.count(), 1, methodSample.routePath + ": reachable method result");
+        const methodStatus = methodRow.locator("[data-nutrition-evidence]");
+        await methodStatus.waitFor({ state: "visible" });
+        assert.equal(await methodStatus.getAttribute("data-nutrition-evidence"), status);
+        assert.equal(await methodStatus.textContent().then(text => text?.trim()), nutritionEvidenceUi[methodSample.locale][status],
+          methodSample.routePath + ": method page evidence");
+      } else {
+        t.diagnostic(`${locale}: method-page macro evidence case is not applicable: no published result or pending row selects recipe_nutrition in this corpus.`);
+      }
     }
     assert.deepEqual(errors, []);
     await context.close();

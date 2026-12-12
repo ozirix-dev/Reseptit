@@ -2,6 +2,7 @@ import { RecipePrintFallback } from "@/features/glycemic-load/GlycemicLoadEviden
 import { Link } from "react-router-dom";
 import { useId, useState } from "react";
 import type { RecipeEntry, RecipeLocale } from "../../types/content";
+import { NutritionEvidenceDisclosure } from "./recipe-tools";
 import { eatenPortions, reviewedIngredientPortions, scalePortionRange, verbalGkForPortion, type CarbohydrateChoice, type CarbohydrateComparison, type IngredientPortion, type NamedGkAlternative, type originalPortionGk, type PortionCarbs, type PortionEvidence, type SideCarbohydrate } from "./gk-portion";
 import type { GkRange } from "./gk-estimate";
 import { formatGlycemicLoadNumber } from "./gk80-format";
@@ -344,6 +345,7 @@ export function RecipePortionSummary({ recipe, evidence, carbs, multiplier, batc
   batchServings: number;
   onChange?: (multiplier: number) => void;
 }) {
+  const selectionDescriptionId = useId();
   const { locale } = recipe;
   const t = portionCopy[locale];
   const format = new Intl.NumberFormat(locale).format;
@@ -356,11 +358,11 @@ export function RecipePortionSummary({ recipe, evidence, carbs, multiplier, batc
   return <div className="recipe-portion">
     {onChange ? <div className="recipe-portion__control">
       <label htmlFor="eaten-recipe-portion">{t.title}</label>
-      <select id="eaten-recipe-portion" value={multiplier} onChange={event => onChange(Number(event.currentTarget.value))}>
+      <select id="eaten-recipe-portion" aria-describedby={selectionDescriptionId} value={multiplier} onChange={event => onChange(Number(event.currentTarget.value))}>
         {eatenPortions.map(count => <option key={count} value={count}>{portionLabel(count)}</option>)}
       </select>
     </div> : null}
-    <p className={onChange ? "recipe-print-selection" : undefined} data-print-eaten-portion><strong>{t.title}</strong> · {portionLabel(multiplier)}</p>
+    <p id={selectionDescriptionId} data-print-eaten-portion><strong>{t.title}</strong> · {portionLabel(multiplier)}</p>
     <div aria-live="polite">
       {!evidence?.gramsPerServing && !evidence?.piecesPerServing ? <p>{t.batchShare(format(batchServings))}</p> : null}
       {evidence?.gramsPerServing ? <p>{t.about} {format(evidence.gramsPerServing * multiplier)} {locale === "th" ? "กรัม" : "g"}</p> : null}
@@ -370,6 +372,7 @@ export function RecipePortionSummary({ recipe, evidence, carbs, multiplier, batc
         <div><dt>{t.carbs}</dt><dd data-portion-carbohydrate={carbs.definition}>{t.about} {describeCarbs(scalePortionRange(carbs.range, multiplier), locale)} {locale === "th" ? "กรัม" : "g"}</dd></div>
       </dl> : <p className="recipe-disclosure">{t.missingCarbs}</p>}
       {carbs ? <p className="recipe-disclosure">{t[carbs.definition]}</p> : null}
+      {carbs?.source === "recipe_nutrition" ? <NutritionEvidenceDisclosure recipe={recipe} /> : null}
       {ingredientPortions.map((ingredientPortion, index) =>
         <IngredientPortionDetails key={index} ingredient={ingredientPortion} locale={locale} multiplier={multiplier} />)}
     </div>

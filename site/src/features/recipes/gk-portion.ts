@@ -1,4 +1,4 @@
-import type { RecipeEntry, RecipeLocale } from "../../types/content";
+import type { RecipeEntry, RecipeLocale, RecipeNutritionEvidenceStatus } from "../../types/content";
 import { classifyPublicGk, gkEstimate, gkEstimateClass, validGkRange, type GkRange } from "./gk-estimate";
 import type { GlycemicLoadDisplayCandidate } from "./glycemic-load-display";
 
@@ -79,19 +79,29 @@ export function reviewedIngredientPortions(evidence?: PortionEvidence): Ingredie
   return evidence?.ingredientPortion ? [evidence.ingredientPortion, ...(evidence.additionalIngredientPortions ?? [])] : [];
 }
 
-export type PortionCarbs = { range: GkRange; definition: "available" | "total" | "net"; choices?: CarbohydrateChoice[] };
+export type PortionCarbs = {
+  range: GkRange;
+  definition: "available" | "total" | "net";
+  choices?: CarbohydrateChoice[];
+  /** The selected value's basis, independent of any GK or macro approval. */
+  source?: "recipe_nutrition" | "portion_evidence";
+  nutritionEvidenceStatus?: RecipeNutritionEvidenceStatus;
+};
 
-export function originalPortionCarbs(nutrition: RecipeEntry["nutrition"], evidence?: PortionEvidence): PortionCarbs | null {
+export function originalPortionCarbs(nutrition: RecipeEntry["nutrition"], evidence?: PortionEvidence, nutritionEvidenceStatus?: RecipeNutritionEvidenceStatus): PortionCarbs | null {
   if (evidence?.availableCarbs) return {
-    range: evidence.availableCarbs, definition: "available",
+    range: evidence.availableCarbs, definition: "available", source: "portion_evidence",
     ...(evidence.wholeCarbohydrateChoices && { choices: evidence.wholeCarbohydrateChoices }),
   };
   if (evidence?.modeledNetCarbs !== undefined) {
     const value = evidence.modeledNetCarbs;
-    return { range: { min: value, max: value }, definition: "net" };
+    return { range: { min: value, max: value }, definition: "net", source: "portion_evidence" };
   }
   for (const [value, definition] of [[nutrition.carbsTotalG, "total"], [nutrition.carbsNetG, "net"]] as const) {
-    if (value !== null && Number.isFinite(value) && value >= 0) return { range: { min: value, max: value }, definition };
+    if (value !== null && Number.isFinite(value) && value >= 0) return {
+      range: { min: value, max: value }, definition, source: "recipe_nutrition",
+      ...(nutritionEvidenceStatus && { nutritionEvidenceStatus }),
+    };
   }
   return null;
 }
