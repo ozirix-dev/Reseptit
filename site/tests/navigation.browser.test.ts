@@ -238,6 +238,8 @@ test("footer privacy navigation moves keyboard focus to the new content", async 
 
   const cases = [
     { locale: "fi", profile: "fi-FI", home: "/", privacy: "/tietosuoja/", title: "Tietosuoja ja yhteystiedot" },
+    { locale: "en", profile: "en-GB", home: "/en/recipes/", privacy: "/en/privacy/", title: "Privacy and contact" },
+    { locale: "sv", profile: "sv-SE", home: "/sv/recept/", privacy: "/sv/integritet/", title: "Integritet och kontakt" },
     { locale: "th", profile: "th-TH", home: "/th/recipes/", privacy: "/th/privacy/", title: "ความเป็นส่วนตัวและการติดต่อ" },
   ] as const;
   for (const { locale, profile, home, privacy, title } of cases) {
