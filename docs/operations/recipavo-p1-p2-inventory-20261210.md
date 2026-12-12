@@ -101,11 +101,41 @@ Ravinto- ja GK-HOLDit sekä nykyiset ruokaturva- ja käyttörajaehdot säilyvät
 | Uuniturska, `a8e5831` | Kalaasin ohjeessa on 800 g turskan seläkettä. Feldt's `7392497002111` on pyrstöfilee ja selkäfilee-ehdokas on `7392497002234`. Ohjeessa on 2 × 2 dl Pirkka 16 % kaurasekoitetta. Vastaavan tuotteen EAN on `6410405178800` ja verkkotaulukon energiayksiköt ovat ristiriidassa. | Käytetty kala ja kaurasekoite etiketteineen, kalan 800 g:n punnituspiste suhteessa sulatukseen ja valutukseen, kalan syötävä saanto sekä 4 dl:n tuotekohtainen massa. Sulatejuuston tuotetieto jää avoimeksi. |
 | Simit, `0bb41d7` | Kahdeksan rinkelin ohjeessa 155 g seesamia mitataan lautaselle. Täydellä tartunnalla erän teoreettinen keskiarvo olisi 19,375 g/kpl. | Pintaan tarttuva seesami ja kappalevaihtelu, käytetyn rypälepekmezin etiketti ja pintaan jäävä määrä. |
 | Gougères, `d64f39e` | Lebovitzin ohjeessa on 90 g raastettua juustoa ja Gruyère on yksi vaihtoehto. Erillinen 24–30 kpl:n sovitus käyttää eri alkupaistoa. | Käytetyn juuston pakkaus, munien syötävä massa sekä toteutunut kappalesaanto ja kypsän erän syötävä massa. |
-| Raejuustoleipä, `641246e` | Vertailuohjeet tukevat 200 g raejuustoa ja kahta munaa. Levykoot ja paistot eroavat ja parmesaani puuttuu vertailuista. | Yhtenäinen lähdenäyttö levyn koosta, paistosta ja parmesaanista tai alkuperäinen pysyvä lähde. |
+| Raejuustoleipä, `641246e` | [Lähdevertailu](#231-ohuen-raejuustoleivän-paisto-ja-saanto) tukee yhden levyn menetelmää. Kahdessa erillisessä ohjeessa parmesaani sekoitetaan taikinaan. | Alkuperäisen ohjeen pysyvä osoite tai vastaava yhtenäinen näyttö. Luonnoksen levykoko, parmesaanimäärä ja syötävä saanto ovat avoimia. |
 | Lohi-katkarapupaprikat, `e7c4905` | Kellyn ohje tukee pääainesten määriä eri täytteellä. Toinen ohje tukee kerma- ja tuorejuustomäärää, mutta sen puolikasmäärä on ristiriitainen. | Yhtenäinen täyte-, paisto- ja saantinäyttö kuudelle puolikkaalle ja mahdolliselle erillisvuoalle. |
 | Graavisiika, `3d26ab8` | 500 g ja noin vuorokauden kylmägraavaus saavat lähdetukea. | Käytetyn fileen alkuperä, raakakäyttö- ja säilytystieto sekä varmennettu loisjäädytys tai dokumentoitu poikkeus. |
 | Cantuccini, `3cfdf66` | Catese tukee noin 30 kappaleen tavoitetta, 10 g Marsalaa taikinaan ja kahta paistoa. | Toteutunut kappalemäärä ja syötävä saanto, muna ja voitelu, käytetty Marsala sekä alkoholijäännöksen rajaus laskentaan. |
 | Lohikroketit, `18fbf5f` | Paula Deenin 14,75 oz tarkoittaa pakkauksen nimellismassaa. Ohje tukee kahden pihvin paistamista kerralla ja 5 + 5 minuutin paistoa. | Valutettu lohimassa, muna, käytetty korppujauho ja suihkeöljy. FI:n lämpö ja kokonaisaika ovat toimituksellisia sovituksia. |
+
+#### 2.3.1 Ohuen raejuustoleivän paisto ja saanto
+
+Lähteet tarkistettu 12.12.2026. [FI-luonnos](../../reseptit/leivonnaiset/ohut-raejuustoleipa.md)
+(`641246ec974662a780f1f994f6031eb0f59d4e69`) kuvaa yhden leipälevyn,
+200 g raejuustoa, kaksi munaa ja ripauksen parmesaania. Paisto on
+200 °C:ssa 20–25 minuuttia. Levyn mittaa ja kypsän levyn massaa ei tiedetä.
+
+| Julkaistu vertailu | Määrät, levitys ja paisto | Lähteen ilmoittama saanto |
+| --- | --- | --- |
+| [Mari Harjula, Maku](https://www.meillakotona.fi/reseptit/raejuustorieska) | 200 g pehmeää raejuustoa ja 2 munaa. Öljytyllä leivinpaperilla noin 25 × 35 cm:n levy. Paisto 180 °C:ssa 20–30 min. Taikinassa ei ole parmesaania. | Yksi levy rullataan täytteen kanssa ja leikataan kahdeksi annokseksi. |
+| [Marc Winer](https://marcwiner.com/flatbread-au-cottage-cheese/) | 200 g raejuustoa ja 2 munaa. Vuoan pohja 16 × 24 cm. Paisto 200 °C:ssa noin 30–35 min. Taikinassa ei ole parmesaania. | Reseptikortti ilmoittaa kaksi pientä leipää. |
+| [Elysia Cartlidge, Haute &amp; Healthy Living](https://www.hauteandhealthyliving.com/cottage-cheese-flatbread/) | 1 cup raejuustoa ennen valuttamista, 2 isoa munaa ja 2 rkl raastettua parmesaania taikinaan. Noin ½ tuuman paksuinen levy 9 × 13 tuuman pellillä. Paisto 350 °F:ssa (noin 175 °C) 30–40 min. | Paisto-ohjeessa yksi levy. Kypsän levyn massaa ei ilmoiteta. |
+| [Kristen McCaffrey, Slender Kitchen](https://www.slenderkitchen.com/recipe/cottage-cheese-flatbread) | 1 cup raejuustoa, 2 munaa ja haluttaessa 3 rkl parmesaania taikinaan. Tasainen levy 9 × 13 tuuman pellillä. Paisto 350 °F:ssa (noin 175 °C) 30–40 min, kirjoittajan mukaan noin 35 min hänen uunissaan. | Yksi levy ja neljä annosta. Kypsän levyn massaa ei ilmoiteta. |
+
+Harjula tukee 200 g:n ja kahden munan levittämistä ohueksi levyksi. Winer
+tukee samaa pohjaa ja 200 °C:n lämpöä, mutta ilmoittaa pidemmän paiston.
+Parmesaanivertailut tukevat juuston sekoittamista taikinaan omilla
+määrillään ja paistoillaan. Näistä ohjeista ei saa yhtenäistä perustetta
+luonnoksen 200 °C:n ja 20–25 minuutin yhdistelmälle, levymitalle ja
+parmesaanimäärälle.
+
+Alkuperäisen carnivorekaken Facebook-julkaisun pysyvää osoitetta ei saatu
+varmennettua hakemalla tekijää ja julkaisun otsikkoa. Julkaisua varten
+tarvitaan alkuperäinen lähde tai yhtenäinen näyttö samalla
+aineskoostumuksella, levityksellä ja paistolla. Jos syötävä saanto
+dokumentoidaan punnitsemalla, kirjaa käytetyt tuotteet, munien syötävä massa,
+parmesaanin massa, levyn mitat, paistoaika, jäähtyneen levyn syötävä massa
+ja todellinen annosjako. Vertailuohjeiden annosmäärät kuvaavat niiden omaa
+annosjakoa. FI-luonnos ja sen julkaisuesteet säilyvät.
 
 ### 2.4 Seuraavat P1-työt omistajittain
 
@@ -117,9 +147,10 @@ rajattuina PR-erinä, ei yhtä PR:ää per resepti.
 2. **Chat 3:** varmista Disas-muikunmäti, Feldt's Blue -selkäfilee,
    Pirkka 16 % kaurasekoite ja John West -sardiinit käytettyjen pakkausten
    ja syötävien määrien perusteella. Toimita C2:lle vain muuttunut näyttö.
-3. **Chat 2 (lähteet):** täydennä ohutta raejuustoleipää ja
-   lohi-katkarapupaprikoita koskevaa paisto- ja saantonäyttöä kohdan 2.3
-   vertailujen pohjalta. Reseptit pysyvät luonnoksina avoimien esteiden ajan.
+3. **Chat 2 (lähteet):** tarkista raejuustoleivän kohdan 2.3.1 vertailu.
+   Alkuperäinen lähde tai yhtenäinen paisto- ja saantonäyttö jää avoimeksi.
+   Täydennä lohi-katkarapupaprikoiden näyttöä kohdan 2.3 pohjalta.
+   Reseptit pysyvät luonnoksina avoimien esteiden ajan.
 4. **Chat 2/3 (ruokaturva):** raakakalareseptit `muikunmati-rieskarullat` ja
    `graavisiika-tillilla` ([#1162](https://github.com/ozirix-dev/Reseptit/pull/1162)
    raakakalainventaario).
