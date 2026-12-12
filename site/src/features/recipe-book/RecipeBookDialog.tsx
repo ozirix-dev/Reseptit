@@ -195,6 +195,8 @@ export default function RecipeBookDialog({ config, onClose }: { config: BookConf
         });
       } else if (error instanceof BookError && error.code === "40001") {
         setNotice("Resepti tai ehdotus on muuttunut. Avaa ajantasainen versio uudelleen.");
+      } else if (error instanceof BookError && error.code === "23R01") {
+        setNotice("Reseptikirjan raja on täynnä: enintään 500 reseptiä, kerrallaan 20 käsiteltävää ehdotusta ja yhteensä 1000 ehdotusta. Ehdotuksen peruminen vapauttaa paikan käsiteltävistä. Reseptin poistaminen vapauttaa myös sen kaikki ehdotukset kokonaismäärästä.");
       } else setNotice("Toiminto ei valmistunut. Tarkista tiedot ja yritä uudelleen.");
     } finally { busy.current = false; setPending(false); }
   }

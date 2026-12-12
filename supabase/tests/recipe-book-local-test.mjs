@@ -157,6 +157,15 @@ assert.match(cache ?? "", /private.*no-store/i);
 assert.equal(queue.length, 1);
 assert.equal((await rpc("page", { kind: "editorial", page_offset: 0 }, b)).result.length, 1);
 
+// SEC-02: the per-member limit of 20 open proposals is a private SQL function.
+// The pagination boundary needs 102 pending proposals from one member, so this
+// disposable database raises only that limit for the fixture and restores it.
+const setOpenProposalLimit = limit => execFileSync("psql", ["-X","-v","ON_ERROR_STOP=1","-q","-c",
+  "create or replace function recipe_book.max_open_proposals() returns integer language sql immutable set search_path = '' as $$ select " +
+  Number(limit) + " $$"],
+  { env: { ...process.env, PGHOST: "127.0.0.1", PGPORT: "58522", PGUSER: "postgres", PGDATABASE: "postgres", PGPASSWORD: "postgres" }, stdio: "pipe" });
+setOpenProposalLimit(200);
+
  // Boundary fixture for both owner proposal pages and editorial pages.
  // The already-approved proposal above is not in the pending editorial queue.
 const proposalFixtures = [];
@@ -209,6 +218,20 @@ assert.deepEqual((await rpc("cursor_page", { kind: "proposals", after_cursor: nu
 for (const item of proposalFixtures) {
   await rpc("write", write("delete", item.recipeId, 1, null), a);
 }
+
+// The real Auth/PostgREST path rejects a proposal above the open limit with
+// HTTP 400 and SQLSTATE 23R01; the rejection writes no proposal or receipt.
+setOpenProposalLimit(1);
+{
+  const draft = (await rpc("write", write("create", null, null, { ...payload, title: "Rajan yli" }), a)).result;
+  const before = (await rpc("read", {}, a)).result.proposals.length;
+  const response = await request("/rest/v1/rpc/recipe_book_write",
+    write("propose", draft.id, 1, null, undefined, "recipe-proposal-v1"), { token: a.access_token, status: 400 });
+  assert.equal(response.result?.code, "23R01");
+  assert.equal((await rpc("read", {}, a)).result.proposals.length, before);
+  await rpc("write", write("delete", draft.id, 1, null), a);
+}
+setOpenProposalLimit(20);
 
 assert.equal(queue[0].id, proposal.id);
 assert.equal(queue[0].snapshot.title, changed.title);
@@ -419,6 +442,8 @@ try {
     }
 
     // Put the legacy target beyond both the offset and keyset page boundaries.
+    // As above, only this disposable fixture raises the SEC-02 open-proposal limit.
+    setOpenProposalLimit(200);
     for (let index = 0; index < 100; index++) {
       await createProjectionRecipe(a, { ...projectionContent, title: "Projection page fixture " + index });
     }
@@ -444,6 +469,7 @@ try {
     await rpc("check_finish_v2", { ...oldFinish, visible_assessment: "review_pending" }, a, [401,403,404]);
     await rpc("check_finish_v2", { ...oldFinish, visible_assessment: "review_pending" }, b, [401,403,404]);
     assert.deepEqual((await privileged("check_input", oldArgs)).result, oldInput);
+    setOpenProposalLimit(20);
     console.log("PASS: submitter projection, private queue isolation, legacy records and receipts, pagination, editor decisions and versioned writes");
   } finally {
     for (const { session, recipe } of projectionRecipes.reverse()) {
