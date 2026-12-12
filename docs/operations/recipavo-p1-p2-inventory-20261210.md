@@ -102,7 +102,7 @@ Ravinto- ja GK-HOLDit sekä nykyiset ruokaturva- ja käyttörajaehdot säilyvät
 | Simit, `0bb41d7` | Kahdeksan rinkelin ohjeessa 155 g seesamia mitataan lautaselle. Täydellä tartunnalla erän teoreettinen keskiarvo olisi 19,375 g/kpl. | Pintaan tarttuva seesami ja kappalevaihtelu, käytetyn rypälepekmezin etiketti ja pintaan jäävä määrä. |
 | Gougères, `d64f39e` | Lebovitzin ohjeessa on 90 g raastettua juustoa ja Gruyère on yksi vaihtoehto. Erillinen 24–30 kpl:n sovitus käyttää eri alkupaistoa. | Käytetyn juuston pakkaus, munien syötävä massa sekä toteutunut kappalesaanto ja kypsän erän syötävä massa. |
 | Raejuustoleipä, `641246e` | [Lähdevertailu](#231-ohuen-raejuustoleivän-paisto-ja-saanto) tukee yhden levyn menetelmää. Kahdessa erillisessä ohjeessa parmesaani sekoitetaan taikinaan. | Alkuperäisen ohjeen pysyvä osoite tai vastaava yhtenäinen näyttö. Luonnoksen levykoko, parmesaanimäärä ja syötävä saanto ovat avoimia. |
-| Lohi-katkarapupaprikat, `e7c4905` | Kellyn ohje tukee pääainesten määriä eri täytteellä. Toinen ohje tukee kerma- ja tuorejuustomäärää, mutta sen puolikasmäärä on ristiriitainen. | Yhtenäinen täyte-, paisto- ja saantinäyttö kuudelle puolikkaalle ja mahdolliselle erillisvuoalle. |
+| Lohi-katkarapupaprikat, `e7c4905` | [Lähdevertailu](../reviews/new-recipes/lohi-katkaraputaytteiset-paprikat-paisto-ja-saanto-2026-12-12.md) vahvistaa Kellyn alkuperäisestä ohjeesta kuuden puolikkaan jaon eri täytteellä. Fit and Healthier tukee kermamääriä ja alustavaa paistoa, mutta sen puolikasmäärä on ristiriitainen. | Luonnoksen täsmäkoostumuksen paisto ja syötävä saanto sekä mahdollisen erillisvuoan tarve ja kypsyminen. |
 | Graavisiika, `3d26ab8` | 500 g ja noin vuorokauden kylmägraavaus saavat lähdetukea. | Käytetyn fileen alkuperä, raakakäyttö- ja säilytystieto sekä varmennettu loisjäädytys tai dokumentoitu poikkeus. |
 | Cantuccini, `3cfdf66` | Catese tukee noin 30 kappaleen tavoitetta, 10 g Marsalaa taikinaan ja kahta paistoa. | Toteutunut kappalemäärä ja syötävä saanto, muna ja voitelu, käytetty Marsala sekä alkoholijäännöksen rajaus laskentaan. |
 | Lohikroketit, `18fbf5f` | Paula Deenin 14,75 oz tarkoittaa pakkauksen nimellismassaa. Ohje tukee kahden pihvin paistamista kerralla ja 5 + 5 minuutin paistoa. | Valutettu lohimassa, muna, käytetty korppujauho ja suihkeöljy. FI:n lämpö ja kokonaisaika ovat toimituksellisia sovituksia. |
@@ -147,10 +147,11 @@ rajattuina PR-erinä, ei yhtä PR:ää per resepti.
 2. **Chat 3:** varmista Disas-muikunmäti, Feldt's Blue -selkäfilee,
    Pirkka 16 % kaurasekoite ja John West -sardiinit käytettyjen pakkausten
    ja syötävien määrien perusteella. Toimita C2:lle vain muuttunut näyttö.
-3. **Chat 2 (lähteet):** tarkista raejuustoleivän kohdan 2.3.1 vertailu.
-   Alkuperäinen lähde tai yhtenäinen paisto- ja saantonäyttö jää avoimeksi.
-   Täydennä lohi-katkarapupaprikoiden näyttöä kohdan 2.3 pohjalta.
-   Reseptit pysyvät luonnoksina avoimien esteiden ajan.
+3. **Chat 2 (lähteet):** raejuustoleivän kirjallinen vertailu on kohdassa
+   2.3.1 ja lohi-katkarapupaprikoiden vertailu lähdemuistiossa (ks. kohta 2.3).
+   Raejuustoleivältä puuttuu alkuperäinen lähde tai yhtenäinen paisto- ja
+   saantonäyttö. Paprikoilta puuttuu luonnoksen täsmäversion paisto- ja
+   saantonäyttö. Reseptit pysyvät luonnoksina avoimien esteiden ajan.
 4. **Chat 2/3 (ruokaturva):** raakakalareseptit `muikunmati-rieskarullat` ja
    `graavisiika-tillilla` ([#1162](https://github.com/ozirix-dev/Reseptit/pull/1162)
    raakakalainventaario).
