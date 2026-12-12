@@ -4,7 +4,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "nod
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import test from "node:test";
-import { parseEvidence, verifyPrCi } from "./verify-pr-ci.mjs";
+import { parseEvidence, parseBuildEvidence, verifyPrCi } from "./verify-pr-ci.mjs";
 import { fileURLToPath } from "node:url";
 
 const selector = fileURLToPath(new URL("./select-recipe-ci-revision.sh", import.meta.url));
@@ -163,7 +163,7 @@ function evidenceFixture(options={}) {
     throw new Error("Unexpected fixture API path "+path);
   };
   const record=`RECIPE_CI_REVISION_V1 base=${options.testedBase??B} head=${options.testedHead??H} tested=${S} tree=${options.testedTree??T}`;
-  const log=options.log??`2026-12-12T10:00:00.1234567Z ${record}\n`;
+  const log=options.log===undefined?buildEvidenceLog(record):buildEvidenceLog(options.log);
   return {api,readLog:()=>log,record,B,H,T,M,S,N};
 }
 
@@ -290,4 +290,42 @@ for (const [name, options, expected] of preflightCases) {
 test("merge evidence preflight rejects duplicate records", () => {
   const f = evidenceFixture();
   assert.throws(() => parseEvidence(f.record + "\n" + f.record), /exactly one/);
+});
+
+function buildEvidenceLog(record) {
+  return [
+    "2026-12-12T10:00:00.0000000Z ##[group]Run bash .github/scripts/select-recipe-ci-revision.sh",
+    "2026-12-12T10:00:00.0100000Z ##[endgroup]",
+    "2026-12-12T10:00:00.1234567Z " + record,
+    "2026-12-12T10:00:01.0000000Z ##[group]Run actions/setup-node@v7.2.0",
+    "",
+  ].join("\n");
+}
+
+test("merge evidence preflight accepts the selector step in a real-shaped Actions log", async () => {
+  const f = evidenceFixture();
+  assert.equal(parseBuildEvidence(buildEvidenceLog(f.record)).tree, f.T);
+  assert.equal((await verifyPrCi(f.api, f.readLog, 1, 2)).tree, f.T);
+});
+
+test("merge evidence preflight rejects a marker only in a later step", async () => {
+  const f = evidenceFixture();
+  const log = buildEvidenceLog("").trimEnd() + "\n" + f.record + "\n";
+  await assert.rejects(verifyPrCi(f.api, () => log, 1, 2), /outside the revision selector step/);
+});
+
+test("merge evidence preflight rejects duplicate selector headings", async () => {
+  const f = evidenceFixture();
+  const log = buildEvidenceLog(f.record) + "##[group]Run bash .github/scripts/select-recipe-ci-revision.sh\n";
+  await assert.rejects(verifyPrCi(f.api, () => log, 1, 2), /exactly one revision selector step/);
+});
+
+test("merge evidence preflight rejects a duplicate record in another step", async () => {
+  const f = evidenceFixture();
+  await assert.rejects(verifyPrCi(f.api, () => buildEvidenceLog(f.record) + f.record + "\n", 1, 2), /exactly one CI revision evidence record/);
+});
+
+test("merge evidence preflight rejects missing next step boundary", () => {
+  const f = evidenceFixture();
+  assert.throws(() => parseBuildEvidence("##[group]Run bash .github/scripts/select-recipe-ci-revision.sh\n" + f.record), /Missing revision selector step boundary/);
 });

@@ -14,6 +14,22 @@ export function parseEvidence(log) {
   if(!match) fail("Malformed CI revision evidence");
   return {base:match[1],head:match[2],tested:match[3],tree:match[4]};
 }
+// Bind the record to the selector's runner step, not merely the successful build.
+export function parseBuildEvidence(log) {
+  const clean=log.replace(/\x1b\[[0-?]*[ -/]*[@-~]/g,"");
+  const lines=clean.split(/\r?\n/).map(line=>line.replace(/^\d{4}-\d\d-\d\dT\S+ /,""));
+  const heading="##[group]Run bash .github/scripts/select-recipe-ci-revision.sh";
+  const starts=lines.flatMap((line,index)=>line===heading?[index]:[]);
+  if(starts.length!==1) fail("Expected exactly one revision selector step");
+  const start=starts[0];
+  const end=lines.findIndex((line,index)=>index>start&&line.startsWith("##[group]Run "));
+  if(end<0) fail("Missing revision selector step boundary");
+  const records=lines.flatMap((line,index)=>line.startsWith(marker+" ")?[index]:[]);
+  if(records.length!==1) fail("Expected exactly one CI revision evidence record");
+  if(records[0]<=start||records[0]>=end) fail("CI revision evidence is outside the revision selector step");
+  return parseEvidence(lines[records[0]]);
+}
+
 async function livePair(api,number) {
   const pr=await api(`${apiBase}/pulls/${number}`);
   const ref=await api(`${apiBase}/git/ref/heads/main`);
@@ -41,7 +57,7 @@ export async function verifyPrCi(api,readLog,number,runId) {
   if(builds.length!==1) fail("Expected exactly one Recipe site build job");
   const job=builds[0];
   if(!Number.isSafeInteger(job.id)||job.id<1||job.run_id!==runId||job.run_attempt!==attempt||job.head_sha!==before.head||job.status!=="completed"||job.conclusion!=="success"||!job.steps?.some(s=>s.name==="Verify the tested revision"&&s.status==="completed"&&s.conclusion==="success")) fail("Expected successful build and revision selection in the selected attempt");
-  const evidence=parseEvidence(await readLog(job.id));
+  const evidence=parseBuildEvidence(await readLog(job.id));
   if(evidence.base!==before.base||evidence.head!==before.head||evidence.tree!==before.tree) fail("CI tested base, HEAD or tree differs from the current merge candidate");
   // A fresh locally-created test merge can have a different commit SHA but the same ordered parents and tree.
   const after=await livePair(api,number);
