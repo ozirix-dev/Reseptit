@@ -52,6 +52,10 @@ jobs:
       - name: Verify changed-path selector
         run: node site/scripts/select-ci-checks.test.mjs
 
+      # This dependency-free contract must also run on the lightweight docs path.
+      - name: Verify manual release workflow contract in required build
+        run: node --test scripts/recipavo-release-workflow-contract.test.mjs
+
       - name: Verify browser-suite allowlist
         run: node --test site/scripts/run-browser-suites.test.mjs
 
@@ -175,6 +179,11 @@ jobs:
         if: steps.select.outputs.needs_node == 'true'
         run: npm ci
         working-directory: site
+
+      # Release inputs select needs_node; run after the locked parser is installed.
+      - name: Verify manual release security gates in required build (offline)
+        if: steps.select.outputs.needs_node == 'true'
+        run: node --test scripts/recipavo-actions-release-gate.test.mjs
 
       - name: Verify that a new test's type error fails the compiler
         if: steps.select.outputs.full == 'true'

@@ -8,6 +8,50 @@ import test from "node:test";
 import { applyEventPolicy, classifyPaths, shouldRunFiEditorialAudit } from "./select-ci-checks.mjs";
 import { selectUnitTests } from "./run-unit-tests.mjs";
 
+test("release gate inputs keep dependency-backed tests in the required build", () => {
+  const inputs = [
+    ".github/workflows/pages.yml",
+    ".github/workflows/recipavo-production-manual.yml",
+    ".github/workflows/recipavo-release-guard.yml",
+    "scripts/recipavo-pages-production.ps1",
+    "scripts/recipavo-actions-release-gate.mjs",
+    "scripts/recipavo-actions-release-gate.test.mjs",
+    "scripts/recipavo-release-workflow-contract.test.mjs",
+    "scripts/recipavo-public-security-headers.json",
+    "site/scripts/verify-pages-function-exports.mjs",
+    "site/functions/api/feedback.ts",
+    "site/functions/api/recipe-book-check.ts",
+    "site/package.json",
+    "site/package-lock.json",
+  ];
+  for (const event of ["pull_request", "push", "workflow_dispatch"]) {
+    for (const file of [...inputs, ...inputs.map(file => file.replaceAll("/", "\\"))]) {
+      const plan = applyEventPolicy(classifyPaths([file]), event);
+      assert.equal(plan.needsNode, true, event + ": " + file);
+    }
+    for (const paths of [[], null, [""]]) {
+      assert.equal(applyEventPolicy(classifyPaths(paths), event).needsNode, true,
+        "missing or invalid paths retain release gate dependencies: " + event);
+    }
+    assert.equal(applyEventPolicy(classifyPaths(["README.md"], {
+      classificationFailed: true,
+    }), event).needsNode, true, "failed classification: " + event);
+  }
+});
+
+test("release plan prose and ordinary docs keep the required build dependency-free", () => {
+  for (const event of ["pull_request", "push"]) {
+    for (const file of ["README.md", "docs/architecture/quality-plan.md",
+      "docs/product/recipavo-actions-manual-release-2026-11-21.md",
+      "docs/product/recipavo-pages-release-guard-2026-11-21.md"]) {
+      const plan = applyEventPolicy(classifyPaths([file]), event);
+      assert.equal(plan.needsNode, false, event + ": " + file);
+      assert.equal(plan.runBuild, false, event + ": " + file);
+      assert.equal(plan.runBrowser, false, event + ": " + file);
+    }
+  }
+});
+
 test("FI editorial audit detects recipe and projection changes without touching other chats' work", () => {
   for (const file of [
     "reseptit/paaruoat/example.md",
