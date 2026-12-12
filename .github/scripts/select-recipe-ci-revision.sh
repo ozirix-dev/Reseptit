@@ -48,3 +48,10 @@ printf 'pr_base=%s\ntested_sha=%s\n' "$pr_base" "$tested_sha" >> "$GITHUB_OUTPUT
 tested_tree="$(git rev-parse 'HEAD^{tree}')"
 printf 'Event commit: %s\nTested commit: %s\nTested tree: %s\nPR head: %s\nPR base: %s\n' \
   "$EVENT_SHA" "$tested_sha" "$tested_tree" "${PR_HEAD:-}" "$pr_base" >> "$GITHUB_STEP_SUMMARY"
+
+# A stable machine-readable record for the read-only, post-CI merge preflight.
+# Emit the actual checkout, including a locally rebuilt test merge, not event metadata.
+if [[ "$GITHUB_EVENT_NAME" == "pull_request" ]]; then
+  printf 'RECIPE_CI_REVISION_V1 base=%s head=%s tested=%s tree=%s\n' \
+    "$pr_base" "$PR_HEAD" "$tested_sha" "$tested_tree"
+fi
