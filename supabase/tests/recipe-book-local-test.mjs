@@ -27,8 +27,10 @@ async function request(path, body, { token, key = publishable, status = 200 } = 
     body: JSON.stringify(body),
   });
   const result = await response.json().catch(() => null);
-  if (Array.isArray(status)) assert.ok(status.includes(response.status), path + " status " + response.status);
-  else assert.equal(response.status, status, path + (typeof result?.code === "string" ? " (" + result.code + ")" : ""));
+  const code = typeof result?.code === "string" && /^(?:[A-Z0-9]{5}|PGRST[A-Z0-9]{3})$/.test(result.code) ? result.code : null;
+  const diagnostic = path + " status " + response.status + (code ? " code " + code : "");
+  if (Array.isArray(status)) assert.ok(status.includes(response.status), diagnostic);
+  else assert.equal(response.status, status, diagnostic);
   return { result, cache: response.headers.get("Cache-Control") };
 }
 async function session() {
@@ -388,7 +390,11 @@ try {
     await assertProjectionViews(held.proposal.id); // reload retains exactly the same projection
     assert.equal(sql("select status from recipe_book.proposals where id=" + fixtureId(held.proposal.id)), "clarification_needed");
     assert.ok(!(await rpc("editorial", {}, b)).result.some(row => row.id === held.proposal.id), "Internal hold must survive the visible projection");
-    await rpc("editorial", { proposal_id: held.proposal.id, expected_revision: 1, decision: "approved_for_preparation" }, b, 409);
+    // PostgREST maps the existing SQLSTATE 40001 (transaction rollback) to HTTP 500.
+    // Assert the exact database rejection as well, so an unrelated 500 cannot pass.
+    const heldDecision = await rpc("editorial", { proposal_id: held.proposal.id, expected_revision: 1, decision: "approved_for_preparation" }, b, 500);
+    assert.equal(heldDecision.result?.code, "40001");
+    assert.equal(sql("select status from recipe_book.proposals where id=" + fixtureId(held.proposal.id)), "clarification_needed");
     const repeated = write("propose", held.recipe.id, 1, null, undefined, "recipe-proposal-v1");
     const repeatedResult = (await rpc("write", repeated, a)).result;
     assert.equal(repeatedResult.status, "review_pending");
