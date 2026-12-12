@@ -242,9 +242,18 @@ test("footer privacy navigation moves keyboard focus to the new content", async 
     { locale: "sv", profile: "sv-SE", home: "/sv/recept/", privacy: "/sv/integritet/", title: "Integritet och kontakt" },
     { locale: "th", profile: "th-TH", home: "/th/recipes/", privacy: "/th/privacy/", title: "ความเป็นส่วนตัวและการติดต่อ" },
   ] as const;
-  for (const { locale, profile, home, privacy, title } of cases) {
-    const page = await browser.newPage({ locale: profile, viewport: { width: 390, height: 844 }, serviceWorkers: "block" });
+  // CI-03 / Q6: the default 390px profile, narrow 360/320px phones and
+  // 320px with 200% text size (WCAG 1.4.4) for every locale.
+  const layouts = [
+    { width: 390, textSize: "100%" },
+    { width: 360, textSize: "100%" },
+    { width: 320, textSize: "100%" },
+    { width: 320, textSize: "200%" },
+  ] as const;
+  for (const { locale, profile, home, privacy, title } of cases) for (const { width, textSize } of layouts) {
+    const page = await browser.newPage({ locale: profile, viewport: { width, height: 844 }, serviceWorkers: "block" });
     try {
+      if (textSize !== "100%") await page.addInitScript(size => { document.documentElement.style.fontSize = size; }, textSize);
       await page.route("**/*", route => new URL(route.request().url()).origin === server.base ? route.continue() : route.abort());
       await page.goto(server.base + home);
       await page.getByRole("searchbox").waitFor();
@@ -259,6 +268,11 @@ test("footer privacy navigation moves keyboard focus to the new content", async 
       assert.ok(await main.evaluate(node => { const rect = node.getBoundingClientRect(); return rect.top < innerHeight && rect.bottom > 0; }));
       await page.keyboard.press("Tab");
       await main.locator('a[href^="mailto:"]:focus').waitFor();
+      const html = await page.locator("html").evaluate(node => ({
+        fontSize: getComputedStyle(node).fontSize, overflow: node.scrollWidth > innerWidth,
+      }));
+      assert.equal(html.fontSize, textSize === "200%" ? "32px" : "16px", `${locale} ${width}px ${textSize}: text size applied`);
+      assert.equal(html.overflow, false, `${locale} ${width}px ${textSize}: privacy page has no horizontal overflow`);
     } finally {
       await page.close();
     }
