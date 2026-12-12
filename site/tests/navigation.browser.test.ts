@@ -350,7 +350,7 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
     const writes: FixtureWrite[] = [];
     const control = { lostWrite: false, failList: false, expireList: false, conflictWrite: false, failOpen: false, proposal: false, gate: null as Promise<void> | null,
       failPage: false, pageGate: null as Promise<void> | null, pageReads: 0,
-      proposalCheckStatus: "owner_review_pending", proposalLink: false, extraProposalPage: false, failCheck: false,
+      proposalCheckStatus: "review_pending", proposalLink: false, extraProposalPage: false, failCheck: false,
       checkGate: null as Promise<void> | null, checks: 0, checkIds: [] as string[], withdrawIds: [] as string[],
       editorialAccess: true, listGate: null as Promise<void> | null, secondProposalStatus: null as string | null };
     const responses: Record<string, unknown> = {
@@ -358,8 +358,8 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
       "/auth/v1/verify": { access_token: "synthetic-navigation-token" },
       "/auth/v1/logout": {},
       "/rest/v1/rpc/recipe_book_write": {},
-      "/rest/v1/rpc/recipe_book_read": { recipes: [], proposals: [], isEditor: false },
-      "/rest/v1/rpc/recipe_book_cursor_page": { items: [], nextCursor: null },
+      "/rest/v1/rpc/recipe_book_read": { recipes: [], proposals: [], isEditor: false, projectionVersion: 1 },
+      "/rest/v1/rpc/recipe_book_cursor_page": { items: [], nextCursor: null, projectionVersion: 1 },
     };
     await context.route("**/*", async route => {
       const request = route.request();
@@ -394,12 +394,13 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
         if (url.pathname === "/rest/v1/rpc/recipe_book_read") {
           if (body.recipe_id) {
             if (control.failOpen) { control.failOpen = false; return respond({}, 503); }
-            return respond(otherAccount ? null : saved.get(body.recipe_id) ?? null);
+            const recipe = otherAccount ? null : saved.get(body.recipe_id) ?? null;
+            return respond(recipe ? { ...recipe, projectionVersion: 1 } : null);
           }
           if (control.listGate) { const gate = control.listGate; control.listGate = null; await gate; }
           if (control.expireList) { control.expireList = false; return respond({}, 401); }
           if (control.failList) { control.failList = false; return respond({}, 503); }
-          return respond({ recipes, proposals, isEditor: pagination && control.editorialAccess && !otherAccount });
+          return respond({ recipes, proposals, isEditor: pagination && control.editorialAccess && !otherAccount, projectionVersion: 1 });
         }
         if (url.pathname === "/rest/v1/rpc/recipe_book_cursor_page") {
           if (pagination && !otherAccount) {
@@ -418,16 +419,16 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
               : { id, revision: 1, snapshot: { title: `Pagination editorial ${number}`, ingredients: [], instructions: [], servings: null, sourceUrl: null },
                 rightsVersion: "fixture", libraryRevision: "fixture" };
             const last = kind === "proposals" ? 2 : 3;
-            return respond({ items: [item], nextCursor: number < last ? { kind, at: "2026-01-01", id: String(number) } : null });
+            return respond({ items: [item], nextCursor: number < last ? { kind, at: "2026-01-01", id: String(number) } : null, projectionVersion: 1 });
           }
           if (body.kind === "proposals" && control.extraProposalPage) {
             if (body.after_cursor) {
               return respond({ items: [{ id: "extra-proposal", recipeId: "other-recipe", revision: 1, status: "rejected",
-                publicMatches: [{ title: "Next-page proposal link", path: "/fixture-proposal/" }] }], nextCursor: null });
+                publicMatches: [{ title: "Next-page proposal link", path: "/fixture-proposal/" }] }], nextCursor: null, projectionVersion: 1 });
             }
-            return respond({ items: proposals, nextCursor: { kind: "proposals", at: "2026-01-01", id: "synthetic-proposal" } });
+            return respond({ items: proposals, nextCursor: { kind: "proposals", at: "2026-01-01", id: "synthetic-proposal" }, projectionVersion: 1 });
           }
-          return respond({ items: body.kind === "recipes" ? recipes : body.kind === "proposals" ? proposals : [], nextCursor: null });
+          return respond({ items: body.kind === "recipes" ? recipes : body.kind === "proposals" ? proposals : [], nextCursor: null, projectionVersion: 1 });
         }
         if (url.pathname === "/rest/v1/rpc/recipe_book_write") {
           const write = request.postDataJSON() as FixtureWrite;
@@ -448,20 +449,20 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
             // Update only the targeted proposal; recipe rows and the other proposal stay as they were.
             if (write.target === "second-proposal") control.secondProposalStatus = "withdrawn";
             else control.proposal = false;
-            const result = { id: write.target, revision: 2 };
+            const result = { id: write.target, revision: 2, projectionVersion: 1 };
             receipts.set(write.request_id, result);
             return respond(result);
           }
           if (write.action === "delete") {
             assert.ok(write.target && saved.delete(write.target));
-            const result = { id: write.target, revision: (write.expected_revision ?? 0) + 1 };
+            const result = { id: write.target, revision: (write.expected_revision ?? 0) + 1, projectionVersion: 1 };
             receipts.set(write.request_id, result);
             return respond(result);
           }
           assert.equal(write.action, "create", "unexpected new mutation in create-recovery fixture");
           assert.ok(write.value);
           const id = "synthetic-recipe-" + (saved.size + 1);
-          const result = { id, revision: 1 };
+          const result = { id, revision: 1, projectionVersion: 1 };
           saved.set(id, { ...result, content: write.value });
           receipts.set(write.request_id, result);
           if (control.lostWrite) { control.lostWrite = false; return respond({}, 503); }
@@ -476,9 +477,9 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
         control.checks++;
         await control.checkGate;
         if (control.failCheck) return route.fulfill({ status: 503, json: {} });
-        if (proposalId === "second-proposal") control.secondProposalStatus = "owner_review_pending";
-        else control.proposalCheckStatus = "owner_review_pending";
-        return route.fulfill({ json: {} });
+        if (proposalId === "second-proposal") control.secondProposalStatus = "review_pending";
+        else control.proposalCheckStatus = "review_pending";
+        return route.fulfill({ json: { status: "review_pending", projectionVersion: 1 } });
       }
       if (url.origin === origin && request.method() === "GET") {
         if (url.pathname === "/") {
@@ -971,8 +972,8 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
       }
       releaseCheck?.();
 
-      const result = dialog.getByRole("listitem").filter({ hasText: "Toimituksen arvioitavana" });
-      await status.filter({ hasText: "Ehdotuksen tila: Toimituksen arvioitavana." }).waitFor();
+      const result = dialog.getByRole("listitem").filter({ hasText: "Vastaanotettu käsiteltäväksi" });
+      await status.filter({ hasText: "Ehdotuksen tila: Vastaanotettu käsiteltäväksi." }).waitFor();
       await retry.waitFor({ state: "detached" });
       if (focusCase === "removed-link") {
         await link.waitFor({ state: "detached" });
@@ -1020,7 +1021,7 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
       const pagingFocus = testCase === "removed-more" || testCase === "kept-more" || testCase === "moved-from-more";
       control.proposalLink = testCase === "keep-link" || testCase === "moved-from-more";
       control.extraProposalPage = testCase === "removed-link" || pagingFocus;
-      if (testCase === "multiple") control.secondProposalStatus = "owner_review_pending";
+      if (testCase === "multiple") control.secondProposalStatus = "review_pending";
       await page.setViewportSize({ width, height: 720 });
       await page.locator(".site-footer .recipe-book-trigger").press("Enter");
       const dialog = page.getByRole("dialog", { name: "Oma reseptikirja", exact: true });
@@ -1102,7 +1103,7 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
         await rows.filter({ hasText: "Hyväksytty jatkovalmisteluun" }).waitFor();
         await rows.filter({ hasText: "Toimitus pyysi muutoksia" }).waitFor();
       } else if (testCase === "unchanged" || testCase === "failure") {
-        await rows.filter({ hasText: "Toimituksen arvioitavana" }).waitFor();
+        await rows.filter({ hasText: "Vastaanotettu käsiteltäväksi" }).waitFor();
       }
       assert.equal((await status.innerText()).trim(), expectedNotice);
       assert.equal(requests.filter(path => path === "/rest/v1/rpc/recipe_book_read").length, readsBeforeRefresh + 1,
@@ -1207,7 +1208,7 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
       await dialog.getByRole("status").filter({ hasText: "Ehdotuksen tila:" }).waitFor();
       assert.deepEqual(control.checkIds, ["second-proposal"], "activating the second accessible action checks only its own proposal");
       assert.equal(control.proposalCheckStatus, "checking", "checking the second proposal leaves the first unchanged");
-      assert.equal(control.secondProposalStatus, "owner_review_pending", "only the second proposal advances after its check");
+      assert.equal(control.secondProposalStatus, "review_pending", "only the second proposal advances after its check");
       await dialog.getByRole("button", { name: withdrawNames[1], exact: true }).press("Enter");
       await dialog.getByRole("status").filter({ hasText: "Ehdotus peruttiin." }).waitFor();
       assert.deepEqual(control.withdrawIds, ["second-proposal"], "activating the second withdraw action targets only its own proposal ID");
