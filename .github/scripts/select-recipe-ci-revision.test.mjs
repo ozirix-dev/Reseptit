@@ -168,6 +168,7 @@ function evidenceFixture(options={}) {
 }
 
 const preflightCases = [
+  ["accepts stale PR base metadata when live main and merge parents match", {pr:{base:{ref:"main",sha:"f".repeat(40),repo:{full_name:"ozirix-dev/Reseptit"}}}}, ""],
   [
     "accepts a fresh local test commit with the same base, HEAD and tree",
     {},

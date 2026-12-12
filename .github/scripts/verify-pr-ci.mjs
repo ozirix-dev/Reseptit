@@ -35,7 +35,7 @@ async function livePair(api,number) {
   const ref=await api(`${apiBase}/git/ref/heads/main`);
   const head=pr.head?.sha,base=ref.object?.sha,candidate=pr.merge_commit_sha;
   if(pr.number!==number||pr.state!=="open"||pr.base?.repo?.full_name!==repo||pr.base.ref!=="main"||pr.head?.repo?.full_name!==repo) fail("Expected an open same-repository PR targeting main");
-  if(![head,base,candidate].every(s=>typeof s==="string"&&shaPattern.test(s))||pr.base.sha!==base||pr.mergeable!==true) fail("Current PR merge candidate is unavailable or stale");
+  if(![head,base,candidate].every(s=>typeof s==="string"&&shaPattern.test(s))||pr.mergeable!==true) fail("Current PR merge candidate is unavailable or stale");
   const commit=await api(`${apiBase}/git/commits/${candidate}`);
   const parents=commit.parents?.map(p=>p.sha);
   if(commit.sha!==candidate||!parents||parents.length!==2||parents[0]!==base||parents[1]!==head||!shaPattern.test(commit.tree?.sha??"")) fail("Current merge candidate has unexpected parents or tree");
