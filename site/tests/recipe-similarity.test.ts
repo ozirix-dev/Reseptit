@@ -104,8 +104,36 @@ test("pending submissions never leak another user's proposed recipe in public ma
   const result = checkPublicRecipeSubmission(proposal, [], [pending]);
   assert.equal(result.internal.status, "MATERIAL_DUPLICATE");
   assert.deepEqual(result.publicMatches, []);
-  assert.equal(result.publicStatus, "UNCERTAIN");
+  assert.equal(result.publicStatus, "NO_MATERIAL_MATCH");
   assert.equal(JSON.stringify(result.publicMatches).includes("someone-private"), false);
+});
+
+test("private-only matches and identifier collisions never change the visible assessment", () => {
+  const proposal = { ...bun, recipeId: "my-proposal" };
+  const baseline = checkPublicRecipeSubmission(proposal, [], []);
+  for (const pending of [
+    [{ ...bun, recipeId: "private-proposal" }],
+    [{ ...bun, recipeId: proposal.recipeId }],
+    Array.from({ length: 20 }, (_, i) => ({ ...bun, recipeId: "private-" + i })),
+  ]) {
+    const result = checkPublicRecipeSubmission(proposal, [], pending);
+    assert.notEqual(result.internal.status, "NO_MATERIAL_MATCH");
+    assert.equal(result.publicStatus, baseline.publicStatus);
+    assert.deepEqual(result.publicMatches, baseline.publicMatches);
+  }
+});
+
+test("private matches cannot displace published links from the capped visible list", () => {
+  const proposal = { ...bun, recipeId: "my-proposal" };
+  const published = [{ ...bun, recipeId: "zz-published" }];
+  const baseline = checkPublicRecipeSubmission(proposal, published, []);
+  const pending = Array.from({ length: 20 }, (_, i) => ({ ...bun, recipeId: "aa-private-" + i }));
+  const result = checkPublicRecipeSubmission(proposal, published, pending);
+  assert.equal(result.internal.matches.some(match => match.scope === "published"), false,
+    "The fixture must exercise truncation of the combined list");
+  assert.equal(result.publicStatus, baseline.publicStatus);
+  assert.deepEqual(result.publicMatches, baseline.publicMatches);
+  assert.equal(result.publicMatches[0].recipeId, published[0].recipeId);
 });
 
 test("different finished dishes do not flood the review queue on shared pantry ingredients", () => {

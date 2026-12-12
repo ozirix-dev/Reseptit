@@ -15,9 +15,32 @@ umask 077
 work=$(mktemp -d "${RUNNER_TEMP:?}/recipe-book-db.XXXXXXXX")
 cli="$work/supabase"
 start_attempted=false
+projection_migration=supabase/migrations/20261212120000_recipe_book_submitter_projection.sql
+held_projection_migration="$work/20261212120000_recipe_book_submitter_projection.sql"
+projection_sha256=''
+restore_projection_migration() {
+  if [[ -f $held_projection_migration ]]; then
+    if [[ -e $projection_migration ]] || ! mv -- "$held_projection_migration" "$projection_migration"; then
+      echo 'Failed to restore the excluded projection migration.' >&2
+      return 1
+    fi
+  fi
+  if [[ -n $projection_sha256 ]] &&
+     ! printf '%s  %s\n' "$projection_sha256" "$projection_migration" | sha256sum --check --status; then
+    echo 'The restored projection migration failed its exact file check.' >&2
+    return 1
+  fi
+}
 cleanup() {
   local result=$?
+  local restored=true
   trap - EXIT
+  trap '' HUP INT TERM
+  # Restore and verify before stopping the stack or deleting any temporary files.
+  if ! restore_projection_migration; then
+    result=1
+    restored=false
+  fi
   if [[ $start_attempted == true ]]; then
     if "$cli" stop --no-backup >/dev/null 2>&1; then
       echo 'Stopped the disposable Supabase stack without saving its database.'
@@ -26,10 +49,17 @@ cleanup() {
       result=1
     fi
   fi
-  rm -rf -- "$work"
+  if [[ $restored == true ]]; then
+    rm -rf -- "$work"
+  else
+    echo 'Retained the private runner directory because migration restoration failed.' >&2
+  fi
   exit "$result"
 }
 trap cleanup EXIT
+trap 'exit 129' HUP
+trap 'exit 130' INT
+trap 'exit 143' TERM
 
 version=3.4.0
 archive="supabase_${version}_linux_amd64.tar.gz"
@@ -70,3 +100,23 @@ if ! (cd site && node_modules/.bin/tsx ../supabase/tests/recipe-book-local-test.
 fi
 grep -Fx 'PASS: two email OTP sessions, owner isolation, idempotency, revisions, locked snapshot, editorial authorization, withdrawal, deletion and no-store' "$work/integration.log"
 grep -Fx 'PASS: protected server classification against the published corpus with real local auth and database' "$work/integration.log"
+grep -Fx 'PASS: submitter projection, private queue isolation, legacy records and receipts, pagination, editor decisions and versioned writes' "$work/integration.log"
+echo 'PASS: recipe-book clean-install Auth/PostgREST integration'
+
+# Only this new migration is excluded. Reset the same disposable local database
+# to its real preceding schema, then restore the exact file before the SQL upgrade.
+projection_sha256=$(sha256sum "$projection_migration" | cut -d ' ' -f 1)
+mv -- "$projection_migration" "$held_projection_migration"
+if ! "$cli" db reset --local --no-seed > "$work/upgrade-reset.log" 2>&1; then
+  echo 'Failed to reset the disposable local database to the preceding schema.' >&2
+  exit 1
+fi
+restore_projection_migration
+if ! PGHOST=127.0.0.1 PGPORT=58522 PGUSER=postgres PGDATABASE=postgres PGPASSWORD=postgres \
+  psql -X -q -v ON_ERROR_STOP=1 -f supabase/tests/recipe-book-projection-upgrade.sql > "$work/upgrade.log" 2>&1; then
+  echo 'Recipe-book preexisting-schema upgrade failed. Filtered diagnostics:' >&2
+  grep -oE 'recipe-book-projection-upgrade\.sql:[0-9]+|20261212120000_recipe_book_submitter_projection\.sql:[0-9]+|SEC01_UPGRADE_[A-Z_]+' \
+    "$work/upgrade.log" | sort -u >&2 || true
+  exit 1
+fi
+grep -Fx 'PASS: recipe-book preexisting-schema upgrade, owner projections, legacy receipts and preserved editorial state' "$work/upgrade.log"

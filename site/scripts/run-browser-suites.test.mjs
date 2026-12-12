@@ -15,6 +15,7 @@ test("suite runner unions and deduplicates matching suites", () => {
     "tests/content-layout.browser.test.ts",
     "tests/feedback.browser.test.ts",
     "tests/search-retry-focus.browser.test.ts",
+    "tests/recipe-book-projection.browser.test.ts",
   ]);
 });
 
@@ -26,6 +27,7 @@ test("extended suite includes all existing browser checks once", () => {
     "tests/content-layout.browser.test.ts",
     "tests/feedback.browser.test.ts",
     "tests/search-retry-focus.browser.test.ts",
+    "tests/recipe-book-projection.browser.test.ts",
     "tests/route-loading.browser.test.ts",
     "tests/responsive-images.browser.test.ts",
   ]);

@@ -18,14 +18,16 @@ const head = execFileSync("git", ["rev-parse","HEAD"], {encoding:"utf8"}).trim()
 assert.ok(expected && head === expected, "Expected exact RECIPAVO_QA_HEAD");
 const pub = process.env.BOOK_TEST_PUBLISHABLE;
 assert.ok(pub, "BOOK_TEST_PUBLISHABLE required (local publishable key)");
+const service = process.env.BOOK_TEST_SERVICE;
+assert.ok(service?.startsWith("sb_secret_"), "Local service key required for owned projection fixtures");
 const prefix = "qa-page-"+randomUUID();
 const created = [];
-let token, browser;
+let token, ownerId, browser;
 const report = {head, test:"recipe-book-browser-pagination", startedAt:new Date().toISOString(),
-  recipes:"BLOCKED", proposals:"BLOCKED", editorial:"BLOCKED", cleanup:"NOT_RUN", error:null};
-async function rpc(name,body) {
+  recipes:"BLOCKED", proposals:"BLOCKED", projection:"BLOCKED", editorial:"BLOCKED", cleanup:"NOT_RUN", error:null};
+async function rpc(name,body,{key=pub,session=token}={}) {
   const response = await fetch(api+"/rest/v1/rpc/recipe_book_"+name,{
-    method:"POST",headers:{apikey:pub,Authorization:"Bearer "+token,"Content-Type":"application/json"},
+    method:"POST",headers:{apikey:key,...(session?{Authorization:"Bearer "+session}:{}),"Content-Type":"application/json"},
     body:JSON.stringify(body)
   });
   const result = await response.json().catch(()=>null);
@@ -60,6 +62,7 @@ async function login(page,modal) {
   await modal.getByRole("button",{name:"Kirjaudu",exact:true}).click();
   const result=await (await verify).json();
   assert.equal(result.user?.id,fixtureId,"Synthetic Auth identity mismatch");
+  ownerId=fixtureId;
   assert.ok(result.access_token,"No access token");
   await modal.getByRole("heading",{name:"Omat reseptit",exact:true}).waitFor();
   return result.access_token;
@@ -110,6 +113,15 @@ async function login(page,modal) {
       proposals.push(proposed.id);
       recordRuntimeRecovery("proposal",proposed.id);
     }
+    // Both rows have the same submitter projection; only the internal gate differs.
+    // They exercise the first and second cursor pages through the real local DB.
+    for (const [index,assessment] of [[100,"owner_review_pending"],[0,"clarification_needed"]]) {
+      const args={proposal_id:proposals[index],submitter:ownerId};
+      const input=await rpc("check_input",args,{key:service,session:null});
+      assert.equal(await rpc("check_finish_v2",{...args,queue_revision:input.queueRevision,
+        assessment,visible_assessment:"review_pending",corpus_revision:head,
+        public_matches:[],review_detail:{fixture:true}},{key:service,session:null}),true);
+    }
     await modal.getByRole("button",{name:"Päivitä lista"}).click();
     const proposalList=modal.getByRole("heading",{name:"Omat ehdotukset",exact:true})
       .locator("xpath=following-sibling::ul[1]");
@@ -134,6 +146,26 @@ async function login(page,modal) {
     assert.equal(page1.items.length,1);
     assert.equal(new Set([...page0.items,...page1.items].map(p=>p.id)).size,101);
     assert.deepEqual(new Set([...page0.items,...page1.items].map(p=>p.id)),new Set(proposals));
+    async function visibleProjection(id) {
+      const row=modal.locator('[data-book-page-row="proposals"]:has(button[aria-label*="'+id+'"])');
+      await row.waitFor();
+      assert.equal(await row.count(),1);
+      assert.ok((await row.innerText()).includes("Vastaanotettu käsiteltäväksi"));
+      assert.ok(!/Ehdotus tarvitsee tarkennusta|Samankaltainen resepti löytyi/.test(await row.innerText()));
+      const view={links:await row.getByRole("link").count(),
+        retry:await row.getByRole("button",{name:/Yritä tarkistusta uudelleen/}).count(),
+        withdraw:await row.getByRole("button",{name:/Peru ehdotus/}).count()};
+      assert.deepEqual(view,{links:0,retry:0,withdraw:1});
+      return view;
+    }
+    assert.deepEqual(await visibleProjection(proposals[0]),await visibleProjection(proposals[100]));
+    await modal.getByRole("button",{name:"Päivitä lista"}).click();
+    await proposalMore.waitFor();
+    await visibleProjection(proposals[100]);
+    await modal.getByRole("status").filter({hasText:"Lista päivitettiin."}).waitFor();
+    await proposalMore.click();
+    await visibleProjection(proposals[0]);
+    report.projection="PASS";
     await assertPreviewBuild();
     report.appBuild="PASS";
     report.proposals="PASS";
@@ -158,6 +190,6 @@ async function login(page,modal) {
     report.finishedAt=new Date().toISOString();
     const file=writeRuntimeReport(report,"pagination");
     console.log(JSON.stringify({...report,report:file},null,2));
-    if(report.recipes!=="PASS"||report.proposals!=="PASS"||report.cleanup!=="PASS")process.exitCode=1;
+    if(report.recipes!=="PASS"||report.proposals!=="PASS"||report.projection!=="PASS"||report.cleanup!=="PASS")process.exitCode=1;
   }
 })();

@@ -24,8 +24,8 @@ begin
 
   delete from recipe_book.queue_revision where singleton;
   foreach supplied_revision in array array[0, null]::bigint[] loop
-    if public.recipe_book_check_finish(fixture_proposal, fixture_owner, supplied_revision,
-        'owner_review_pending', repeat('7', 40), '[]', '{}') is distinct from false then
+    if public.recipe_book_check_finish_v2(fixture_proposal, fixture_owner, supplied_revision,
+        'owner_review_pending', repeat('7', 40), '[]', '{}', 'review_pending') is distinct from false then
       raise exception 'A missing queue revision must reject completion';
     end if;
     if exists (select 1 from recipe_book.queue_revision) or

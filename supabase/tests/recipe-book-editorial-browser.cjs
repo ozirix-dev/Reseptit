@@ -121,8 +121,8 @@ async function login(page,dialog,role){
       const args={proposal_id:proposal.id,submitter:owner.user.id};
       const input=await rpc("check_input",args,null,service);
       assert.equal("notes" in input.snapshot,false,"Private notes in editorial snapshot");
-      assert.equal(await rpc("check_finish",{...args,queue_revision:input.queueRevision,
-        assessment:"owner_review_pending",corpus_revision:head,
+      assert.equal(await rpc("check_finish_v2",{...args,queue_revision:input.queueRevision,
+        assessment:"owner_review_pending",visible_assessment:"review_pending",corpus_revision:head,
         public_matches:[],review_detail:{fixture:true}},null,service),true);
     }
     await dialog.getByRole("button",{name:"Kirjaudu ulos"}).click();
