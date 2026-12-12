@@ -61,7 +61,7 @@ Broileria, riisinuudeleita ja rapeahkoa kaalia sisältävä thaimaalaisvaikuttei
 
 ## Ravinto- ja GK-HOLD
 
-- Lähteen ilmoittama annosarvio (456 kcal, hiilihydraatit 35,5 g, kuitu 5,3 g, proteiini 33,8 g, rasva 18,5 g) ei ole Recipavon hyväksytty laskelma. Lähteen laskelmasta puuttuvat purjo ja lime; arvoja ei siirretä frontmatteriin.
+- Lähteen ilmoittama annosarvio (1 905 kJ (noin 455 kcal), hiilihydraatit 35,5 g, kuitu 5,3 g, proteiini 33,8 g, rasva 18,5 g) ei ole Recipavon hyväksytty laskelma. Lähteen laskelmasta puuttuvat purjo ja lime; arvoja ei siirretä frontmatteriin.
 - Lukitse kuivien riisinuudelien, broilerin, öljyn, pähkinöiden sekä kastikkeiden tuotetiedot ja hiilihydraattiperuste. Muunna purjon pituus, sipulit, valkosipuli, munat, korianteri, lime, öljy, pähkinätilavuus ja maustemitat syötäviksi grammoiksi lähdenäytön tai punnitusten avulla. Huomioi nuudelien kuiva/kypsä-painoperuste, syöty paistoöljy ja limen todellinen käyttö. Neljän annoksen ja mahdollisen hävikin laskentaperuste on dokumentoitava.
 - GK vaatii riisinuudelityyppiä ja valmistustapaa vastaavan GI-näytön sekä kaikkien hiilihydraattilähteiden kattavuuden. Ei numeerista GK-arvoa ennen hyväksyntää.
 - Julkaisu-HOLD: riippumaton FI-lähde- ja turvallisuuskatselmointi, ravinto/GK, oma kuva sekä EN/SV/TH-käännökset ja niiden tarkistukset. Ei julkaisuvaltuutta.
