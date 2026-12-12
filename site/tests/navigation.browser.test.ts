@@ -253,7 +253,10 @@ test("footer privacy navigation moves keyboard focus to the new content", async 
   for (const { locale, profile, home, privacy, title } of cases) for (const { width, textSize } of layouts) {
     const page = await browser.newPage({ locale: profile, viewport: { width, height: 844 }, serviceWorkers: "block" });
     try {
-      if (textSize !== "100%") await page.addInitScript(size => { document.documentElement.style.fontSize = size; }, textSize);
+      // The parser replaces the pre-parse root, so add a rule once the DOM exists.
+      if (textSize !== "100%") await page.addInitScript(size => document.addEventListener("DOMContentLoaded", () => {
+        document.head.append(Object.assign(document.createElement("style"), { textContent: `html { font-size: ${size}; }` }));
+      }), textSize);
       await page.route("**/*", route => new URL(route.request().url()).origin === server.base ? route.continue() : route.abort());
       await page.goto(server.base + home);
       await page.getByRole("searchbox").waitFor();
