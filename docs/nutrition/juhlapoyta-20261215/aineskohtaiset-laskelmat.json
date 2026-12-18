@@ -1,0 +1,2578 @@
+{
+  "perhoset-veneet-ja-munasienet-keto": {
+    "source_sha256": "75aaa924acfe48b332f860ff76c52604959b4f2b073e96da83625d9b73de525e",
+    "servings": 6,
+    "inputs": [
+      {
+        "item": "kananmunia",
+        "g": 300,
+        "fdc_id": 171287,
+        "food": "Egg, whole, raw, fresh",
+        "per100": [
+          0.72,
+          0.0,
+          12.56,
+          9.51
+        ],
+        "part": [
+          2.16,
+          0.0,
+          37.68,
+          28.53
+        ]
+      },
+      {
+        "item": "kirsikkatomaatteja",
+        "g": 120,
+        "fdc_id": 170457,
+        "food": "Tomatoes, red, ripe, raw, year round average",
+        "per100": [
+          3.89,
+          1.2,
+          0.88,
+          0.2
+        ],
+        "part": [
+          4.668,
+          1.44,
+          1.056,
+          0.24
+        ]
+      },
+      {
+        "item": "possusalamiviipaleita",
+        "g": 90,
+        "fdc_id": 172938,
+        "food": "Salami, dry or hard, pork",
+        "per100": [
+          1.6,
+          0.0,
+          22.58,
+          33.72
+        ],
+        "part": [
+          1.44,
+          0.0,
+          20.322,
+          30.348
+        ]
+      },
+      {
+        "item": "suolakurkkua",
+        "g": 60,
+        "fdc_id": 168558,
+        "food": "Pickles, cucumber, dill or kosher dill",
+        "per100": [
+          2.41,
+          1.0,
+          0.5,
+          0.3
+        ],
+        "part": [
+          1.446,
+          0.6,
+          0.3,
+          0.18
+        ]
+      },
+      {
+        "item": "ruohosipulia",
+        "g": 3,
+        "fdc_id": 169994,
+        "food": "Chives, raw",
+        "per100": [
+          4.35,
+          2.5,
+          3.27,
+          0.73
+        ],
+        "part": [
+          0.1305,
+          0.075,
+          0.0981,
+          0.0219
+        ]
+      },
+      {
+        "item": "kurkkua",
+        "g": 240,
+        "fdc_id": 168409,
+        "food": "Cucumber, with peel, raw",
+        "per100": [
+          3.63,
+          0.5,
+          0.65,
+          0.11
+        ],
+        "part": [
+          8.712,
+          1.2,
+          1.56,
+          0.264
+        ]
+      },
+      {
+        "item": "maustamatonta tuorejuustoa",
+        "g": 60,
+        "fdc_id": 173418,
+        "food": "Cheese, cream",
+        "per100": [
+          5.52,
+          0.0,
+          6.15,
+          34.44
+        ],
+        "part": [
+          3.312,
+          0.0,
+          3.69,
+          20.664
+        ]
+      },
+      {
+        "item": "cheddaria",
+        "g": 24,
+        "fdc_id": 170899,
+        "food": "Cheese, cheddar, sharp, sliced",
+        "per100": [
+          2.13,
+          0.0,
+          24.25,
+          33.82
+        ],
+        "part": [
+          0.5112,
+          0.0,
+          5.82,
+          8.1168
+        ]
+      },
+      {
+        "item": "tuoretta tilliä",
+        "g": 4,
+        "fdc_id": 172233,
+        "food": "Dill weed, fresh",
+        "per100": [
+          7.02,
+          2.1,
+          3.46,
+          1.12
+        ],
+        "part": [
+          0.2808,
+          0.084,
+          0.1384,
+          0.0448
+        ]
+      },
+      {
+        "item": "lehtipersiljaa",
+        "g": 10,
+        "fdc_id": 170416,
+        "food": "Parsley, fresh",
+        "per100": [
+          6.33,
+          3.3,
+          2.97,
+          0.79
+        ],
+        "part": [
+          0.633,
+          0.33,
+          0.297,
+          0.079
+        ]
+      },
+      {
+        "item": "avokadon hedelmälihaa",
+        "g": 90,
+        "fdc_id": 171705,
+        "food": "Avocados, raw, all commercial varieties",
+        "per100": [
+          8.53,
+          6.7,
+          2.0,
+          14.66
+        ],
+        "part": [
+          7.677,
+          6.03,
+          1.8,
+          13.194
+        ]
+      },
+      {
+        "item": "limettimehua",
+        "g": 8,
+        "fdc_id": 168156,
+        "food": "Lime juice, raw",
+        "per100": [
+          8.42,
+          0.4,
+          0.42,
+          0.07
+        ],
+        "part": [
+          0.6736,
+          0.032,
+          0.0336,
+          0.0056
+        ]
+      }
+    ],
+    "per_serving_g": [
+      3.64,
+      5.27,
+      1.63,
+      12.13,
+      16.95
+    ]
+  },
+  "perhoset-veneet-ja-munasienet-vhh": {
+    "source_sha256": "063e982bdf130a220958e77e7501183cf3743d565b6b3c8c32e4b784338d7261",
+    "servings": 6,
+    "inputs": [
+      {
+        "item": "kananmunia",
+        "g": 300,
+        "fdc_id": 171287,
+        "food": "Egg, whole, raw, fresh",
+        "per100": [
+          0.72,
+          0.0,
+          12.56,
+          9.51
+        ],
+        "part": [
+          2.16,
+          0.0,
+          37.68,
+          28.53
+        ]
+      },
+      {
+        "item": "kirsikkatomaatteja",
+        "g": 120,
+        "fdc_id": 170457,
+        "food": "Tomatoes, red, ripe, raw, year round average",
+        "per100": [
+          3.89,
+          1.2,
+          0.88,
+          0.2
+        ],
+        "part": [
+          4.668,
+          1.44,
+          1.056,
+          0.24
+        ]
+      },
+      {
+        "item": "possusalamiviipaleita",
+        "g": 90,
+        "fdc_id": 172938,
+        "food": "Salami, dry or hard, pork",
+        "per100": [
+          1.6,
+          0.0,
+          22.58,
+          33.72
+        ],
+        "part": [
+          1.44,
+          0.0,
+          20.322,
+          30.348
+        ]
+      },
+      {
+        "item": "suolakurkkua",
+        "g": 60,
+        "fdc_id": 168558,
+        "food": "Pickles, cucumber, dill or kosher dill",
+        "per100": [
+          2.41,
+          1.0,
+          0.5,
+          0.3
+        ],
+        "part": [
+          1.446,
+          0.6,
+          0.3,
+          0.18
+        ]
+      },
+      {
+        "item": "ruohosipulia",
+        "g": 3,
+        "fdc_id": 169994,
+        "food": "Chives, raw",
+        "per100": [
+          4.35,
+          2.5,
+          3.27,
+          0.73
+        ],
+        "part": [
+          0.1305,
+          0.075,
+          0.0981,
+          0.0219
+        ]
+      },
+      {
+        "item": "kurkkua",
+        "g": 240,
+        "fdc_id": 168409,
+        "food": "Cucumber, with peel, raw",
+        "per100": [
+          3.63,
+          0.5,
+          0.65,
+          0.11
+        ],
+        "part": [
+          8.712,
+          1.2,
+          1.56,
+          0.264
+        ]
+      },
+      {
+        "item": "maustamatonta tuorejuustoa",
+        "g": 60,
+        "fdc_id": 173418,
+        "food": "Cheese, cream",
+        "per100": [
+          5.52,
+          0.0,
+          6.15,
+          34.44
+        ],
+        "part": [
+          3.312,
+          0.0,
+          3.69,
+          20.664
+        ]
+      },
+      {
+        "item": "cheddaria",
+        "g": 24,
+        "fdc_id": 170899,
+        "food": "Cheese, cheddar, sharp, sliced",
+        "per100": [
+          2.13,
+          0.0,
+          24.25,
+          33.82
+        ],
+        "part": [
+          0.5112,
+          0.0,
+          5.82,
+          8.1168
+        ]
+      },
+      {
+        "item": "tuoretta tilliä",
+        "g": 4,
+        "fdc_id": 172233,
+        "food": "Dill weed, fresh",
+        "per100": [
+          7.02,
+          2.1,
+          3.46,
+          1.12
+        ],
+        "part": [
+          0.2808,
+          0.084,
+          0.1384,
+          0.0448
+        ]
+      },
+      {
+        "item": "lehtipersiljaa",
+        "g": 10,
+        "fdc_id": 170416,
+        "food": "Parsley, fresh",
+        "per100": [
+          6.33,
+          3.3,
+          2.97,
+          0.79
+        ],
+        "part": [
+          0.633,
+          0.33,
+          0.297,
+          0.079
+        ]
+      },
+      {
+        "item": "hummusta",
+        "g": 150,
+        "fdc_id": 174289,
+        "food": "Hummus, commercial",
+        "per100": [
+          15.0,
+          5.5,
+          7.78,
+          17.82
+        ],
+        "part": [
+          22.5,
+          8.25,
+          11.67,
+          26.73
+        ]
+      },
+      {
+        "item": "porkkanaa",
+        "g": 120,
+        "fdc_id": 170393,
+        "food": "Carrots, raw",
+        "per100": [
+          9.58,
+          2.8,
+          0.93,
+          0.24
+        ],
+        "part": [
+          11.496,
+          3.36,
+          1.116,
+          0.288
+        ]
+      }
+    ],
+    "per_serving_g": [
+      6.99,
+      9.55,
+      2.56,
+      13.96,
+      19.25
+    ]
+  },
+  "uudenvuoden-juustokello-keto": {
+    "source_sha256": "75d36c728958dcebd1886289b06e2aa50b054033efbfd2f273c042c75e1c36c8",
+    "servings": 8,
+    "inputs": [
+      {
+        "item": "briejuustoa",
+        "g": 240,
+        "fdc_id": 172177,
+        "food": "Cheese, brie",
+        "per100": [
+          0.45,
+          0.0,
+          20.75,
+          27.68
+        ],
+        "part": [
+          1.08,
+          0.0,
+          49.8,
+          66.432
+        ]
+      },
+      {
+        "item": "goudaa",
+        "g": 140,
+        "fdc_id": 171241,
+        "food": "Cheese, gouda",
+        "per100": [
+          2.22,
+          0.0,
+          24.94,
+          27.44
+        ],
+        "part": [
+          3.108,
+          0.0,
+          34.916,
+          38.416
+        ]
+      },
+      {
+        "item": "possusalamia",
+        "g": 150,
+        "fdc_id": 172938,
+        "food": "Salami, dry or hard, pork",
+        "per100": [
+          1.6,
+          0.0,
+          22.58,
+          33.72
+        ],
+        "part": [
+          2.4,
+          0.0,
+          33.87,
+          50.58
+        ]
+      },
+      {
+        "item": "kurkkua kuorineen",
+        "g": 120,
+        "fdc_id": 168409,
+        "food": "Cucumber, with peel, raw",
+        "per100": [
+          3.63,
+          0.5,
+          0.65,
+          0.11
+        ],
+        "part": [
+          4.356,
+          0.6,
+          0.78,
+          0.132
+        ]
+      },
+      {
+        "item": "punaisen paprikan suikaleita",
+        "g": 100,
+        "fdc_id": 170108,
+        "food": "Peppers, sweet, red, raw",
+        "per100": [
+          6.03,
+          2.1,
+          0.99,
+          0.3
+        ],
+        "part": [
+          6.03,
+          2.1,
+          0.99,
+          0.3
+        ]
+      },
+      {
+        "item": "mustia oliiveja",
+        "g": 100,
+        "fdc_id": 169094,
+        "food": "Olives, ripe, canned (small-extra large)",
+        "per100": [
+          6.04,
+          1.6,
+          0.84,
+          10.9
+        ],
+        "part": [
+          6.04,
+          1.6,
+          0.84,
+          10.9
+        ]
+      },
+      {
+        "item": "tuoreita vadelmia",
+        "g": 80,
+        "fdc_id": 167755,
+        "food": "Raspberries, raw",
+        "per100": [
+          11.94,
+          6.5,
+          1.2,
+          0.65
+        ],
+        "part": [
+          9.552,
+          5.2,
+          0.96,
+          0.52
+        ]
+      },
+      {
+        "item": "saksanpähkinöitä",
+        "g": 80,
+        "fdc_id": 170187,
+        "food": "Nuts, walnuts, english",
+        "per100": [
+          13.71,
+          6.7,
+          15.23,
+          65.21
+        ],
+        "part": [
+          10.968,
+          5.36,
+          12.184,
+          52.168
+        ]
+      }
+    ],
+    "per_serving_g": [
+      3.58,
+      5.44,
+      1.86,
+      16.79,
+      27.43
+    ]
+  },
+  "uudenvuoden-juustokello-vhh": {
+    "source_sha256": "60569a66a9f0bd51ee33e0acc57fb386e7b810a4c38ff37e446a8ae03e9b9a37",
+    "servings": 8,
+    "inputs": [
+      {
+        "item": "briejuustoa",
+        "g": 240,
+        "fdc_id": 172177,
+        "food": "Cheese, brie",
+        "per100": [
+          0.45,
+          0.0,
+          20.75,
+          27.68
+        ],
+        "part": [
+          1.08,
+          0.0,
+          49.8,
+          66.432
+        ]
+      },
+      {
+        "item": "goudaa",
+        "g": 140,
+        "fdc_id": 171241,
+        "food": "Cheese, gouda",
+        "per100": [
+          2.22,
+          0.0,
+          24.94,
+          27.44
+        ],
+        "part": [
+          3.108,
+          0.0,
+          34.916,
+          38.416
+        ]
+      },
+      {
+        "item": "possusalamia",
+        "g": 150,
+        "fdc_id": 172938,
+        "food": "Salami, dry or hard, pork",
+        "per100": [
+          1.6,
+          0.0,
+          22.58,
+          33.72
+        ],
+        "part": [
+          2.4,
+          0.0,
+          33.87,
+          50.58
+        ]
+      },
+      {
+        "item": "kurkkua kuorineen",
+        "g": 120,
+        "fdc_id": 168409,
+        "food": "Cucumber, with peel, raw",
+        "per100": [
+          3.63,
+          0.5,
+          0.65,
+          0.11
+        ],
+        "part": [
+          4.356,
+          0.6,
+          0.78,
+          0.132
+        ]
+      },
+      {
+        "item": "punaisen paprikan suikaleita",
+        "g": 100,
+        "fdc_id": 170108,
+        "food": "Peppers, sweet, red, raw",
+        "per100": [
+          6.03,
+          2.1,
+          0.99,
+          0.3
+        ],
+        "part": [
+          6.03,
+          2.1,
+          0.99,
+          0.3
+        ]
+      },
+      {
+        "item": "päärynää",
+        "g": 240,
+        "fdc_id": 169118,
+        "food": "Pears, raw",
+        "per100": [
+          15.23,
+          3.1,
+          0.36,
+          0.14
+        ],
+        "part": [
+          36.552,
+          7.44,
+          0.864,
+          0.336
+        ]
+      },
+      {
+        "item": "tuoreita pensasmustikoita",
+        "g": 100,
+        "fdc_id": 171711,
+        "food": "Blueberries, raw",
+        "per100": [
+          14.49,
+          2.4,
+          0.74,
+          0.33
+        ],
+        "part": [
+          14.49,
+          2.4,
+          0.74,
+          0.33
+        ]
+      },
+      {
+        "item": "sitruunamehua",
+        "g": 10,
+        "fdc_id": 167747,
+        "food": "Lemon juice, raw",
+        "per100": [
+          6.9,
+          0.3,
+          0.35,
+          0.24
+        ],
+        "part": [
+          0.69,
+          0.03,
+          0.035,
+          0.024
+        ]
+      }
+    ],
+    "per_serving_g": [
+      7.02,
+      8.59,
+      1.57,
+      15.25,
+      19.57
+    ]
+  },
+  "kinkku-ja-salamiruusutarjotin-keto": {
+    "source_sha256": "ffd04c45c560b1c26983cddfeb88b2267ecabd2d65b21defc7f04b2f39feafa5",
+    "servings": 8,
+    "inputs": [
+      {
+        "item": "kananmunia",
+        "g": 200,
+        "fdc_id": 171287,
+        "food": "Egg, whole, raw, fresh",
+        "per100": [
+          0.72,
+          0.0,
+          12.56,
+          9.51
+        ],
+        "part": [
+          1.44,
+          0.0,
+          25.12,
+          19.02
+        ]
+      },
+      {
+        "item": "vähärasvaista kypsää uunikinkkua",
+        "g": 320,
+        "fdc_id": 167871,
+        "food": "Pork, cured, ham, boneless, extra lean (approximately 5% fat), roasted",
+        "per100": [
+          1.5,
+          0.0,
+          20.93,
+          5.53
+        ],
+        "part": [
+          4.8,
+          0.0,
+          66.976,
+          17.696
+        ]
+      },
+      {
+        "item": "possusalamia",
+        "g": 150,
+        "fdc_id": 172938,
+        "food": "Salami, dry or hard, pork",
+        "per100": [
+          1.6,
+          0.0,
+          22.58,
+          33.72
+        ],
+        "part": [
+          2.4,
+          0.0,
+          33.87,
+          50.58
+        ]
+      },
+      {
+        "item": "kurkkua",
+        "g": 200,
+        "fdc_id": 168409,
+        "food": "Cucumber, with peel, raw",
+        "per100": [
+          3.63,
+          0.5,
+          0.65,
+          0.11
+        ],
+        "part": [
+          7.26,
+          1.0,
+          1.3,
+          0.22
+        ]
+      },
+      {
+        "item": "kirsikkatomaatteja",
+        "g": 160,
+        "fdc_id": 170457,
+        "food": "Tomatoes, red, ripe, raw, year round average",
+        "per100": [
+          3.89,
+          1.2,
+          0.88,
+          0.2
+        ],
+        "part": [
+          6.224,
+          1.92,
+          1.408,
+          0.32
+        ]
+      },
+      {
+        "item": "mustia oliiveja",
+        "g": 100,
+        "fdc_id": 169094,
+        "food": "Olives, ripe, canned (small-extra large)",
+        "per100": [
+          6.04,
+          1.6,
+          0.84,
+          10.9
+        ],
+        "part": [
+          6.04,
+          1.6,
+          0.84,
+          10.9
+        ]
+      },
+      {
+        "item": "vihreitä oliiveja",
+        "g": 60,
+        "fdc_id": 169096,
+        "food": "Olives, pickled, canned or bottled, green",
+        "per100": [
+          3.84,
+          3.3,
+          1.03,
+          15.32
+        ],
+        "part": [
+          2.304,
+          1.98,
+          0.618,
+          9.192
+        ]
+      },
+      {
+        "item": "lehtisalaattia",
+        "g": 40,
+        "fdc_id": 169249,
+        "food": "Lettuce, green leaf, raw",
+        "per100": [
+          2.87,
+          1.3,
+          1.36,
+          0.15
+        ],
+        "part": [
+          1.148,
+          0.52,
+          0.544,
+          0.06
+        ]
+      },
+      {
+        "item": "maustamatonta tuorejuustoa",
+        "g": 60,
+        "fdc_id": 173418,
+        "food": "Cheese, cream",
+        "per100": [
+          5.52,
+          0.0,
+          6.15,
+          34.44
+        ],
+        "part": [
+          3.312,
+          0.0,
+          3.69,
+          20.664
+        ]
+      },
+      {
+        "item": "ruohosipulia",
+        "g": 6,
+        "fdc_id": 169994,
+        "food": "Chives, raw",
+        "per100": [
+          4.35,
+          2.5,
+          3.27,
+          0.73
+        ],
+        "part": [
+          0.261,
+          0.15,
+          0.1962,
+          0.0438
+        ]
+      }
+    ],
+    "per_serving_g": [
+      3.5,
+      4.4,
+      0.9,
+      16.82,
+      16.09
+    ]
+  },
+  "kinkku-ja-salamiruusutarjotin-vhh": {
+    "source_sha256": "5bd21cf623ff15ffc028a2970bc2fda73463e61b8846fc7313c20855ccb399d5",
+    "servings": 8,
+    "inputs": [
+      {
+        "item": "kananmunia",
+        "g": 200,
+        "fdc_id": 171287,
+        "food": "Egg, whole, raw, fresh",
+        "per100": [
+          0.72,
+          0.0,
+          12.56,
+          9.51
+        ],
+        "part": [
+          1.44,
+          0.0,
+          25.12,
+          19.02
+        ]
+      },
+      {
+        "item": "vähärasvaista kypsää uunikinkkua",
+        "g": 320,
+        "fdc_id": 167871,
+        "food": "Pork, cured, ham, boneless, extra lean (approximately 5% fat), roasted",
+        "per100": [
+          1.5,
+          0.0,
+          20.93,
+          5.53
+        ],
+        "part": [
+          4.8,
+          0.0,
+          66.976,
+          17.696
+        ]
+      },
+      {
+        "item": "possusalamia",
+        "g": 150,
+        "fdc_id": 172938,
+        "food": "Salami, dry or hard, pork",
+        "per100": [
+          1.6,
+          0.0,
+          22.58,
+          33.72
+        ],
+        "part": [
+          2.4,
+          0.0,
+          33.87,
+          50.58
+        ]
+      },
+      {
+        "item": "kurkkua",
+        "g": 200,
+        "fdc_id": 168409,
+        "food": "Cucumber, with peel, raw",
+        "per100": [
+          3.63,
+          0.5,
+          0.65,
+          0.11
+        ],
+        "part": [
+          7.26,
+          1.0,
+          1.3,
+          0.22
+        ]
+      },
+      {
+        "item": "kirsikkatomaatteja",
+        "g": 160,
+        "fdc_id": 170457,
+        "food": "Tomatoes, red, ripe, raw, year round average",
+        "per100": [
+          3.89,
+          1.2,
+          0.88,
+          0.2
+        ],
+        "part": [
+          6.224,
+          1.92,
+          1.408,
+          0.32
+        ]
+      },
+      {
+        "item": "mustia oliiveja",
+        "g": 100,
+        "fdc_id": 169094,
+        "food": "Olives, ripe, canned (small-extra large)",
+        "per100": [
+          6.04,
+          1.6,
+          0.84,
+          10.9
+        ],
+        "part": [
+          6.04,
+          1.6,
+          0.84,
+          10.9
+        ]
+      },
+      {
+        "item": "vihreitä oliiveja",
+        "g": 60,
+        "fdc_id": 169096,
+        "food": "Olives, pickled, canned or bottled, green",
+        "per100": [
+          3.84,
+          3.3,
+          1.03,
+          15.32
+        ],
+        "part": [
+          2.304,
+          1.98,
+          0.618,
+          9.192
+        ]
+      },
+      {
+        "item": "lehtisalaattia",
+        "g": 40,
+        "fdc_id": 169249,
+        "food": "Lettuce, green leaf, raw",
+        "per100": [
+          2.87,
+          1.3,
+          1.36,
+          0.15
+        ],
+        "part": [
+          1.148,
+          0.52,
+          0.544,
+          0.06
+        ]
+      },
+      {
+        "item": "hapanta omenaa",
+        "g": 280,
+        "fdc_id": 171688,
+        "food": "Apples, raw, with skin (Includes foods for USDA's Food Distribution Program)",
+        "per100": [
+          13.81,
+          2.4,
+          0.26,
+          0.17
+        ],
+        "part": [
+          38.668,
+          6.72,
+          0.728,
+          0.476
+        ]
+      },
+      {
+        "item": "sitruunamehua",
+        "g": 12,
+        "fdc_id": 167747,
+        "food": "Lemon juice, raw",
+        "per100": [
+          6.9,
+          0.3,
+          0.35,
+          0.24
+        ],
+        "part": [
+          0.828,
+          0.036,
+          0.042,
+          0.0288
+        ]
+      }
+    ],
+    "per_serving_g": [
+      7.17,
+      8.89,
+      1.72,
+      16.43,
+      13.56
+    ]
+  },
+  "taytettyjen-munien-joulukuusi-keto": {
+    "source_sha256": "2072016c1673571cf6345f0201ab17d219d659153724263f9d581c3e6f3b3503",
+    "servings": 8,
+    "inputs": [
+      {
+        "item": "kananmunia",
+        "g": 400,
+        "fdc_id": 171287,
+        "food": "Egg, whole, raw, fresh",
+        "per100": [
+          0.72,
+          0.0,
+          12.56,
+          9.51
+        ],
+        "part": [
+          2.88,
+          0.0,
+          50.24,
+          38.04
+        ]
+      },
+      {
+        "item": "lehtipersiljaa",
+        "g": 30,
+        "fdc_id": 170416,
+        "food": "Parsley, fresh",
+        "per100": [
+          6.33,
+          3.3,
+          2.97,
+          0.79
+        ],
+        "part": [
+          1.899,
+          0.99,
+          0.891,
+          0.237
+        ]
+      },
+      {
+        "item": "cheddaria",
+        "g": 24,
+        "fdc_id": 170899,
+        "food": "Cheese, cheddar, sharp, sliced",
+        "per100": [
+          2.13,
+          0.0,
+          24.25,
+          33.82
+        ],
+        "part": [
+          0.5112,
+          0.0,
+          5.82,
+          8.1168
+        ]
+      },
+      {
+        "item": "sitruunamehua",
+        "g": 12,
+        "fdc_id": 167747,
+        "food": "Lemon juice, raw",
+        "per100": [
+          6.9,
+          0.3,
+          0.35,
+          0.24
+        ],
+        "part": [
+          0.828,
+          0.036,
+          0.042,
+          0.0288
+        ]
+      },
+      {
+        "item": "savupaprikajauhetta",
+        "g": 1,
+        "fdc_id": 171329,
+        "food": "Spices, paprika",
+        "per100": [
+          53.99,
+          34.9,
+          14.14,
+          12.89
+        ],
+        "part": [
+          0.5399,
+          0.349,
+          0.1414,
+          0.1289
+        ]
+      },
+      {
+        "item": "majoneesia",
+        "g": 45,
+        "fdc_id": 171009,
+        "food": "Salad dressing, mayonnaise, regular",
+        "per100": [
+          0.57,
+          0.0,
+          0.96,
+          74.85
+        ],
+        "part": [
+          0.2565,
+          0.0,
+          0.432,
+          33.6825
+        ]
+      },
+      {
+        "item": "keltaista sinappia",
+        "g": 8,
+        "fdc_id": 172234,
+        "food": "Mustard, prepared, yellow",
+        "per100": [
+          5.83,
+          4.0,
+          3.74,
+          3.34
+        ],
+        "part": [
+          0.4664,
+          0.32,
+          0.2992,
+          0.2672
+        ]
+      },
+      {
+        "item": "tuoretta tilliä",
+        "g": 6,
+        "fdc_id": 172233,
+        "food": "Dill weed, fresh",
+        "per100": [
+          7.02,
+          2.1,
+          3.46,
+          1.12
+        ],
+        "part": [
+          0.4212,
+          0.126,
+          0.2076,
+          0.0672
+        ]
+      },
+      {
+        "item": "kurkkua",
+        "g": 60,
+        "fdc_id": 168409,
+        "food": "Cucumber, with peel, raw",
+        "per100": [
+          3.63,
+          0.5,
+          0.65,
+          0.11
+        ],
+        "part": [
+          2.178,
+          0.3,
+          0.39,
+          0.066
+        ]
+      }
+    ],
+    "per_serving_g": [
+      0.98,
+      1.25,
+      0.27,
+      7.31,
+      10.08
+    ]
+  },
+  "taytettyjen-munien-joulukuusi-vhh": {
+    "source_sha256": "bd24cee91b12ea7f43f889f645bb613b1ab4aeaa7f7fe984985b1eaa8ab125d2",
+    "servings": 8,
+    "inputs": [
+      {
+        "item": "kananmunia",
+        "g": 400,
+        "fdc_id": 171287,
+        "food": "Egg, whole, raw, fresh",
+        "per100": [
+          0.72,
+          0.0,
+          12.56,
+          9.51
+        ],
+        "part": [
+          2.88,
+          0.0,
+          50.24,
+          38.04
+        ]
+      },
+      {
+        "item": "lehtipersiljaa",
+        "g": 30,
+        "fdc_id": 170416,
+        "food": "Parsley, fresh",
+        "per100": [
+          6.33,
+          3.3,
+          2.97,
+          0.79
+        ],
+        "part": [
+          1.899,
+          0.99,
+          0.891,
+          0.237
+        ]
+      },
+      {
+        "item": "cheddaria",
+        "g": 24,
+        "fdc_id": 170899,
+        "food": "Cheese, cheddar, sharp, sliced",
+        "per100": [
+          2.13,
+          0.0,
+          24.25,
+          33.82
+        ],
+        "part": [
+          0.5112,
+          0.0,
+          5.82,
+          8.1168
+        ]
+      },
+      {
+        "item": "sitruunamehua",
+        "g": 12,
+        "fdc_id": 167747,
+        "food": "Lemon juice, raw",
+        "per100": [
+          6.9,
+          0.3,
+          0.35,
+          0.24
+        ],
+        "part": [
+          0.828,
+          0.036,
+          0.042,
+          0.0288
+        ]
+      },
+      {
+        "item": "savupaprikajauhetta",
+        "g": 1,
+        "fdc_id": 171329,
+        "food": "Spices, paprika",
+        "per100": [
+          53.99,
+          34.9,
+          14.14,
+          12.89
+        ],
+        "part": [
+          0.5399,
+          0.349,
+          0.1414,
+          0.1289
+        ]
+      },
+      {
+        "item": "kypsiä vihreitä herneitä",
+        "g": 240,
+        "fdc_id": 170420,
+        "food": "Peas, green, cooked, boiled, drained, without salt",
+        "per100": [
+          15.63,
+          5.5,
+          5.36,
+          0.22
+        ],
+        "part": [
+          37.512,
+          13.2,
+          12.864,
+          0.528
+        ]
+      },
+      {
+        "item": "kreikkalaista täysmaitojogurttia",
+        "g": 60,
+        "fdc_id": 171304,
+        "food": "Yogurt, Greek, plain, whole milk",
+        "per100": [
+          3.98,
+          0.0,
+          9.0,
+          5.0
+        ],
+        "part": [
+          2.388,
+          0.0,
+          5.4,
+          3.0
+        ]
+      },
+      {
+        "item": "tuoretta minttua",
+        "g": 8,
+        "fdc_id": 173475,
+        "food": "Spearmint, fresh",
+        "per100": [
+          8.41,
+          6.8,
+          3.29,
+          0.73
+        ],
+        "part": [
+          0.6728,
+          0.544,
+          0.2632,
+          0.0584
+        ]
+      },
+      {
+        "item": "porkkanaa",
+        "g": 160,
+        "fdc_id": 170393,
+        "food": "Carrots, raw",
+        "per100": [
+          9.58,
+          2.8,
+          0.93,
+          0.24
+        ],
+        "part": [
+          15.328,
+          4.48,
+          1.488,
+          0.384
+        ]
+      }
+    ],
+    "per_serving_g": [
+      5.37,
+      7.82,
+      2.45,
+      9.64,
+      6.32
+    ]
+  },
+  "juustolumiukot-keto": {
+    "source_sha256": "ac55bb14d905369dd432435c7330c704cd4ef4eea8d4d4aa42445243f6bc1aef",
+    "servings": 6,
+    "inputs": [
+      {
+        "item": "maustamatonta tuorejuustoa",
+        "g": 240,
+        "fdc_id": 173418,
+        "food": "Cheese, cream",
+        "per100": [
+          5.52,
+          0.0,
+          6.15,
+          34.44
+        ],
+        "part": [
+          13.248,
+          0.0,
+          14.76,
+          82.656
+        ]
+      },
+      {
+        "item": "hienoa goudaraastetta",
+        "g": 120,
+        "fdc_id": 171241,
+        "food": "Cheese, gouda",
+        "per100": [
+          2.22,
+          0.0,
+          24.94,
+          27.44
+        ],
+        "part": [
+          2.664,
+          0.0,
+          29.928,
+          32.928
+        ]
+      },
+      {
+        "item": "sitruunamehua",
+        "g": 8,
+        "fdc_id": 167747,
+        "food": "Lemon juice, raw",
+        "per100": [
+          6.9,
+          0.3,
+          0.35,
+          0.24
+        ],
+        "part": [
+          0.552,
+          0.024,
+          0.028,
+          0.0192
+        ]
+      },
+      {
+        "item": "mustia oliiveja",
+        "g": 20,
+        "fdc_id": 169094,
+        "food": "Olives, ripe, canned (small-extra large)",
+        "per100": [
+          6.04,
+          1.6,
+          0.84,
+          10.9
+        ],
+        "part": [
+          1.208,
+          0.32,
+          0.168,
+          2.18
+        ]
+      },
+      {
+        "item": "kurkkua",
+        "g": 90,
+        "fdc_id": 168409,
+        "food": "Cucumber, with peel, raw",
+        "per100": [
+          3.63,
+          0.5,
+          0.65,
+          0.11
+        ],
+        "part": [
+          3.267,
+          0.45,
+          0.585,
+          0.099
+        ]
+      },
+      {
+        "item": "punaista paprikaa",
+        "g": 45,
+        "fdc_id": 170108,
+        "food": "Peppers, sweet, red, raw",
+        "per100": [
+          6.03,
+          2.1,
+          0.99,
+          0.3
+        ],
+        "part": [
+          2.7135,
+          0.945,
+          0.4455,
+          0.135
+        ]
+      },
+      {
+        "item": "ruohosipulia",
+        "g": 6,
+        "fdc_id": 169994,
+        "food": "Chives, raw",
+        "per100": [
+          4.35,
+          2.5,
+          3.27,
+          0.73
+        ],
+        "part": [
+          0.261,
+          0.15,
+          0.1962,
+          0.0438
+        ]
+      },
+      {
+        "item": "kovaa parmesaania",
+        "g": 30,
+        "fdc_id": 170848,
+        "food": "Cheese, parmesan, hard",
+        "per100": [
+          3.22,
+          0.0,
+          35.75,
+          25.0
+        ],
+        "part": [
+          0.966,
+          0.0,
+          10.725,
+          7.5
+        ]
+      }
+    ],
+    "per_serving_g": [
+      3.83,
+      4.15,
+      0.31,
+      9.47,
+      20.93
+    ]
+  },
+  "juustolumiukot-vhh": {
+    "source_sha256": "b09c09735309f1e18ea62ba66c1f512fa5a67fc745c7d849d52a0ce657fb1eb0",
+    "servings": 6,
+    "inputs": [
+      {
+        "item": "maustamatonta tuorejuustoa",
+        "g": 240,
+        "fdc_id": 173418,
+        "food": "Cheese, cream",
+        "per100": [
+          5.52,
+          0.0,
+          6.15,
+          34.44
+        ],
+        "part": [
+          13.248,
+          0.0,
+          14.76,
+          82.656
+        ]
+      },
+      {
+        "item": "hienoa goudaraastetta",
+        "g": 120,
+        "fdc_id": 171241,
+        "food": "Cheese, gouda",
+        "per100": [
+          2.22,
+          0.0,
+          24.94,
+          27.44
+        ],
+        "part": [
+          2.664,
+          0.0,
+          29.928,
+          32.928
+        ]
+      },
+      {
+        "item": "sitruunamehua",
+        "g": 8,
+        "fdc_id": 167747,
+        "food": "Lemon juice, raw",
+        "per100": [
+          6.9,
+          0.3,
+          0.35,
+          0.24
+        ],
+        "part": [
+          0.552,
+          0.024,
+          0.028,
+          0.0192
+        ]
+      },
+      {
+        "item": "mustia oliiveja",
+        "g": 20,
+        "fdc_id": 169094,
+        "food": "Olives, ripe, canned (small-extra large)",
+        "per100": [
+          6.04,
+          1.6,
+          0.84,
+          10.9
+        ],
+        "part": [
+          1.208,
+          0.32,
+          0.168,
+          2.18
+        ]
+      },
+      {
+        "item": "kurkkua",
+        "g": 90,
+        "fdc_id": 168409,
+        "food": "Cucumber, with peel, raw",
+        "per100": [
+          3.63,
+          0.5,
+          0.65,
+          0.11
+        ],
+        "part": [
+          3.267,
+          0.45,
+          0.585,
+          0.099
+        ]
+      },
+      {
+        "item": "punaista paprikaa",
+        "g": 45,
+        "fdc_id": 170108,
+        "food": "Peppers, sweet, red, raw",
+        "per100": [
+          6.03,
+          2.1,
+          0.99,
+          0.3
+        ],
+        "part": [
+          2.7135,
+          0.945,
+          0.4455,
+          0.135
+        ]
+      },
+      {
+        "item": "omenaa",
+        "g": 180,
+        "fdc_id": 171688,
+        "food": "Apples, raw, with skin (Includes foods for USDA's Food Distribution Program)",
+        "per100": [
+          13.81,
+          2.4,
+          0.26,
+          0.17
+        ],
+        "part": [
+          24.858,
+          4.32,
+          0.468,
+          0.306
+        ]
+      },
+      {
+        "item": "porkkanaa",
+        "g": 90,
+        "fdc_id": 170393,
+        "food": "Carrots, raw",
+        "per100": [
+          9.58,
+          2.8,
+          0.93,
+          0.24
+        ],
+        "part": [
+          8.622,
+          2.52,
+          0.837,
+          0.216
+        ]
+      },
+      {
+        "item": "tuoretta timjamia",
+        "g": 3,
+        "fdc_id": 173470,
+        "food": "Thyme, fresh",
+        "per100": [
+          24.45,
+          14.0,
+          5.56,
+          1.68
+        ],
+        "part": [
+          0.7335,
+          0.42,
+          0.1668,
+          0.0504
+        ]
+      }
+    ],
+    "per_serving_g": [
+      8.14,
+      9.64,
+      1.5,
+      7.9,
+      19.76
+    ]
+  },
+  "joulukaarot-juustotahdella-keto": {
+    "source_sha256": "b6891eed5847b1a02d8ec79be2257e4f2039d7285e47bff4588879b6c0784ed6",
+    "servings": 4,
+    "inputs": [
+      {
+        "item": "jääsalaattia",
+        "g": 120,
+        "fdc_id": 169248,
+        "food": "Lettuce, iceberg (includes crisphead types), raw",
+        "per100": [
+          2.97,
+          1.2,
+          0.9,
+          0.14
+        ],
+        "part": [
+          3.564,
+          1.44,
+          1.08,
+          0.168
+        ]
+      },
+      {
+        "item": "maustamatonta tuorejuustoa",
+        "g": 80,
+        "fdc_id": 173418,
+        "food": "Cheese, cream",
+        "per100": [
+          5.52,
+          0.0,
+          6.15,
+          34.44
+        ],
+        "part": [
+          4.416,
+          0.0,
+          4.92,
+          27.552
+        ]
+      },
+      {
+        "item": "avokadon hedelmälihaa",
+        "g": 80,
+        "fdc_id": 171705,
+        "food": "Avocados, raw, all commercial varieties",
+        "per100": [
+          8.53,
+          6.7,
+          2.0,
+          14.66
+        ],
+        "part": [
+          6.824,
+          5.36,
+          1.6,
+          11.728
+        ]
+      },
+      {
+        "item": "limettimehua",
+        "g": 8,
+        "fdc_id": 168156,
+        "food": "Lime juice, raw",
+        "per100": [
+          8.42,
+          0.4,
+          0.42,
+          0.07
+        ],
+        "part": [
+          0.6736,
+          0.032,
+          0.0336,
+          0.0056
+        ]
+      },
+      {
+        "item": "possusalamia",
+        "g": 60,
+        "fdc_id": 172938,
+        "food": "Salami, dry or hard, pork",
+        "per100": [
+          1.6,
+          0.0,
+          22.58,
+          33.72
+        ],
+        "part": [
+          0.96,
+          0.0,
+          13.548,
+          20.232
+        ]
+      },
+      {
+        "item": "vähärasvaista kypsää uunikinkkua",
+        "g": 40,
+        "fdc_id": 167871,
+        "food": "Pork, cured, ham, boneless, extra lean (approximately 5% fat), roasted",
+        "per100": [
+          1.5,
+          0.0,
+          20.93,
+          5.53
+        ],
+        "part": [
+          0.6,
+          0.0,
+          8.372,
+          2.212
+        ]
+      },
+      {
+        "item": "punaista paprikaa",
+        "g": 60,
+        "fdc_id": 170108,
+        "food": "Peppers, sweet, red, raw",
+        "per100": [
+          6.03,
+          2.1,
+          0.99,
+          0.3
+        ],
+        "part": [
+          3.618,
+          1.26,
+          0.594,
+          0.18
+        ]
+      },
+      {
+        "item": "kurkkua",
+        "g": 60,
+        "fdc_id": 168409,
+        "food": "Cucumber, with peel, raw",
+        "per100": [
+          3.63,
+          0.5,
+          0.65,
+          0.11
+        ],
+        "part": [
+          2.178,
+          0.3,
+          0.39,
+          0.066
+        ]
+      },
+      {
+        "item": "goudaa",
+        "g": 60,
+        "fdc_id": 171241,
+        "food": "Cheese, gouda",
+        "per100": [
+          2.22,
+          0.0,
+          24.94,
+          27.44
+        ],
+        "part": [
+          1.332,
+          0.0,
+          14.964,
+          16.464
+        ]
+      },
+      {
+        "item": "lehtipersiljaa",
+        "g": 5,
+        "fdc_id": 170416,
+        "food": "Parsley, fresh",
+        "per100": [
+          6.33,
+          3.3,
+          2.97,
+          0.79
+        ],
+        "part": [
+          0.3165,
+          0.165,
+          0.1485,
+          0.0395
+        ]
+      }
+    ],
+    "per_serving_g": [
+      3.98,
+      6.12,
+      2.14,
+      11.41,
+      19.66
+    ]
+  },
+  "joulukaarot-juustotahdella-vhh": {
+    "source_sha256": "4cb8540e03303c49821fbf7d31efc7177c4df40307b239a44135ecfe1022f4d1",
+    "servings": 4,
+    "inputs": [
+      {
+        "item": "kiinankaalia",
+        "g": 180,
+        "fdc_id": 169979,
+        "food": "Cabbage, chinese (pe-tsai), raw",
+        "per100": [
+          3.23,
+          1.2,
+          1.2,
+          0.2
+        ],
+        "part": [
+          5.814,
+          2.16,
+          2.16,
+          0.36
+        ]
+      },
+      {
+        "item": "kypsiä valkoisia papuja",
+        "g": 112,
+        "fdc_id": 175203,
+        "food": "Beans, white, mature seeds, cooked, boiled, without salt",
+        "per100": [
+          25.09,
+          6.3,
+          9.73,
+          0.35
+        ],
+        "part": [
+          28.1008,
+          7.056,
+          10.8976,
+          0.392
+        ]
+      },
+      {
+        "item": "sitruunamehua",
+        "g": 10,
+        "fdc_id": 167747,
+        "food": "Lemon juice, raw",
+        "per100": [
+          6.9,
+          0.3,
+          0.35,
+          0.24
+        ],
+        "part": [
+          0.69,
+          0.03,
+          0.035,
+          0.024
+        ]
+      },
+      {
+        "item": "maustamatonta tuorejuustoa",
+        "g": 40,
+        "fdc_id": 173418,
+        "food": "Cheese, cream",
+        "per100": [
+          5.52,
+          0.0,
+          6.15,
+          34.44
+        ],
+        "part": [
+          2.208,
+          0.0,
+          2.46,
+          13.776
+        ]
+      },
+      {
+        "item": "possusalamia",
+        "g": 60,
+        "fdc_id": 172938,
+        "food": "Salami, dry or hard, pork",
+        "per100": [
+          1.6,
+          0.0,
+          22.58,
+          33.72
+        ],
+        "part": [
+          0.96,
+          0.0,
+          13.548,
+          20.232
+        ]
+      },
+      {
+        "item": "vähärasvaista kypsää uunikinkkua",
+        "g": 40,
+        "fdc_id": 167871,
+        "food": "Pork, cured, ham, boneless, extra lean (approximately 5% fat), roasted",
+        "per100": [
+          1.5,
+          0.0,
+          20.93,
+          5.53
+        ],
+        "part": [
+          0.6,
+          0.0,
+          8.372,
+          2.212
+        ]
+      },
+      {
+        "item": "punaista paprikaa",
+        "g": 60,
+        "fdc_id": 170108,
+        "food": "Peppers, sweet, red, raw",
+        "per100": [
+          6.03,
+          2.1,
+          0.99,
+          0.3
+        ],
+        "part": [
+          3.618,
+          1.26,
+          0.594,
+          0.18
+        ]
+      },
+      {
+        "item": "kurkkua",
+        "g": 60,
+        "fdc_id": 168409,
+        "food": "Cucumber, with peel, raw",
+        "per100": [
+          3.63,
+          0.5,
+          0.65,
+          0.11
+        ],
+        "part": [
+          2.178,
+          0.3,
+          0.39,
+          0.066
+        ]
+      },
+      {
+        "item": "goudaa",
+        "g": 60,
+        "fdc_id": 171241,
+        "food": "Cheese, gouda",
+        "per100": [
+          2.22,
+          0.0,
+          24.94,
+          27.44
+        ],
+        "part": [
+          1.332,
+          0.0,
+          14.964,
+          16.464
+        ]
+      },
+      {
+        "item": "lehtipersiljaa",
+        "g": 5,
+        "fdc_id": 170416,
+        "food": "Parsley, fresh",
+        "per100": [
+          6.33,
+          3.3,
+          2.97,
+          0.79
+        ],
+        "part": [
+          0.3165,
+          0.165,
+          0.1485,
+          0.0395
+        ]
+      }
+    ],
+    "per_serving_g": [
+      8.71,
+      11.45,
+      2.74,
+      13.39,
+      13.44
+    ]
+  },
+  "joulupukin-juustolautanen-keto": {
+    "source_sha256": "6513c185d89eeb4d730fa8e90ea0d039e84410351ab5802076ab33c93378c525",
+    "servings": 8,
+    "inputs": [
+      {
+        "item": "edamia",
+        "g": 180,
+        "fdc_id": 173419,
+        "food": "Cheese, edam",
+        "per100": [
+          1.43,
+          0.0,
+          24.99,
+          28.57
+        ],
+        "part": [
+          2.574,
+          0.0,
+          44.982,
+          51.426
+        ]
+      },
+      {
+        "item": "possusalamia",
+        "g": 120,
+        "fdc_id": 172938,
+        "food": "Salami, dry or hard, pork",
+        "per100": [
+          1.6,
+          0.0,
+          22.58,
+          33.72
+        ],
+        "part": [
+          1.92,
+          0.0,
+          27.096,
+          40.464
+        ]
+      },
+      {
+        "item": "vähärasvaista kypsää uunikinkkua",
+        "g": 60,
+        "fdc_id": 167871,
+        "food": "Pork, cured, ham, boneless, extra lean (approximately 5% fat), roasted",
+        "per100": [
+          1.5,
+          0.0,
+          20.93,
+          5.53
+        ],
+        "part": [
+          0.9,
+          0.0,
+          12.558,
+          3.318
+        ]
+      },
+      {
+        "item": "maustamatonta tuorejuustoa",
+        "g": 120,
+        "fdc_id": 173418,
+        "food": "Cheese, cream",
+        "per100": [
+          5.52,
+          0.0,
+          6.15,
+          34.44
+        ],
+        "part": [
+          6.624,
+          0.0,
+          7.38,
+          41.328
+        ]
+      },
+      {
+        "item": "mustia oliiveja",
+        "g": 10,
+        "fdc_id": 169094,
+        "food": "Olives, ripe, canned (small-extra large)",
+        "per100": [
+          6.04,
+          1.6,
+          0.84,
+          10.9
+        ],
+        "part": [
+          0.604,
+          0.16,
+          0.084,
+          1.09
+        ]
+      },
+      {
+        "item": "kirsikkatomaattia",
+        "g": 20,
+        "fdc_id": 170457,
+        "food": "Tomatoes, red, ripe, raw, year round average",
+        "per100": [
+          3.89,
+          1.2,
+          0.88,
+          0.2
+        ],
+        "part": [
+          0.778,
+          0.24,
+          0.176,
+          0.04
+        ]
+      },
+      {
+        "item": "kiinteää täysmaitomozzarellaa",
+        "g": 80,
+        "fdc_id": 170846,
+        "food": "Cheese, mozzarella, whole milk, low moisture",
+        "per100": [
+          2.47,
+          0.0,
+          21.6,
+          24.64
+        ],
+        "part": [
+          1.976,
+          0.0,
+          17.28,
+          19.712
+        ]
+      },
+      {
+        "item": "kurkkua",
+        "g": 100,
+        "fdc_id": 168409,
+        "food": "Cucumber, with peel, raw",
+        "per100": [
+          3.63,
+          0.5,
+          0.65,
+          0.11
+        ],
+        "part": [
+          3.63,
+          0.5,
+          0.65,
+          0.11
+        ]
+      },
+      {
+        "item": "punaista paprikaa",
+        "g": 50,
+        "fdc_id": 170108,
+        "food": "Peppers, sweet, red, raw",
+        "per100": [
+          6.03,
+          2.1,
+          0.99,
+          0.3
+        ],
+        "part": [
+          3.015,
+          1.05,
+          0.495,
+          0.15
+        ]
+      }
+    ],
+    "per_serving_g": [
+      2.51,
+      2.75,
+      0.24,
+      13.84,
+      19.7
+    ]
+  },
+  "joulupukin-juustolautanen-vhh": {
+    "source_sha256": "53a7d739e140355b6bf66e5929b66fc2ca3fc69507790e4ad28ddf7f87dec3f6",
+    "servings": 8,
+    "inputs": [
+      {
+        "item": "edamia",
+        "g": 180,
+        "fdc_id": 173419,
+        "food": "Cheese, edam",
+        "per100": [
+          1.43,
+          0.0,
+          24.99,
+          28.57
+        ],
+        "part": [
+          2.574,
+          0.0,
+          44.982,
+          51.426
+        ]
+      },
+      {
+        "item": "possusalamia",
+        "g": 120,
+        "fdc_id": 172938,
+        "food": "Salami, dry or hard, pork",
+        "per100": [
+          1.6,
+          0.0,
+          22.58,
+          33.72
+        ],
+        "part": [
+          1.92,
+          0.0,
+          27.096,
+          40.464
+        ]
+      },
+      {
+        "item": "vähärasvaista kypsää uunikinkkua",
+        "g": 60,
+        "fdc_id": 167871,
+        "food": "Pork, cured, ham, boneless, extra lean (approximately 5% fat), roasted",
+        "per100": [
+          1.5,
+          0.0,
+          20.93,
+          5.53
+        ],
+        "part": [
+          0.9,
+          0.0,
+          12.558,
+          3.318
+        ]
+      },
+      {
+        "item": "maustamatonta tuorejuustoa",
+        "g": 120,
+        "fdc_id": 173418,
+        "food": "Cheese, cream",
+        "per100": [
+          5.52,
+          0.0,
+          6.15,
+          34.44
+        ],
+        "part": [
+          6.624,
+          0.0,
+          7.38,
+          41.328
+        ]
+      },
+      {
+        "item": "mustia oliiveja",
+        "g": 10,
+        "fdc_id": 169094,
+        "food": "Olives, ripe, canned (small-extra large)",
+        "per100": [
+          6.04,
+          1.6,
+          0.84,
+          10.9
+        ],
+        "part": [
+          0.604,
+          0.16,
+          0.084,
+          1.09
+        ]
+      },
+      {
+        "item": "kirsikkatomaattia",
+        "g": 20,
+        "fdc_id": 170457,
+        "food": "Tomatoes, red, ripe, raw, year round average",
+        "per100": [
+          3.89,
+          1.2,
+          0.88,
+          0.2
+        ],
+        "part": [
+          0.778,
+          0.24,
+          0.176,
+          0.04
+        ]
+      },
+      {
+        "item": "napakkaa päärynää",
+        "g": 280,
+        "fdc_id": 169118,
+        "food": "Pears, raw",
+        "per100": [
+          15.23,
+          3.1,
+          0.36,
+          0.14
+        ],
+        "part": [
+          42.644,
+          8.68,
+          1.008,
+          0.392
+        ]
+      },
+      {
+        "item": "sitruunamehua",
+        "g": 12,
+        "fdc_id": 167747,
+        "food": "Lemon juice, raw",
+        "per100": [
+          6.9,
+          0.3,
+          0.35,
+          0.24
+        ],
+        "part": [
+          0.828,
+          0.036,
+          0.042,
+          0.0288
+        ]
+      },
+      {
+        "item": "granaattiomenan siemeniä",
+        "g": 80,
+        "fdc_id": 169134,
+        "food": "Pomegranates, raw",
+        "per100": [
+          18.7,
+          4.0,
+          1.67,
+          1.17
+        ],
+        "part": [
+          14.96,
+          3.2,
+          1.336,
+          0.936
+        ]
+      }
+    ],
+    "per_serving_g": [
+      7.44,
+      8.98,
+      1.54,
+      11.83,
+      17.38
+    ]
+  }
+}
