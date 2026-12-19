@@ -1587,7 +1587,8 @@ test("localized central GL pages render complete SEO metadata with canonical and
     assert.ok(html.includes(`<meta property="og:url" content="${page.canonical}"`));
     assert.ok(html.includes(`<meta property="og:locale" content="${page.ogLocale}"`));
     assert.ok(html.includes('<meta property="og:type" content="website"'));
-    assert.ok(html.includes('<meta name="twitter:card" content="summary"'));
+    assert.ok(html.includes('<meta name="twitter:card" content="summary_large_image"'));
+    assert.ok(html.includes(`<meta property="og:image" content="${siteTarget.baseUrl}/og/recipavo-share.jpg"`));
     assert.ok(html.includes(`<meta name="twitter:title" content="${page.title}"`));
     assert.ok(html.includes(`<meta name="twitter:description" content="${page.description}"`));
     if (siteTarget.noIndex) assert.match(html, /name="robots" content="noindex, nofollow"/);
