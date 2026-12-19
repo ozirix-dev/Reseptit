@@ -1,4 +1,4 @@
-import { recipePageTitle, siteName, siteTitle, websiteJsonLd } from "../src/content/site-metadata";
+import { defaultShareImage, recipePageTitle, siteName, siteTitle, websiteJsonLd } from "../src/content/site-metadata";
 import { siteTarget } from "../src/content/site-target";
 import { recipeCardAvifMedia, recipeCardSizes, recipeHeroAvifMedia } from "../src/features/recipes/image-layout";
 import { contentForRoute, localeIndexes, serializeRouteContent, type RouteContent } from "../src/content/route-data";
@@ -82,6 +82,14 @@ function routeMetadata(route: string, content: RouteContent) {
   const imageTags = recipe?.image ? [
     `<meta property="og:image" content="${escapeHtml(recipe.image.src)}" />`,
     `<meta name="twitter:image" content="${escapeHtml(recipe.image.src)}" />`,
+  ] : !recipe && !blogPost ? [
+    // Image-free recipes stay without an image; other pages use the brand preview.
+    `<meta property="og:image" content="${baseUrl}${defaultShareImage.path}" />`,
+    `<meta property="og:image:width" content="${defaultShareImage.width}" />`,
+    `<meta property="og:image:height" content="${defaultShareImage.height}" />`,
+    `<meta property="og:image:alt" content="${escapeHtml(defaultShareImage.alt)}" />`,
+    `<meta name="twitter:image" content="${baseUrl}${defaultShareImage.path}" />`,
+    `<meta name="twitter:image:alt" content="${escapeHtml(defaultShareImage.alt)}" />`,
   ] : [];
   const jsonLd = blogPost ? `<script id="blog-jsonld" type="application/ld+json">${JSON.stringify(blogJsonLd(blogPosts.find(post => post.slug === blogPost.slug)!)).replaceAll("<", "\\u003c")}</script>` : recipe?.image
     ? `<script id="recipe-jsonld" type="application/ld+json">${JSON.stringify(recipeJsonLd(recipe, url)).replaceAll("<", "\\u003c")}</script>`
@@ -107,7 +115,7 @@ function routeMetadata(route: string, content: RouteContent) {
       `<meta property="og:description" content="${escapeHtml(description)}" />`,
       `<meta property="og:url" content="${escapeHtml(url)}" />`,
       `<meta property="og:locale" content="${openGraphLocale[locale]}" />`,
-      `<meta name="twitter:card" content="${recipe?.image || blogPost ? "summary_large_image" : "summary"}" />`,
+      `<meta name="twitter:card" content="${recipe && !recipe.image ? "summary" : "summary_large_image"}" />`,
       `<meta name="twitter:title" content="${escapeHtml(title)}" />`,
       `<meta name="twitter:description" content="${escapeHtml(description)}" />`,
       ...imageTags, ...(blogPost ? [`<meta property="og:image" content="${baseUrl}${blogPost.image}" />`, `<meta name="twitter:image" content="${baseUrl}${blogPost.image}" />`] : []), ...alternates, ...desktopImages, jsonLd,

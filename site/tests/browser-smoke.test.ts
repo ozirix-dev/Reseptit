@@ -99,7 +99,8 @@ test("browser smoke: prerendered recipe pages, search filters, SEO, keyboard use
       assert.equal(await page.locator('meta[property="og:url"]').getAttribute("content"), canonical);
       assert.equal(await page.locator('meta[property="og:locale"]').getAttribute("content"), methodPage.ogLocale);
       assert.equal(await page.locator('meta[property="og:type"]').getAttribute("content"), "website");
-      assert.equal(await page.locator('meta[name="twitter:card"]').getAttribute("content"), "summary");
+      assert.equal(await page.locator('meta[name="twitter:card"]').getAttribute("content"), "summary_large_image");
+      assert.equal(await page.locator('meta[property="og:image"]').getAttribute("content"), `${siteTarget.baseUrl}/og/recipavo-share.jpg`);
       assert.equal(await page.locator('meta[name="twitter:title"]').getAttribute("content"), methodPage.title);
       assert.equal(await page.locator('meta[name="twitter:description"]').getAttribute("content"), methodPage.description);
       assert.match(await page.locator('meta[name="robots"]').getAttribute("content") ?? "", /noindex\s*,\s*nofollow/);

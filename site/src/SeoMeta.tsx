@@ -7,7 +7,7 @@ import { glycemicLoadMeta, recipeLocaleFromPath, recipeUi } from "@/features/rec
 import { useContent } from "@/lib/content";
 import { articles, articlePath, blogRoot, blogPosts, blogJsonLd } from "@/features/blog/blog-data";
 import type { RecipeLocale } from "@/types/content";
-import { recipePageTitle, siteName, siteTitle, websiteJsonLd } from "@/content/site-metadata";
+import { defaultShareImage, recipePageTitle, siteName, siteTitle, websiteJsonLd } from "@/content/site-metadata";
 import { siteTarget } from "@/content/site-target";
 import { privacyCopy, privacyLocaleFromPath, privacyPaths } from "@/features/privacy/privacy-copy";
 
@@ -78,10 +78,12 @@ export function SeoMeta() {
     upsertMeta("property", "og:type", recipe || blogPost ? "article" : "website");
     upsertMeta("property", "og:locale", openGraphLocale[locale]);
     upsertMeta("property", "og:url", canonical ?? `${siteBase}/404.html`);
-    upsertMeta("name", "twitter:card", recipe?.image || blogPost ? "summary_large_image" : "summary");
+    // Image-free recipes must not advertise an image; other known pages fall back to the brand preview.
+    const useDefaultImage = known && !recipe && !blogPost;
+    upsertMeta("name", "twitter:card", recipe?.image || blogPost || useDefaultImage ? "summary_large_image" : "summary");
     upsertMeta("name", "twitter:title", title);
     upsertMeta("name", "twitter:description", description);
-    document.head.querySelectorAll('link[rel="canonical"], link[rel="alternate"][hreflang], meta[property="og:image"], meta[name="twitter:image"], script#recipe-jsonld, script#blog-jsonld, script#website-jsonld, meta[name="robots"]').forEach((element) => element.remove());
+    document.head.querySelectorAll('link[rel="canonical"], link[rel="alternate"][hreflang], meta[property="og:image"], meta[property^="og:image:"], meta[name="twitter:image"], meta[name="twitter:image:alt"], script#recipe-jsonld, script#blog-jsonld, script#website-jsonld, meta[name="robots"]').forEach((element) => element.remove());
     if (isRecipavoHeroPreviewEnabled() || siteTarget.noIndex) upsertMeta("name", "robots", "noindex,nofollow");
     else if (!known) upsertMeta("name", "robots", "noindex,follow");
     if (canonical) {
@@ -109,6 +111,15 @@ export function SeoMeta() {
       link.hreflang = "x-default";
       link.href = `${siteBase}${defaultAlternate.path}`;
       document.head.append(link);
+    }
+    if (useDefaultImage) {
+      const image = `${siteBase}${defaultShareImage.path}`;
+      upsertMeta("property", "og:image", image);
+      upsertMeta("property", "og:image:width", String(defaultShareImage.width));
+      upsertMeta("property", "og:image:height", String(defaultShareImage.height));
+      upsertMeta("property", "og:image:alt", defaultShareImage.alt);
+      upsertMeta("name", "twitter:image", image);
+      upsertMeta("name", "twitter:image:alt", defaultShareImage.alt);
     }
     if (recipe?.image) {
       upsertMeta("property", "og:image", recipe.image.src);

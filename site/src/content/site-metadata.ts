@@ -2,6 +2,14 @@ import type { RecipeEntry, RecipeLocale } from "../types/content";
 
 export const siteName = "Recipavo";
 
+/** Default link-preview image for pages without their own photo (home, library, GL and privacy pages). */
+export const defaultShareImage = {
+  path: "/og/recipavo-share.jpg",
+  width: 1200,
+  height: 630,
+  alt: "Recipavo – recipes from around the world in Finnish, English, Swedish and Thai",
+} as const;
+
 export function siteTitle(title: string): string {
   return `${title} | ${siteName}`;
 }
