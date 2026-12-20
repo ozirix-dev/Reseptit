@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "recipe_id": "thai-kai-jiao-limella",
+  "source_path": "reseptit/aamupalat/thai-kai-jiao-limella.md",
+  "source_sha256": "0cb2d6965a8b72ceb440d878b51c03a7a0f641cf59e79f935de1fefda7ead54b",
+  "decision": "hold",
+  "reviewed_by": "UNREVIEWED",
+  "reviewed_at": "",
+  "origin": {
+    "kind": "adaptation",
+    "sources": [
+      "https://americanhistory.si.edu/sites/default/files/Thai_Omelet.pdf",
+      "https://rachelcooksthai.com/thai-omelet/",
+      "https://hot-thai-kitchen.com/prik-nam-pla/"
+    ]
+  },
+  "nutrition_evidence": "",
+  "checks": {
+    "duplicates": {
+      "status": "pending",
+      "notes": "Luonnoksen aiempi riippumaton arvio erotti yrttimunakkaasta; uuden revision arvio odottaa."
+    },
+    "ingredients": {
+      "status": "pending",
+      "notes": "Aiemman luonnoskatselmoinnin jälkeen yrttirivit eroteltu; lopulliset annos- ja laskentamäärät odottavat."
+    },
+    "method": {
+      "status": "pending",
+      "notes": "Vertailulähteet poikkeavat öljymäärän ja menetelmän osalta; ei väitettä fyysisestä kokeesta."
+    },
+    "food_safety": {
+      "status": "pending",
+      "notes": "Luonnoksessa täysin hyytynyt munakas sekä kananmuna- ja kala-allergeenit; lopullinen riippumaton päätös odottaa."
+    },
+    "servings_and_time": {
+      "status": "pending",
+      "notes": "Yksi annos ja 15 minuuttia toimituksellisia arvioita."
+    },
+    "nutrition": {
+      "status": "pending",
+      "notes": "Ravintoarvoja ei ole hyväksytty. Syötävän kastikkeen ja ruokaan jäävän öljyn osuus sekä yrttien ja kasvisten painot eivät ole selvillä."
+    },
+    "glycemic": {
+      "status": "pending",
+      "notes": "Numeerista GK-arvoa ei ole laskettu tai hyväksytty."
+    }
+  }
+}
