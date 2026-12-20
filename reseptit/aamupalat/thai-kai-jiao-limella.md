@@ -35,7 +35,11 @@ ingredients:
     note: paistamiseen
   - amount: null
     unit: ""
-    item: tuoretta korianteria ja thaibasilikaa
+    item: tuoretta korianteria
+    note: koristeluun
+  - amount: null
+    unit: ""
+    item: tuoretta thaibasilikaa
     note: koristeluun
   - amount: 1
     unit: rkl
@@ -75,7 +79,7 @@ Kuohkea, kullanruskea thaityylinen munakas, jonka rinnalla tarjoillaan raikasta 
 
 - Allergeenit: kananmuna ja kala. Tarkista kalakastikkeen tuoteseloste muiden mahdollisten allergeenien varalta.
 - Pese kädet ja välineet raakojen kananmunien käsittelyn jälkeen.
-- Tulisuutta voi säätää chilin määrällä. Kalakastikkeen lisäksi ei yleensä tarvita suolaa.
+- Tulisuutta voi säätää chilin määrällä. Kastike on suolaista: lisää sitä munakkaalle maun mukaan. Kalakastikkeen lisäksi ei yleensä tarvita suolaa. Ravintoarvojen laskennassa on määritettävä erikseen syötävän kastikkeen ja öljyn määrä.
 - Lähde: käyttäjän 20.12.2026 toimittama kuva (Elegant Thai Omelette with Lime.webp). Ainesosamäärät ja menetelmä ovat kuvan perusteella kehitettyjä toimituksellisia ehdotuksia, eivät varmennetun alkuperäisreseptin tietoja tai koekeittiössä testattuja.
 - Erottuu olemassa olevasta yrttimunakkaasta ([thai-kai-jiao-yrteilla](thai-kai-jiao-yrteilla.md)) limen ja erillisen chili-salottisipulikastikkeen avulla.
 - Vertailulähteet: [Sarah Lohmanin thai-munakas, Smithsonian](https://americanhistory.si.edu/sites/default/files/Thai_Omelet.pdf) tukee kananmunan, limen ja kalakastikkeen yhdistelmää. Siinä käytetään eri määriä, riisijauhoa ja huomattavasti enemmän öljyä; se ei vahvista tämän luonnoksen täsmämääriä tai paistoaikaa. [Rachel Cooks Thai](https://rachelcooksthai.com/thai-omelet/) kuvaa vaahdotuksen ja paistamisen molemmin puolin, käyttäen eri öljymäärää. Nämä eivät todista tämän version onnistumista tai kuohkeutta.
