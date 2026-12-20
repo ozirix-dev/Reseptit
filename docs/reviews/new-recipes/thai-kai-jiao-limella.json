@@ -14,7 +14,7 @@
       "https://hot-thai-kitchen.com/prik-nam-pla/"
     ]
   },
-  "nutrition_evidence": "",
+  "nutrition_evidence": "docs/reviews/thai-kai-jiao-limella/nutrition-preflight.md",
   "checks": {
     "duplicates": {
       "status": "pending",
@@ -38,7 +38,7 @@
     },
     "nutrition": {
       "status": "pending",
-      "notes": "Ravintoarvoja ei ole hyväksytty. Syötävän kastikkeen ja ruokaan jäävän öljyn osuus sekä yrttien ja kasvisten painot eivät ole selvillä."
+      "notes": "Alustava valmistelu ja rajaus kirjattu nutrition-preflight.md:hen; riippumaton arvio ja päätös puuttuvat. Numeerisia arvoja ei ole hyväksytty."
     },
     "glycemic": {
       "status": "pending",
