@@ -74,6 +74,7 @@ Kuohkea, kullanruskea thaityylinen munakas, jonka rinnalla tarjoillaan raikasta 
 ## Muistiinpanot
 
 - Allergeenit: kananmuna ja kala. Tarkista kalakastikkeen tuoteseloste muiden mahdollisten allergeenien varalta.
+- Pese kädet ja välineet raakojen kananmunien käsittelyn jälkeen.
 - Tulisuutta voi säätää chilin määrällä. Kalakastikkeen lisäksi ei yleensä tarvita suolaa.
 - Lähde: käyttäjän 20.12.2026 toimittama kuva (Elegant Thai Omelette with Lime.webp). Ainesosamäärät ja menetelmä ovat kuvan perusteella kehitettyjä toimituksellisia ehdotuksia, eivät varmennetun alkuperäisreseptin tietoja tai koekeittiössä testattuja.
 - Erottuu olemassa olevasta yrttimunakkaasta ([thai-kai-jiao-yrteilla](thai-kai-jiao-yrteilla.md)) limen ja erillisen chili-salottisipulikastikkeen avulla.
