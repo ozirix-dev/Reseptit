@@ -13,7 +13,11 @@ export function PrivacyPage({ locale }: { locale: RecipeLocale }) {
     <h2>{labels.contact}</h2>
     <p>{labels.emails} {labels.mailProvider} <a href="https://proton.me/mail/privacy-policy">Proton Mail</a></p>
     <h2>{labels.hosting}</h2>
-    <p>{labels.technical} <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a></p>
+    <p>{labels.technical}</p>
+    <p>{labels.statistics}</p>
+    <p>{labels.retention}</p>
+    <p>{labels.transfers}</p>
+    <p>Cloudflare · <a href="https://www.cloudflare.com/privacypolicy/">{labels.policy}</a> · <a href="https://www.cloudflare.com/cloudflare-customer-dpa/">{labels.dpa}</a></p>
     <p>{labels.traffic}</p>
     <h2>{feedbackPrivacy[locale].heading}</h2>
     <p>{feedbackPrivacy[locale].body}</p>
@@ -21,6 +25,8 @@ export function PrivacyPage({ locale }: { locale: RecipeLocale }) {
     <p>{recipeBookPrivacy[locale].account} <a href="https://supabase.com/privacy">Supabase</a></p>
     <p>{recipeBookPrivacy[locale].recipes}</p>
     <p>{recipeBookPrivacy[locale].retention}</p>
+    <h2>{labels.objectionTitle}</h2>
+    <p>{labels.objection} <a href={`mailto:${privacyEmail}`}>{privacyEmail}</a>.</p>
     <h2>{labels.rights}</h2>
     <p>{labels.exercise} <a href="https://tietosuoja.fi/">{labels.regulator}</a></p>
   </div></article>;

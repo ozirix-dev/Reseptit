@@ -11,6 +11,12 @@ test("privacy pages explain aggregate traffic and retain contact and objection c
     const html = renderToStaticMarkup(createElement(PrivacyPage, { locale }));
     assert.ok(html.includes(labels.traffic));
     assert.ok(html.includes(labels.rights));
+    for (const paragraph of [labels.technical, labels.statistics, labels.retention, labels.transfers]) {
+      assert.ok(html.includes("<p>" + paragraph + "</p>"));
+    }
+    assert.match(labels.retention, /31/);
+    assert.ok(html.includes("<h2>" + labels.objectionTitle + "</h2><p>" + labels.objection + ' <a href="mailto:' + privacyEmail + '"'));
+    assert.ok(html.includes('href="https://www.cloudflare.com/cloudflare-customer-dpa/"'));
     assert.ok(html.includes("mailto:" + privacyEmail));
     assert.match(html, /href="https:\/\/tietosuoja\.fi\//);
     assert.match(html, /href="https:\/\/www\.cloudflare\.com\/privacypolicy\//);
