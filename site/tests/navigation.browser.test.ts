@@ -67,7 +67,9 @@ test("navigation keeps separate menus and restores scroll correctly across all l
   await desktop.waitForFunction(() => location.hash === "#recipe-instructions" && window.scrollY > 100);
 
   // A valid fragment alone is insufficient if hydration moves its text above the viewport.
-  for (const route of ["/lahi-ita-menemen-sumakilla/", "/sv/recept/lahi-ita-menemen-sumakilla/"]) {
+  for (const route of ["/lahi-ita-menemen-sumakilla/", "/sv/recept/lahi-ita-menemen-sumakilla/",
+    "/th/recipes/munakasmuffinit/"]) {
+    if (route.startsWith("/th/")) await desktop.emulateMedia({ reducedMotion: "reduce" });
     await desktop.goto(base + route + "#recipe-step-2", { waitUntil: "networkidle" });
     await desktop.locator(".serving-control button").first().waitFor();
     await desktop.evaluate(() => document.fonts.ready.then(() => undefined));
