@@ -1,6 +1,9 @@
 import { resolveSiteTarget, siteTarget } from "../src/content/site-target";
 import { privacyCopy } from "../src/features/privacy/privacy-copy";
-import { build } from "vite";
+import { build, createServer } from "vite";
+import { createElement } from "react";
+import { renderToString } from "react-dom/server";
+import { RouterProvider } from "react-router-dom";
 import react from "@vitejs/plugin-react";
 import assert from "node:assert/strict";
 import test from "node:test";
@@ -330,13 +333,16 @@ test("multilingual content, image loading, responsive layout and JavaScript-free
 // Only the local, prerendered pages and their static resources can be read.
 test("production pages send no browser analytics for any previous choice", async t => {
   const production = resolveSiteTarget(undefined, "production");
-  const result = await build({
-    configFile: false, logLevel: "error", plugins: [react()],
+  const config = {
+    configFile: false, logLevel: "error",
     define: {
       __RECIPE_SITE_TARGET__: JSON.stringify(production),
       "import.meta.env.VITE_RECIPAVO_CF_BEACON_TOKEN": JSON.stringify("a".repeat(32)),
     },
     resolve: { alias: { "@": path.resolve("src") } },
+  } as const;
+  const result = await build({
+    ...config, plugins: [react()],
     build: { write: false, rollupOptions: { input: path.resolve("src/main.tsx") } },
   });
   const scripts = new Map<string, string>();
@@ -351,9 +357,33 @@ test("production pages send no browser analytics for any previous choice", async
     }
   }
   assert.ok(entry);
+  const dist = path.resolve("dist");
+  const recipe = siteContent.recipes.find(item => item.locale === "en")!;
+  const documents = new Map<string, string>();
+  // Preview and production render different headers and footers. Use the same
+  // production target for the initial React tree and the hydrating client.
+  const vite = await createServer({
+    ...config, plugins: [react()], appType: "custom",
+    server: { middlewareMode: true, hmr: false, watch: null, ws: false },
+  });
+  try {
+    const { createStaticRouter } = await vite.ssrLoadModule("/src/router.tsx");
+    for (const pathname of ["/", recipe.routePath]) {
+      const html = (await readFile(path.join(dist, pathname, "index.html"), "utf8"))
+        .replaceAll(siteTarget.baseUrl + "/kuvat/", production.baseUrl + "/kuvat/")
+        .replace(/(data-entry|src)="\/assets\/index-[\w-]+\.js"/, '$1="' + entry + '"');
+      assert.ok(html.includes('"' + entry + '"'));
+      const data = html.match(/<script id="page-content" type="application\/json">(.+?)<\/script>/s);
+      assert.ok(data);
+      const router = await createStaticRouter(pathname, JSON.parse(data[1]));
+      const markup = renderToString(createElement(RouterProvider, { router }));
+      assert.ok(html.includes('<div id="root">'));
+      documents.set(pathname, siteTarget.production ? html :
+        html.replace(/<div id="root">.*<\/div>/s, () => '<div id="root">' + markup + '</div>'));
+    }
+  } finally { await vite.close(); }
   const browser = await launchBrowser();
   t.after(() => browser.close());
-  const dist = path.resolve("dist");
   const key = "recipavo-analytics-choice-v2";
   for (const mode of ["fresh", "granted", "denied", "blocked"]) {
     const record = mode === "granted" || mode === "denied" ? mode + ":" + (Date.now() + 86400000) : null;
@@ -388,10 +418,8 @@ test("production pages send no browser analytics for any previous choice", async
           return route.abort();
         }
         if (request.resourceType() === "document") {
-          const html = await readFile(path.join(file, "index.html"), "utf8");
-          const body = html.replaceAll(siteTarget.baseUrl + "/kuvat/", production.baseUrl + "/kuvat/")
-            .replace(/(data-entry|src)="\/assets\/index-[\w-]+\.js"/, '$1="' + entry + '"');
-          assert.ok(body.includes('"' + entry + '"'));
+          const body = documents.get(url.pathname);
+          if (!body) { unexpected.push("unexpected document"); return route.abort(); }
           return route.fulfill({ contentType: "text/html", body });
         }
         if (url.pathname.startsWith("/data/") && url.pathname.endsWith(".json")) {
@@ -422,7 +450,6 @@ test("production pages send no browser analytics for any previous choice", async
       await page.goForward();
       await page.getByText(privacyCopy.fi.traffic).waitFor();
       const tab = await context.newPage();
-      const recipe = siteContent.recipes.find(item => item.locale === "en")!;
       await tab.goto(production.baseUrl + recipe.routePath);
       await tab.locator(".serving-control button").last().click();
       await tab.waitForLoadState("networkidle");
