@@ -213,6 +213,9 @@ button { font: inherit; }
 .print-servings { display: none; }
 .serving-control button { width: 44px; height: 44px; }
 #recipe-instructions { scroll-margin-top: 1rem; }
+/* Keep the linked step visible when the recipe controls and image settle after first paint. */
+.recipe-instructions li[id^="recipe-step-"],
+.recipe-instructions li[id^="recipe-prep-"] { scroll-margin-block-start: min(5rem, 25vh); }
 @media (min-width: 700px) { .recipe-more-filters > div { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1100px) { .recipe-more-filters > div { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
