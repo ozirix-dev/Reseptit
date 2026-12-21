@@ -51,6 +51,7 @@ function SiteLayout() {
       <div className="site-shell">
       <SeoMeta />
       <a className="skip-link" href="#main">{labels.skipToContent}</a>
+      <AnalyticsPrompt locale={locale} />
       <header className="site-header">
         <div className="container site-header__inner">
           <Link className="site-brand" to={recipeIndexPath(locale)} aria-description={homeDestination}><span className="site-brand__mark" aria-hidden="true">{brand.slice(0, 1)}</span><span><strong>{brand}</strong><small>{tagline}</small></span></Link>
@@ -58,7 +59,6 @@ function SiteLayout() {
         </div>
       </header>
       <main id="main" className="site-main" tabIndex={-1}><Outlet context={previousLocation} /></main>
-      <AnalyticsPrompt locale={locale} />
       <footer className="site-footer"><div className="container"><p>{previewCopy?.footer ?? labels.footer}</p><p className="site-footer__contact"><Link to={privacyPaths[locale]} onClick={event => {
         privacyFocus.current = null;
         if (privacyLocaleFromPath(pathname) === locale || event.defaultPrevented ||

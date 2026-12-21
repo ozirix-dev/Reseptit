@@ -6,7 +6,7 @@ import { feedbackPrivacy } from "../feedback/feedback-copy";
 import { recipeBookPrivacy } from "./recipe-book-privacy";
 import { applyAnalyticsChoice, type AnalyticsChoiceFailure } from "./choice-feedback";
 import { cloudflareBeaconConfigured } from "./cloudflare-beacon";
-import { analyticsAvailable, getAnalyticsChoice, setAnalyticsChoice, subscribeToAnalyticsChoice, trackPageview } from "./analytics";
+import { analyticsAvailable, getAnalyticsChoice, restoreAnalyticsChoice, setAnalyticsChoice, subscribeToAnalyticsChoice, trackPageview } from "./analytics";
 
 const getServerChoice = () => null;
 const subscribeToHydration = () => () => {};
@@ -32,11 +32,11 @@ function AnalyticsChoice({ locale, prompt = false }: { locale: RecipeLocale; pro
     // The prompt disappears after an explicit choice. Return focus to
     // the persistent main landmark.
     await applyAnalyticsChoice(attempt, next, setAnalyticsChoice, setFailure, () => {
-      if (prompt) document.getElementById("main")?.focus();
+      if (prompt) document.getElementById("main")?.focus({ preventScroll: true });
     }, setPending);
   }
 
-  return <div className="privacy-choice">
+  return <div className="privacy-choice" role="region" aria-label={labels.analytics}>
     <div>
       <p aria-live={prompt ? undefined : "polite"}>{choice === "granted" ? (rum ? labels.enabledRum : labels.enabled)
         : choice === "denied" ? (rum ? labels.disabledRum : labels.disabled) : rum ? labels.consentRum : labels.consent}
@@ -54,14 +54,28 @@ export function AnalyticsPrompt({ locale }: { locale: RecipeLocale }) {
   const { pathname } = useLocation();
   const choice = useAnalyticsChoice();
   const previous = useRef<string | null>(null);
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    const resume = () => {
+      const restored = restoreAnalyticsChoice();
+      if (restored) void restored.finally(() => setReady(true));
+      else setReady(true);
+    };
+    const onShow = (event: PageTransitionEvent) => { if (event.persisted) resume(); };
+    resume();
+    window.addEventListener("pageshow", onShow);
+    return () => window.removeEventListener("pageshow", onShow);
+  }, []);
   const onPrivacyPage = privacyLocaleFromPath(pathname) !== undefined;
 
   useEffect(() => {
     previous.current = choice === "granted" && !onPrivacyPage ? trackPageview(previous.current) : null;
   }, [pathname, choice, onPrivacyPage]);
 
-  if (onPrivacyPage) return null;
-  return <div className="container analytics-prompt"><AnalyticsChoice locale={locale} prompt /></div>;
+  if (onPrivacyPage || !ready) return null;
+  return <div className="analytics-prompt">
+    <div className="container"><AnalyticsChoice locale={locale} prompt /></div>
+  </div>;
 }
 
 export function PrivacyPage({ locale }: { locale: RecipeLocale }) {

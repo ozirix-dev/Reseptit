@@ -1,6 +1,6 @@
 import { privacyLocaleFromPath } from "./privacy-copy";
 import { siteTarget } from "../../content/site-target";
-import { startCloudflareBeacon } from "./cloudflare-beacon";
+import { cloudflareBeaconConfigured, startCloudflareBeacon } from "./cloudflare-beacon";
 
 export const analyticsEvents = [
   "Recipe Search", "Search Without Results", "Filter Recipes", "Reset Filters",
@@ -10,7 +10,8 @@ export const analyticsEvents = [
 type AnalyticsEvent = (typeof analyticsEvents)[number];
 type Choice = "granted" | "denied";
 
-// Stored preferences are denial-only. Earlier affirmative records are ignored.
+// Keep existing denials. Only the versioned, purpose-specific choice below
+// can be restored. Legacy "granted" records are never permission.
 const storageKey = "recipavo-analytics-choice-v2";
 const withdrawalCookie = "__Host-recipavo-analytics-withdrawn";
 const choiceLifetime = 180 * 24 * 60 * 60 * 1000;
@@ -24,9 +25,50 @@ const attributionHosts = new Set([
 let attributedLanding = false;
 let documentChoice: Choice | null = null;
 type DenialState = { record: string | null | undefined; cookie: boolean | undefined };
-let grant: { clientId: string; release: () => void; denial: DenialState } | undefined;
+let grant: { clientId: string; release: () => void; denial: DenialState; expires: number; remembered: boolean } | undefined;
 let decisionVersion = 0;
 let withdrawalListener: BroadcastChannel | undefined;
+
+function grantPrefix() {
+  return cloudflareBeaconConfigured() ? "v3-plausible-rum:" : "v3-plausible:";
+}
+
+function savedExpiry() {
+  try {
+    const value = window.localStorage.getItem(storageKey);
+    const prefix = grantPrefix();
+    if (!value?.startsWith(prefix) || hasWithdrawalCookie()) return 0;
+    const expiry = Number(value.slice(prefix.length));
+    const now = Date.now();
+    return Number.isSafeInteger(expiry) && value === prefix + expiry &&
+      expiry > now && expiry <= now + choiceLifetime ? expiry : 0;
+  } catch { return 0; }
+}
+
+// Require two matching records to resume. A withdrawal can erase the second
+// even when both localStorage and cookie writes fail. Store no visitor ID.
+function confirmation(operation: "read" | "save" | "erase", value?: string): Promise<unknown> {
+  return new Promise((resolve, reject) => {
+    const open = indexedDB.open("recipavo-analytics-preference", 1);
+    open.onupgradeneeded = () => open.result.createObjectStore("choice");
+    let blocked = false;
+    open.onblocked = () => { blocked = true; reject(new Error("Preference blocked")); };
+    open.onerror = () => reject(open.error);
+    open.onsuccess = () => {
+      const db = open.result;
+      if (blocked) { db.close(); return; }
+      try {
+        const tx = db.transaction("choice", operation === "read" ? "readonly" : "readwrite");
+        const store = tx.objectStore("choice");
+        const request = operation === "read" ? store.get("allow") :
+          operation === "save" ? store.put(value, "allow") : store.delete("allow");
+        tx.oncomplete = () => resolve(request.result);
+        tx.onabort = () => reject(tx.error);
+      } catch (error) { reject(error); }
+      finally { db.close(); }
+    };
+  });
+}
 
 function announceWithdrawal() {
   try {
@@ -70,7 +112,7 @@ export function currentGrant(): object | undefined {
 // True only while this document holds an explicit, unwithdrawn grant.
 export function hasCurrentGrant() {
   if (!grant || documentChoice !== "granted") return false;
-  if (denialChanged(grant.denial)) {
+  if (grantExpired(grant)) {
     clearGrant();
     return false;
   }
@@ -142,8 +184,13 @@ function clearGrant() {
   notifyChoice();
 }
 
+function grantExpired(active: NonNullable<typeof grant>) {
+  return Date.now() >= active.expires || denialChanged(active.denial) ||
+    (active.remembered && !savedExpiry());
+}
+
 function reconcileGrant() {
-  if (grant && denialChanged(grant.denial)) clearGrant();
+  if (grant && grantExpired(grant)) clearGrant();
 }
 
 function resetDocument() {
@@ -153,7 +200,7 @@ function resetDocument() {
 
 // Take a shared, in-memory grant for this document. Acquiring or revoking
 // grants is serialized with event dispatch through a separate decision lock.
-function openGrant(version: number, denial: DenialState) {
+function openGrant(version: number, denial: DenialState, restore: number) {
   return navigator.locks.request(decisionLock, () => new Promise<boolean>(resolve => {
     let ownedGrant: typeof grant;
     void navigator.locks.request(grantLock, { mode: "shared" }, async () => {
@@ -163,8 +210,37 @@ function openGrant(version: number, denial: DenialState) {
         resolve(false);
         return;
       }
+      const expires = restore || Date.now() + choiceLifetime;
+      const record = grantPrefix() + expires;
+      let remembered = false;
+      if (restore) {
+        if (savedExpiry() !== restore || await confirmation("read") !== record ||
+            version !== decisionVersion || savedExpiry() !== restore) {
+          resolve(false);
+          return;
+        }
+        remembered = true;
+      } else {
+        // Commit only after the lock query succeeded. Never renew on a visit.
+        try {
+          await confirmation("save", record);
+          if (version !== decisionVersion || denialChanged(denial)) {
+            resolve(false);
+            return;
+          }
+          if (denial.cookie) {
+            document.cookie = withdrawalCookie + "=; Max-Age=0; Path=/; Secure; SameSite=Strict";
+          }
+          window.localStorage.setItem(storageKey, record);
+          remembered = savedExpiry() === expires;
+        } catch { /* Without durable storage consent lasts only in this document. */ }
+      }
+      if (version !== decisionVersion || denialChanged(denial)) {
+        resolve(false);
+        return;
+      }
       const held = new Promise<void>(release => {
-        ownedGrant = { clientId, release, denial };
+        ownedGrant = { clientId, release, denial: readDenial(), expires, remembered };
         grant = ownedGrant;
       });
       window.addEventListener("storage", reconcileGrant);
@@ -187,19 +263,29 @@ function startBeacon() {
     .catch(() => {});
 }
 
-export async function setAnalyticsChoice(choice: Choice): Promise<boolean> {
+export function restoreAnalyticsChoice() {
+  if (!analyticsAvailable() || documentChoice !== null || grant) return;
+  const expiry = savedExpiry();
+  if (expiry) return decide("granted", expiry);
+}
+
+export function setAnalyticsChoice(choice: Choice) {
+  return decide(choice, 0);
+}
+
+async function decide(choice: Choice, restore: number): Promise<boolean> {
   if (!analyticsAvailable()) return false;
   const version = ++decisionVersion;
   clearGrant();
   if (choice === "granted") {
-    // A fresh channel hears only withdrawals announced after this explicit attempt.
+    // A fresh channel hears only withdrawals announced after this attempt.
     // Capture the previous denial before waiting for either Web Lock.
     listenForWithdrawal(version);
     const denial = readDenial();
     window.addEventListener("pagehide", resetDocument);
     let opened = false;
     try {
-      opened = await openGrant(version, denial);
+      opened = await openGrant(version, denial, restore);
       // The Cloudflare beacon follows the same current grant as Plausible.
       if (opened) startBeacon();
       return opened;
@@ -213,7 +299,13 @@ export async function setAnalyticsChoice(choice: Choice): Promise<boolean> {
   documentChoice = "denied";
   // Announce once at the user's decision, never after an asynchronous lock failure.
   announceWithdrawal();
+  // Also revoke a record for a previous measurement scope, even if a
+  // fallback cookie currently prevents that record from being restored.
+  let erase = true;
+  try { erase = window.localStorage.getItem(storageKey)?.startsWith("v3-") ?? false; }
+  catch { /* Still try the independent withdrawal path. */ }
   const recorded = saveDenial();
+  const erased = erase ? confirmation("erase").catch(() => {}) : undefined;
   try {
     // Steal all shared grants while holding the exclusive decision lock.
     // Losing the shared lock disables other open tabs even if storage and
@@ -223,6 +315,8 @@ export async function setAnalyticsChoice(choice: Choice): Promise<boolean> {
   } catch {
     if (version === decisionVersion) notifyChoice();
     return false;
+  } finally {
+    await erased;
   }
   if (version === decisionVersion) notifyChoice();
   return recorded;
@@ -265,7 +359,7 @@ export function whenGrantHeld(action: () => void, expected: object | undefined =
 
     // The withdrawing document may have saved its denial while its lock request failed.
     // Check again here even if this document has not processed a storage or focus event.
-    if (denialChanged(permittedGrant.denial)) {
+    if (grantExpired(permittedGrant)) {
       clearGrant();
       return false;
     }

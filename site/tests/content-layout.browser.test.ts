@@ -360,10 +360,10 @@ function Content() {
 }
 createRoot(document.getElementById("fixture")).render(
   h(BrowserRouter, null, h("div", { className: "site-shell" },
+    h(AnalyticsPrompt, { locale }),
     h("header", { className: "site-header" },
       h("div", { className: "container site-header__inner" }, h("a", { href: "#main" }, "Header"))),
-    h(Content),
-    h(AnalyticsPrompt, { locale })
+    h(Content)
   )));
 `;
   const result = await build({
@@ -458,9 +458,10 @@ createRoot(document.getElementById("fixture")).render(
           assert.equal(await page.evaluate(() => {
             const banner = document.querySelector(".analytics-prompt .privacy-choice")!;
             const rect = banner.getBoundingClientRect();
-            const main = document.querySelector("#main")!.getBoundingClientRect();
-            return rect.top >= main.bottom - 0.5 && document.documentElement.scrollWidth <= innerWidth;
-          }), true, `${locale} ${width}: prompt stays above content without overflow`);
+            const header = document.querySelector(".site-header")!.getBoundingClientRect();
+            return rect.top === 0 && rect.bottom <= Math.min(innerHeight, header.top + 0.5) &&
+              document.documentElement.scrollWidth <= innerWidth;
+          }), true, `${locale} ${width}: prompt starts at the top before navigation without overflow`);
           for (const key of ["Tab", "Shift+Tab"]) {
             for (let step = 0; step < 30; step++) {
               await page.keyboard.press(key);
@@ -576,7 +577,11 @@ createRoot(document.getElementById("fixture")).render(
           await prompt.waitFor({ state: "detached" });
           assert.equal(await page.evaluate(() => document.activeElement?.id), "main", `${locale} ${width}: choice focus`);
           const stored = await page.evaluate(() => localStorage.getItem("recipavo-analytics-choice-v2") ?? "");
-          assert.match(stored, grant ? /^granted:\d+$/ : /^denied:\d+$/);
+          assert.match(stored, grant ? /^v3-plausible:\d+$/ : /^denied:\d+$/);
+          if (grant) {
+            const remaining = Number(stored.split(":")[1]) - Date.now();
+            assert.ok(remaining > 179 * 86400000 && remaining <= 180 * 86400000);
+          }
           if (sent) {
             const request = await sent;
             assert.deepEqual(request.postDataJSON(), { domain: "recipavo.com", name: "pageview", url: production.baseUrl + "/" });
@@ -587,23 +592,43 @@ createRoot(document.getElementById("fixture")).render(
           const sendsBeforeReload = sends.length;
           await page.reload({ waitUntil: "networkidle" });
           await page.locator("#main button").first().waitFor();
-          if (grant) await prompt.waitFor();
-          else assert.equal(await prompt.count(), 0, "a persisted denial suppresses the prompt");
-          assert.equal(sends.length, sendsBeforeReload, "a reload never inherits permission");
+          assert.equal(await prompt.count(), 0, "a saved choice suppresses the prompt");
+          assert.equal(sends.length, sendsBeforeReload + Number(grant), "only a valid grant restores a single pageview");
+          assert.equal(await page.evaluate(() => localStorage.getItem("recipavo-analytics-choice-v2")), stored,
+            "return visits never extend consent");
+
+          if (locale === "sv" && grant) {
+            // A different measurement scope or a local record without its
+            // original confirmation must not enable analytics.
+            for (const invalid of [stored.replace("plausible:", "plausible-rum:"), "v3-plausible:" + (Date.now() + 60000)]) {
+              await page.evaluate(value => localStorage.setItem("recipavo-analytics-choice-v2", value), invalid);
+              await page.reload({ waitUntil: "networkidle" });
+              await prompt.waitFor();
+              assert.equal(sends.length, sendsBeforeReload + 1);
+            }
+          }
+          if (locale === "en" && grant) {
+            await page.evaluate(() => {
+              const now = Date.now();
+              Date.now = () => now + 181 * 86400000;
+            });
+            await page.getByRole("button", { name: "Try analytics event" }).click();
+            await page.evaluate(() => navigator.locks.request("recipavo-analytics-decisions", () => {}));
+            await prompt.waitFor();
+            assert.equal(sends.length, sendsBeforeReload + 1, "an expired open tab stops sending");
+            await page.evaluate(() => localStorage.setItem("recipavo-analytics-choice-v2", "v3-plausible:1"));
+            await page.reload({ waitUntil: "networkidle" });
+            await prompt.waitFor();
+            assert.equal(sends.length, sendsBeforeReload + 1, "an expired choice requires a new decision");
+          }
 
           if (locale === "fi" && grant) {
-            // Start two independently consented documents. Revoke one with
-            // both persistent write paths blocked, leaving the old grant intact.
+            // Both tabs hold their own live locks for the same remembered decision.
             const otherTab = await context.newPage();
             await otherTab.goto(production.baseUrl + "/", { waitUntil: "networkidle" });
-            const otherPrompt = otherTab.locator(".analytics-prompt .privacy-choice");
-            await otherPrompt.waitFor();
-            assert.equal(sends.length, sendsBeforeReload, "a new tab never inherits permission");
-
+            assert.equal(await otherTab.locator(".analytics-prompt .privacy-choice").count(), 0);
+            assert.equal(sends.length, sendsBeforeReload + 2, "one pageview in the new tab");
             for (const tab of [page, otherTab]) {
-              const sentInTab = tab.waitForRequest(request => request.url() === "https://plausible.io/api/event");
-              await tab.getByRole("button", { name: privacyCopy.fi.allow, exact: true }).click();
-              await sentInTab;
               await tab.getByRole("link", { name: "Privacy controls" }).click();
               const tabChoice = tab.getByRole("button", { name: privacyCopy.fi.allow, exact: true });
               await tabChoice.and(tab.locator('[aria-pressed="true"]')).waitFor();
@@ -622,7 +647,7 @@ createRoot(document.getElementById("fixture")).render(
             await deny.click();
             await page.getByRole("status").filter({ hasText: privacyCopy.fi.saveFailed }).waitFor();
             assert.equal(await deny.getAttribute("aria-pressed"), "true");
-            assert.match(await page.evaluate(() => localStorage.getItem("recipavo-analytics-choice-v2") ?? ""), /^granted:\d+$/);
+            assert.match(await page.evaluate(() => localStorage.getItem("recipavo-analytics-choice-v2") ?? ""), /^v3-plausible:\d+$/);
             assert.equal((await context.cookies()).some(cookie => cookie.name === "__Host-recipavo-analytics-withdrawn"), false);
 
             const siblingAllow = otherTab.getByRole("button", { name: privacyCopy.fi.allow, exact: true });
@@ -637,7 +662,7 @@ createRoot(document.getElementById("fixture")).render(
 
             // The patched prototype belongs to the previous document. Writes
             // now work again, but neither a reload nor a new tab may use the
-            // still-readable legacy grant.
+            // still-readable local record without its independent confirmation.
             await page.reload({ waitUntil: "networkidle" });
             const newTab = await context.newPage();
             await newTab.goto(production.baseUrl + "/", { waitUntil: "networkidle" });
@@ -645,7 +670,7 @@ createRoot(document.getElementById("fixture")).render(
               await tab.locator(".analytics-prompt .privacy-choice").waitFor();
               await tab.getByRole("button", { name: "Try analytics event" }).click();
               await tab.evaluate(() => fetch("/consent-test-check").then(response => response.status));
-              assert.match(await tab.evaluate(() => localStorage.getItem("recipavo-analytics-choice-v2") ?? ""), /^granted:\d+$/);
+              assert.match(await tab.evaluate(() => localStorage.getItem("recipavo-analytics-choice-v2") ?? ""), /^v3-plausible:\d+$/);
             }
             assert.equal(sends.length, sendsBeforeWithdrawal, "failed withdrawal never resumes analytics on reload or in a new tab");
 
@@ -774,7 +799,9 @@ createRoot(document.getElementById("fixture")).render(
               await page.evaluate(() => navigator.locks.request("recipavo-analytics-decisions", () => {}));
               assert.equal(await attempts[0].evaluate(read => read()), 0, "the other document stays denied");
               assert.equal(await attempts[1].evaluate(read => read()), 2);
-              assert.equal(await newTab.evaluate(() => localStorage.getItem("recipavo-analytics-choice-v2")), storedDenial);
+              const renewed = await newTab.evaluate(() => localStorage.getItem("recipavo-analytics-choice-v2"));
+              assert.notEqual(renewed, storedDenial);
+              assert.match(renewed ?? "", /^v3-plausible:\d+$/);
               await Promise.all(attempts.map(handle => handle.dispose()));
             }
           }
