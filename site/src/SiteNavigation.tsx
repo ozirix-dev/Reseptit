@@ -5,7 +5,6 @@ import { parseRecipeLibraryPagePath, recipeLibraryPagePath } from "@/features/re
 import type { RecipeLocale } from "@/types/content";
 import type { TranslationLink } from "@/content/route-data";
 import { privacyLocaleFromPath, privacyPaths } from "@/features/privacy/privacy-copy";
-import { track } from "@/features/privacy/analytics";
 import { RecipeBookButton } from "@/features/recipe-book/RecipeBookButton";
 
 interface SiteNavigationProps {
@@ -179,10 +178,7 @@ export function SiteNavigation({ pathname, locale, availableLocales, translation
           const keepSearch = hydrated && code === locale && destination === recipeIndexPath(locale) &&
             pathname.replace(/\/?$/, "/") === destination;
           return <Link key={code} lang={code} hrefLang={code}
-            to={keepSearch ? destination + location.search : destination} onClick={event => {
-              if (code !== locale) track("Switch Language");
-              closeMobileMenus(event, destination);
-            }} aria-current={locale === code ? "page" : undefined}>{localeNames[code]}{recipeIndexFallback
+            to={keepSearch ? destination + location.search : destination} onClick={event => closeMobileMenus(event, destination)} aria-current={locale === code ? "page" : undefined}>{localeNames[code]}{recipeIndexFallback
             ? <span lang={locale}> · {recipeIndexLabels[locale]}</span> : null}</Link>;
         })}
       </nav>

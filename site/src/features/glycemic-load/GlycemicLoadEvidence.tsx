@@ -106,7 +106,6 @@ export function EstimateSummary({ result, locale, showConfidence = true }: {
   </>;
 }
 
-import { track } from "@/features/privacy/analytics";
 
 export function RecipePrintFallback({ title, children }: { title: ReactNode; children: ReactNode }) {
   return <div className="recipe-print-fallback" hidden>
@@ -179,7 +178,7 @@ export function EstimateDetails({ result, locale, notes, technicalNotes, recipeP
       ))}</ul> : null}
     </>;
     return <>
-      <details className="gk-evidence__details" data-gk-evidence-part="method" onToggle={event => { if (event.currentTarget.open) track("Open Glycemic Evidence"); }}>
+      <details className="gk-evidence__details" data-gk-evidence-part="method">
         <summary data-recipe-print-expanded>{text.recipeHow}</summary>
         {explanation}
       </details>
@@ -201,7 +200,7 @@ export function EstimateDetails({ result, locale, notes, technicalNotes, recipeP
     </>;
   }
   return <>
-    <details className="gk-evidence__details" onToggle={event => { if (event.currentTarget.open) track("Open Glycemic Evidence"); }}>
+    <details className="gk-evidence__details">
       <summary data-recipe-print-expanded>{text.how}</summary>
       {explanation}
     </details>

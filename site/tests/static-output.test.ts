@@ -1876,8 +1876,11 @@ test("the public script policy covers only the reviewed inline scripts across ro
   // The monitoring policy also needs script-src, otherwise default-src 'self' reports our inline scripts.
   assert.deepEqual(sources, scriptSources(publicSecurityHeaders["Content-Security-Policy-Report-Only"]));
   assert.deepEqual(sources.filter(source => !source.startsWith("'sha256-")), [
-    "'self'", "https://challenges.cloudflare.com", "https://static.cloudflareinsights.com",
+    "'self'", "https://challenges.cloudflare.com",
   ]);
+  for (const policy of Object.values(publicSecurityHeaders)) {
+    assert.doesNotMatch(policy, /cloudflareinsights\.com|plausible\.io/i);
+  }
   const hashes = new Set(sources.filter(source => source.startsWith("'sha256-")));
   const seen = new Set<string>();
   for (const route of Object.keys(contentManifest)) {

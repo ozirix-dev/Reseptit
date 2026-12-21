@@ -12,7 +12,7 @@ import { SeoMeta } from "@/SeoMeta";
 import { SiteNavigation } from "@/SiteNavigation";
 import { RecipeBookButton, RecipeBookProvider } from "@/features/recipe-book/RecipeBookButton";
 import { FeedbackFooterButton, FeedbackProvider } from "@/features/feedback/feedback-context";
-import { AnalyticsPrompt, PrivacyPage } from "@/features/privacy/Privacy";
+import { PrivacyPage } from "@/features/privacy/Privacy";
 import { privacyCopy, privacyEmail, privacyLocaleFromPath, privacyPaths } from "@/features/privacy/privacy-copy";
 import type { RecipeLocale } from "@/types/content";
 
@@ -58,7 +58,6 @@ function SiteLayout() {
         </div>
       </header>
       <main id="main" className="site-main" tabIndex={-1}><Outlet context={previousLocation} /></main>
-      <AnalyticsPrompt locale={locale} />
       <footer className="site-footer"><div className="container"><p>{previewCopy?.footer ?? labels.footer}</p><p className="site-footer__contact"><Link to={privacyPaths[locale]} onClick={event => {
         privacyFocus.current = null;
         if (privacyLocaleFromPath(pathname) === locale || event.defaultPrevented ||
