@@ -297,6 +297,25 @@ test("public CSP allows hydration and cards expose a single title link in each l
     }
     assert.deepEqual(violations, []);
 
+    // Never let this synthetic probe reach Cloudflare, even if the policy regresses.
+    const beacon = "https://static.cloudflareinsights.com/beacon.min.js";
+    let attempted = false;
+    await page.route(beacon, route => {
+      attempted = true;
+      return route.abort();
+    });
+    await page.evaluate(src => {
+      document.addEventListener("securitypolicyviolation", event => {
+        if (event.disposition === "enforce" && event.effectiveDirective.startsWith("script-src") &&
+            event.blockedURI === src) document.documentElement.dataset.beaconBlocked = "yes";
+      });
+      const probe = document.createElement("script");
+      probe.src = src;
+      document.head.append(probe);
+    }, beacon);
+    await page.locator("html[data-beacon-blocked=yes]").waitFor({ state: "attached", timeout: 5000 });
+    assert.equal(attempted, false);
+
     // A report-only policy would log this unreviewed script but still execute it.
     await page.evaluate(() => {
       document.addEventListener("securitypolicyviolation", event => {
