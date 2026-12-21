@@ -16,8 +16,6 @@ import { glycemicLoadFilterCategories } from "@/generated/glycemic-load-filters.
 
 import type { RecipeSummary } from "@/content/route-data";
 
-import { track } from "@/features/privacy/analytics";
-
 const categories: RecipeSummary["category"][] = ["aamupala", "valipala", "alkuruoka", "paaruoka", "jalkiruoka", "leivonnainen"];
 
 export function RecipesPage({ locale }: { locale: RecipeLocale }) {
@@ -60,7 +58,6 @@ export function RecipesPage({ locale }: { locale: RecipeLocale }) {
 
   function updateFilters(patch: Partial<RecipeFilters>) {
     retryFocus.current = null;
-    if (!("query" in patch)) track("Filter Recipes");
     const next = { ...filters, ...patch };
     setFilters(next);
     const search = recipeFiltersToSearch(next);
@@ -84,7 +81,6 @@ export function RecipesPage({ locale }: { locale: RecipeLocale }) {
 
   function resetFilters() {
     searchInput.current?.focus();
-    track("Reset Filters");
     setFilters(emptyRecipeFilters);
     navigate(location.pathname, { replace: true, preventScrollReset: true });
   }
@@ -122,15 +118,6 @@ export function RecipesPage({ locale }: { locale: RecipeLocale }) {
   const currentPage = /^[1-9][0-9]*$/.test(requestedPage) ? Math.min(lastPage, Number(requestedPage)) : 1;
   const start = (currentPage - 1) * recipeLibraryPageSize;
   const hasSearchResults = filteredRecipes ? filteredRecipes.length > 0 : undefined;
-  useEffect(() => {
-    if (!filters.query.trim() || hasSearchResults === undefined) return;
-    const timer = window.setTimeout(() => {
-      track("Recipe Search");
-      if (!hasSearchResults) track("Search Without Results");
-    }, 600);
-    return () => window.clearTimeout(timer);
-  }, [filters.query, hasSearchResults]);
-
   const activeFilters: Array<{ key: string; label: string; clear: Partial<RecipeFilters> }> = [];
   if (filters.query) activeFilters.push({ key: "query", label: `“${filters.query}”`, clear: { query: "" } });
   if (filters.category !== "all") activeFilters.push({ key: "category", label: labels.category[filters.category], clear: { category: "all" } });
@@ -178,7 +165,7 @@ export function RecipesPage({ locale }: { locale: RecipeLocale }) {
         <h2 id="home-preview-picks-heading">{homeText.picks}</h2>
         <RecipeGrid recipes={recipes} locale={locale} headingLevel={3} homePicks restoreBack={hydrated} />
       </section> : <RecipeGrid recipes={recipes} locale={locale} restoreBack={hydrated} />}
-      {catalog ? <p className="recipe-library-link"><Link to={recipeLibraryPagePath(locale)} onClick={() => track("Browse More Recipes")}>{homeText.allRecipes(catalog.total)}</Link></p> : null}
+      {catalog ? <p className="recipe-library-link"><Link to={recipeLibraryPagePath(locale)}>{homeText.allRecipes(catalog.total)}</Link></p> : null}
     </>;
   }
 

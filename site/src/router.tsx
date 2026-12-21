@@ -12,7 +12,7 @@ import { SeoMeta } from "@/SeoMeta";
 import { SiteNavigation } from "@/SiteNavigation";
 import { RecipeBookButton, RecipeBookProvider } from "@/features/recipe-book/RecipeBookButton";
 import { FeedbackFooterButton, FeedbackProvider } from "@/features/feedback/feedback-context";
-import { AnalyticsPrompt, PrivacyPage } from "@/features/privacy/Privacy";
+import { PrivacyPage } from "@/features/privacy/Privacy";
 import { privacyCopy, privacyEmail, privacyLocaleFromPath, privacyPaths } from "@/features/privacy/privacy-copy";
 import type { RecipeLocale } from "@/types/content";
 
@@ -51,7 +51,6 @@ function SiteLayout() {
       <div className="site-shell">
       <SeoMeta />
       <a className="skip-link" href="#main">{labels.skipToContent}</a>
-      <AnalyticsPrompt locale={locale} />
       <header className="site-header">
         <div className="container site-header__inner">
           <Link className="site-brand" to={recipeIndexPath(locale)} aria-description={homeDestination}><span className="site-brand__mark" aria-hidden="true">{brand.slice(0, 1)}</span><span><strong>{brand}</strong><small>{tagline}</small></span></Link>
