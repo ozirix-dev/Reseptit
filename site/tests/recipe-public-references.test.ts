@@ -59,6 +59,7 @@ test("step anchors preserve prose and require a unique plain list matching the m
     linkedMethodHtml({ instructionsHtml, instructionsText });
   const html = "<p>Before</p><ol><li>A &amp; B</li><li>C</li></ol><p>After</p>";
   assert.equal(link(html), '<p>Before</p><ol><li id="recipe-step-1">A &amp; B</li><li id="recipe-step-2">C</li></ol><p>After</p>');
+  assert.equal(link(""), undefined);
   assert.equal(link(html, ["C", "A & B"]), undefined);
   assert.equal(link(html, ["A & B"]), undefined);
   assert.equal(link(html.replace(">C<", "><em>C</em><")), undefined);

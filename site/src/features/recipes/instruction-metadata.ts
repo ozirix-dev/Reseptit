@@ -8,7 +8,7 @@ export function recipeInstructionId(kind: "prep" | "step", index: number): strin
 // Link only plain, one-to-one list items from the already sanitized markup.
 export function linkedMethodHtml(recipe: Pick<RecipeEntry, "instructionsHtml" | "instructionsText">): string | undefined {
   const { instructionsHtml: html, instructionsText: steps } = recipe;
-  if (!steps.length || html.match(/<ol\b/g)?.length !== 1 || html.match(/<li\b/g)?.length !== steps.length) return;
+  if (!html || !steps.length || html.match(/<ol\b/g)?.length !== 1 || html.match(/<li\b/g)?.length !== steps.length) return;
   const list = html.match(/<ol>\s*(?:<li>[^<]+<\/li>\s*)+<\/ol>/)?.[0];
   if (!list) return;
   const items = [...list.matchAll(/<li>([^<]+)<\/li>/g)];
