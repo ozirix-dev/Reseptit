@@ -65,6 +65,24 @@ test("navigation keeps separate menus and restores scroll correctly across all l
   const anchor = desktop.locator('a[href$="#recipe-instructions"]').first();
   await anchor.click();
   await desktop.waitForFunction(() => location.hash === "#recipe-instructions" && window.scrollY > 100);
+
+  // A valid fragment alone is insufficient if hydration moves its text above the viewport.
+  for (const route of ["/lahi-ita-menemen-sumakilla/", "/sv/recept/lahi-ita-menemen-sumakilla/",
+    "/th/recipes/munakasmuffinit/"]) {
+    if (route.startsWith("/th/")) await desktop.emulateMedia({ reducedMotion: "reduce" });
+    await desktop.goto(base + route + "#recipe-step-2", { waitUntil: "networkidle" });
+    await desktop.locator(".serving-control button").first().waitFor();
+    await desktop.evaluate(() => document.fonts.ready.then(() => undefined));
+    const step = desktop.locator(".recipe-instructions li:target");
+    await step.waitFor();
+    const position = await step.evaluate(node => ({
+      id: node.id, top: node.getBoundingClientRect().top, bottom: node.getBoundingClientRect().bottom,
+      viewport: window.innerHeight, margin: parseFloat(getComputedStyle(node).scrollMarginBlockStart),
+    }));
+    assert.equal(position.id, "recipe-step-2");
+    assert.ok(position.margin > 0 && position.top >= -1 && position.bottom <= position.viewport,
+      route + " linked step must stay in view: " + JSON.stringify(position));
+  }
   await desktop.close();
 
   const tablet = await browser.newPage({ viewport: { width: 850, height: 850 } });
