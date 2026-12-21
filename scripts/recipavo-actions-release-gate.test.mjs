@@ -250,7 +250,9 @@ test('production stamping installs public security headers in the global static 
   for (const invalid of [
     emitted + 'x-frame-options: DENY\n',
     emitted + '  ! Content-Security-Policy\n',
-    emitted.replace('Strict-Transport-Security: max-age=86400', 'Strict-Transport-Security: max-age=0'),
+    emitted.replace(/; script-src [^;\r\n]+/, ''),
+    emitted.replace('Strict-Transport-Security: max-age=31536000', 'Strict-Transport-Security: max-age=86400'),
+    emitted.replace('Strict-Transport-Security: max-age=31536000', 'Strict-Transport-Security: max-age=0'),
     revision + assets + global,
   ]) {
     await writeFile(headerFile, invalid);
