@@ -161,7 +161,7 @@ test("WP-04 audited recipe images retain card framing and accessible metadata", 
           const indexResponse = await page.goto(server.base + "/?q=" + encodeURIComponent(recipe.title));
           assert.ok(indexResponse?.ok(), label + ": index response");
           await page.locator("#recipe-search").waitFor();
-          const card = page.locator('.recipe-card__link[href="' + recipe.routePath + '"] .recipe-card__image');
+          const card = page.locator('.recipe-card:has(.recipe-card__link[href="' + recipe.routePath + '"]) .recipe-card__image');
           const cardResult = await measure(card, label + ": card", true);
           const detailResponse = await page.goto(server.base + recipe.routePath);
           assert.ok(detailResponse?.ok(), label + ": detail response");

@@ -37,6 +37,14 @@ function homeEntryPath(html) {
     }
     if (element.toLowerCase() !== 'script' || tagAttribute(attributes, 'type')?.toLowerCase() !== 'module') continue;
     const src = tagAttribute(attributes, 'src');
+    const deferredEntry = tagAttribute(attributes, 'data-entry');
+    if (deferredEntry !== null) {
+      required(src === null && content.match(/\bconst\s+importEntry\b/g)?.length === 1 &&
+        content.includes('const importEntry = () => { void import(entry); };'),
+        'invalid deferred JavaScript entry');
+      entries.push(deferredEntry);
+      continue;
+    }
     if (src !== null) {
       entries.push(src);
       continue;

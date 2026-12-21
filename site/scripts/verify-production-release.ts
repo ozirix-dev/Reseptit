@@ -57,20 +57,29 @@ function moduleEntry(html: string, origin: string, route: string, source: "live"
   const pageUrl = origin + route;
   const declaredBase = tags(html, "base").find(tag => tag.href !== undefined)?.href;
   const baseUrl = URL.parse(declaredBase ?? pageUrl, pageUrl) ?? pageUrl;
-  const entries: { url: URL; bootstrap?: string }[] = [];
+  const entries: { url: URL; bootstrap?: { content: string; media: string; waitForPaint: string } }[] = [];
   const label = `${route} ${source} module entry`;
-  for (const { attributes: { type, src }, content } of activeScripts(html)) {
+  for (const { attributes, content } of activeScripts(html)) {
+    const { type, src, "data-entry": deferred } = attributes;
     if (type?.toLowerCase() !== "module") continue;
     // The image-priority bootstrap in prerender.ts defers loading the same Vite entry.
     const imports = src === undefined
       ? [...content.matchAll(/const importEntry = \(\) => \{ void import\("([^"]+)"\); \};/g)]
       : [];
     assert.ok(imports.length <= 1, label + ": ambiguous inline module");
-    const entry = src ?? imports[0]?.[1];
+    if (deferred !== undefined) {
+      assert.ok(src === undefined && !imports.length && /^\/assets\/index-[\w-]+\.js$/.test(deferred)
+        && content.includes("const importEntry = () => { void import(entry); };"), label + ": invalid deferred entry");
+    }
+    const entry = src ?? deferred ?? imports[0]?.[1];
     if (!entry?.trim()) continue;
     const url = URL.parse(entry, baseUrl);
     assert.ok(url, label + ": invalid URL " + entry);
-    if (url.origin === origin) entries.push({ url, bootstrap: imports.length ? content : undefined });
+    if (url.origin === origin) {
+      const bootstrap = deferred === undefined && !imports.length ? undefined
+        : { content, media: attributes["data-media"], waitForPaint: attributes["data-wait-for-paint"] };
+      entries.push({ url, bootstrap });
+    }
   }
   assert.equal(entries.length, 1, label + ": expected one first-party module entry");
   const [{ url, bootstrap }] = entries;
