@@ -53,6 +53,20 @@
 .recipe-index--home-preview .home-preview__picks { margin-top: 1.2rem; }
 .recipe-library-link, .recipe-pagination { margin-top: 1.25rem; }
 .recipe-pagination { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; align-items: baseline; }
+.recipe-library-pages { display: flex; flex: 1 0 100%; flex-wrap: wrap; gap: .5rem; }
+.recipe-library-pages > * {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+}
+.recipe-library-pages > a:hover { text-decoration: underline; }
+.recipe-library-pages > [aria-current] { background: var(--accent); color: var(--surface); font-weight: 700; }
 :is(.recipe-library-link a, .recipe-pagination a, .home-preview__topic-list a):focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 3px;
