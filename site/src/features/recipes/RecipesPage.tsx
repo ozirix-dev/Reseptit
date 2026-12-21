@@ -243,11 +243,12 @@ export function RecipeLibraryPage() {
     <div className="page-intro"><h1>{text.title}</h1><p>{text.description}</p></div>
     <p><Link to={recipeIndexPath(locale)}>{recipeUi[locale].backToRecipes}</Link></p>
     <RecipeGrid recipes={recipes} locale={locale} library />
-    <RecipePagination locale={locale} page={page} totalPages={totalPages} previous={previousPath} next={nextPath} />
+    <RecipePagination library locale={locale} page={page} totalPages={totalPages} previous={previousPath} next={nextPath} />
   </div></section>;
 }
 
-function RecipePagination({ locale, page, totalPages, previous, next }: {
+function RecipePagination({ locale, page, totalPages, previous, next, library = false }: {
+  library?: boolean;
   locale: RecipeLocale;
   page: number;
   totalPages: number;
@@ -260,6 +261,14 @@ function RecipePagination({ locale, page, totalPages, previous, next }: {
     {previous ? <Link to={previous} rel="prev">{text.previous}</Link> : null}
     <span>{text.page} {page} / {totalPages}</span>
     {next ? <Link to={next} rel="next">{text.next}</Link> : null}
+    {library && page === 1 && totalPages > 2 ? <div className="recipe-library-pages">
+      <span aria-current="page">{page}</span>
+      {Array.from({ length: totalPages - 1 }, (_, index) => {
+        const target = index + 2;
+        return <Link key={target} to={recipeLibraryPagePath(locale, target)}
+          aria-label={`${text.page} ${target}`}>{target}</Link>;
+      })}
+    </div> : null}
   </nav>;
 }
 

@@ -1223,6 +1223,22 @@ test("the FI coconut curry displays its allergen note on the static recipe page"
   assert.match(visiblePage, /Tarkista oman pakkauksen ainesosat/);
 });
 
+test("each library root links directly to every later page without JavaScript", async () => {
+  for (const locale of ["fi", "en", "sv", "th"] as const) {
+    const count = siteContent.recipes.filter(recipe => recipe.locale === locale).length;
+    const total = Math.ceil(count / recipeLibraryPageSize);
+    const root = recipeLibraryPagePath(locale);
+    const html = await readFile(path.join(dist, root.slice(1), "index.html"), "utf8");
+    const nav = html.match(/<nav class="recipe-pagination"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
+    assert.ok(nav, root);
+    const links = [...nav.matchAll(/<a\b[^>]* href="([^"]+)"/g)].map(match => match[1]);
+    const expected = Array.from({ length: total - 1 }, (_, i) => recipeLibraryPagePath(locale, i + 2));
+    assert.deepEqual(new Set(links), new Set(expected), root);
+    assert.match(nav, /rel="next"/);
+    assert.doesNotMatch(nav, /rel="prev"/);
+  }
+});
+
 test("difficulty is localized in every affected recipe page and library card", async () => {
   assert.equal(recipeDifficultyLabel("helppo", "fi"), "helppo");
   assert.equal(recipeDifficultyLabel(null, "en"), null);
