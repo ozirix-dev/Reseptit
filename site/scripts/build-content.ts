@@ -1,3 +1,4 @@
+import { recipeReferenceNote } from "./public-recipe-references";
 import { recipeSeoDescriptions } from "./recipe-seo-descriptions";
 import { numberedInstructionSteps } from "./numbered-instruction-steps";
 import { applyCopyEdits, reviewedRecipeCopy, reviewedImageNote } from "./public-recipe-copy-r2";
@@ -358,7 +359,8 @@ async function buildRecipes(): Promise<RecipeEntry[]> {
     const ingredientNutrition = ingredientList.nutrition.length
       ? `### ${nutritionNotesTitle}\n\n${ingredientList.nutrition.map(note => `- ${note.replace(/\s+/g, " ")}`).join("\n")}`
       : "";
-    const publicNotes = [reviewedNotes, copy?.nutritionBasis, ingredientNutrition].filter(Boolean).join("\n\n");
+    const reference = visibleHold ? "" : recipeReferenceNote(data.recipe_id, data.language);
+    const publicNotes = [reviewedNotes, reference, copy?.nutritionBasis, ingredientNutrition].filter(Boolean).join("\n\n");
     const dietTags = await reviewedDietTagsForSource(data.recipe_id, data.language, filePath, finnishSources.get(data.recipe_id));
     const instructionSteps = numberedInstructionSteps(publicInstructions);
     const seoDescription = visibleHold ? undefined : recipeSeoDescriptions[data.url_slug]?.[data.language];

@@ -1,10 +1,12 @@
+import { recipeCuisineLabel } from "./recipe-tools";
 import type { RecipeEntry } from "../../types/content";
 import { formatRecipeIngredient } from "./servings";
 import { withholdF25Nutrition } from "./f25-nutrition-withhold";
 
-import { recipeInstructionId, recipeStepName } from "./instruction-metadata";
+import { recipeInstructionId, hasStepLinks, recipeStepName } from "./instruction-metadata";
 
 export function recipeJsonLd(recipe: RecipeEntry, canonicalUrl?: string): Record<string, unknown> {
+  const linkSteps = hasStepLinks(recipe);
   const withholding = withholdF25Nutrition(recipe.recipeId,recipe.locale);
   const nutrition = Object.fromEntries(Object.entries({
     carbohydrateContent: recipe.nutrition.carbsTotalG, proteinContent: recipe.nutrition.proteinG, fatContent: recipe.nutrition.fatG,
@@ -22,6 +24,7 @@ export function recipeJsonLd(recipe: RecipeEntry, canonicalUrl?: string): Record
   return {
     "@context": "https://schema.org", "@type": "Recipe", name: recipe.title,
     description: recipe.description || undefined, inLanguage: recipe.locale, recipeCategory: recipe.category,
+    recipeCuisine: recipeCuisineLabel(recipe),
     ...(methodLabel ? { cookingMethod: methodLabel } : {}),
     keywords: recipe.tags.length ? recipe.tags.join(", ") : undefined,
     ...(recipe.image ? { image: [recipe.image.src] } : {}),
@@ -34,7 +37,7 @@ export function recipeJsonLd(recipe: RecipeEntry, canonicalUrl?: string): Record
       })),
       ...recipe.instructionsText.map((text, index) => ({
         "@type": "HowToStep", text, name: recipeStepName(recipe, text),
-        url: canonicalUrl && recipe.instructionStepsHtml?.length === recipe.instructionsText.length
+        url: canonicalUrl && linkSteps
           ? `${canonicalUrl}#${recipeInstructionId("step", index)}`
           : undefined,
       })),

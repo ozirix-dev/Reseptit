@@ -1,3 +1,4 @@
+import { recipeCuisineLabel } from "../src/features/recipes/recipe-tools";
 import { readFile, readdir, stat } from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
@@ -15,7 +16,7 @@ import { privacyCopy, privacyPaths } from "../src/features/privacy/privacy-copy"
 import type { RecipeEntry, RecipeLocale } from "../src/types/content";
 import { formatRecipeIngredient } from "../src/features/recipes/servings";
 import { withholdF25Nutrition } from "../src/features/recipes/f25-nutrition-withhold";
-import { recipeStepName } from "../src/features/recipes/instruction-metadata";
+import { hasStepLinks, recipeStepName } from "../src/features/recipes/instruction-metadata";
 
 const brandedHome = siteTarget.production || process.env.VITE_RECIPAVO_HERO_PREVIEW === "true";
 export const siteBase = siteTarget.baseUrl;
@@ -157,12 +158,18 @@ export function inspectPage(html: string, expected: ExpectedPage): SeoFinding[] 
       ? { fi: "Liedellä hauduttaminen", en: "Stovetop simmering",
           sv: "Sjudning på spis", th: "เคี่ยวบนเตา" }[recipe.locale]
       : undefined;
+    const cuisine = recipeCuisineLabel(recipe);
+    const facts = activeMarkup(html).match(/<div class="recipe-facts">([\s\S]*?)<\/div>/i);
+    check(!cuisine || texts(facts?.[1] ?? "", "span").includes(cuisine),
+      "CUISINE_SOURCE", "Structured cuisine must be present in the visible recipe facts");
+    const linkSteps = hasStepLinks(recipe);
     const auditedMethod = nattoMethod ?? goulashMethod;
     check(!recipe.cookingMethod?.length || Boolean(auditedMethod),
       "COOKING_METHOD_SOURCE", "Cooking method must be source-reviewed and visible in the recipe notes");
     const expectedData = JSON.parse(JSON.stringify({
       "@context": "https://schema.org", "@type": "Recipe", name: recipe.title, description: recipe.description || undefined,
       inLanguage: recipe.locale, recipeCategory: recipe.category,
+      recipeCuisine: cuisine,
       ...(auditedMethod ? { cookingMethod: auditedMethod } : {}),
       keywords: recipe.tags.length ? recipe.tags.join(", ") : undefined,
       ...(recipe.image ? { image: [recipe.image.src] } : {}), recipeYield: String(recipe.servings),
@@ -173,7 +180,7 @@ export function inspectPage(html: string, expected: ExpectedPage): SeoFinding[] 
         })),
         ...recipe.instructionsText.map((text, index) => ({
           "@type": "HowToStep", text, name: recipeStepName(recipe, text),
-          url: recipe.instructionStepsHtml?.length === recipe.instructionsText.length
+          url: linkSteps
             ? `${siteBase}${expected.route}#recipe-step-${index + 1}`
             : undefined,
         })),
