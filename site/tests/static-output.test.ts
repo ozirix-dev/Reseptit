@@ -1,3 +1,5 @@
+import publicSecurityHeaders from "../../scripts/recipavo-public-security-headers.json" with { type: "json" };
+import { activeScripts } from "../scripts/seo-audit";
 import { siteTarget } from "../src/content/site-target";
 import { recipavoHeroCopy } from "../src/features/recipes/recipavo-hero";
 import { homepagePickLimit } from "../src/features/recipes/home-preview";
@@ -1849,6 +1851,28 @@ test("translation self-review corrections are present in static HTML and recipe 
     assert.equal(schema.name, recipe.title);
     assert.ok(html.includes(`rel="canonical" href="${siteTarget.baseUrl}${recipe.routePath}"`));
   }
+});
+
+test("the public script policy covers only the reviewed inline scripts across routes", async () => {
+  const { createHash } = await import("node:crypto");
+  const policy = publicSecurityHeaders["Content-Security-Policy-Report-Only"];
+  const sources = policy.match(/(?:^|;\s*)script-src ([^;]+)/)?.[1].split(" ") ?? [];
+  assert.ok(!sources.includes("'unsafe-inline'"));
+  const hashes = new Set(sources.filter(source => source.startsWith("'sha256-")));
+  const seen = new Set<string>();
+  for (const route of Object.keys(contentManifest)) {
+    const html = await readFile(path.join(dist, route.slice(1), "index.html"), "utf8");
+    for (const { attributes, content } of activeScripts(html)) {
+      if (attributes.src || ["application/json", "application/ld+json"].includes(attributes.type)) continue;
+      // HTML parsing normalizes CRLF before the browser checks a script hash.
+      const hash = createHash("sha256").update(content.replace(/\r\n?/g, "\n")).digest("base64");
+      const source = "'sha256-" + hash + "'";
+      assert.ok(hashes.has(source), route + ": unexpected inline script " + source);
+      seen.add(source);
+    }
+  }
+  assert.equal(seen.size, 2, "image priority and early focus");
+  assert.deepEqual(seen, hashes, "no stale script hashes");
 });
 
 test("responsive image metadata reaches every route, SEO and matching preloads", async () => {

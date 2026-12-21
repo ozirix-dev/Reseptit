@@ -29,7 +29,7 @@ test("production verification distinguishes stale headers from wrong bytes or pa
   const changedRecipeRoute = "/sv/recept/valimerellinen-pinaatti-fetashakshuka/";
   const asset = "/assets/index-abcd.js";
   const entry = `<script type="module" src="${asset}"></script>`;
-  const bootstrap = `<script type="module">const importEntry = () => { void import("${asset}"); }; importEntry();</script>`;
+  const bootstrap = `<script type="module" data-entry="${asset}" data-wait-for-paint="true">const importEntry = () => { void import(entry); }; importEntry();</script>`;
   const library = "/reseptit/sivu/2/";
   const english = "/en/recipes/";
   for (const [locale, route] of pages) {
@@ -62,8 +62,8 @@ test("production verification distinguishes stale headers from wrong bytes or pa
     await writeFile(destination, body, "utf8");
   }
 
-  type Fault = "entry-mismatch" | "entry-missing" | "bootstrap-mismatch" | "bootstrap-hidden" |
-    "js-mime" | "cached-js-mime" |
+  type Fault = "entry-mismatch" | "entry-missing" | "bootstrap-mismatch" | "bootstrap-hidden" | "bootstrap-options" |
+    "ambiguous-bootstrap" | "js-mime" | "cached-js-mime" |
     "robots-bytes" | "robots-revision" | "html-revision" |
     "recipe-ingredients" | "recipe-instructions" | "recipe-revision" | "recipe-http" |
     "missing-report-only-csp" | "weakened-frame-policy" | "duplicated-hsts";
@@ -106,6 +106,12 @@ test("production verification distinguishes stale headers from wrong bytes or pa
     if (pathname === "/" && fault === "bootstrap-mismatch") {
       return new Response(body.replace("importEntry();</script>", "</script>"), { headers });
     }
+    if (pathname === "/" && fault === "ambiguous-bootstrap") {
+      return new Response(body.replace("import(entry)", 'import("/assets/index-other.js")'), { headers });
+    }
+    if (pathname === "/" && fault === "bootstrap-options") {
+      return new Response(body.replace('data-wait-for-paint="true"', 'data-wait-for-paint="false"'), { headers });
+    }
     if (pathname === "/" && fault === "bootstrap-hidden") {
       return new Response(body.replace(bootstrap, `<template>${bootstrap}</template>`), { headers });
     }
@@ -144,6 +150,8 @@ test("production verification distinguishes stale headers from wrong bytes or pa
 
   await t.test("rejects a modified or inactive inline home bootstrap", async () => {
     await assert.rejects(verify("bootstrap-mismatch"), /live module entry differs from artifact/);
+    await assert.rejects(verify("ambiguous-bootstrap"), /invalid deferred entry/);
+    await assert.rejects(verify("bootstrap-options"), /live module entry differs from artifact/);
     await assert.rejects(verify("bootstrap-hidden"), /expected one first-party module entry/);
   });
   await t.test("rejects stale or missing #404 recipe pages in any locale", async () => {

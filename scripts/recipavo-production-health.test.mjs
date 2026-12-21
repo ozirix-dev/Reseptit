@@ -63,6 +63,16 @@ test('deferred Vite entry checks all nine read-only routes',async()=>{
     '/__recipavo_health_missing__/','/api/feedback',entry]);
 });
 
+test('CSP-compatible bootstrap checks the same hashed entry and rejects conflicts',async()=>{
+  const home=homeWithBootstrap();
+  const body=home.body.replace('<script type="module">','<script type="module" data-entry="'+entry+'">')
+    .replace('import("'+entry+'")','import(entry)');
+  assert.equal((await probeProduction({fetcher:fake({'/':{...home,body}})})).status,'PASS');
+  await expectBroken('/',{...home,body:body.replace(entry,'https://example.com'+entry)},/expected exactly one hashed/);
+  await expectBroken('/',{...home,body:body.replace('data-entry=', 'src="'+entry+'" data-entry=')},/invalid deferred/);
+  await expectBroken('/',{...home,body:body.replace('import(entry)', 'import(other)')},/invalid deferred/);
+});
+
 test('stale revision metadata on robots.txt does not cause false alert',async()=>{
   assert.equal((await probeProduction({fetcher:fake()})).status,'PASS');
 });

@@ -1,5 +1,5 @@
 import { recipeCardAvifMedia, recipeCardSizes } from "./image-layout";
-import { useEffect, useId, useMemo, useRef, useState, type MouseEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type MouseEvent } from "react";
 import { Link, useLocation, useNavigate, useNavigation, useNavigationType } from "react-router-dom";
 import { useContent } from "@/lib/content";
 import type { RecipeLocale } from "@/types/content";
@@ -335,7 +335,6 @@ function RecipeCard({ recipe, index, locale, headingLevel = 2, avifSrc, library,
   const [avifFailed, setAvifFailed] = useState(false);
   const labels = recipeUi[locale];
   const Heading = headingLevel === 3 ? "h3" : "h2";
-  const titleId = useId();
   const dietLabel = recipe.dietClass === "keto" ? labels.keto : recipe.dietClass ? labels.vhh : null;
   const meta = [recipe.timeTotalMin ? `${recipe.timeTotalMin} ${labels.minutes}` : null, recipe.difficulty].filter(Boolean).join(" · ");
   const webpFallback = recipe.image && !imageFailed ? <img className="recipe-card__image"
@@ -351,19 +350,19 @@ function RecipeCard({ recipe, index, locale, headingLevel = 2, avifSrc, library,
       else setImageFailed(true);
     }} /> : null;
   return <article className="recipe-card">
-    <Link className="recipe-card__link" to={recipe.routePath} aria-labelledby={titleId} onClick={rememberCard}>
-      {webpFallback
-        ? avifSrc && !avifFailed ? <picture>
-          <source type="image/avif" media={recipeCardAvifMedia} srcSet={avifSrc} />
-          {webpFallback}
-        </picture> : webpFallback
-        : <span className="recipe-card__image recipe-card__image--placeholder">{labels.imageUnavailable}</span>}
-      <span className="recipe-card__content">
-        <span className="recipe-card__badges">{[recipe.category, ...(recipe.additionalCategories ?? [])].map(category => <span key={category} className="recipe-card__category">{labels.category[category]}</span>)}{dietLabel ? <span className="recipe-card__diet">{dietLabel}</span> : null}</span>
-        {meta ? <span className="recipe-card__meta">{meta}</span> : null}
-        <Heading className="recipe-card__title" id={titleId}>{recipe.title}</Heading>
-        <span className="recipe-card__description">{recipe.description}</span>
-      </span>
-    </Link>
+    {webpFallback
+      ? avifSrc && !avifFailed ? <picture>
+        <source type="image/avif" media={recipeCardAvifMedia} srcSet={avifSrc} />
+        {webpFallback}
+      </picture> : webpFallback
+      : <span className="recipe-card__image recipe-card__image--placeholder">{labels.imageUnavailable}</span>}
+    <div className="recipe-card__content">
+      <span className="recipe-card__badges">{[recipe.category, ...(recipe.additionalCategories ?? [])].map(category => <span key={category} className="recipe-card__category">{labels.category[category]}</span>)}{dietLabel ? <span className="recipe-card__diet">{dietLabel}</span> : null}</span>
+      {meta ? <span className="recipe-card__meta">{meta}</span> : null}
+      <Heading className="recipe-card__title">
+        <Link className="recipe-card__link" to={recipe.routePath} onClick={rememberCard}>{recipe.title}</Link>
+      </Heading>
+      <span className="recipe-card__description">{recipe.description}</span>
+    </div>
   </article>;
 }
