@@ -1871,9 +1871,13 @@ test("translation self-review corrections are present in static HTML and recipe 
 
 test("the public script policy covers only the reviewed inline scripts across routes", async () => {
   const { createHash } = await import("node:crypto");
-  const policy = publicSecurityHeaders["Content-Security-Policy-Report-Only"];
-  const sources = policy.match(/(?:^|;\s*)script-src ([^;]+)/)?.[1].split(" ") ?? [];
-  assert.ok(!sources.includes("'unsafe-inline'"));
+  const scriptSources = (policy: string) => policy.match(/(?:^|;\s*)script-src ([^;]+)/)?.[1].split(" ") ?? [];
+  const sources = scriptSources(publicSecurityHeaders["Content-Security-Policy"]);
+  // The monitoring policy also needs script-src, otherwise default-src 'self' reports our inline scripts.
+  assert.deepEqual(sources, scriptSources(publicSecurityHeaders["Content-Security-Policy-Report-Only"]));
+  assert.deepEqual(sources.filter(source => !source.startsWith("'sha256-")), [
+    "'self'", "https://challenges.cloudflare.com", "https://static.cloudflareinsights.com",
+  ]);
   const hashes = new Set(sources.filter(source => source.startsWith("'sha256-")));
   const seen = new Set<string>();
   for (const route of Object.keys(contentManifest)) {

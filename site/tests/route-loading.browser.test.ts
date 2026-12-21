@@ -296,6 +296,19 @@ test("public CSP allows hydration and cards expose a single title link in each l
       await page.locator(".serving-control button").first().waitFor();
     }
     assert.deepEqual(violations, []);
+
+    // A report-only policy would log this unreviewed script but still execute it.
+    await page.evaluate(() => {
+      document.addEventListener("securitypolicyviolation", event => {
+        if (event.disposition === "enforce" && event.effectiveDirective.startsWith("script-src") &&
+            event.blockedURI === "inline") document.documentElement.dataset.cspBlocked = "yes";
+      });
+      const probe = document.createElement("script");
+      probe.textContent = "document.documentElement.dataset.cspExecuted = 'yes'";
+      document.head.append(probe);
+    });
+    await page.locator("html[data-csp-blocked=yes]").waitFor({ state: "attached", timeout: 5000 });
+    assert.equal(await page.locator("html").getAttribute("data-csp-executed"), null);
   });
 });
 

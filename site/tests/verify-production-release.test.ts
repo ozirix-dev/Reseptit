@@ -66,7 +66,7 @@ test("production verification distinguishes stale headers from wrong bytes or pa
     "ambiguous-bootstrap" | "js-mime" | "cached-js-mime" |
     "robots-bytes" | "robots-revision" | "html-revision" |
     "recipe-ingredients" | "recipe-instructions" | "recipe-revision" | "recipe-http" |
-    "missing-report-only-csp" | "weakened-frame-policy" | "duplicated-hsts";
+    "report-only-scripts" | "missing-report-only-csp" | "weakened-frame-policy" | "short-hsts" | "duplicated-hsts";
   const requestWithFault = (fault?: Fault): typeof fetch => async input => {
     const { pathname, search } = new URL(String(input));
     const staleRevision = (pathname === "/robots.txt" && (!search || fault === "robots-revision")) ||
@@ -80,6 +80,10 @@ test("production verification distinguishes stale headers from wrong bytes or pa
     if (pathname.endsWith("/") && pathname !== missing) {
       for (const [name, value] of Object.entries(publicSecurityHeaders)) headers.set(name, value);
     }
+    if (pathname === "/" && fault === "report-only-scripts") {
+      headers.set("Content-Security-Policy", "frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'");
+    }
+    if (pathname === changedRecipeRoute && fault === "short-hsts") headers.set("Strict-Transport-Security", "max-age=86400");
     if (pathname === "/" && fault === "missing-report-only-csp") headers.delete("Content-Security-Policy-Report-Only");
     if (pathname === english && fault === "weakened-frame-policy") headers.set("X-Frame-Options", "SAMEORIGIN");
     if (pathname === changedRecipeRoute && fault === "duplicated-hsts") {
@@ -143,6 +147,8 @@ test("production verification distinguishes stale headers from wrong bytes or pa
   });
 
   await t.test("rejects missing, weakened or duplicated security headers on the correct revision", async () => {
+    await assert.rejects(verify("report-only-scripts"), /Content-Security-Policy/);
+    await assert.rejects(verify("short-hsts"), /pinaatti-fetashakshuka.*Strict-Transport-Security/);
     await assert.rejects(verify("missing-report-only-csp"), /Content-Security-Policy-Report-Only/);
     await assert.rejects(verify("weakened-frame-policy"), /\/en\/recipes\/ X-Frame-Options/);
     await assert.rejects(verify("duplicated-hsts"), /pinaatti-fetashakshuka.*Strict-Transport-Security/);
