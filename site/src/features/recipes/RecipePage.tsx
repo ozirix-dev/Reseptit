@@ -15,8 +15,8 @@ import { Link, useLocation, useNavigate, useNavigationType, useOutletContext, ty
 import { useContent } from "@/lib/content";
 import { glycemicLoadPath, recipeIndexPath, recipeLocaleFromPath, recipeUi } from "./recipe-i18n";
 import { formatRecipeIngredient, hasFractionalEgg, ingredientNumberLocales, nextServingCount } from "./servings";
-import { NutritionEvidenceDisclosure, toolUi } from "./recipe-tools";
-import { recipeInstructionId } from "./instruction-metadata";
+import { NutritionEvidenceDisclosure, recipeCuisineLabel, toolUi } from "./recipe-tools";
+import { linkedMethodHtml, recipeInstructionId } from "./instruction-metadata";
 import { publishedGlycemicLoadForRecipe } from "./glycemic-load-display";
 import { sourceReviewNotice } from "./source-review-notices";
 import { withholdF25Nutrition, f25ExplicitUndefinedGkLabel } from "./f25-nutrition-withhold";
@@ -157,10 +157,11 @@ function RecipePageContent({ entry, visit }: { entry: string | null; visit: stri
       ? recipe.notesHtml.replace("<strong>GK: ei määritetty.</strong>", "<strong>Numeerista GK-arvoa ei ole määritetty.</strong>")
       : recipe.notesHtml)
     : recipe.notesHtml;
+  const cuisine = recipeCuisineLabel(recipe);
   return <article className="page-section recipe-page"><div className="container container--narrow">
     <nav className="article-breadcrumbs" aria-label={labels.breadcrumb}><Link to={recipe.locale === "fi" ? "/" : `/${recipe.locale === "sv" ? "sv/recept" : `${recipe.locale}/recipes`}/`}>{labels.indexTitle}</Link><span aria-hidden="true">/</span><span>{recipe.title}</span></nav>
     <header className="recipe-header"><p className="eyebrow">{[recipe.category, ...(recipe.additionalCategories ?? [])].map(category => labels.category[category]).join(" · ")}</p><h1>{recipe.title}</h1><p className="article-excerpt">{recipe.description}</p>
-      <div className="recipe-facts">{recipe.timeTotalMin ? <span>{recipe.timeTotalMin} {labels.minutes}</span> : null}{recipe.difficulty ? <span>{labels.difficulty}: {recipe.difficulty}</span> : null}</div>
+      <div className="recipe-facts">{cuisine ? <span>{cuisine}</span> : null}{recipe.timeTotalMin ? <span>{recipe.timeTotalMin} {labels.minutes}</span> : null}{recipe.difficulty ? <span>{labels.difficulty}: {recipe.difficulty}</span> : null}</div>
       <div className="recipe-actions"><Link to={{ search, hash: "#recipe-instructions" }} state={{ recipeCookingVisit: visit }} onClick={event => {
         if (event.button !== 0 || event.metaKey || event.altKey || event.ctrlKey || event.shiftKey) return;
         document.getElementById("recipe-instructions")?.focus();
@@ -202,7 +203,7 @@ function RecipePageContent({ entry, visit }: { entry: string | null; visit: stri
               </div></li> : <li key={id} id={id} dangerouslySetInnerHTML={{ __html: step }} />;
             })}
           </ol></div>
-        </> : <div className="rich-text" dangerouslySetInnerHTML={{ __html: recipe.instructionsHtml }} />}
+        </> : <div className="rich-text" dangerouslySetInnerHTML={{ __html: linkedMethodHtml(recipe) ?? recipe.instructionsHtml }} />}
       </section>
       <section className="recipe-panel recipe-nutrition" data-nutrition-scope="ORIGINAL_RECIPE"><h2>{hasGkVariant ? gkScopeUi[locale].originalNutrition : tools.nutritionAndGk}</h2>{hasGkVariant?<p className="recipe-disclosure" data-macro-separation="gk-only"><strong>{gkScopeUi[locale].macroNotice}</strong></p>:null}
         <section className="recipe-nutrition__serving" aria-labelledby="recipe-nutrition-serving-title" data-print-recipe-nutrition>

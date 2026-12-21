@@ -16,6 +16,84 @@ interface ReviewedRecipeCopy {
 // Display-only edits. Canonical ingredients, release evidence and calculation inputs
 // stay in their source files. Edits match the approved display text before this pass.
 const reviewedCopy: Readonly<Record<string, ReviewedRecipeCopy>> = {
+  "gaeng-som-bambunversoilla/fi": {
+    notes: [
+      ["; alkuperäinen papaijaversio jää erilliseen hankinta-HOLDiin.", "."],
+    ],
+  },
+  "meksikolainen-aamiais-tacot-mustapavuilla/fi": {
+    notes: [
+      ["Julkisessa valmistuksessa käytetään kypsiä papuja; alkuperäinen 'musta papu 150 g' ei erottele kuivaa ja kypsää massaa. Ravinto- ja GI/GK-perusta pysyy tämän vuoksi HOLDissa, eikä ohjetta pidä pitää määrien lopullisena hyväksyntänä.", "Punnitse perusohjeeseen 150 g kypsiä mustapapuja. Alkuperäisestä määrästä ei käy ilmi, punnittiinko pavut kuivina vai kypsinä. Siksi sen perusteella ei voi vahvistaa koko annoksen ravintoarvoja tai glykeemistä kuormaa."],
+    ],
+  },
+  "gaeng-som-bambunversoilla/en": {
+    notes: [
+      ["; the green-papaya version remains on a separate sourcing hold.", "."],
+    ],
+  },
+  "meksikolainen-aamiais-tacot-mustapavuilla/en": {
+    notes: [
+      ["The preparation uses cooked beans. The original 150 g entry did not distinguish dry from cooked weight. The original quantities are not a confirmed nutrition calculation. The site displays its existing glycaemic-load estimate with low confidence. The estimate is not a measured response and does not validate the bean nutrition data.", "For the original serving count, weigh out 150 g of cooked black beans. The source does not say whether the beans were weighed dry or cooked, so its figures cannot confirm the nutritional values or glycaemic load of a full serving."],
+    ],
+  },
+  "gaeng-som-bambunversoilla/sv": {
+    notes: [
+      ["; papayavarianten avvaktar inköpsunderlag.", "."],
+    ],
+  },
+  "meksikolainen-aamiais-tacot-mustapavuilla/sv": {
+    notes: [
+      ["Tillagningen använder kokta bönor. Den ursprungliga mängden på 150 g skilde inte mellan torr och kokt vikt. Det ursprungliga underlaget bekräftar inte näringsvärdena. Webbplatsen visar den befintliga uppskattningen av glykemisk belastning med låg tillförlitlighet. Den är inte ett uppmätt svar och bekräftar inte bönornas näringsvärden.", "Väg upp 150 g kokta svarta bönor till grundreceptet. Det framgår inte om bönorna i förlagan vägdes torra eller kokta. Därför räcker uppgifterna inte för att bekräfta näringsvärdena eller den glykemiska belastningen för en hel portion."],
+    ],
+  },
+  "gaeng-som-bambunversoilla/th": {
+    notes: [
+      [" ส่วนสูตรมะละกอดิบยังรอข้อมูลการจัดหา", ""],
+    ],
+  },
+  "meksikolainen-aamiais-tacot-mustapavuilla/th": {
+    notes: [
+      ["สูตรใช้ถั่วต้มสุก รายการเดิมระบุ 150 กรัมโดยไม่แยกน้ำหนักถั่วแห้งกับถั่วสุก ปริมาณเดิมยังไม่ยืนยันข้อมูลโภชนาการ เว็บไซต์แสดงค่าประมาณภาระน้ำตาลเดิมที่มีความเชื่อมั่นต่ำ ค่านี้ไม่ใช่ผลการวัดและไม่ได้ยืนยันข้อมูลโภชนาการของถั่ว", "สูตรพื้นฐานใช้ถั่วดำต้มสุก 150 กรัม สูตรเดิมไม่ได้ระบุว่าชั่งถั่วตอนแห้งหรือหลังต้ม จึงใช้ข้อมูลเดิมยืนยันคุณค่าทางโภชนาการหรือภาระน้ำตาลของอาหารทั้งหนึ่งที่ไม่ได้"],
+    ],
+  },
+  "kylmasavulohilettukakku/en": {
+    notes: [
+      [" The source image is stored in GitHub and its SHA-256 has been verified separately. The private R2 source package containing 396 images remains unchanged.", ""],
+    ],
+  },
+  "kylmasavulohilettukakku/fi": {
+    notes: [
+      [" Lähdekuva on GitHubissa ja sen SHA-256 on erikseen\n  varmennettu; 396 kuvan yksityinen R2-lähdepaketti säilyy muuttumattomana.", ""],
+    ],
+  },
+  "kylmasavulohilettukakku/sv": {
+    notes: [
+      [" Källbilden finns i GitHub och dess SHA-256 har verifierats separat. Det privata R2-källpaketet med 396 bilder förblir oförändrat.", ""],
+    ],
+  },
+  "savupororullat-kantarelleilla/sv": {
+    notes: [
+      ["- WebP-bilden (720 × 720) är versionshanterad i Git och SHA-256-verifierad i bildmanifestet. Den är en AI-illustration, inte ett fotografi av en tillagad portion.", "- Bilden är en AI-illustration, inte ett fotografi av en tillagad portion."],
+    ],
+  },
+  "kylmasavulohilettukakku/th": {
+    notes: [
+      [" ภาพต้นทางอยู่ใน GitHub และค่า SHA-256 ของภาพได้รับการตรวจสอบแยกต่างหากแล้ว ชุดภาพต้นทางส่วนตัวใน R2 จำนวน 396 ภาพยังคงไม่เปลี่ยนแปลง", ""],
+    ],
+  },
+  "savupororullat-kantarelleilla/th": {
+    notes: [
+      ["- ภาพ WebP ขนาด 720 × 720 พิกเซลอยู่ในการควบคุมเวอร์ชัน Git และมีค่า SHA-256 ในรายการภาพ ภาพนี้สร้างด้วย AI ไม่ใช่ภาพถ่ายอาหารที่ปรุงจริง", "- ภาพนี้สร้างด้วย AI ไม่ใช่ภาพถ่ายอาหารที่ปรุงจริง"],
+    ],
+  },
+  "savupororullat-kantarelleilla/en": {
+    notes: [
+      ["- The 720 × 720 WebP image is versioned in Git and checksum-pinned in the image manifest. It is an AI illustration, not a photograph of a prepared dish.", "- This is an AI illustration, not a photograph of a prepared dish."],
+    ],
+  },
+  "bataatti-mustikkakakku/fi": {
+    description: "Punnitse 440 g bataattia vasta kypsennyksen ja kuorimisen jälkeen. Kääntele jäiset mustikat taikinaan viimeiseksi ja paista kakku 20 cm:n vuoassa.",
+  },
   // #327: FI summaries based on the recipe's own ingredients and preparation.
   "paistettu-maksa-pekonilla/fi": { description: "Ohuet naudan maksaviipaleet ruskistetaan pannulla ja kypsennetään kermakastikkeessa pekonin ja sipulin kanssa." },
   "vhh-mustikkapiirakka/fi": { description: "Mustikat ripotellaan vaniljalla maustetun rahkatäytteen päälle. Mantelijauhopohjainen piirakka jäähdytetään ennen leikkaamista." },
@@ -169,6 +247,7 @@ const reviewedCopy: Readonly<Record<string, ReviewedRecipeCopy>> = {
     ]
   },
   "bataatti-mustikkakakku/th": {
+    description: "ชั่งมันเทศ 440 กรัมหลังจากทำให้สุกและปอกเปลือกแล้ว ตะล่อมบลูเบอร์รีแช่แข็งลงในส่วนผสมเป็นขั้นตอนสุดท้าย แล้วอบในพิมพ์ขนาด 20 ซม.",
     "notes": [
       ["จนกระทั่งส้อมจิ้มเข้าไปในมอลต์ได้ง่าย", "จนใช้ส้อมจิ้มเนื้อมันเทศได้ง่าย"],
       ["ตักมอลต์ออกแล้วชั่งน้ำหนัก 440 กรัม", "ตักเนื้อมันเทศออกแล้วชั่ง 440 กรัม"]
@@ -219,11 +298,13 @@ const reviewedCopy: Readonly<Record<string, ReviewedRecipeCopy>> = {
     ]
   },
   "bataatti-mustikkakakku/en": {
+    description: "Weigh out 440 g of sweet potato after cooking and peeling it. Fold the frozen blueberries into the batter last and bake in a 20 cm tin.",
     "method": [
       ["Preheat the oven to 175°C with constant heat.", "Preheat the oven to 175 °C using top and bottom heat."]
     ]
   },
   "bataatti-mustikkakakku/sv": {
+    description: "Väg upp 440 g sötpotatis när den är tillagad och skalad. Vänd ner de frysta blåbären sist och grädda kakan i en form på 20 cm.",
     "method": [
       ["Värm ugnen till 175°C med konstant värme.", "Värm ugnen till 175 °C med över- och undervärme."]
     ]
@@ -924,7 +1005,13 @@ const imageNotes = {
 } as const;
 
 export function reviewedImageNote(notes: string, locale: RecipeLocale): string {
-  if (locale === "fi") return notes;
+  if (locale === "fi") return applyCopyEdits(notes, [
+    ["- **Tila:** Suomenkielinen resepti julkaistu. Englannin-, ruotsin- ja thaikieliset versiot ovat luonnoksia.", ""],
+    ["- **Kuva ja käännökset:** 720 × 720 WebP on tekoälyn luoma havainnekuva, ei valmistetun annoksen valokuva. Kuva on Git-versionhallinnassa ja SHA-256 kirjattu kuvamanifestiin. EN/SV/TH ovat luonnoksia; virallinen kielikohtainen julkaisuhyväksyntä puuttuu.", "- **Kuva:** Tekoälyn luoma havainnekuva, ei valokuva valmistetusta annoksesta."],
+    ["- **Kuva:** 720 × 720 WebP on tekoälyn luoma havainnekuva, ei valmistetun annoksen valokuva. Kuvan SHA-256 on kirjattu Git-kuvarekisteriin.", "- **Kuva:** Tekoälyn luoma havainnekuva, ei valokuva valmistetusta annoksesta."],
+    ["- **Kuva ja käännökset:** 720 × 720 WebP on tekoälyn luoma havainnekuva, ei valmistetun annoksen valokuva. Kuva on Git-versionhallinnassa ja SHA-256 kirjattu kuvamanifestiin.", "- **Kuva:** Tekoälyn luoma havainnekuva, ei valokuva valmistetusta annoksesta."],
+    ["- **Kuva:** 720 × 720 WebP on tekoälyn luoma havainnekuva, ei valmistetun annoksen valokuva. Kuva on Git-versionhallinnassa ja SHA-256 kirjattu kuvamanifestiin.", "- **Kuva:** Tekoälyn luoma havainnekuva, ei valokuva valmistetusta annoksesta."],
+  ]);
   const [before, after] = imageNotes[locale];
   return notes.split("\n").map(line => line.trim() === before ? after : line).join("\n");
 }
