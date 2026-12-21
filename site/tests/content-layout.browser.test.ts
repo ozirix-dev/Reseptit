@@ -343,7 +343,7 @@ test("production pages send no browser analytics for any previous choice", async
   } as const;
   const result = await build({
     ...config, plugins: [react()],
-    build: { write: false, rollupOptions: { input: path.resolve("src/main.tsx") } },
+    build: { write: false, rollupOptions: { input: { index: path.resolve("src/main.tsx") } } },
   });
   const scripts = new Map<string, string>();
   let entry = "";
@@ -356,7 +356,7 @@ test("production pages send no browser analytics for any previous choice", async
       if (asset.isEntry) entry = "/" + asset.fileName;
     }
   }
-  assert.ok(entry);
+  assert.match(entry, /^\/assets\/index-[\w-]+\.js$/);
   const dist = path.resolve("dist");
   const recipe = siteContent.recipes.find(item => item.locale === "en")!;
   const documents = new Map<string, string>();
@@ -398,12 +398,13 @@ test("production pages send no browser analytics for any previous choice", async
         page.on("pageerror", err => errors.push(err.message));
         page.on("console", msg => { if (msg.type() === "error") errors.push(msg.text()); });
       });
-      if (mode === "blocked") await context.addInitScript(() => {
+      // Pass plain JS so tsx cannot inject a Node-only helper into the browser.
+      if (mode === "blocked") await context.addInitScript({ content: `(() => {
         const denied = () => { throw new DOMException("Blocked", "SecurityError"); };
         Object.defineProperty(window, "localStorage", { get: denied });
         Object.defineProperty(window, "indexedDB", { get: denied });
         Object.defineProperty(document, "cookie", { get: denied, set: denied });
-      });
+      })();` });
       if (mode === "denied") await context.addCookies([{
         name: "__Host-recipavo-analytics-withdrawn", value: "1", url: production.baseUrl + "/", secure: true,
       }]);
@@ -455,7 +456,11 @@ test("production pages send no browser analytics for any previous choice", async
       await tab.waitForLoadState("networkidle");
       for (const current of [page, tab]) {
         assert.equal(await current.locator(".analytics-prompt, .privacy-choice").count(), 0);
-        if (mode !== "blocked") {
+        if (mode === "blocked") {
+          for (const expression of ["localStorage", "indexedDB", "document.cookie"]) {
+            await assert.rejects(current.evaluate(expression), /SecurityError: Blocked/);
+          }
+        } else {
           assert.equal(await current.evaluate(key => localStorage.getItem(key), key), record);
           assert.deepEqual(await current.evaluate(async () => (await indexedDB.databases()).map(db => db.name)), []);
         }
