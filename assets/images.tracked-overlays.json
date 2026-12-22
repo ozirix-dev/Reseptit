@@ -1338,6 +1338,13 @@
       "sha256": "5813096713b5df50953fd46e115c3372bdd4f10c243e7383fd63634b3b444639",
       "source": "git-tracked",
       "approved": true
+    },
+    {
+      "path": "aamupalat/thai-kai-jiao-limella.webp",
+      "bytes": 136624,
+      "sha256": "9221557b9ad7f1b0e3a071bd4dd30cba659e677c60b8457c5951609b2fa1f01b",
+      "source": "git-tracked",
+      "approved": true
     }
   ]
 }
