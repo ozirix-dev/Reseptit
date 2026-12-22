@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "recipe_id": "thai-kai-jiao-limella",
+  "source_path": "reseptit/aamupalat/thai-kai-jiao-limella.md",
+  "source_sha256": "bb05f2e2502e5636d011dff9724d43b2104d84159cdbe708b9e1a3ce3095b6c8",
+  "decision": "approved",
+  "reviewed_by": "Codex – riippumaton recipe_independent_review",
+  "reviewed_at": "2026-12-22",
+  "origin": {
+    "kind": "adaptation",
+    "sources": [
+      "https://americanhistory.si.edu/sites/default/files/Thai_Omelet.pdf",
+      "https://rachelcooksthai.com/thai-omelet/",
+      "https://hot-thai-kitchen.com/prik-nam-pla/",
+      "https://thai-foodie.com/thaifood/how-to-make-a-thai-style-omelette/",
+      "https://www.simplysuwanee.com/thai-omelet/",
+      "https://guide.michelin.com/en/article/dining-in/recipe-khai-jiao-fluffy-thai-style-omelette",
+      "https://www.fda.gov/food/buy-store-serve-safe-food/what-you-need-know-about-egg-safety"
+    ]
+  },
+  "nutrition_evidence": "docs/reviews/thai-kai-jiao-limella/nutrition-preflight.md",
+  "checks": {
+    "duplicates": {
+      "status": "pass",
+      "notes": "Yksi identiteetti FI-korpuksessa. Lime ja erillinen chili-salottisipulikastike erottavat punnitusta yrttimunakkaasta."
+    },
+    "ingredients": {
+      "status": "pass",
+      "notes": "Kolme munaa, kalakastike, lime ja kaksi rkl paistoöljyä pienelle pannulle. Erillisen kastikkeen määrät, suolaisuushuomio ja yrtit ovat selkeät."
+    },
+    "method": {
+      "status": "pass",
+      "notes": "Thai Foodie tukee muutamaa rkl öljyä ja vähemmän kuohkeaa kotiversiota, Simply Suwanee keskilämpöä kuumempaa paistoa, kääntämistä ja täyttä kypsyyttä. Michelin tukee munan, kalakastikkeen ja limen yhdistelmää. Hot Thai Kitchen tukee kastiketta. Ei koepaistoa."
+    },
+    "food_safety": {
+      "status": "pass",
+      "notes": "FDA tukee täysin hyytynyttä munaa ja käsihygieniaa. Ohjeessa öljy ei savua, munaseos kypsennetään täysin ja muna- ja kala-allergeenit mainitaan."
+    },
+    "servings_and_time": {
+      "status": "pass",
+      "notes": "Michelinin kolmimunainen yhden annoksen versio tukee annoskokoa. Viidentoista minuutin valmistusaika kastikkeineen on realistinen arvio."
+    },
+    "nutrition": {
+      "status": "pass",
+      "notes": "Numeeristen arvojen pidätys hyväksytty. Syödyn öljyn ja kastikkeen määrä, tarkat raaka-ainepainot sekä tuotekohtainen koostumus puuttuvat. Ei nollaoletuksia."
+    },
+    "glycemic": {
+      "status": "unavailable",
+      "notes": "Hyväksytty reseptikohtainen GK-laskenta ja käytettävissä olevan hiilihydraatin määrä puuttuvat. Ei lukua eikä ruokavalioväitettä."
+    }
+  },
+  "supplementary_evidence": {
+    "source_git_blob": "57c25f196d78786dd48ea090166f1106eb91d786",
+    "image_path": "kuvat/aamupalat/thai-kai-jiao-limella.webp",
+    "image_sha256": "9221557b9ad7f1b0e3a071bd4dd30cba659e677c60b8457c5951609b2fa1f01b",
+    "image_original_sha256": "3a3219e0630363d8c4512c0e435a6906d23d513bfb94e4e5e1c7fca166f9646c",
+    "archive_source_set_sha256": "dad5eac930de1a922f5a3230cb3d2ddb08c074b7ad71beab22a0fc837b6039f0",
+    "image_review": "Omistajan hyväksymä PNG, 1097 × 1200 WebP. Protonin molempien objektien palautus ja SHA-varmennus PASS. Havainnekuva.",
+    "physical_cook_test": false
+  }
+}
