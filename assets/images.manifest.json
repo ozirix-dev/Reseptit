@@ -3264,7 +3264,7 @@
       "asOf": "2026-12-22T23:50:07.869515+00:00",
       "status": "PRIVATE_CLOUD_UPLOAD_READBACK_PASS",
       "files": 397,
-      "bytes": 83012918,
+      "bytes": 82951800,
       "uploadResponseStatus": 200,
       "storedObjectSha256Verified": true,
       "publicDevelopmentUrl": false,
