@@ -1,3 +1,4 @@
+import publicSecurityHeaders from "../../scripts/recipavo-public-security-headers.json" with { type: "json" };
 import { siteTarget } from "../src/content/site-target";
 import assert from "node:assert/strict";
 import test from "node:test";
@@ -250,6 +251,83 @@ test("bounded page data, navigation cache, failures, history and multilingual st
     await initialFailure.close();
 
     await context.close();
+  });
+});
+
+test("public CSP allows hydration and cards expose a single title link in each language", async () => {
+  await withCleanup(async (defer) => {
+    const server = await localImageServer("dist");
+    defer(() => server.close());
+    const browser = await launchBrowser();
+    defer(() => browser.close());
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
+    await page.route("**/*", async route => {
+      if (route.request().resourceType() !== "document") return route.continue();
+      const response = await route.fetch();
+      await route.fulfill({ response, headers: { ...response.headers(), ...publicSecurityHeaders } });
+    });
+    const violations: string[] = [];
+    await page.exposeFunction("recordViolation", (directive: string) => violations.push(directive));
+    await page.addInitScript(() => document.addEventListener("securitypolicyviolation", event => {
+      if (event.effectiveDirective.startsWith("script-src")) {
+        const monitor = window as typeof window & { recordViolation: (directive: string) => void };
+        monitor.recordViolation(event.effectiveDirective);
+      }
+    }));
+    for (const route of Object.values(localeIndexes)) {
+      await page.goto(server.base + route);
+      await page.locator("#recipe-search").waitFor();
+      const card = page.locator(".recipe-card").first();
+      const title = await card.locator(".recipe-card__title").innerText();
+      const link = card.getByRole("link", { name: title, exact: true });
+      assert.equal(await card.getByRole("link").count(), 1);
+      assert.equal(await link.innerText(), title, route + " link label matches its accessible name");
+      assert.ok(await card.locator(".recipe-card__image").evaluate(image => {
+        image.scrollIntoView({ block: "center", behavior: "instant" });
+        const rect = image.getBoundingClientRect();
+        return document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2)
+          ?.closest("a") === image.closest("article")?.querySelector(".recipe-card__link");
+      }), route + " image still activates the title link");
+      const href = await link.getAttribute("href");
+      await link.press("Enter");
+      await page.locator(".serving-control button").first().waitFor();
+      assert.equal(new URL(page.url()).pathname, href);
+      await page.reload();
+      await page.locator(".serving-control button").first().waitFor();
+    }
+    assert.deepEqual(violations, []);
+
+    // Never let this synthetic probe reach Cloudflare, even if the policy regresses.
+    const beacon = "https://static.cloudflareinsights.com/beacon.min.js";
+    let attempted = false;
+    await page.route(beacon, route => {
+      attempted = true;
+      return route.abort();
+    });
+    await page.evaluate(src => {
+      document.addEventListener("securitypolicyviolation", event => {
+        if (event.disposition === "enforce" && event.effectiveDirective.startsWith("script-src") &&
+            event.blockedURI === src) document.documentElement.dataset.beaconBlocked = "yes";
+      });
+      const probe = document.createElement("script");
+      probe.src = src;
+      document.head.append(probe);
+    }, beacon);
+    await page.locator("html[data-beacon-blocked=yes]").waitFor({ state: "attached", timeout: 5000 });
+    assert.equal(attempted, false);
+
+    // A report-only policy would log this unreviewed script but still execute it.
+    await page.evaluate(() => {
+      document.addEventListener("securitypolicyviolation", event => {
+        if (event.disposition === "enforce" && event.effectiveDirective.startsWith("script-src") &&
+            event.blockedURI === "inline") document.documentElement.dataset.cspBlocked = "yes";
+      });
+      const probe = document.createElement("script");
+      probe.textContent = "document.documentElement.dataset.cspExecuted = 'yes'";
+      document.head.append(probe);
+    });
+    await page.locator("html[data-csp-blocked=yes]").waitFor({ state: "attached", timeout: 5000 });
+    assert.equal(await page.locator("html").getAttribute("data-csp-executed"), null);
   });
 });
 

@@ -1,9 +1,13 @@
 import { resolveSiteTarget, siteTarget } from "../src/content/site-target";
 import { privacyCopy } from "../src/features/privacy/privacy-copy";
-import { build } from "vite";
+import { build, createServer } from "vite";
+import { createElement } from "react";
+import { renderToString } from "react-dom/server";
+import { RouterProvider } from "react-router-dom";
 import react from "@vitejs/plugin-react";
 import assert from "node:assert/strict";
 import test from "node:test";
+import { readFile } from "node:fs/promises";
 import { spawn } from "node:child_process";
 import path from "node:path";
 import { launchBrowser } from "./launch-browser";
@@ -325,465 +329,145 @@ test("multilingual content, image loading, responsive layout and JavaScript-free
   }
 });
 
-
-// UX-002-002: the production-only consent prompt must be exercised even
-// when the ordinary CI site build is a preview target. Bundle the real
-// component and stylesheet, using an isolated synthetic page and intercept
-// every request. No production network traffic or consent data is sent.
-test("production consent prompt does not cover keyboard focus and restores it on choice", async () => {
+// Bundle the real production entry even when CI prerenders a preview.
+// Only the local, prerendered pages and their static resources can be read.
+test("production pages send no browser analytics for any previous choice", async t => {
   const production = resolveSiteTarget(undefined, "production");
-  const entry = "virtual:recipavo-consent-regression";
-  const resolved = "\0" + entry;
-  const fixture = `
-import { createElement as h } from "react";
-import { createRoot } from "react-dom/client";
-import { BrowserRouter, Link, useLocation } from "react-router-dom";
-import { AnalyticsPrompt, PrivacyPage } from "@/features/privacy/Privacy";
-import { track } from "@/features/privacy/analytics";
-import "@/styles.css";
-const locale = new URLSearchParams(location.search).get("locale") || "fi";
-const buttons = Array.from({ length: 36 }, (_, index) =>
-  h("button", { key: index, type: "button", style: { minHeight: "44px" } }, String(index + 1)));
-function Content() {
-  const { pathname } = useLocation();
-  const privacy = pathname === "/tietosuoja/";
-  const testEvent = h("button", { key: "event", onClick: () => track("Recipe Search") }, "Try analytics event");
-  return h("main", { id: "main", className: "container site-main", tabIndex: -1 },
-    privacy
-      ? [h(PrivacyPage, { key: "privacy", locale }), h(Link, { key: "home", to: "/" }, "Recipe home"), testEvent]
-      : [
-        h("h1", { key: "title" }, "Recipe"),
-        h("div", { key: "buttons", style: { display: "grid", gap: "1rem" } }, buttons),
-        h(Link, { key: "privacy", to: "/tietosuoja/" }, "Privacy controls"),
-        testEvent
-      ]);
-}
-createRoot(document.getElementById("fixture")).render(
-  h(BrowserRouter, null, h("div", { className: "site-shell" },
-    h("header", { className: "site-header" },
-      h("div", { className: "container site-header__inner" }, h("a", { href: "#main" }, "Header"))),
-    h(Content),
-    h(AnalyticsPrompt, { locale })
-  )));
-`;
-  const result = await build({
-    configFile: false,
-    root: process.cwd(),
-    logLevel: "error",
-    plugins: [react(), {
-      name: "recipavo-consent-regression",
-      resolveId(id) { if (id === entry) return resolved; },
-      load(id) { if (id === resolved) return fixture; },
-    }],
-    define: { __RECIPE_SITE_TARGET__: JSON.stringify(production) },
-    resolve: { alias: { "@": path.resolve("src") } },
-    build: {
-      write: false,
-      cssCodeSplit: false,
-      rollupOptions: { input: entry },
+  const config = {
+    configFile: false, logLevel: "error",
+    define: {
+      __RECIPE_SITE_TARGET__: JSON.stringify(production),
+      "import.meta.env.VITE_RECIPAVO_CF_BEACON_TOKEN": JSON.stringify("a".repeat(32)),
     },
+    resolve: { alias: { "@": path.resolve("src") } },
+  } as const;
+  const result = await build({
+    ...config, plugins: [react()],
+    build: { write: false, rollupOptions: { input: { index: path.resolve("src/main.tsx") } } },
   });
-  const files = new Map<string, { body: string | Buffer; contentType: string }>();
-  const styles: string[] = [];
-  let script = "";
+  const scripts = new Map<string, string>();
+  let entry = "";
   for (const part of Array.isArray(result) ? result : [result]) {
-    assert.ok("output" in part, "expected an in-memory fixture build");
-    for (const item of part.output) {
-      const name = "/" + item.fileName;
-      if (item.type === "chunk") {
-        files.set(name, { body: item.code, contentType: "text/javascript" });
-        if (item.isEntry) script = name;
-      } else if (item.fileName.endsWith(".css")) {
-        styles.push(name);
-        files.set(name, { body: typeof item.source === "string" ? item.source : Buffer.from(item.source), contentType: "text/css" });
-      }
+    assert.ok("output" in part);
+    for (const asset of part.output) {
+      if (asset.type !== "chunk") continue;
+      assert.doesNotMatch(asset.code, /plausible\.io\/api\/event|cloudflareinsights\.com|recipavo-analytics-|\/cdn-cgi\/rum/);
+      scripts.set("/" + asset.fileName, asset.code);
+      if (asset.isEntry) entry = "/" + asset.fileName;
     }
   }
-  assert.ok(script && styles.length > 0, "fixture includes real JS and CSS");
-  const browser = await launchBrowser();
+  assert.match(entry, /^\/assets\/index-[\w-]+\.js$/);
+  const dist = path.resolve("dist");
+  const recipe = siteContent.recipes.find(item => item.locale === "en")!;
+  const documents = new Map<string, string>();
+  // Preview and production render different headers and footers. Use the same
+  // production target for the initial React tree and the hydrating client.
+  const vite = await createServer({
+    ...config, plugins: [react()], appType: "custom",
+    server: { middlewareMode: true, hmr: false, watch: null, ws: false },
+  });
   try {
-    for (const locale of Object.keys(localeIndexes) as Array<keyof typeof localeIndexes>) {
-      for (const width of [320, 360, 390, 430, 768, 1024, 1440, 1920]) {
-        const context = await browser.newContext({
-          viewport: { width, height: 844 },
-          reducedMotion: "reduce",
-          serviceWorkers: "block",
-        });
-        const sends: string[] = [];
-        try {
-          await context.route("**/*", async route => {
-            const request = route.request();
-            const url = new URL(request.url());
-            if (url.origin === "https://plausible.io" && url.pathname === "/api/event" && request.method() === "POST") {
-              sends.push(request.postData() ?? "");
-              await route.fulfill({ status: 204, headers: { "access-control-allow-origin": production.baseUrl } });
-              return;
-            }
-            if (url.origin !== production.baseUrl || request.method() !== "GET") {
-              await route.abort();
-              return;
-            }
-            if (url.pathname === "/consent-test-check") {
-              await route.fulfill({ status: 204 });
-              return;
-            }
-            if (url.pathname === "/" || url.pathname === "/tietosuoja/") {
-              await route.fulfill({ contentType: "text/html", body:
-                '<!doctype html><html lang="' + locale + '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="canonical" href="' + production.baseUrl + '/">' +
-                styles.map(href => '<link rel="stylesheet" href="' + href + '">').join("") +
-                '</head><body><div id="fixture"></div><script type="module" src="' + script + '"></script></body></html>' });
-              return;
-            }
-            const file = files.get(url.pathname);
-            if (file) await route.fulfill(file);
-            else await route.fulfill({ status: 404 });
-          });
-          await context.addInitScript(() => {
-            if (localStorage.getItem("recipavo-analytics-choice-v2") === null) {
-              localStorage.setItem("recipavo-analytics-choice-v2", "granted:" + (Date.now() + 60_000));
-            }
-            localStorage.setItem("recipavo-analytics-choice", `granted:${Date.now() + 60_000}`);
-          });
-          const messageFailure = locale === "fi" && width === 360 ? "missing" :
-            locale === "fi" && width === 430 ? "throws" : null;
-          if (messageFailure === "missing") {
-            await context.addInitScript({ content: 'Object.defineProperty(window, "BroadcastChannel", { value: undefined });' });
-          } else if (messageFailure === "throws") {
-            await context.addInitScript({ content: 'BroadcastChannel.prototype.postMessage = () => { throw new DOMException("Channel unavailable"); };' });
+    const { createStaticRouter } = await vite.ssrLoadModule("/src/router.tsx");
+    for (const pathname of ["/", recipe.routePath]) {
+      const html = (await readFile(path.join(dist, pathname, "index.html"), "utf8"))
+        .replaceAll(siteTarget.baseUrl + "/kuvat/", production.baseUrl + "/kuvat/")
+        .replace(/(data-entry|src)="\/assets\/index-[\w-]+\.js"/, '$1="' + entry + '"');
+      assert.ok(html.includes('"' + entry + '"'));
+      const data = html.match(/<script id="page-content" type="application\/json">(.+?)<\/script>/s);
+      assert.ok(data);
+      const router = await createStaticRouter(pathname, JSON.parse(data[1]));
+      const markup = renderToString(createElement(RouterProvider, { router }));
+      assert.ok(html.includes('<div id="root">'));
+      documents.set(pathname, siteTarget.production ? html :
+        html.replace(/<div id="root">.*<\/div>/s, () => '<div id="root">' + markup + '</div>'));
+    }
+  } finally { await vite.close(); }
+  const browser = await launchBrowser();
+  t.after(() => browser.close());
+  const key = "recipavo-analytics-choice-v2";
+  for (const mode of ["fresh", "granted", "denied", "blocked"]) {
+    const record = mode === "granted" || mode === "denied" ? mode + ":" + (Date.now() + 86400000) : null;
+    const context = await browser.newContext({
+      storageState: { cookies: [], origins: [{ origin: production.baseUrl, localStorage: record ? [{ name: key, value: record }] : [] }] },
+      viewport: { width: mode === "fresh" ? 1366 : 360, height: 800 }, serviceWorkers: "block",
+    });
+    try {
+      const unexpected: string[] = [];
+      const errors: string[] = [];
+      context.on("page", page => {
+        page.on("pageerror", err => errors.push(err.message));
+        page.on("console", msg => { if (msg.type() === "error") errors.push(msg.text()); });
+      });
+      // Pass plain JS so tsx cannot inject a Node-only helper into the browser.
+      if (mode === "blocked") await context.addInitScript({ content: `(() => {
+        const denied = () => { throw new DOMException("Blocked", "SecurityError"); };
+        Object.defineProperty(window, "localStorage", { get: denied });
+        Object.defineProperty(window, "indexedDB", { get: denied });
+        Object.defineProperty(document, "cookie", { get: denied, set: denied });
+      })();` });
+      if (mode === "denied") await context.addCookies([{
+        name: "__Host-recipavo-analytics-withdrawn", value: "1", url: production.baseUrl + "/", secure: true,
+      }]);
+      const cookiesBefore = await context.cookies();
+      await context.route("**/*", async route => {
+        const request = route.request();
+        const url = new URL(request.url());
+        const file = path.resolve(dist, "." + decodeURIComponent(url.pathname));
+        if (url.origin !== production.baseUrl || request.method() !== "GET" || url.pathname.startsWith("/cdn-cgi/") ||
+            (file !== dist && !file.startsWith(dist + path.sep))) {
+          unexpected.push(request.method() + " " + url.hostname);
+          return route.abort();
+        }
+        if (request.resourceType() === "document") {
+          const body = documents.get(url.pathname);
+          if (!body) { unexpected.push("unexpected document"); return route.abort(); }
+          return route.fulfill({ contentType: "text/html", body });
+        }
+        if (url.pathname.startsWith("/data/") && url.pathname.endsWith(".json")) {
+          const json = await readFile(file, "utf8");
+          return route.fulfill({ contentType: "application/json", body: json.replaceAll(siteTarget.baseUrl + "/kuvat/", production.baseUrl + "/kuvat/") });
+        }
+        const js = scripts.get(url.pathname);
+        if (js) return route.fulfill({ contentType: "text/javascript", body: js });
+        if (!/^\/(?:assets|data|kuvat)\//.test(url.pathname) && url.pathname !== "/favicon.svg") {
+          unexpected.push("unexpected " + request.resourceType());
+          return route.abort();
+        }
+        return route.fulfill({ path: file });
+      });
+      const page = await context.newPage();
+      await page.goto(production.baseUrl + "/");
+      const search = page.getByRole("searchbox");
+      await search.waitFor();
+      await search.fill("synthetic-query");
+      await page.locator("#recipe-category").selectOption({ index: 1 });
+      await page.reload({ waitUntil: "networkidle" });
+      await search.waitFor();
+      assert.equal(await page.locator(".analytics-prompt, .privacy-choice").count(), 0);
+      await page.locator("footer").getByRole("link", { name: privacyCopy.fi.title }).press("Enter");
+      await page.getByRole("heading", { name: privacyCopy.fi.title }).waitFor();
+      await page.goBack();
+      await search.waitFor();
+      await page.goForward();
+      await page.getByText(privacyCopy.fi.traffic).waitFor();
+      const tab = await context.newPage();
+      await tab.goto(production.baseUrl + recipe.routePath);
+      await tab.locator(".serving-control button").last().click();
+      await tab.waitForLoadState("networkidle");
+      for (const current of [page, tab]) {
+        assert.equal(await current.locator(".analytics-prompt, .privacy-choice").count(), 0);
+        if (mode === "blocked") {
+          for (const expression of ["localStorage", "indexedDB", "document.cookie"]) {
+            await assert.rejects(current.evaluate(expression), /SecurityError: Blocked/);
           }
-          const page = await context.newPage();
-          await page.goto(production.baseUrl + "/?locale=" + locale);
-          const prompt = page.locator(".analytics-prompt .privacy-choice");
-          await prompt.waitFor();
-          assert.equal(await page.evaluate(() => {
-            const banner = document.querySelector(".analytics-prompt .privacy-choice")!;
-            const rect = banner.getBoundingClientRect();
-            const main = document.querySelector("#main")!.getBoundingClientRect();
-            return rect.top >= main.bottom - 0.5 && document.documentElement.scrollWidth <= innerWidth;
-          }), true, `${locale} ${width}: prompt stays above content without overflow`);
-          for (const key of ["Tab", "Shift+Tab"]) {
-            for (let step = 0; step < 30; step++) {
-              await page.keyboard.press(key);
-              const covered = await page.evaluate(() => {
-                const banner = document.querySelector(".analytics-prompt .privacy-choice");
-                const focused = document.activeElement;
-                if (!banner || !focused || focused === document.body || banner.contains(focused)) return false;
-                const b = banner.getBoundingClientRect(), f = focused.getBoundingClientRect();
-                return f.width > 0 && f.height > 0 && f.left >= b.left && f.right <= b.right &&
-                  f.top >= b.top && f.bottom <= b.bottom;
-              });
-              assert.equal(covered, false, `${locale} ${width} ${key} step ${step + 1}`);
-            }
-          }
-          assert.equal(sends.length, 0, "no analytics before explicit consent");
-          const grant = width === 390 || messageFailure !== null;
-          const button = prompt.getByRole("button", { name: grant ? privacyCopy[locale].allow : privacyCopy[locale].deny, exact: true });
-          await button.focus();
-          // Use one existing grant scenario per locale to exercise the real
-          // UI against an isolated, rejected Web Locks query. All network
-          // requests remain intercepted by the fixture.
-          if (width === 390) {
-            const status = prompt.getByRole("status");
-            assert.equal(await status.count(), 1, "live status exists before the failure");
-            await page.evaluate(`(() => {
-              if (Object.hasOwn(navigator.locks, "query")) throw Error("Unexpected own lock query");
-              Object.defineProperty(navigator.locks, "query", {
-                configurable: true,
-                value: async () => { throw new DOMException("Synthetic lock failure", "AbortError"); },
-              });
-            })()`);
-            await page.keyboard.press("Space");
-            await status.filter({ hasText: privacyCopy[locale].grantFailed }).waitFor();
-            assert.equal(await button.getAttribute("aria-pressed"), "false", "failed grant is not consent");
-            assert.equal(await button.evaluate(node => node === document.activeElement), true, "failed grant keeps focus");
-            assert.equal(await prompt.getByRole("button", { name: privacyCopy[locale].deny, exact: true }).count(), 1);
-            await page.evaluate(() => fetch("/consent-test-check").then(response => response.status));
-            assert.equal(sends.length, 0, "failed grant sends no analytics");
-            await page.evaluate(() => {
-              if (!Reflect.deleteProperty(navigator.locks, "query")) throw Error("Cannot restore lock query");
-            });
-          }
-          // Keep the existing banner and its live region mounted while a
-          // failed first denial updates the external consent store.
-          if (locale === "fi" && (width === 320 || width === 768)) {
-            const probe = await page.evaluateHandle<{ finish(): boolean }>(`((mode) => {
-              const banner = document.querySelector(".analytics-prompt .privacy-choice");
-              const status = banner?.querySelector('[role="status"]');
-              if (!banner || !status) throw Error("Consent probe targets missing");
-              let detached = false;
-              const inspect = (records) => {
-                for (const record of records) {
-                  for (const node of record.removedNodes) {
-                    if (node === banner || node === status || node.contains(banner) || node.contains(status)) detached = true;
-                  }
-                }
-              };
-              const observer = new MutationObserver(inspect);
-              let restore;
-              const failure = () => { throw new DOMException("Synthetic denial failure", "SecurityError"); };
-              if (mode === "storage") {
-                const storage = Object.getOwnPropertyDescriptor(Storage.prototype, "setItem");
-                const cookie = Object.getOwnPropertyDescriptor(Document.prototype, "cookie");
-                if (!storage || !cookie?.set) throw Error("Storage probe descriptors missing");
-                Object.defineProperty(Storage.prototype, "setItem", { ...storage, value: failure });
-                Object.defineProperty(Document.prototype, "cookie", { ...cookie, set: failure });
-                restore = () => {
-                  Object.defineProperty(Storage.prototype, "setItem", storage);
-                  Object.defineProperty(Document.prototype, "cookie", cookie);
-                };
-              } else {
-                const locks = navigator.locks;
-                const original = locks.request;
-                if (Object.hasOwn(locks, "request")) throw Error("Unexpected own lock request");
-                Object.defineProperty(locks, "request", {
-                  configurable: true,
-                  value: (name, ...args) => name === "recipavo-analytics-decisions"
-                    ? Promise.reject(new DOMException("Synthetic decision failure", "AbortError"))
-                    : Reflect.apply(original, locks, [name, ...args]),
-                });
-                restore = () => {
-                  if (!Reflect.deleteProperty(locks, "request")) throw Error("Cannot restore lock request");
-                };
-              }
-              observer.observe(document.body, { childList: true, subtree: true });
-              return {
-                finish() {
-                  inspect(observer.takeRecords());
-                  observer.disconnect();
-                  restore();
-                  return detached || !banner.isConnected || !status.isConnected;
-                },
-              };
-            })(${JSON.stringify(width === 320 ? "storage" : "decision")})`);
-            let detached = true;
-            try {
-              await page.keyboard.press("Enter");
-              await prompt.getByRole("status").filter({ hasText: privacyCopy.fi.saveFailed }).waitFor();
-              assert.equal(await button.getAttribute("aria-pressed"), "true");
-              assert.equal(await button.evaluate(node => node === document.activeElement), true, "failed denial keeps focus");
-              assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, "failure text reflows");
-              await page.evaluate(() => fetch("/consent-test-check").then(response => response.status));
-              assert.equal(sends.length, 0, "failed denial sends no analytics");
-            } finally {
-              try { detached = await probe.evaluate(handle => handle.finish()); }
-              finally { await probe.dispose(); }
-            }
-            assert.equal(detached, false, "failed denial never detaches the banner or live status");
-            // The unchanged success path below exercises the keyboard retry.
-          }
-          const sent = grant ? page.waitForRequest(request => request.url() === "https://plausible.io/api/event" && request.method() === "POST") : null;
-          await page.keyboard.press(grant ? "Space" : "Enter");
-          await prompt.waitFor({ state: "detached" });
-          assert.equal(await page.evaluate(() => document.activeElement?.id), "main", `${locale} ${width}: choice focus`);
-          const stored = await page.evaluate(() => localStorage.getItem("recipavo-analytics-choice-v2") ?? "");
-          assert.match(stored, grant ? /^granted:\d+$/ : /^denied:\d+$/);
-          if (sent) {
-            const request = await sent;
-            assert.deepEqual(request.postDataJSON(), { domain: "recipavo.com", name: "pageview", url: production.baseUrl + "/" });
-          } else assert.equal(sends.length, 0, "denied consent sends nothing");
-          await page.keyboard.press("Tab");
-          assert.equal(await page.locator("#main button").first().evaluate(node => node === document.activeElement), true,
-            `${locale} ${width}: Tab continues into content`);
-          const sendsBeforeReload = sends.length;
-          await page.reload({ waitUntil: "networkidle" });
-          await page.locator("#main button").first().waitFor();
-          if (grant) await prompt.waitFor();
-          else assert.equal(await prompt.count(), 0, "a persisted denial suppresses the prompt");
-          assert.equal(sends.length, sendsBeforeReload, "a reload never inherits permission");
-
-          if (locale === "fi" && grant) {
-            // Start two independently consented documents. Revoke one with
-            // both persistent write paths blocked, leaving the old grant intact.
-            const otherTab = await context.newPage();
-            await otherTab.goto(production.baseUrl + "/", { waitUntil: "networkidle" });
-            const otherPrompt = otherTab.locator(".analytics-prompt .privacy-choice");
-            await otherPrompt.waitFor();
-            assert.equal(sends.length, sendsBeforeReload, "a new tab never inherits permission");
-
-            for (const tab of [page, otherTab]) {
-              const sentInTab = tab.waitForRequest(request => request.url() === "https://plausible.io/api/event");
-              await tab.getByRole("button", { name: privacyCopy.fi.allow, exact: true }).click();
-              await sentInTab;
-              await tab.getByRole("link", { name: "Privacy controls" }).click();
-              const tabChoice = tab.getByRole("button", { name: privacyCopy.fi.allow, exact: true });
-              await tabChoice.and(tab.locator('[aria-pressed="true"]')).waitFor();
-            }
-            await page.evaluate('(() => {' +
-              'const readonly = () => { throw new DOMException("Storage is read-only", "SecurityError"); };' +
-              'Storage.prototype.setItem = readonly;' +
-              'Storage.prototype.removeItem = readonly;' +
-              'const cookie = Object.getOwnPropertyDescriptor(Document.prototype, "cookie");' +
-              'Object.defineProperty(Document.prototype, "cookie", { ...cookie, set: readonly });' +
-              '})()');
-            const sendsBeforeWithdrawal = sends.length;
-            const deny = page.getByRole("button", { name: privacyCopy.fi.deny, exact: true });
-            // Keep the initiating tab active for Playwright's animation-frame stability checks.
-            await page.bringToFront();
-            await deny.click();
-            await page.getByRole("status").filter({ hasText: privacyCopy.fi.saveFailed }).waitFor();
-            assert.equal(await deny.getAttribute("aria-pressed"), "true");
-            assert.match(await page.evaluate(() => localStorage.getItem("recipavo-analytics-choice-v2") ?? ""), /^granted:\d+$/);
-            assert.equal((await context.cookies()).some(cookie => cookie.name === "__Host-recipavo-analytics-withdrawn"), false);
-
-            const siblingAllow = otherTab.getByRole("button", { name: privacyCopy.fi.allow, exact: true });
-            await siblingAllow.and(otherTab.locator('[aria-pressed="false"]')).waitFor();
-            for (const tab of [page, otherTab]) {
-              await tab.getByRole("link", { name: "Recipe home" }).click();
-              await tab.getByRole("button", { name: "Try analytics event" }).click();
-              await tab.evaluate(() => fetch("/consent-test-check").then(response => response.status));
-            }
-            assert.equal(sends.length, sendsBeforeWithdrawal, "withdrawal stops page views and events in both open tabs");
-            await otherTab.close();
-
-            // The patched prototype belongs to the previous document. Writes
-            // now work again, but neither a reload nor a new tab may use the
-            // still-readable legacy grant.
-            await page.reload({ waitUntil: "networkidle" });
-            const newTab = await context.newPage();
-            await newTab.goto(production.baseUrl + "/", { waitUntil: "networkidle" });
-            for (const tab of [page, newTab]) {
-              await tab.locator(".analytics-prompt .privacy-choice").waitFor();
-              await tab.getByRole("button", { name: "Try analytics event" }).click();
-              await tab.evaluate(() => fetch("/consent-test-check").then(response => response.status));
-              assert.match(await tab.evaluate(() => localStorage.getItem("recipavo-analytics-choice-v2") ?? ""), /^granted:\d+$/);
-            }
-            assert.equal(sends.length, sendsBeforeWithdrawal, "failed withdrawal never resumes analytics on reload or in a new tab");
-
-            // A saved rejection can still fail to revoke grants held by
-            // other documents. Do not silently report successful withdrawal.
-            // Exercise both lock-failure branches in existing FI fixtures.
-            if (width === 390 || width === 360) {
-              // With a fixed writer clock the second genuine rejection can produce the
-              // identical record. Chromium does not emit a storage event for that write.
-              const clock = width === 390 ? await page.evaluateHandle(() => {
-                const original = Date.now;
-                const instant = original();
-                Date.now = () => instant;
-                return () => { Date.now = original; };
-              }) : null;
-              let priorDenial: string | null = null;
-              if (clock) {
-                await page.bringToFront();
-                await page.getByRole("button", { name: privacyCopy.fi.deny, exact: true }).click();
-                await page.locator(".analytics-prompt .privacy-choice").waitFor({ state: "detached" });
-                priorDenial = await page.evaluate(() => localStorage.getItem("recipavo-analytics-choice-v2"));
-                assert.match(priorDenial ?? "", /^denied:\d+$/);
-              }
-              for (const tab of [page, newTab]) {
-                await tab.bringToFront();
-                await tab.getByRole("link", { name: "Privacy controls" }).click();
-                await tab.getByRole("button", { name: privacyCopy.fi.allow, exact: true }).click();
-                await tab.getByRole("button", { name: privacyCopy.fi.allow, exact: true })
-                  .and(tab.locator('[aria-pressed="true"]')).waitFor();
-                const firstView = tab.waitForRequest(request => request.url() === "https://plausible.io/api/event");
-                await tab.getByRole("link", { name: "Recipe home" }).click();
-                assert.equal((await firstView).postDataJSON().name, "pageview");
-                const firstEvent = tab.waitForRequest(request => request.url() === "https://plausible.io/api/event");
-                await tab.getByRole("button", { name: "Try analytics event" }).click();
-                const event = await firstEvent;
-                assert.equal(event.frame().page(), tab);
-                assert.deepEqual(event.postDataJSON(), { domain: "recipavo.com", name: "Recipe Search", url: production.baseUrl + "/" });
-                await tab.getByRole("link", { name: "Privacy controls" }).click();
-              }
-              await page.bringToFront();
-              await page.evaluate(`((mode) => {
-                const locks = navigator.locks;
-                const original = locks.request;
-                if (Object.hasOwn(locks, "request")) throw Error("Unexpected own lock request");
-                Object.defineProperty(locks, "request", {
-                  configurable: true,
-                  value: (name, ...args) => {
-                    const options = args[0];
-                    const failed = mode === "decision" ? name === "recipavo-analytics-decisions" :
-                      name === "recipavo-analytics-current-grants" && typeof options === "object" &&
-                      options !== null && "steal" in options && options.steal === true;
-                    if (failed) return Promise.reject(new DOMException("Synthetic withdrawal failure", "AbortError"));
-                    return Reflect.apply(original, locks, [name, ...args]);
-                  },
-                });
-              })(${JSON.stringify(width === 390 ? "decision" : "steal")})`);
-              const failedDeny = page.getByRole("button", { name: privacyCopy.fi.deny, exact: true });
-              // Count starts inside each document too: a cross-origin request may reach the
-              // Playwright route later than a same-origin network checkpoint.
-              const attempts = await Promise.all([page, newTab].map(tab => tab.evaluateHandle(() => {
-                const original = window.fetch.bind(window);
-                let count = 0;
-                window.fetch = (...args) => {
-                  if (args[0] === "https://plausible.io/api/event") count++;
-                  return original(...args);
-                };
-                return () => count;
-              })));
-              const beforeFailedWithdrawal = sends.length;
-              await failedDeny.click();
-              await page.getByRole("status").filter({ hasText: privacyCopy.fi.saveFailed }).waitFor();
-              assert.equal(await failedDeny.getAttribute("aria-pressed"), "true");
-              assert.match(await page.evaluate(() => localStorage.getItem("recipavo-analytics-choice-v2") ?? ""), /^denied:\d+$/);
-              if (clock) {
-                assert.equal(await page.evaluate(() => localStorage.getItem("recipavo-analytics-choice-v2")), priorDenial);
-                await clock.evaluate(restore => restore());
-                await clock.dispose();
-              }
-              await page.evaluate(() => {
-                if (!Reflect.deleteProperty(navigator.locks, "request")) throw Error("Cannot restore lock request");
-              });
-              // No retry yet. A real storage event (360) or anonymous message (390) must update the sibling controls
-              // even though the initiating document still correctly reports the lock failure.
-              await newTab.getByRole("button", { name: privacyCopy.fi.deny, exact: true })
-                .and(newTab.locator('[aria-pressed="true"]')).waitFor();
-              for (const [index, tab] of [page, newTab].entries()) {
-                await tab.bringToFront();
-                if (tab === newTab) await tab.getByRole("link", { name: "Recipe home" }).click();
-                await tab.getByRole("button", { name: "Try analytics event" }).click();
-                // An exclusive request settles after the earlier shared send decisions.
-                await tab.evaluate(() => navigator.locks.request("recipavo-analytics-decisions", () => {}));
-                await tab.evaluate(() => fetch("/consent-test-check").then(response => response.status));
-                assert.equal(await attempts[index].evaluate(read => read()), 0, "no pageview or event started in this document");
-                if (tab === newTab) await tab.getByRole("link", { name: "Privacy controls" }).click();
-              }
-              assert.equal(sends.length, beforeFailedWithdrawal, "no intercepted send after the failed withdrawal");
-              await page.bringToFront();
-              // The first attempt must remain a visible failure until a successful retry.
-              await page.getByRole("status").filter({ hasText: privacyCopy.fi.saveFailed }).waitFor();
-              await failedDeny.click();
-              await page.getByRole("status").filter({ hasText: privacyCopy.fi.saveFailed }).waitFor({ state: "hidden" });
-              await newTab.getByRole("button", { name: privacyCopy.fi.allow, exact: true })
-                .and(newTab.locator('[aria-pressed="false"]')).waitFor();
-              const beforeRetryCheck = sends.length;
-              for (const tab of [page, newTab]) {
-                await tab.bringToFront();
-                await tab.getByRole("link", { name: "Recipe home" }).click();
-                await tab.getByRole("button", { name: "Try analytics event" }).click();
-                await tab.evaluate(() => fetch("/consent-test-check").then(response => response.status));
-              }
-              assert.equal(sends.length, beforeRetryCheck, "successful retry revokes both document grants");
-
-              // Only an explicit choice in this document can supersede the old denial.
-              const storedDenial = await newTab.evaluate(() => localStorage.getItem("recipavo-analytics-choice-v2"));
-              await newTab.getByRole("link", { name: "Privacy controls" }).click();
-              await newTab.getByRole("button", { name: privacyCopy.fi.allow, exact: true }).click();
-              await newTab.getByRole("button", { name: privacyCopy.fi.allow, exact: true })
-                .and(newTab.locator('[aria-pressed="true"]')).waitFor();
-              const nextView = newTab.waitForRequest(request => request.url() === "https://plausible.io/api/event");
-              await newTab.getByRole("link", { name: "Recipe home" }).click();
-              assert.equal((await nextView).postDataJSON().name, "pageview");
-              const nextEvent = newTab.waitForRequest(request => request.url() === "https://plausible.io/api/event");
-              await newTab.getByRole("button", { name: "Try analytics event" }).click();
-              assert.equal((await nextEvent).postDataJSON().name, "Recipe Search");
-              await page.getByRole("button", { name: "Try analytics event" }).click();
-              await page.evaluate(() => navigator.locks.request("recipavo-analytics-decisions", () => {}));
-              assert.equal(await attempts[0].evaluate(read => read()), 0, "the other document stays denied");
-              assert.equal(await attempts[1].evaluate(read => read()), 2);
-              assert.equal(await newTab.evaluate(() => localStorage.getItem("recipavo-analytics-choice-v2")), storedDenial);
-              await Promise.all(attempts.map(handle => handle.dispose()));
-            }
-          }
-        } finally {
-          await context.close();
+        } else {
+          assert.equal(await current.evaluate(key => localStorage.getItem(key), key), record);
+          assert.deepEqual(await current.evaluate(async () => (await indexedDB.databases()).map(db => db.name)), []);
         }
       }
-    }
-  } finally {
-    await browser.close();
+      assert.deepEqual(await context.cookies(), cookiesBefore);
+      assert.deepEqual(unexpected, [], mode);
+      assert.deepEqual(errors, [], mode);
+    } finally { await context.close(); }
   }
 });

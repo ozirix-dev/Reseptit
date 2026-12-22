@@ -130,12 +130,14 @@ function imagePriorityEntry(entrySrc: string, media: string, waitForPaint: boole
   // This module runs after parsing so the responsive picture and payload exist.
   // Let the image finish first, with a bounded wait and an immediate interaction path.
   // The home pages and English library give the decoded image a chance to paint.
-  return `<script type="module">
-    const image = matchMedia(${JSON.stringify(media)}).matches &&
-      document.querySelector("#root img[fetchpriority=high]");
-    const importEntry = () => { void import(${JSON.stringify(entrySrc)}); };
-    const waitForPaint = ${JSON.stringify(waitForPaint)};
-    if (!image || (image.complete && !waitForPaint)) {
+  // Keep the executable bytes stable across Vite builds for the CSP hash.
+  return `<script type="module" data-entry="${escapeHtml(entrySrc)}" data-media="${escapeHtml(media)}" data-wait-for-paint="${waitForPaint}">
+    const { entry, media, waitForPaint } = document.querySelector("script[type=module][data-entry]").dataset;
+    if (!/^\\/assets\\/index-[\\w-]+\\.js$/.test(entry)) throw new Error("Invalid application entry");
+    const image = matchMedia(media).matches && document.querySelector("#root img[fetchpriority=high]");
+    const importEntry = () => { void import(entry); };
+    const afterPaint = waitForPaint === "true";
+    if (!image || (image.complete && !afterPaint)) {
       importEntry();
     } else {
       const listeners = new AbortController();
@@ -147,7 +149,7 @@ function imagePriorityEntry(entrySrc: string, media: string, waitForPaint: boole
       };
       const options = { signal: listeners.signal };
       const timeout = setTimeout(start, 1000);
-      const onLoad = waitForPaint && typeof image.decode === "function"
+      const onLoad = afterPaint && typeof image.decode === "function"
         ? () => { void image.decode().then(
           () => requestAnimationFrame(() => requestAnimationFrame(start)), start); }
         : start;

@@ -1,5 +1,5 @@
 import { recipeCardAvifMedia, recipeCardSizes } from "./image-layout";
-import { useEffect, useId, useMemo, useRef, useState, type MouseEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type MouseEvent } from "react";
 import { Link, useLocation, useNavigate, useNavigation, useNavigationType } from "react-router-dom";
 import { useContent } from "@/lib/content";
 import type { RecipeLocale } from "@/types/content";
@@ -15,8 +15,6 @@ import { emptyRecipeFilters, filterRecipes, parseRecipeFilters, recipeFiltersToS
 import { glycemicLoadFilterCategories } from "@/generated/glycemic-load-filters.generated";
 
 import type { RecipeSummary } from "@/content/route-data";
-
-import { track } from "@/features/privacy/analytics";
 
 const categories: RecipeSummary["category"][] = ["aamupala", "valipala", "alkuruoka", "paaruoka", "jalkiruoka", "leivonnainen"];
 
@@ -60,7 +58,6 @@ export function RecipesPage({ locale }: { locale: RecipeLocale }) {
 
   function updateFilters(patch: Partial<RecipeFilters>) {
     retryFocus.current = null;
-    if (!("query" in patch)) track("Filter Recipes");
     const next = { ...filters, ...patch };
     setFilters(next);
     const search = recipeFiltersToSearch(next);
@@ -84,7 +81,6 @@ export function RecipesPage({ locale }: { locale: RecipeLocale }) {
 
   function resetFilters() {
     searchInput.current?.focus();
-    track("Reset Filters");
     setFilters(emptyRecipeFilters);
     navigate(location.pathname, { replace: true, preventScrollReset: true });
   }
@@ -122,15 +118,6 @@ export function RecipesPage({ locale }: { locale: RecipeLocale }) {
   const currentPage = /^[1-9][0-9]*$/.test(requestedPage) ? Math.min(lastPage, Number(requestedPage)) : 1;
   const start = (currentPage - 1) * recipeLibraryPageSize;
   const hasSearchResults = filteredRecipes ? filteredRecipes.length > 0 : undefined;
-  useEffect(() => {
-    if (!filters.query.trim() || hasSearchResults === undefined) return;
-    const timer = window.setTimeout(() => {
-      track("Recipe Search");
-      if (!hasSearchResults) track("Search Without Results");
-    }, 600);
-    return () => window.clearTimeout(timer);
-  }, [filters.query, hasSearchResults]);
-
   const activeFilters: Array<{ key: string; label: string; clear: Partial<RecipeFilters> }> = [];
   if (filters.query) activeFilters.push({ key: "query", label: `“${filters.query}”`, clear: { query: "" } });
   if (filters.category !== "all") activeFilters.push({ key: "category", label: labels.category[filters.category], clear: { category: "all" } });
@@ -178,7 +165,7 @@ export function RecipesPage({ locale }: { locale: RecipeLocale }) {
         <h2 id="home-preview-picks-heading">{homeText.picks}</h2>
         <RecipeGrid recipes={recipes} locale={locale} headingLevel={3} homePicks restoreBack={hydrated} />
       </section> : <RecipeGrid recipes={recipes} locale={locale} restoreBack={hydrated} />}
-      {catalog ? <p className="recipe-library-link"><Link to={recipeLibraryPagePath(locale)} onClick={() => track("Browse More Recipes")}>{homeText.allRecipes(catalog.total)}</Link></p> : null}
+      {catalog ? <p className="recipe-library-link"><Link to={recipeLibraryPagePath(locale)}>{homeText.allRecipes(catalog.total)}</Link></p> : null}
     </>;
   }
 
@@ -256,11 +243,12 @@ export function RecipeLibraryPage() {
     <div className="page-intro"><h1>{text.title}</h1><p>{text.description}</p></div>
     <p><Link to={recipeIndexPath(locale)}>{recipeUi[locale].backToRecipes}</Link></p>
     <RecipeGrid recipes={recipes} locale={locale} library />
-    <RecipePagination locale={locale} page={page} totalPages={totalPages} previous={previousPath} next={nextPath} />
+    <RecipePagination library locale={locale} page={page} totalPages={totalPages} previous={previousPath} next={nextPath} />
   </div></section>;
 }
 
-function RecipePagination({ locale, page, totalPages, previous, next }: {
+function RecipePagination({ locale, page, totalPages, previous, next, library = false }: {
+  library?: boolean;
   locale: RecipeLocale;
   page: number;
   totalPages: number;
@@ -273,6 +261,14 @@ function RecipePagination({ locale, page, totalPages, previous, next }: {
     {previous ? <Link to={previous} rel="prev">{text.previous}</Link> : null}
     <span>{text.page} {page} / {totalPages}</span>
     {next ? <Link to={next} rel="next">{text.next}</Link> : null}
+    {library && page === 1 && totalPages > 2 ? <div className="recipe-library-pages">
+      <span aria-current="page">{page}</span>
+      {Array.from({ length: totalPages - 1 }, (_, index) => {
+        const target = index + 2;
+        return <Link key={target} to={recipeLibraryPagePath(locale, target)}
+          aria-label={`${text.page} ${target}`}>{target}</Link>;
+      })}
+    </div> : null}
   </nav>;
 }
 
@@ -335,7 +331,6 @@ function RecipeCard({ recipe, index, locale, headingLevel = 2, avifSrc, library,
   const [avifFailed, setAvifFailed] = useState(false);
   const labels = recipeUi[locale];
   const Heading = headingLevel === 3 ? "h3" : "h2";
-  const titleId = useId();
   const dietLabel = recipe.dietClass === "keto" ? labels.keto : recipe.dietClass ? labels.vhh : null;
   const meta = [recipe.timeTotalMin ? `${recipe.timeTotalMin} ${labels.minutes}` : null, recipe.difficulty].filter(Boolean).join(" · ");
   const webpFallback = recipe.image && !imageFailed ? <img className="recipe-card__image"
@@ -351,19 +346,19 @@ function RecipeCard({ recipe, index, locale, headingLevel = 2, avifSrc, library,
       else setImageFailed(true);
     }} /> : null;
   return <article className="recipe-card">
-    <Link className="recipe-card__link" to={recipe.routePath} aria-labelledby={titleId} onClick={rememberCard}>
-      {webpFallback
-        ? avifSrc && !avifFailed ? <picture>
-          <source type="image/avif" media={recipeCardAvifMedia} srcSet={avifSrc} />
-          {webpFallback}
-        </picture> : webpFallback
-        : <span className="recipe-card__image recipe-card__image--placeholder">{labels.imageUnavailable}</span>}
-      <span className="recipe-card__content">
-        <span className="recipe-card__badges">{[recipe.category, ...(recipe.additionalCategories ?? [])].map(category => <span key={category} className="recipe-card__category">{labels.category[category]}</span>)}{dietLabel ? <span className="recipe-card__diet">{dietLabel}</span> : null}</span>
-        {meta ? <span className="recipe-card__meta">{meta}</span> : null}
-        <Heading className="recipe-card__title" id={titleId}>{recipe.title}</Heading>
-        <span className="recipe-card__description">{recipe.description}</span>
-      </span>
-    </Link>
+    {webpFallback
+      ? avifSrc && !avifFailed ? <picture>
+        <source type="image/avif" media={recipeCardAvifMedia} srcSet={avifSrc} />
+        {webpFallback}
+      </picture> : webpFallback
+      : <span className="recipe-card__image recipe-card__image--placeholder">{labels.imageUnavailable}</span>}
+    <div className="recipe-card__content">
+      <span className="recipe-card__badges">{[recipe.category, ...(recipe.additionalCategories ?? [])].map(category => <span key={category} className="recipe-card__category">{labels.category[category]}</span>)}{dietLabel ? <span className="recipe-card__diet">{dietLabel}</span> : null}</span>
+      {meta ? <span className="recipe-card__meta">{meta}</span> : null}
+      <Heading className="recipe-card__title">
+        <Link className="recipe-card__link" to={recipe.routePath} onClick={rememberCard}>{recipe.title}</Link>
+      </Heading>
+      <span className="recipe-card__description">{recipe.description}</span>
+    </div>
   </article>;
 }

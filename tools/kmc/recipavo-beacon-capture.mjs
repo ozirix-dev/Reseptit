@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // Recipavo #1108 / PR #1170: Cloudflare Web Analytics -beaconin sieppaustesti.
 //
-// Ajo (PowerShell tai cmd, ei vaadi admin-oikeuksia):
-//   node beacon-capture.mjs --sha <full-commit-sha>
+// Vain historiallisille versioille, joissa on suostumus ja beacon (#1213).
+//   node tools/kmc/recipavo-beacon-capture.mjs --sha 6ca05f46decafdc64b9aa1e43bac583cb4724d46
 // Valinnat:
 //   --workdir <polku>     Uusi, olematon työhakemisto olemassa olevan Git-työpuun ulkopuolella
 //                         (oletus: uusi yksilöllinen hakemisto järjestelmän tempissä)
@@ -134,6 +134,12 @@ function selfTestWorkspace(eol) {
   assert.throws(() => validateCaptureMode({ sha, skipBuild: true }), /skip-build/);
   assert.throws(() => validateCaptureMode({ sha, explicitSha: true, dist: "old-dist" }), /SHA-varmennettu/);
   validateCaptureMode({ sha, dist: "old-dist" });
+  mkdirSync(path.join(second, "assets"));
+  const entry = path.join(second, "assets", "app.js");
+  writeFileSync(entry, "void 0");
+  assert.throws(() => requireHistoricalBeacon(second), /historiallinen testikoonti/);
+  writeFileSync(entry, JSON.stringify(FAKE_TOKEN));
+  requireHistoricalBeacon(second);
   console.log("PASS:", eol, "workspace isolation, existing/dirty repo protection, pinned checkout and build provenance. Synthetic fixtures:", fixture);
 }
 
@@ -170,6 +176,7 @@ validateCaptureMode({ sha, explicitSha: sha, dist: distInput, skipBuild: flag("-
 if (flag("--chrome") || process.env.BEACON_CAPTURE_CHROME) {
   throw new Error("HOLD: Chrome-valinta ei ole käytössä. Käytä --brave <polku>.");
 }
+if (distInput) requireHistoricalBeacon(path.resolve(distInput));
 const bravePath = resolveBravePath(opt("--brave"));
 const workdir = createCaptureWorkspace(opt("--workdir"));
 const imageRoot = opt("--image-root");
@@ -202,6 +209,9 @@ function prepare() {
     return;
   }
   const actual = checkoutCaptureRevision(repoDir, REPO_URL, sha);
+  if (!isFile(path.join(siteDir, "src/features/privacy/cloudflare-beacon.ts"))) {
+    throw new Error("HOLD: historiallinen beacon-toteutus puuttuu tästä revisiosta.");
+  }
   buildNotes.push(`Commit: ${actual}`);
   if (!existsSync(path.join(siteDir, "node_modules"))) run("npm", ["ci", "--no-audit", "--no-fund"], { cwd: siteDir });
   const env = { ...process.env, RECIPAVO_BUILD_TARGET: "production", VITE_RECIPAVO_CF_BEACON_TOKEN: FAKE_TOKEN };
@@ -354,6 +364,7 @@ function guessDropReason(body, pageAtCall) {
 
 // ---------------------------------------------------------------- testiajo
 async function capture() {
+  if (!distInput) requireHistoricalBeacon(distDir);
   const require = createRequire(path.join(existsSync(siteDir) ? siteDir : process.cwd(), "package.json"));
   let playwright;
   try { playwright = require("playwright"); } catch {
@@ -362,7 +373,7 @@ async function capture() {
   const { chromium } = playwright;
   if (!isFile(path.join(distDir, "index.html"))) throw new Error("dist/index.html puuttuu: " + distDir);
   const distIndex = readFileSync(path.join(distDir, "index.html"), "utf8");
-  buildNotes.push(`Keksitty beacon-token löytyy buildista: ${readDistHasToken() ? "kyllä" : "EI (tarkista VITE_RECIPAVO_CF_BEACON_TOKEN)"}`);
+  buildNotes.push("Keksitty beacon-token löytyy buildista.");
   if (!/recipavo\.com/.test(distIndex)) buildNotes.push("Varoitus: dist/index.html ei mainitse recipavo.com-osoitetta; onko build tuotantokohteelle?");
 
   const launchArgs = ["--host-resolver-rules=MAP www.recipavo.com 127.0.0.1, MAP recipavo.com 127.0.0.1, MAP cloudflareinsights.com 127.0.0.1, MAP plausible.io 127.0.0.1"];
@@ -392,11 +403,12 @@ async function capture() {
   return scenarios;
 }
 
-function readDistHasToken() {
-  const assets = path.join(distDir, "assets");
+function requireHistoricalBeacon(directory) {
+  const assets = path.join(directory, "assets");
   try {
-    return readdirSync(assets).filter(f => f.endsWith(".js")).some(f => readFileSync(path.join(assets, f), "utf8").includes(FAKE_TOKEN));
-  } catch { return false; }
+    if (readdirSync(assets).some(f => f.endsWith(".js") && readFileSync(path.join(assets, f), "utf8").includes(FAKE_TOKEN))) return;
+  } catch { /* Missing or unreadable assets cannot be verified. */ }
+  throw new Error("HOLD: vain historiallinen testikoonti, jossa on keksitty beacon-token.");
 }
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 

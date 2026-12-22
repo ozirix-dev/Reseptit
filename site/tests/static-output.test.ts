@@ -1,3 +1,5 @@
+import publicSecurityHeaders from "../../scripts/recipavo-public-security-headers.json" with { type: "json" };
+import { activeScripts } from "../scripts/seo-audit";
 import { siteTarget } from "../src/content/site-target";
 import { recipavoHeroCopy } from "../src/features/recipes/recipavo-hero";
 import { homepagePickLimit } from "../src/features/recipes/home-preview";
@@ -1221,6 +1223,22 @@ test("the FI coconut curry displays its allergen note on the static recipe page"
   assert.match(visiblePage, /Tarkista oman pakkauksen ainesosat/);
 });
 
+test("each library root links directly to every later page without JavaScript", async () => {
+  for (const locale of ["fi", "en", "sv", "th"] as const) {
+    const count = siteContent.recipes.filter(recipe => recipe.locale === locale).length;
+    const total = Math.ceil(count / recipeLibraryPageSize);
+    const root = recipeLibraryPagePath(locale);
+    const html = await readFile(path.join(dist, root.slice(1), "index.html"), "utf8");
+    const nav = html.match(/<nav class="recipe-pagination"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
+    assert.ok(nav, root);
+    const links = [...nav.matchAll(/<a\b[^>]* href="([^"]+)"/g)].map(match => match[1]);
+    const expected = Array.from({ length: total - 1 }, (_, i) => recipeLibraryPagePath(locale, i + 2));
+    assert.deepEqual(new Set(links), new Set(expected), root);
+    assert.match(nav, /rel="next"/);
+    assert.doesNotMatch(nav, /rel="prev"/);
+  }
+});
+
 test("difficulty is localized in every affected recipe page and library card", async () => {
   assert.equal(recipeDifficultyLabel("helppo", "fi"), "helppo");
   assert.equal(recipeDifficultyLabel(null, "en"), null);
@@ -1849,6 +1867,35 @@ test("translation self-review corrections are present in static HTML and recipe 
     assert.equal(schema.name, recipe.title);
     assert.ok(html.includes(`rel="canonical" href="${siteTarget.baseUrl}${recipe.routePath}"`));
   }
+});
+
+test("the public script policy covers only the reviewed inline scripts across routes", async () => {
+  const { createHash } = await import("node:crypto");
+  const scriptSources = (policy: string) => policy.match(/(?:^|;\s*)script-src ([^;]+)/)?.[1].split(" ") ?? [];
+  const sources = scriptSources(publicSecurityHeaders["Content-Security-Policy"]);
+  // The monitoring policy also needs script-src, otherwise default-src 'self' reports our inline scripts.
+  assert.deepEqual(sources, scriptSources(publicSecurityHeaders["Content-Security-Policy-Report-Only"]));
+  assert.deepEqual(sources.filter(source => !source.startsWith("'sha256-")), [
+    "'self'", "https://challenges.cloudflare.com",
+  ]);
+  for (const policy of Object.values(publicSecurityHeaders)) {
+    assert.doesNotMatch(policy, /cloudflareinsights\.com|plausible\.io/i);
+  }
+  const hashes = new Set(sources.filter(source => source.startsWith("'sha256-")));
+  const seen = new Set<string>();
+  for (const route of Object.keys(contentManifest)) {
+    const html = await readFile(path.join(dist, route.slice(1), "index.html"), "utf8");
+    for (const { attributes, content } of activeScripts(html)) {
+      if (attributes.src || ["application/json", "application/ld+json"].includes(attributes.type)) continue;
+      // HTML parsing normalizes CRLF before the browser checks a script hash.
+      const hash = createHash("sha256").update(content.replace(/\r\n?/g, "\n")).digest("base64");
+      const source = "'sha256-" + hash + "'";
+      assert.ok(hashes.has(source), route + ": unexpected inline script " + source);
+      seen.add(source);
+    }
+  }
+  assert.equal(seen.size, 2, "image priority and early focus");
+  assert.deepEqual(seen, hashes, "no stale script hashes");
 });
 
 test("responsive image metadata reaches every route, SEO and matching preloads", async () => {

@@ -143,3 +143,9 @@ export function RecipeAbout({ locale }: { locale: RecipeLocale }) {
     <a href="https://github.com/ozirix-dev/Reseptit/issues">{labels.feedback}</a>
   </div></details><RecipeCopyright locale={locale} /></>;
 }
+
+export function recipeCuisineLabel(recipe: Pick<RecipeEntry, "locale" | "cuisine">): string | undefined {
+  const labels = toolUi[recipe.locale].cuisines;
+  return recipe.cuisine && Object.hasOwn(labels, recipe.cuisine)
+    ? labels[recipe.cuisine as keyof typeof labels] : undefined;
+}

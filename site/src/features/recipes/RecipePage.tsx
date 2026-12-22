@@ -15,13 +15,12 @@ import { Link, useLocation, useNavigate, useNavigationType, useOutletContext, ty
 import { useContent } from "@/lib/content";
 import { glycemicLoadPath, recipeIndexPath, recipeLocaleFromPath, recipeUi } from "./recipe-i18n";
 import { formatRecipeIngredient, hasFractionalEgg, ingredientNumberLocales, nextServingCount } from "./servings";
-import { NutritionEvidenceDisclosure, toolUi } from "./recipe-tools";
-import { recipeInstructionId } from "./instruction-metadata";
+import { NutritionEvidenceDisclosure, recipeCuisineLabel, toolUi } from "./recipe-tools";
+import { linkedMethodHtml, recipeInstructionId } from "./instruction-metadata";
 import { publishedGlycemicLoadForRecipe } from "./glycemic-load-display";
 import { sourceReviewNotice } from "./source-review-notices";
 import { withholdF25Nutrition, f25ExplicitUndefinedGkLabel } from "./f25-nutrition-withhold";
 
-import { track } from "@/features/privacy/analytics";
 import { articles, articlePath } from "@/features/blog/blog-data";
 
 function RecipeHeroImage({ image }: { image: RecipeImage }) {
@@ -158,21 +157,21 @@ function RecipePageContent({ entry, visit }: { entry: string | null; visit: stri
       ? recipe.notesHtml.replace("<strong>GK: ei määritetty.</strong>", "<strong>Numeerista GK-arvoa ei ole määritetty.</strong>")
       : recipe.notesHtml)
     : recipe.notesHtml;
+  const cuisine = recipeCuisineLabel(recipe);
   return <article className="page-section recipe-page"><div className="container container--narrow">
     <nav className="article-breadcrumbs" aria-label={labels.breadcrumb}><Link to={recipe.locale === "fi" ? "/" : `/${recipe.locale === "sv" ? "sv/recept" : `${recipe.locale}/recipes`}/`}>{labels.indexTitle}</Link><span aria-hidden="true">/</span><span>{recipe.title}</span></nav>
     <header className="recipe-header"><p className="eyebrow">{[recipe.category, ...(recipe.additionalCategories ?? [])].map(category => labels.category[category]).join(" · ")}</p><h1>{recipe.title}</h1><p className="article-excerpt">{recipe.description}</p>
-      <div className="recipe-facts">{recipe.timeTotalMin ? <span>{recipe.timeTotalMin} {labels.minutes}</span> : null}{recipe.difficulty ? <span>{labels.difficulty}: {recipe.difficulty}</span> : null}</div>
+      <div className="recipe-facts">{cuisine ? <span>{cuisine}</span> : null}{recipe.timeTotalMin ? <span>{recipe.timeTotalMin} {labels.minutes}</span> : null}{recipe.difficulty ? <span>{labels.difficulty}: {recipe.difficulty}</span> : null}</div>
       <div className="recipe-actions"><Link to={{ search, hash: "#recipe-instructions" }} state={{ recipeCookingVisit: visit }} onClick={event => {
         if (event.button !== 0 || event.metaKey || event.altKey || event.ctrlKey || event.shiftKey) return;
-        track("View Instructions");
         document.getElementById("recipe-instructions")?.focus();
-      }}>{tools.jump}</Link>{hydrated ? <button type="button" onClick={() => { track("Print Recipe"); window.print(); }}>{tools.print}</button> : null}<RecipeFeedbackButton locale={locale} recipeId={recipe.recipeId} pagePath={recipe.routePath} /></div>
+      }}>{tools.jump}</Link>{hydrated ? <button type="button" onClick={() => window.print()}>{tools.print}</button> : null}<RecipeFeedbackButton locale={locale} recipeId={recipe.recipeId} pagePath={recipe.routePath} /></div>
     </header>
     {reviewNotice ? <aside className="recipe-panel" role="note" data-f25-source-hold={recipe.recipeId}><h2>{reviewNotice.heading}</h2><p>{reviewNotice.details}</p><p>{reviewNotice.allergens}</p></aside> : null}
     {recipe.image ? <RecipeHeroImage key={recipe.image.src} image={recipe.image} /> : null}
     <p className="print-servings">{tools.servings}: {servings}</p>
     <div className="recipe-layout">
-      <section className="recipe-panel recipe-ingredients" aria-labelledby="recipe-ingredients-title"><div className="recipe-panel__heading"><h2 id="recipe-ingredients-title">{labels.ingredients}</h2><div className="serving-control" role="group" aria-labelledby="recipe-batch-label"><span id="recipe-batch-label">{portionWords.batch}</span>{hydrated ? <button type="button" aria-label={labels.decrease} disabled={servings <= 1} onClick={() => { track("Adjust Servings"); setServings((value) => nextServingCount(value, -1)); }}>−</button> : null}<output aria-live="polite">{servings}</output>{hydrated ? <button type="button" aria-label={labels.increase} onClick={() => { track("Adjust Servings"); setServings((value) => nextServingCount(value, 1)); }}>+</button> : null}</div></div>
+      <section className="recipe-panel recipe-ingredients" aria-labelledby="recipe-ingredients-title"><div className="recipe-panel__heading"><h2 id="recipe-ingredients-title">{labels.ingredients}</h2><div className="serving-control" role="group" aria-labelledby="recipe-batch-label"><span id="recipe-batch-label">{portionWords.batch}</span>{hydrated ? <button type="button" aria-label={labels.decrease} disabled={servings <= 1} onClick={() => setServings(value => nextServingCount(value, -1))}>−</button> : null}<output aria-live="polite">{servings}</output>{hydrated ? <button type="button" aria-label={labels.increase} onClick={() => setServings(value => nextServingCount(value, 1))}>+</button> : null}</div></div>
         <ul className="ingredient-list">{ingredients.map((ingredient, index) =>
           <li key={`${ingredient.item}-${index}`}>{formatRecipeIngredient(ingredient, servings, recipe.servings, locale)}</li>)}</ul>
         {ingredients.some(ingredient => hasFractionalEgg(ingredient, servings, recipe.servings))
@@ -198,15 +197,13 @@ function RecipePageContent({ entry, visit }: { entry: string | null; visit: stri
               return hydrated ? <li key={id} id={id} data-complete={completed.includes(index)}><div>
                 <label className="recipe-step-toggle"><input ref={index === 0 ? firstStep : undefined} type="checkbox" aria-label={`${tools.completed}: ${index + 1}`} aria-describedby={`${id}-text`} checked={completed.includes(index)} onChange={(event) => {
                   const checked = event.currentTarget.checked;
-                  if (checked && completed.length === 0) track("Start Cooking");
-                  if (checked && completed.length + 1 === recipe.instructionStepsHtml?.length) track("Complete Recipe");
                   setCompleted(values => checked ? [...values, index] : values.filter(value => value !== index));
                 }} /></label>
                 <div className="recipe-step-text" id={`${id}-text`} dangerouslySetInnerHTML={{ __html: step }} />
               </div></li> : <li key={id} id={id} dangerouslySetInnerHTML={{ __html: step }} />;
             })}
           </ol></div>
-        </> : <div className="rich-text" dangerouslySetInnerHTML={{ __html: recipe.instructionsHtml }} />}
+        </> : <div className="rich-text" dangerouslySetInnerHTML={{ __html: linkedMethodHtml(recipe) ?? recipe.instructionsHtml }} />}
       </section>
       <section className="recipe-panel recipe-nutrition" data-nutrition-scope="ORIGINAL_RECIPE"><h2>{hasGkVariant ? gkScopeUi[locale].originalNutrition : tools.nutritionAndGk}</h2>{hasGkVariant?<p className="recipe-disclosure" data-macro-separation="gk-only"><strong>{gkScopeUi[locale].macroNotice}</strong></p>:null}
         <section className="recipe-nutrition__serving" aria-labelledby="recipe-nutrition-serving-title" data-print-recipe-nutrition>

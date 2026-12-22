@@ -250,7 +250,9 @@ test('production stamping installs public security headers in the global static 
   for (const invalid of [
     emitted + 'x-frame-options: DENY\n',
     emitted + '  ! Content-Security-Policy\n',
-    emitted.replace('Strict-Transport-Security: max-age=86400', 'Strict-Transport-Security: max-age=0'),
+    emitted.replace(/; script-src [^;\r\n]+/, ''),
+    emitted.replace('Strict-Transport-Security: max-age=31536000', 'Strict-Transport-Security: max-age=86400'),
+    emitted.replace('Strict-Transport-Security: max-age=31536000', 'Strict-Transport-Security: max-age=0'),
     revision + assets + global,
   ]) {
     await writeFile(headerFile, invalid);
@@ -526,8 +528,8 @@ test('release workflow can only be launched manually, with a protected environme
   assert.equal(text.split('cloudflare "$RELEASE_SHA"').length - 1,2);
   assert.match(text,/--yes wrangler@4\.165\.0 pages deploy/);
   assert.match(text,/recipavo-actions-release-gate\.mjs functions site/);
-  assert.match(text,/CF_BEACON_TOKEN: \$\{\{ vars\.RECIPAVO_CF_BEACON_TOKEN \}\}/);
-  assert.ok(text.indexOf('export VITE_RECIPAVO_CF_BEACON_TOKEN') < text.indexOf('npm run build:production'));
+  assert.doesNotMatch(text,/vars\.RECIPAVO_CF_BEACON_TOKEN|export VITE_RECIPAVO_CF_BEACON_TOKEN/);
+  assert.match(text,/unset VITE_RECIPAVO_CF_BEACON_TOKEN\s+npm run build:production/);
 });
 
 test('Recipe book activation requires explicit ON authorization for the exact SHA and locked runtime',async()=>{
