@@ -3045,6 +3045,14 @@
       "sha256": "e40cf755ff99bde94dd3be6a3afc47cbc583a7b3d614dbf28e146e63e03d205c"
     },
     {
+      "path": "paaruoat/uunikasvis-linssikeitto.webp",
+      "approved": true,
+      "role": "production-source",
+      "build": true,
+      "bytes": 143980,
+      "sha256": "f84edb1b073065a3a466f4567e8b7c15ea7fb3c891fce07a7a82934b43c2af8a"
+    },
+    {
       "path": "paaruoat/uunilohi-smetanalla.webp",
       "approved": true,
       "role": "production-source",
@@ -3249,14 +3257,14 @@
       "read-only-ci-secret",
       "verified-upload"
     ],
-    "key": "inputs/deb3a2359a10e361caaecc3c573fa1c5d7c34005638978a6f998aed7db094f41/358f3264119df8ee21cc453187dcca70d8b641159c12ac994bb40fc0a58bf4c4.zip",
-    "bundleSha256": "358f3264119df8ee21cc453187dcca70d8b641159c12ac994bb40fc0a58bf4c4",
+    "key": "inputs/c9369bb50e964f5867c938a59d4099cfebf7b992cb66017aef338af97a39aa61/5a8dcd24d1ca078453b7e568632874434e2213965489e4d629e044c972632524.zip",
+    "bundleSha256": "5a8dcd24d1ca078453b7e568632874434e2213965489e4d629e044c972632524",
     "storageClass": "Standard",
     "verification": {
-      "asOf": "2026-11-20T09:27:34.814935+00:00",
+      "asOf": "2026-12-22T23:50:07.869515+00:00",
       "status": "PRIVATE_CLOUD_UPLOAD_READBACK_PASS",
-      "files": 396,
-      "bytes": 82807820,
+      "files": 397,
+      "bytes": 83012918,
       "uploadResponseStatus": 200,
       "storedObjectSha256Verified": true,
       "publicDevelopmentUrl": false,
