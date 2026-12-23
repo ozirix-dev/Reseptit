@@ -350,7 +350,7 @@ async function buildRecipes(): Promise<RecipeEntry[]> {
     const kitchenIngredients = ingredientList.items.some((item, index) => {
       const original = publicIngredients[index];
       return item.amount !== original.amount || item.unit !== original.unit || item.item !== original.item ||
-        item.note !== original.note || item.eggSingular !== undefined;
+        item.note !== original.note || item.eggSingular !== undefined || item.eggGramsRoundingStepG !== undefined;
     }) ? ingredientList.items : undefined;
     const nutritionNotesTitle = {
       fi: "Ainesten ravintolaskenta", en: "Ingredient nutrition estimates",

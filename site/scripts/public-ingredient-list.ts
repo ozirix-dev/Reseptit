@@ -1,5 +1,5 @@
 import type { RecipeIngredient, RecipeLocale } from "../src/types/content";
-import { reviewedEggCounts } from "./reviewed-egg-counts";
+import { reviewedEggCounts, roundedEggGramRows } from "./reviewed-egg-counts";
 import { nutritionIngredientNotes, preparationIngredientNotes, shorterIngredientNotes } from "./reviewed-ingredient-notes";
 
 type EggPart = "whole" | "yolk" | "white";
@@ -115,6 +115,11 @@ export function projectIngredientList(
         ingredient.amount !== reviewed[0] || !["g", "กรัม"].includes(ingredient.unit))) {
       throw new Error(`Stale kitchen egg count at ${recipeId}/${locale} ingredient ${index + 1}`);
     }
+    const roundedGramEgg = aligned ? roundedEggGramRows[recipeId]?.[index] : undefined;
+    if (roundedGramEgg && (source?.amount !== roundedGramEgg[0] || source.unit !== "g" ||
+        ingredient.amount !== roundedGramEgg[0] || !["g", "กรัม"].includes(ingredient.unit))) {
+      throw new Error(`Stale rounded kitchen egg grams at ${recipeId}/${locale} ingredient ${index + 1}`);
+    }
     const part = source && (reviewed ? (/keltuai/u.test(source.item) ? "yolk" : "whole") :
       source.unit === "kpl" ? eggPart(source.item) : undefined);
     const sourceEdit = shorterIngredientNotes[sourceNote];
@@ -144,7 +149,10 @@ export function projectIngredientList(
       }
     }
 
-    if (!part || !source) return { ...ingredient, item: appendDetail(item, detail, locale) };
+    if (!part || !source) return {
+      ...ingredient, item: appendDetail(item, detail, locale),
+      ...(roundedGramEgg ? { eggGramsRoundingStepG: roundedGramEgg[1] } : {}),
+    };
     const size = source.item.startsWith("keskikokoinen") || sourceNote === "noin 2 keskikokoista kananmunaa" ||
       sourceNote === "noin yksi keskikokoinen muna" || sourceNote === "pohjaan, noin 2 keskikokoista munaa" ? "medium" :
       source.item.startsWith("isoa") || sourceNote === "noin viisi isoa kananmunaa" ? "large" : undefined;
