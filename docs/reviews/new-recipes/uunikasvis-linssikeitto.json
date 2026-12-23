@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "recipe_id": "uunikasvis-linssikeitto",
+  "source_path": "reseptit/paaruoat/uunikasvis-linssikeitto.md",
+  "source_sha256": "fa9f239261b3ee7822b3b223f212291ce67d9727ea26e08497c214f8e8f1d1d0",
+  "decision": "approved",
+  "reviewed_by": "Grok (Reseptit-projekti, sisältö- ja lähdearvio)",
+  "reviewed_at": "2026-12-23",
+  "origin": {
+    "kind": "adaptation",
+    "sources": ["https://www.martat.fi/reseptit/taytelainen-kasviskeitto/"]
+  },
+  "nutrition_evidence": "docs/nutrition/reviews/uunikasvis-linssikeitto.md",
+  "checks": {
+    "duplicates": {"status": "pass", "notes": "Paikallinen changed-content-validaattori läpäisi identiteetin; recipe_id/url_slug löytyi haussa vain uudesta tiedostosta. Grok ei nähnyt estävää päällekkäisyyttä näillä tiedoilla."},
+    "ingredients": {"status": "pass", "notes": "Grok vertasi ainesmäärät Marttojen lähteeseen. 500 g kasvismäärän perustelu täsmennettiin ennen uusinta-arviota."},
+    "method": {"status": "pass", "notes": "Grok vertasi valmistusvaiheet lähteeseen. Viinietikka siirrettiin kattilaan ennen keittoa ja uusinta-arvio oli PASS."},
+    "food_safety": {"status": "pass", "notes": "Grok tarkisti kypsennyksen pehmeyteen asti, soseutuksen ja pakkausmerkintöihin sidotun allergeenivaroituksen; ei olennaista puutetta."},
+    "servings_and_time": {"status": "pass", "notes": "Grok tarkisti Marttojen kuusi annosta ja arvioi 30 minuutin kokonaisajan kohtuulliseksi esivalmistelun, keiton ja soseutuksen kanssa."},
+    "nutrition": {"status": "pass", "notes": "Grok hyväksyi numeeristen arvojen pidättämisen: lähteen arvot eivät vastaa sovitusta ja tuotteiden tiedot sekä saanto puuttuvat. PASS koskee pidätystä, ei laskettua arvoa."},
+    "glycemic": {"status": "unavailable", "notes": "Grok vahvisti, ettei annoskohtaiselle imeytyvälle hiilihydraatille tai tähän ruokaan sopivalle GI:lle ole näyttöä. Numeerista GK:ta tai luokkaa ei julkaista."}
+  },
+  "independent_review": {
+    "url": "https://grok.com/project/c16e0927-913e-44f5-80c3-7186d9497a13?chat=81d14ec4-c66d-4852-bfa3-b254a02ab32a",
+    "base": "82537c3353173582ca269837da51bad2afea5012",
+    "scope": "FI-sisältö, Marttojen lähde, ruokaturvallisuus, annokset ja aika sekä ravinto- ja GK-lukujen pidätys. Lopullinen status: published -delta katselmoitu. Ei kuva-, CI-, PR- tai tuotantopäätös."
+  }
+}
