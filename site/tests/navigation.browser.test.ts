@@ -837,6 +837,16 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
         const withdraw = dialog.getByRole("button", { name: copy.withdraw + ":" });
         await withdraw.waitFor();
         const save = dialog.getByRole("button", { name: copy.save, exact: true });
+        // Exercise the first possible frame after a response, before React
+        // would normally have time to re-enable or mount the focus target.
+        const runNextFrameEarly = () => page.evaluate(() => {
+          const frame = window.requestAnimationFrame;
+          window.requestAnimationFrame = callback => {
+            window.requestAnimationFrame = frame;
+            queueMicrotask(() => callback(performance.now()));
+            return 0;
+          };
+        });
         let release!: () => void;
         control.gate = new Promise<void>(resolve => { release = resolve; });
         control.lostWrite = true;
@@ -848,6 +858,7 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
           assert.equal(await close.isDisabled(), true);
           assert.equal(await newRecipe.isDisabled(), true);
           assert.equal(await save.isDisabled(), true);
+          await runNextFrameEarly();
         } finally { release(); }
         const retry = dialog.getByRole("button", { name: copy.retry, exact: true });
         await assertFocused(retry);
@@ -860,7 +871,8 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
         await dialog.getByRole("button", { name: "Synthetic recovery recipe", exact: true }).waitFor();
         assert.equal(await retry.isVisible(), true, "a list read is not a write receipt");
         control.failList = true;
-        await retry.click();
+        await runNextFrameEarly();
+        await retry.press("Enter");
         await dialog.getByText(copy.saved + " " + copy.refreshFailed, { exact: true }).waitFor();
         assert.equal(writes.length, 2);
         assert.deepEqual(writes[1], writes[0], "retry preserves request ID and entire payload");
@@ -870,7 +882,19 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
         const existing = dialog.getByRole("button", { name: "Synthetic recovery recipe", exact: true });
         await privateTitle.fill("Synthetic edited title");
         await existing.click();
-        await keep.click();
+        // Move focus after cancelling the confirmation but before its pending
+        // frame. Returning to the opener must not override this new choice.
+        await keep.evaluate((button, refreshLabel) => {
+          const refresh = Array.from(button.closest("dialog")!.querySelectorAll("button"))
+            .find(node => node.textContent === refreshLabel)!;
+          const moved = new Promise<void>(resolve => requestAnimationFrame(() => {
+            refresh.focus();
+            requestAnimationFrame(() => resolve());
+          }));
+          (button as HTMLButtonElement).click();
+          return moved;
+        }, copy.refresh);
+        await assertFocused(dialog.getByRole("button", { name: copy.refresh, exact: true }));
         assert.equal(await privateTitle.inputValue(), "Synthetic edited title");
         control.failOpen = true;
         await existing.click();
@@ -914,7 +938,8 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
           await dialog.getByRole("button", { name: copy.refresh, exact: true }).waitFor();
         };
         await signIn();
-        await existing.click();
+        await runNextFrameEarly();
+        await existing.press("Enter");
         await assertFocused(privateTitle);
         await privateNotes.fill("Synthetic conflict draft");
         control.conflictWrite = true;

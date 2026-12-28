@@ -82,6 +82,7 @@ export default function RecipeBookDialog({ config, locale, onClose }: { config: 
   const codeInput = useRef<HTMLInputElement>(null);
   const newRecipeButton = useRef<HTMLButtonElement>(null);
   const refreshButton = useRef<HTMLButtonElement>(null);
+  const nextRequestFocus = useRef<{ origin: Element | null; target: () => HTMLElement | null } | null>(null);
   const nextAuthFocus = useRef<"email" | "code" | "book" | null>(null);
   const nextPageFocus = useRef<{ kind: PageKind; origin: HTMLElement; index: number | null; onlyIfRemoved?: boolean } | null>(null);
   const continueButton = useRef<HTMLButtonElement>(null);
@@ -121,6 +122,19 @@ export default function RecipeBookDialog({ config, locale, onClose }: { config: 
     }
   }, [pending, sent, token]);
 
+  // A response can arrive before React mounts the retry button or enables
+  // the editor. Schedule the frame only after that DOM update has committed.
+  useLayoutEffect(() => {
+    if (pending || !nextRequestFocus.current) return;
+    const { origin, target } = nextRequestFocus.current;
+    nextRequestFocus.current = null;
+    requestAnimationFrame(() => {
+      const active = document.activeElement;
+      if (busy.current || (active && active !== origin && active !== document.body)) return;
+      target()?.focus();
+    });
+  });
+
   // Keep the initiating control focusable during the read. After React has
   // committed the appended rows, move only the focus that still belongs to it.
   useLayoutEffect(() => {
@@ -139,6 +153,8 @@ export default function RecipeBookDialog({ config, locale, onClose }: { config: 
 
   function restoreFocus(origin: HTMLElement | null) {
     requestAnimationFrame(() => {
+      const active = document.activeElement;
+      if (active && active !== document.body && active !== origin) return;
       if (origin?.isConnected && origin.getClientRects().length && !origin.matches(":disabled")) origin.focus();
       else if (emailInput.current?.isConnected && !emailInput.current.disabled) emailInput.current.focus();
       else if (closeButton.current?.isConnected && !closeButton.current.disabled) closeButton.current.focus();
@@ -167,6 +183,7 @@ export default function RecipeBookDialog({ config, locale, onClose }: { config: 
 
   function resetSession() {
     nextAuthFocus.current = "email";
+    nextRequestFocus.current = null;
     nextPageFocus.current = null;
     setEmail(""); setToken(""); setBook(initialBook); setBookLoaded(false); setQueue([]); setRecipe(null); setFields(editable());
     setRecipeCursor(null); setProposalCursor(null); setEditorCursor(null);
@@ -174,9 +191,9 @@ export default function RecipeBookDialog({ config, locale, onClose }: { config: 
     setBadInput(false); setUnresolved(false); setIntent(null);
   }
 
-  async function execute(work: () => Promise<void>) {
+  async function execute(work: () => Promise<void>, focusAfter?: () => HTMLElement | null,
+    origin = document.activeElement) {
     if (busy.current) return;
-    const origin = document.activeElement;
     busy.current = true;
     setPending(true); setNotice("");
     try { await work(); }
@@ -186,16 +203,17 @@ export default function RecipeBookDialog({ config, locale, onClose }: { config: 
         resetSession(); setNotice(lost ? copy.lost : copy.signInAgain);
       } else if (lastRequest.current) {
         setNotice(copy.unclear);
-        requestAnimationFrame(() => {
-          const active = document.activeElement;
-          if (active === origin || active === null || active === document.body) retryButton.current?.focus();
-        });
+        focusAfter = () => retryButton.current;
       } else if (error instanceof BookError && error.code === "40001") {
         setNotice(copy.stale);
       } else if (error instanceof BookError && error.code === "23R01") {
         setNotice(copy.limit);
       } else setNotice(copy.error);
-    } finally { busy.current = false; setPending(false); }
+    } finally {
+      if (focusAfter && !nextAuthFocus.current) nextRequestFocus.current = { origin, target: focusAfter };
+      busy.current = false;
+      setPending(false);
+    }
   }
 
   async function refresh(accessToken: string, beforeUpdate?: (proposals: Book["proposals"]) => void) {
@@ -342,15 +360,7 @@ export default function RecipeBookDialog({ config, locale, onClose }: { config: 
   function retryWrite() {
     const request = lastRequest.current;
     if (!request) return;
-    const origin = document.activeElement;
-    void execute(request.retry).then(() => requestAnimationFrame(() => {
-      // A retry can remove its button. Restore that lost focus, but preserve
-      // a later user choice made before this deferred callback runs.
-      const active = document.activeElement;
-      if (active !== origin && active !== null && active !== document.body) return;
-      if (lastRequest.current) retryButton.current?.focus();
-      else (recipeTitle.current ?? emailInput.current ?? closeButton.current)?.focus();
-    }));
+    void execute(request.retry, () => recipeTitle.current ?? emailInput.current ?? closeButton.current);
   }
 
   function authenticate(event: FormEvent) {
@@ -459,7 +469,7 @@ export default function RecipeBookDialog({ config, locale, onClose }: { config: 
             const opened = await client.open(token, item.id);
             if (opened) { open(opened); didOpen = true; }
             else setNotice(copy.notFound);
-          }).then(() => restoreFocus(didOpen ? recipeTitle.current : opener));
+          }, () => didOpen ? recipeTitle.current : opener, opener);
         });
       }}>{item.title}</button></li>)}</ul>
       {recipeCursor && <button type="button" aria-disabled={pending} data-book-page-more="recipes" onClick={event => loadMore("recipes", event.currentTarget)}>{copy.moreRecipes}</button>}
