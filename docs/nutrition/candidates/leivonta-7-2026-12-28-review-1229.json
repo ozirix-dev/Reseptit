@@ -1,0 +1,4038 @@
+{
+  "schema_version": 1,
+  "workflow": "NON_PUBLIC_NUTRITION_CANDIDATE_REVIEW",
+  "status": "HOLD_NOT_PUBLISHABLE",
+  "prepared_by": "Codex",
+  "signature": "Kirjoittaja · Codex · Reseptit #1229 · toteuttaja",
+  "checked_at": "2026-12-28",
+  "issue": "https://github.com/ozirix-dev/Reseptit/issues/1229",
+  "source_research_receipt": "https://github.com/ozirix-dev/Reseptit/issues/1229#issuecomment-8159051667",
+  "start_receipt": "https://github.com/ozirix-dev/Reseptit/issues/1229#issuecomment-8160809115",
+  "base_commit": "feb817f338657d58414409312b4148d3a04e5c61",
+  "base_tree": "662a0f422c995ccadc5e8deac7138383ba6451da",
+  "prior_candidate": {
+    "commit": "feb817f338657d58414409312b4148d3a04e5c61",
+    "path": "docs/nutrition/candidates/leivonta-7-2026-12-28.json",
+    "blob": "38346ebc45ec6182e189c9f630612914356c53ff",
+    "sha256": "e159454cc0198a4972020d0cb690ed7f375efee56e5bc1b89487c215c176024b"
+  },
+  "original_recipe_base_commit": "d1bb999022fffd10a768d917688c1ffe32c5085f",
+  "source_history": {
+    "docs/nutrition/gluteenittomat-fi-kaksikko-2026-11-11.md": {
+      "commit": "feb817f338657d58414409312b4148d3a04e5c61",
+      "path": "docs/nutrition/gluteenittomat-fi-kaksikko-2026-11-11.md",
+      "blob": "5b0803cc86f32ee8434f81e54122a53c2a095a88",
+      "sha256": "7e1d9eb68f9102e3d7121b153cf083daff6300ac52dabe657f0e7e4c391bf7ed"
+    },
+    "docs/nutrition/gluteeniton-uunipannukakku-fi-2026-11-11.md": {
+      "commit": "feb817f338657d58414409312b4148d3a04e5c61",
+      "path": "docs/nutrition/gluteeniton-uunipannukakku-fi-2026-11-11.md",
+      "blob": "661d68bc8740a36842fbef01ad1ead1c39760a89",
+      "sha256": "d05acb9f05b581be73c18fdc20e7ebca88e33c69487aed69c3dd722586955f22"
+    },
+    "docs/nutrition/sienikakkupohja-ja-mansikkataytekakku-2026-11-10.md": {
+      "commit": "feb817f338657d58414409312b4148d3a04e5c61",
+      "path": "docs/nutrition/sienikakkupohja-ja-mansikkataytekakku-2026-11-10.md",
+      "blob": "007dbba9945df735f833e89ce708c246f81f577e",
+      "sha256": "ce49616980dcb28abd98571dc1756e40e43614510c1300a5096698f0f7d0f654"
+    },
+    "docs/nutrition/gluteenittomat-fi-leivat-2026-11-11.md": {
+      "commit": "feb817f338657d58414409312b4148d3a04e5c61",
+      "path": "docs/nutrition/gluteenittomat-fi-leivat-2026-11-11.md",
+      "blob": "aa0bcf0a3d9c4971fad5436914a4a6329f23ea6b",
+      "sha256": "45ef0aed99140bbeb682c2944a6c59802d7a45c8f121b664b4ac8e64923a205c"
+    },
+    "docs/nutrition/research/2026-11-18-gk-lahdekatselmus-leivonta-7.md": {
+      "commit": "feb817f338657d58414409312b4148d3a04e5c61",
+      "path": "docs/nutrition/research/2026-11-18-gk-lahdekatselmus-leivonta-7.md",
+      "blob": "2baaeb322f1fc78ccdc1d846154625054ad49774",
+      "sha256": "43d9302c3cc4b99c5a5881378084dd6ebecd764efc672992022fcb36b843605a"
+    },
+    "docs/nutrition/research/gluteeniton-uunipannukakku-lahdesyote.json": {
+      "commit": "feb817f338657d58414409312b4148d3a04e5c61",
+      "path": "docs/nutrition/research/gluteeniton-uunipannukakku-lahdesyote.json",
+      "blob": "d31dcc496009d8e35878698a560741754a8cdf5d",
+      "sha256": "249203b71ca95c57e953ef71d86e947c40187ba4c1423e6c47b79540141cf96b"
+    }
+  },
+  "policy": {
+    "recipe_agents_blob": "b7288c4c2dfc4f55f29d9c3d58b660397363589c",
+    "nutrition_readme_blob": "315a935c02cdacd310d5231442dd02f5b9d39459",
+    "master_commit": "948aa51021e497f8b58d598529605eeb96774f0f",
+    "master_agents_blob": "b43f0dadce164e28c3867288da9ba6efd4da896e"
+  },
+  "method": {
+    "purpose": "Lähteiden ja muunnosten ehdollinen raaka-ainetason vertailu, ei kanoninen ravintolaskentasyöte eikä julkaisun hyväksyntä. Lähdeluvut tarkistettu 28.12.2026; ulkoisille sivuille URL ja lähdekuitti, ei luvattu muuttumaton verkkosisältö.",
+    "formula": "scenario_mass_g * source_per100g / 100; Decimal, ei välipyöristystä. Laskentajäljen desimaalimerkkijonot eivät väitä lähtötiedon tarkkuutta. Vain ryhmäkohtaiset g/erä-osatulokset.",
+    "mass_and_retention": "Rivimassa on syötävän raaka-aineen vertailumassa, ei mitattu toteuma. Finelin 858 on jo kuoreton; 200 g valutettu mozzarella on reseptin syötävä massa mutta etiketin perustaa ei vahvistettu. Todellista paistoretentiota tai valmistussaantoa ei mitattu. Ei oletettua hyväksyttyä retention kerrointa; paperiöljy jätetään tuntemattomana ilman kontribuutiota.",
+    "carbohydrate": "Fineli CHOAVL (sokeri+tärkkelys) ja EU-pakkaus-C (voi sisältää polyolit, ei kuitua) pidetään erillisinä. Ei toista kuitu- tai polyolivähennystä Fineli CHOAVL:sta. EU-C:stä polyolit vähennetään vasta lähteistettyinä, kokonais-C muodostuu saatavilla olevista hiilihydraateista, kuidusta ja lähteistetyistä polyoleista. Yhteissummaa, netto- tai kokonaishiilihydraattiarvoa ei muodosteta.",
+    "null_semantics": "Null = tuntematon/ei sovellu kyseiseen hiilihydraattimääritelmään; ei nolla. Tyhjän lähderyhmän summa null. Lähteessä ilmoitettu nolla säilytetään lähteen arvona.",
+    "publication": "Kaikki 7/7 HOLD_NOT_PUBLISHABLE; uudet annosarvot null. Ei päätetä GK/F25:stä, eikä päivitetä acceptance manifestia, calculations-tiedostoja tai sivustoa."
+  },
+  "sources": {
+    "fineli:1": {
+      "kind": "FINELI_R20_CHOAVL",
+      "source": {
+        "commit": "feb817f338657d58414409312b4148d3a04e5c61",
+        "path": "docs/nutrition/fineli-release-20-reference.json",
+        "blob": "f68c4f3e01a45274fd192cd46a4d9cb9c37761b8"
+      },
+      "source_id": "1",
+      "name": "SOKERI",
+      "food_type": "FOOD",
+      "process": "IND",
+      "edible_portion_percent": 100,
+      "ingredient_class": "SUGARSYR",
+      "food_class": "SUGADD",
+      "per100g": {
+        "available_carbohydrate_g_per_100g": 99.9,
+        "fibre_g_per_100g": 0,
+        "polyols_g_per_100g": 0,
+        "protein_g_per_100g": 0,
+        "fat_g_per_100g": 0
+      },
+      "component_provenance": {
+        "fat_g_per_100g": {
+          "acquisition_type": "F",
+          "method_type": "E",
+          "method_indicator": "MIR003"
+        },
+        "available_carbohydrate_g_per_100g": {
+          "acquisition_type": "S",
+          "method_type": "S",
+          "method_indicator": "MI0181"
+        },
+        "protein_g_per_100g": {
+          "acquisition_type": "L",
+          "method_type": "P",
+          "method_indicator": "MIR003"
+        },
+        "polyols_g_per_100g": {
+          "acquisition_type": "S",
+          "method_type": "U",
+          "method_indicator": "MIR007"
+        },
+        "fibre_g_per_100g": {
+          "acquisition_type": "S",
+          "method_type": "S",
+          "method_indicator": "MI0172"
+        }
+      },
+      "portion_mass_g": {
+        "KPL_S": 2,
+        "KPL_M": 3,
+        "KPL_L": 4,
+        "DL": 85,
+        "RKL": 12,
+        "TL": 4
+      },
+      "checked_at": "2026-12-28"
+    },
+    "fineli:3": {
+      "kind": "FINELI_R20_CHOAVL",
+      "source": {
+        "commit": "feb817f338657d58414409312b4148d3a04e5c61",
+        "path": "docs/nutrition/fineli-release-20-reference.json",
+        "blob": "f68c4f3e01a45274fd192cd46a4d9cb9c37761b8"
+      },
+      "source_id": "3",
+      "name": "SIIRAPPI",
+      "food_type": "FOOD",
+      "process": "IND",
+      "edible_portion_percent": 100,
+      "ingredient_class": "SUGARSYR",
+      "food_class": "SUGADD",
+      "per100g": {
+        "available_carbohydrate_g_per_100g": 74.1,
+        "fibre_g_per_100g": 0,
+        "polyols_g_per_100g": 0,
+        "protein_g_per_100g": 0.1,
+        "fat_g_per_100g": 0
+      },
+      "component_provenance": {
+        "fat_g_per_100g": {
+          "acquisition_type": "F",
+          "method_type": "E",
+          "method_indicator": "MIR003"
+        },
+        "available_carbohydrate_g_per_100g": {
+          "acquisition_type": "S",
+          "method_type": "S",
+          "method_indicator": "MI0181"
+        },
+        "protein_g_per_100g": {
+          "acquisition_type": "I",
+          "method_type": "E",
+          "method_indicator": "MIR003"
+        },
+        "polyols_g_per_100g": {
+          "acquisition_type": "L",
+          "method_type": "P",
+          "method_indicator": "MIR006"
+        },
+        "fibre_g_per_100g": {
+          "acquisition_type": "S",
+          "method_type": "S",
+          "method_indicator": "MI0172"
+        }
+      },
+      "portion_mass_g": {
+        "DL": 140,
+        "RKL": 20,
+        "TL": 6.5
+      },
+      "checked_at": "2026-12-28"
+    },
+    "fineli:74": {
+      "kind": "FINELI_R20_CHOAVL",
+      "source": {
+        "commit": "feb817f338657d58414409312b4148d3a04e5c61",
+        "path": "docs/nutrition/fineli-release-20-reference.json",
+        "blob": "f68c4f3e01a45274fd192cd46a4d9cb9c37761b8"
+      },
+      "source_id": "74",
+      "name": "LEIVINJAUHE",
+      "food_type": "FOOD",
+      "process": "DRIE",
+      "edible_portion_percent": 100,
+      "ingredient_class": "INGRMIS",
+      "food_class": "INGRMISC",
+      "per100g": {
+        "available_carbohydrate_g_per_100g": 37.8,
+        "fibre_g_per_100g": 0.5,
+        "polyols_g_per_100g": null,
+        "protein_g_per_100g": 5.2,
+        "fat_g_per_100g": 0
+      },
+      "component_provenance": {
+        "fat_g_per_100g": {
+          "acquisition_type": "F",
+          "method_type": "E",
+          "method_indicator": "MIR003"
+        },
+        "available_carbohydrate_g_per_100g": {
+          "acquisition_type": "S",
+          "method_type": "S",
+          "method_indicator": "MI0181"
+        },
+        "protein_g_per_100g": {
+          "acquisition_type": "F",
+          "method_type": "E",
+          "method_indicator": "MIR003"
+        },
+        "fibre_g_per_100g": {
+          "acquisition_type": "F",
+          "method_type": "E",
+          "method_indicator": "MIR003"
+        }
+      },
+      "portion_mass_g": {
+        "RKL": 15,
+        "TL": 5
+      },
+      "checked_at": "2026-12-28"
+    },
+    "fineli:110": {
+      "kind": "FINELI_R20_CHOAVL",
+      "source": {
+        "commit": "feb817f338657d58414409312b4148d3a04e5c61",
+        "path": "docs/nutrition/fineli-release-20-reference.json",
+        "blob": "f68c4f3e01a45274fd192cd46a4d9cb9c37761b8"
+      },
+      "source_id": "110",
+      "name": "JAUHO, VEHNÄJAUHO, PUOLIKARKEA",
+      "food_type": "FOOD",
+      "process": "RAW",
+      "edible_portion_percent": 100,
+      "ingredient_class": "WHEAT",
+      "food_class": "FLOUR",
+      "per100g": {
+        "available_carbohydrate_g_per_100g": 73.998,
+        "fibre_g_per_100g": 3.5,
+        "polyols_g_per_100g": 0,
+        "protein_g_per_100g": 11.6,
+        "fat_g_per_100g": 1.56
+      },
+      "component_provenance": {
+        "fat_g_per_100g": {
+          "acquisition_type": "D",
+          "method_type": "AG",
+          "method_indicator": "MI1302"
+        },
+        "available_carbohydrate_g_per_100g": {
+          "acquisition_type": "S",
+          "method_type": "S",
+          "method_indicator": "MI0181"
+        },
+        "protein_g_per_100g": {
+          "acquisition_type": "D",
+          "method_type": "AG",
+          "method_indicator": "MI0123"
+        },
+        "polyols_g_per_100g": {
+          "acquisition_type": "S",
+          "method_type": "U",
+          "method_indicator": "MIR007"
+        },
+        "fibre_g_per_100g": {
+          "acquisition_type": "S",
+          "method_type": "S",
+          "method_indicator": "MI0172"
+        }
+      },
+      "portion_mass_g": {
+        "DL": 65,
+        "RKL": 10
+      },
+      "checked_at": "2026-12-28"
+    },
+    "fineli:442": {
+      "kind": "FINELI_R20_CHOAVL",
+      "source": {
+        "commit": "feb817f338657d58414409312b4148d3a04e5c61",
+        "path": "docs/nutrition/fineli-release-20-reference.json",
+        "blob": "f68c4f3e01a45274fd192cd46a4d9cb9c37761b8"
+      },
+      "source_id": "442",
+      "name": "MUSTIKKA, METSÄMUSTIKKA",
+      "food_type": "FOOD",
+      "process": "RAW",
+      "edible_portion_percent": 100,
+      "ingredient_class": "BERRY",
+      "food_class": "BERFRESH",
+      "per100g": {
+        "available_carbohydrate_g_per_100g": 10.182,
+        "fibre_g_per_100g": 3.1,
+        "polyols_g_per_100g": null,
+        "protein_g_per_100g": 0.821,
+        "fat_g_per_100g": 1.059
+      },
+      "component_provenance": {
+        "fat_g_per_100g": {
+          "acquisition_type": "D",
+          "method_type": "AG",
+          "method_indicator": "MI1302"
+        },
+        "available_carbohydrate_g_per_100g": {
+          "acquisition_type": "S",
+          "method_type": "S",
+          "method_indicator": "MI0181"
+        },
+        "protein_g_per_100g": {
+          "acquisition_type": "D",
+          "method_type": "AG",
+          "method_indicator": "MI0123"
+        },
+        "fibre_g_per_100g": {
+          "acquisition_type": "S",
+          "method_type": "S",
+          "method_indicator": "MI0172"
+        }
+      },
+      "portion_mass_g": {
+        "DL": 60,
+        "RKL": 12
+      },
+      "checked_at": "2026-12-28"
+    },
+    "fineli:447": {
+      "kind": "FINELI_R20_CHOAVL",
+      "source": {
+        "commit": "feb817f338657d58414409312b4148d3a04e5c61",
+        "path": "docs/nutrition/fineli-release-20-reference.json",
+        "blob": "f68c4f3e01a45274fd192cd46a4d9cb9c37761b8"
+      },
+      "source_id": "447",
+      "name": "MANSIKKA",
+      "food_type": "FOOD",
+      "process": "RAW",
+      "edible_portion_percent": 100,
+      "ingredient_class": "BERRY",
+      "food_class": "BERFRESH",
+      "per100g": {
+        "available_carbohydrate_g_per_100g": 7.656,
+        "fibre_g_per_100g": 2.4,
+        "polyols_g_per_100g": null,
+        "protein_g_per_100g": 0.529,
+        "fat_g_per_100g": 0.313
+      },
+      "component_provenance": {
+        "fat_g_per_100g": {
+          "acquisition_type": "D",
+          "method_type": "AG",
+          "method_indicator": "MI1302"
+        },
+        "available_carbohydrate_g_per_100g": {
+          "acquisition_type": "S",
+          "method_type": "S",
+          "method_indicator": "MI0181"
+        },
+        "protein_g_per_100g": {
+          "acquisition_type": "D",
+          "method_type": "AG",
+          "method_indicator": "MI0123"
+        },
+        "fibre_g_per_100g": {
+          "acquisition_type": "S",
+          "method_type": "S",
+          "method_indicator": "MI0172"
+        }
+      },
+      "portion_mass_g": {
+        "DL": 50,
+        "RKL": 10
+      },
+      "checked_at": "2026-12-28"
+    },
+    "fineli:535": {
+      "kind": "FINELI_R20_CHOAVL",
+      "source": {
+        "commit": "feb817f338657d58414409312b4148d3a04e5c61",
+        "path": "docs/nutrition/fineli-release-20-reference.json",
+        "blob": "f68c4f3e01a45274fd192cd46a4d9cb9c37761b8"
+      },
+      "source_id": "535",
+      "name": "RYPSIÖLJY",
+      "food_type": "FOOD",
+      "process": "IND",
+      "edible_portion_percent": 100,
+      "ingredient_class": "OIL",
+      "food_class": "OIL",
+      "per100g": {
+        "available_carbohydrate_g_per_100g": 0,
+        "fibre_g_per_100g": 0,
+        "polyols_g_per_100g": 0,
+        "protein_g_per_100g": 0,
+        "fat_g_per_100g": 100
+      },
+      "component_provenance": {
+        "fat_g_per_100g": {
+          "acquisition_type": "S",
+          "method_type": "CG",
+          "method_indicator": "MIR003"
+        },
+        "available_carbohydrate_g_per_100g": {
+          "acquisition_type": "S",
+          "method_type": "IG",
+          "method_indicator": "MIR003"
+        },
+        "protein_g_per_100g": {
+          "acquisition_type": "S",
+          "method_type": "S",
+          "method_indicator": "MI0123"
+        },
+        "polyols_g_per_100g": {
+          "acquisition_type": "S",
+          "method_type": "U",
+          "method_indicator": "MIR007"
+        },
+        "fibre_g_per_100g": {
+          "acquisition_type": "S",
+          "method_type": "S",
+          "method_indicator": "MI0172"
+        }
+      },
+      "portion_mass_g": {
+        "DL": 90,
+        "RKL": 13.5,
+        "TL": 4.5
+      },
+      "checked_at": "2026-12-28"
+    },
+    "fineli:536": {
+      "kind": "FINELI_R20_CHOAVL",
+      "source": {
+        "commit": "feb817f338657d58414409312b4148d3a04e5c61",
+        "path": "docs/nutrition/fineli-release-20-reference.json",
+        "blob": "f68c4f3e01a45274fd192cd46a4d9cb9c37761b8"
+      },
+      "source_id": "536",
+      "name": "OLIIVIÖLJY",
+      "food_type": "FOOD",
+      "process": "IND",
+      "edible_portion_percent": 100,
+      "ingredient_class": "OIL",
+      "food_class": "OIL",
+      "per100g": {
+        "available_carbohydrate_g_per_100g": 0,
+        "fibre_g_per_100g": 0,
+        "polyols_g_per_100g": 0,
+        "protein_g_per_100g": 0,
+        "fat_g_per_100g": 100
+      },
+      "component_provenance": {
+        "fat_g_per_100g": {
+          "acquisition_type": "F",
+          "method_type": "E",
+          "method_indicator": "MIR003"
+        },
+        "available_carbohydrate_g_per_100g": {
+          "acquisition_type": "S",
+          "method_type": "IG",
+          "method_indicator": "MIR003"
+        },
+        "protein_g_per_100g": {
+          "acquisition_type": "S",
+          "method_type": "S",
+          "method_indicator": "MI0123"
+        },
+        "polyols_g_per_100g": {
+          "acquisition_type": "S",
+          "method_type": "U",
+          "method_indicator": "MIR007"
+        },
+        "fibre_g_per_100g": {
+          "acquisition_type": "S",
+          "method_type": "S",
+          "method_indicator": "MI0172"
+        }
+      },
+      "portion_mass_g": {
+        "DL": 90,
+        "RKL": 13.5,
+        "TL": 4.5
+      },
+      "checked_at": "2026-12-28"
+    },
+    "fineli:684": {
+      "kind": "FINELI_R20_CHOAVL",
+      "source": {
+        "commit": "feb817f338657d58414409312b4148d3a04e5c61",
+        "path": "docs/nutrition/fineli-release-20-reference.json",
+        "blob": "f68c4f3e01a45274fd192cd46a4d9cb9c37761b8"
+      },
+      "source_id": "684",
+      "name": "MAITO, KEVYTMAITO, D-VITAMIINIA 1 UG",
+      "food_type": "FOOD",
+      "process": "IND",
+      "edible_portion_percent": 100,
+      "ingredient_class": "MILKLF",
+      "food_class": "MILKLF",
+      "per100g": {
+        "available_carbohydrate_g_per_100g": 4.8,
+        "fibre_g_per_100g": 0,
+        "polyols_g_per_100g": 0,
+        "protein_g_per_100g": 3,
+        "fat_g_per_100g": 1.5
+      },
+      "component_provenance": {
+        "fat_g_per_100g": {
+          "acquisition_type": "L",
+          "method_type": "P",
+          "method_indicator": "MIR003"
+        },
+        "available_carbohydrate_g_per_100g": {
+          "acquisition_type": "S",
+          "method_type": "S",
+          "method_indicator": "MI0181"
+        },
+        "protein_g_per_100g": {
+          "acquisition_type": "S",
+          "method_type": "S",
+          "method_indicator": "MI0123"
+        },
+        "polyols_g_per_100g": {
+          "acquisition_type": "S",
+          "method_type": "U",
+          "method_indicator": "MIR003"
+        },
+        "fibre_g_per_100g": {
+          "acquisition_type": "S",
+          "method_type": "S",
+          "method_indicator": "MI0172"
+        }
+      },
+      "portion_mass_g": {
+        "DL": 100,
+        "RKL": 15,
+        "TL": 5
+      },
+      "checked_at": "2026-12-28"
+    },
+    "fineli:858": {
+      "kind": "FINELI_R20_CHOAVL",
+      "source": {
+        "commit": "feb817f338657d58414409312b4148d3a04e5c61",
+        "path": "docs/nutrition/fineli-release-20-reference.json",
+        "blob": "f68c4f3e01a45274fd192cd46a4d9cb9c37761b8"
+      },
+      "source_id": "858",
+      "name": "KANANMUNA, KUORETON",
+      "food_type": "FOOD",
+      "process": "RAW",
+      "edible_portion_percent": 100,
+      "ingredient_class": "EGG",
+      "food_class": "EGGS",
+      "per100g": {
+        "available_carbohydrate_g_per_100g": 0.3,
+        "fibre_g_per_100g": 0,
+        "polyols_g_per_100g": 0,
+        "protein_g_per_100g": 12.61,
+        "fat_g_per_100g": 9.24
+      },
+      "component_provenance": {
+        "fat_g_per_100g": {
+          "acquisition_type": "D",
+          "method_type": "AG",
+          "method_indicator": "MI1302"
+        },
+        "available_carbohydrate_g_per_100g": {
+          "acquisition_type": "S",
+          "method_type": "IG",
+          "method_indicator": "MIR003"
+        },
+        "protein_g_per_100g": {
+          "acquisition_type": "D",
+          "method_type": "AG",
+          "method_indicator": "MI0123"
+        },
+        "polyols_g_per_100g": {
+          "acquisition_type": "S",
+          "method_type": "U",
+          "method_indicator": "MIR007"
+        },
+        "fibre_g_per_100g": {
+          "acquisition_type": "S",
+          "method_type": "U",
+          "method_indicator": "MIR007"
+        }
+      },
+      "portion_mass_g": {
+        "KPL_M": 55
+      },
+      "checked_at": "2026-12-28"
+    },
+    "fineli:922": {
+      "kind": "FINELI_R20_CHOAVL",
+      "source": {
+        "commit": "feb817f338657d58414409312b4148d3a04e5c61",
+        "path": "docs/nutrition/fineli-release-20-reference.json",
+        "blob": "f68c4f3e01a45274fd192cd46a4d9cb9c37761b8"
+      },
+      "source_id": "922",
+      "name": "VESI, VESIJOHTOVESI",
+      "food_type": "FOOD",
+      "process": "X",
+      "edible_portion_percent": 100,
+      "ingredient_class": "WATER",
+      "food_class": "DRWATER",
+      "per100g": {
+        "available_carbohydrate_g_per_100g": 0,
+        "fibre_g_per_100g": 0,
+        "polyols_g_per_100g": 0,
+        "protein_g_per_100g": 0,
+        "fat_g_per_100g": 0
+      },
+      "component_provenance": {
+        "fat_g_per_100g": {
+          "acquisition_type": "S",
+          "method_type": "IG",
+          "method_indicator": "MIR003"
+        },
+        "available_carbohydrate_g_per_100g": {
+          "acquisition_type": "S",
+          "method_type": "IG",
+          "method_indicator": "MIR003"
+        },
+        "protein_g_per_100g": {
+          "acquisition_type": "S",
+          "method_type": "IG",
+          "method_indicator": "MIR003"
+        },
+        "polyols_g_per_100g": {
+          "acquisition_type": "S",
+          "method_type": "U",
+          "method_indicator": "MIR003"
+        },
+        "fibre_g_per_100g": {
+          "acquisition_type": "S",
+          "method_type": "S",
+          "method_indicator": "MI0172"
+        }
+      },
+      "portion_mass_g": {
+        "DL": 100,
+        "RKL": 15,
+        "TL": 5
+      },
+      "checked_at": "2026-12-28"
+    },
+    "fineli:11134": {
+      "kind": "FINELI_R20_CHOAVL",
+      "source": {
+        "commit": "feb817f338657d58414409312b4148d3a04e5c61",
+        "path": "docs/nutrition/fineli-release-20-reference.json",
+        "blob": "f68c4f3e01a45274fd192cd46a4d9cb9c37761b8"
+      },
+      "source_id": "11134",
+      "name": "BASILIKA, TUORE",
+      "food_type": "FOOD",
+      "process": "RAW",
+      "edible_portion_percent": 100,
+      "ingredient_class": "VEGLEAF",
+      "food_class": "VEGFRESH",
+      "per100g": {
+        "available_carbohydrate_g_per_100g": 1.06,
+        "fibre_g_per_100g": null,
+        "polyols_g_per_100g": 0,
+        "protein_g_per_100g": 3.13,
+        "fat_g_per_100g": 0.65
+      },
+      "component_provenance": {
+        "fat_g_per_100g": {
+          "acquisition_type": "S",
+          "method_type": "CG",
+          "method_indicator": "MIR003"
+        },
+        "available_carbohydrate_g_per_100g": {
+          "acquisition_type": "S",
+          "method_type": "S",
+          "method_indicator": "MI0181"
+        },
+        "protein_g_per_100g": {
+          "acquisition_type": "S",
+          "method_type": "T",
+          "method_indicator": "MI0123"
+        },
+        "polyols_g_per_100g": {
+          "acquisition_type": "S",
+          "method_type": "IG",
+          "method_indicator": "MIR003"
+        }
+      },
+      "portion_mass_g": {
+        "DL": 13,
+        "RKL": 2
+      },
+      "checked_at": "2026-12-28"
+    },
+    "fineli:11212": {
+      "kind": "FINELI_R20_CHOAVL",
+      "source": {
+        "commit": "feb817f338657d58414409312b4148d3a04e5c61",
+        "path": "docs/nutrition/fineli-release-20-reference.json",
+        "blob": "f68c4f3e01a45274fd192cd46a4d9cb9c37761b8"
+      },
+      "source_id": "11212",
+      "name": "AURINGONKUKANSIEMEN, KUORITTU",
+      "food_type": "FOOD",
+      "process": "DRIE",
+      "edible_portion_percent": 100,
+      "ingredient_class": "NUTSEED",
+      "food_class": "SNACKVEG",
+      "per100g": {
+        "available_carbohydrate_g_per_100g": 2.72,
+        "fibre_g_per_100g": 6.8,
+        "polyols_g_per_100g": 0,
+        "protein_g_per_100g": 24.3,
+        "fat_g_per_100g": 56.1
+      },
+      "component_provenance": {
+        "fat_g_per_100g": {
+          "acquisition_type": "D",
+          "method_type": "AG",
+          "method_indicator": "MI1302"
+        },
+        "available_carbohydrate_g_per_100g": {
+          "acquisition_type": "S",
+          "method_type": "S",
+          "method_indicator": "MI0181"
+        },
+        "protein_g_per_100g": {
+          "acquisition_type": "D",
+          "method_type": "AG",
+          "method_indicator": "MI0123"
+        },
+        "polyols_g_per_100g": {
+          "acquisition_type": "S",
+          "method_type": "IG",
+          "method_indicator": "MIR003"
+        },
+        "fibre_g_per_100g": {
+          "acquisition_type": "S",
+          "method_type": "S",
+          "method_indicator": "MI0172"
+        }
+      },
+      "portion_mass_g": {
+        "TL": 3,
+        "DL": 65,
+        "RKL": 10
+      },
+      "checked_at": "2026-12-28"
+    },
+    "fineli:29066": {
+      "kind": "FINELI_R20_CHOAVL",
+      "source": {
+        "commit": "feb817f338657d58414409312b4148d3a04e5c61",
+        "path": "docs/nutrition/fineli-release-20-reference.json",
+        "blob": "f68c4f3e01a45274fd192cd46a4d9cb9c37761b8"
+      },
+      "source_id": "29066",
+      "name": "KERMA, KUOHUKERMA, RASVAA 35 %",
+      "food_type": "FOOD",
+      "process": "IND",
+      "edible_portion_percent": 100,
+      "ingredient_class": "CREAM",
+      "food_class": "CREAM",
+      "per100g": {
+        "available_carbohydrate_g_per_100g": 3,
+        "fibre_g_per_100g": 0,
+        "polyols_g_per_100g": 0,
+        "protein_g_per_100g": 2,
+        "fat_g_per_100g": 35
+      },
+      "component_provenance": {
+        "fat_g_per_100g": {
+          "acquisition_type": "L",
+          "method_type": "P",
+          "method_indicator": "MIR003"
+        },
+        "available_carbohydrate_g_per_100g": {
+          "acquisition_type": "L",
+          "method_type": "P",
+          "method_indicator": "MIR003"
+        },
+        "protein_g_per_100g": {
+          "acquisition_type": "L",
+          "method_type": "P",
+          "method_indicator": "MIR003"
+        },
+        "polyols_g_per_100g": {
+          "acquisition_type": "S",
+          "method_type": "R",
+          "method_indicator": "MI0002"
+        },
+        "fibre_g_per_100g": {
+          "acquisition_type": "S",
+          "method_type": "R",
+          "method_indicator": "MI0002"
+        }
+      },
+      "portion_mass_g": {
+        "DL": 100,
+        "RKL": 15,
+        "TL": 5
+      },
+      "checked_at": "2026-12-28"
+    },
+    "fineli:30991": {
+      "kind": "FINELI_R20_CHOAVL",
+      "source": {
+        "commit": "feb817f338657d58414409312b4148d3a04e5c61",
+        "path": "docs/nutrition/fineli-release-20-reference.json",
+        "blob": "f68c4f3e01a45274fd192cd46a4d9cb9c37761b8"
+      },
+      "source_id": "30991",
+      "name": "PELLAVANSIEMEN, KOKONAINEN",
+      "food_type": "FOOD",
+      "process": "DRIE",
+      "edible_portion_percent": 100,
+      "ingredient_class": "NUTSEED",
+      "food_class": "SNACKVEG",
+      "per100g": {
+        "available_carbohydrate_g_per_100g": 2.418,
+        "fibre_g_per_100g": 26.4,
+        "polyols_g_per_100g": 0,
+        "protein_g_per_100g": 22.1,
+        "fat_g_per_100g": 43.8
+      },
+      "component_provenance": {
+        "fat_g_per_100g": {
+          "acquisition_type": "D",
+          "method_type": "AG",
+          "method_indicator": "MI1302"
+        },
+        "available_carbohydrate_g_per_100g": {
+          "acquisition_type": "S",
+          "method_type": "S",
+          "method_indicator": "MI0181"
+        },
+        "protein_g_per_100g": {
+          "acquisition_type": "D",
+          "method_type": "AG",
+          "method_indicator": "MI0123"
+        },
+        "polyols_g_per_100g": {
+          "acquisition_type": "S",
+          "method_type": "U",
+          "method_indicator": "MIR007"
+        },
+        "fibre_g_per_100g": {
+          "acquisition_type": "D",
+          "method_type": "AG",
+          "method_indicator": "MI1307"
+        }
+      },
+      "portion_mass_g": {
+        "DL": 65,
+        "RKL": 10,
+        "TL": 3
+      },
+      "checked_at": "2026-12-28"
+    },
+    "fineli:32201": {
+      "kind": "FINELI_R20_CHOAVL",
+      "source": {
+        "commit": "feb817f338657d58414409312b4148d3a04e5c61",
+        "path": "docs/nutrition/fineli-release-20-reference.json",
+        "blob": "f68c4f3e01a45274fd192cd46a4d9cb9c37761b8"
+      },
+      "source_id": "32201",
+      "name": "JOGURTTI, TURKKILAINEN/KREIKKALAINEN, RASVAA 10 %",
+      "food_type": "FOOD",
+      "process": "IND",
+      "edible_portion_percent": 100,
+      "ingredient_class": "YOGHURHI",
+      "food_class": "YOGHURT",
+      "per100g": {
+        "available_carbohydrate_g_per_100g": 4.298,
+        "fibre_g_per_100g": 0,
+        "polyols_g_per_100g": 0,
+        "protein_g_per_100g": 3.98,
+        "fat_g_per_100g": 10.047
+      },
+      "component_provenance": {
+        "fat_g_per_100g": {
+          "acquisition_type": "S",
+          "method_type": "R",
+          "method_indicator": "MI0002"
+        },
+        "available_carbohydrate_g_per_100g": {
+          "acquisition_type": "S",
+          "method_type": "R",
+          "method_indicator": "MI0002"
+        },
+        "protein_g_per_100g": {
+          "acquisition_type": "S",
+          "method_type": "R",
+          "method_indicator": "MI0002"
+        },
+        "polyols_g_per_100g": {
+          "acquisition_type": "S",
+          "method_type": "R",
+          "method_indicator": "MI0002"
+        },
+        "fibre_g_per_100g": {
+          "acquisition_type": "S",
+          "method_type": "R",
+          "method_indicator": "MI0002"
+        }
+      },
+      "portion_mass_g": {
+        "DL": 100,
+        "RKL": 15,
+        "TL": 5
+      },
+      "checked_at": "2026-12-28"
+    },
+    "fineli:35555": {
+      "kind": "FINELI_R20_CHOAVL",
+      "source": {
+        "commit": "feb817f338657d58414409312b4148d3a04e5c61",
+        "path": "docs/nutrition/fineli-release-20-reference.json",
+        "blob": "f68c4f3e01a45274fd192cd46a4d9cb9c37761b8"
+      },
+      "source_id": "35555",
+      "name": "RUOKASUOLA, KESKIARVO, JODIOITU 50% JA JODIOIMATON 50%",
+      "food_type": "FOOD",
+      "process": "IND",
+      "edible_portion_percent": 100,
+      "ingredient_class": "SALT",
+      "food_class": "SPICES",
+      "per100g": {
+        "available_carbohydrate_g_per_100g": 0,
+        "fibre_g_per_100g": 0,
+        "polyols_g_per_100g": 0,
+        "protein_g_per_100g": 0.31,
+        "fat_g_per_100g": 0
+      },
+      "component_provenance": {
+        "fat_g_per_100g": {
+          "acquisition_type": "S",
+          "method_type": "R",
+          "method_indicator": "MI0002"
+        },
+        "available_carbohydrate_g_per_100g": {
+          "acquisition_type": "S",
+          "method_type": "R",
+          "method_indicator": "MI0002"
+        },
+        "protein_g_per_100g": {
+          "acquisition_type": "S",
+          "method_type": "R",
+          "method_indicator": "MI0002"
+        },
+        "polyols_g_per_100g": {
+          "acquisition_type": "S",
+          "method_type": "R",
+          "method_indicator": "MI0002"
+        },
+        "fibre_g_per_100g": {
+          "acquisition_type": "S",
+          "method_type": "R",
+          "method_indicator": "MI0002"
+        }
+      },
+      "portion_mass_g": {
+        "DL": 125,
+        "RKL": 20,
+        "TL": 6.5
+      },
+      "checked_at": "2026-12-28"
+    },
+    "label:helmi": {
+      "kind": "EU_LABEL_CARBOHYDRATE_MAY_INCLUDE_POLYOLS",
+      "name": "Finnamyl Helmi perunajauho",
+      "recipe_or_reference_ean": "6430024961201",
+      "ean_note": "EAN reseptistä tai vertailutuotteen lähteestä; ei osoita käytettyä erää.",
+      "source_url": "https://finnamyl.fi/tuotteet/perunajauhot-kuluttajille/",
+      "checked_at": "2026-12-28",
+      "research_receipt": "https://github.com/ozirix-dev/Reseptit/issues/1229#issuecomment-8159051667",
+      "per100g": {
+        "label_carbohydrate_g_per_100g": 82,
+        "available_carbohydrate_g_per_100g": null,
+        "fibre_g_per_100g": null,
+        "polyols_g_per_100g": null,
+        "protein_g_per_100g": 0.1,
+        "fat_g_per_100g": 0
+      },
+      "portion_mass_g": {
+        "DL": 70
+      }
+    },
+    "label:oetker": {
+      "kind": "EU_LABEL_CARBOHYDRATE_MAY_INCLUDE_POLYOLS",
+      "name": "Dr. Oetker leivinjauhe 160 g",
+      "recipe_or_reference_ean": "5701073066485",
+      "ean_note": "EAN reseptistä tai vertailutuotteen lähteestä; ei osoita käytettyä erää.",
+      "source_url": "https://www.k-ruoka.fi/kauppa/tuote/dr-oetker-160g-leivinjauhe-5701073066485",
+      "checked_at": "2026-12-28",
+      "research_receipt": "https://github.com/ozirix-dev/Reseptit/issues/1229#issuecomment-8159051667",
+      "per100g": {
+        "label_carbohydrate_g_per_100g": 19,
+        "available_carbohydrate_g_per_100g": null,
+        "fibre_g_per_100g": null,
+        "polyols_g_per_100g": null,
+        "protein_g_per_100g": 0.1,
+        "fat_g_per_100g": 0
+      },
+      "portion_mass_g": {}
+    },
+    "label:milk": {
+      "kind": "EU_LABEL_CARBOHYDRATE_MAY_INCLUDE_POLYOLS",
+      "name": "Valio kevytmaito 1,5 %",
+      "recipe_or_reference_ean": null,
+      "ean_note": "EAN reseptistä tai vertailutuotteen lähteestä; ei osoita käytettyä erää.",
+      "source_url": "https://www.valio.fi/tuotteet/valio-kevytmaito/",
+      "checked_at": "2026-12-28",
+      "research_receipt": "https://github.com/ozirix-dev/Reseptit/issues/1229#issuecomment-8159051667",
+      "per100g": {
+        "label_carbohydrate_g_per_100g": 4.8,
+        "available_carbohydrate_g_per_100g": null,
+        "fibre_g_per_100g": null,
+        "polyols_g_per_100g": null,
+        "protein_g_per_100g": 3.2,
+        "fat_g_per_100g": 1.5
+      },
+      "portion_mass_g": {}
+    },
+    "label:dark": {
+      "kind": "EU_LABEL_CARBOHYDRATE_MAY_INCLUDE_POLYOLS",
+      "name": "Pirkka tumma gluteeniton jauhoseos",
+      "recipe_or_reference_ean": "6410405221872",
+      "ean_note": "EAN reseptistä tai vertailutuotteen lähteestä; ei osoita käytettyä erää.",
+      "source_url": "https://www.k-ruoka.fi/kauppa/tuote/pirkka-tumma-jauhoseos-1kg-gluteeniton-6410405221872",
+      "checked_at": "2026-12-28",
+      "research_receipt": "https://github.com/ozirix-dev/Reseptit/issues/1229#issuecomment-8159051667",
+      "per100g": {
+        "label_carbohydrate_g_per_100g": 70,
+        "available_carbohydrate_g_per_100g": null,
+        "fibre_g_per_100g": 5,
+        "polyols_g_per_100g": null,
+        "protein_g_per_100g": 7,
+        "fat_g_per_100g": 4.3
+      },
+      "portion_mass_g": {}
+    },
+    "label:oatflour": {
+      "kind": "EU_LABEL_CARBOHYDRATE_MAY_INCLUDE_POLYOLS",
+      "name": "Myllärin gluteeniton kaurajauho",
+      "recipe_or_reference_ean": "6415000163565",
+      "ean_note": "EAN reseptistä tai vertailutuotteen lähteestä; ei osoita käytettyä erää.",
+      "source_url": "https://myllarin.fi/tuotteet/myllarin-gluteeniton-kaurajauho-950-g/",
+      "checked_at": "2026-12-28",
+      "research_receipt": "https://github.com/ozirix-dev/Reseptit/issues/1229#issuecomment-8159051667",
+      "per100g": {
+        "label_carbohydrate_g_per_100g": 58,
+        "available_carbohydrate_g_per_100g": null,
+        "fibre_g_per_100g": 11,
+        "polyols_g_per_100g": null,
+        "protein_g_per_100g": 14,
+        "fat_g_per_100g": 6.5
+      },
+      "portion_mass_g": {}
+    },
+    "label:keiju": {
+      "kind": "EU_LABEL_CARBOHYDRATE_MAY_INCLUDE_POLYOLS",
+      "name": "Keiju juokseva rypsiöljyvalmiste",
+      "recipe_or_reference_ean": "6438207019008",
+      "ean_note": "EAN reseptistä tai vertailutuotteen lähteestä; ei osoita käytettyä erää.",
+      "source_url": "https://www.keiju.fi/tuote/keiju-juokseva-rypsioljyvalmiste/",
+      "checked_at": "2026-12-28",
+      "research_receipt": "https://github.com/ozirix-dev/Reseptit/issues/1229#issuecomment-8159051667",
+      "per100g": {
+        "label_carbohydrate_g_per_100g": 0,
+        "available_carbohydrate_g_per_100g": null,
+        "fibre_g_per_100g": null,
+        "polyols_g_per_100g": null,
+        "protein_g_per_100g": 0,
+        "fat_g_per_100g": 80
+      },
+      "portion_mass_g": {}
+    },
+    "label:cream": {
+      "kind": "EU_LABEL_CARBOHYDRATE_MAY_INCLUDE_POLYOLS",
+      "name": "Valio Keittiön laktoositon kuohukerma 35 % (vertailu)",
+      "recipe_or_reference_ean": "6408430014477",
+      "ean_note": "EAN reseptistä tai vertailutuotteen lähteestä; ei osoita käytettyä erää.",
+      "source_url": "https://www.valio.fi/tuotteet/valio-keittion-kuohukerma-laktoositon/",
+      "checked_at": "2026-12-28",
+      "research_receipt": "https://github.com/ozirix-dev/Reseptit/issues/1229#issuecomment-8159051667",
+      "per100g": {
+        "label_carbohydrate_g_per_100g": 3,
+        "available_carbohydrate_g_per_100g": null,
+        "fibre_g_per_100g": null,
+        "polyols_g_per_100g": null,
+        "protein_g_per_100g": 2.2,
+        "fat_g_per_100g": 35
+      },
+      "portion_mass_g": {}
+    },
+    "label:icing": {
+      "kind": "EU_LABEL_CARBOHYDRATE_MAY_INCLUDE_POLYOLS",
+      "name": "Dansukker tomusokeri",
+      "recipe_or_reference_ean": null,
+      "ean_note": "EAN reseptistä tai vertailutuotteen lähteestä; ei osoita käytettyä erää.",
+      "source_url": "https://www.dansukker.fi/fi/tuotteet/kaikki-tuotteet/tomusokeri",
+      "checked_at": "2026-12-28",
+      "research_receipt": "https://github.com/ozirix-dev/Reseptit/issues/1229#issuecomment-8159051667",
+      "per100g": {
+        "label_carbohydrate_g_per_100g": 100,
+        "available_carbohydrate_g_per_100g": null,
+        "fibre_g_per_100g": null,
+        "polyols_g_per_100g": null,
+        "protein_g_per_100g": 0,
+        "fat_g_per_100g": 0
+      },
+      "portion_mass_g": {
+        "DL": 60
+      }
+    },
+    "label:vanilla": {
+      "kind": "EU_LABEL_CARBOHYDRATE_MAY_INCLUDE_POLYOLS",
+      "name": "Meira vaniljasokeri",
+      "recipe_or_reference_ean": "6414203406202",
+      "ean_note": "EAN reseptistä tai vertailutuotteen lähteestä; ei osoita käytettyä erää.",
+      "source_url": "https://www.s-kaupat.fi/tuote/meira-vaniljasokeri-40g/6414203406202",
+      "checked_at": "2026-12-28",
+      "research_receipt": "https://github.com/ozirix-dev/Reseptit/issues/1229#issuecomment-8159051667",
+      "per100g": {
+        "label_carbohydrate_g_per_100g": 99,
+        "available_carbohydrate_g_per_100g": null,
+        "fibre_g_per_100g": null,
+        "polyols_g_per_100g": null,
+        "protein_g_per_100g": 0,
+        "fat_g_per_100g": 0
+      },
+      "portion_mass_g": {}
+    },
+    "label:jam": {
+      "kind": "EU_LABEL_CARBOHYDRATE_MAY_INCLUDE_POLYOLS",
+      "name": "Pirkka mansikkahillo (vertailu)",
+      "recipe_or_reference_ean": "6410405112873",
+      "ean_note": "EAN reseptistä tai vertailutuotteen lähteestä; ei osoita käytettyä erää.",
+      "source_url": "https://www.k-ruoka.fi/kauppa/tuote/pirkka-mansikkahillo-400g-6410405112873",
+      "checked_at": "2026-12-28",
+      "research_receipt": "https://github.com/ozirix-dev/Reseptit/issues/1229#issuecomment-8159051667",
+      "per100g": {
+        "label_carbohydrate_g_per_100g": 43,
+        "available_carbohydrate_g_per_100g": null,
+        "fibre_g_per_100g": 1.1,
+        "polyols_g_per_100g": null,
+        "protein_g_per_100g": 0.2,
+        "fat_g_per_100g": 0.1
+      },
+      "portion_mass_g": {}
+    },
+    "label:jogurt": {
+      "kind": "EU_LABEL_CARBOHYDRATE_MAY_INCLUDE_POLYOLS",
+      "name": "Valio turkkilainen ruokajogurtti 10 %",
+      "recipe_or_reference_ean": null,
+      "ean_note": "EAN reseptistä tai vertailutuotteen lähteestä; ei osoita käytettyä erää.",
+      "source_url": "https://www.valio.fi/tuotteet/valio-turkkilainen-ruokajogurtti-sanko/",
+      "checked_at": "2026-12-28",
+      "research_receipt": "https://github.com/ozirix-dev/Reseptit/issues/1229#issuecomment-8159051667",
+      "per100g": {
+        "label_carbohydrate_g_per_100g": 4.1,
+        "available_carbohydrate_g_per_100g": null,
+        "fibre_g_per_100g": null,
+        "polyols_g_per_100g": null,
+        "protein_g_per_100g": 3.6,
+        "fat_g_per_100g": 10
+      },
+      "portion_mass_g": {}
+    },
+    "label:yeast": {
+      "kind": "EU_LABEL_CARBOHYDRATE_MAY_INCLUDE_POLYOLS",
+      "name": "Sunnuntai kuivahiiva",
+      "recipe_or_reference_ean": null,
+      "ean_note": "EAN reseptistä tai vertailutuotteen lähteestä; ei osoita käytettyä erää.",
+      "source_url": "https://sunnuntai.fi/tuotteet/sunnuntai-kuivahiiva/",
+      "checked_at": "2026-12-28",
+      "research_receipt": "https://github.com/ozirix-dev/Reseptit/issues/1229#issuecomment-8159051667",
+      "per100g": {
+        "label_carbohydrate_g_per_100g": 19,
+        "available_carbohydrate_g_per_100g": null,
+        "fibre_g_per_100g": 27,
+        "polyols_g_per_100g": null,
+        "protein_g_per_100g": 44,
+        "fat_g_per_100g": 5.7
+      },
+      "portion_mass_g": {}
+    },
+    "label:durra": {
+      "kind": "EU_LABEL_CARBOHYDRATE_MAY_INCLUDE_POLYOLS",
+      "name": "Virtasalmen Viljatuote gluteeniton durrajauhoseos 500 g",
+      "recipe_or_reference_ean": null,
+      "ean_note": "EAN reseptistä tai vertailutuotteen lähteestä; ei osoita käytettyä erää.",
+      "source_url": "https://www.virtasalmenviljatuote.fi/tuote/gluteeniton-durrajauhoseos-500g/",
+      "checked_at": "2026-12-28",
+      "research_receipt": "https://github.com/ozirix-dev/Reseptit/issues/1229#issuecomment-8159051667",
+      "per100g": {
+        "label_carbohydrate_g_per_100g": 70.6,
+        "available_carbohydrate_g_per_100g": null,
+        "fibre_g_per_100g": 6.5,
+        "polyols_g_per_100g": null,
+        "protein_g_per_100g": 7.4,
+        "fat_g_per_100g": 2.6
+      },
+      "portion_mass_g": {
+        "DL": 65
+      }
+    },
+    "label:sauce": {
+      "kind": "EU_LABEL_CARBOHYDRATE_MAY_INCLUDE_POLYOLS",
+      "name": "Hungry Chef pizzakastike",
+      "recipe_or_reference_ean": null,
+      "ean_note": "EAN reseptistä tai vertailutuotteen lähteestä; ei osoita käytettyä erää.",
+      "source_url": "https://lejos.fi/tuotteet/hungry-chef-pizzakastike/",
+      "checked_at": "2026-12-28",
+      "research_receipt": "https://github.com/ozirix-dev/Reseptit/issues/1229#issuecomment-8159051667",
+      "per100g": {
+        "label_carbohydrate_g_per_100g": 7.8,
+        "available_carbohydrate_g_per_100g": null,
+        "fibre_g_per_100g": null,
+        "polyols_g_per_100g": null,
+        "protein_g_per_100g": 0.9,
+        "fat_g_per_100g": 2.9
+      },
+      "portion_mass_g": {}
+    },
+    "label:mozz": {
+      "kind": "EU_LABEL_CARBOHYDRATE_MAY_INCLUDE_POLYOLS",
+      "name": "Lactalis mozzarella 125 g (vertailu)",
+      "recipe_or_reference_ean": "3228023050285",
+      "ean_note": "EAN reseptistä tai vertailutuotteen lähteestä; ei osoita käytettyä erää.",
+      "source_url": "https://www.k-ruoka.fi/kauppa/tuote/mozzarella-125g-3228023050285",
+      "checked_at": "2026-12-28",
+      "research_receipt": "https://github.com/ozirix-dev/Reseptit/issues/1229#issuecomment-8159051667",
+      "per100g": {
+        "label_carbohydrate_g_per_100g": 2,
+        "available_carbohydrate_g_per_100g": null,
+        "fibre_g_per_100g": null,
+        "polyols_g_per_100g": null,
+        "protein_g_per_100g": 17,
+        "fat_g_per_100g": 16
+      },
+      "portion_mass_g": {}
+    },
+    "label:tomato": {
+      "kind": "EU_LABEL_CARBOHYDRATE_MAY_INCLUDE_POLYOLS",
+      "name": "Hetki kirsikkatomaatti (vertailu)",
+      "recipe_or_reference_ean": null,
+      "ean_note": "EAN reseptistä tai vertailutuotteen lähteestä; ei osoita käytettyä erää.",
+      "source_url": "https://hetkessa.fi/tuote/26185/",
+      "checked_at": "2026-12-28",
+      "research_receipt": "https://github.com/ozirix-dev/Reseptit/issues/1229#issuecomment-8159051667",
+      "per100g": {
+        "label_carbohydrate_g_per_100g": 3.5,
+        "available_carbohydrate_g_per_100g": null,
+        "fibre_g_per_100g": 1.4,
+        "polyols_g_per_100g": null,
+        "protein_g_per_100g": 0.6,
+        "fat_g_per_100g": 0.3
+      },
+      "portion_mass_g": {}
+    },
+    "label:fiber": {
+      "kind": "EU_LABEL_CARBOHYDRATE_MAY_INCLUDE_POLYOLS",
+      "name": "FiberHusk psylliumsiemenkuorijauhe",
+      "recipe_or_reference_ean": "7320880010146",
+      "ean_note": "EAN reseptistä tai vertailutuotteen lähteestä; ei osoita käytettyä erää.",
+      "source_url": "https://www.k-ruoka.fi/kauppa/tuote/fiber-husk-psylliumsiemenkuori-100g-jauh-7320880010146",
+      "checked_at": "2026-12-28",
+      "research_receipt": "https://github.com/ozirix-dev/Reseptit/issues/1229#issuecomment-8159051667",
+      "per100g": {
+        "label_carbohydrate_g_per_100g": 0,
+        "available_carbohydrate_g_per_100g": null,
+        "fibre_g_per_100g": 85,
+        "polyols_g_per_100g": null,
+        "protein_g_per_100g": 1.5,
+        "fat_g_per_100g": 0.6
+      },
+      "portion_mass_g": {}
+    },
+    "label:oats": {
+      "kind": "EU_LABEL_CARBOHYDRATE_MAY_INCLUDE_POLYOLS",
+      "name": "Myllärin gluteeniton kaurahiutale",
+      "recipe_or_reference_ean": null,
+      "ean_note": "EAN reseptistä tai vertailutuotteen lähteestä; ei osoita käytettyä erää.",
+      "source_url": "https://myllarin.fi/tuotteet/myllarin-gluteeniton-kaurahiutale-500-g/",
+      "checked_at": "2026-12-28",
+      "research_receipt": "https://github.com/ozirix-dev/Reseptit/issues/1229#issuecomment-8159051667",
+      "per100g": {
+        "label_carbohydrate_g_per_100g": 58,
+        "available_carbohydrate_g_per_100g": null,
+        "fibre_g_per_100g": 11,
+        "polyols_g_per_100g": null,
+        "protein_g_per_100g": 14,
+        "fat_g_per_100g": 6.5
+      },
+      "portion_mass_g": {}
+    },
+    "label:light": {
+      "kind": "EU_LABEL_CARBOHYDRATE_MAY_INCLUDE_POLYOLS",
+      "name": "Pirkka vaalea gluteeniton jauhoseos",
+      "recipe_or_reference_ean": "6410405221858",
+      "ean_note": "EAN reseptistä tai vertailutuotteen lähteestä; ei osoita käytettyä erää.",
+      "source_url": "https://www.k-ruoka.fi/kauppa/tuote/pirkka-vaalea-jauhoseos-1kg-gluteeniton-6410405221858",
+      "checked_at": "2026-12-28",
+      "research_receipt": "https://github.com/ozirix-dev/Reseptit/issues/1229#issuecomment-8159051667",
+      "per100g": {
+        "label_carbohydrate_g_per_100g": 75,
+        "available_carbohydrate_g_per_100g": null,
+        "fibre_g_per_100g": 2.9,
+        "polyols_g_per_100g": null,
+        "protein_g_per_100g": 5.3,
+        "fat_g_per_100g": 0.9
+      },
+      "portion_mass_g": {}
+    },
+    "label:bran": {
+      "kind": "EU_LABEL_CARBOHYDRATE_MAY_INCLUDE_POLYOLS",
+      "name": "Myllärin gluteeniton kauralese",
+      "recipe_or_reference_ean": null,
+      "ean_note": "EAN reseptistä tai vertailutuotteen lähteestä; ei osoita käytettyä erää.",
+      "source_url": "https://myllarin.fi/tuotteet/myllarin-gluteeniton-kauralese-450-g/",
+      "checked_at": "2026-12-28",
+      "research_receipt": "https://github.com/ozirix-dev/Reseptit/issues/1229#issuecomment-8159051667",
+      "per100g": {
+        "label_carbohydrate_g_per_100g": 48,
+        "available_carbohydrate_g_per_100g": null,
+        "fibre_g_per_100g": 15,
+        "polyols_g_per_100g": null,
+        "protein_g_per_100g": 18,
+        "fat_g_per_100g": 7.7
+      },
+      "portion_mass_g": {}
+    },
+    "label:pofiber": {
+      "kind": "EU_LABEL_CARBOHYDRATE_MAY_INCLUDE_POLYOLS",
+      "name": "Schär Pofiber perunakuitujauhe",
+      "recipe_or_reference_ean": "8008698049129",
+      "ean_note": "EAN reseptistä tai vertailutuotteen lähteestä; ei osoita käytettyä erää.",
+      "source_url": "https://www.s-kaupat.fi/tuote/schar-pofiber-perunakuitujauhe-gluteeniton-125g/8008698049129",
+      "checked_at": "2026-12-28",
+      "research_receipt": "https://github.com/ozirix-dev/Reseptit/issues/1229#issuecomment-8159051667",
+      "per100g": {
+        "label_carbohydrate_g_per_100g": 20,
+        "available_carbohydrate_g_per_100g": null,
+        "fibre_g_per_100g": 65,
+        "polyols_g_per_100g": null,
+        "protein_g_per_100g": 5,
+        "fat_g_per_100g": 0.3
+      },
+      "portion_mass_g": {}
+    },
+    "label:sugar": {
+      "kind": "EU_LABEL_CARBOHYDRATE_MAY_INCLUDE_POLYOLS",
+      "name": "Dansukker suomalainen taloussokeri",
+      "source_url": "https://www.dansukker.fi/fi/tuotteet/kaikki-tuotteet/suomalainen-taloussokeri",
+      "checked_at": "2026-12-28",
+      "research_receipt": "https://github.com/ozirix-dev/Reseptit/issues/1229#issuecomment-8159051667",
+      "per100g": {
+        "label_carbohydrate_g_per_100g": 100,
+        "available_carbohydrate_g_per_100g": null,
+        "fibre_g_per_100g": null,
+        "polyols_g_per_100g": null,
+        "protein_g_per_100g": 0,
+        "fat_g_per_100g": 0
+      },
+      "portion_mass_g": {
+        "DL": 88
+      },
+      "alternative_only": true
+    },
+    "label:wheat": {
+      "kind": "EU_LABEL_CARBOHYDRATE_MAY_INCLUDE_POLYOLS",
+      "name": "Raisio Sunnuntai puolikarkea vehnäjauho 4 kg",
+      "source_url": "https://www.raisiofoodsolutions.fi/tuotteet/sunnuntai-puolikarkea-vehnajauho-4kg",
+      "checked_at": "2026-12-28",
+      "research_receipt": "https://github.com/ozirix-dev/Reseptit/issues/1229#issuecomment-8159051667",
+      "per100g": {
+        "label_carbohydrate_g_per_100g": 67,
+        "available_carbohydrate_g_per_100g": null,
+        "fibre_g_per_100g": null,
+        "polyols_g_per_100g": null,
+        "protein_g_per_100g": 12,
+        "fat_g_per_100g": 1.6
+      },
+      "portion_mass_g": {},
+      "alternative_only": true
+    },
+    "label:syrup": {
+      "kind": "EU_LABEL_CARBOHYDRATE_MAY_INCLUDE_POLYOLS",
+      "name": "Dansukker vaalea siirappi",
+      "source_url": "https://www.dansukker.fi/fi/tuotteet/kaikki-tuotteet/vaalea-siirappi",
+      "checked_at": "2026-12-28",
+      "research_receipt": "https://github.com/ozirix-dev/Reseptit/issues/1229#issuecomment-8159051667",
+      "per100g": {
+        "label_carbohydrate_g_per_100g": 81,
+        "available_carbohydrate_g_per_100g": null,
+        "fibre_g_per_100g": null,
+        "polyols_g_per_100g": null,
+        "protein_g_per_100g": 0,
+        "fat_g_per_100g": 0
+      },
+      "portion_mass_g": {},
+      "alternative_only": true
+    },
+    "measure:martat": {
+      "kind": "REFERENCE_MEASUREMENT_ONLY",
+      "source_url": "https://www.martat.fi/ruoka/ruoanvalmistus/ruoka-aineiden-mitat-ja-painot/",
+      "checked_at": "2026-12-28",
+      "research_receipt": "https://github.com/ozirix-dev/Reseptit/issues/1229#issuecomment-8159051667",
+      "name": "Martat, ruoka-aineiden mitat ja painot",
+      "sugar_g_per_dl": 85
+    }
+  },
+  "recipes": [
+    {
+      "recipe_id": "gluteeniton-perunajauhokakkupohja",
+      "status": "HOLD_NOT_PUBLISHABLE",
+      "source": {
+        "commit": "feb817f338657d58414409312b4148d3a04e5c61",
+        "path": "reseptit/jalkiruoat/gluteeniton-perunajauhokakkupohja.md",
+        "blob": "8de57cb20ad8aa888870a6f061a0aa5c7bfe73a6",
+        "sha256": "b101dd2391b2f7991a52c17f27a674d49a85fba7d8e6b5201aeac30e636a7467"
+      },
+      "historic_memo": {
+        "commit": "feb817f338657d58414409312b4148d3a04e5c61",
+        "path": "docs/nutrition/gluteenittomat-fi-kaksikko-2026-11-11.md",
+        "blob": "5b0803cc86f32ee8434f81e54122a53c2a095a88",
+        "sha256": "7e1d9eb68f9102e3d7121b153cf083daff6300ac52dabe657f0e7e4c391bf7ed"
+      },
+      "servings": 10,
+      "scope_and_serving_basis": "Vain 10 palan pohja, ei täytettä.",
+      "historical": {
+        "result": "MEMO_ARITHMETIC_MATCH",
+        "sum_g": [
+          219.46,
+          25.309,
+          18.4
+        ],
+        "reproduced_per_serving_g": [
+          21.95,
+          2.53,
+          1.84
+        ],
+        "published_per_serving_g": [
+          21.95,
+          2.53,
+          1.84
+        ],
+        "carbs_total_per_serving_g": null
+      },
+      "review_decisions": [
+        {
+          "id": "RN-01",
+          "original_review_needed": "Vahvista munien syötävä paino ja sokerin tilavuuspaino. Tässä muistiossa 1,5 dl sokeria on 132 g. Sienikakkupohjan eri oletus on 85 g/dl.",
+          "status": "HOLD",
+          "title": "Perunajauhokakku / muunnokset — HOLD.",
+          "evidence": "[Fineli R20](https://github.com/ozirix-dev/Reseptit/blob/feb817f338657d58414409312b4148d3a04e5c61/docs/nutrition/fineli-release-20-reference.json) blob `f68c4f3e01a45274fd192cd46a4d9cb9c37761b8`, 858 kuoreton M-muna 55 g/kpl, C/P/R 0,3/12,61/9,24. Neljä M-munaa 220 g vs muistion 200 g; todellista kokoa ei lukittu. Fineli 1 ja [Martat](https://www.martat.fi/ruoka/ruoanvalmistus/ruoka-aineiden-mitat-ja-painot/) yleinen sokeri 85 g/dl; [Dansukker Taloussokeri](https://www.dansukker.fi/fi/tuotteet/kaikki-tuotteet/suomalainen-taloussokeri) 88 g/dl, C/P/R 100/0/0. 1,5 dl = 127,5 tai 132 g. Ei hiljaista tuotteen valintaa.",
+          "source_ids": [
+            "fineli:858",
+            "fineli:1",
+            "label:sugar",
+            "measure:martat"
+          ],
+          "parent_candidate": {
+            "commit": "feb817f338657d58414409312b4148d3a04e5c61",
+            "path": "docs/nutrition/candidates/leivonta-7-2026-12-28.json",
+            "blob": "38346ebc45ec6182e189c9f630612914356c53ff",
+            "sha256": "e159454cc0198a4972020d0cb690ed7f375efee56e5bc1b89487c215c176024b"
+          },
+          "recipe_blob": {
+            "commit": "feb817f338657d58414409312b4148d3a04e5c61",
+            "path": "reseptit/jalkiruoat/gluteeniton-perunajauhokakkupohja.md",
+            "blob": "8de57cb20ad8aa888870a6f061a0aa5c7bfe73a6",
+            "sha256": "b101dd2391b2f7991a52c17f27a674d49a85fba7d8e6b5201aeac30e636a7467"
+          },
+          "historic_memo": {
+            "commit": "feb817f338657d58414409312b4148d3a04e5c61",
+            "path": "docs/nutrition/gluteenittomat-fi-kaksikko-2026-11-11.md",
+            "blob": "5b0803cc86f32ee8434f81e54122a53c2a095a88",
+            "sha256": "7e1d9eb68f9102e3d7121b153cf083daff6300ac52dabe657f0e7e4c391bf7ed"
+          },
+          "next_step": "Punnitse kuorettomat munat ja valitse sokerituote sekä sen g/dl; 127,5 ja 132 g eivät ole saman lähteen arvoja."
+        },
+        {
+          "id": "RN-02",
+          "original_review_needed": "Varmista kananmunan ja sokerin koostumuslähteet sekä leivinjauheen 4 g/tl. Käytä Helmi-perunajauhon tuotetietoa ilman erillistä tärkkelysvähennystä.",
+          "status": "HOLD",
+          "title": "Perunajauhokakku / koostumus — HOLD.",
+          "evidence": "[Finnamyl Helmi](https://finnamyl.fi/tuotteet/perunajauhot-kuluttajille/) 70 g/dl, 105 g, C/P/R 82/0,1/0; ei resistentin tärkkelyksen uutta vähennystä. [Dr. Oetker EAN 5701073066485](https://www.k-ruoka.fi/kauppa/tuote/dr-oetker-160g-leivinjauhe-5701073066485) 19/0,1/0. Tuotekohtainen 4 g/tl jäi vahvistamatta, Finelin yleinen 74 käyttää 5 g/tl ja toista koostumusta — ei voi yhdistää merkkiä ja yleisluokan muunnosta varmaksi.",
+          "source_ids": [
+            "fineli:858",
+            "fineli:1",
+            "label:sugar",
+            "label:helmi",
+            "label:oetker",
+            "fineli:74"
+          ],
+          "parent_candidate": {
+            "commit": "feb817f338657d58414409312b4148d3a04e5c61",
+            "path": "docs/nutrition/candidates/leivonta-7-2026-12-28.json",
+            "blob": "38346ebc45ec6182e189c9f630612914356c53ff",
+            "sha256": "e159454cc0198a4972020d0cb690ed7f375efee56e5bc1b89487c215c176024b"
+          },
+          "recipe_blob": {
+            "commit": "feb817f338657d58414409312b4148d3a04e5c61",
+            "path": "reseptit/jalkiruoat/gluteeniton-perunajauhokakkupohja.md",
+            "blob": "8de57cb20ad8aa888870a6f061a0aa5c7bfe73a6",
+            "sha256": "b101dd2391b2f7991a52c17f27a674d49a85fba7d8e6b5201aeac30e636a7467"
+          },
+          "historic_memo": {
+            "commit": "feb817f338657d58414409312b4148d3a04e5c61",
+            "path": "docs/nutrition/gluteenittomat-fi-kaksikko-2026-11-11.md",
+            "blob": "5b0803cc86f32ee8434f81e54122a53c2a095a88",
+            "sha256": "7e1d9eb68f9102e3d7121b153cf083daff6300ac52dabe657f0e7e4c391bf7ed"
+          },
+          "next_step": "Varmenna EAN 5701073066485 g/tl punnitsemalla, sekä muna ja sokeri edellisen kohdan mukaan. Helmi 70 g/dl on lähteistetty, mutta ei mitattu tässä reseptissä."
+        }
+      ],
+      "ingredient_rows": [
+        {
+          "line": 1,
+          "item": "kananmunaa",
+          "recipe_amount": 4,
+          "recipe_unit": "kpl",
+          "recipe_note": null,
+          "historical_row": {
+            "line": 1,
+            "item": "kananmunaa",
+            "mass_g": 200,
+            "per_100g": [
+              0.3,
+              12.6,
+              9.2
+            ],
+            "mass_basis": "memo_estimate"
+          },
+          "reference_source": "fineli:858",
+          "scenario_mass_g": 220,
+          "mass_reference": "fineli:858",
+          "mass_or_match_condition": "M-vertailu 55g/kpl",
+          "input_mass_reference_g": 220,
+          "edible_and_retention_verified": false,
+          "scenario_contribution_g": {
+            "fineli_choavl_g": "0.66",
+            "eu_label_carbohydrate_g": null,
+            "protein_reference_g": "27.742",
+            "fat_reference_g": "20.328"
+          },
+          "status": "CONDITIONAL_REFERENCE_ONLY"
+        },
+        {
+          "line": 2,
+          "item": "sokeria",
+          "recipe_amount": 1.5,
+          "recipe_unit": "dl",
+          "recipe_note": null,
+          "historical_row": {
+            "line": 2,
+            "item": "sokeria",
+            "mass_g": 132,
+            "per_100g": [
+              100,
+              0,
+              0
+            ],
+            "mass_basis": "memo_estimate"
+          },
+          "reference_source": "fineli:1",
+          "scenario_mass_g": 127.5,
+          "mass_reference": "fineli:1",
+          "mass_or_match_condition": "85g/dl; Dansukker 132g vaihtoehto",
+          "input_mass_reference_g": 127.5,
+          "edible_and_retention_verified": false,
+          "scenario_contribution_g": {
+            "fineli_choavl_g": "127.3725",
+            "eu_label_carbohydrate_g": null,
+            "protein_reference_g": "0.000",
+            "fat_reference_g": "0.000"
+          },
+          "status": "CONDITIONAL_REFERENCE_ONLY"
+        },
+        {
+          "line": 3,
+          "item": "Finnamyl Helmi -perunajauhoa",
+          "recipe_amount": 1.5,
+          "recipe_unit": "dl",
+          "recipe_note": "\"gluteeniton tuote, 500 g pakkaus EAN 6430024961201\"",
+          "historical_row": {
+            "line": 3,
+            "item": "Finnamyl Helmi -perunajauhoa",
+            "mass_g": 105,
+            "per_100g": [
+              82,
+              0.1,
+              0
+            ],
+            "mass_basis": "memo_estimate"
+          },
+          "reference_source": "label:helmi",
+          "scenario_mass_g": 105,
+          "mass_reference": "label:helmi",
+          "mass_or_match_condition": "valmistaja 70g/dl",
+          "input_mass_reference_g": 105,
+          "edible_and_retention_verified": false,
+          "scenario_contribution_g": {
+            "fineli_choavl_g": null,
+            "eu_label_carbohydrate_g": "86.10",
+            "protein_reference_g": "0.105",
+            "fat_reference_g": "0.00"
+          },
+          "status": "CONDITIONAL_REFERENCE_ONLY"
+        },
+        {
+          "line": 4,
+          "item": "gluteenittomaksi merkittyä Dr. Oetker -leivinjauhetta",
+          "recipe_amount": 1,
+          "recipe_unit": "tl",
+          "recipe_note": "\"160 g pakkaus, EAN 5701073066485\"",
+          "historical_row": {
+            "line": 4,
+            "item": "gluteenittomaksi merkittyä Dr. Oetker -leivinjauhetta",
+            "mass_g": 4,
+            "per_100g": [
+              19,
+              0.1,
+              0
+            ],
+            "mass_basis": "memo_estimate"
+          },
+          "reference_source": "label:oetker",
+          "scenario_mass_g": null,
+          "mass_reference": null,
+          "mass_or_match_condition": "HOLD: EANin g/tl ei varmennettu",
+          "input_mass_reference_g": null,
+          "edible_and_retention_verified": false,
+          "scenario_contribution_g": {
+            "fineli_choavl_g": null,
+            "eu_label_carbohydrate_g": null,
+            "protein_reference_g": null,
+            "fat_reference_g": null
+          },
+          "status": "HOLD_MISSING_MASS_OR_RETENTION"
+        }
+      ],
+      "reference_arithmetic": {
+        "covered_rows": 3,
+        "total_rows": 4,
+        "covered_counts_by_c_definition": {
+          "fineli": 2,
+          "label": 1
+        },
+        "missing_mass_or_retention_lines": [
+          4
+        ],
+        "reference_subtotals_g_per_batch": {
+          "fineli_choavl_g": "128.0325",
+          "eu_label_carbohydrate_g": "86.10",
+          "protein_reference_g": "27.847",
+          "fat_reference_g": "20.328"
+        },
+        "normalized_net_g_per_batch": null,
+        "normalized_total_g_per_batch": null,
+        "verified_complete_macros": false
+      },
+      "new_per_serving_g": {
+        "carbs_net_per_serving_g": null,
+        "carbs_total_per_serving_g": null,
+        "protein_per_serving_g": null,
+        "fat_per_serving_g": null
+      }
+    },
+    {
+      "recipe_id": "gluteeniton-uunipannukakku",
+      "status": "HOLD_NOT_PUBLISHABLE",
+      "source": {
+        "commit": "feb817f338657d58414409312b4148d3a04e5c61",
+        "path": "reseptit/jalkiruoat/gluteeniton-uunipannukakku.md",
+        "blob": "060baa3ae58e0c9318a88451f1a8b72ea3c45de3",
+        "sha256": "c0f00b3f1d99e6489f3fb2c8cad6299db3fb1da6bca9e2290b553bd7edfde5ee"
+      },
+      "historic_memo": {
+        "commit": "feb817f338657d58414409312b4148d3a04e5c61",
+        "path": "docs/nutrition/gluteeniton-uunipannukakku-fi-2026-11-11.md",
+        "blob": "661d68bc8740a36842fbef01ad1ead1c39760a89",
+        "sha256": "d05acb9f05b581be73c18fdc20e7ebca88e33c69487aed69c3dd722586955f22"
+      },
+      "servings": 13,
+      "scope_and_serving_basis": "13 annosta; taikina, mansikat, metsämustikat, vaahdotettu kerma ja tomusokeri.",
+      "historical": {
+        "prior_research": "docs/nutrition/research/gluteeniton-uunipannukakku-lahdesyote.json",
+        "result": "MEMO_ARITHMETIC_MATCH",
+        "sum_g": [
+          201.35,
+          71.1,
+          145.87
+        ],
+        "reproduced_per_serving_g": [
+          15.49,
+          5.47,
+          11.22
+        ],
+        "published_per_serving_g": [
+          15.49,
+          5.47,
+          11.22
+        ],
+        "carbs_total_per_serving_g": null
+      },
+      "review_decisions": [
+        {
+          "id": "RN-03",
+          "original_review_needed": "Vahvista kananmunien 150 g ja tuotekohtaiset arvot lisukkeineen. Suolan massaa ei tiedetä. Muistion mukaan sen osuus näissä kolmessa kentässä on nolla.",
+          "status": "HOLD",
+          "title": "Uunipannukakku / tuotteet — HOLD.",
+          "evidence": "Resepti nimenomaisesti 150 g kuoreton muna (vertailu 165 g M), suola 0,667 tl ilman tuotetyyppiä; Fineli 35555 vertailu 6,5 g/tl, 0/0,31/0 per 100 g, ei oleteta proteiinia nollaksi. Maito [Valio](https://www.valio.fi/tuotteet/valio-kevytmaito/) 4,8/3,2/1,5; [Pirkka tumma EAN 6410405221872](https://www.k-ruoka.fi/kauppa/tuote/pirkka-tumma-jauhoseos-1kg-gluteeniton-6410405221872) 70/7/4,3; [Myllärin kaurajauho EAN 6415000163565](https://myllarin.fi/tuotteet/myllarin-gluteeniton-kaurajauho-950-g/) 58/14/6,5; [Keiju](https://www.keiju.fi/tuote/keiju-juokseva-rypsioljyvalmiste/) 0/0/80; [Valio kuohukerma 35%](https://www.valio.fi/tuotteet/valio-keittion-kuohukerma-laktoositon/) 3/2,2/35, EAN 6408430014477 vertailu eikä reseptin lukittu EAN; [Dansukker tomusokeri](https://www.dansukker.fi/fi/tuotteet/kaikki-tuotteet/tomusokeri) 100/0/0 ja 60 g/dl tukee 9 g/rkl. Fineli 447 mansikka 7,656/0,529/0,313, 442 metsämustikka 10,182/0,821/1,059. Kaikki lisukkeet mukana, 13 annosta.",
+          "source_ids": [
+            "fineli:858",
+            "fineli:35555",
+            "label:milk",
+            "label:dark",
+            "label:oatflour",
+            "label:keiju",
+            "label:cream",
+            "label:icing",
+            "fineli:447",
+            "fineli:442"
+          ],
+          "parent_candidate": {
+            "commit": "feb817f338657d58414409312b4148d3a04e5c61",
+            "path": "docs/nutrition/candidates/leivonta-7-2026-12-28.json",
+            "blob": "38346ebc45ec6182e189c9f630612914356c53ff",
+            "sha256": "e159454cc0198a4972020d0cb690ed7f375efee56e5bc1b89487c215c176024b"
+          },
+          "recipe_blob": {
+            "commit": "feb817f338657d58414409312b4148d3a04e5c61",
+            "path": "reseptit/jalkiruoat/gluteeniton-uunipannukakku.md",
+            "blob": "060baa3ae58e0c9318a88451f1a8b72ea3c45de3",
+            "sha256": "c0f00b3f1d99e6489f3fb2c8cad6299db3fb1da6bca9e2290b553bd7edfde5ee"
+          },
+          "historic_memo": {
+            "commit": "feb817f338657d58414409312b4148d3a04e5c61",
+            "path": "docs/nutrition/gluteeniton-uunipannukakku-fi-2026-11-11.md",
+            "blob": "661d68bc8740a36842fbef01ad1ead1c39760a89",
+            "sha256": "d05acb9f05b581be73c18fdc20e7ebca88e33c69487aed69c3dd722586955f22"
+          },
+          "next_step": "Varmenna kuorettomien munien todellinen 150 g, suolan laatu ja massa, kerman sekä muiden nimettyjen tuotteiden täsmävastaavuus. Pidä reseptin kaikki lisukkeet mukana."
+        },
+        {
+          "id": "RN-04",
+          "original_review_needed": "Vertaa aiempaan tutkimussyötteeseen. Tarkista hiilihydraattimääritelmä ja tuote- sekä koostumustietueet ennen yhdistämistä.",
+          "status": "HOLD",
+          "title": "Uunipannukakku / aikaisempi tutkimussyöte — HOLD.",
+          "evidence": "[Aiempi syöte](https://github.com/ozirix-dev/Reseptit/blob/feb817f338657d58414409312b4148d3a04e5c61/docs/nutrition/research/gluteeniton-uunipannukakku-lahdesyote.json), blob `d31dcc496009d8e35878698a560741754a8cdf5d`: 201,332 g sekamääritelmätoisto, normalisoitu C/netto/total null. EU-pakkauksen C (polyolit voivat sisältyä) eri kuin Fineli CHOAVL. Puuttuva polyoli, kuitu, kerman täsmätuote ja tietueen soveltuvuus vaativat ratkaisun; ei nollaolettamaa tai toista kuituvähennystä.",
+          "source_ids": [
+            "fineli:858",
+            "fineli:35555",
+            "label:milk",
+            "label:dark",
+            "label:oatflour",
+            "label:keiju",
+            "label:cream",
+            "label:icing",
+            "fineli:447",
+            "fineli:442"
+          ],
+          "parent_candidate": {
+            "commit": "feb817f338657d58414409312b4148d3a04e5c61",
+            "path": "docs/nutrition/candidates/leivonta-7-2026-12-28.json",
+            "blob": "38346ebc45ec6182e189c9f630612914356c53ff",
+            "sha256": "e159454cc0198a4972020d0cb690ed7f375efee56e5bc1b89487c215c176024b"
+          },
+          "recipe_blob": {
+            "commit": "feb817f338657d58414409312b4148d3a04e5c61",
+            "path": "reseptit/jalkiruoat/gluteeniton-uunipannukakku.md",
+            "blob": "060baa3ae58e0c9318a88451f1a8b72ea3c45de3",
+            "sha256": "c0f00b3f1d99e6489f3fb2c8cad6299db3fb1da6bca9e2290b553bd7edfde5ee"
+          },
+          "historic_memo": {
+            "commit": "feb817f338657d58414409312b4148d3a04e5c61",
+            "path": "docs/nutrition/gluteeniton-uunipannukakku-fi-2026-11-11.md",
+            "blob": "661d68bc8740a36842fbef01ad1ead1c39760a89",
+            "sha256": "d05acb9f05b581be73c18fdc20e7ebca88e33c69487aed69c3dd722586955f22"
+          },
+          "next_step": "Ratkaise prior research -syötteen ja uusien tietueiden hiilihydraattimääritelmät sekä puuttuvat polyolit/kuitu; ei normalisoitua summatulosta.",
+          "prior_research": {
+            "commit": "feb817f338657d58414409312b4148d3a04e5c61",
+            "path": "docs/nutrition/research/gluteeniton-uunipannukakku-lahdesyote.json",
+            "blob": "d31dcc496009d8e35878698a560741754a8cdf5d",
+            "sha256": "249203b71ca95c57e953ef71d86e947c40187ba4c1423e6c47b79540141cf96b"
+          }
+        }
+      ],
+      "ingredient_rows": [
+        {
+          "line": 1,
+          "item": "Valio kevytmaitoa",
+          "recipe_amount": 800,
+          "recipe_unit": "g",
+          "recipe_note": "\"1,5 % rasvaa; vastaa noin 8 dl\"",
+          "historical_row": {
+            "line": 1,
+            "item": "Valio kevytmaitoa",
+            "mass_g": 800,
+            "per_100g": [
+              4.8,
+              3.2,
+              1.5
+            ],
+            "mass_basis": "recipe"
+          },
+          "reference_source": "label:milk",
+          "scenario_mass_g": 800,
+          "mass_reference": "recipe:1",
+          "mass_or_match_condition": "reseptin g; nimetty tuotevertailu",
+          "input_mass_reference_g": 800,
+          "edible_and_retention_verified": false,
+          "scenario_contribution_g": {
+            "fineli_choavl_g": null,
+            "eu_label_carbohydrate_g": "38.4",
+            "protein_reference_g": "25.6",
+            "fat_reference_g": "12.0"
+          },
+          "status": "CONDITIONAL_REFERENCE_ONLY"
+        },
+        {
+          "line": 2,
+          "item": "kananmunaa",
+          "recipe_amount": 3,
+          "recipe_unit": "kpl",
+          "recipe_note": "\"laskennassa noin 150 g syötävää osaa\"",
+          "historical_row": {
+            "line": 2,
+            "item": "kananmunaa",
+            "mass_g": 150,
+            "per_100g": [
+              0.3,
+              12.6,
+              9.2
+            ],
+            "mass_basis": "memo_estimate"
+          },
+          "reference_source": "fineli:858",
+          "scenario_mass_g": 150,
+          "mass_reference": "recipe:2",
+          "mass_or_match_condition": "reseptin nimenomainen 150 g oletus; 165g M-vaihtoehto",
+          "input_mass_reference_g": 150,
+          "edible_and_retention_verified": false,
+          "scenario_contribution_g": {
+            "fineli_choavl_g": "0.45",
+            "eu_label_carbohydrate_g": null,
+            "protein_reference_g": "18.915",
+            "fat_reference_g": "13.860"
+          },
+          "status": "CONDITIONAL_REFERENCE_ONLY"
+        },
+        {
+          "line": 3,
+          "item": "suolaa",
+          "recipe_amount": 0.667,
+          "recipe_unit": "tl",
+          "recipe_note": null,
+          "historical_row": {
+            "line": 3,
+            "item": "suolaa",
+            "mass_g": null,
+            "per_100g": [
+              0,
+              0,
+              0
+            ],
+            "contribution_g": [
+              0,
+              0,
+              0
+            ],
+            "mass_basis": null
+          },
+          "reference_source": "fineli:35555",
+          "scenario_mass_g": 4.3355,
+          "mass_reference": "fineli:35555",
+          "mass_or_match_condition": "0.667tl × 6.5g/tl, yleinen suolavertailu",
+          "input_mass_reference_g": 4.3355,
+          "edible_and_retention_verified": false,
+          "scenario_contribution_g": {
+            "fineli_choavl_g": "0.000000",
+            "eu_label_carbohydrate_g": null,
+            "protein_reference_g": "0.01344005",
+            "fat_reference_g": "0.000000"
+          },
+          "status": "CONDITIONAL_REFERENCE_ONLY"
+        },
+        {
+          "line": 4,
+          "item": "Pirkka tummaa gluteenitonta jauhoseosta",
+          "recipe_amount": 90,
+          "recipe_unit": "g",
+          "recipe_note": "\"EAN 6410405221872; punnitse, älä korvaa suoraan toisella jauhoseoksella\"",
+          "historical_row": {
+            "line": 4,
+            "item": "Pirkka tummaa gluteenitonta jauhoseosta",
+            "mass_g": 90,
+            "per_100g": [
+              70,
+              7,
+              4.3
+            ],
+            "mass_basis": "recipe"
+          },
+          "reference_source": "label:dark",
+          "scenario_mass_g": 90,
+          "mass_reference": "recipe:4",
+          "mass_or_match_condition": "reseptin g; nimetty tuotevertailu",
+          "input_mass_reference_g": 90,
+          "edible_and_retention_verified": false,
+          "scenario_contribution_g": {
+            "fineli_choavl_g": null,
+            "eu_label_carbohydrate_g": "63.0",
+            "protein_reference_g": "6.3",
+            "fat_reference_g": "3.87"
+          },
+          "status": "CONDITIONAL_REFERENCE_ONLY"
+        },
+        {
+          "line": 5,
+          "item": "Myllärin gluteenitonta kaurajauhoa",
+          "recipe_amount": 120,
+          "recipe_unit": "g",
+          "recipe_note": "\"EAN 6415000163565; punnitse\"",
+          "historical_row": {
+            "line": 5,
+            "item": "Myllärin gluteenitonta kaurajauhoa",
+            "mass_g": 120,
+            "per_100g": [
+              58,
+              14,
+              6.5
+            ],
+            "mass_basis": "recipe"
+          },
+          "reference_source": "label:oatflour",
+          "scenario_mass_g": 120,
+          "mass_reference": "recipe:5",
+          "mass_or_match_condition": "reseptin g; nimetty tuotevertailu",
+          "input_mass_reference_g": 120,
+          "edible_and_retention_verified": false,
+          "scenario_contribution_g": {
+            "fineli_choavl_g": null,
+            "eu_label_carbohydrate_g": "69.6",
+            "protein_reference_g": "16.8",
+            "fat_reference_g": "7.80"
+          },
+          "status": "CONDITIONAL_REFERENCE_ONLY"
+        },
+        {
+          "line": 6,
+          "item": "Keiju Juoksevaa rypsiöljyvalmistetta",
+          "recipe_amount": 90,
+          "recipe_unit": "g",
+          "recipe_note": "\"EAN 6438207019008; noin 1 dl, punnitse\"",
+          "historical_row": {
+            "line": 6,
+            "item": "Keiju Juoksevaa rypsiöljyvalmistetta",
+            "mass_g": 90,
+            "per_100g": [
+              0,
+              0,
+              80
+            ],
+            "mass_basis": "recipe"
+          },
+          "reference_source": "label:keiju",
+          "scenario_mass_g": 90,
+          "mass_reference": "recipe:6",
+          "mass_or_match_condition": "reseptin g; nimetty tuotevertailu",
+          "input_mass_reference_g": 90,
+          "edible_and_retention_verified": false,
+          "scenario_contribution_g": {
+            "fineli_choavl_g": null,
+            "eu_label_carbohydrate_g": "0.0",
+            "protein_reference_g": "0.0",
+            "fat_reference_g": "72.0"
+          },
+          "status": "CONDITIONAL_REFERENCE_ONLY"
+        },
+        {
+          "line": 7,
+          "item": "mansikoita",
+          "recipe_amount": 100,
+          "recipe_unit": "g",
+          "recipe_note": "\"pestynä, tarjoiluun\"",
+          "historical_row": {
+            "line": 7,
+            "item": "mansikoita",
+            "mass_g": 100,
+            "per_100g": [
+              7.7,
+              0.5,
+              0.3
+            ],
+            "mass_basis": "recipe"
+          },
+          "reference_source": "fineli:447",
+          "scenario_mass_g": 100,
+          "mass_reference": "recipe:7",
+          "mass_or_match_condition": "reseptin g; lähdevertailu",
+          "input_mass_reference_g": 100,
+          "edible_and_retention_verified": false,
+          "scenario_contribution_g": {
+            "fineli_choavl_g": "7.656",
+            "eu_label_carbohydrate_g": null,
+            "protein_reference_g": "0.529",
+            "fat_reference_g": "0.313"
+          },
+          "status": "CONDITIONAL_REFERENCE_ONLY"
+        },
+        {
+          "line": 8,
+          "item": "metsämustikoita",
+          "recipe_amount": 100,
+          "recipe_unit": "g",
+          "recipe_note": "\"tuoreina, puhdistettuina, tarjoiluun\"",
+          "historical_row": {
+            "line": 8,
+            "item": "metsämustikoita",
+            "mass_g": 100,
+            "per_100g": [
+              10.2,
+              0.8,
+              1.1
+            ],
+            "mass_basis": "recipe"
+          },
+          "reference_source": "fineli:442",
+          "scenario_mass_g": 100,
+          "mass_reference": "recipe:8",
+          "mass_or_match_condition": "reseptin g; lähdevertailu",
+          "input_mass_reference_g": 100,
+          "edible_and_retention_verified": false,
+          "scenario_contribution_g": {
+            "fineli_choavl_g": "10.182",
+            "eu_label_carbohydrate_g": null,
+            "protein_reference_g": "0.821",
+            "fat_reference_g": "1.059"
+          },
+          "status": "CONDITIONAL_REFERENCE_ONLY"
+        },
+        {
+          "line": 9,
+          "item": "Valio Keittiön kuohukermaa",
+          "recipe_amount": 100,
+          "recipe_unit": "g",
+          "recipe_note": "\"35 % rasvaa, gluteeniton; vaahdotukseen\"",
+          "historical_row": {
+            "line": 9,
+            "item": "Valio Keittiön kuohukermaa",
+            "mass_g": 100,
+            "per_100g": [
+              3,
+              2.2,
+              35
+            ],
+            "mass_basis": "recipe"
+          },
+          "reference_source": "label:cream",
+          "scenario_mass_g": 100,
+          "mass_reference": "recipe:9",
+          "mass_or_match_condition": "EAN 6408430014477 vertailutuote; resepti ei lukitse EANia",
+          "input_mass_reference_g": 100,
+          "edible_and_retention_verified": false,
+          "scenario_contribution_g": {
+            "fineli_choavl_g": null,
+            "eu_label_carbohydrate_g": "3",
+            "protein_reference_g": "2.2",
+            "fat_reference_g": "35"
+          },
+          "status": "CONDITIONAL_REFERENCE_ONLY"
+        },
+        {
+          "line": 10,
+          "item": "Dansukker-tomusokeria",
+          "recipe_amount": 9,
+          "recipe_unit": "g",
+          "recipe_note": "\"noin 1 rkl; kermavaahtoon\"",
+          "historical_row": {
+            "line": 10,
+            "item": "Dansukker-tomusokeria",
+            "mass_g": 9,
+            "per_100g": [
+              100,
+              0,
+              0
+            ],
+            "mass_basis": "recipe"
+          },
+          "reference_source": "label:icing",
+          "scenario_mass_g": 9,
+          "mass_reference": "recipe:10",
+          "mass_or_match_condition": "reseptin g; nimetty tuotevertailu",
+          "input_mass_reference_g": 9,
+          "edible_and_retention_verified": false,
+          "scenario_contribution_g": {
+            "fineli_choavl_g": null,
+            "eu_label_carbohydrate_g": "9.00",
+            "protein_reference_g": "0.00",
+            "fat_reference_g": "0.00"
+          },
+          "status": "CONDITIONAL_REFERENCE_ONLY"
+        }
+      ],
+      "reference_arithmetic": {
+        "covered_rows": 10,
+        "total_rows": 10,
+        "covered_counts_by_c_definition": {
+          "fineli": 4,
+          "label": 6
+        },
+        "missing_mass_or_retention_lines": [],
+        "reference_subtotals_g_per_batch": {
+          "fineli_choavl_g": "18.288000",
+          "eu_label_carbohydrate_g": "183.00",
+          "protein_reference_g": "71.17844005",
+          "fat_reference_g": "145.902000"
+        },
+        "normalized_net_g_per_batch": null,
+        "normalized_total_g_per_batch": null,
+        "verified_complete_macros": false
+      },
+      "new_per_serving_g": {
+        "carbs_net_per_serving_g": null,
+        "carbs_total_per_serving_g": null,
+        "protein_per_serving_g": null,
+        "fat_per_serving_g": null
+      }
+    },
+    {
+      "recipe_id": "perinteinen-mansikkataytekakku-sienikakkupohjalla",
+      "status": "HOLD_NOT_PUBLISHABLE",
+      "source": {
+        "commit": "feb817f338657d58414409312b4148d3a04e5c61",
+        "path": "reseptit/jalkiruoat/perinteinen-mansikkataytekakku-sienikakkupohjalla.md",
+        "blob": "521511c302724f77a89f8b4f2edbbe4f56dadd31",
+        "sha256": "fd0988172c03ef6de1cf9f11fc1b0325dc4b378d54d2c35ad2d2ae313db5d511"
+      },
+      "historic_memo": {
+        "commit": "feb817f338657d58414409312b4148d3a04e5c61",
+        "path": "docs/nutrition/sienikakkupohja-ja-mansikkataytekakku-2026-11-10.md",
+        "blob": "007dbba9945df735f833e89ce708c246f81f577e",
+        "sha256": "ce49616980dcb28abd98571dc1756e40e43614510c1300a5096698f0f7d0f654"
+      },
+      "servings": 10,
+      "scope_and_serving_basis": "10 palaa; sienipohja, kostutus, täyte sekä kuorrutus.",
+      "historical": {
+        "result": "MEMO_ARITHMETIC_MATCH",
+        "sum_g": [
+          418.388,
+          60.312,
+          163.32
+        ],
+        "reproduced_per_serving_g": [
+          41.84,
+          6.03,
+          16.33
+        ],
+        "published_per_serving_g": [
+          41.84,
+          6.03,
+          16.33
+        ],
+        "carbs_total_per_serving_g": null
+      },
+      "review_decisions": [
+        {
+          "id": "RN-05",
+          "original_review_needed": "Pohjan muunnosten lisäksi tarkista kerman ja kostutusmaidon laatu ja tiheys, hillon tuote sekä vaniljasokerin 13 g/rkl. Pidä täyte ja kostutus mukana.",
+          "status": "HOLD",
+          "title": "Täytekakku — HOLD.",
+          "evidence": "Pohja kuten #6, 4 dl kermaa ja 0,5 dl maitoa yleinen 100 g/dl (Fineli 29066, 684; 35% kuohukerma 3/2/35 vs 38% Fineli 631, kevytmaito 4,8/3/1,5). Ei lukittuja tuotteita; [Pirkka mansikkahillo EAN 6410405112873](https://www.k-ruoka.fi/kauppa/tuote/pirkka-mansikkahillo-400g-6410405112873) 43/0,2/0,1; [Meira vaniljasokeri](https://meira.fi/tuote/vaniljasokeri/) 99 g C, [EAN 6414203406202](https://www.s-kaupat.fi/tuote/meira-vaniljasokeri-40g/6414203406202) P/R 0/0; 13 g/rkl ei lähdevarmennettu. 150g hillo, 300g mansikka, kostutus, täytteet ja kuorrutus mukana.",
+          "source_ids": [
+            "fineli:858",
+            "fineli:1",
+            "label:sugar",
+            "fineli:110",
+            "label:wheat",
+            "fineli:74",
+            "fineli:922",
+            "fineli:29066",
+            "fineli:684",
+            "label:jam",
+            "label:vanilla",
+            "fineli:447"
+          ],
+          "parent_candidate": {
+            "commit": "feb817f338657d58414409312b4148d3a04e5c61",
+            "path": "docs/nutrition/candidates/leivonta-7-2026-12-28.json",
+            "blob": "38346ebc45ec6182e189c9f630612914356c53ff",
+            "sha256": "e159454cc0198a4972020d0cb690ed7f375efee56e5bc1b89487c215c176024b"
+          },
+          "recipe_blob": {
+            "commit": "feb817f338657d58414409312b4148d3a04e5c61",
+            "path": "reseptit/jalkiruoat/perinteinen-mansikkataytekakku-sienikakkupohjalla.md",
+            "blob": "521511c302724f77a89f8b4f2edbbe4f56dadd31",
+            "sha256": "fd0988172c03ef6de1cf9f11fc1b0325dc4b378d54d2c35ad2d2ae313db5d511"
+          },
+          "historic_memo": {
+            "commit": "feb817f338657d58414409312b4148d3a04e5c61",
+            "path": "docs/nutrition/sienikakkupohja-ja-mansikkataytekakku-2026-11-10.md",
+            "blob": "007dbba9945df735f833e89ce708c246f81f577e",
+            "sha256": "ce49616980dcb28abd98571dc1756e40e43614510c1300a5096698f0f7d0f654"
+          },
+          "next_step": "Punnitse pohjan ainekset, lukitse kerman rasvapitoisuus ja tiheys sekä kostutusmaidon laatu ja tiheys. Varmenna hillon tuote sekä vaniljasokeri g/rkl."
+        }
+      ],
+      "ingredient_rows": [
+        {
+          "line": 1,
+          "item": "kananmunaa",
+          "recipe_amount": 4,
+          "recipe_unit": "kpl",
+          "recipe_note": "sienikakkupohjaan",
+          "historical_row": {
+            "line": 1,
+            "item": "kananmunaa",
+            "mass_g": 200,
+            "per_100g": [
+              0.3,
+              12.6,
+              9.2
+            ],
+            "mass_basis": "memo_estimate"
+          },
+          "reference_source": "fineli:858",
+          "scenario_mass_g": 220,
+          "mass_reference": "fineli:858",
+          "mass_or_match_condition": "M-vertailu 55g/kpl; ei mitattu",
+          "input_mass_reference_g": 220,
+          "edible_and_retention_verified": false,
+          "scenario_contribution_g": {
+            "fineli_choavl_g": "0.66",
+            "eu_label_carbohydrate_g": null,
+            "protein_reference_g": "27.742",
+            "fat_reference_g": "20.328"
+          },
+          "status": "CONDITIONAL_REFERENCE_ONLY"
+        },
+        {
+          "line": 2,
+          "item": "sokeria",
+          "recipe_amount": 2,
+          "recipe_unit": "dl",
+          "recipe_note": "sienikakkupohjaan",
+          "historical_row": {
+            "line": 2,
+            "item": "sokeria",
+            "mass_g": 170,
+            "per_100g": [
+              100,
+              0,
+              0
+            ],
+            "mass_basis": "memo_estimate"
+          },
+          "reference_source": "fineli:1",
+          "scenario_mass_g": 170,
+          "mass_reference": "fineli:1",
+          "mass_or_match_condition": "85g/dl yleinen; Dansukker 176g vaihtoehto",
+          "input_mass_reference_g": 170,
+          "edible_and_retention_verified": false,
+          "scenario_contribution_g": {
+            "fineli_choavl_g": "169.83",
+            "eu_label_carbohydrate_g": null,
+            "protein_reference_g": "0.0",
+            "fat_reference_g": "0.0"
+          },
+          "status": "CONDITIONAL_REFERENCE_ONLY"
+        },
+        {
+          "line": 3,
+          "item": "vettä",
+          "recipe_amount": 1,
+          "recipe_unit": "dl",
+          "recipe_note": "kiehuvana sienikakkupohjaan",
+          "historical_row": {
+            "line": 3,
+            "item": "vettä",
+            "mass_g": 100,
+            "per_100g": [
+              0,
+              0,
+              0
+            ],
+            "mass_basis": "memo_estimate"
+          },
+          "reference_source": "fineli:922",
+          "scenario_mass_g": 100,
+          "mass_reference": "fineli:922",
+          "mass_or_match_condition": "100g/dl; tavallinen vesi ennen keittoa",
+          "input_mass_reference_g": 100,
+          "edible_and_retention_verified": false,
+          "scenario_contribution_g": {
+            "fineli_choavl_g": "0",
+            "eu_label_carbohydrate_g": null,
+            "protein_reference_g": "0",
+            "fat_reference_g": "0"
+          },
+          "status": "CONDITIONAL_REFERENCE_ONLY"
+        },
+        {
+          "line": 4,
+          "item": "puolikarkeita vehnäjauhoja",
+          "recipe_amount": 3,
+          "recipe_unit": "dl",
+          "recipe_note": "sienikakkupohjaan",
+          "historical_row": {
+            "line": 4,
+            "item": "puolikarkeita vehnäjauhoja",
+            "mass_g": 195,
+            "per_100g": [
+              67,
+              12,
+              1.6
+            ],
+            "mass_basis": "memo_estimate"
+          },
+          "reference_source": "fineli:110",
+          "scenario_mass_g": 195,
+          "mass_reference": "fineli:110",
+          "mass_or_match_condition": "65g/dl; yleinen jauho; Sunnuntai-tuote eri",
+          "input_mass_reference_g": 195,
+          "edible_and_retention_verified": false,
+          "scenario_contribution_g": {
+            "fineli_choavl_g": "144.29610",
+            "eu_label_carbohydrate_g": null,
+            "protein_reference_g": "22.620",
+            "fat_reference_g": "3.0420"
+          },
+          "status": "CONDITIONAL_REFERENCE_ONLY"
+        },
+        {
+          "line": 5,
+          "item": "leivinjauhetta",
+          "recipe_amount": 1.5,
+          "recipe_unit": "tl",
+          "recipe_note": "sienikakkupohjaan",
+          "historical_row": {
+            "line": 5,
+            "item": "leivinjauhetta",
+            "mass_g": 6,
+            "per_100g": [
+              37.8,
+              5.2,
+              0
+            ],
+            "mass_basis": "memo_estimate"
+          },
+          "reference_source": "fineli:74",
+          "scenario_mass_g": 7.5,
+          "mass_reference": "fineli:74",
+          "mass_or_match_condition": "5g/tl yleinen Fineli; tuote ei lukittu",
+          "input_mass_reference_g": 7.5,
+          "edible_and_retention_verified": false,
+          "scenario_contribution_g": {
+            "fineli_choavl_g": "2.8350",
+            "eu_label_carbohydrate_g": null,
+            "protein_reference_g": "0.3900",
+            "fat_reference_g": "0.000"
+          },
+          "status": "CONDITIONAL_REFERENCE_ONLY"
+        },
+        {
+          "line": 6,
+          "item": "kuohukermaa",
+          "recipe_amount": 4,
+          "recipe_unit": "dl",
+          "recipe_note": "täytteeseen ja kuorrutukseen",
+          "historical_row": {
+            "line": 6,
+            "item": "kuohukermaa",
+            "mass_g": 400,
+            "per_100g": [
+              3,
+              2,
+              35
+            ],
+            "mass_basis": "memo_estimate"
+          },
+          "reference_source": "fineli:29066",
+          "scenario_mass_g": 400,
+          "mass_reference": "fineli:29066",
+          "mass_or_match_condition": "100g/dl; 35% referenssi, resepti ei lukitse rasvaa",
+          "input_mass_reference_g": 400,
+          "edible_and_retention_verified": false,
+          "scenario_contribution_g": {
+            "fineli_choavl_g": "12",
+            "eu_label_carbohydrate_g": null,
+            "protein_reference_g": "8",
+            "fat_reference_g": "140"
+          },
+          "status": "CONDITIONAL_REFERENCE_ONLY"
+        },
+        {
+          "line": 7,
+          "item": "vaniljasokeria",
+          "recipe_amount": 1,
+          "recipe_unit": "rkl",
+          "recipe_note": "kermavaahtoon",
+          "historical_row": {
+            "line": 7,
+            "item": "vaniljasokeria",
+            "mass_g": 13,
+            "per_100g": [
+              99,
+              0,
+              0
+            ],
+            "mass_basis": "memo_estimate"
+          },
+          "reference_source": "label:vanilla",
+          "scenario_mass_g": null,
+          "mass_reference": null,
+          "mass_or_match_condition": "HOLD: 13g/rkl ei lähdevarmennettu",
+          "input_mass_reference_g": null,
+          "edible_and_retention_verified": false,
+          "scenario_contribution_g": {
+            "fineli_choavl_g": null,
+            "eu_label_carbohydrate_g": null,
+            "protein_reference_g": null,
+            "fat_reference_g": null
+          },
+          "status": "HOLD_MISSING_MASS_OR_RETENTION"
+        },
+        {
+          "line": 8,
+          "item": "mansikkahilloa",
+          "recipe_amount": 150,
+          "recipe_unit": "g",
+          "recipe_note": "täytteeseen",
+          "historical_row": {
+            "line": 8,
+            "item": "mansikkahilloa",
+            "mass_g": 150,
+            "per_100g": [
+              43,
+              0.2,
+              0.1
+            ],
+            "mass_basis": "recipe"
+          },
+          "reference_source": "label:jam",
+          "scenario_mass_g": 150,
+          "mass_reference": "recipe:8",
+          "mass_or_match_condition": "Pirkka vertailutuote; ei reseptin tuoterajaus",
+          "input_mass_reference_g": 150,
+          "edible_and_retention_verified": false,
+          "scenario_contribution_g": {
+            "fineli_choavl_g": null,
+            "eu_label_carbohydrate_g": "64.5",
+            "protein_reference_g": "0.30",
+            "fat_reference_g": "0.15"
+          },
+          "status": "CONDITIONAL_REFERENCE_ONLY"
+        },
+        {
+          "line": 9,
+          "item": "tuoreita mansikoita",
+          "recipe_amount": 300,
+          "recipe_unit": "g",
+          "recipe_note": "täytteeseen ja koristeluun",
+          "historical_row": {
+            "line": 9,
+            "item": "tuoreita mansikoita",
+            "mass_g": 300,
+            "per_100g": [
+              7.7,
+              0.5,
+              0.3
+            ],
+            "mass_basis": "recipe"
+          },
+          "reference_source": "fineli:447",
+          "scenario_mass_g": 300,
+          "mass_reference": "recipe:9",
+          "mass_or_match_condition": "reseptin g; lähdevertailu",
+          "input_mass_reference_g": 300,
+          "edible_and_retention_verified": false,
+          "scenario_contribution_g": {
+            "fineli_choavl_g": "22.968",
+            "eu_label_carbohydrate_g": null,
+            "protein_reference_g": "1.587",
+            "fat_reference_g": "0.939"
+          },
+          "status": "CONDITIONAL_REFERENCE_ONLY"
+        },
+        {
+          "line": 10,
+          "item": "maitoa",
+          "recipe_amount": 0.5,
+          "recipe_unit": "dl",
+          "recipe_note": "kakkulevyjen kevyeen kostutukseen",
+          "historical_row": {
+            "line": 10,
+            "item": "maitoa",
+            "mass_g": 50,
+            "per_100g": [
+              4.8,
+              3.2,
+              1.5
+            ],
+            "mass_basis": "memo_estimate"
+          },
+          "reference_source": "fineli:684",
+          "scenario_mass_g": 50,
+          "mass_reference": "fineli:684",
+          "mass_or_match_condition": "100g/dl; kevytmaito vertailu",
+          "input_mass_reference_g": 50,
+          "edible_and_retention_verified": false,
+          "scenario_contribution_g": {
+            "fineli_choavl_g": "2.40",
+            "eu_label_carbohydrate_g": null,
+            "protein_reference_g": "1.5",
+            "fat_reference_g": "0.75"
+          },
+          "status": "CONDITIONAL_REFERENCE_ONLY"
+        }
+      ],
+      "reference_arithmetic": {
+        "covered_rows": 9,
+        "total_rows": 10,
+        "covered_counts_by_c_definition": {
+          "fineli": 8,
+          "label": 1
+        },
+        "missing_mass_or_retention_lines": [
+          7
+        ],
+        "reference_subtotals_g_per_batch": {
+          "fineli_choavl_g": "354.98910",
+          "eu_label_carbohydrate_g": "64.5",
+          "protein_reference_g": "62.1390",
+          "fat_reference_g": "165.2090"
+        },
+        "normalized_net_g_per_batch": null,
+        "normalized_total_g_per_batch": null,
+        "verified_complete_macros": false
+      },
+      "new_per_serving_g": {
+        "carbs_net_per_serving_g": null,
+        "carbs_total_per_serving_g": null,
+        "protein_per_serving_g": null,
+        "fat_per_serving_g": null
+      }
+    },
+    {
+      "recipe_id": "sienikakkupohja",
+      "status": "HOLD_NOT_PUBLISHABLE",
+      "source": {
+        "commit": "feb817f338657d58414409312b4148d3a04e5c61",
+        "path": "reseptit/jalkiruoat/sienikakkupohja.md",
+        "blob": "8288569d6a696f1c0945b2fb8181df36ed4b62c3",
+        "sha256": "fd18a9ec16bdbf71e3649fc50bd9074c8bdbd16aeafea710435dcf34cd49e83b"
+      },
+      "historic_memo": {
+        "commit": "feb817f338657d58414409312b4148d3a04e5c61",
+        "path": "docs/nutrition/sienikakkupohja-ja-mansikkataytekakku-2026-11-10.md",
+        "blob": "007dbba9945df735f833e89ce708c246f81f577e",
+        "sha256": "ce49616980dcb28abd98571dc1756e40e43614510c1300a5096698f0f7d0f654"
+      },
+      "servings": 10,
+      "scope_and_serving_basis": "Vain 10 palan sienikakkupohja, ei täytteitä.",
+      "historical": {
+        "result": "MEMO_ARITHMETIC_MATCH",
+        "sum_g": [
+          303.518,
+          48.912,
+          21.52
+        ],
+        "reproduced_per_serving_g": [
+          30.35,
+          4.89,
+          2.15
+        ],
+        "published_per_serving_g": [
+          30.35,
+          4.89,
+          2.15
+        ],
+        "carbs_total_per_serving_g": null
+      },
+      "review_decisions": [
+        {
+          "id": "RN-06",
+          "original_review_needed": "Tarkista munien syötävä paino, sokerin ja jauhon tilavuuspainot sekä leivinjauheen tuote ja määrä. Täytteet eivät kuulu laskentaan.",
+          "status": "HOLD",
+          "title": "Sienikakkupohja — HOLD.",
+          "evidence": "Fineli 110 yleinen puolikarkea 65 g/dl, C/P/R 73,998/11,6/1,56; [Raisio Sunnuntai puolikarkea 4kg](https://www.raisiofoodsolutions.fi/tuotteet/sunnuntai-puolikarkea-vehnajauho-4kg) 67/12/1,6. Molemmat mahdollisia vertailuja, erotus 13,6461 g C/erä 195 g:lla. Sokerin 170 vs 176 g, muna 200 vs 220 g, leivinjauhe Fineli 74 37,8/5,2/0, 5 g/tl = 7,5 g vs 6 g. Tuotetta/punnitusta ei lukittu; resepti 10 annosta; vain pohja.",
+          "source_ids": [
+            "fineli:858",
+            "fineli:1",
+            "label:sugar",
+            "fineli:922",
+            "fineli:110",
+            "label:wheat",
+            "fineli:74"
+          ],
+          "parent_candidate": {
+            "commit": "feb817f338657d58414409312b4148d3a04e5c61",
+            "path": "docs/nutrition/candidates/leivonta-7-2026-12-28.json",
+            "blob": "38346ebc45ec6182e189c9f630612914356c53ff",
+            "sha256": "e159454cc0198a4972020d0cb690ed7f375efee56e5bc1b89487c215c176024b"
+          },
+          "recipe_blob": {
+            "commit": "feb817f338657d58414409312b4148d3a04e5c61",
+            "path": "reseptit/jalkiruoat/sienikakkupohja.md",
+            "blob": "8288569d6a696f1c0945b2fb8181df36ed4b62c3",
+            "sha256": "fd18a9ec16bdbf71e3649fc50bd9074c8bdbd16aeafea710435dcf34cd49e83b"
+          },
+          "historic_memo": {
+            "commit": "feb817f338657d58414409312b4148d3a04e5c61",
+            "path": "docs/nutrition/sienikakkupohja-ja-mansikkataytekakku-2026-11-10.md",
+            "blob": "007dbba9945df735f833e89ce708c246f81f577e",
+            "sha256": "ce49616980dcb28abd98571dc1756e40e43614510c1300a5096698f0f7d0f654"
+          },
+          "next_step": "Lukitse tai punnitse munien syötävä massa, sokerin ja jauhon g/dl ja käytetty leivinjauhe; varmista vastaavuus."
+        }
+      ],
+      "ingredient_rows": [
+        {
+          "line": 1,
+          "item": "kananmunaa",
+          "recipe_amount": 4,
+          "recipe_unit": "kpl",
+          "recipe_note": null,
+          "historical_row": {
+            "line": 1,
+            "item": "kananmunaa",
+            "mass_g": 200,
+            "per_100g": [
+              0.3,
+              12.6,
+              9.2
+            ],
+            "mass_basis": "memo_estimate"
+          },
+          "reference_source": "fineli:858",
+          "scenario_mass_g": 220,
+          "mass_reference": "fineli:858",
+          "mass_or_match_condition": "M-vertailu 55g/kpl; ei mitattu",
+          "input_mass_reference_g": 220,
+          "edible_and_retention_verified": false,
+          "scenario_contribution_g": {
+            "fineli_choavl_g": "0.66",
+            "eu_label_carbohydrate_g": null,
+            "protein_reference_g": "27.742",
+            "fat_reference_g": "20.328"
+          },
+          "status": "CONDITIONAL_REFERENCE_ONLY"
+        },
+        {
+          "line": 2,
+          "item": "sokeria",
+          "recipe_amount": 2,
+          "recipe_unit": "dl",
+          "recipe_note": null,
+          "historical_row": {
+            "line": 2,
+            "item": "sokeria",
+            "mass_g": 170,
+            "per_100g": [
+              100,
+              0,
+              0
+            ],
+            "mass_basis": "memo_estimate"
+          },
+          "reference_source": "fineli:1",
+          "scenario_mass_g": 170,
+          "mass_reference": "fineli:1",
+          "mass_or_match_condition": "85g/dl yleinen; Dansukker 176g vaihtoehto",
+          "input_mass_reference_g": 170,
+          "edible_and_retention_verified": false,
+          "scenario_contribution_g": {
+            "fineli_choavl_g": "169.83",
+            "eu_label_carbohydrate_g": null,
+            "protein_reference_g": "0.0",
+            "fat_reference_g": "0.0"
+          },
+          "status": "CONDITIONAL_REFERENCE_ONLY"
+        },
+        {
+          "line": 3,
+          "item": "vettä",
+          "recipe_amount": 1,
+          "recipe_unit": "dl",
+          "recipe_note": "kiehuvana vaahdon joukkoon",
+          "historical_row": {
+            "line": 3,
+            "item": "vettä",
+            "mass_g": 100,
+            "per_100g": [
+              0,
+              0,
+              0
+            ],
+            "mass_basis": "memo_estimate"
+          },
+          "reference_source": "fineli:922",
+          "scenario_mass_g": 100,
+          "mass_reference": "fineli:922",
+          "mass_or_match_condition": "100g/dl; tavallinen vesi ennen keittoa",
+          "input_mass_reference_g": 100,
+          "edible_and_retention_verified": false,
+          "scenario_contribution_g": {
+            "fineli_choavl_g": "0",
+            "eu_label_carbohydrate_g": null,
+            "protein_reference_g": "0",
+            "fat_reference_g": "0"
+          },
+          "status": "CONDITIONAL_REFERENCE_ONLY"
+        },
+        {
+          "line": 4,
+          "item": "puolikarkeita vehnäjauhoja",
+          "recipe_amount": 3,
+          "recipe_unit": "dl",
+          "recipe_note": null,
+          "historical_row": {
+            "line": 4,
+            "item": "puolikarkeita vehnäjauhoja",
+            "mass_g": 195,
+            "per_100g": [
+              67,
+              12,
+              1.6
+            ],
+            "mass_basis": "memo_estimate"
+          },
+          "reference_source": "fineli:110",
+          "scenario_mass_g": 195,
+          "mass_reference": "fineli:110",
+          "mass_or_match_condition": "65g/dl; yleinen jauho; Sunnuntai-tuote eri",
+          "input_mass_reference_g": 195,
+          "edible_and_retention_verified": false,
+          "scenario_contribution_g": {
+            "fineli_choavl_g": "144.29610",
+            "eu_label_carbohydrate_g": null,
+            "protein_reference_g": "22.620",
+            "fat_reference_g": "3.0420"
+          },
+          "status": "CONDITIONAL_REFERENCE_ONLY"
+        },
+        {
+          "line": 5,
+          "item": "leivinjauhetta",
+          "recipe_amount": 1.5,
+          "recipe_unit": "tl",
+          "recipe_note": null,
+          "historical_row": {
+            "line": 5,
+            "item": "leivinjauhetta",
+            "mass_g": 6,
+            "per_100g": [
+              37.8,
+              5.2,
+              0
+            ],
+            "mass_basis": "memo_estimate"
+          },
+          "reference_source": "fineli:74",
+          "scenario_mass_g": 7.5,
+          "mass_reference": "fineli:74",
+          "mass_or_match_condition": "5g/tl yleinen Fineli; tuote ei lukittu",
+          "input_mass_reference_g": 7.5,
+          "edible_and_retention_verified": false,
+          "scenario_contribution_g": {
+            "fineli_choavl_g": "2.8350",
+            "eu_label_carbohydrate_g": null,
+            "protein_reference_g": "0.3900",
+            "fat_reference_g": "0.000"
+          },
+          "status": "CONDITIONAL_REFERENCE_ONLY"
+        }
+      ],
+      "reference_arithmetic": {
+        "covered_rows": 5,
+        "total_rows": 5,
+        "covered_counts_by_c_definition": {
+          "fineli": 5,
+          "label": 0
+        },
+        "missing_mass_or_retention_lines": [],
+        "reference_subtotals_g_per_batch": {
+          "fineli_choavl_g": "317.62110",
+          "eu_label_carbohydrate_g": null,
+          "protein_reference_g": "50.7520",
+          "fat_reference_g": "23.3700"
+        },
+        "normalized_net_g_per_batch": null,
+        "normalized_total_g_per_batch": null,
+        "verified_complete_macros": false
+      },
+      "new_per_serving_g": {
+        "carbs_net_per_serving_g": null,
+        "carbs_total_per_serving_g": null,
+        "protein_per_serving_g": null,
+        "fat_per_serving_g": null
+      }
+    },
+    {
+      "recipe_id": "gluteeniton-durrapizzapohja",
+      "status": "HOLD_NOT_PUBLISHABLE",
+      "source": {
+        "commit": "feb817f338657d58414409312b4148d3a04e5c61",
+        "path": "reseptit/leivonnaiset/gluteeniton-durrapizzapohja.md",
+        "blob": "284f68dacbdae1d2d5ca5c969c697e85a84f2708",
+        "sha256": "11ee5ea6e77a87974d504526718e9169dffdef6b0c5fece46f7de6406b95e8f3"
+      },
+      "historic_memo": {
+        "commit": "feb817f338657d58414409312b4148d3a04e5c61",
+        "path": "docs/nutrition/gluteenittomat-fi-kaksikko-2026-11-11.md",
+        "blob": "5b0803cc86f32ee8434f81e54122a53c2a095a88",
+        "sha256": "7e1d9eb68f9102e3d7121b153cf083daff6300ac52dabe657f0e7e4c391bf7ed"
+      },
+      "servings": 4,
+      "scope_and_serving_basis": "4 annosta; taikina, kaksi erillistä öljyriviä, kastike, valutettu mozzarella, tomaatti ja basilika.",
+      "historical": {
+        "result": "SUBTOTAL_ONLY",
+        "subtotal_g": [
+          2.28,
+          0.012,
+          0
+        ],
+        "reproduced_per_serving_g": null,
+        "published_per_serving_g": [
+          44.09,
+          17.07,
+          32.83
+        ],
+        "carbs_total_per_serving_g": null,
+        "baking_powder_change": {
+          "previous_carbs_g_per_100g": 17.6,
+          "replacement_carbs_g_per_100g": 19,
+          "delta_carbs_g_per_serving": 0.042
+        }
+      },
+      "review_decisions": [
+        {
+          "id": "RN-07",
+          "original_review_needed": "Muistiosta voidaan toistaa leivinjauheen vaihdon vaikutus. Aiempi annosarvo on jo pyöristetty, joten siitä ei voi palauttaa koko erän tarkkaa arvoa.",
+          "status": "RESOLVED_HISTORICAL_ARITHMETIC_ONLY",
+          "title": "Durra-pizza / historiallisen muutoksen aritmetiikka — RATKAISTU rajatusti.",
+          "evidence": "12 × (19–17,6) / 100 / 4 = 0,042 g/annos muistion 12 g oletuksella. Ei todiste 12 g:n oikeellisuudesta eikä koko erän tarkasta määrästä. Pyöristettyä aiempaa 44,05:tä ei käännetä eräarvoksi.",
+          "source_ids": [
+            "label:oetker"
+          ],
+          "parent_candidate": {
+            "commit": "feb817f338657d58414409312b4148d3a04e5c61",
+            "path": "docs/nutrition/candidates/leivonta-7-2026-12-28.json",
+            "blob": "38346ebc45ec6182e189c9f630612914356c53ff",
+            "sha256": "e159454cc0198a4972020d0cb690ed7f375efee56e5bc1b89487c215c176024b"
+          },
+          "recipe_blob": {
+            "commit": "feb817f338657d58414409312b4148d3a04e5c61",
+            "path": "reseptit/leivonnaiset/gluteeniton-durrapizzapohja.md",
+            "blob": "284f68dacbdae1d2d5ca5c969c697e85a84f2708",
+            "sha256": "11ee5ea6e77a87974d504526718e9169dffdef6b0c5fece46f7de6406b95e8f3"
+          },
+          "historic_memo": {
+            "commit": "feb817f338657d58414409312b4148d3a04e5c61",
+            "path": "docs/nutrition/gluteenittomat-fi-kaksikko-2026-11-11.md",
+            "blob": "5b0803cc86f32ee8434f81e54122a53c2a095a88",
+            "sha256": "7e1d9eb68f9102e3d7121b153cf083daff6300ac52dabe657f0e7e4c391bf7ed"
+          },
+          "next_step": "Ei lisätointa vain historiallisen 0,042 g/annos aritmetiikan osalta. Massan/lähteen ja koko reseptin hyväksyntä kuuluu kohtaan 08.",
+          "historical_delta": {
+            "old_carbohydrate_g_per_100g": 17.6,
+            "replacement_carbohydrate_g_per_100g": 19,
+            "historical_mass_g": 12,
+            "servings": 4,
+            "delta_g_per_serving": "0.042",
+            "interpretation": "Vain historiallinen laskutoimitus, ei uusi annosarvo tai hyväksytty 12 g massa."
+          }
+        },
+        {
+          "id": "RN-08",
+          "original_review_needed": "Vahvista jauhon 195 g ja jogurtin 350 g, valutettu mozzarella ja käytetyn öljyn osuus. Täydennä puuttuvat rivit täytteineen ja säilytä kaksi öljyriviä erillään.",
+          "status": "HOLD",
+          "title": "Durra-pizza / koko syöte — HOLD.",
+          "evidence": "[Virtasalmen 500g durrajauhoseos](https://www.virtasalmenviljatuote.fi/tuote/gluteeniton-durrajauhoseos-500g/) 65g/dl, 70,6/7,4/2,6; 195g vertailu, 3kg-pakkaus ilmoittaa 60–65g/dl. [Valio 10% jogurtti](https://www.valio.fi/tuotteet/valio-turkkilainen-ruokajogurtti-sanko/) 4,1/3,6/10; 350g yleisen Fineli 32201 100g/dl:n perusteella, ei tuotekohtainen punnitus. [Sunnuntai kuivahiiva](https://sunnuntai.fi/tuotteet/sunnuntai-kuivahiiva/) 19/44/5,7, 10g. Fineli 536 öljy 13,5g/rkl, 100g R; taikinaan 27g, paperille 27g erikseen, paperilta ruokaan jäävä määrä epävarma. [Hungry Chef kastike](https://lejos.fi/tuotteet/hungry-chef-pizzakastike/) 7,8/0,9/2,9; [Lactalis Mozzarella EAN 3228023050285](https://www.k-ruoka.fi/kauppa/tuote/mozzarella-125g-3228023050285) 2/17/16 vertailutuote; resepti 200g valutettuna, tuotteen ravintosisällön valutettu perusta vahvistettava. [Hetki kirsikkatomaatti](https://hetkessa.fi/tuote/26185/) 3,5/0,6/0,3; Fineli 11134 tuore basilika 1,06/3,13/0,65. 4 annosta; Oetkerin tl ja paperiöljyn retentio puuttuvat.",
+          "source_ids": [
+            "label:jogurt",
+            "fineli:32201",
+            "label:yeast",
+            "fineli:35555",
+            "label:durra",
+            "label:oetker",
+            "fineli:536",
+            "label:sauce",
+            "label:mozz",
+            "label:tomato",
+            "fineli:11134"
+          ],
+          "parent_candidate": {
+            "commit": "feb817f338657d58414409312b4148d3a04e5c61",
+            "path": "docs/nutrition/candidates/leivonta-7-2026-12-28.json",
+            "blob": "38346ebc45ec6182e189c9f630612914356c53ff",
+            "sha256": "e159454cc0198a4972020d0cb690ed7f375efee56e5bc1b89487c215c176024b"
+          },
+          "recipe_blob": {
+            "commit": "feb817f338657d58414409312b4148d3a04e5c61",
+            "path": "reseptit/leivonnaiset/gluteeniton-durrapizzapohja.md",
+            "blob": "284f68dacbdae1d2d5ca5c969c697e85a84f2708",
+            "sha256": "11ee5ea6e77a87974d504526718e9169dffdef6b0c5fece46f7de6406b95e8f3"
+          },
+          "historic_memo": {
+            "commit": "feb817f338657d58414409312b4148d3a04e5c61",
+            "path": "docs/nutrition/gluteenittomat-fi-kaksikko-2026-11-11.md",
+            "blob": "5b0803cc86f32ee8434f81e54122a53c2a095a88",
+            "sha256": "7e1d9eb68f9102e3d7121b153cf083daff6300ac52dabe657f0e7e4c391bf7ed"
+          },
+          "next_step": "Punnitse käytetty jauho/jogurtti/leivinjauhe, varmista valutetun juuston ravintosisällön perusta ja käytössä säilyvä paperiöljy; säilytä täytteet."
+        }
+      ],
+      "ingredient_rows": [
+        {
+          "line": 1,
+          "item": "Valio turkkilaista ruokajogurttia",
+          "recipe_amount": 3.5,
+          "recipe_unit": "dl",
+          "recipe_note": "10 % rasvaa",
+          "historical_row": {
+            "line": 1,
+            "item": "Valio turkkilaista ruokajogurttia",
+            "mass_g": 350,
+            "per_100g": null,
+            "mass_basis": "memo_estimate"
+          },
+          "reference_source": "label:jogurt",
+          "scenario_mass_g": 350,
+          "mass_reference": "fineli:32201",
+          "mass_or_match_condition": "Fineli 32201 100g/dl; Valio 10% vertailu, ei tuotekohtainen punnitus",
+          "input_mass_reference_g": 350,
+          "edible_and_retention_verified": false,
+          "scenario_contribution_g": {
+            "fineli_choavl_g": null,
+            "eu_label_carbohydrate_g": "14.35",
+            "protein_reference_g": "12.60",
+            "fat_reference_g": "35.0"
+          },
+          "status": "CONDITIONAL_REFERENCE_ONLY"
+        },
+        {
+          "line": 2,
+          "item": "Sunnuntai-kuivahiivaa",
+          "recipe_amount": 10,
+          "recipe_unit": "g",
+          "recipe_note": "\"mittaa 10 g, tarkista pakkauksen gluteenittomuus\"",
+          "historical_row": {
+            "line": 2,
+            "item": "Sunnuntai-kuivahiivaa",
+            "mass_g": 10,
+            "per_100g": null,
+            "mass_basis": "recipe"
+          },
+          "reference_source": "label:yeast",
+          "scenario_mass_g": 10,
+          "mass_reference": "recipe:2",
+          "mass_or_match_condition": "reseptin g; nimetty tuotevertailu",
+          "input_mass_reference_g": 10,
+          "edible_and_retention_verified": false,
+          "scenario_contribution_g": {
+            "fineli_choavl_g": null,
+            "eu_label_carbohydrate_g": "1.9",
+            "protein_reference_g": "4.4",
+            "fat_reference_g": "0.57"
+          },
+          "status": "CONDITIONAL_REFERENCE_ONLY"
+        },
+        {
+          "line": 3,
+          "item": "suolaa",
+          "recipe_amount": 1,
+          "recipe_unit": "tl",
+          "recipe_note": null,
+          "historical_row": {
+            "line": 3,
+            "item": "suolaa",
+            "mass_g": null,
+            "per_100g": null,
+            "mass_basis": null
+          },
+          "reference_source": "fineli:35555",
+          "scenario_mass_g": 6.5,
+          "mass_reference": "fineli:35555",
+          "mass_or_match_condition": "yleinen suola Fineli 6.5g/tl",
+          "input_mass_reference_g": 6.5,
+          "edible_and_retention_verified": false,
+          "scenario_contribution_g": {
+            "fineli_choavl_g": "0.000",
+            "eu_label_carbohydrate_g": null,
+            "protein_reference_g": "0.02015",
+            "fat_reference_g": "0.000"
+          },
+          "status": "CONDITIONAL_REFERENCE_ONLY"
+        },
+        {
+          "line": 4,
+          "item": "gluteenitonta Virtasalmen Viljatuotteen durrajauhoseosta",
+          "recipe_amount": 3,
+          "recipe_unit": "dl",
+          "recipe_note": "käytä tarkasti tätä seostyyppiä tai arvioi neste uudelleen",
+          "historical_row": {
+            "line": 4,
+            "item": "gluteenitonta Virtasalmen Viljatuotteen durrajauhoseosta",
+            "mass_g": 195,
+            "per_100g": null,
+            "mass_basis": "memo_estimate"
+          },
+          "reference_source": "label:durra",
+          "scenario_mass_g": 195,
+          "mass_reference": "label:durra",
+          "mass_or_match_condition": "valmistaja 500g-pakkaus 65g/dl, 3kg 60–65",
+          "input_mass_reference_g": 195,
+          "edible_and_retention_verified": false,
+          "scenario_contribution_g": {
+            "fineli_choavl_g": null,
+            "eu_label_carbohydrate_g": "137.670",
+            "protein_reference_g": "14.430",
+            "fat_reference_g": "5.070"
+          },
+          "status": "CONDITIONAL_REFERENCE_ONLY"
+        },
+        {
+          "line": 5,
+          "item": "gluteenittomaksi merkittyä Dr. Oetker -leivinjauhetta",
+          "recipe_amount": 3,
+          "recipe_unit": "tl",
+          "recipe_note": "\"160 g pakkaus, EAN 5701073066485\"",
+          "historical_row": {
+            "line": 5,
+            "item": "gluteenittomaksi merkittyä Dr. Oetker -leivinjauhetta",
+            "mass_g": 12,
+            "per_100g": [
+              19,
+              0.1,
+              0
+            ],
+            "mass_basis": "memo_estimate"
+          },
+          "reference_source": "label:oetker",
+          "scenario_mass_g": null,
+          "mass_reference": null,
+          "mass_or_match_condition": "HOLD: 4g/tl ei varmennettu",
+          "input_mass_reference_g": null,
+          "edible_and_retention_verified": false,
+          "scenario_contribution_g": {
+            "fineli_choavl_g": null,
+            "eu_label_carbohydrate_g": null,
+            "protein_reference_g": null,
+            "fat_reference_g": null
+          },
+          "status": "HOLD_MISSING_MASS_OR_RETENTION"
+        },
+        {
+          "line": 6,
+          "item": "oliiviöljyä",
+          "recipe_amount": 2,
+          "recipe_unit": "rkl",
+          "recipe_note": "taikinaan",
+          "historical_row": {
+            "line": 6,
+            "item": "oliiviöljyä",
+            "mass_g": 27,
+            "per_100g": null,
+            "mass_basis": "memo_estimate",
+            "use": "taikinaan"
+          },
+          "reference_source": "fineli:536",
+          "scenario_mass_g": 27,
+          "mass_reference": "fineli:536",
+          "mass_or_match_condition": "2rkl × 13.5g; taikinan raakaöljy",
+          "input_mass_reference_g": 27,
+          "edible_and_retention_verified": false,
+          "scenario_contribution_g": {
+            "fineli_choavl_g": "0.00",
+            "eu_label_carbohydrate_g": null,
+            "protein_reference_g": "0.00",
+            "fat_reference_g": "27.00"
+          },
+          "status": "CONDITIONAL_REFERENCE_ONLY"
+        },
+        {
+          "line": 7,
+          "item": "oliiviöljyä",
+          "recipe_amount": 2,
+          "recipe_unit": "rkl",
+          "recipe_note": "leivinpaperin voiteluun",
+          "historical_row": {
+            "line": 7,
+            "item": "oliiviöljyä",
+            "mass_g": 27,
+            "per_100g": null,
+            "mass_basis": "memo_estimate",
+            "use": "leivinpaperin voiteluun"
+          },
+          "reference_source": "fineli:536",
+          "scenario_mass_g": null,
+          "mass_reference": null,
+          "mass_or_match_condition": "HOLD: paperille mitattu 27g mutta imeytynyt osuus tuntematon",
+          "input_mass_reference_g": 27,
+          "edible_and_retention_verified": false,
+          "scenario_contribution_g": {
+            "fineli_choavl_g": null,
+            "eu_label_carbohydrate_g": null,
+            "protein_reference_g": null,
+            "fat_reference_g": null
+          },
+          "status": "HOLD_MISSING_MASS_OR_RETENTION"
+        },
+        {
+          "line": 8,
+          "item": "Hungry Chef gluteenitonta pizzakastiketta",
+          "recipe_amount": 150,
+          "recipe_unit": "g",
+          "recipe_note": "sisältää selleriä",
+          "historical_row": {
+            "line": 8,
+            "item": "Hungry Chef gluteenitonta pizzakastiketta",
+            "mass_g": 150,
+            "per_100g": null,
+            "mass_basis": "recipe"
+          },
+          "reference_source": "label:sauce",
+          "scenario_mass_g": 150,
+          "mass_reference": "recipe:8",
+          "mass_or_match_condition": "reseptin g; nimetty tuotevertailu",
+          "input_mass_reference_g": 150,
+          "edible_and_retention_verified": false,
+          "scenario_contribution_g": {
+            "fineli_choavl_g": null,
+            "eu_label_carbohydrate_g": "11.70",
+            "protein_reference_g": "1.35",
+            "fat_reference_g": "4.35"
+          },
+          "status": "CONDITIONAL_REFERENCE_ONLY"
+        },
+        {
+          "line": 9,
+          "item": "Lactalis-mozzarellajuustoa",
+          "recipe_amount": 200,
+          "recipe_unit": "g",
+          "recipe_note": "200 g valutettua syötävää osaa",
+          "historical_row": {
+            "line": 9,
+            "item": "Lactalis-mozzarellajuustoa",
+            "mass_g": 200,
+            "per_100g": null,
+            "mass_basis": "recipe"
+          },
+          "reference_source": "label:mozz",
+          "scenario_mass_g": 200,
+          "mass_reference": "recipe:9",
+          "mass_or_match_condition": "EAN 3228023050285 vertailu, 200g valutettuna reseptissä; ravintoarvon valutettu perusta ei varmistettu",
+          "input_mass_reference_g": 200,
+          "edible_and_retention_verified": false,
+          "scenario_contribution_g": {
+            "fineli_choavl_g": null,
+            "eu_label_carbohydrate_g": "4",
+            "protein_reference_g": "34",
+            "fat_reference_g": "32"
+          },
+          "status": "CONDITIONAL_REFERENCE_ONLY"
+        },
+        {
+          "line": 10,
+          "item": "kirsikkatomaatteja",
+          "recipe_amount": 120,
+          "recipe_unit": "g",
+          "recipe_note": "pizzan täytteeseen",
+          "historical_row": {
+            "line": 10,
+            "item": "kirsikkatomaatteja",
+            "mass_g": 120,
+            "per_100g": null,
+            "mass_basis": "recipe"
+          },
+          "reference_source": "label:tomato",
+          "scenario_mass_g": 120,
+          "mass_reference": "recipe:10",
+          "mass_or_match_condition": "tuore Hetki-vertailu",
+          "input_mass_reference_g": 120,
+          "edible_and_retention_verified": false,
+          "scenario_contribution_g": {
+            "fineli_choavl_g": null,
+            "eu_label_carbohydrate_g": "4.20",
+            "protein_reference_g": "0.72",
+            "fat_reference_g": "0.36"
+          },
+          "status": "CONDITIONAL_REFERENCE_ONLY"
+        },
+        {
+          "line": 11,
+          "item": "tuoretta basilikaa",
+          "recipe_amount": 10,
+          "recipe_unit": "g",
+          "recipe_note": "pizzan pinnalle paiston jälkeen",
+          "historical_row": {
+            "line": 11,
+            "item": "tuoretta basilikaa",
+            "mass_g": 10,
+            "per_100g": null,
+            "mass_basis": "recipe"
+          },
+          "reference_source": "fineli:11134",
+          "scenario_mass_g": 10,
+          "mass_reference": "recipe:11",
+          "mass_or_match_condition": "reseptin g; lähdevertailu",
+          "input_mass_reference_g": 10,
+          "edible_and_retention_verified": false,
+          "scenario_contribution_g": {
+            "fineli_choavl_g": "0.106",
+            "eu_label_carbohydrate_g": null,
+            "protein_reference_g": "0.313",
+            "fat_reference_g": "0.065"
+          },
+          "status": "CONDITIONAL_REFERENCE_ONLY"
+        }
+      ],
+      "reference_arithmetic": {
+        "covered_rows": 9,
+        "total_rows": 11,
+        "covered_counts_by_c_definition": {
+          "fineli": 3,
+          "label": 6
+        },
+        "missing_mass_or_retention_lines": [
+          5,
+          7
+        ],
+        "reference_subtotals_g_per_batch": {
+          "fineli_choavl_g": "0.106",
+          "eu_label_carbohydrate_g": "173.820",
+          "protein_reference_g": "67.83315",
+          "fat_reference_g": "104.415"
+        },
+        "normalized_net_g_per_batch": null,
+        "normalized_total_g_per_batch": null,
+        "verified_complete_macros": false
+      },
+      "new_per_serving_g": {
+        "carbs_net_per_serving_g": null,
+        "carbs_total_per_serving_g": null,
+        "protein_per_serving_g": null,
+        "fat_per_serving_g": null
+      }
+    },
+    {
+      "recipe_id": "gluteeniton-siemenvuokaleipa",
+      "status": "HOLD_NOT_PUBLISHABLE",
+      "source": {
+        "commit": "feb817f338657d58414409312b4148d3a04e5c61",
+        "path": "reseptit/leivonnaiset/gluteeniton-siemenvuokaleipa.md",
+        "blob": "c988c1b6e749f7848c99b999b1fcee46256a951f",
+        "sha256": "03b8bd4b47b73aba3d1b7853f3d994581e0041792698bfcc04061f5d64dd1c4f"
+      },
+      "historic_memo": {
+        "commit": "feb817f338657d58414409312b4148d3a04e5c61",
+        "path": "docs/nutrition/gluteenittomat-fi-leivat-2026-11-11.md",
+        "blob": "aa0bcf0a3d9c4971fad5436914a4a6329f23ea6b",
+        "sha256": "45ef0aed99140bbeb682c2944a6c59802d7a45c8f121b664b4ac8e64923a205c"
+      },
+      "servings": 12,
+      "scope_and_serving_basis": "12 viipaletta; kaikki ainekset, mukaan lukien myös pinnalle varattu osa auringonkukansiemenistä.",
+      "historical": {
+        "result": "SUBTOTAL_ONLY",
+        "subtotal_g": [
+          326.19,
+          38.49,
+          14.855
+        ],
+        "reproduced_per_serving_g": null,
+        "published_per_serving_g": [
+          27.45,
+          3.98,
+          3.08
+        ],
+        "carbs_total_per_serving_g": null
+      },
+      "review_decisions": [
+        {
+          "id": "RN-09",
+          "original_review_needed": "Selvitä pellavan ja auringonkukansiementen koostumus sekä veden ja suolan käsittely. Käytä reseptin 210 ja 180 gramman jauhomääriä.",
+          "status": "HOLD",
+          "title": "Siemenleipä — HOLD (lähteet löydetty, vastaavuus vahvistettava).",
+          "evidence": "Fineli 30991 kokonainen pellava 2,418/22,1/43,8, 11212 kuorittu auringonkukka 2,72/24,3/56,1, 922 vesijohtovesi kaikki nolla lähteessä, 35555 yleinen suola kuten yllä (0/0,31/0). [FiberHusk EAN 7320880010146](https://www.k-ruoka.fi/kauppa/tuote/fiber-husk-psylliumsiemenkuori-100g-jauh-7320880010146) 0/1,5/0,6; [Myllärin hiutale](https://myllarin.fi/tuotteet/myllarin-gluteeniton-kaurahiutale-500-g/) 58/14/6,5; hiiva kuten #8, [Pirkka vaalea EAN 6410405221858](https://www.k-ruoka.fi/kauppa/tuote/pirkka-vaalea-jauhoseos-1kg-gluteeniton-6410405221858) 75/5,3/0,9 210g, tumma 180g. 12 viipaletta, siemenet ml. pinnalle varattu osa, ei ylimääräistä öljyä. Pakkauspolyolit ja nimeämättömien siemen-/suolaversioiden vastaavuus pidettävä avoimena.",
+          "source_ids": [
+            "fineli:30991",
+            "fineli:11212",
+            "fineli:922",
+            "fineli:35555",
+            "label:fiber",
+            "label:oats",
+            "label:yeast",
+            "label:light",
+            "label:dark"
+          ],
+          "parent_candidate": {
+            "commit": "feb817f338657d58414409312b4148d3a04e5c61",
+            "path": "docs/nutrition/candidates/leivonta-7-2026-12-28.json",
+            "blob": "38346ebc45ec6182e189c9f630612914356c53ff",
+            "sha256": "e159454cc0198a4972020d0cb690ed7f375efee56e5bc1b89487c215c176024b"
+          },
+          "recipe_blob": {
+            "commit": "feb817f338657d58414409312b4148d3a04e5c61",
+            "path": "reseptit/leivonnaiset/gluteeniton-siemenvuokaleipa.md",
+            "blob": "c988c1b6e749f7848c99b999b1fcee46256a951f",
+            "sha256": "03b8bd4b47b73aba3d1b7853f3d994581e0041792698bfcc04061f5d64dd1c4f"
+          },
+          "historic_memo": {
+            "commit": "feb817f338657d58414409312b4148d3a04e5c61",
+            "path": "docs/nutrition/gluteenittomat-fi-leivat-2026-11-11.md",
+            "blob": "aa0bcf0a3d9c4971fad5436914a4a6329f23ea6b",
+            "sha256": "45ef0aed99140bbeb682c2944a6c59802d7a45c8f121b664b4ac8e64923a205c"
+          },
+          "next_step": "Varmenna siementen muoto ja suola- sekä jauho-/hiutaletuotteiden nykyinen erä/vastaavuus, polyolit. Pinta sisältyy reseptin massoihin, ei toista siemenannosta."
+        }
+      ],
+      "ingredient_rows": [
+        {
+          "line": 1,
+          "item": "vettä",
+          "recipe_amount": 600,
+          "recipe_unit": "g",
+          "recipe_note": "\"kädenlämpöistä, noin 6 dl\"",
+          "historical_row": {
+            "line": 1,
+            "item": "vettä",
+            "mass_g": 600,
+            "per_100g": null,
+            "mass_basis": "recipe"
+          },
+          "reference_source": "fineli:922",
+          "scenario_mass_g": 600,
+          "mass_reference": "recipe:1",
+          "mass_or_match_condition": "reseptin g; lähdevertailu",
+          "input_mass_reference_g": 600,
+          "edible_and_retention_verified": false,
+          "scenario_contribution_g": {
+            "fineli_choavl_g": "0",
+            "eu_label_carbohydrate_g": null,
+            "protein_reference_g": "0",
+            "fat_reference_g": "0"
+          },
+          "status": "CONDITIONAL_REFERENCE_ONLY"
+        },
+        {
+          "line": 2,
+          "item": "gluteenittomaksi merkittyä FiberHusk-psylliumkuorijauhetta",
+          "recipe_amount": 8,
+          "recipe_unit": "g",
+          "recipe_note": "aiemmin noin 1 rkl",
+          "historical_row": {
+            "line": 2,
+            "item": "gluteenittomaksi merkittyä FiberHusk-psylliumkuorijauhetta",
+            "mass_g": 8,
+            "per_100g": [
+              0,
+              1.5,
+              0.6
+            ],
+            "mass_basis": "recipe"
+          },
+          "reference_source": "label:fiber",
+          "scenario_mass_g": 8,
+          "mass_reference": "recipe:2",
+          "mass_or_match_condition": "reseptin g; nimetty tuotevertailu",
+          "input_mass_reference_g": 8,
+          "edible_and_retention_verified": false,
+          "scenario_contribution_g": {
+            "fineli_choavl_g": null,
+            "eu_label_carbohydrate_g": "0.00",
+            "protein_reference_g": "0.120",
+            "fat_reference_g": "0.048"
+          },
+          "status": "CONDITIONAL_REFERENCE_ONLY"
+        },
+        {
+          "line": 3,
+          "item": "pellavansiemeniä",
+          "recipe_amount": 20,
+          "recipe_unit": "g",
+          "recipe_note": "noin 2 rkl",
+          "historical_row": {
+            "line": 3,
+            "item": "pellavansiemeniä",
+            "mass_g": 20,
+            "per_100g": null,
+            "mass_basis": "recipe"
+          },
+          "reference_source": "fineli:30991",
+          "scenario_mass_g": 20,
+          "mass_reference": "recipe:3",
+          "mass_or_match_condition": "kokonainen pellava vertailu",
+          "input_mass_reference_g": 20,
+          "edible_and_retention_verified": false,
+          "scenario_contribution_g": {
+            "fineli_choavl_g": "0.4836",
+            "eu_label_carbohydrate_g": null,
+            "protein_reference_g": "4.42",
+            "fat_reference_g": "8.76"
+          },
+          "status": "CONDITIONAL_REFERENCE_ONLY"
+        },
+        {
+          "line": 4,
+          "item": "auringonkukansiemeniä",
+          "recipe_amount": 27,
+          "recipe_unit": "g",
+          "recipe_note": "noin 3 rkl; varaa pieni määrä pinnalle",
+          "historical_row": {
+            "line": 4,
+            "item": "auringonkukansiemeniä",
+            "mass_g": 27,
+            "per_100g": null,
+            "mass_basis": "recipe"
+          },
+          "reference_source": "fineli:11212",
+          "scenario_mass_g": 27,
+          "mass_reference": "recipe:4",
+          "mass_or_match_condition": "kuorittu auringonkukansiemen vertailu",
+          "input_mass_reference_g": 27,
+          "edible_and_retention_verified": false,
+          "scenario_contribution_g": {
+            "fineli_choavl_g": "0.7344",
+            "eu_label_carbohydrate_g": null,
+            "protein_reference_g": "6.561",
+            "fat_reference_g": "15.147"
+          },
+          "status": "CONDITIONAL_REFERENCE_ONLY"
+        },
+        {
+          "line": 5,
+          "item": "suolaa",
+          "recipe_amount": 8,
+          "recipe_unit": "g",
+          "recipe_note": "\"noin 1,5 tl\"",
+          "historical_row": {
+            "line": 5,
+            "item": "suolaa",
+            "mass_g": 8,
+            "per_100g": null,
+            "mass_basis": "recipe"
+          },
+          "reference_source": "fineli:35555",
+          "scenario_mass_g": 8,
+          "mass_reference": "recipe:5",
+          "mass_or_match_condition": "yleinen suolavertailu",
+          "input_mass_reference_g": 8,
+          "edible_and_retention_verified": false,
+          "scenario_contribution_g": {
+            "fineli_choavl_g": "0.00",
+            "eu_label_carbohydrate_g": null,
+            "protein_reference_g": "0.0248",
+            "fat_reference_g": "0.00"
+          },
+          "status": "CONDITIONAL_REFERENCE_ONLY"
+        },
+        {
+          "line": 6,
+          "item": "Myllärin gluteenittomia kaurahiutaleita",
+          "recipe_amount": 70,
+          "recipe_unit": "g",
+          "recipe_note": "oma punnittava määrä",
+          "historical_row": {
+            "line": 6,
+            "item": "Myllärin gluteenittomia kaurahiutaleita",
+            "mass_g": 70,
+            "per_100g": [
+              58,
+              14,
+              6.5
+            ],
+            "mass_basis": "recipe"
+          },
+          "reference_source": "label:oats",
+          "scenario_mass_g": 70,
+          "mass_reference": "recipe:6",
+          "mass_or_match_condition": "reseptin g; nimetty tuotevertailu",
+          "input_mass_reference_g": 70,
+          "edible_and_retention_verified": false,
+          "scenario_contribution_g": {
+            "fineli_choavl_g": null,
+            "eu_label_carbohydrate_g": "40.6",
+            "protein_reference_g": "9.8",
+            "fat_reference_g": "4.55"
+          },
+          "status": "CONDITIONAL_REFERENCE_ONLY"
+        },
+        {
+          "line": 7,
+          "item": "Sunnuntai-kuivahiivaa",
+          "recipe_amount": 11,
+          "recipe_unit": "g",
+          "recipe_note": "1 pussi; tarkista pakkauksen gluteenittomuus",
+          "historical_row": {
+            "line": 7,
+            "item": "Sunnuntai-kuivahiivaa",
+            "mass_g": 11,
+            "per_100g": [
+              19,
+              44,
+              5.7
+            ],
+            "mass_basis": "recipe"
+          },
+          "reference_source": "label:yeast",
+          "scenario_mass_g": 11,
+          "mass_reference": "recipe:7",
+          "mass_or_match_condition": "reseptin g; nimetty tuotevertailu",
+          "input_mass_reference_g": 11,
+          "edible_and_retention_verified": false,
+          "scenario_contribution_g": {
+            "fineli_choavl_g": null,
+            "eu_label_carbohydrate_g": "2.09",
+            "protein_reference_g": "4.84",
+            "fat_reference_g": "0.627"
+          },
+          "status": "CONDITIONAL_REFERENCE_ONLY"
+        },
+        {
+          "line": 8,
+          "item": "Pirkka vaaleaa gluteenitonta jauhoseosta",
+          "recipe_amount": 210,
+          "recipe_unit": "g",
+          "recipe_note": "\"EAN 6410405221858; oma punnittava määrä\"",
+          "historical_row": {
+            "line": 8,
+            "item": "Pirkka vaaleaa gluteenitonta jauhoseosta",
+            "mass_g": 210,
+            "per_100g": [
+              75,
+              5.3,
+              0.9
+            ],
+            "mass_basis": "recipe"
+          },
+          "reference_source": "label:light",
+          "scenario_mass_g": 210,
+          "mass_reference": "recipe:8",
+          "mass_or_match_condition": "reseptin g; nimetty tuotevertailu",
+          "input_mass_reference_g": 210,
+          "edible_and_retention_verified": false,
+          "scenario_contribution_g": {
+            "fineli_choavl_g": null,
+            "eu_label_carbohydrate_g": "157.5",
+            "protein_reference_g": "11.13",
+            "fat_reference_g": "1.89"
+          },
+          "status": "CONDITIONAL_REFERENCE_ONLY"
+        },
+        {
+          "line": 9,
+          "item": "Pirkka tummaa gluteenitonta jauhoseosta",
+          "recipe_amount": 180,
+          "recipe_unit": "g",
+          "recipe_note": "\"EAN 6410405221872; oma punnittava määrä\"",
+          "historical_row": {
+            "line": 9,
+            "item": "Pirkka tummaa gluteenitonta jauhoseosta",
+            "mass_g": 180,
+            "per_100g": [
+              70,
+              7,
+              4.3
+            ],
+            "mass_basis": "recipe"
+          },
+          "reference_source": "label:dark",
+          "scenario_mass_g": 180,
+          "mass_reference": "recipe:9",
+          "mass_or_match_condition": "reseptin g; nimetty tuotevertailu",
+          "input_mass_reference_g": 180,
+          "edible_and_retention_verified": false,
+          "scenario_contribution_g": {
+            "fineli_choavl_g": null,
+            "eu_label_carbohydrate_g": "126.0",
+            "protein_reference_g": "12.6",
+            "fat_reference_g": "7.74"
+          },
+          "status": "CONDITIONAL_REFERENCE_ONLY"
+        }
+      ],
+      "reference_arithmetic": {
+        "covered_rows": 9,
+        "total_rows": 9,
+        "covered_counts_by_c_definition": {
+          "fineli": 4,
+          "label": 5
+        },
+        "missing_mass_or_retention_lines": [],
+        "reference_subtotals_g_per_batch": {
+          "fineli_choavl_g": "1.2180",
+          "eu_label_carbohydrate_g": "326.19",
+          "protein_reference_g": "49.4958",
+          "fat_reference_g": "38.762"
+        },
+        "normalized_net_g_per_batch": null,
+        "normalized_total_g_per_batch": null,
+        "verified_complete_macros": false
+      },
+      "new_per_serving_g": {
+        "carbs_net_per_serving_g": null,
+        "carbs_total_per_serving_g": null,
+        "protein_per_serving_g": null,
+        "fat_per_serving_g": null
+      }
+    },
+    {
+      "recipe_id": "gluteenittomat-kauralesesampylat",
+      "status": "HOLD_NOT_PUBLISHABLE",
+      "source": {
+        "commit": "feb817f338657d58414409312b4148d3a04e5c61",
+        "path": "reseptit/leivonnaiset/gluteenittomat-kauralesesampylat.md",
+        "blob": "45e9bfe04897eaee8ed7c01590d88f33c663b124",
+        "sha256": "75b38ac9ea32ff034105606f855c5b98d3a16a0e4e6ab06374340162b31d2a96"
+      },
+      "historic_memo": {
+        "commit": "feb817f338657d58414409312b4148d3a04e5c61",
+        "path": "docs/nutrition/gluteenittomat-fi-leivat-2026-11-11.md",
+        "blob": "aa0bcf0a3d9c4971fad5436914a4a6329f23ea6b",
+        "sha256": "45ef0aed99140bbeb682c2944a6c59802d7a45c8f121b664b4ac8e64923a205c"
+      },
+      "servings": 16,
+      "scope_and_serving_basis": "16 sämpylää; kaikki ainekset, perunakuitu ja pintakaura mukaan lukien.",
+      "historical": {
+        "result": "SUBTOTAL_ONLY",
+        "subtotal_g": [
+          145.59,
+          34.15,
+          13.965
+        ],
+        "reproduced_per_serving_g": null,
+        "published_per_serving_g": [
+          10.14,
+          2.13,
+          3.69
+        ],
+        "carbs_total_per_serving_g": null
+      },
+      "review_decisions": [
+        {
+          "id": "RN-10",
+          "original_review_needed": "Yksilöi siirappi, öljy sekä veden ja suolan käsittely. Käytä nykyisiä määriä, joissa on mukana 43 g perunakuitua ja 5 g pintakauraa.",
+          "status": "HOLD",
+          "title": "Kauralesesämpylät — HOLD.",
+          "evidence": "Fineli 3 yleinen siirappi 74,1/0,1/0, [Dansukker vaalea](https://www.dansukker.fi/fi/tuotteet/kaikki-tuotteet/vaalea-siirappi) 81/0/0, 21 g → 15,561 vs 17,01 g C/erä; resepti ei nimeä tuotetta. Fineli 535 rypsiöljy 0/0/100, 45g; 922 vesi ja 35555 suola kuten yllä. [Myllärin kauralese](https://myllarin.fi/tuotteet/myllarin-gluteeniton-kauralese-450-g/) 48/18/7,7; [Schär Pofiber EAN 8008698049129](https://www.s-kaupat.fi/tuote/schar-pofiber-perunakuitujauhe-gluteeniton-125g/8008698049129) 20/5/0,3 (kuitu 65), 43g; 5g pintakauraa, 16 kpl. Ei perunajauhokorvausta, ei poisjättöä. Nimeämätön siirappi ja pakkauspolyolit jäävät avoimiksi.",
+          "source_ids": [
+            "fineli:3",
+            "label:syrup",
+            "fineli:535",
+            "fineli:922",
+            "fineli:35555",
+            "label:bran",
+            "label:pofiber",
+            "label:fiber",
+            "label:yeast",
+            "label:dark",
+            "label:oats"
+          ],
+          "parent_candidate": {
+            "commit": "feb817f338657d58414409312b4148d3a04e5c61",
+            "path": "docs/nutrition/candidates/leivonta-7-2026-12-28.json",
+            "blob": "38346ebc45ec6182e189c9f630612914356c53ff",
+            "sha256": "e159454cc0198a4972020d0cb690ed7f375efee56e5bc1b89487c215c176024b"
+          },
+          "recipe_blob": {
+            "commit": "feb817f338657d58414409312b4148d3a04e5c61",
+            "path": "reseptit/leivonnaiset/gluteenittomat-kauralesesampylat.md",
+            "blob": "45e9bfe04897eaee8ed7c01590d88f33c663b124",
+            "sha256": "75b38ac9ea32ff034105606f855c5b98d3a16a0e4e6ab06374340162b31d2a96"
+          },
+          "historic_memo": {
+            "commit": "feb817f338657d58414409312b4148d3a04e5c61",
+            "path": "docs/nutrition/gluteenittomat-fi-leivat-2026-11-11.md",
+            "blob": "aa0bcf0a3d9c4971fad5436914a4a6329f23ea6b",
+            "sha256": "45ef0aed99140bbeb682c2944a6c59802d7a45c8f121b664b4ac8e64923a205c"
+          },
+          "next_step": "Yksilöi siirappi ja öljy sekä suolan laatu; varmista pakkauspolyolit ja valitun veden koostumus. 43 g perunakuitu ja 5 g pintakaura mukana."
+        }
+      ],
+      "ingredient_rows": [
+        {
+          "line": 1,
+          "item": "vettä",
+          "recipe_amount": 500,
+          "recipe_unit": "g",
+          "recipe_note": "noin 42-asteista kuivahiivalle; aiemmin 5 dl",
+          "historical_row": {
+            "line": 1,
+            "item": "vettä",
+            "mass_g": 500,
+            "per_100g": null,
+            "mass_basis": "recipe"
+          },
+          "reference_source": "fineli:922",
+          "scenario_mass_g": 500,
+          "mass_reference": "recipe:1",
+          "mass_or_match_condition": "reseptin g; lähdevertailu",
+          "input_mass_reference_g": 500,
+          "edible_and_retention_verified": false,
+          "scenario_contribution_g": {
+            "fineli_choavl_g": "0",
+            "eu_label_carbohydrate_g": null,
+            "protein_reference_g": "0",
+            "fat_reference_g": "0"
+          },
+          "status": "CONDITIONAL_REFERENCE_ONLY"
+        },
+        {
+          "line": 2,
+          "item": "Sunnuntai-kuivahiivaa",
+          "recipe_amount": 11,
+          "recipe_unit": "g",
+          "recipe_note": "1 pussi; tarkista erän gluteenittomuus",
+          "historical_row": {
+            "line": 2,
+            "item": "Sunnuntai-kuivahiivaa",
+            "mass_g": 11,
+            "per_100g": [
+              19,
+              44,
+              5.7
+            ],
+            "mass_basis": "recipe"
+          },
+          "reference_source": "label:yeast",
+          "scenario_mass_g": 11,
+          "mass_reference": "recipe:2",
+          "mass_or_match_condition": "reseptin g; nimetty tuotevertailu",
+          "input_mass_reference_g": 11,
+          "edible_and_retention_verified": false,
+          "scenario_contribution_g": {
+            "fineli_choavl_g": null,
+            "eu_label_carbohydrate_g": "2.09",
+            "protein_reference_g": "4.84",
+            "fat_reference_g": "0.627"
+          },
+          "status": "CONDITIONAL_REFERENCE_ONLY"
+        },
+        {
+          "line": 3,
+          "item": "gluteenittomaksi merkittyä FiberHusk-psylliumkuorijauhetta",
+          "recipe_amount": 4,
+          "recipe_unit": "g",
+          "recipe_note": "aiemmin noin 2 tl",
+          "historical_row": {
+            "line": 3,
+            "item": "gluteenittomaksi merkittyä FiberHusk-psylliumkuorijauhetta",
+            "mass_g": 4,
+            "per_100g": [
+              0,
+              1.5,
+              0.6
+            ],
+            "mass_basis": "recipe"
+          },
+          "reference_source": "label:fiber",
+          "scenario_mass_g": 4,
+          "mass_reference": "recipe:3",
+          "mass_or_match_condition": "reseptin g; nimetty tuotevertailu",
+          "input_mass_reference_g": 4,
+          "edible_and_retention_verified": false,
+          "scenario_contribution_g": {
+            "fineli_choavl_g": null,
+            "eu_label_carbohydrate_g": "0.00",
+            "protein_reference_g": "0.060",
+            "fat_reference_g": "0.024"
+          },
+          "status": "CONDITIONAL_REFERENCE_ONLY"
+        },
+        {
+          "line": 4,
+          "item": "siirappia",
+          "recipe_amount": 21,
+          "recipe_unit": "g",
+          "recipe_note": "noin 1 rkl",
+          "historical_row": {
+            "line": 4,
+            "item": "siirappia",
+            "mass_g": 21,
+            "per_100g": null,
+            "mass_basis": "recipe"
+          },
+          "reference_source": "fineli:3",
+          "scenario_mass_g": 21,
+          "mass_reference": "recipe:4",
+          "mass_or_match_condition": "yleinen siirappi, tuote määrittelemätön; Dansukker vaalea 81 g/100g vaihtoehto",
+          "input_mass_reference_g": 21,
+          "edible_and_retention_verified": false,
+          "scenario_contribution_g": {
+            "fineli_choavl_g": "15.561",
+            "eu_label_carbohydrate_g": null,
+            "protein_reference_g": "0.021",
+            "fat_reference_g": "0.00"
+          },
+          "status": "CONDITIONAL_REFERENCE_ONLY"
+        },
+        {
+          "line": 5,
+          "item": "suolaa",
+          "recipe_amount": 5,
+          "recipe_unit": "g",
+          "recipe_note": "noin 1 tl",
+          "historical_row": {
+            "line": 5,
+            "item": "suolaa",
+            "mass_g": 5,
+            "per_100g": null,
+            "mass_basis": "recipe"
+          },
+          "reference_source": "fineli:35555",
+          "scenario_mass_g": 5,
+          "mass_reference": "recipe:5",
+          "mass_or_match_condition": "yleinen suolavertailu",
+          "input_mass_reference_g": 5,
+          "edible_and_retention_verified": false,
+          "scenario_contribution_g": {
+            "fineli_choavl_g": "0.00",
+            "eu_label_carbohydrate_g": null,
+            "protein_reference_g": "0.0155",
+            "fat_reference_g": "0.00"
+          },
+          "status": "CONDITIONAL_REFERENCE_ONLY"
+        },
+        {
+          "line": 6,
+          "item": "Myllärin gluteenitonta kauralesettä",
+          "recipe_amount": 100,
+          "recipe_unit": "g",
+          "recipe_note": "oma punnittava reseptimäärä; aiemmin 2 dl",
+          "historical_row": {
+            "line": 6,
+            "item": "Myllärin gluteenitonta kauralesettä",
+            "mass_g": 100,
+            "per_100g": [
+              48,
+              18,
+              7.7
+            ],
+            "mass_basis": "recipe"
+          },
+          "reference_source": "label:bran",
+          "scenario_mass_g": 100,
+          "mass_reference": "recipe:6",
+          "mass_or_match_condition": "reseptin g; nimetty tuotevertailu",
+          "input_mass_reference_g": 100,
+          "edible_and_retention_verified": false,
+          "scenario_contribution_g": {
+            "fineli_choavl_g": null,
+            "eu_label_carbohydrate_g": "48",
+            "protein_reference_g": "18",
+            "fat_reference_g": "7.7"
+          },
+          "status": "CONDITIONAL_REFERENCE_ONLY"
+        },
+        {
+          "line": 7,
+          "item": "gluteenitonta Schär Pofiber -perunakuitua",
+          "recipe_amount": 43,
+          "recipe_unit": "g",
+          "recipe_note": "\"ei perunajauhoa; vastaa likimain vanhaa 2,5 dl:n mallimäärää\"",
+          "historical_row": {
+            "line": 7,
+            "item": "gluteenitonta Schär Pofiber -perunakuitua",
+            "mass_g": 43,
+            "per_100g": [
+              20,
+              5,
+              0.3
+            ],
+            "mass_basis": "recipe"
+          },
+          "reference_source": "label:pofiber",
+          "scenario_mass_g": 43,
+          "mass_reference": "recipe:7",
+          "mass_or_match_condition": "reseptin g; nimetty tuotevertailu",
+          "input_mass_reference_g": 43,
+          "edible_and_retention_verified": false,
+          "scenario_contribution_g": {
+            "fineli_choavl_g": null,
+            "eu_label_carbohydrate_g": "8.60",
+            "protein_reference_g": "2.15",
+            "fat_reference_g": "0.129"
+          },
+          "status": "CONDITIONAL_REFERENCE_ONLY"
+        },
+        {
+          "line": 8,
+          "item": "Pirkka tummaa gluteenitonta jauhoseosta",
+          "recipe_amount": 120,
+          "recipe_unit": "g",
+          "recipe_note": "\"EAN 6410405221872; oma punnittava määrä\"",
+          "historical_row": {
+            "line": 8,
+            "item": "Pirkka tummaa gluteenitonta jauhoseosta",
+            "mass_g": 120,
+            "per_100g": [
+              70,
+              7,
+              4.3
+            ],
+            "mass_basis": "recipe"
+          },
+          "reference_source": "label:dark",
+          "scenario_mass_g": 120,
+          "mass_reference": "recipe:8",
+          "mass_or_match_condition": "reseptin g; nimetty tuotevertailu",
+          "input_mass_reference_g": 120,
+          "edible_and_retention_verified": false,
+          "scenario_contribution_g": {
+            "fineli_choavl_g": null,
+            "eu_label_carbohydrate_g": "84.0",
+            "protein_reference_g": "8.4",
+            "fat_reference_g": "5.16"
+          },
+          "status": "CONDITIONAL_REFERENCE_ONLY"
+        },
+        {
+          "line": 9,
+          "item": "rypsiöljyä",
+          "recipe_amount": 45,
+          "recipe_unit": "g",
+          "recipe_note": "\"noin 0,5 dl\"",
+          "historical_row": {
+            "line": 9,
+            "item": "rypsiöljyä",
+            "mass_g": 45,
+            "per_100g": null,
+            "mass_basis": "recipe"
+          },
+          "reference_source": "fineli:535",
+          "scenario_mass_g": 45,
+          "mass_reference": "recipe:9",
+          "mass_or_match_condition": "reseptin g; lähdevertailu",
+          "input_mass_reference_g": 45,
+          "edible_and_retention_verified": false,
+          "scenario_contribution_g": {
+            "fineli_choavl_g": "0.00",
+            "eu_label_carbohydrate_g": null,
+            "protein_reference_g": "0.00",
+            "fat_reference_g": "45.00"
+          },
+          "status": "CONDITIONAL_REFERENCE_ONLY"
+        },
+        {
+          "line": 10,
+          "item": "Myllärin gluteenittomia kaurahiutaleita",
+          "recipe_amount": 5,
+          "recipe_unit": "g",
+          "recipe_note": "pintaan ennen paistamista",
+          "historical_row": {
+            "line": 10,
+            "item": "Myllärin gluteenittomia kaurahiutaleita",
+            "mass_g": 5,
+            "per_100g": [
+              58,
+              14,
+              6.5
+            ],
+            "mass_basis": "recipe"
+          },
+          "reference_source": "label:oats",
+          "scenario_mass_g": 5,
+          "mass_reference": "recipe:10",
+          "mass_or_match_condition": "reseptin g; nimetty tuotevertailu",
+          "input_mass_reference_g": 5,
+          "edible_and_retention_verified": false,
+          "scenario_contribution_g": {
+            "fineli_choavl_g": null,
+            "eu_label_carbohydrate_g": "2.90",
+            "protein_reference_g": "0.70",
+            "fat_reference_g": "0.325"
+          },
+          "status": "CONDITIONAL_REFERENCE_ONLY"
+        }
+      ],
+      "reference_arithmetic": {
+        "covered_rows": 10,
+        "total_rows": 10,
+        "covered_counts_by_c_definition": {
+          "fineli": 4,
+          "label": 6
+        },
+        "missing_mass_or_retention_lines": [],
+        "reference_subtotals_g_per_batch": {
+          "fineli_choavl_g": "15.561",
+          "eu_label_carbohydrate_g": "145.59",
+          "protein_reference_g": "34.1865",
+          "fat_reference_g": "58.965"
+        },
+        "normalized_net_g_per_batch": null,
+        "normalized_total_g_per_batch": null,
+        "verified_complete_macros": false
+      },
+      "new_per_serving_g": {
+        "carbs_net_per_serving_g": null,
+        "carbs_total_per_serving_g": null,
+        "protein_per_serving_g": null,
+        "fat_per_serving_g": null
+      }
+    }
+  ],
+  "summary": {
+    "recipes_hold": 7,
+    "review_items": 10,
+    "resolved_historical_arithmetic_only": 1,
+    "hold_review_items": 9,
+    "reference_rows_with_arithmetic": 55,
+    "total_ingredient_rows": 59,
+    "new_publishable_serving_values": 0,
+    "independent_review": "PENDING",
+    "strict_repo_audit": "NOT_RUN_NO_ACTIVE_WORKTREE"
+  }
+}
