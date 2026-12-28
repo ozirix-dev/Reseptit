@@ -2,6 +2,7 @@
 // Run: node supabase/tests/recipe-book-native-brave-200.cjs
 // Requires BRAVE_PATH and RECIPAVO_PLAYWRIGHT_CORE (or installed playwright-core).
 // Changes native Brave zoom only in the isolated test profile.
+const { locale, entryPath } = require("./recipe-book-qa-locale.cjs");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const os = require("node:os");
@@ -22,7 +23,7 @@ const head = execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).tr
 let profile, profileIdentity, fixtures;
 const startedAt = new Date().toISOString();
 let context;
-const result = { test: "native-brave-200", head, startedAt, status: "BLOCKED",
+const result = { test: "native-brave-200", head, locale, startedAt, status: "BLOCKED",
   browserVersion: null, baselineDpr: null, zoomDpr: null, viewportScale: null,
   browserFlow: null, cleanup: "NOT_RUN", error: null };
 
@@ -67,7 +68,7 @@ async function metrics(page) {
     });
     const page = context.pages()[0] || await context.newPage();
     const assertPreviewBuild = await observeUncachedPreviewBuild(page, new URL(base).origin, head);
-    await page.goto(base, { waitUntil: "domcontentloaded", timeout: 15000 });
+    await page.goto(new URL(entryPath, base).href, { waitUntil: "domcontentloaded", timeout: 15000 });
     await assertBrowserCorpus(page, result.previewBefore);
     await assertPreviewBuild();
     result.browserVersion = await page.evaluate(() => navigator.userAgent);
@@ -82,7 +83,7 @@ async function metrics(page) {
     assert.equal(await zoom.inputValue(), "2", "BLOCKED: browser did not accept native zoom");
     await settings.close();
     const assertZoomedBuild = assertPreviewBuild.checkpoint();
-    await page.goto(base, { waitUntil: "domcontentloaded", timeout: 15000 });
+    await page.goto(new URL(entryPath, base).href, { waitUntil: "domcontentloaded", timeout: 15000 });
     await page.waitForFunction(dpr => Math.abs(devicePixelRatio / dpr - 2) < 0.06, baseline.dpr, { timeout: 6000 });
     await assertZoomedBuild();
     const measured = await metrics(page);

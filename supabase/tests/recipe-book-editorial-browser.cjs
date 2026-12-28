@@ -1,3 +1,4 @@
+const { locale, entryPath, copy, openDialog } = require("./recipe-book-qa-locale.cjs");
 // Local-only, self-cleaning editorial browser fixture. Never use against production.
 const assert=require("node:assert/strict");
 const fs=require("node:fs");
@@ -17,7 +18,7 @@ assert.ok(pub&&service,"Local Supabase keys missing");
 const prefix="qa-editor-"+randomUUID();
 const created=[];
 let browser,editorId,granted=false;
-const report={test:"recipe-book-editorial-browser",head,startedAt:new Date().toISOString(),
+const report={test:"recipe-book-editorial-browser",locale,head,startedAt:new Date().toISOString(),
   editorial:"BLOCKED",decisions:"BLOCKED",cleanup:"NOT_RUN",editorGrantCleanup:"NOT_NEEDED",error:null};
 const write=(action,target,expected_revision,value)=>({
   action,target,expected_revision,value,request_id:randomUUID(),
@@ -35,7 +36,7 @@ async function rpc(name,body,token,key=pub){
 let database;
 function db(sql){
   if(!database){
-    const config=require("node:fs").readFileSync("supabase/config.jsonc","utf8");
+    const config=require("node:fs").readFileSync(path.join(process.env.SUPABASE_WORKDIR || ".", "supabase/config.jsonc"),"utf8");
     const project=config.match(/^\s*"project_id"\s*:\s*"([a-z0-9-]+)"/m)?.[1];
     assert.ok(project,"Local Supabase project identifier unavailable");
     const container="supabase_db_"+project;
@@ -67,9 +68,9 @@ function revokeEditor(id){
 async function login(page,dialog,role){
   const email=prefix+"-"+role+"@example.test";
   const fixtureId=await fixtures.create(email);
-  await dialog.getByLabel("Sähköposti").fill(email);
-  await dialog.getByRole("button",{name:"Lähetä kertakoodi"}).click();
-  await dialog.getByLabel("Kertakoodi").waitFor();
+  await dialog.getByLabel(copy.email).fill(email);
+  await dialog.getByRole("button",{name:copy.send}).click();
+  await dialog.getByLabel(copy.code).waitFor();
   let otp;
   for(let i=0;i<40;i++){
     const response=await page.request.get(mail+"/api/v1/messages");
@@ -84,17 +85,18 @@ async function login(page,dialog,role){
   }
   assert.ok(otp,"Local OTP unavailable for "+role);
   const verify=page.waitForResponse(r=>r.url().startsWith(api+"/auth/v1/verify")&&r.request().method()==="POST");
-  await dialog.getByLabel("Kertakoodi").fill(otp);
-  await dialog.getByRole("button",{name:"Kirjaudu",exact:true}).click();
+  await dialog.getByLabel(copy.code).fill(otp);
+  await dialog.getByRole("button",{name:copy.signIn,exact:true}).click();
   const session=await (await verify).json();
   assert.equal(session.user?.id,fixtureId,"Synthetic Auth identity mismatch");
   assert.ok(session.access_token&&session.user?.id);
-  await dialog.getByRole("heading",{name:"Omat reseptit",exact:true}).waitFor();
+  await dialog.getByRole("heading",{name:copy.recipes,exact:true}).waitFor();
   return session;
 }
 (async()=>{
   try{
     fixtures=createFixtureAdmin();
+    assert.match(process.env.BRAVE_PATH ?? "", /[\\/]brave\.exe$/i, "Local Brave required");
     browser=await chromium.launch({executablePath:process.env.BRAVE_PATH,headless:false});
     async function openBook(role) {
       // Keep each owner signed in in an isolated context for status checks and cleanup.
@@ -103,10 +105,9 @@ async function login(page,dialog,role){
         ?route.continue():route.abort());
       const page=await context.newPage();
       const assertPreviewBuild=await observePreviewBuild(page,base,head);
-      await page.goto(base);
+      await page.goto(base+entryPath);
       await assertPreviewBuild();
-      await page.locator(".site-footer").getByRole("button",{name:"Oma reseptikirja",exact:true}).click();
-      const dialog=page.getByRole("dialog",{name:"Oma reseptikirja"});
+      const dialog=await openDialog(page);
       const session=await login(page,dialog,role);
       return {page,dialog,session,assertPreviewBuild};
     }
@@ -135,13 +136,13 @@ async function login(page,dialog,role){
     const {page,dialog,session:editor,assertPreviewBuild}=await openBook("editor");
     editorId=editor.user.id;
     grantEditor(editorId);
-    await dialog.getByRole("button",{name:"Päivitä lista"}).click();
-    const heading=dialog.getByRole("heading",{name:"Toimituksen arvioitavat ehdotukset"});
+    await dialog.getByRole("button",{name:copy.refresh}).click();
+    const heading=dialog.getByRole("heading",{name:copy.editorial});
     await heading.waitFor({timeout:15000});
     const rows=dialog.locator("article");
     await rows.first().waitFor();
     assert.equal(await rows.count(),100,"First editorial page should contain 100 rows");
-    const more=dialog.getByRole("button",{name:"Näytä lisää toimituksen ehdotuksia"});
+    const more=dialog.getByRole("button",{name:copy.moreEditorial});
     await more.focus();
     await page.keyboard.press("Enter");
     await rows.nth(100).waitFor({timeout:15000});
@@ -153,9 +154,9 @@ async function login(page,dialog,role){
     assert.ok(!(await dialog.innerText()).includes(prefix+"-PRIVATE"),"Private notes leaked");
     report.editorial="PASS";
     const decisions=[
-      ["approved_for_preparation","Hyväksy jatkovalmisteluun"],
-      ["changes_requested","Pyydä muutoksia"],
-      ["rejected","Hylkää"]
+      ["approved_for_preparation",copy.approve],
+      ["changes_requested",copy.changes],
+      ["rejected",copy.reject]
     ];
     for(let i=0;i<decisions.length;i++){
       const [decision,label]=decisions[i];
