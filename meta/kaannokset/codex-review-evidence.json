@@ -11780,10 +11780,9 @@
   },
   "bataatti-mustikkakakku:en": {
     "source_hash": "4ea445bcb6c371cbb8a00d37e4fa2c38ee6f15f96985436c60cf972d527333a9",
-    "translation_hash": "5ce4dc55bc9e565a3a32d03427da3a0b7e6b3d3366eb1f9cf36d142d52451862",
-    "reviewed_at": "2026-11-15",
-    "reference": "docs/reviews/2026-11-15-20-reseptin-kielikatselmointi.md",
-    "correction_pr": 668,
+    "translation_hash": "a7426eb9fc911e8cb7d93c31b8cac105462a4aa5ac39b3a4211c3737b22ea4bb",
+    "reviewed_at": "2026-12-28",
+    "reference": "docs/reviews/2026-12-28-bataatti-mustikkakakku.md",
     "outcome": "pass",
     "findings": [
       {
@@ -11795,6 +11794,11 @@
         "severity": "P2",
         "status": "fixed",
         "summary": "17.11.2026, toisen copykierroksen jatkotarkistus. Uunisanaston jatkohaku. Uuniohjeen 175 °C ja FI:n tasalämpö vastaavat ylä- ja alalämpöä. Muut paisto- ja kypsyysehdot säilyvät. Tarkistettu julkinen teksti: site/scripts/public-recipe-copy-r2.ts. Näyttötekstin korjaus-PR #698."
+      },
+      {
+        "severity": "P1",
+        "status": "fixed",
+        "summary": "Suomalaiset pakastemustikat lisätään jäisinä. Muualta peräisin olevat pakastemarjat keitetään 2 minuuttia ja jäähdytetään ennen lisäämistä. Kypsennetty ja jäähtynyt bataatti erotetaan raa’asta. Paistoa jatketaan tarvittaessa."
       }
     ]
   },
@@ -12194,10 +12198,9 @@
   },
   "bataatti-mustikkakakku:sv": {
     "source_hash": "4ea445bcb6c371cbb8a00d37e4fa2c38ee6f15f96985436c60cf972d527333a9",
-    "translation_hash": "523c9beba1e24cac2ea09f6b3f0de9febd996af027af3aed558fc71856a82035",
-    "reviewed_at": "2026-11-15",
-    "reference": "docs/reviews/2026-11-15-20-reseptin-kielikatselmointi.md",
-    "correction_pr": 668,
+    "translation_hash": "1fb09c6734355a8504b28af15ea204a804eedfb8fbbc5fd8cf07d60b557ddd3b",
+    "reviewed_at": "2026-12-28",
+    "reference": "docs/reviews/2026-12-28-bataatti-mustikkakakku.md",
     "outcome": "pass",
     "findings": [
       {
@@ -12209,6 +12212,11 @@
         "severity": "P2",
         "status": "fixed",
         "summary": "17.11.2026, toisen copykierroksen jatkotarkistus. Uunisanaston jatkohaku. Uuniohjeen 175 °C ja FI:n tasalämpö vastaavat ylä- ja alalämpöä. Muut paisto- ja kypsyysehdot säilyvät. Tarkistettu julkinen teksti: site/scripts/public-recipe-copy-r2.ts. Näyttötekstin korjaus-PR #698."
+      },
+      {
+        "severity": "P1",
+        "status": "fixed",
+        "summary": "Suomalaiset pakastemustikat lisätään jäisinä. Muualta peräisin olevat pakastemarjat keitetään 2 minuuttia ja jäähdytetään ennen lisäämistä. Kypsän bataatin käsittely ja lisäpaisto uunissa täsmennettiin."
       }
     ]
   },
@@ -12572,16 +12580,20 @@
   },
   "bataatti-mustikkakakku:th": {
     "source_hash": "4ea445bcb6c371cbb8a00d37e4fa2c38ee6f15f96985436c60cf972d527333a9",
-    "translation_hash": "6f2afa1d279bc7ce2a67388871898176963bab1ec7ffeb9e30e93497fded9c04",
-    "reviewed_at": "2026-11-15",
-    "reference": "docs/reviews/2026-11-15-20-reseptin-kielikatselmointi.md",
-    "correction_pr": 668,
+    "translation_hash": "1528c06abdf1611113c9912177625b3649b0e24f6947a7db940ef784817217d9",
+    "reviewed_at": "2026-12-28",
+    "reference": "docs/reviews/2026-12-28-bataatti-mustikkakakku.md",
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "17.11.2026, toinen julkisen tekstin vertailu FI-ohjeeseen. Kuvahuomautus kertoo FI-lähteen mukaisesti kuvan tekoälyalkuperän ja havainnollistavan tehtävän. Näyttötekstit: site/scripts/public-recipe-copy-r2.ts."
+      },
+      {
+        "severity": "P1",
+        "status": "fixed",
+        "summary": "Suomalaiset pakastemustikat lisätään jäisinä. Muualta peräisin olevat pakastemarjat keitetään 2 minuuttia ja jäähdytetään ennen lisäämistä. Korjattiin bataatin malto, leikkauspinnan suunta, kakkuvuoka ja uunin ylä- ja alalämpö."
       }
     ]
   },

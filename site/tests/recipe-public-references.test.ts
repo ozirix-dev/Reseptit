@@ -34,6 +34,24 @@ test("public background links are from approved, current Finnish sources and rea
   assert.match(recipeReferenceNote("cajun-taytetyt-kananmunat", "fi"), /ei ole koetestannut/);
 });
 
+test("sweet potato cake distinguishes frozen Finnish blueberries from berries needing boiling", () => {
+  const cases = [
+    ["en", "frozen blueberries from Finland, add while still frozen", /outside Finland.*boil them for 2 minutes.*cool/],
+    ["sv", "frysta blåbär från Finland, tillsätt dem frysta", /andra länder än Finland.*koka bären i 2 minuter.*svalna/],
+    ["th", "บลูเบอร์รีแช่แข็งจากฟินแลนด์ ใส่ขณะที่ยังแข็งอยู่โดยไม่ต้องละลาย", /ประเทศอื่นนอกฟินแลนด์.*ต้มเบอร์รีเป็นเวลา 2 นาที.*พักให้เย็น/],
+  ] as const;
+  for (const [locale, item, heating] of cases) {
+    const recipe = recipes.find(r => r.recipeId === "bataatti-mustikkakakku" && r.locale === locale);
+    assert.ok(recipe, locale);
+    assert.equal(recipe.servings, 8, locale);
+    const berries = (recipe.kitchenIngredients ?? recipe.ingredients)[5];
+    assert.equal(berries.amount, 115, locale);
+    assert.equal(berries.item, item, locale);
+    assert.match(recipe.notesHtml, heating, locale);
+    assert.match(recipe.instructionsText[3], /71 °C/, locale);
+  }
+});
+
 test("reader notes keep image disclosures and do not promise unavailable estimates", () => {
   for (const recipe of recipes) {
     const { notesHtml, recipeId, routePath } = recipe;
