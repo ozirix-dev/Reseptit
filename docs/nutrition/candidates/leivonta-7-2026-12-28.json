@@ -1,0 +1,219 @@
+{
+  "workflow": "NON_PUBLIC_NUTRITION_CANDIDATE",
+  "status": "HOLD_NOT_PUBLISHABLE",
+  "prepared_by": "Kokki-Codex",
+  "checked_at": "2026-12-28",
+  "source_commit": "d1bb999022fffd10a768d917688c1ffe32c5085f",
+  "scope": "Seitsemän julkaistua suomenkielistä leivontareseptiä, joilla on kolme annosarvoa ilman calculations-tiedostoa. Aiempien muistioiden laskennan toisto. Tuotetietoja tai muunnoksia ei ole varmennettu uudelleen.",
+  "method": "Ainesrivit noudattavat suomenkielisen reseptin järjestystä. Massan peruste on reseptin grammamäärä (recipe) tai muistion arvio (memo_estimate). Käytä muistion koostumuslukuja. Summaa määrä grammoina × pitoisuus / 100 ja jaa annosluvulla ennen pyöristystä kahteen desimaaliin. Jos koostumus puuttuu, rivi jää pois osasummasta, vaikka grammapaino tunnettaisiin. Osasummasta ei lasketa annosarvoa. Suolan nollaosuus uunipannukakussa tulee suoraan muistiosta.",
+  "fields_g": [
+    "carbs_net_per_serving_g",
+    "protein_per_serving_g",
+    "fat_per_serving_g"
+  ],
+  "units": "Kaikki kolmikot noudattavat kenttien järjestystä. Pitoisuudet ovat g/100 g, summat g/erä ja annosarvot g/annos. Null tarkoittaa puuttuvaa tietoa. Kokonaishiilihydraattia ja glykeemistä kuormaa ei päätellä.",
+  "evidence_sha256": {
+    "docs/nutrition/gluteenittomat-fi-kaksikko-2026-11-11.md": "7e1d9eb68f9102e3d7121b153cf083daff6300ac52dabe657f0e7e4c391bf7ed",
+    "docs/nutrition/gluteeniton-uunipannukakku-fi-2026-11-11.md": "d05acb9f05b581be73c18fdc20e7ebca88e33c69487aed69c3dd722586955f22",
+    "docs/nutrition/sienikakkupohja-ja-mansikkataytekakku-2026-11-10.md": "ce49616980dcb28abd98571dc1756e40e43614510c1300a5096698f0f7d0f654",
+    "docs/nutrition/gluteenittomat-fi-leivat-2026-11-11.md": "45ef0aed99140bbeb682c2944a6c59802d7a45c8f121b664b4ac8e64923a205c",
+    "docs/nutrition/research/2026-11-18-gk-lahdekatselmus-leivonta-7.md": "43d9302c3cc4b99c5a5881378084dd6ebecd764efc672992022fcb36b843605a",
+    "docs/nutrition/research/gluteeniton-uunipannukakku-lahdesyote.json": "249203b71ca95c57e953ef71d86e947c40187ba4c1423e6c47b79540141cf96b"
+  },
+  "recipes": [
+    {
+      "recipe_id": "gluteeniton-perunajauhokakkupohja",
+      "source_path": "reseptit/jalkiruoat/gluteeniton-perunajauhokakkupohja.md",
+      "source_sha256": "b101dd2391b2f7991a52c17f27a674d49a85fba7d8e6b5201aeac30e636a7467",
+      "source_blob_sha": "8de57cb20ad8aa888870a6f061a0aa5c7bfe73a6",
+      "memo": "docs/nutrition/gluteenittomat-fi-kaksikko-2026-11-11.md",
+      "servings": 10,
+      "result": "MEMO_ARITHMETIC_MATCH",
+      "ingredient_rows": [
+        {"line": 1, "item": "kananmunaa", "mass_g": 200, "per_100g": [0.3, 12.6, 9.2], "mass_basis": "memo_estimate"},
+        {"line": 2, "item": "sokeria", "mass_g": 132, "per_100g": [100, 0, 0], "mass_basis": "memo_estimate"},
+        {"line": 3, "item": "Finnamyl Helmi -perunajauhoa", "mass_g": 105, "per_100g": [82, 0.1, 0], "mass_basis": "memo_estimate"},
+        {"line": 4, "item": "gluteenittomaksi merkittyä Dr. Oetker -leivinjauhetta", "mass_g": 4, "per_100g": [19, 0.1, 0], "mass_basis": "memo_estimate"}
+      ],
+      "sum_g": [219.46, 25.309, 18.4],
+      "reproduced_per_serving_g": [21.95, 2.53, 1.84],
+      "published_per_serving_g": [21.95, 2.53, 1.84],
+      "carbs_total_per_serving_g": null,
+      "review_needed": [
+        "Vahvista munien syötävä paino ja sokerin tilavuuspaino. Tässä muistiossa 1,5 dl sokeria on 132 g. Sienikakkupohjan eri oletus on 85 g/dl.",
+        "Varmista kananmunan ja sokerin koostumuslähteet sekä leivinjauheen 4 g/tl. Käytä Helmi-perunajauhon tuotetietoa ilman erillistä tärkkelysvähennystä."
+      ]
+    },
+    {
+      "recipe_id": "gluteeniton-uunipannukakku",
+      "source_path": "reseptit/jalkiruoat/gluteeniton-uunipannukakku.md",
+      "source_sha256": "c0f00b3f1d99e6489f3fb2c8cad6299db3fb1da6bca9e2290b553bd7edfde5ee",
+      "source_blob_sha": "060baa3ae58e0c9318a88451f1a8b72ea3c45de3",
+      "memo": "docs/nutrition/gluteeniton-uunipannukakku-fi-2026-11-11.md",
+      "prior_research": "docs/nutrition/research/gluteeniton-uunipannukakku-lahdesyote.json",
+      "servings": 13,
+      "result": "MEMO_ARITHMETIC_MATCH",
+      "ingredient_rows": [
+        {"line": 1, "item": "Valio kevytmaitoa", "mass_g": 800, "per_100g": [4.8, 3.2, 1.5], "mass_basis": "recipe"},
+        {"line": 2, "item": "kananmunaa", "mass_g": 150, "per_100g": [0.3, 12.6, 9.2], "mass_basis": "memo_estimate"},
+        {"line": 3, "item": "suolaa", "mass_g": null, "per_100g": [0, 0, 0], "contribution_g": [0, 0, 0], "mass_basis": null},
+        {"line": 4, "item": "Pirkka tummaa gluteenitonta jauhoseosta", "mass_g": 90, "per_100g": [70, 7, 4.3], "mass_basis": "recipe"},
+        {"line": 5, "item": "Myllärin gluteenitonta kaurajauhoa", "mass_g": 120, "per_100g": [58, 14, 6.5], "mass_basis": "recipe"},
+        {"line": 6, "item": "Keiju Juoksevaa rypsiöljyvalmistetta", "mass_g": 90, "per_100g": [0, 0, 80], "mass_basis": "recipe"},
+        {"line": 7, "item": "mansikoita", "mass_g": 100, "per_100g": [7.7, 0.5, 0.3], "mass_basis": "recipe"},
+        {"line": 8, "item": "metsämustikoita", "mass_g": 100, "per_100g": [10.2, 0.8, 1.1], "mass_basis": "recipe"},
+        {"line": 9, "item": "Valio Keittiön kuohukermaa", "mass_g": 100, "per_100g": [3, 2.2, 35], "mass_basis": "recipe"},
+        {"line": 10, "item": "Dansukker-tomusokeria", "mass_g": 9, "per_100g": [100, 0, 0], "mass_basis": "recipe"}
+      ],
+      "sum_g": [201.35, 71.1, 145.87],
+      "reproduced_per_serving_g": [15.49, 5.47, 11.22],
+      "published_per_serving_g": [15.49, 5.47, 11.22],
+      "carbs_total_per_serving_g": null,
+      "review_needed": [
+        "Vahvista kananmunien 150 g ja tuotekohtaiset arvot lisukkeineen. Suolan massaa ei tiedetä. Muistion mukaan sen osuus näissä kolmessa kentässä on nolla.",
+        "Vertaa aiempaan tutkimussyötteeseen. Tarkista hiilihydraattimääritelmä ja tuote- sekä koostumustietueet ennen yhdistämistä."
+      ]
+    },
+    {
+      "recipe_id": "perinteinen-mansikkataytekakku-sienikakkupohjalla",
+      "source_path": "reseptit/jalkiruoat/perinteinen-mansikkataytekakku-sienikakkupohjalla.md",
+      "source_sha256": "fd0988172c03ef6de1cf9f11fc1b0325dc4b378d54d2c35ad2d2ae313db5d511",
+      "source_blob_sha": "521511c302724f77a89f8b4f2edbbe4f56dadd31",
+      "memo": "docs/nutrition/sienikakkupohja-ja-mansikkataytekakku-2026-11-10.md",
+      "servings": 10,
+      "result": "MEMO_ARITHMETIC_MATCH",
+      "ingredient_rows": [
+        {"line": 1, "item": "kananmunaa", "mass_g": 200, "per_100g": [0.3, 12.6, 9.2], "mass_basis": "memo_estimate"},
+        {"line": 2, "item": "sokeria", "mass_g": 170, "per_100g": [100, 0, 0], "mass_basis": "memo_estimate"},
+        {"line": 3, "item": "vettä", "mass_g": 100, "per_100g": [0, 0, 0], "mass_basis": "memo_estimate"},
+        {"line": 4, "item": "puolikarkeita vehnäjauhoja", "mass_g": 195, "per_100g": [67, 12, 1.6], "mass_basis": "memo_estimate"},
+        {"line": 5, "item": "leivinjauhetta", "mass_g": 6, "per_100g": [37.8, 5.2, 0], "mass_basis": "memo_estimate"},
+        {"line": 6, "item": "kuohukermaa", "mass_g": 400, "per_100g": [3, 2, 35], "mass_basis": "memo_estimate"},
+        {"line": 7, "item": "vaniljasokeria", "mass_g": 13, "per_100g": [99, 0, 0], "mass_basis": "memo_estimate"},
+        {"line": 8, "item": "mansikkahilloa", "mass_g": 150, "per_100g": [43, 0.2, 0.1], "mass_basis": "recipe"},
+        {"line": 9, "item": "tuoreita mansikoita", "mass_g": 300, "per_100g": [7.7, 0.5, 0.3], "mass_basis": "recipe"},
+        {"line": 10, "item": "maitoa", "mass_g": 50, "per_100g": [4.8, 3.2, 1.5], "mass_basis": "memo_estimate"}
+      ],
+      "sum_g": [418.388, 60.312, 163.32],
+      "reproduced_per_serving_g": [41.84, 6.03, 16.33],
+      "published_per_serving_g": [41.84, 6.03, 16.33],
+      "carbs_total_per_serving_g": null,
+      "review_needed": [
+        "Pohjan muunnosten lisäksi tarkista kerman ja kostutusmaidon laatu ja tiheys, hillon tuote sekä vaniljasokerin 13 g/rkl. Pidä täyte ja kostutus mukana."
+      ]
+    },
+    {
+      "recipe_id": "sienikakkupohja",
+      "source_path": "reseptit/jalkiruoat/sienikakkupohja.md",
+      "source_sha256": "fd18a9ec16bdbf71e3649fc50bd9074c8bdbd16aeafea710435dcf34cd49e83b",
+      "source_blob_sha": "8288569d6a696f1c0945b2fb8181df36ed4b62c3",
+      "memo": "docs/nutrition/sienikakkupohja-ja-mansikkataytekakku-2026-11-10.md",
+      "servings": 10,
+      "result": "MEMO_ARITHMETIC_MATCH",
+      "ingredient_rows": [
+        {"line": 1, "item": "kananmunaa", "mass_g": 200, "per_100g": [0.3, 12.6, 9.2], "mass_basis": "memo_estimate"},
+        {"line": 2, "item": "sokeria", "mass_g": 170, "per_100g": [100, 0, 0], "mass_basis": "memo_estimate"},
+        {"line": 3, "item": "vettä", "mass_g": 100, "per_100g": [0, 0, 0], "mass_basis": "memo_estimate"},
+        {"line": 4, "item": "puolikarkeita vehnäjauhoja", "mass_g": 195, "per_100g": [67, 12, 1.6], "mass_basis": "memo_estimate"},
+        {"line": 5, "item": "leivinjauhetta", "mass_g": 6, "per_100g": [37.8, 5.2, 0], "mass_basis": "memo_estimate"}
+      ],
+      "sum_g": [303.518, 48.912, 21.52],
+      "reproduced_per_serving_g": [30.35, 4.89, 2.15],
+      "published_per_serving_g": [30.35, 4.89, 2.15],
+      "carbs_total_per_serving_g": null,
+      "review_needed": [
+        "Tarkista munien syötävä paino, sokerin ja jauhon tilavuuspainot sekä leivinjauheen tuote ja määrä. Täytteet eivät kuulu laskentaan."
+      ]
+    },
+    {
+      "recipe_id": "gluteeniton-durrapizzapohja",
+      "source_path": "reseptit/leivonnaiset/gluteeniton-durrapizzapohja.md",
+      "source_sha256": "11ee5ea6e77a87974d504526718e9169dffdef6b0c5fece46f7de6406b95e8f3",
+      "source_blob_sha": "284f68dacbdae1d2d5ca5c969c697e85a84f2708",
+      "memo": "docs/nutrition/gluteenittomat-fi-kaksikko-2026-11-11.md",
+      "servings": 4,
+      "result": "SUBTOTAL_ONLY",
+      "ingredient_rows": [
+        {"line": 1, "item": "Valio turkkilaista ruokajogurttia", "mass_g": 350, "per_100g": null, "mass_basis": "memo_estimate"},
+        {"line": 2, "item": "Sunnuntai-kuivahiivaa", "mass_g": 10, "per_100g": null, "mass_basis": "recipe"},
+        {"line": 3, "item": "suolaa", "mass_g": null, "per_100g": null, "mass_basis": null},
+        {"line": 4, "item": "gluteenitonta Virtasalmen Viljatuotteen durrajauhoseosta", "mass_g": 195, "per_100g": null, "mass_basis": "memo_estimate"},
+        {"line": 5, "item": "gluteenittomaksi merkittyä Dr. Oetker -leivinjauhetta", "mass_g": 12, "per_100g": [19, 0.1, 0], "mass_basis": "memo_estimate"},
+        {"line": 6, "item": "oliiviöljyä", "mass_g": 27, "per_100g": null, "mass_basis": "memo_estimate", "use": "taikinaan"},
+        {"line": 7, "item": "oliiviöljyä", "mass_g": 27, "per_100g": null, "mass_basis": "memo_estimate", "use": "leivinpaperin voiteluun"},
+        {"line": 8, "item": "Hungry Chef gluteenitonta pizzakastiketta", "mass_g": 150, "per_100g": null, "mass_basis": "recipe"},
+        {"line": 9, "item": "Lactalis-mozzarellajuustoa", "mass_g": 200, "per_100g": null, "mass_basis": "recipe"},
+        {"line": 10, "item": "kirsikkatomaatteja", "mass_g": 120, "per_100g": null, "mass_basis": "recipe"},
+        {"line": 11, "item": "tuoretta basilikaa", "mass_g": 10, "per_100g": null, "mass_basis": "recipe"}
+      ],
+      "subtotal_g": [2.28, 0.012, 0],
+      "reproduced_per_serving_g": null,
+      "published_per_serving_g": [44.09, 17.07, 32.83],
+      "carbs_total_per_serving_g": null,
+      "baking_powder_change": {
+        "previous_carbs_g_per_100g": 17.6,
+        "replacement_carbs_g_per_100g": 19,
+        "delta_carbs_g_per_serving": 0.042
+      },
+      "review_needed": [
+        "Muistiosta voidaan toistaa leivinjauheen vaihdon vaikutus. Aiempi annosarvo on jo pyöristetty, joten siitä ei voi palauttaa koko erän tarkkaa arvoa.",
+        "Vahvista jauhon 195 g ja jogurtin 350 g, valutettu mozzarella ja käytetyn öljyn osuus. Täydennä puuttuvat rivit täytteineen ja säilytä kaksi öljyriviä erillään."
+      ]
+    },
+    {
+      "recipe_id": "gluteeniton-siemenvuokaleipa",
+      "source_path": "reseptit/leivonnaiset/gluteeniton-siemenvuokaleipa.md",
+      "source_sha256": "03b8bd4b47b73aba3d1b7853f3d994581e0041792698bfcc04061f5d64dd1c4f",
+      "source_blob_sha": "c988c1b6e749f7848c99b999b1fcee46256a951f",
+      "memo": "docs/nutrition/gluteenittomat-fi-leivat-2026-11-11.md",
+      "servings": 12,
+      "result": "SUBTOTAL_ONLY",
+      "ingredient_rows": [
+        {"line": 1, "item": "vettä", "mass_g": 600, "per_100g": null, "mass_basis": "recipe"},
+        {"line": 2, "item": "gluteenittomaksi merkittyä FiberHusk-psylliumkuorijauhetta", "mass_g": 8, "per_100g": [0, 1.5, 0.6], "mass_basis": "recipe"},
+        {"line": 3, "item": "pellavansiemeniä", "mass_g": 20, "per_100g": null, "mass_basis": "recipe"},
+        {"line": 4, "item": "auringonkukansiemeniä", "mass_g": 27, "per_100g": null, "mass_basis": "recipe"},
+        {"line": 5, "item": "suolaa", "mass_g": 8, "per_100g": null, "mass_basis": "recipe"},
+        {"line": 6, "item": "Myllärin gluteenittomia kaurahiutaleita", "mass_g": 70, "per_100g": [58, 14, 6.5], "mass_basis": "recipe"},
+        {"line": 7, "item": "Sunnuntai-kuivahiivaa", "mass_g": 11, "per_100g": [19, 44, 5.7], "mass_basis": "recipe"},
+        {"line": 8, "item": "Pirkka vaaleaa gluteenitonta jauhoseosta", "mass_g": 210, "per_100g": [75, 5.3, 0.9], "mass_basis": "recipe"},
+        {"line": 9, "item": "Pirkka tummaa gluteenitonta jauhoseosta", "mass_g": 180, "per_100g": [70, 7, 4.3], "mass_basis": "recipe"}
+      ],
+      "subtotal_g": [326.19, 38.49, 14.855],
+      "reproduced_per_serving_g": null,
+      "published_per_serving_g": [27.45, 3.98, 3.08],
+      "carbs_total_per_serving_g": null,
+      "review_needed": [
+        "Selvitä pellavan ja auringonkukansiementen koostumus sekä veden ja suolan käsittely. Käytä reseptin 210 ja 180 gramman jauhomääriä."
+      ]
+    },
+    {
+      "recipe_id": "gluteenittomat-kauralesesampylat",
+      "source_path": "reseptit/leivonnaiset/gluteenittomat-kauralesesampylat.md",
+      "source_sha256": "75b38ac9ea32ff034105606f855c5b98d3a16a0e4e6ab06374340162b31d2a96",
+      "source_blob_sha": "45e9bfe04897eaee8ed7c01590d88f33c663b124",
+      "memo": "docs/nutrition/gluteenittomat-fi-leivat-2026-11-11.md",
+      "servings": 16,
+      "result": "SUBTOTAL_ONLY",
+      "ingredient_rows": [
+        {"line": 1, "item": "vettä", "mass_g": 500, "per_100g": null, "mass_basis": "recipe"},
+        {"line": 2, "item": "Sunnuntai-kuivahiivaa", "mass_g": 11, "per_100g": [19, 44, 5.7], "mass_basis": "recipe"},
+        {"line": 3, "item": "gluteenittomaksi merkittyä FiberHusk-psylliumkuorijauhetta", "mass_g": 4, "per_100g": [0, 1.5, 0.6], "mass_basis": "recipe"},
+        {"line": 4, "item": "siirappia", "mass_g": 21, "per_100g": null, "mass_basis": "recipe"},
+        {"line": 5, "item": "suolaa", "mass_g": 5, "per_100g": null, "mass_basis": "recipe"},
+        {"line": 6, "item": "Myllärin gluteenitonta kauralesettä", "mass_g": 100, "per_100g": [48, 18, 7.7], "mass_basis": "recipe"},
+        {"line": 7, "item": "gluteenitonta Schär Pofiber -perunakuitua", "mass_g": 43, "per_100g": [20, 5, 0.3], "mass_basis": "recipe"},
+        {"line": 8, "item": "Pirkka tummaa gluteenitonta jauhoseosta", "mass_g": 120, "per_100g": [70, 7, 4.3], "mass_basis": "recipe"},
+        {"line": 9, "item": "rypsiöljyä", "mass_g": 45, "per_100g": null, "mass_basis": "recipe"},
+        {"line": 10, "item": "Myllärin gluteenittomia kaurahiutaleita", "mass_g": 5, "per_100g": [58, 14, 6.5], "mass_basis": "recipe"}
+      ],
+      "subtotal_g": [145.59, 34.15, 13.965],
+      "reproduced_per_serving_g": null,
+      "published_per_serving_g": [10.14, 2.13, 3.69],
+      "carbs_total_per_serving_g": null,
+      "review_needed": [
+        "Yksilöi siirappi, öljy sekä veden ja suolan käsittely. Käytä nykyisiä määriä, joissa on mukana 43 g perunakuitua ja 5 g pintakauraa."
+      ]
+    }
+  ]
+}
