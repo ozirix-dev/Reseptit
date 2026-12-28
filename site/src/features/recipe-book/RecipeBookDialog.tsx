@@ -68,9 +68,6 @@ export default function RecipeBookDialog({ config, locale, onClose }: { config: 
   const [recipeCursor, setRecipeCursor] = useState<Cursor>(null);
   const [proposalCursor, setProposalCursor] = useState<Cursor>(null);
   const [editorCursor, setEditorCursor] = useState<Cursor>(null);
-  const [moreRecipes, setMoreRecipes] = useState(false);
-  const [moreProposals, setMoreProposals] = useState(false);
-  const [moreEditorial, setMoreEditorial] = useState(false);
   const [recipe, setRecipe] = useState<Recipe | null>(null);
   const [fields, setFields] = useState<Fields>(() => editable());
   const [rights, setRights] = useState(false);
@@ -171,7 +168,7 @@ export default function RecipeBookDialog({ config, locale, onClose }: { config: 
   function resetSession() {
     nextAuthFocus.current = "email";
     nextPageFocus.current = null;
-    setToken(""); setBook(initialBook); setBookLoaded(false); setQueue([]); setRecipe(null); setFields(editable());
+    setEmail(""); setToken(""); setBook(initialBook); setBookLoaded(false); setQueue([]); setRecipe(null); setFields(editable());
     setRecipeCursor(null); setProposalCursor(null); setEditorCursor(null);
     setRights(false); setDeleteConfirm(false); setSent(false); setCode(""); lastRequest.current = undefined;
     setBadInput(false); setUnresolved(false); setIntent(null);
@@ -212,9 +209,7 @@ export default function RecipeBookDialog({ config, locale, onClose }: { config: 
     setBook({ ...current, recipes: recipes.items, proposals: proposals.items });
     setBookLoaded(true);
     setRecipeCursor(recipes.nextCursor); setProposalCursor(proposals.nextCursor);
-    setMoreRecipes(recipes.nextCursor !== null); setMoreProposals(proposals.nextCursor !== null);
     setQueue(editorial.items); setEditorCursor(editorial.nextCursor);
-    setMoreEditorial(editorial.nextCursor !== null);
   }
 
   function refreshBook() {
@@ -283,19 +278,19 @@ export default function RecipeBookDialog({ config, locale, onClose }: { config: 
         const page = await client.cursorPage<Book["recipes"][number]>(token, kind, recipeCursor);
         rememberFocus(book.recipes, page.items, page.nextCursor !== null);
         setBook(old => ({ ...old, recipes: appendDistinct(old.recipes, page.items) }));
-        setRecipeCursor(page.nextCursor); setMoreRecipes(page.nextCursor !== null);
+        setRecipeCursor(page.nextCursor);
       } else if (kind === "proposals") {
         if (!proposalCursor) return;
         const page = await client.cursorPage<Book["proposals"][number]>(token, kind, proposalCursor);
         rememberFocus(book.proposals, page.items, page.nextCursor !== null);
         setBook(old => ({ ...old, proposals: appendDistinct(old.proposals, page.items) }));
-        setProposalCursor(page.nextCursor); setMoreProposals(page.nextCursor !== null);
+        setProposalCursor(page.nextCursor);
       } else {
         if (!editorCursor) return;
         const page = await client.cursorPage<EditorialProposal>(token, kind, editorCursor);
         rememberFocus(queue, page.items, page.nextCursor !== null);
         setQueue(old => appendDistinct(old, page.items));
-        setEditorCursor(page.nextCursor); setMoreEditorial(page.nextCursor !== null);
+        setEditorCursor(page.nextCursor);
       }
     });
   }
@@ -467,7 +462,7 @@ export default function RecipeBookDialog({ config, locale, onClose }: { config: 
           }).then(() => restoreFocus(didOpen ? recipeTitle.current : opener));
         });
       }}>{item.title}</button></li>)}</ul>
-      {moreRecipes && <button type="button" aria-disabled={pending} data-book-page-more="recipes" onClick={event => loadMore("recipes", event.currentTarget)}>{copy.moreRecipes}</button>}
+      {recipeCursor && <button type="button" aria-disabled={pending} data-book-page-more="recipes" onClick={event => loadMore("recipes", event.currentTarget)}>{copy.moreRecipes}</button>}
       <form onSubmit={save}>
         <fieldset disabled={pending || unresolved}>
           <legend>{recipe ? copy.edit : copy.createPrivate}</legend>
@@ -518,7 +513,7 @@ export default function RecipeBookDialog({ config, locale, onClose }: { config: 
               write("withdraw", item.id, item.revision, null, () => copy.withdrawnNotice))}>{copy.withdraw}</button>}
         </li>;
       })}</ul>
-      {moreProposals && <button type="button" aria-disabled={pending} data-book-page-more="proposals" onClick={event => loadMore("proposals", event.currentTarget)}>{copy.moreProposals}</button>}
+      {proposalCursor && <button type="button" aria-disabled={pending} data-book-page-more="proposals" onClick={event => loadMore("proposals", event.currentTarget)}>{copy.moreProposals}</button>}
       {book.isEditor && <><h3 data-book-page-heading="editorial" tabIndex={-1}>{copy.editorial}</h3>
         {queue.map(item => <article key={item.id} data-book-page-row="editorial" tabIndex={-1}>
           <h4>{item.snapshot.title}</h4>
@@ -533,7 +528,7 @@ export default function RecipeBookDialog({ config, locale, onClose }: { config: 
               await client.decide(token, item, decision); await refresh(token);
             })}>{label}</button>)}
         </article>)}
-        {moreEditorial && <button type="button" aria-disabled={pending} data-book-page-more="editorial" onClick={event => loadMore("editorial", event.currentTarget)}>{copy.moreEditorial}</button>}
+        {editorCursor && <button type="button" aria-disabled={pending} data-book-page-more="editorial" onClick={event => loadMore("editorial", event.currentTarget)}>{copy.moreEditorial}</button>}
       </>}
     </>}
     </div>

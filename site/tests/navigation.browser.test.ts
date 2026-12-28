@@ -929,6 +929,7 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
         assert.equal(await privateNotes.count(), 0, "expired session removes private fields");
         assert.equal(await existing.count(), 0, "expired session removes private list");
         await assertFocused(emailField);
+        assert.equal(await emailField.inputValue(), "", "expiry clears the previous account address");
 
         await signIn();
         await newRecipe.click();
@@ -939,6 +940,7 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
         await dialog.getByText(copy.saved + " " + copy.ended, { exact: true }).waitFor();
         assert.equal(await privateTitle.count(), 0);
         await assertFocused(emailField);
+        assert.equal(await emailField.inputValue(), "", "expiry after a successful write clears the address");
         const confirmed = dialog.getByRole("button", { name: "Synthetic confirmed before expiry", exact: true });
         await signIn();
         await confirmed.click();
@@ -960,6 +962,7 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
         await logout.click();
         await dialog.getByRole("button", { name: discard(copy.actionLogout), exact: true }).click();
         await assertFocused(emailField);
+        assert.equal(await emailField.inputValue(), "", "sign-out clears the previous account address");
         assert.equal(requests.filter(path => path === "/auth/v1/logout").length, 1);
         assert.equal(await privateTitle.count(), 0);
         await signIn("other@example.test");
@@ -1246,6 +1249,24 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
     await moreEditorial.waitFor({ state: "detached" });
     await dialog.getByRole("heading", { name: "Pagination editorial 3", exact: true }).waitFor();
     await proposalLink.and(page.locator(":focus")).waitFor();
+
+    // Sign out with all three lists still paginated. A failed initial read for
+    // the next user must not leave the previous account's page controls behind.
+    const copy = bookCopy.fi;
+    const refresh = dialog.getByRole("button", { name: copy.refresh, exact: true });
+    await refresh.press("Enter");
+    await Promise.all([moreRecipes, moreProposals, moreEditorial].map(button => button.waitFor()));
+    await dialog.getByRole("button", { name: copy.logout, exact: true }).press("Enter");
+    const email = dialog.getByLabel(copy.email);
+    await email.fill("other@example.test");
+    await dialog.getByRole("button", { name: copy.send, exact: true }).press("Enter");
+    await dialog.getByLabel(copy.code, { exact: true }).fill("123456");
+    control.failList = true;
+    await dialog.getByRole("button", { name: copy.signIn, exact: true }).press("Enter");
+    await dialog.getByText(copy.error, { exact: true }).waitFor();
+    assert.equal(await dialog.locator("[data-book-page-more], [data-book-page-row]").count(), 0);
+    await refresh.press("Enter");
+    await dialog.getByText(copy.empty, { exact: true }).waitFor();
     assert.deepEqual(errors, []);
     t.diagnostic("Recipe book pagination focus: middle/final page, duplicate pending Enter, failed read and retry, proposal Tab order, editorial and intentional focus movement.");
   } finally { releasePage?.(); await context.close(); }

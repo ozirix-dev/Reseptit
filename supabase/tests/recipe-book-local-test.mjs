@@ -94,6 +94,28 @@ const cursor1 = (await rpc("cursor_page", { kind: "recipes", after_cursor: curso
 assert.equal(cursor1.items.length, 2);
 assert.equal(new Set([...cursor0.items, ...cursor1.items].map(item => item.id)).size, 102);
 assert.ok(!cursor1.items.some(item => item.id === addedBetweenPages.id));
+// Updating an unread recipe can move it ahead of an issued cursor. The old
+// cursor should still reach the other row, and a refresh should recover both.
+const moved = cursor1.items.find(item => bulkIds.includes(item.id));
+assert.ok(moved);
+const movedTitle = "Updated across cursor";
+await rpc("write", write("update", moved.id, 1, { ...payload, title: movedTitle }), a);
+const tail = (await rpc("cursor_page", { kind: "recipes", after_cursor: cursor0.nextCursor }, a)).result;
+assert.deepEqual(tail.items.map(item => item.id), [first.id]);
+assert.equal(tail.nextCursor, null);
+const fresh = (await rpc("cursor_page", { kind: "recipes", after_cursor: null }, a)).result;
+assert.equal(fresh.items[0].id, moved.id);
+assert.equal(fresh.items[0].revision, 2);
+assert.equal(fresh.items[0].title, movedTitle);
+assert.ok(fresh.nextCursor);
+const rest = (await rpc("cursor_page", { kind: "recipes", after_cursor: fresh.nextCursor }, a)).result;
+const refreshedIds = [...fresh.items, ...rest.items].map(item => item.id);
+assert.equal(refreshedIds.length, 102);
+assert.deepEqual(new Set(refreshedIds), new Set([
+  ...bulkIds.filter(id => id !== removedBeforeCursor), first.id, addedBetweenPages.id,
+]));
+assert.equal(rest.nextCursor, null);
+console.log("Recipe cursor update: old boundary and refreshed 102 distinct records passed.");
 await rpc("write", write("delete", addedBetweenPages.id, 1, null), a);
 await rpc("cursor_page", { kind: "recipes", after_cursor: { at: "bad", id: "bad" } }, a, 400);
 await rpc("cursor_page", { kind: "recipes", after_cursor: { ...cursor0.nextCursor, extra: true } }, a, 400);
@@ -103,7 +125,9 @@ await rpc("cursor_page", { kind: "editorial", after_cursor: null }, a, [401,403,
 assert.deepEqual((await rpc("cursor_page", { kind: "recipes", after_cursor: null }, b)).result.items, []);
 
 assert.deepEqual((await rpc("page", { kind: "recipes", page_offset: 100 }, b)).result, []);
-for (const id of bulkIds.filter(id => id !== removedBeforeCursor)) await rpc("write", write("delete", id, 1, null), a);
+for (const id of bulkIds.filter(id => id !== removedBeforeCursor)) {
+  await rpc("write", write("delete", id, id === moved.id ? 2 : 1, null), a);
+}
 await rpc("page", { kind: "recipes", page_offset: -1 }, a, 400);
 await rpc("page", { kind: "recipes", page_offset: 1 }, a, 400);
 await rpc("page", { kind: "editorial", page_offset: 0 }, a, [401,403,404]);
