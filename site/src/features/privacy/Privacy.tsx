@@ -1,10 +1,13 @@
 import type { RecipeLocale } from "../../types/content";
 import { privacyCopy, privacyEmail } from "./privacy-copy";
 import { feedbackPrivacy } from "../feedback/feedback-copy";
+import { useRecipeBookEnabled } from "../recipe-book/RecipeBookButton";
+import { bookTrigger } from "../recipe-book/recipe-book-trigger";
 import { recipeBookPrivacy } from "./recipe-book-privacy";
 
 export function PrivacyPage({ locale }: { locale: RecipeLocale }) {
   const labels = privacyCopy[locale];
+  const bookEnabled = useRecipeBookEnabled();
   return <article className="page-section" lang={locale}><div className="container container--narrow">
     <h1>{labels.title}</h1>
     <p>{labels.description}</p>
@@ -21,7 +24,7 @@ export function PrivacyPage({ locale }: { locale: RecipeLocale }) {
     <p>{labels.traffic}</p>
     <h2>{feedbackPrivacy[locale].heading}</h2>
     <p>{feedbackPrivacy[locale].body}</p>
-    <h2>{recipeBookPrivacy[locale].heading}</h2>
+    <h2 id="recipe-book">{bookEnabled ? bookTrigger[locale].title : recipeBookPrivacy[locale].heading}</h2>
     <p>{recipeBookPrivacy[locale].account} <a href="https://supabase.com/privacy">Supabase</a></p>
     <p>{recipeBookPrivacy[locale].recipes}</p>
     <p>{recipeBookPrivacy[locale].retention}</p>

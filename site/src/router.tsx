@@ -47,7 +47,7 @@ function SiteLayout() {
   const { locales: availableLocales, translations } = useContent();
   return (
     <FeedbackProvider locale={locale} pagePath={pathname}>
-      <RecipeBookProvider>
+      <RecipeBookProvider locale={locale}>
       <div className="site-shell">
       <SeoMeta />
       <a className="skip-link" href="#main">{labels.skipToContent}</a>

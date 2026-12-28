@@ -1,3 +1,4 @@
+const { locale, entryPath, copy, openDialog } = require("./recipe-book-qa-locale.cjs");
 // Local-only, self-cleaning editorial browser fixture. Never use against production.
 const assert=require("node:assert/strict");
 const fs=require("node:fs");
@@ -16,8 +17,8 @@ const pub=process.env.BOOK_TEST_PUBLISHABLE, service=process.env.BOOK_TEST_SERVI
 assert.ok(pub&&service,"Local Supabase keys missing");
 const prefix="qa-editor-"+randomUUID();
 const created=[];
-let browser,ownerToken,editorId,granted=false;
-const report={test:"recipe-book-editorial-browser",head,startedAt:new Date().toISOString(),
+let browser,editorId,granted=false;
+const report={test:"recipe-book-editorial-browser",locale,head,startedAt:new Date().toISOString(),
   editorial:"BLOCKED",decisions:"BLOCKED",cleanup:"NOT_RUN",editorGrantCleanup:"NOT_NEEDED",error:null};
 const write=(action,target,expected_revision,value)=>({
   action,target,expected_revision,value,request_id:randomUUID(),
@@ -35,7 +36,7 @@ async function rpc(name,body,token,key=pub){
 let database;
 function db(sql){
   if(!database){
-    const config=require("node:fs").readFileSync("supabase/config.jsonc","utf8");
+    const config=require("node:fs").readFileSync(path.join(process.env.SUPABASE_WORKDIR || ".", "supabase/config.jsonc"),"utf8");
     const project=config.match(/^\s*"project_id"\s*:\s*"([a-z0-9-]+)"/m)?.[1];
     assert.ok(project,"Local Supabase project identifier unavailable");
     const container="supabase_db_"+project;
@@ -67,9 +68,9 @@ function revokeEditor(id){
 async function login(page,dialog,role){
   const email=prefix+"-"+role+"@example.test";
   const fixtureId=await fixtures.create(email);
-  await dialog.getByLabel("Sähköposti").fill(email);
-  await dialog.getByRole("button",{name:"Lähetä kertakoodi"}).click();
-  await dialog.getByLabel("Kertakoodi").waitFor();
+  await dialog.getByLabel(copy.email).fill(email);
+  await dialog.getByRole("button",{name:copy.send}).click();
+  await dialog.getByLabel(copy.code).waitFor();
   let otp;
   for(let i=0;i<40;i++){
     const response=await page.request.get(mail+"/api/v1/messages");
@@ -84,39 +85,46 @@ async function login(page,dialog,role){
   }
   assert.ok(otp,"Local OTP unavailable for "+role);
   const verify=page.waitForResponse(r=>r.url().startsWith(api+"/auth/v1/verify")&&r.request().method()==="POST");
-  await dialog.getByLabel("Kertakoodi").fill(otp);
-  await dialog.getByRole("button",{name:"Kirjaudu",exact:true}).click();
+  await dialog.getByLabel(copy.code).fill(otp);
+  await dialog.getByRole("button",{name:copy.signIn,exact:true}).click();
   const session=await (await verify).json();
   assert.equal(session.user?.id,fixtureId,"Synthetic Auth identity mismatch");
   assert.ok(session.access_token&&session.user?.id);
-  await dialog.getByRole("heading",{name:"Omat reseptit",exact:true}).waitFor();
+  await dialog.getByRole("heading",{name:copy.recipes,exact:true}).waitFor();
   return session;
 }
 (async()=>{
   try{
     fixtures=createFixtureAdmin();
+    assert.match(process.env.BRAVE_PATH ?? "", /[\\/]brave\.exe$/i, "Local Brave required");
     browser=await chromium.launch({executablePath:process.env.BRAVE_PATH,headless:false});
-    const context=await browser.newContext({viewport:{width:1280,height:800},serviceWorkers:"block"});
-    await context.route("**/*",route=>[base,api,mail].includes(new URL(route.request().url()).origin)
-      ?route.continue():route.abort());
-    const page=await context.newPage();
-    const assertPreviewBuild=await observePreviewBuild(page,base,head);
-    await page.goto(base);
-    await assertPreviewBuild();
-    await page.locator(".site-footer").getByRole("button",{name:"Oma reseptikirja",exact:true}).click();
-    const dialog=page.getByRole("dialog",{name:"Oma reseptikirja"});
-    const owner=await login(page,dialog,"owner");
-    ownerToken=owner.access_token;
+    async function openBook(role) {
+      // Keep each owner signed in in an isolated context for status checks and cleanup.
+      const context=await browser.newContext({viewport:{width:1280,height:800},serviceWorkers:"block"});
+      await context.route("**/*",route=>[base,api,mail].includes(new URL(route.request().url()).origin)
+        ?route.continue():route.abort());
+      const page=await context.newPage();
+      const assertPreviewBuild=await observePreviewBuild(page,base,head);
+      await page.goto(base+entryPath);
+      await assertPreviewBuild();
+      const dialog=await openDialog(page);
+      const session=await login(page,dialog,role);
+      return {page,dialog,session,assertPreviewBuild};
+    }
     const value={title:"",ingredients:[{item:"porkkana",amount:null,unit:""}],
       instructions:["Kypsennä."],servings:null,sourceUrl:null,notes:prefix+"-PRIVATE"};
     const proposals=[];
+    // The global queue crosses the 100-row cursor with at most 20 open per owner.
+    let owner;
     for(let i=0;i<101;i++){
+      if(i%20===0)owner=(await openBook("owner-"+Math.floor(i/20))).session;
+      const ownerToken=owner.access_token;
       const recipe=await rpc("write",write("create",null,null,
         {...value,title:prefix+"-"+String(i).padStart(3,"0")}),ownerToken);
-      created.push(recipe);
+      created.push({recipe,ownerToken});
       recordRuntimeRecovery("recipe",recipe.id);
       const proposal=await rpc("write",write("propose",recipe.id,recipe.revision,null),ownerToken);
-      proposals.push(proposal);
+      proposals.push({id:proposal.id,ownerToken});
       recordRuntimeRecovery("proposal",proposal.id);
       const args={proposal_id:proposal.id,submitter:owner.user.id};
       const input=await rpc("check_input",args,null,service);
@@ -125,17 +133,16 @@ async function login(page,dialog,role){
         assessment:"owner_review_pending",visible_assessment:"review_pending",corpus_revision:head,
         public_matches:[],review_detail:{fixture:true}},null,service),true);
     }
-    await dialog.getByRole("button",{name:"Kirjaudu ulos"}).click();
-    const editor=await login(page,dialog,"editor");
+    const {page,dialog,session:editor,assertPreviewBuild}=await openBook("editor");
     editorId=editor.user.id;
     grantEditor(editorId);
-    await dialog.getByRole("button",{name:"Päivitä lista"}).click();
-    const heading=dialog.getByRole("heading",{name:"Toimituksen arvioitavat ehdotukset"});
+    await dialog.getByRole("button",{name:copy.refresh}).click();
+    const heading=dialog.getByRole("heading",{name:copy.editorial});
     await heading.waitFor({timeout:15000});
     const rows=dialog.locator("article");
     await rows.first().waitFor();
     assert.equal(await rows.count(),100,"First editorial page should contain 100 rows");
-    const more=dialog.getByRole("button",{name:"Näytä lisää toimituksen ehdotuksia"});
+    const more=dialog.getByRole("button",{name:copy.moreEditorial});
     await more.focus();
     await page.keyboard.press("Enter");
     await rows.nth(100).waitFor({timeout:15000});
@@ -147,9 +154,9 @@ async function login(page,dialog,role){
     assert.ok(!(await dialog.innerText()).includes(prefix+"-PRIVATE"),"Private notes leaked");
     report.editorial="PASS";
     const decisions=[
-      ["approved_for_preparation","Hyväksy jatkovalmisteluun"],
-      ["changes_requested","Pyydä muutoksia"],
-      ["rejected","Hylkää"]
+      ["approved_for_preparation",copy.approve],
+      ["changes_requested",copy.changes],
+      ["rejected",copy.reject]
     ];
     for(let i=0;i<decisions.length;i++){
       const [decision,label]=decisions[i];
@@ -158,10 +165,26 @@ async function login(page,dialog,role){
       const article=dialog.locator("article").filter({has:page.getByRole("heading",{name:title,exact:true})});
       await article.getByRole("button",{name:label,exact:true}).click();
       await article.waitFor({state:"detached",timeout:15000});
-      const own=await rpc("read",{},ownerToken);
+      const own=await rpc("read",{},proposals[fixtureIndex].ownerToken);
       assert.equal(own.proposals.find(p=>p.id===proposals[fixtureIndex].id)?.status,decision,
         "Owner status did not update for "+decision);
     }
+    // A revoked editor's existing session must immediately lose both UI and API access.
+    revokeEditor(editorId);
+    report.editorGrantCleanup="PASS";
+    await assert.rejects(rpc("cursor_page",{kind:"editorial",after_cursor:null},editor.access_token),
+      /cursor_page HTTP 403 42501/);
+    await assert.rejects(rpc("page",{kind:"editorial",page_offset:0},editor.access_token),
+      /page HTTP 403 42501/);
+    await assert.rejects(rpc("editorial",{},editor.access_token), /editorial HTTP 403 42501/);
+    await assert.rejects(rpc("editorial",{proposal_id:proposals[0].id,
+      expected_revision:created[0].recipe.revision,decision:"rejected"},editor.access_token),
+      /editorial HTTP 403 42501/);
+    await dialog.getByRole("button",{name:copy.refresh,exact:true}).click();
+    await heading.waitFor({state:"detached",timeout:10000});
+    assert.equal(await rows.count(),0);
+    await dialog.getByRole("heading",{name:copy.recipes,exact:true}).waitFor();
+    report.revokedSession="PASS";
     await assertPreviewBuild();
     report.appBuild="PASS";
     report.decisions="PASS";
@@ -175,9 +198,9 @@ async function login(page,dialog,role){
       try{revokeEditor(editorId);report.editorGrantCleanup="PASS";}
       catch(error){report.editorGrantCleanup="FAIL";report.editorGrantError=String(error?.message||error);}
     }
-    if(ownerToken){
+    if(created.length){
       const failures=[];
-      for(const item of created.reverse()){
+      for(const {recipe:item,ownerToken} of created.reverse()){
         try{await rpc("write",write("delete",item.id,item.revision,null),ownerToken);}
         catch(error){failures.push({id:item.id,error:String(error?.message||error)});}
       }

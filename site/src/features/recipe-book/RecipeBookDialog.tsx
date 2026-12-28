@@ -2,17 +2,15 @@ import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from "re
 import { BookError, makeBookClient, type Book, type BookConfig, type EditorialDecision, type EditorialProposal,
   type Recipe, type RecipeContent, type WriteAction } from "./recipe-book-client";
 
+import type { RecipeLocale } from "@/types/content";
+import { bookTrigger } from "./recipe-book-trigger";
+import { privacyCopy, privacyPaths } from "../privacy/privacy-copy";
+import { recipeBookPrivacy } from "../privacy/recipe-book-privacy";
+import { bookCopy } from "./recipe-book-copy";
+
 import "./recipe-book.css";
 
 const initialBook: Book = { recipes: [], proposals: [], isEditor: false };
-const messages: Record<string, string> = {
-  checking: "Päällekkäisyyttä tarkistetaan", duplicate_blocked: "Samankaltainen resepti löytyi",
-  clarification_needed: "Ehdotus tarvitsee tarkennusta", owner_review_pending: "Toimituksen arvioitavana",
-  review_pending: "Vastaanotettu käsiteltäväksi",
-  withdrawn: "Peruttu", changes_requested: "Toimitus pyysi muutoksia",
-  rejected: "Reseptiehdotusta ei hyväksytty julkiseen reseptikirjastoon. Kiitos ehdotuksesta.",
-  approved_for_preparation: "Hyväksytty jatkovalmisteluun",
-};
 interface Fields { title: string; ingredients: string; instructions: string; servings: string; sourceUrl: string; notes: string }
 type WriteResult = Awaited<ReturnType<ReturnType<typeof makeBookClient>["write"]>>;
 interface ExitIntent { label: string; run: () => void; origin: HTMLElement | null }
@@ -55,7 +53,9 @@ function readFields(fields: Fields): RecipeContent {
   return { title: fields.title.trim(), ingredients, instructions: lines(fields.instructions), servings, sourceUrl, notes: fields.notes };
 }
 
-export default function RecipeBookDialog({ config, onClose }: { config: BookConfig; onClose: () => void }) {
+export default function RecipeBookDialog({ config, locale, onClose }: { config: BookConfig; locale: RecipeLocale; onClose: () => void }) {
+  const copy = bookCopy[locale];
+  const messages: Record<string, string> = copy.messages;
   const [client] = useState(() => makeBookClient(config));
   const [email, setEmail] = useState("");
   const [code, setCode] = useState("");
@@ -68,9 +68,6 @@ export default function RecipeBookDialog({ config, onClose }: { config: BookConf
   const [recipeCursor, setRecipeCursor] = useState<Cursor>(null);
   const [proposalCursor, setProposalCursor] = useState<Cursor>(null);
   const [editorCursor, setEditorCursor] = useState<Cursor>(null);
-  const [moreRecipes, setMoreRecipes] = useState(false);
-  const [moreProposals, setMoreProposals] = useState(false);
-  const [moreEditorial, setMoreEditorial] = useState(false);
   const [recipe, setRecipe] = useState<Recipe | null>(null);
   const [fields, setFields] = useState<Fields>(() => editable());
   const [rights, setRights] = useState(false);
@@ -85,6 +82,7 @@ export default function RecipeBookDialog({ config, onClose }: { config: BookConf
   const codeInput = useRef<HTMLInputElement>(null);
   const newRecipeButton = useRef<HTMLButtonElement>(null);
   const refreshButton = useRef<HTMLButtonElement>(null);
+  const nextRequestFocus = useRef<{ origin: Element | null; target: () => HTMLElement | null } | null>(null);
   const nextAuthFocus = useRef<"email" | "code" | "book" | null>(null);
   const nextPageFocus = useRef<{ kind: PageKind; origin: HTMLElement; index: number | null; onlyIfRemoved?: boolean } | null>(null);
   const continueButton = useRef<HTMLButtonElement>(null);
@@ -124,6 +122,19 @@ export default function RecipeBookDialog({ config, onClose }: { config: BookConf
     }
   }, [pending, sent, token]);
 
+  // A response can arrive before React mounts the retry button or enables
+  // the editor. Schedule the frame only after that DOM update has committed.
+  useLayoutEffect(() => {
+    if (pending || !nextRequestFocus.current) return;
+    const { origin, target } = nextRequestFocus.current;
+    nextRequestFocus.current = null;
+    requestAnimationFrame(() => {
+      const active = document.activeElement;
+      if (busy.current || (active && active !== origin && active !== document.body)) return;
+      target()?.focus();
+    });
+  });
+
   // Keep the initiating control focusable during the read. After React has
   // committed the appended rows, move only the focus that still belongs to it.
   useLayoutEffect(() => {
@@ -142,6 +153,8 @@ export default function RecipeBookDialog({ config, onClose }: { config: BookConf
 
   function restoreFocus(origin: HTMLElement | null) {
     requestAnimationFrame(() => {
+      const active = document.activeElement;
+      if (active && active !== document.body && active !== origin) return;
       if (origin?.isConnected && origin.getClientRects().length && !origin.matches(":disabled")) origin.focus();
       else if (emailInput.current?.isConnected && !emailInput.current.disabled) emailInput.current.focus();
       else if (closeButton.current?.isConnected && !closeButton.current.disabled) closeButton.current.focus();
@@ -170,35 +183,37 @@ export default function RecipeBookDialog({ config, onClose }: { config: BookConf
 
   function resetSession() {
     nextAuthFocus.current = "email";
+    nextRequestFocus.current = null;
     nextPageFocus.current = null;
-    setToken(""); setBook(initialBook); setBookLoaded(false); setQueue([]); setRecipe(null); setFields(editable());
+    setEmail(""); setToken(""); setBook(initialBook); setBookLoaded(false); setQueue([]); setRecipe(null); setFields(editable());
     setRecipeCursor(null); setProposalCursor(null); setEditorCursor(null);
     setRights(false); setDeleteConfirm(false); setSent(false); setCode(""); lastRequest.current = undefined;
     setBadInput(false); setUnresolved(false); setIntent(null);
   }
 
-  async function execute(work: () => Promise<void>) {
+  async function execute(work: () => Promise<void>, focusAfter?: () => HTMLElement | null,
+    origin = document.activeElement) {
     if (busy.current) return;
-    const origin = document.activeElement;
     busy.current = true;
     setPending(true); setNotice("");
     try { await work(); }
     catch (error) {
       if (error instanceof BookError && error.status === 401) {
         const lost = dirtyNow() || unresolved || !!lastRequest.current;
-        resetSession(); setNotice(lost ? "Istunto päättyi. Tallentamatonta sisältöä ei voitu säilyttää. Tarkista reseptikirjasi uudelleen kirjautumisen jälkeen." : "Kirjaudu uudelleen.");
+        resetSession(); setNotice(lost ? copy.lost : copy.signInAgain);
       } else if (lastRequest.current) {
-        setNotice("Kirjoituksen tulos jäi epäselväksi. Selvitä edellinen pyyntö ennen uutta kirjoitusta.");
-        requestAnimationFrame(() => {
-          const active = document.activeElement;
-          if (active === origin || active === null || active === document.body) retryButton.current?.focus();
-        });
+        setNotice(copy.unclear);
+        focusAfter = () => retryButton.current;
       } else if (error instanceof BookError && error.code === "40001") {
-        setNotice("Resepti tai ehdotus on muuttunut. Avaa ajantasainen versio uudelleen.");
+        setNotice(copy.stale);
       } else if (error instanceof BookError && error.code === "23R01") {
-        setNotice("Reseptikirjan raja on täynnä: enintään 500 reseptiä, kerrallaan 20 käsiteltävää ehdotusta ja yhteensä 1000 ehdotusta. Ehdotuksen peruminen vapauttaa paikan käsiteltävistä. Reseptin poistaminen vapauttaa myös sen kaikki ehdotukset kokonaismäärästä.");
-      } else setNotice("Toiminto ei valmistunut. Tarkista tiedot ja yritä uudelleen.");
-    } finally { busy.current = false; setPending(false); }
+        setNotice(copy.limit);
+      } else setNotice(copy.error);
+    } finally {
+      if (focusAfter && !nextAuthFocus.current) nextRequestFocus.current = { origin, target: focusAfter };
+      busy.current = false;
+      setPending(false);
+    }
   }
 
   async function refresh(accessToken: string, beforeUpdate?: (proposals: Book["proposals"]) => void) {
@@ -212,9 +227,7 @@ export default function RecipeBookDialog({ config, onClose }: { config: BookConf
     setBook({ ...current, recipes: recipes.items, proposals: proposals.items });
     setBookLoaded(true);
     setRecipeCursor(recipes.nextCursor); setProposalCursor(proposals.nextCursor);
-    setMoreRecipes(recipes.nextCursor !== null); setMoreProposals(proposals.nextCursor !== null);
     setQueue(editorial.items); setEditorCursor(editorial.nextCursor);
-    setMoreEditorial(editorial.nextCursor !== null);
   }
 
   function refreshBook() {
@@ -229,10 +242,10 @@ export default function RecipeBookDialog({ config, onClose }: { config: BookConf
         }
       }
       const changed = proposals.filter(item => previous.has(item.id) && previous.get(item.id) !== item.status);
-      if (changed.length === 0) setNotice("Lista päivitettiin.");
+      if (changed.length === 0) setNotice(copy.refreshed);
       else if (changed.length === 1 && messages[changed[0].status]) {
-        setNotice("Ehdotuksen uusi tila: " + messages[changed[0].status]);
-      } else setNotice("Ehdotusten tilat päivitettiin.");
+        setNotice(copy.newStatus + " " + messages[changed[0].status]);
+      } else setNotice(copy.statusesUpdated);
     }));
   }
 
@@ -244,8 +257,8 @@ export default function RecipeBookDialog({ config, onClose }: { config: BookConf
         const index = proposals.findIndex(item => item.id === id);
         const updated = proposals[index];
         const label = updated && messages[updated.status];
-        setNotice(label ? `Ehdotuksen tila: ${label}.` : updated
-          ? "Ehdotuksen tila päivitettiin." : "Ehdotusta ei näy päivitetyssä listassa.");
+        setNotice(label ? `${copy.status}: ${label}${locale === "th" || label.endsWith(".") ? "" : "."}` : updated
+          ? copy.statusUpdated : copy.missingSubmission);
         const active = document.activeElement;
         if (active === origin && updated?.status !== "checking") {
           nextPageFocus.current = { kind: "proposals", origin, index: index < 0 ? null : index };
@@ -283,19 +296,19 @@ export default function RecipeBookDialog({ config, onClose }: { config: BookConf
         const page = await client.cursorPage<Book["recipes"][number]>(token, kind, recipeCursor);
         rememberFocus(book.recipes, page.items, page.nextCursor !== null);
         setBook(old => ({ ...old, recipes: appendDistinct(old.recipes, page.items) }));
-        setRecipeCursor(page.nextCursor); setMoreRecipes(page.nextCursor !== null);
+        setRecipeCursor(page.nextCursor);
       } else if (kind === "proposals") {
         if (!proposalCursor) return;
         const page = await client.cursorPage<Book["proposals"][number]>(token, kind, proposalCursor);
         rememberFocus(book.proposals, page.items, page.nextCursor !== null);
         setBook(old => ({ ...old, proposals: appendDistinct(old.proposals, page.items) }));
-        setProposalCursor(page.nextCursor); setMoreProposals(page.nextCursor !== null);
+        setProposalCursor(page.nextCursor);
       } else {
         if (!editorCursor) return;
         const page = await client.cursorPage<EditorialProposal>(token, kind, editorCursor);
         rememberFocus(queue, page.items, page.nextCursor !== null);
         setQueue(old => appendDistinct(old, page.items));
-        setEditorCursor(page.nextCursor); setMoreEditorial(page.nextCursor !== null);
+        setEditorCursor(page.nextCursor);
       }
     });
   }
@@ -311,10 +324,10 @@ export default function RecipeBookDialog({ config, onClose }: { config: BookConf
     try { await refresh(token); }
     catch (error) {
       if (error instanceof BookError && error.status === 401) {
-        resetSession(); setNotice(message + (unsavedAfterWrite
-          ? " Istunto päättyi. Tallentamatonta sisältöä ei voitu säilyttää. Tarkista reseptikirjasi uudelleen kirjautumisen jälkeen."
-          : " Istunto päättyi. Kirjaudu uudelleen."));
-      } else setNotice(message + " Listan päivitys ei onnistunut. Voit päivittää listan uudelleen.");
+        resetSession(); setNotice(message + " " + (unsavedAfterWrite
+          ? copy.lost
+          : copy.ended));
+      } else setNotice(message + " " + copy.refreshFailed);
     }
   }
 
@@ -347,15 +360,7 @@ export default function RecipeBookDialog({ config, onClose }: { config: BookConf
   function retryWrite() {
     const request = lastRequest.current;
     if (!request) return;
-    const origin = document.activeElement;
-    void execute(request.retry).then(() => requestAnimationFrame(() => {
-      // A retry can remove its button. Restore that lost focus, but preserve
-      // a later user choice made before this deferred callback runs.
-      const active = document.activeElement;
-      if (active !== origin && active !== null && active !== document.body) return;
-      if (lastRequest.current) retryButton.current?.focus();
-      else (recipeTitle.current ?? emailInput.current ?? closeButton.current)?.focus();
-    }));
+    void execute(request.retry, () => recipeTitle.current ?? emailInput.current ?? closeButton.current);
   }
 
   function authenticate(event: FormEvent) {
@@ -363,7 +368,7 @@ export default function RecipeBookDialog({ config, onClose }: { config: BookConf
     void execute(async () => {
       if (!sent) {
         await client.sendOtp(email.trim());
-        nextAuthFocus.current = "code"; setSent(true); setNotice("Koodi pyydetty."); return;
+        nextAuthFocus.current = "code"; setSent(true); setNotice(copy.requested); return;
       }
       const session = await client.verifyOtp(email.trim(), code.trim());
       nextAuthFocus.current = "book";
@@ -378,7 +383,7 @@ export default function RecipeBookDialog({ config, onClose }: { config: BookConf
       const content = readFields(fields);
       await write(recipe ? "update" : "create", recipe?.id ?? null, recipe?.revision ?? null, content, result => {
         open({ id: result.id, revision: result.revision, content });
-        return "Tallennettu omaan reseptikirjaan.";
+        return copy.saved;
       });
     });
   }
@@ -389,9 +394,9 @@ export default function RecipeBookDialog({ config, onClose }: { config: BookConf
       setRights(false);
       if (result.status === "checking") {
         try { await client.check(token, result.id); }
-        catch { return "Ehdotus tallennettiin. Voit yrittää päällekkäisyyden tarkistusta uudelleen."; }
+        catch { return copy.checkFailed; }
       }
-      return "Ehdotus tallennettiin.";
+      return copy.submitted;
     }));
   }
 
@@ -402,44 +407,47 @@ export default function RecipeBookDialog({ config, onClose }: { config: BookConf
   return <dialog className={token ? "recipe-book-dialog recipe-book-dialog--editor" : "recipe-book-dialog"} ref={dialog} aria-labelledby="recipe-book-title" aria-describedby="recipe-book-privacy" onCancel={event => {
       event.preventDefault();
       if (intent) finishIntent(false);
-      else requestExit("sulje reseptikirja", onClose);
-    }} lang="fi">
-    <h2 id="recipe-book-title">Oma reseptikirja</h2>
-    <p id="recipe-book-privacy">Kirjoita tänne omia yksityisiä reseptejäsi. Julkaisuehdotuksen lähettäminen toimitukselle on erillinen toiminto.</p>
-    <p role="status">{pending ? "Toimintoa käsitellään…" : notice}</p>
+      else requestExit(copy.actionClose, onClose);
+    }} lang={locale}>
+    <h2 id="recipe-book-title">{bookTrigger[locale].title}</h2>
+    <p id="recipe-book-privacy">{copy.privacy}</p>
+    <p role="status">{pending ? copy.busy : notice}</p>
     {intent && <section role="group" aria-labelledby="recipe-book-discard-title">
-      <h3 id="recipe-book-discard-title">{unresolved ? "Kirjoituksen tulos on epäselvä" : "Tallentamattomia muutoksia"}</h3>
+      <h3 id="recipe-book-discard-title">{unresolved ? copy.unconfirmed : copy.unsaved}</h3>
       <p id="recipe-book-discard-description">{unresolved
-        ? "Poistuminen ei peru palvelimelle lähetettyä pyyntöä. Jos poistut, tarkista reseptikirjasi ennen uuden tallennuksen tekemistä. Tallentamaton sisältö ja tämän istunnon uusintatunniste menetetään."
-        : "Muutokset menetetään, jos jatkat poistumista."}</p>
+        ? copy.leaveWarning
+        : copy.discardWarning}</p>
       <button type="button" ref={continueButton} aria-describedby="recipe-book-discard-title recipe-book-discard-description"
-        onClick={() => finishIntent(false)}>{unresolved ? "Jatka selvittämistä" : "Jatka muokkausta"}</button>
-      <button type="button" onClick={() => finishIntent(true)}>{unresolved ? "Poistu silti ja " : "Hylkää muutokset ja "}{intent.label}</button>
+        onClick={() => finishIntent(false)}>{unresolved ? copy.keepChecking : copy.keepEditing}</button>
+      <button type="button" onClick={() => finishIntent(true)}>{unresolved ? copy.leave : copy.discard}{locale === "th" ? "" : " "}{intent.label}</button>
     </section>}
     <div hidden={!!intent}>
-    <button type="button" ref={closeButton} autoFocus disabled={pending} onClick={() => requestExit("sulje reseptikirja", onClose)}>Sulje</button>
+    <button type="button" ref={closeButton} autoFocus disabled={pending} onClick={() => requestExit(copy.actionClose, onClose)}>{copy.close}</button>
     {!token ? <form onSubmit={authenticate}>
-      <label>Sähköposti <input ref={emailInput} type="email" required autoComplete="email" value={email} disabled={sent || pending}
+      {!sent && <p id="recipe-book-account">{recipeBookPrivacy[locale].account}{" "}
+        <a href={privacyPaths[locale] + "#recipe-book"} target="_blank" rel="noopener noreferrer">{privacyCopy[locale].title}</a>
+      </p>}
+      <label>{copy.email} <input aria-describedby={sent ? undefined : "recipe-book-account"} ref={emailInput} type="email" required autoComplete="email" value={email} disabled={sent || pending}
         onChange={event => setEmail(event.target.value)} /></label>
-      {sent && <label>Kertakoodi <input ref={codeInput} inputMode="numeric" autoComplete="one-time-code" required value={code}
+      {sent && <label>{copy.code} <input ref={codeInput} inputMode="numeric" autoComplete="one-time-code" required value={code}
         onChange={event => setCode(event.target.value)} /></label>}
-      <button disabled={pending}>{sent ? "Kirjaudu" : "Lähetä kertakoodi"}</button>
+      <button disabled={pending}>{sent ? copy.signIn : copy.send}</button>
       {sent && <button type="button" disabled={pending} onClick={() => {
         nextAuthFocus.current = "email"; setSent(false); setCode("");
-      }}>Vaihda sähköpostia</button>}
+      }}>{copy.changeEmail}</button>}
     </form> : <>
-      <button type="button" disabled={pending} onClick={() => requestExit("kirjaudu ulos", () => void execute(async () => {
+      <button type="button" disabled={pending} onClick={() => requestExit(copy.actionLogout, () => void execute(async () => {
         try { await client.signOut(token); } finally { resetSession(); }
-      }))}>Kirjaudu ulos</button>{" "}
+      }))}>{copy.logout}</button>{" "}
       {unresolved && <section aria-labelledby="recipe-book-retry-title">
-        <h3 id="recipe-book-retry-title">Selvitä edellinen kirjoitus</h3>
-        <p id="recipe-book-retry-description">Uusinta lähettää saman pyynnön samalla tunnisteella. Muut kirjoitukset ja muokkaus ovat estettyjä, kunnes tulos selviää.</p>
-        <button type="button" ref={retryButton} disabled={pending} aria-describedby="recipe-book-retry-description" onClick={retryWrite}>Yritä samaa kirjoitusta uudelleen</button>
+        <h3 id="recipe-book-retry-title">{copy.retryTitle}</h3>
+        <p id="recipe-book-retry-description">{copy.retryHelp}</p>
+        <button type="button" ref={retryButton} disabled={pending} aria-describedby="recipe-book-retry-description" onClick={retryWrite}>{copy.retry}</button>
       </section>}
-      <button type="button" ref={refreshButton} aria-disabled={pending} onClick={refreshBook}>Päivitä lista</button>
-      <h3 data-book-page-heading="recipes" tabIndex={-1}>Omat reseptit</h3>
-      {bookLoaded && !pending && book.recipes.length === 0 && <p>Sinulla ei vielä ole omia reseptejä. Aloita luomalla ensimmäinen reseptisi.</p>}
-      <button type="button" ref={newRecipeButton} disabled={pending || unresolved} onClick={() => requestExit("luo uusi resepti", () => {
+      <button type="button" ref={refreshButton} aria-disabled={pending} onClick={refreshBook}>{copy.refresh}</button>
+      <h3 data-book-page-heading="recipes" tabIndex={-1}>{copy.recipes}</h3>
+      {bookLoaded && !pending && book.recipes.length === 0 && <p>{copy.empty}</p>}
+      <button type="button" ref={newRecipeButton} disabled={pending || unresolved} onClick={() => requestExit(copy.actionCreate, () => {
         // Move focus to the new editor only if nothing else took it before the
         // frame: a later focus move (e.g. to "Päivitä lista") must not be
         // stolen, or its Enter would submit the editor form instead.
@@ -452,85 +460,85 @@ export default function RecipeBookDialog({ config, onClose }: { config: BookConf
             recipeTitle.current?.focus();
           }
         });
-      })}>Luo oma resepti</button>
+      })}>{copy.create}</button>
       <ul>{book.recipes.map(item => <li key={item.id} data-book-page-row="recipes" tabIndex={-1}><button type="button" disabled={pending || unresolved} onClick={event => {
         const opener = event.currentTarget;
-        requestExit("avaa resepti", () => {
+        requestExit(copy.actionOpen, () => {
           let didOpen = false;
           void execute(async () => {
             const opened = await client.open(token, item.id);
             if (opened) { open(opened); didOpen = true; }
-            else setNotice("Reseptiä ei löytynyt.");
-          }).then(() => restoreFocus(didOpen ? recipeTitle.current : opener));
+            else setNotice(copy.notFound);
+          }, () => didOpen ? recipeTitle.current : opener, opener);
         });
       }}>{item.title}</button></li>)}</ul>
-      {moreRecipes && <button type="button" aria-disabled={pending} data-book-page-more="recipes" onClick={event => loadMore("recipes", event.currentTarget)}>Näytä lisää reseptejä</button>}
+      {recipeCursor && <button type="button" aria-disabled={pending} data-book-page-more="recipes" onClick={event => loadMore("recipes", event.currentTarget)}>{copy.moreRecipes}</button>}
       <form onSubmit={save}>
         <fieldset disabled={pending || unresolved}>
-          <legend>{recipe ? "Muokkaa reseptiä" : "Uusi yksityinen resepti"}</legend>
-          <label>Nimi <input ref={recipeTitle} required maxLength={180} value={fields.title} onChange={event => field("title", event.target.value)} /></label>
-          <label>Annosmäärä <input ref={servingsInput} type="number" min="1" max="999" step="1" value={fields.servings}
+          <legend>{recipe ? copy.edit : copy.createPrivate}</legend>
+          <label>{copy.name} <input ref={recipeTitle} required maxLength={180} value={fields.title} onChange={event => field("title", event.target.value)} /></label>
+          <label>{copy.servings} <input ref={servingsInput} type="number" min="1" max="999" step="1" value={fields.servings}
             onInput={event => { setBadInput(event.currentTarget.validity.badInput); setRights(false); }}
             onChange={event => field("servings", event.target.value)} /></label>
-          <label>Ainekset, yksi per rivi. Voit kirjoittaa määrän muodossa 2 | dl | maito.
+          <label>{copy.ingredients}
             <textarea rows={4} value={fields.ingredients} onChange={event => field("ingredients", event.target.value)} />
           </label>
-          <label>Valmistusvaiheet, yksi per rivi
+          <label>{copy.steps}
             <textarea rows={4} value={fields.instructions} onChange={event => field("instructions", event.target.value)} />
           </label>
-          <label>Lähteen HTTPS-osoite <input type="url" maxLength={2048} value={fields.sourceUrl}
+          <label>{copy.url} <input type="url" maxLength={2048} value={fields.sourceUrl}
             onChange={event => field("sourceUrl", event.target.value)} /></label>
-          <label>Yksityiset muistiinpanot <textarea maxLength={6000} value={fields.notes}
+          <label>{copy.notes} <textarea maxLength={6000} value={fields.notes}
             onChange={event => field("notes", event.target.value)} /></label>
-          <button>Tallenna yksityisenä</button>
+          <button>{copy.save}</button>
         </fieldset>
       </form>
       {recipe && <>
         <label><input type="checkbox" checked={rights} disabled={pending || unresolved} onChange={event => setRights(event.target.checked)} />
-          Minulla on oikeus ehdottaa tätä versiota. Toimitukselle siirtyvät resepti ja lähde ilman yksityisiä muistiinpanoja.
+          {copy.rights}
         </label>
         <button type="button" disabled={pending || unresolved || !rights || dirty}
-          onClick={suggest}>Ehdota toimitukselle</button>
+          onClick={suggest}>{copy.submit}</button>
         <label><input type="checkbox" checked={deleteConfirm} disabled={pending || unresolved} onChange={event => setDeleteConfirm(event.target.checked)} />
-          Vahvistan reseptin ja sen ehdotusten poistamisen
+          {copy.confirmDelete}
         </label>
         <button type="button" disabled={pending || unresolved || !deleteConfirm} onClick={() =>
-          requestExit("poista resepti", () => void execute(() => write("delete", recipe.id, recipe.revision, null, () => {
-            open(null); return "Resepti poistettiin.";
-          })))}>Poista resepti</button>
+          requestExit(copy.actionDelete, () => void execute(() => write("delete", recipe.id, recipe.revision, null, () => {
+            open(null); return copy.deleted;
+          })))}>{copy.remove}</button>
       </>}
-      <h3 data-book-page-heading="proposals" tabIndex={-1}>Omat ehdotukset</h3>
+      <h3 data-book-page-heading="proposals" tabIndex={-1}>{copy.proposals}</h3>
       <ul>{book.proposals.map(item => {
         // The current private recipe title may belong to a newer revision than this locked proposal.
         const matchingRecipe = book.recipes.find(entry => entry.id === item.recipeId && entry.revision === item.revision);
-        const identity = `${matchingRecipe?.title ?? "Ehdotus"}, versio ${item.revision}, tunniste ${item.id}`;
+        const identity = `${matchingRecipe?.title ?? copy.proposal}, ${copy.version} ${item.revision}, ${copy.id} ${item.id}`;
         return <li key={item.id} data-book-page-row="proposals" tabIndex={-1}>
-          {matchingRecipe?.title ?? "Ehdotus"} · versio {item.revision} · {messages[item.status]}
+          {matchingRecipe?.title ?? copy.proposal} · {copy.version} {item.revision} · {messages[item.status]}
           {item.publicMatches?.map(match => <p key={match.path}><a href={match.path}>{match.title}</a></p>)}
           {item.status === "checking" && <button type="button" disabled={unresolved} aria-disabled={pending || unresolved}
-            aria-label={`Yritä tarkistusta uudelleen: ${identity}`}
-            onClick={event => retryProposalCheck(item.id, event.currentTarget)}>Yritä tarkistusta uudelleen</button>}
+            aria-label={`${copy.retryCheck}: ${identity}`}
+            onClick={event => retryProposalCheck(item.id, event.currentTarget)}>{copy.retryCheck}</button>}
           {["checking","review_pending","duplicate_blocked","clarification_needed","owner_review_pending","changes_requested","approved_for_preparation"].includes(item.status) &&
-            <button type="button" disabled={pending || unresolved} aria-label={`Peru ehdotus: ${identity}`} onClick={() => void execute(() =>
-              write("withdraw", item.id, item.revision, null, () => "Ehdotus peruttiin."))}>Peru ehdotus</button>}
+            <button type="button" disabled={pending || unresolved} aria-label={`${copy.withdraw}: ${identity}`} onClick={() => void execute(() =>
+              write("withdraw", item.id, item.revision, null, () => copy.withdrawnNotice))}>{copy.withdraw}</button>}
         </li>;
       })}</ul>
-      {moreProposals && <button type="button" aria-disabled={pending} data-book-page-more="proposals" onClick={event => loadMore("proposals", event.currentTarget)}>Näytä lisää ehdotuksia</button>}
-      {book.isEditor && <><h3 data-book-page-heading="editorial" tabIndex={-1}>Toimituksen arvioitavat ehdotukset</h3>
+      {proposalCursor && <button type="button" aria-disabled={pending} data-book-page-more="proposals" onClick={event => loadMore("proposals", event.currentTarget)}>{copy.moreProposals}</button>}
+      {book.isEditor && <><h3 data-book-page-heading="editorial" tabIndex={-1}>{copy.editorial}</h3>
         {queue.map(item => <article key={item.id} data-book-page-row="editorial" tabIndex={-1}>
           <h4>{item.snapshot.title}</h4>
-          <p>Versio {item.revision} · vertailurevisio {item.libraryRevision}</p>
+          <p>{copy.editorVersion} {item.revision} · {copy.library} {item.libraryRevision}</p>
           <ul>{item.snapshot.ingredients.map((ingredient,index) => <li key={index}>{ingredient.amount ?? ""} {ingredient.unit} {ingredient.item}</li>)}</ul>
           <ol>{item.snapshot.instructions.map((step,index) => <li key={index}>{step}</li>)}</ol>
-          {item.snapshot.sourceUrl && <p>Lähde {item.snapshot.sourceUrl}</p>}
-          <p>Oikeusvahvistus {item.rightsVersion}</p>
-          {([["approved_for_preparation","Hyväksy jatkovalmisteluun"],["changes_requested","Pyydä muutoksia"],["rejected","Hylkää"]] as [EditorialDecision,string][]).map(([decision,label]) =>
+          {item.snapshot.sourceUrl && <p>{copy.source} {item.snapshot.sourceUrl}</p>}
+          <p>{copy.rightsVersion} {item.rightsVersion}</p>
+          {([["approved_for_preparation",copy.approve],["changes_requested",copy.changes],["rejected",copy.reject]] as [EditorialDecision,string][]).map(([decision,label]) =>
             <button key={decision} type="button" disabled={pending || unresolved} onClick={() => void execute(async () => {
               if (lastRequest.current) return;
               await client.decide(token, item, decision); await refresh(token);
             })}>{label}</button>)}
         </article>)}
-        {moreEditorial && <button type="button" aria-disabled={pending} data-book-page-more="editorial" onClick={event => loadMore("editorial", event.currentTarget)}>Näytä lisää toimituksen ehdotuksia</button>}
+        {editorCursor && <button type="button" aria-disabled={pending} data-book-page-more="editorial" onClick={event => loadMore("editorial", event.currentTarget)}>{copy.moreEditorial}</button>}
       </>}
     </>}
     </div>

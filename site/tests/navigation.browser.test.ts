@@ -5,6 +5,7 @@ import path from "node:path";
 import { build } from "vite";
 import react from "@vitejs/plugin-react";
 import { launchBrowser } from "./launch-browser";
+import { bookCopy } from "../src/features/recipe-book/recipe-book-copy";
 import { localImageServer } from "./helpers/local-image-server";
 import type { Locator, Page } from "playwright";
 
@@ -314,17 +315,18 @@ import { createRoot } from "react-dom/client";
 import { createMemoryRouter, RouterProvider, useLocation } from "react-router-dom";
 import { SiteNavigation } from "@/SiteNavigation";
 import { RecipeBookProvider, RecipeBookButton } from "@/features/recipe-book/RecipeBookButton";
+import { PrivacyPage } from "@/features/privacy/Privacy";
 import "@/styles.css";
 const locale = new URLSearchParams(location.search).get("locale") || "fi";
 function Fixture() {
   const { pathname } = useLocation();
-  return <RecipeBookProvider><div className="site-shell">
+  return <RecipeBookProvider locale={locale}><div className="site-shell">
     <header className="site-header"><div className="container site-header__inner">
       <a href="/" className="site-brand"><strong>Reseptit</strong></a>
       <SiteNavigation pathname={pathname} locale={locale}
         availableLocales={["fi", "en", "sv", "th"]} translations={[]} />
     </div></header>
-    <main id="main" className="container site-main" tabIndex={-1}><h1>Recipe book navigation</h1></main>
+    <main id="main" className="container site-main" tabIndex={-1}><PrivacyPage locale={locale} /></main>
     <footer className="site-footer"><div className="container"><RecipeBookButton /></div></footer>
   </div></RecipeBookProvider>;
 }
@@ -520,7 +522,7 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
       }
       if (url.origin === origin && request.method() === "GET") {
         if (url.pathname === "/") {
-          return route.fulfill({ contentType: "text/html", body: built.html.replace('<html lang="fi">', `<html lang="${locale}">`) });
+          return route.fulfill({ contentType: "text/html", body: built.html.replace('<html lang="fi">', `<html lang="${url.searchParams.get("locale") || "fi"}">`) });
         }
         const file = built.files.get(url.pathname);
         if (file) return route.fulfill(file);
@@ -644,37 +646,48 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
 
   const off = await createPage(disabled);
   try {
+    assert.match(await off.page.locator("#recipe-book").innerText(), /ei vielä avoinna/);
     assert.equal(await off.page.locator(".recipe-book-trigger").count(), 0, "disabled feature hides both entry points");
     assert.equal(await off.page.locator("dialog.recipe-book-dialog").count(), 0);
     assert.deepEqual(off.requests, []);
     assert.deepEqual(off.errors, []);
   } finally { await off.context.close(); }
 
-  for (const locale of ["fi", "en", "sv", "th"]) {
+  const titles = { fi: "Oma reseptikirja", en: "My recipe book", sv: "Min receptbok", th: "สมุดสูตรอาหารของฉัน" };
+  const prompts = {
+    fi: ["Kertakoodi", /ilman yksityisiä muistiinpanoja/, "/tietosuoja/"],
+    en: ["One-time code", /without my private notes/, "/en/privacy/"],
+    sv: ["Engångskod", /utan mina privata anteckningar/, "/sv/integritet/"],
+    th: ["รหัสใช้ครั้งเดียว", /โดยไม่มีบันทึกส่วนตัวของฉัน/, "/th/privacy/"],
+  } as const;
+  for (const locale of ["fi", "en", "sv", "th"] as const) {
+    const copy = bookCopy[locale];
+    const discard = (action: string) => copy.discard + (locale === "th" ? "" : " ") + action;
     const { context, page, errors, requests, writes, saved, control } = await createPage(enabled, locale);
     try {
       const nav = page.locator(".site-primary-nav .recipe-book-trigger");
       const footer = page.locator(".site-footer .recipe-book-trigger");
       const summary = page.locator(".site-primary-menu > summary");
-      const dialog = page.getByRole("dialog", { name: "Oma reseptikirja", exact: true });
-      const close = dialog.getByRole("button", { name: "Sulje", exact: true });
+      const dialog = page.getByRole("dialog", { name: titles[locale], exact: true });
+      const close = dialog.getByRole("button", { name: copy.close, exact: true });
       assert.equal(await page.locator("html").getAttribute("lang"), locale);
       const assertFocused = async (target: Locator) => {
         await target.and(page.locator(":focus")).waitFor({ state: "visible" });
         assert.equal(await target.evaluate(node => node === document.activeElement), true, `${locale}: visible focus destination`);
       };
-      assert.equal(await page.getByRole("button", { name: "Oma reseptikirja", exact: true }).count(), 2);
+      assert.equal(await page.getByRole("button", { name: titles[locale], exact: true }).count(), 2);
       assert.equal(await nav.getAttribute("aria-haspopup"), "dialog");
-      assert.equal(await footer.getAttribute("lang"), "fi");
+      assert.equal(await nav.getAttribute("lang"), locale);
+      assert.equal(await footer.getAttribute("lang"), locale);
       await nav.press("Enter");
       await dialog.waitFor();
-      assert.equal(await dialog.getAttribute("lang"), "fi");
-      assert.equal(await dialog.getByRole("status").evaluate(node => node.closest("[lang]")?.getAttribute("lang")), "fi");
+      assert.equal(await dialog.getAttribute("lang"), locale);
+      assert.equal(await dialog.getByRole("status").evaluate(node => node.closest("[lang]")?.getAttribute("lang")), locale);
       assert.equal(await page.locator("dialog.recipe-book-dialog").count(), 1, `${locale}: shared dialog`);
       await assertFocused(close);
       const authBox = await dialog.boundingBox();
       assert.ok(authBox && authBox.width >= 440 && authBox.width <= 480, `${locale}: comfortable desktop login width`);
-      const emailBox = await dialog.getByLabel("Sähköposti").boundingBox();
+      const emailBox = await dialog.getByLabel(copy.email).boundingBox();
       const closeBox = await close.boundingBox();
       assert.ok(emailBox && emailBox.height >= 44 && closeBox && closeBox.height >= 44, `${locale}: login field and close targets at least 44px`);
 
@@ -719,40 +732,44 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
       await assertFocused(footer);
       assert.deepEqual(requests, [], "opening the book does not contact Auth");
 
-      if (locale === "fi") {
+      {
         await footer.press("Enter");
         await dialog.waitFor();
-        const emailField = dialog.getByLabel("Sähköposti");
-        const codeField = dialog.getByLabel("Kertakoodi");
-        const sendCode = dialog.getByRole("button", { name: "Lähetä kertakoodi", exact: true });
+        const emailField = dialog.getByLabel(copy.email);
+        const [otp, consent, privacyPath] = prompts[locale];
+        assert.equal(await page.locator("#recipe-book").innerText(), titles[locale]);
+        assert.match(await dialog.locator("#recipe-book-account").innerText(), /Supabase/);
+        assert.equal(await dialog.locator("#recipe-book-account a").getAttribute("href"), privacyPath + "#recipe-book");
+        const codeField = dialog.getByLabel(otp, { exact: true });
+        const sendCode = dialog.getByRole("button", { name: copy.send, exact: true });
         await emailField.fill("synthetic@example.test");
         await sendCode.press("Enter");
         await assertFocused(codeField);
-        await dialog.getByRole("button", { name: "Vaihda sähköpostia", exact: true }).press("Enter");
+        await dialog.getByRole("button", { name: copy.changeEmail, exact: true }).press("Enter");
         await assertFocused(emailField);
         await sendCode.press("Enter");
         await assertFocused(codeField);
         await codeField.fill("123456");
-        await dialog.getByRole("button", { name: "Kirjaudu", exact: true }).press("Enter");
-        await dialog.getByText("Sinulla ei vielä ole omia reseptejä. Aloita luomalla ensimmäinen reseptisi.", { exact: true }).waitFor();
-        await assertFocused(dialog.getByRole("button", { name: "Luo oma resepti", exact: true }));
-        assert.equal(await dialog.locator("#recipe-book-privacy").isVisible(), true);
-        await dialog.getByRole("button", { name: "Luo oma resepti", exact: true }).click();
-        await assertFocused(dialog.getByLabel("Nimi", { exact: true }));
+        await dialog.getByRole("button", { name: copy.signIn, exact: true }).press("Enter");
+        await dialog.getByText(copy.empty, { exact: true }).waitFor();
+        await assertFocused(dialog.getByRole("button", { name: copy.create, exact: true }));
+        assert.equal(await dialog.locator("#recipe-book-privacy").innerText(), copy.privacy);
+        await dialog.getByRole("button", { name: copy.create, exact: true }).click();
+        await assertFocused(dialog.getByLabel(copy.name, { exact: true }));
         assert.equal(await dialog.evaluate(node => node.scrollWidth <= node.clientWidth + 1), true, "editor has no horizontal overflow at 320px");
-        const titleBox = await dialog.getByLabel("Nimi", { exact: true }).boundingBox();
-        const saveBox = await dialog.getByRole("button", { name: "Tallenna yksityisenä", exact: true }).boundingBox();
+        const titleBox = await dialog.getByLabel(copy.name, { exact: true }).boundingBox();
+        const saveBox = await dialog.getByRole("button", { name: copy.save, exact: true }).boundingBox();
         assert.ok(titleBox && titleBox.height >= 44 && saveBox && saveBox.height >= 44, "editor fields and save target at least 44px");
         await page.setViewportSize({ width: 1366, height: 850 });
         const editorBox = await dialog.boundingBox();
         assert.ok(editorBox && editorBox.width >= 640 && editorBox.width <= 760, "comfortable desktop editor width");
         await page.setViewportSize({ width: 320, height: 850 });
-        await assertFocused(dialog.getByLabel("Nimi", { exact: true }));
+        await assertFocused(dialog.getByLabel(copy.name, { exact: true }));
         // The shared dialog is outside the footer's print-hidden subtree.
         // Keep private form contents out of browser print without clearing them.
         const bookElement = page.locator("dialog.recipe-book-dialog");
-        const privateTitle = bookElement.getByRole("textbox", { name: "Nimi", exact: true, includeHidden: true });
-        const privateNotes = bookElement.getByRole("textbox", { name: "Yksityiset muistiinpanot", exact: true, includeHidden: true });
+        const privateTitle = bookElement.getByRole("textbox", { name: copy.name, exact: true, includeHidden: true });
+        const privateNotes = bookElement.getByRole("textbox", { name: copy.notes, exact: true, includeHidden: true });
         await privateTitle.fill("Synthetic private recipe title");
         await privateNotes.fill("Synthetic private notes stay in the book.");
         assert.equal(await privateNotes.count(), 1, "controlled textarea keeps its accessible name after typing");
@@ -772,9 +789,9 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
         assert.equal(await privateNotes.isVisible(), true);
         assert.equal(await privateTitle.inputValue(), "Synthetic private recipe title");
         assert.equal(await privateNotes.inputValue(), "Synthetic private notes stay in the book.");
-        t.diagnostic("Recipe book print isolation: synthetic private title and notes have no print layout boxes; screen state restored.");
-        const keep = dialog.getByRole("button", { name: "Jatka muokkausta", exact: true });
-        const newRecipe = dialog.getByRole("button", { name: "Luo oma resepti", exact: true });
+        t.diagnostic(locale + " Recipe book print isolation: synthetic private title and notes have no print layout boxes; screen state restored.");
+        const keep = dialog.getByRole("button", { name: copy.keepEditing, exact: true });
+        const newRecipe = dialog.getByRole("button", { name: copy.create, exact: true });
         await privateNotes.focus();
         await page.keyboard.press("Escape");
         await assertFocused(keep);
@@ -795,11 +812,11 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
         await keep.click();
         assert.equal(await privateTitle.inputValue(), "Synthetic private recipe title");
         await newRecipe.click();
-        await dialog.getByRole("button", { name: "Hylkää muutokset ja luo uusi resepti", exact: true }).click();
+        await dialog.getByRole("button", { name: discard(copy.actionCreate), exact: true }).click();
         await assertFocused(privateTitle);
         assert.equal(await privateTitle.inputValue(), "");
         assert.equal(await privateNotes.inputValue(), "");
-        const servings = dialog.getByRole("spinbutton", { name: "Annosmäärä" });
+        const servings = dialog.getByRole("spinbutton", { name: copy.servings });
         await servings.focus();
         await page.keyboard.type("-");
         assert.equal(await servings.evaluate(node => (node as HTMLInputElement).validity.badInput), true);
@@ -813,37 +830,50 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
         await assertFocused(privateTitle);
         assert.equal(await keep.count(), 0, "a genuinely empty field is clean");
         await privateTitle.fill("Synthetic recovery recipe");
-        await privateNotes.fill("Synthetic recovery notes");
+        const recoveryNotes = "บันทึกส่วนตัว • Åäö";
+        await privateNotes.fill(recoveryNotes);
         control.proposal = true;
-        await dialog.getByRole("button", { name: "Päivitä lista", exact: true }).click();
-        const withdraw = dialog.getByRole("button", { name: /^Peru ehdotus:/ });
+        await dialog.getByRole("button", { name: copy.refresh, exact: true }).click();
+        const withdraw = dialog.getByRole("button", { name: copy.withdraw + ":" });
         await withdraw.waitFor();
-        const save = dialog.getByRole("button", { name: "Tallenna yksityisenä", exact: true });
+        const save = dialog.getByRole("button", { name: copy.save, exact: true });
+        // Exercise the first possible frame after a response, before React
+        // would normally have time to re-enable or mount the focus target.
+        const runNextFrameEarly = () => page.evaluate(() => {
+          const frame = window.requestAnimationFrame;
+          window.requestAnimationFrame = callback => {
+            window.requestAnimationFrame = frame;
+            queueMicrotask(() => callback(performance.now()));
+            return 0;
+          };
+        });
         let release!: () => void;
         control.gate = new Promise<void>(resolve => { release = resolve; });
         control.lostWrite = true;
         try {
           await save.click();
-          await dialog.getByText("Toimintoa käsitellään…", { exact: true }).waitFor();
+          await dialog.getByText(copy.busy, { exact: true }).waitFor();
           await page.keyboard.press("Escape");
           assert.equal(await dialog.isVisible(), true);
           assert.equal(await close.isDisabled(), true);
           assert.equal(await newRecipe.isDisabled(), true);
           assert.equal(await save.isDisabled(), true);
+          await runNextFrameEarly();
         } finally { release(); }
-        const retry = dialog.getByRole("button", { name: "Yritä samaa kirjoitusta uudelleen", exact: true });
+        const retry = dialog.getByRole("button", { name: copy.retry, exact: true });
         await assertFocused(retry);
         assert.equal(writes.length, 1);
         assert.equal(saved.size, 1);
         assert.equal(await withdraw.isDisabled(), true, "another mutation cannot replace the uncertain request");
         assert.equal(await privateTitle.isDisabled(), true, "changed payload cannot create a duplicate");
-        assert.equal(await privateNotes.inputValue(), "Synthetic recovery notes");
-        await dialog.getByRole("button", { name: "Päivitä lista", exact: true }).click();
+        assert.equal(await privateNotes.inputValue(), recoveryNotes);
+        await dialog.getByRole("button", { name: copy.refresh, exact: true }).click();
         await dialog.getByRole("button", { name: "Synthetic recovery recipe", exact: true }).waitFor();
         assert.equal(await retry.isVisible(), true, "a list read is not a write receipt");
         control.failList = true;
-        await retry.click();
-        await dialog.getByText("Tallennettu omaan reseptikirjaan. Listan päivitys ei onnistunut. Voit päivittää listan uudelleen.", { exact: true }).waitFor();
+        await runNextFrameEarly();
+        await retry.press("Enter");
+        await dialog.getByText(copy.saved + " " + copy.refreshFailed, { exact: true }).waitFor();
         assert.equal(writes.length, 2);
         assert.deepEqual(writes[1], writes[0], "retry preserves request ID and entire payload");
         assert.equal(saved.size, 1);
@@ -852,56 +882,79 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
         const existing = dialog.getByRole("button", { name: "Synthetic recovery recipe", exact: true });
         await privateTitle.fill("Synthetic edited title");
         await existing.click();
-        await keep.click();
+        // Move focus after cancelling the confirmation but before its pending
+        // frame. Returning to the opener must not override this new choice.
+        await keep.evaluate((button, refreshLabel) => {
+          const refresh = Array.from(button.closest("dialog")!.querySelectorAll("button"))
+            .find(node => node.textContent === refreshLabel)!;
+          const moved = new Promise<void>(resolve => requestAnimationFrame(() => {
+            refresh.focus();
+            requestAnimationFrame(() => resolve());
+          }));
+          (button as HTMLButtonElement).click();
+          return moved;
+        }, copy.refresh);
+        await assertFocused(dialog.getByRole("button", { name: copy.refresh, exact: true }));
         assert.equal(await privateTitle.inputValue(), "Synthetic edited title");
         control.failOpen = true;
         await existing.click();
-        await dialog.getByRole("button", { name: "Hylkää muutokset ja avaa resepti", exact: true }).click();
-        await dialog.getByText("Toiminto ei valmistunut. Tarkista tiedot ja yritä uudelleen.", { exact: true }).waitFor();
+        await dialog.getByRole("button", { name: discard(copy.actionOpen), exact: true }).click();
+        await dialog.getByText(copy.error, { exact: true }).waitFor();
         assert.equal(await privateTitle.inputValue(), "Synthetic edited title");
         await existing.click();
-        await dialog.getByRole("button", { name: "Hylkää muutokset ja avaa resepti", exact: true }).click();
+        await dialog.getByRole("button", { name: discard(copy.actionOpen), exact: true }).click();
         await assertFocused(privateTitle);
         assert.equal(await privateTitle.inputValue(), "Synthetic recovery recipe");
+        assert.equal(await privateNotes.inputValue(), recoveryNotes);
+        const rights = dialog.getByRole("checkbox", { name: consent });
+        const submit = dialog.getByRole("button", { name: copy.submit, exact: true });
+        assert.equal(await rights.isChecked(), false);
+        assert.equal(await submit.isDisabled(), true);
+        await rights.check();
+        assert.equal(await submit.isEnabled(), true);
         await privateNotes.fill("Synthetic unsaved change");
-        const logout = dialog.getByRole("button", { name: "Kirjaudu ulos", exact: true });
+        assert.equal(await rights.isChecked(), false, "editing clears consent");
+        assert.equal(await submit.isDisabled(), true);
+        const logout = dialog.getByRole("button", { name: copy.logout, exact: true });
         await logout.click();
         await keep.click();
         assert.equal(requests.filter(path => path === "/auth/v1/logout").length, 0);
         assert.equal(await privateNotes.inputValue(), "Synthetic unsaved change");
         await close.click();
-        await dialog.getByRole("button", { name: "Hylkää muutokset ja sulje reseptikirja", exact: true }).click();
+        await dialog.getByRole("button", { name: discard(copy.actionClose), exact: true }).click();
         await dialog.waitFor({ state: "detached" });
         await assertFocused(footer);
         await footer.press("Enter");
         await dialog.waitFor();
-        assert.equal(await dialog.getByLabel("Sähköposti").isVisible(), true, "discarded private draft does not survive reopening");
+        assert.equal(await dialog.getByLabel(copy.email).isVisible(), true, "discarded private draft does not survive reopening");
         const signIn = async (email = "synthetic@example.test") => {
-          await dialog.getByLabel("Sähköposti").fill(email);
-          await dialog.getByRole("button", { name: "Lähetä kertakoodi", exact: true }).click();
+          await dialog.getByLabel(copy.email).fill(email);
+          await dialog.getByRole("button", { name: copy.send, exact: true }).click();
           await assertFocused(codeField);
           await codeField.fill("123456");
-          await dialog.getByRole("button", { name: "Kirjaudu", exact: true }).click();
-          await dialog.getByRole("heading", { name: "Omat reseptit", exact: true }).waitFor();
+          await dialog.getByRole("button", { name: copy.signIn, exact: true }).click();
+          await dialog.getByRole("heading", { name: copy.recipes, exact: true }).waitFor();
           await assertFocused(newRecipe);
-          await dialog.getByRole("button", { name: "Päivitä lista", exact: true }).waitFor();
+          await dialog.getByRole("button", { name: copy.refresh, exact: true }).waitFor();
         };
         await signIn();
-        await existing.click();
+        await runNextFrameEarly();
+        await existing.press("Enter");
         await assertFocused(privateTitle);
         await privateNotes.fill("Synthetic conflict draft");
         control.conflictWrite = true;
         await save.click();
-        await dialog.getByText("Resepti tai ehdotus on muuttunut. Avaa ajantasainen versio uudelleen.", { exact: true }).waitFor();
+        await dialog.getByText(copy.stale, { exact: true }).waitFor();
         assert.equal(await privateNotes.inputValue(), "Synthetic conflict draft", "conflict preserves unsaved fields");
         assert.equal(await retry.count(), 0, "confirmed conflict is not an uncertain write");
 
         control.expireList = true;
         await withdraw.click();
-        await dialog.getByText("Ehdotus peruttiin. Istunto päättyi. Tallentamatonta sisältöä ei voitu säilyttää. Tarkista reseptikirjasi uudelleen kirjautumisen jälkeen.", { exact: true }).waitFor();
+        await dialog.getByText(copy.withdrawnNotice + " " + copy.lost, { exact: true }).waitFor();
         assert.equal(await privateNotes.count(), 0, "expired session removes private fields");
         assert.equal(await existing.count(), 0, "expired session removes private list");
         await assertFocused(emailField);
+        assert.equal(await emailField.inputValue(), "", "expiry clears the previous account address");
 
         await signIn();
         await newRecipe.click();
@@ -909,42 +962,57 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
         await privateTitle.fill("Synthetic confirmed before expiry");
         control.expireList = true;
         await save.click();
-        await dialog.getByText("Tallennettu omaan reseptikirjaan. Istunto päättyi. Kirjaudu uudelleen.", { exact: true }).waitFor();
+        await dialog.getByText(copy.saved + " " + copy.ended, { exact: true }).waitFor();
         assert.equal(await privateTitle.count(), 0);
         await assertFocused(emailField);
+        assert.equal(await emailField.inputValue(), "", "expiry after a successful write clears the address");
         const confirmed = dialog.getByRole("button", { name: "Synthetic confirmed before expiry", exact: true });
         await signIn();
         await confirmed.click();
         await assertFocused(privateTitle);
         await privateNotes.fill("Synthetic delete draft");
-        const deleteButton = dialog.getByRole("button", { name: "Poista resepti", exact: true });
+        const deleteButton = dialog.getByRole("button", { name: copy.remove, exact: true });
         assert.equal(await deleteButton.isDisabled(), true);
-        await dialog.getByRole("checkbox", { name: "Vahvistan reseptin ja sen ehdotusten poistamisen", exact: true }).check();
+        await dialog.getByRole("checkbox", { name: copy.confirmDelete, exact: true }).check();
         await deleteButton.click();
         await keep.click();
         assert.equal(await privateNotes.inputValue(), "Synthetic delete draft");
         await deleteButton.click();
-        await dialog.getByRole("button", { name: "Hylkää muutokset ja poista resepti", exact: true }).click();
-        await dialog.getByText("Resepti poistettiin.", { exact: true }).waitFor();
+        await dialog.getByRole("button", { name: discard(copy.actionDelete), exact: true }).click();
+        await dialog.getByText(copy.deleted, { exact: true }).waitFor();
         await confirmed.waitFor({ state: "detached" });
         assert.equal(await privateTitle.inputValue(), "");
 
         await privateTitle.fill("Synthetic logout draft");
         await logout.click();
-        await dialog.getByRole("button", { name: "Hylkää muutokset ja kirjaudu ulos", exact: true }).click();
+        await dialog.getByRole("button", { name: discard(copy.actionLogout), exact: true }).click();
         await assertFocused(emailField);
+        assert.equal(await emailField.inputValue(), "", "sign-out clears the previous account address");
         assert.equal(requests.filter(path => path === "/auth/v1/logout").length, 1);
         assert.equal(await privateTitle.count(), 0);
         await signIn("other@example.test");
-        await dialog.getByText("Sinulla ei vielä ole omia reseptejä. Aloita luomalla ensimmäinen reseptisi.", { exact: true }).waitFor();
+        await dialog.getByText(copy.empty, { exact: true }).waitFor();
         assert.equal(await existing.count(), 0, "second account cannot see the previous fixture list");
         assert.equal(await privateTitle.inputValue(), "", "second account starts with a clean form");
-        t.diagnostic("Recipe book authentication focus: OTP, change email, successful sign-in, both refresh-401 paths and confirmed sign-out return visible focus to the next control.");
-        t.diagnostic("Recipe book D06/D09/D10: conflict retains fields; refresh 401 distinguishes unsaved loss from confirmed save; delete and logout confirmations; isolated synthetic second account.");
+        t.diagnostic(locale + " Recipe book authentication focus: OTP, change email, successful sign-in, both refresh-401 paths and confirmed sign-out return visible focus to the next control.");
+        t.diagnostic(locale + " Recipe book D06/D09/D10: conflict retains fields; refresh 401 distinguishes unsaved loss from confirmed save; delete and logout confirmations; isolated synthetic second account.");
         await close.click();
         await dialog.waitFor({ state: "detached" });
         await assertFocused(footer);
-        t.diagnostic("Recipe book dirty and uncertain-write recovery: real component, synthetic API, same request and single saved recipe.");
+        t.diagnostic(locale + " Recipe book dirty and uncertain-write recovery: real component, synthetic API, same request and single saved recipe.");
+        if (locale === "fi") {
+          // A fresh document and a new sign-in must not change user content.
+          await page.goto(origin + "/?locale=th");
+          await footer.click();
+          const thai = page.getByRole("dialog", { name: titles.th });
+          await thai.getByLabel(bookCopy.th.email).fill("synthetic@example.test");
+          await thai.getByRole("button", { name: bookCopy.th.send, exact: true }).click();
+          await thai.getByLabel(prompts.th[0], { exact: true }).fill("123456");
+          await thai.getByRole("button", { name: bookCopy.th.signIn, exact: true }).click();
+          await thai.getByRole("button", { name: "Synthetic recovery recipe", exact: true }).click();
+          assert.equal(await thai.getByRole("checkbox", { name: prompts.th[1] }).isChecked(), false);
+          assert.equal(await thai.getByRole("textbox", { name: bookCopy.th.notes, exact: true }).inputValue(), recoveryNotes);
+        }
       }
       assert.deepEqual(errors, [], `${locale}: fixture errors`);
     } finally { await context.close(); }
@@ -1206,6 +1274,24 @@ createRoot(document.getElementById("fixture")).render(<RouterProvider router={ro
     await moreEditorial.waitFor({ state: "detached" });
     await dialog.getByRole("heading", { name: "Pagination editorial 3", exact: true }).waitFor();
     await proposalLink.and(page.locator(":focus")).waitFor();
+
+    // Sign out with all three lists still paginated. A failed initial read for
+    // the next user must not leave the previous account's page controls behind.
+    const copy = bookCopy.fi;
+    const refresh = dialog.getByRole("button", { name: copy.refresh, exact: true });
+    await refresh.press("Enter");
+    await Promise.all([moreRecipes, moreProposals, moreEditorial].map(button => button.waitFor()));
+    await dialog.getByRole("button", { name: copy.logout, exact: true }).press("Enter");
+    const email = dialog.getByLabel(copy.email);
+    await email.fill("other@example.test");
+    await dialog.getByRole("button", { name: copy.send, exact: true }).press("Enter");
+    await dialog.getByLabel(copy.code, { exact: true }).fill("123456");
+    control.failList = true;
+    await dialog.getByRole("button", { name: copy.signIn, exact: true }).press("Enter");
+    await dialog.getByText(copy.error, { exact: true }).waitFor();
+    assert.equal(await dialog.locator("[data-book-page-more], [data-book-page-row]").count(), 0);
+    await refresh.press("Enter");
+    await dialog.getByText(copy.empty, { exact: true }).waitFor();
     assert.deepEqual(errors, []);
     t.diagnostic("Recipe book pagination focus: middle/final page, duplicate pending Enter, failed read and retry, proposal Tab order, editorial and intentional focus movement.");
   } finally { releasePage?.(); await context.close(); }

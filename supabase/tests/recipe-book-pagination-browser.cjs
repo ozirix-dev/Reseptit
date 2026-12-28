@@ -1,3 +1,4 @@
+const { locale, entryPath, copy, openDialog } = require("./recipe-book-qa-locale.cjs");
 // Repeatable, self-cleaning Playwright acceptance test for 100+ private recipes.
 // Only synthetic local accounts. No DB reset or editor grants.
 const assert = require("node:assert/strict");
@@ -23,7 +24,7 @@ assert.ok(service?.startsWith("sb_secret_"), "Local service key required for own
 const prefix = "qa-page-"+randomUUID();
 const created = [];
 let token, ownerId, browser;
-const report = {head, test:"recipe-book-browser-pagination", startedAt:new Date().toISOString(),
+const report = {head, test:"recipe-book-browser-pagination",locale, startedAt:new Date().toISOString(),
   recipes:"BLOCKED", proposals:"BLOCKED", projection:"BLOCKED", editorial:"BLOCKED", cleanup:"NOT_RUN", error:null};
 async function rpc(name,body,{key=pub,session=token}={}) {
   const response = await fetch(api+"/rest/v1/rpc/recipe_book_"+name,{
@@ -39,9 +40,9 @@ const write = (action,target,revision,value)=>({action,target,expected_revision:
 async function login(page,modal) {
   const email=prefix+"@example.test";
   const fixtureId=await fixtures.create(email);
-  await modal.getByLabel("Sähköposti").fill(email);
-  await modal.getByRole("button",{name:"Lähetä kertakoodi"}).click();
-  await modal.getByLabel("Kertakoodi").waitFor();
+  await modal.getByLabel(copy.email).fill(email);
+  await modal.getByRole("button",{name:copy.send}).click();
+  await modal.getByLabel(copy.code).waitFor();
   let otp;
   let delivered = false;
   for(let i=0;i<40;i++) {
@@ -58,28 +59,28 @@ async function login(page,modal) {
   }
   assert.ok(otp,delivered ? "Local OTP message received but code not found" : "Local OTP message not delivered to fixture address");
   const verify=page.waitForResponse(r=>r.url().startsWith(api+"/auth/v1/verify")&&r.request().method()==="POST");
-  await modal.getByLabel("Kertakoodi").fill(otp);
-  await modal.getByRole("button",{name:"Kirjaudu",exact:true}).click();
+  await modal.getByLabel(copy.code).fill(otp);
+  await modal.getByRole("button",{name:copy.signIn,exact:true}).click();
   const result=await (await verify).json();
   assert.equal(result.user?.id,fixtureId,"Synthetic Auth identity mismatch");
   ownerId=fixtureId;
   assert.ok(result.access_token,"No access token");
-  await modal.getByRole("heading",{name:"Omat reseptit",exact:true}).waitFor();
+  await modal.getByRole("heading",{name:copy.recipes,exact:true}).waitFor();
   return result.access_token;
 }
 (async()=>{
   try {
     fixtures=createFixtureAdmin();
+    assert.match(process.env.BRAVE_PATH ?? "", /[\\/]brave\.exe$/i, "Local Brave required");
     browser=await chromium.launch({executablePath:process.env.BRAVE_PATH,headless:false});
     const context=await browser.newContext({viewport:{width:1280,height:800},serviceWorkers:"block"});
     await context.route("**/*",route=>[base,api,mail].includes(new URL(route.request().url()).origin)
       ? route.continue():route.abort());
     const page=await context.newPage();
     const assertPreviewBuild=await observePreviewBuild(page,base,head);
-    await page.goto(base);
+    await page.goto(base+entryPath);
     await assertPreviewBuild();
-    await page.locator(".site-footer").getByRole("button",{name:"Oma reseptikirja",exact:true}).click();
-    const modal=page.getByRole("dialog",{name:"Oma reseptikirja"});
+    const modal=await openDialog(page);
     token=await login(page,modal);
     const value={title:"",ingredients:[{item:"porkkana",amount:null,unit:""}],
       instructions:["Kypsennä."],servings:null,sourceUrl:null,notes:"Local QA only"};
@@ -89,8 +90,8 @@ async function login(page,modal) {
       created.push({id:item.id,revision:item.revision});
       recordRuntimeRecovery("recipe",item.id);
     }
-    await modal.getByRole("button",{name:"Päivitä lista"}).click();
-    const more=modal.getByRole("button",{name:"Näytä lisää reseptejä"});
+    await modal.getByRole("button",{name:copy.refresh}).click();
+    const more=modal.getByRole("button",{name:copy.moreRecipes});
     await more.waitFor({timeout:15000});
     const names=created.map((_,i)=>prefix+"-"+String(i).padStart(3,"0"));
     const firstCount=await modal.locator("ul li button").filter({hasText:prefix}).count();
@@ -112,6 +113,12 @@ async function login(page,modal) {
       });
       proposals.push(proposed.id);
       recordRuntimeRecovery("proposal",proposed.id);
+      // Keep just the first and last open. Withdrawn rows remain in the
+      // owner's history without exceeding the 20-open-proposal limit.
+      if (proposals.length > 1 && proposals.length < created.length) {
+        const receipt = await rpc("write",write("withdraw",proposed.id,proposed.revision,null));
+        assert.equal(receipt.status,"withdrawn");
+      }
     }
     // Both rows have the same submitter projection; only the internal gate differs.
     // They exercise the first and second cursor pages through the real local DB.
@@ -122,21 +129,21 @@ async function login(page,modal) {
         assessment,visible_assessment:"review_pending",corpus_revision:head,
         public_matches:[],review_detail:{fixture:true}},{key:service,session:null}),true);
     }
-    await modal.getByRole("button",{name:"Päivitä lista"}).click();
-    const proposalList=modal.getByRole("heading",{name:"Omat ehdotukset",exact:true})
+    await modal.getByRole("button",{name:copy.refresh}).click();
+    const proposalList=modal.getByRole("heading",{name:copy.proposals,exact:true})
       .locator("xpath=following-sibling::ul[1]");
-    const proposalMore=modal.getByRole("button",{name:"Näytä lisää ehdotuksia"});
+    const proposalMore=modal.getByRole("button",{name:copy.moreProposals});
     await proposalMore.waitFor({timeout:15000});
     assert.equal(await proposalList.locator(":scope > li").count(),100,
       "First proposal page must have 100 rows");
     await proposalMore.focus();
     await page.keyboard.press("Enter");
-    await page.waitForFunction(() => {
+    await page.waitForFunction(label => {
       const heading=[...document.querySelectorAll("h3")]
-        .find(h=>h.textContent?.trim()==="Omat ehdotukset");
+        .find(h=>h.textContent?.trim()===label);
       const list=heading?.nextElementSibling;
       return list?.tagName==="UL" && list.children.length===101;
-    },null,{timeout:15000});
+    },copy.proposals,{timeout:15000});
     assert.equal(await proposalList.locator(":scope > li").count(),101);
     assert.equal(await proposalMore.count(),0,"Proposal load-more should disappear");
     const page0=await rpc("cursor_page",{kind:"proposals",after_cursor:null});
@@ -150,19 +157,20 @@ async function login(page,modal) {
       const row=modal.locator('[data-book-page-row="proposals"]:has(button[aria-label*="'+id+'"])');
       await row.waitFor();
       assert.equal(await row.count(),1);
-      assert.ok((await row.innerText()).includes("Vastaanotettu käsiteltäväksi"));
-      assert.ok(!/Ehdotus tarvitsee tarkennusta|Samankaltainen resepti löytyi/.test(await row.innerText()));
+      assert.ok((await row.innerText()).includes(copy.messages.review_pending));
+      const text = await row.innerText();
+      assert.ok(!text.includes(copy.messages.clarification_needed) && !text.includes(copy.messages.duplicate_blocked));
       const view={links:await row.getByRole("link").count(),
-        retry:await row.getByRole("button",{name:/Yritä tarkistusta uudelleen/}).count(),
-        withdraw:await row.getByRole("button",{name:/Peru ehdotus/}).count()};
+        retry:await row.getByRole("button",{name:copy.retryCheck+":"}).count(),
+        withdraw:await row.getByRole("button",{name:copy.withdraw+":"}).count()};
       assert.deepEqual(view,{links:0,retry:0,withdraw:1});
       return view;
     }
     assert.deepEqual(await visibleProjection(proposals[0]),await visibleProjection(proposals[100]));
-    await modal.getByRole("button",{name:"Päivitä lista"}).click();
+    await modal.getByRole("button",{name:copy.refresh}).click();
     await proposalMore.waitFor();
     await visibleProjection(proposals[100]);
-    await modal.getByRole("status").filter({hasText:"Lista päivitettiin."}).waitFor();
+    await modal.getByRole("status").filter({hasText:copy.refreshed}).waitFor();
     await proposalMore.click();
     await visibleProjection(proposals[0]);
     report.projection="PASS";
