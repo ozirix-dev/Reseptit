@@ -234,8 +234,38 @@ test("browser smoke: prerendered recipe pages, search filters, SEO, keyboard use
     await increaseFi.click();
     const flour = page.locator(".ingredient-list li").filter({ hasText: "Finnamyl Helmi" });
     assert.match(await flour.innerText(), /500 g pakkaus EAN 6430024961201/);
-    await page.goto(`${base}/bataatti-mustikkakakku/`);
-    assert.equal(await page.locator(".ingredient-list li").nth(1).innerText(), "5 isoa kananmunaa");
+    const gramPilotCases = [
+      { id: "bataatti-mustikkakakku", baseGrams: 250, nextGrams: 280 },
+      { id: "punajuuri-suklaakakku", baseGrams: 200, nextGrams: 220 },
+      { id: "bataattibrowniet", baseGrams: 100, nextGrams: 110 },
+    ] as const;
+    const gramPilotRoutes = {
+      fi: (id: string) => `/${id}/`,
+      en: (id: string) => `/en/recipes/${id}/`,
+      sv: (id: string) => `/sv/recept/${id}/`,
+      th: (id: string) => `/th/recipes/${id}/`,
+    } as const;
+    for (const recipe of gramPilotCases) {
+      for (const locale of ["fi", "en", "sv", "th"] as const) {
+        await page.goto(`${base}${gramPilotRoutes[locale](recipe.id)}`);
+        const eggRow = page.locator(".ingredient-list li").nth(1);
+        const copy = {
+          fi: (grams: number) => `${grams} g kananmunaa ilman kuorta`,
+          en: (grams: number) => `${grams} g egg without shell`,
+          sv: (grams: number) => `${grams} g ägg utan skal`,
+          th: (grams: number) => `${grams} กรัม ไข่ที่ไม่มีเปลือก`,
+        }[locale];
+        assert.equal(await eggRow.innerText(), copy(recipe.baseGrams), `${recipe.id}/${locale}: base grams`);
+        const structured = JSON.parse((await page.locator("#recipe-jsonld").textContent())!);
+        assert.equal(structured.recipeIngredient[1], copy(recipe.baseGrams), `${recipe.id}/${locale}: JSON-LD grams`);
+        await page.getByRole("button", { name: recipeUi[locale].increase, exact: true }).click();
+        assert.equal(await eggRow.innerText(), copy(recipe.nextGrams), `${recipe.id}/${locale}: rounded scaled grams`);
+        assert.equal(await page.getByText(toolUi[locale].eggFraction, { exact: true }).count(), 0, `${recipe.id}/${locale}: no fractional-egg hint`);
+        await page.emulateMedia({ media: "print" });
+        assert.equal(await eggRow.innerText(), copy(recipe.nextGrams), `${recipe.id}/${locale}: print uses rounded grams`);
+        await page.emulateMedia({ media: "screen" });
+      }
+    }
 
     await page.goto(`${base}/medu-vada/`);
     assert.match(await page.locator(".ingredient-list li").first().innerText(), /urad-dal-linssejä, kuorittuja ja halkaistuja/);

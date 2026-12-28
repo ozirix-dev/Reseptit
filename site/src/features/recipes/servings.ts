@@ -18,6 +18,12 @@ export function formatIngredientAmount(amount: number | null, servings: number, 
   return new Intl.NumberFormat(locale, precision).format(scaled);
 }
 
+/** Display-only rounding for marked kitchen rows. Calculations keep the unrounded amount. */
+export function roundGramsForDisplay(scaledGrams: number, stepG: number): number {
+  if (!(stepG > 0) || !Number.isFinite(scaledGrams)) throw new RangeError("Invalid gram rounding input");
+  return Math.round(scaledGrams / stepG) * stepG;
+}
+
 export const ingredientNumberLocales = { fi: "fi-FI", en: "en-GB", sv: "sv-SE", th: "th-TH" } as const;
 
 const kitchenFractions: Readonly<Record<string, string>> = {
@@ -47,12 +53,15 @@ function formatEggCount(numerator: number, denominator: number, locale: string):
 export function formatRecipeIngredient(
   ingredient: RecipeIngredient, servings: number, original: number, locale: RecipeLocale,
 ): string {
-  const { amount, unit, item, eggSingular, eggWeightWithoutShellG, note } = ingredient;
+  const { amount, unit, item, eggSingular, eggWeightWithoutShellG, eggGramsRoundingStepG, note } = ingredient;
   const numberLocale = ingredientNumberLocales[locale];
   if (amount === null) return note ? `${item}, ${note}` : item;
+  const scaledAmount = amount * Math.max(1, servings) / original;
   const quantity = eggSingular
     ? formatEggCount(amount * servings, original, numberLocale)
-    : formatIngredientAmount(amount, servings, original, numberLocale);
+    : eggGramsRoundingStepG !== undefined
+      ? formatIngredientAmount(roundGramsForDisplay(scaledAmount, eggGramsRoundingStepG), 1, 1, numberLocale)
+      : formatIngredientAmount(amount, servings, original, numberLocale);
   const eggUnits = amount * servings;
   const singularEgg = eggUnits === original || (locale === "en" && eggWeightWithoutShellG !== undefined && eggUnits < original);
   const name = eggSingular && singularEgg ? eggSingular : item;

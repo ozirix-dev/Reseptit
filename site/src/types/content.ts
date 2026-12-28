@@ -33,6 +33,8 @@ export interface RecipeIngredient {
   note?: string;
   eggSingular?: string;
   eggWeightWithoutShellG?: number;
+  /** Display-only rounding step for whole egg mass; canonical amount stays unrounded. */
+  eggGramsRoundingStepG?: number;
 }
 
 export interface RecipeImage {

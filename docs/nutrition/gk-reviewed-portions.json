@@ -2615,10 +2615,10 @@
     "publicSource": "https://github.com/ozirix-dev/Reseptit/blob/0ea9dce64ea0ea95d5915726802035685568358b/docs/nutrition/calculations/bataatti-mustikkakakku.json",
     "wholeCarbohydrateOnly": {
       "localizedScopeSha256": {
-        "en": "909f377b0d25d42f53841fe584b319860e950fb893dc72668594de1cb6602e69",
-        "fi": "f81aebf5be0c0380a5a0a3775c55fce13618cc4828f70f28213e1f6808ccfbd9",
-        "sv": "5a87735cdb67f59c49c06cdcff70f6e1739f7c29f4c9cf242bdf5fa81277addc",
-        "th": "e31f85994d4734e6c2d04de43a6f8c0f064c8089287ad23440fdbbbd36b64259"
+        "en": "1c844cbb3f687200eafe89036eccecd5f97d68c727c297461014322dfff74bfe",
+        "fi": "e668aa15b904ee1cc955e782b87731acda58c614a13c9b822bd8dd6d6bab1968",
+        "sv": "0b55485c30ff0c551e19f1eaca964bc10d611cb6a82963f3fc41fa1eed64362d",
+        "th": "7dfb79e94f7371b6a01292fc119b88a69f51e4c137a483c49dbf8de340f1bd21"
       }
     }
   },
@@ -3790,10 +3790,10 @@
     "publicSource": "https://github.com/ozirix-dev/Reseptit/blob/0ea9dce64ea0ea95d5915726802035685568358b/docs/nutrition/calculations/punajuuri-suklaakakku.json",
     "wholeCarbohydrateOnly": {
       "localizedScopeSha256": {
-        "en": "68475b71ed605f855d5c7a1ecfcecbf08858e6d053a3eee340af716590f61240",
-        "sv": "79aceccbee87db3df4249317b8ed74ed146d77b7666a4a4a2b23a4d4ca0a5f69",
-        "fi": "8fcbf23540a7717a4b069b122677dafde42977430609a32fa47973714e2e6920",
-        "th": "fc81f3bb66e9a1f5ad7f6688cd96e462cea22b6755e237b7ace7775c6c479387"
+        "en": "7f8e8e32ba48f7f14331a05986877200050113355bcd085aa8b79d0b7738dbf0",
+        "sv": "9ef77f610b3e0ae92ac244cc7f7def734f84e4784622b1eea514bc680ce6e74a",
+        "fi": "a04505c211e12989bef4425064d8d0fb304f8ef602daea6c444bdb02a314019f",
+        "th": "8bef02e3d368faa0b045aed80c0ca0f3b9a73e9aa9cff598c270d176d6d5d018"
       }
     },
     "ingredientPortion": {
@@ -4089,10 +4089,10 @@
     },
     "wholeCarbohydrateOnly": {
       "localizedScopeSha256": {
-        "fi": "41d8f790584ff58e77e8ccc95acd1911cf5755b0c0bb825d2e666163d14e89f9",
-        "en": "bbe23358c55a2b9747775796ff0464bc2a4e70489bbe93b397715148473ccc48",
-        "sv": "978364884445d44fe46d6de1a08409a88d8065e42f9473e17e54f6135b67ba64",
-        "th": "7bccc5abadc2fd1c01c2828eb126437e2c96b3171a31533baf82e1948231fdec"
+        "fi": "2afddfe0a2d8d28453d919b0c0a467197dcaa118b9e494c5b57d890db7df213e",
+        "en": "269e8a6ce091f752ee7ccde8a6fc42553d449191df339a3f81c4c5dff93195f0",
+        "sv": "10833a47e5cf8662667bb0249f2753dc154452cfc062ac2edc96cef2e85962e0",
+        "th": "76b554fd703216c6c87b6e22a4d6acee3efa565f1bbb81ec82342f744a8a6ed4"
       },
       "preparationChoices": {
         "index": 0,

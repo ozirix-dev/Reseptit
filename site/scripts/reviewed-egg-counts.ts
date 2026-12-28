@@ -5,8 +5,6 @@ type ReviewedEggCount = readonly [grams: number, count: number, showEdibleWeight
 export const reviewedEggCounts: Readonly<Record<string, Readonly<Partial<Record<number, ReviewedEggCount>>>>> = {
   "avokado-perunasampylat": { 2: [100, 2], 6: [17, 1] },
   "bataatti-banaanileipa": { 2: [100, 2] },
-  "bataatti-mustikkakakku": { 1: [250, 5] },
-  "bataattibrowniet": { 1: [100, 2] },
   "bataattiletut": { 1: [100, 2] },
   "belgialainen-proteiini-vohveli": { 2: [165, 3] },
   "hampurilaissampylat-moomie": { 3: [55, 1] },
@@ -47,7 +45,6 @@ export const reviewedEggCounts: Readonly<Record<string, Readonly<Partial<Record<
   "pohjoisafrikkalainen-harissa-shakshuka": { 0: [110, 2, true] },
   "pohjoisafrikkalainen-lablabi": { 3: [110, 2, true] },
   "proteiinivihannes-sose": { 6: [165, 3] },
-  "punajuuri-suklaakakku": { 1: [200, 4] },
   "raejuusto-uunimunakas": { 0: [550, 10, true] },
   "raejuustobagelit-ilman-kohotusta": { 4: [55, 1] },
   "raejuustopizza-kaurajauhopohjalla": { 1: [110, 2] },
@@ -66,6 +63,20 @@ export const reviewedEggCounts: Readonly<Record<string, Readonly<Partial<Record<
   "vhh-lihamureke": { 2: [110, 2, true] },
   "vietnamilainen-banh-bao-kananmunalla-punnittu-v2": { 9: [50, 1] },
   "yangzhou-paistettu-riisi": { 1: [110, 2, true] },
+};
+
+// Pilot: display these whole-egg rows as shell-free grams rounded to the recipe-specific
+// step for each displayed batch size. The canonical gram row, nutrition calculations and
+// GK inputs remain untouched. Keep [canonical grams, rounding step] separate: they are
+// different quantities and must never be inferred from each other.
+// Small-batch relative display error is pinned by egg-gram-pilot.test.ts: worst cases are
+// 4 % (bataatti-mustikkakakku), 0 % (punajuuri-suklaakakku) and 10 % (bataattibrowniet at
+// 1–2 servings). A new row may not exceed the tested 10 % bound without explicit review.
+type RoundedEggGramRow = readonly [grams: number, roundingStepG: number];
+export const roundedEggGramRows: Readonly<Record<string, Readonly<Partial<Record<number, RoundedEggGramRow>>>>> = {
+  "bataatti-mustikkakakku": { 1: [250, 5] },
+  "punajuuri-suklaakakku": { 1: [200, 5] },
+  "bataattibrowniet": { 1: [100, 5] },
 };
 
 export const weighedEggRows: Readonly<Record<string, readonly number[]>> = {
