@@ -72,3 +72,39 @@ test("search retry preserves keyboard focus and releases it when the user moves"
     });
   }
 });
+
+test("a near title is labelled separately and the original query stays editable in each language", async (t) => {
+  const server = await localImageServer("dist");
+  t.after(() => server.close());
+  const browser = await launchBrowser();
+  t.after(() => browser.close());
+  for (const [path, query, notice, exact] of [
+    ["/", "caponatta", "Ei täsmällisiä osumia", "caponata"],
+    ["/en/recipes/", "caponatta", "No exact matches", "caponata"],
+    ["/sv/recept/", "caponatta", "Inga exakta träffar", "caponata"],
+    ["/th/recipes/", "คาโปนาตต้า", "ไม่พบผลลัพธ์ที่ตรงกับ", "คาโปนาต้า"],
+  ]) {
+    const page = await browser.newPage({ viewport: { width: 360, height: 800 } });
+    try {
+      await page.goto(server.base + path);
+      const search = page.getByRole("searchbox");
+      const message = page.locator(".recipe-search-status[role=status]").filter({ hasText: notice });
+      const link = page.locator(".recipe-card__link[href='" + path + "caponata/']");
+      await search.fill(query);
+      await message.waitFor();
+      assert.ok((await message.innerText()).includes(query));
+      assert.ok((await message.innerText()).includes("1"));
+      await link.waitFor();
+      assert.equal(await search.inputValue(), query);
+      assert.equal(new URL(page.url()).searchParams.get("q"), query);
+      assert.equal(await search.evaluate(el => el === document.activeElement), true);
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true);
+      await search.fill(exact);
+      await message.waitFor({ state: "hidden" });
+      await link.waitFor();
+      assert.equal(new URL(page.url()).searchParams.get("q"), exact);
+    } finally {
+      await page.close();
+    }
+  }
+});

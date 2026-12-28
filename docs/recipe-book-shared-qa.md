@@ -27,7 +27,7 @@ ja palaavan käyttäjän viesti erikseen. Erillisessä paikallisessa Supabase-aj
 `SUPABASE_WORKDIR` osoittaa testiprojektin juureen. Käytä samaa asetusta
 kaikissa vaiheissa ja palauta muuttujat ajon jälkeen.
 
-**Ympäristö:** nykyinen paikallinen Supabase (API 127.0.0.1:58521), Mailpit (58524), selainpreview (4173), Brave, Node, Playwright. Pages-testi käyttää myös Wrangleria (4174) ja paikallista `site/dist`-rakennetta. Runnerit tekevät omat tiukemmat ympäristötarkistuksensa. `-CheckOnly` tarkistaa vain repon HEADin ja käynnistimen olemassaolon; se ei ole täydellinen palvelutarkistus.
+**Ympäristö:** nykyinen paikallinen Supabase (API 127.0.0.1:58521), Mailpit (58524), selainpreview (4173), Brave, Node.js ja Playwright. Käytä esimerkiksi Node.js 24 LTS:ää. Node.js 22 -sarjan vähimmäisversio on 22.18.0, koska `recipe-book-qa-locale.cjs` lataa TypeScript-tiedostot suoraan. Pages-testi käyttää myös Wrangleria (4174) ja paikallista `site/dist`-rakennetta. Runnerit tekevät omat tiukemmat ympäristötarkistuksensa. `-CheckOnly` tarkistaa vain repon HEADin ja käynnistimen olemassaolon; se ei ole täydellinen palvelutarkistus.
 
 **Testiaineisto:** synteettiset yksityiset käyttäjät ja reseptit; runnerien `finally`-siivous. Tarkista raportin `cleanup` ja `editorGrantCleanup` ennen uusintaa. Jos siivous epäonnistuu, älä käynnistä testiä uudelleen ennen jäännöstietojen selvittämistä. Älä käytä tuotantoavaimia tai nollaa DB:tä.
 

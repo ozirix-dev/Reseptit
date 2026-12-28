@@ -22,14 +22,14 @@ tags:
 - kakku
 image:
   src: leivonnaiset/bataatti-mustikkakakku.webp
-  alt: A round golden brown sweet potato blueberry cake with a cut piece showing blueberries
+  alt: A round, golden-brown sweet potato cake with blueberries visible in a cut slice
   width: 1600
   height: 900
 ingredients:
 - amount: 440
   unit: g
   item: cooked sweet potato
-  note: oven-cooked, peeled and cooled pulp, from about two sweet potatoes
+  note: roasted, peeled and cooled flesh from about two sweet potatoes
 - amount: 250
   unit: g
   item: egg without shell
@@ -48,8 +48,8 @@ ingredients:
   note: about 4 tbsp
 - amount: 115
   unit: g
-  item: domestic frozen blueberries
-  note: more with ice
+  item: frozen blueberries from Finland
+  note: add while still frozen
 source_language: fi
 translation_of: bataatti-mustikkakakku
 source_recipe: reseptit/leivonnaiset/bataatti-mustikkakakku.md
@@ -59,19 +59,19 @@ source_recipe: reseptit/leivonnaiset/bataatti-mustikkakakku.md
 
 ## Description
 
-Cooked sweet potato makes the cake juicy and gives it a warm orange hue. The frozen blueberries are mixed into the dough last, leaving the berries visible in the cut pieces.
+Cooked sweet potato keeps the cake moist and gives it a warm orange colour. Fold in the frozen blueberries last so you can see the berries in each slice.
 
 ## Instructions
 
-1. Preheat the oven to 175°C with constant heat. Line the bottom and sides of a 20 cm round cake tin with baking paper.
-2. Puree the ripe, peeled and cooled sweet potato until smooth. Beat the eggs and maple syrup into it. Mix cinnamon and baking powder together, Sift them into the dough and mix until smooth.
-3. Using a spatula, fold the frozen domestic blueberries into the dough. Pour the dough into the pan and smooth the surface.
-4. Bake on the middle level of the oven for about 35–40 minutes. The cake is ready when the surface is golden brown, the center has congealed and its internal temperature is at least 71 °C. If necessary, continue baking for a few minutes.
-5. Let the cake cool in the pan on a wire rack before cutting. Cut into eight pieces.
+1. Preheat the oven to 175 °C using top and bottom heat. Line the base and sides of a 20 cm round cake tin with baking paper.
+2. Purée the cooked, peeled and cooled sweet potato until smooth. Whisk in the eggs and maple syrup. Combine the cinnamon and baking powder, sift them into the batter and mix until smooth.
+3. Use a spatula to fold the still-frozen blueberries from Finland into the batter. Pour the batter into the tin and smooth the top.
+4. Bake on the middle shelf for about 35–40 minutes. The cake is ready when the top is golden brown, the centre has set and the temperature at the centre is at least 71 °C. Bake for a few more minutes if needed.
+5. Let the cake cool in the tin on a wire rack before cutting it into eight slices.
 
 ## Notes
 
-- The indicated time is an estimate for previously cooked, cooled sweet potatoes. If you start with raw sweet potatoes, cut them in half and cook cut side down on baking paper at 200 °C until a fork easily sinks into the flesh. Allow to cool, scoop out the flesh and weigh 440 g.
-- Contains egg. If you use foreign frozen berries instead of domestic blueberries, boil them first for 2 minutes and cool before adding to the dough. [The Food Agency's instructions for heating frozen berries](https://www.ruokavirasto.fi/elintarvikkeet/ohjeita-kuluttajille/turvallisen-kayton-ohjeet/ulkomaiset-pakastemarjat/) · [Internal heat of egg dishes](https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures)
-- The instructions are a weighted adaptation of the six ingredients in the video and the written comparison instructions. [Wellness Tips USA's Reel](https://www.facebook.com/reel/2155888158647891) · [Granny Ruth's written instructions](https://grannyruthsredflags.com/blogs/news/flourless-sweet-potato-blueberry-cake)
-- The image is a perception image made with artificial intelligence.
+- The estimated time assumes the sweet potatoes are already cooked and cool. If starting with raw sweet potatoes, halve them and roast them cut side down on baking paper at 200 °C until a fork slides easily into the flesh. Let them cool, scoop out the flesh and weigh out 440 g.
+- Contains egg. If you use frozen berries from outside Finland instead of Finnish blueberries, boil them for 2 minutes and let them cool before adding them to the batter. [Finnish Food Authority guidance on heating frozen berries](https://www.ruokavirasto.fi/elintarvikkeet/ohjeita-kuluttajille/turvallisen-kayton-ohjeet/ulkomaiset-pakastemarjat/) · [Safe internal temperature for egg dishes](https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures)
+- This recipe uses ingredients measured by weight and is adapted from the six ingredients in the video and the written recipe. [Wellness Tips USA reel](https://www.facebook.com/reel/2155888158647891) · [Granny Ruth’s written recipe](https://grannyruthsredflags.com/blogs/news/flourless-sweet-potato-blueberry-cake)
+- AI-generated illustration.
