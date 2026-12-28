@@ -11,7 +11,8 @@ import "./home-preview.css";
 import { isRecipavoHeroEnabled, recipavoHeroCopy } from "./recipavo-hero";
 import { toolUi } from "./recipe-tools";
 import { cuisines, ingredientGroups } from "@/content/recipe-facets";
-import { emptyRecipeFilters, filterRecipes, parseRecipeFilters, recipeFiltersToSearch, type RecipeCategory, type RecipeDietFilter, type RecipeFilters, type GlycemicLoadFilterCategory, type SearchRecipe } from "./recipe-search";
+import { emptyRecipeFilters, parseRecipeFilters, recipeFiltersToSearch, type RecipeCategory, type RecipeDietFilter, type RecipeFilters, type GlycemicLoadFilterCategory, type SearchRecipe } from "./recipe-search";
+import { searchWithSuggestions, suggestionMessage } from "./recipe-suggestions";
 import { glycemicLoadFilterCategories } from "@/generated/glycemic-load-filters.generated";
 
 import type { RecipeSummary } from "@/content/route-data";
@@ -111,8 +112,9 @@ export function RecipesPage({ locale }: { locale: RecipeLocale }) {
     }
   }, [loadedSearch, location.key, searchFile]);
   const entries = loadedSearch?.entries;
-  const filteredRecipes = useMemo(() => entries && filterRecipes(entries, filters, locale, glycemicLoadFilterCategories),
+  const result = useMemo(() => entries && searchWithSuggestions(entries, filters, locale, glycemicLoadFilterCategories),
     [entries, filters, locale]);
+  const filteredRecipes = result?.recipes;
   const requestedPage = new URLSearchParams(location.search).get("page") ?? "";
   const lastPage = Math.max(1, Math.ceil((filteredRecipes?.length ?? 0) / recipeLibraryPageSize));
   const currentPage = /^[1-9][0-9]*$/.test(requestedPage) ? Math.min(lastPage, Number(requestedPage)) : 1;
@@ -135,7 +137,8 @@ export function RecipesPage({ locale }: { locale: RecipeLocale }) {
   const homeText = homepageLabels[locale];
   const paginationText = libraryCopy[locale];
   const searchStatus = !hasActiveFilters ? "" : !loadedSearch ? paginationText.loading :
-    !filteredRecipes ? "" : filteredRecipes.length === 0 ? labels.noResults : labels.results(filteredRecipes.length);
+    !filteredRecipes ? "" : filteredRecipes.length === 0 ? labels.noResults :
+    result?.suggested ? suggestionMessage(locale, filters.query, filteredRecipes.length) : labels.results(filteredRecipes.length);
   const searchPageLink = (page: number) => recipeIndexPath(locale) + recipeFiltersToSearch(filters) + (page === 1 ? "" : "&page=" + page);
 
   let results;
