@@ -169,6 +169,22 @@ async function login(page,dialog,role){
       assert.equal(own.proposals.find(p=>p.id===proposals[fixtureIndex].id)?.status,decision,
         "Owner status did not update for "+decision);
     }
+    // A revoked editor's existing session must immediately lose both UI and API access.
+    revokeEditor(editorId);
+    report.editorGrantCleanup="PASS";
+    await assert.rejects(rpc("cursor_page",{kind:"editorial",after_cursor:null},editor.access_token),
+      /cursor_page HTTP 403 42501/);
+    await assert.rejects(rpc("page",{kind:"editorial",page_offset:0},editor.access_token),
+      /page HTTP 403 42501/);
+    await assert.rejects(rpc("editorial",{},editor.access_token), /editorial HTTP 403 42501/);
+    await assert.rejects(rpc("editorial",{proposal_id:proposals[0].id,
+      expected_revision:created[0].recipe.revision,decision:"rejected"},editor.access_token),
+      /editorial HTTP 403 42501/);
+    await dialog.getByRole("button",{name:copy.refresh,exact:true}).click();
+    await heading.waitFor({state:"detached",timeout:10000});
+    assert.equal(await rows.count(),0);
+    await dialog.getByRole("heading",{name:copy.recipes,exact:true}).waitFor();
+    report.revokedSession="PASS";
     await assertPreviewBuild();
     report.appBuild="PASS";
     report.decisions="PASS";

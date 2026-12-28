@@ -61,7 +61,7 @@ module.exports = async (page, fixtures, beforeMobile) => {
  const loggedInOverflow=await modal.evaluate(el=>({width:el.scrollWidth,client:el.clientWidth}));
  if(loggedInOverflow.width>loggedInOverflow.client+1)throw Error('Authenticated form horizontal overflow at native zoom');
  for(const name of [copy.name,copy.servings,copy.notes]) {
-   const input=modal.getByLabel(name,{exact:name!==copy.notes});
+   const input=modal.getByLabel(name,{exact:true});
    if(!await input.isVisible())throw Error('Authenticated form field hidden: '+name);
  }
  const title='QA '+runId;
@@ -79,7 +79,7 @@ module.exports = async (page, fixtures, beforeMobile) => {
  await modal.getByRole('button',{name:title+' v2',exact:true}).waitFor({state:'detached',timeout:7000});
  await modal.getByLabel(copy.name).fill(title+' eristys');
  const privateNote='SALAINEN-MUISTIINPANO-'+runId;
- await modal.getByLabel(copy.notes).fill(privateNote);
+ await modal.getByRole('textbox',{name:copy.notes,exact:true}).fill(privateNote);
  await modal.getByRole('button',{name:copy.save}).click();
  await modal.getByRole('button',{name:title+' eristys',exact:true}).waitFor({timeout:7000});
  // The preview has no Pages Function; proposal remains recoverable in 'checking'.
@@ -91,7 +91,7 @@ module.exports = async (page, fixtures, beforeMobile) => {
  await modal.getByRole('button',{name:title+' eristys',exact:true}).click();
  const openedResponse=await recipeRead;
  if(!openedResponse.ok())throw Error('recipe-open phase: read RPC returned '+openedResponse.status());
- const privateNotes=modal.getByLabel(copy.notes);
+ const privateNotes=modal.getByRole('textbox',{name:copy.notes,exact:true});
  await page.waitForFunction(expected => {
    const el=document.querySelector('dialog.recipe-book-dialog textarea[maxlength="6000"]');
    return el?.value===expected;
@@ -111,9 +111,10 @@ module.exports = async (page, fixtures, beforeMobile) => {
  await modal.locator('[data-book-page-row="proposals"]').filter({hasText:copy.messages.withdrawn}).waitFor({timeout:7000});
  await modal.getByRole('button',{name:copy.logout}).click();
  await login('b');
+ await modal.getByText(copy.empty,{exact:true}).waitFor({timeout:7000});
  if(await modal.getByRole('button',{name:title+' eristys',exact:true}).count())throw Error('Cross-account recipe disclosure');
  if(await modal.locator('[data-book-page-row="proposals"]').count())throw Error('Cross-account proposal status disclosure');
- if(await modal.getByText(privateNote,{exact:true}).count())throw Error('Cross-account private note disclosure');
+ if(await privateNotes.inputValue() || await modal.getByText(privateNote,{exact:true}).count())throw Error('Cross-account private note disclosure');
  // Mobile-width regression: the authenticated dialog must remain usable without horizontal clipping.
  await beforeMobile();
  await page.setViewportSize({width:375,height:667});

@@ -181,3 +181,6 @@ site/src/generated/glycemic-load-filters.generated.ts
 
 # Local Pages runtime artifacts
 /site/.wrangler/
+
+# Local-only browser and runtime receipts can include test identities.
+/qa-results/*.json
