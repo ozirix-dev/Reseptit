@@ -2615,10 +2615,10 @@
     "publicSource": "https://github.com/ozirix-dev/Reseptit/blob/0ea9dce64ea0ea95d5915726802035685568358b/docs/nutrition/calculations/bataatti-mustikkakakku.json",
     "wholeCarbohydrateOnly": {
       "localizedScopeSha256": {
-        "en": "1c844cbb3f687200eafe89036eccecd5f97d68c727c297461014322dfff74bfe",
+        "en": "76e54637b36f469cf986e968f54a46164ce876579960fea4f28cf13c01b4fba1",
         "fi": "e668aa15b904ee1cc955e782b87731acda58c614a13c9b822bd8dd6d6bab1968",
-        "sv": "0b55485c30ff0c551e19f1eaca964bc10d611cb6a82963f3fc41fa1eed64362d",
-        "th": "7dfb79e94f7371b6a01292fc119b88a69f51e4c137a483c49dbf8de340f1bd21"
+        "sv": "6d953ee1f68578173c303e71dac6bb0619969f113179aa27af2eccc12edaaf21",
+        "th": "69168771a5c8a2e5804d9065d5e063fadd9688b90445a5910d92a93d9eb503a6"
       }
     }
   },
