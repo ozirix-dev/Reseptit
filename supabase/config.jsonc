@@ -29,11 +29,11 @@
       "otp_length": 6,
       "template": {
         "magic_link": {
-          "subject": "Recipavon kertakoodi",
+          "subject": "Recipavo · Kertakoodi / Sign-in code / Engångskod / รหัสเข้าสู่ระบบ",
           "content_path": "./supabase/templates/recipe-book-otp.html"
         },
         "confirmation": {
-          "subject": "Recipavon kertakoodi",
+          "subject": "Recipavo · Kertakoodi / Sign-in code / Engångskod / รหัสเข้าสู่ระบบ",
           "content_path": "./supabase/templates/recipe-book-otp.html"
         }
       }

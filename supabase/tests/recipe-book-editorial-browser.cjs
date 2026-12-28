@@ -16,7 +16,7 @@ const pub=process.env.BOOK_TEST_PUBLISHABLE, service=process.env.BOOK_TEST_SERVI
 assert.ok(pub&&service,"Local Supabase keys missing");
 const prefix="qa-editor-"+randomUUID();
 const created=[];
-let browser,ownerToken,editorId,granted=false;
+let browser,editorId,granted=false;
 const report={test:"recipe-book-editorial-browser",head,startedAt:new Date().toISOString(),
   editorial:"BLOCKED",decisions:"BLOCKED",cleanup:"NOT_RUN",editorGrantCleanup:"NOT_NEEDED",error:null};
 const write=(action,target,expected_revision,value)=>({
@@ -96,27 +96,34 @@ async function login(page,dialog,role){
   try{
     fixtures=createFixtureAdmin();
     browser=await chromium.launch({executablePath:process.env.BRAVE_PATH,headless:false});
-    const context=await browser.newContext({viewport:{width:1280,height:800},serviceWorkers:"block"});
-    await context.route("**/*",route=>[base,api,mail].includes(new URL(route.request().url()).origin)
-      ?route.continue():route.abort());
-    const page=await context.newPage();
-    const assertPreviewBuild=await observePreviewBuild(page,base,head);
-    await page.goto(base);
-    await assertPreviewBuild();
-    await page.locator(".site-footer").getByRole("button",{name:"Oma reseptikirja",exact:true}).click();
-    const dialog=page.getByRole("dialog",{name:"Oma reseptikirja"});
-    const owner=await login(page,dialog,"owner");
-    ownerToken=owner.access_token;
+    async function openBook(role) {
+      // Keep each owner signed in in an isolated context for status checks and cleanup.
+      const context=await browser.newContext({viewport:{width:1280,height:800},serviceWorkers:"block"});
+      await context.route("**/*",route=>[base,api,mail].includes(new URL(route.request().url()).origin)
+        ?route.continue():route.abort());
+      const page=await context.newPage();
+      const assertPreviewBuild=await observePreviewBuild(page,base,head);
+      await page.goto(base);
+      await assertPreviewBuild();
+      await page.locator(".site-footer").getByRole("button",{name:"Oma reseptikirja",exact:true}).click();
+      const dialog=page.getByRole("dialog",{name:"Oma reseptikirja"});
+      const session=await login(page,dialog,role);
+      return {page,dialog,session,assertPreviewBuild};
+    }
     const value={title:"",ingredients:[{item:"porkkana",amount:null,unit:""}],
       instructions:["Kypsennä."],servings:null,sourceUrl:null,notes:prefix+"-PRIVATE"};
     const proposals=[];
+    // The global queue crosses the 100-row cursor with at most 20 open per owner.
+    let owner;
     for(let i=0;i<101;i++){
+      if(i%20===0)owner=(await openBook("owner-"+Math.floor(i/20))).session;
+      const ownerToken=owner.access_token;
       const recipe=await rpc("write",write("create",null,null,
         {...value,title:prefix+"-"+String(i).padStart(3,"0")}),ownerToken);
-      created.push(recipe);
+      created.push({recipe,ownerToken});
       recordRuntimeRecovery("recipe",recipe.id);
       const proposal=await rpc("write",write("propose",recipe.id,recipe.revision,null),ownerToken);
-      proposals.push(proposal);
+      proposals.push({id:proposal.id,ownerToken});
       recordRuntimeRecovery("proposal",proposal.id);
       const args={proposal_id:proposal.id,submitter:owner.user.id};
       const input=await rpc("check_input",args,null,service);
@@ -125,8 +132,7 @@ async function login(page,dialog,role){
         assessment:"owner_review_pending",visible_assessment:"review_pending",corpus_revision:head,
         public_matches:[],review_detail:{fixture:true}},null,service),true);
     }
-    await dialog.getByRole("button",{name:"Kirjaudu ulos"}).click();
-    const editor=await login(page,dialog,"editor");
+    const {page,dialog,session:editor,assertPreviewBuild}=await openBook("editor");
     editorId=editor.user.id;
     grantEditor(editorId);
     await dialog.getByRole("button",{name:"Päivitä lista"}).click();
@@ -158,7 +164,7 @@ async function login(page,dialog,role){
       const article=dialog.locator("article").filter({has:page.getByRole("heading",{name:title,exact:true})});
       await article.getByRole("button",{name:label,exact:true}).click();
       await article.waitFor({state:"detached",timeout:15000});
-      const own=await rpc("read",{},ownerToken);
+      const own=await rpc("read",{},proposals[fixtureIndex].ownerToken);
       assert.equal(own.proposals.find(p=>p.id===proposals[fixtureIndex].id)?.status,decision,
         "Owner status did not update for "+decision);
     }
@@ -175,9 +181,9 @@ async function login(page,dialog,role){
       try{revokeEditor(editorId);report.editorGrantCleanup="PASS";}
       catch(error){report.editorGrantCleanup="FAIL";report.editorGrantError=String(error?.message||error);}
     }
-    if(ownerToken){
+    if(created.length){
       const failures=[];
-      for(const item of created.reverse()){
+      for(const {recipe:item,ownerToken} of created.reverse()){
         try{await rpc("write",write("delete",item.id,item.revision,null),ownerToken);}
         catch(error){failures.push({id:item.id,error:String(error?.message||error)});}
       }

@@ -112,6 +112,12 @@ async function login(page,modal) {
       });
       proposals.push(proposed.id);
       recordRuntimeRecovery("proposal",proposed.id);
+      // Keep just the first and last open. Withdrawn rows remain in the
+      // owner's history without exceeding the 20-open-proposal limit.
+      if (proposals.length > 1 && proposals.length < created.length) {
+        const receipt = await rpc("write",write("withdraw",proposed.id,proposed.revision,null));
+        assert.equal(receipt.status,"withdrawn");
+      }
     }
     // Both rows have the same submitter projection; only the internal gate differs.
     // They exercise the first and second cursor pages through the real local DB.

@@ -26,7 +26,7 @@ import { createRoot } from "react-dom/client";
 import RecipeBookDialog from "@/features/recipe-book/RecipeBookDialog";
 import "@/styles.css";
 const root = createRoot(document.getElementById("root"));
-root.render(<RecipeBookDialog config={{url:location.origin+"/__book_test_api__",key:crypto.randomUUID()}} onClose={()=>root.unmount()} />);`;
+root.render(<RecipeBookDialog locale="fi" config={{url:location.origin+"/__book_test_api__",key:crypto.randomUUID()}} onClose={()=>root.unmount()} />);`;
   // Match the established navigation fixture: finish bundling the real dialog
   // and CSS before opening a page. No cold dev-optimizer reload can race login.
   const result = await build({
