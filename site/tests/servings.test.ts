@@ -30,7 +30,7 @@ test("scaling preserves recipe units and localizes original, half and double amo
   assert.equal(formatRecipeIngredient({ amount: 1.25, unit: "dl", item: "kermaa" }, 8, 4, "en"), "2.5 dl kermaa");
 });
 
-test("whole eggs use kitchen fractions and whole eggs while marked baking grams round by five", () => {
+test("whole-egg rows use kitchen fractions while marked baking grams round by five", () => {
   const eggs = { amount: 3, unit: "", item: "kananmunaa", eggSingular: "kananmuna" };
   assert.equal(formatRecipeIngredient(eggs, 2, 2, "fi"), "3 kananmunaa");
   assert.equal(formatRecipeIngredient(eggs, 1, 2, "fi"), "1 ½ kananmunaa");
