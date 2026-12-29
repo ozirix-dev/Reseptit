@@ -160,6 +160,8 @@ button { font: inherit; }
 .serving-control button { width: 2.5rem; height: 2.5rem; border: 1px solid var(--line); border-radius: 50%; background: white; color: #19332e; font-size: 1.3rem; cursor: pointer; }
 .serving-control button:disabled { opacity: .45; cursor: not-allowed; }
 .serving-control output { min-width: 1.5rem; text-align: center; font-weight: 700; }
+.serving-control .serving-control__reset { flex: 0 1 auto; width: auto; min-width: 0; max-width: 100%; height: 44px; padding: 0 .75rem; border-radius: .6rem; font-size: .85rem; }
+.recipe-scaling-guidance { max-width: 72ch; margin: 0; }
 .ingredient-list { display: grid; gap: .55rem; margin: 0; padding-left: 1.2rem; }
 .ingredient-list li { padding-left: .15rem; }
 .nutrition-list { display: grid; gap: .2rem; margin: 0; }

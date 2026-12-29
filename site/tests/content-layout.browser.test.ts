@@ -52,13 +52,18 @@ test("multilingual content, image loading, responsive layout and JavaScript-free
           await page.setViewportSize({ width, height: 900 });
           assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `${route} ${width}`);
           if (route !== index) {
-            const buttons = await page.locator(".serving-control button").evaluateAll(nodes => nodes.map(node => {
+            const buttons = await page.locator(".serving-control button:not(.serving-control__reset)").evaluateAll(nodes => nodes.map(node => {
               const { width, height, y } = node.getBoundingClientRect();
               return { width, height, y };
             }));
-            assert.equal(buttons.length, 2, `${route} ${width}: serving controls`);
-            assert.ok(buttons.every(box => box.width >= 44 && box.height >= 44), `${route} ${width}: 44px buttons`);
-            assert.ok(Math.abs(buttons[0]!.y - buttons[1]!.y) <= 1, `${route} ${width}: buttons on one row`);
+            assert.equal(buttons.length, 2, `${route} ${width}: serving step controls`);
+            assert.ok(buttons.every(box => box.width >= 44 && box.height >= 44), `${route} ${width}: 44px step buttons`);
+            assert.ok(Math.abs(buttons[0]!.y - buttons[1]!.y) <= 1, `${route} ${width}: step buttons on one row`);
+            const reset = await page.locator(".serving-control__reset").evaluate(node => {
+              const { width, height } = node.getBoundingClientRect();
+              return { width, height };
+            });
+            assert.ok(reset.width >= 44 && reset.height >= 44, `${route} ${width}: 44px reset button`);
             const panels = await page.locator(".recipe-ingredients, .recipe-instructions, .recipe-nutrition").evaluateAll(nodes =>
               nodes.map(node => { const { x, y, width, height } = node.getBoundingClientRect(); return { x, y, width, height }; }));
             assert.equal(panels.length, 3);
@@ -452,7 +457,7 @@ test("production pages send no browser analytics for any previous choice", async
       await page.getByText(privacyCopy.fi.traffic).waitFor();
       const tab = await context.newPage();
       await tab.goto(production.baseUrl + recipe.routePath);
-      await tab.locator(".serving-control button").last().click();
+      await tab.locator(".serving-control button:not(.serving-control__reset)").last().click();
       await tab.waitForLoadState("networkidle");
       for (const current of [page, tab]) {
         assert.equal(await current.locator(".analytics-prompt, .privacy-choice").count(), 0);
