@@ -4,7 +4,7 @@ recipe_id: inkivaarinen-punajuuri-suklaakakku
 url_slug: inkivaarinen-punajuuri-suklaakakku
 category: leivonnainen
 language: fi
-status: draft
+status: published
 main_ingredient: [punajuuri, mantelijauho, kaakao]
 cooking_method: [keittäminen, uuni]
 tags: [punajuuri, suklaakakku, inkivääri, hunaja]
@@ -36,7 +36,7 @@ ingredients:
     unit: tl
     item: hienoksi raastettua tuoretta inkivääriä
 servings: 8
-time_total_min: null
+time_total_min: 180
 carbs_net_per_serving_g: null
 carbs_total_per_serving_g: null
 protein_per_serving_g: null
@@ -45,9 +45,7 @@ fat_per_serving_g: null
 
 # Inkiväärinen punajuuri-suklaakakku
 
-## Kuvaus
-
-Tässä kakussa kaakao ja tuore inkivääri maustavat sileän punajuurisoseen. Tavoitteena on tiivis, kostea sisus. Leikkaa kakku vasta jäähtyneenä, jotta palat pysyvät koossa.
+Tässä kakussa kaakao ja tuore inkivääri maustavat sileän punajuurisoseen. Mantelijauho antaa kakulle rakennetta ilman vehnäjauhoja. Leikkaa kakku vasta jäähtyneenä, jotta palat pysyvät koossa.
 
 ## Valmistus
 
@@ -55,12 +53,13 @@ Tässä kakussa kaakao ja tuore inkivääri maustavat sileän punajuurisoseen. T
 2. Valuta punajuuret huolellisesti. Punnitse ainesluettelon mukainen määrä ja soseuta sileäksi lisäämättä vettä.
 3. Kuumenna uuni 175 °C:seen tasalämmöllä. Vuoraa pyöreä vuoka leivinpaperilla. Perusannokselle sopiva lähtökohta on halkaisijaltaan 20 cm:n vuoka. Jos muutat annosmäärää, valitse vuoka tai useampi vuoka niin, että taikinakerros pysyy noin 2–3 cm:n paksuisena.
 4. Sekoita munat, hunaja ja inkivääriraaste punajuurisoseeseen. Siivilöi kaakao ja leivinjauhe mantelijauhon joukkoon. Sekoita kuivat aineet keskenään ja kääntele ne soseeseen.
-5. Levitä taikina tasaisesti vuokaan. Paista keskitasolla arviolta 30–40 minuuttia. Tarkista kypsyys ensimmäisen kerran 30 minuutin kohdalla. Jos keskusta hyllyy tai tikkuun tarttuu juoksevaa taikinaa, jatka paistamista muutama minuutti kerrallaan. Kypsästä kakusta tikkuun saa jäädä kosteita muruja.
-6. Anna kakun jäähtyä vuoassa ennen kuin nostat sen leivinpaperin avulla tarjoiluvadille. Leikkaa annosmäärän mukaisiin yhtä suuriin paloihin.
+5. Levitä taikina tasaisesti vuokaan. Paista keskitasolla arviolta 30–40 minuuttia. Tarkista kypsyys ensimmäisen kerran 30 minuutin kohdalla. Jos keskusta hyllyy tai tikkuun tarttuu juoksevaa taikinaa, jatka paistamista muutama minuutti kerrallaan. Varmista tarvittaessa mittarilla, että kakun keskusta on vähintään 71 °C. Kypsästä kakusta tikkuun saa jäädä kosteita muruja.
+6. Anna kakun jäähtyä vuoassa ennen kuin nostat sen leivinpaperin avulla tarjoiluvadille. Leikkaa kakku yhtä suuriin annospaloihin.
 
 ## Muistiinpanot
 
+- Varaa kakkuun noin kolme tuntia, kun keität punajuuret itse. Aika sisältää jäähdytyksen. Valmiiksi keitetyillä punajuurilla säästät noin tunnin.
 - Sisältää kananmunaa ja mantelia. Kuva on tekoälyllä tehty kuvitus.
-- [Cook with Kaito](https://www.facebook.com/reel/4644822442460239) käyttää kahta punajuurta ja hieman inkivääriä. Saatavilla ollut kuvateksti päättyy keittämiseen. Tässä sovituksessa punajuuri punnitaan kypsänä, jotta juuresten koko ei määrää taikinan kosteutta.
+- [Cook with Kaito](https://www.facebook.com/reel/4644822442460239) käyttää kahta punajuurta ja hieman inkivääriä. Tässä sovituksessa punajuuri punnitaan kypsänä, jotta juuresten koko ei määrää taikinan kosteutta.
 - Hunajan, kaakaon ja mantelijauhon painot perustuvat [King Arthur Bakingin mittataulukkoon](https://www.kingarthurbaking.com/learn/ingredient-weight-chart).
-- [SugarLoveSpicesin vertailureseptissä](https://www.sugarlovespices.com/flourless-chocolate-beet-cake/) on sama määrä kypsää punajuurta peruserässä, mutta myös sulatettua suklaata ja suurempi vuoka. Inkiväärin määrä, annosjako, vuoka ja paisto-ohje ovat tämän sovituksen arvioita. Tätä versiota ei ole koeleivottu.
+- [SugarLoveSpicesin vertailureseptissä](https://www.sugarlovespices.com/flourless-chocolate-beet-cake/) on sama määrä kypsää punajuurta peruserässä, mutta myös sulatettua suklaata ja suurempi vuoka. Inkiväärin määrä, annosjako, vuoka ja paisto-ohje ovat tämän sovituksen arvioita. Recipavo ei ole koeleiponut tätä versiota.

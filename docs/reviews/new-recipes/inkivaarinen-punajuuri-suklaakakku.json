@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "recipe_id": "inkivaarinen-punajuuri-suklaakakku",
+  "source_path": "reseptit/leivonnaiset/inkivaarinen-punajuuri-suklaakakku.md",
+  "source_sha256": "0da55b1bb1c092ac38da0b297c8ed671a9758e7f711b18a6373a340e093c28e2",
+  "decision": "approved",
+  "reviewed_by": "ChatGPT · riippumaton FI-katselmoija fi_review · 6cbe8ed2ce04e426be9a6de7aef084f8ec9416c3",
+  "reviewed_at": "2026-12-31",
+  "origin": {
+    "kind": "adaptation",
+    "sources": [
+      "https://www.facebook.com/reel/4644822442460239",
+      "https://www.kingarthurbaking.com/learn/ingredient-weight-chart",
+      "https://www.sugarlovespices.com/flourless-chocolate-beet-cake/"
+    ]
+  },
+  "nutrition_evidence": "docs/nutrition/calculations/inkivaarinen-punajuuri-suklaakakku.json",
+  "checks": {
+    "duplicates": {
+      "status": "pass",
+      "notes": "Aiempi #645 käyttää eri munamäärää sekä kaksinkertaista hunaja- ja mantelijauhomäärää. Tässä on lisäksi inkivääriä ja oma tunniste."
+    },
+    "ingredients": {
+      "status": "pass",
+      "notes": "Käyttäjän toimittama Kaiton kuvateksti tukee seitsemää ainesta. Painot on muunnettu King Arthurin taulukolla. Punajuuren paino ja inkiväärin määrä ovat sovituksen arvioita."
+    },
+    "method": {
+      "status": "pass",
+      "notes": "Kuvateksti tukee keittämistä. SugarLoveSpices tukee 300 g punajuurimäärää ja paiston suuruusluokkaa. Eri taikina ja vuoka. Paisto on sovitus ja kypsyys tarkistetaan."
+    },
+    "food_safety": {
+      "status": "pass",
+      "notes": "Punajuuret keitetään. Keskustan asettuminen, tikkutesti ja 71 °C:n mittausohje. Manteli ja muna ilmoitettu."
+    },
+    "servings_and_time": {
+      "status": "pass",
+      "notes": "Kahdeksan palaa. Kolme tuntia on arvio keittämisestä jäähdytykseen."
+    },
+    "nutrition": {
+      "status": "pass",
+      "notes": "Laskenta tarkistettu #1244:ssä. Samat aineet ja annokset, polyolitiedot puutteelliset. Julkaisu ilman makroja."
+    },
+    "glycemic": {
+      "status": "unavailable",
+      "notes": "Ei hyväksyttyä reseptikohtaista GK-arviota. Numeerista arvoa ei julkaista."
+    }
+  },
+  "supplementary_evidence": {
+    "food_safety": [
+      "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures"
+    ],
+    "image_path": "kuvat/leivonnaiset/inkivaarinen-punajuuri-suklaakakku.webp",
+    "image_sha256": "9ce3e8ac73d8832f0bc28a8be092269c0cf963ef01e7ff88997000aac230081f",
+    "image_review": "Tekijän tarkistama tekoälykuvitus näyttää pyöreän tumman kakun ja palan vaalealla vadilla. Kuvitus on merkitty reseptiin.",
+    "physical_cook_test": false
+  }
+}
