@@ -8,30 +8,33 @@ status: draft
 main_ingredient: [punajuuri, mantelijauho, kaakao]
 cooking_method: [keittäminen, uuni]
 tags: [punajuuri, suklaakakku, inkivääri, hunaja]
+image:
+  src: leivonnaiset/inkivaarinen-punajuuri-suklaakakku.webp
+  alt: "Pyöreä tumma punajuuri-suklaakakku ja siitä leikattu pala vaalealla tarjoiluvadilla."
+  width: 1672
+  height: 941
 ingredients:
-  - amount: 2
-    unit: kpl
-    item: keskikokoista punajuurta
-    note: tavoite noin 300 g kypsänä ja valutettuna
+  - amount: 300
+    unit: g
+    item: keitettyä, kuorittua ja valutettua punajuurta
   - amount: 3
     unit: kpl
     item: kananmunaa
-  - amount: 60
-    unit: ml
+  - amount: 84
+    unit: g
     item: juoksevaa hunajaa
-  - amount: 1.2
-    unit: dl
+  - amount: 42
+    unit: g
     item: makeuttamatonta kaakaojauhetta
-  - amount: 2.4
-    unit: dl
-    item: hienoa mantelijauhoa
+  - amount: 96
+    unit: g
+    item: hienoa täysrasvaista mantelijauhoa
   - amount: 1
     unit: tl
     item: leivinjauhetta
   - amount: 0.5
     unit: tl
     item: hienoksi raastettua tuoretta inkivääriä
-    note: arvio
 servings: 8
 time_total_min: null
 carbs_net_per_serving_g: null
@@ -44,19 +47,20 @@ fat_per_serving_g: null
 
 ## Kuvaus
 
-Punajuurisose pitää kakun mehevänä. Tuore inkivääri antaa tummalle kaakaolle kevyen, lämpimän jälkimaun. Anna kakun jäähtyä kokonaan, jotta saat leikattua siitä siistejä paloja.
+Tässä kakussa kaakao ja tuore inkivääri maustavat sileän punajuurisoseen. Tavoitteena on tiivis, kostea sisus. Leikkaa kakku vasta jäähtyneenä, jotta palat pysyvät koossa.
 
 ## Valmistus
 
-1. Pese punajuuret ja keitä ne kokonaisina kuorineen noin tunti. Kokeile veitsellä paksuimmasta kohdasta. Jatka keittämistä, jos keskusta on vielä kova.
-2. Valuta punajuuret, anna niiden jäähtyä kädenlämpöisiksi ja hiero kuoret pois. Punnitse noin 300 g ja soseuta sileäksi lisäämättä vettä.
-3. Kuumenna uuni 175 °C:seen tasalämmöllä. Vuoraa halkaisijaltaan 18 cm:n pyöreä vuoka leivinpaperilla.
+1. Jos käytät raakoja punajuuria, pese ne ja keitä kokonaisina kuorineen noin tunti, kunnes veitsi uppoaa helposti paksuimpaan kohtaan. Valuta, jäähdytä kädenlämpöisiksi ja kuori. Voit myös käyttää valmiiksi keitettyjä, maustamattomia punajuuria.
+2. Valuta punajuuret huolellisesti. Punnitse ainesluettelon mukainen määrä ja soseuta sileäksi lisäämättä vettä.
+3. Kuumenna uuni 175 °C:seen tasalämmöllä. Vuoraa pyöreä vuoka leivinpaperilla. Perusannokselle sopiva lähtökohta on halkaisijaltaan 20 cm:n vuoka. Jos muutat annosmäärää, valitse vuoka tai useampi vuoka niin, että taikinakerros pysyy noin 2–3 cm:n paksuisena.
 4. Sekoita munat, hunaja ja inkivääriraaste punajuurisoseeseen. Siivilöi kaakao ja leivinjauhe mantelijauhon joukkoon. Sekoita kuivat aineet keskenään ja kääntele ne soseeseen.
-5. Levitä taikina vuokaan. Paista keskitasolla arviolta 30–40 minuuttia. Tarkista kypsyys 30 minuutin kohdalla. Kun keskusta on asettunut ja tikkuun tarttuu vain kosteita muruja, nosta kakku uunista. Jos tikussa on juoksevaa taikinaa, jatka paistamista muutama minuutti kerrallaan.
-6. Anna kakun levätä vuoassa 15 minuuttia. Nosta se leivinpaperin avulla ritilälle, jäähdytä ja leikkaa kahdeksaan palaan.
+5. Levitä taikina tasaisesti vuokaan. Paista keskitasolla arviolta 30–40 minuuttia. Tarkista kypsyys ensimmäisen kerran 30 minuutin kohdalla. Jos keskusta hyllyy tai tikkuun tarttuu juoksevaa taikinaa, jatka paistamista muutama minuutti kerrallaan. Kypsästä kakusta tikkuun saa jäädä kosteita muruja.
+6. Anna kakun jäähtyä vuoassa ennen kuin nostat sen leivinpaperin avulla tarjoiluvadille. Leikkaa annosmäärän mukaisiin yhtä suuriin paloihin.
 
 ## Muistiinpanot
 
-- Sisältää kananmunaa ja mantelia.
-- [Cook with Kaito, Facebook Reel](https://www.facebook.com/reel/4644822442460239). Käyttäjän toimittama kuvateksti kattaa ainekset ja keittämisen. Tilavuudet on pyöristetty käyttäen mittana 2,4 dl:n cupia. Hunajaa on ¼ cupia, kaakaota ½ cupia ja mantelijauhoa 1 cup.
-- Inkiväärin määrä, punajuurten tavoitepaino, annosjako ja keittämisen jälkeiset vaiheet ovat toimituksellisia arvioita. Vuoka, lämpötila ja paistoaika vaativat vielä vahvistuksen. Reseptiä ei ole koeleivottu. Ravintoarvoja ja GK:ta ei ole laskettu.
+- Sisältää kananmunaa ja mantelia. Kuva on tekoälyllä tehty kuvitus.
+- [Cook with Kaito](https://www.facebook.com/reel/4644822442460239) käyttää kahta punajuurta ja hieman inkivääriä. Saatavilla ollut kuvateksti päättyy keittämiseen. Tässä sovituksessa punajuuri punnitaan kypsänä, jotta juuresten koko ei määrää taikinan kosteutta.
+- Hunajan, kaakaon ja mantelijauhon painot perustuvat [King Arthur Bakingin mittataulukkoon](https://www.kingarthurbaking.com/learn/ingredient-weight-chart).
+- [SugarLoveSpicesin vertailureseptissä](https://www.sugarlovespices.com/flourless-chocolate-beet-cake/) on sama määrä kypsää punajuurta peruserässä, mutta myös sulatettua suklaata ja suurempi vuoka. Inkiväärin määrä, annosjako, vuoka ja paisto-ohje ovat tämän sovituksen arvioita. Tätä versiota ei ole koeleivottu.
