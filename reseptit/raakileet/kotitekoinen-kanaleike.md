@@ -54,14 +54,20 @@ Leipävuoassa kypsennetty broilerimassa viipaloidaan jäähtyneenä leivän pä�
 1. Kuumenna uuni 160 asteeseen. Vuoraa leipävuoka leivinpaperilla.
 2. Kuutioi raaka broileri. Kuori valkosipulinkynnet.
 3. Soseuta broileri, muna, valkosipuli, mausteet ja sitruunamehu monitoimikoneessa tasaiseksi, tahmeaksi massaksi.
-4. Lusikoi massa vuokaan ja tasoita pinta. Paista noin 45–60 minuuttia. Mittaa lämpö paksuimmasta kohdasta. Jatka paistamista, kunnes sisälämpö on vähintään 74 °C.
-5. Jäähdytä nopeasti esimerkiksi jakamalla kypsä leike pienempiin osiin tarvittaessa. Siirrä jääkaappiin viimeistään kahden tunnin kuluessa kypsentämisestä. Anna jäähtyä kunnolla, mielellään yön yli, ja viipaloi kylmänä.
-6. Pese raakaa broileria koskettaneet välineet ja kädet huolellisesti.
+4. Lusikoi massa vuokaan ja tasoita pinta. Paista noin 45–60 minuuttia. Aika on arvio ja riippuu vuoan koosta. Mittaa lämpö puhtaalla mittarilla massan keskeltä. Jatka paistamista, kunnes sisälämpö on vähintään 75 °C.
+5. Nosta kypsä leike puhtaalla välineellä pois vuoasta. Jaa tarvittaessa pienempiin osiin ja jäähdytä nopeasti matalassa astiassa. Siirrä jääkaappiin viipymättä, viimeistään kahden tunnin kuluessa kypsentämisestä. Anna jäähtyä jääkaapissa kunnolla ja viipaloi kylmänä.
+6. Pese kädet, työpinnat ja raakaa broileria koskettaneet välineet huolellisesti. Käytä kypsälle leikkeelle puhdasta lautaa ja veistä.
 
 ## Muistiinpanot
 
-Luonnos perustuu keskustelussa laadittuun kotiversioon ja Facebook-videon havaittuun valmistustapaan. Tarkkoja alkuperäisiä määriä ei varmistettu. Kahdeksan annosta on toimituksellinen arvio. Sisältää kananmunaa. Säilytä jääkaapissa enintään 3–4 vuorokautta tai pakasta.
+Luonnos perustuu keskustelussa laadittuun kotiversioon ja Facebook-videon havaittuun valmistustapaan. Tarkkoja alkuperäisiä määriä ei varmistettu. Kahdeksan annosta on toimituksellinen arvio. Sisältää kananmunaa. Säilytä jääkaapissa enintään +4 °C:ssa ja käytä 3–4 vuorokauden kuluessa. Pakasta pidempää säilytystä varten.
 
 Videolähde https://www.facebook.com/reel/3080610352286948
+
+Turvallisuusohjeet
+- Ruokavirasto, siipikarjan kypsennys ja keittiöhygienia https://www.ruokavirasto.fi/elaimet/elainten-terveys-ja-elaintaudit/elaintaudit/siipikarja/lintuinfluenssa/usein-kysyttya-lintuinfluenssasta/
+- FoodSafety.gov, jäähdytys ja säilytys https://www.foodsafety.gov/blog/prevent-illness-c-perfringens
+
+Määrät ja paistoaika ovat toimituksellisen kotiversion arvioita. Videon alkuperäistä annostusta tai sitruunamehun ja mustapippurin käyttöä ei ole varmennettu.
 
 Ennen julkaisua tarkistetaan määrien ja valmistusmenetelmän lähdenäyttö, annosjako, kuva sekä tarvittavat hyväksynnät. Ravintoarvoja ja GK:ta ei ole määritetty. Reseptiä ei ole koetestattu.
