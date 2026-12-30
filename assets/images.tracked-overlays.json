@@ -1345,6 +1345,13 @@
       "sha256": "9221557b9ad7f1b0e3a071bd4dd30cba659e677c60b8457c5951609b2fa1f01b",
       "source": "git-tracked",
       "approved": true
+    },
+    {
+      "path": "leivonnaiset/inkivaarinen-punajuuri-suklaakakku.webp",
+      "bytes": 220088,
+      "sha256": "9ce3e8ac73d8832f0bc28a8be092269c0cf963ef01e7ff88997000aac230081f",
+      "source": "git-tracked",
+      "approved": true
     }
   ]
 }
