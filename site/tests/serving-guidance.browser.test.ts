@@ -114,15 +114,43 @@ test("serving guidance, scaling and reset work across locales", async () => {
       assert.equal(await scaledNote.innerText(), tools.scaled(originalServings), `${spec.locale}: double scaling note`);
       assert.equal(await page.locator(".recipe-steps").evaluate((node) => node.outerHTML), methodHtml, `${spec.locale}: method unchanged at double servings`);
 
-      for (const width of [320, 390]) {
+      for (const width of [320, 390, 1280]) {
         await page.setViewportSize({ width, height: 900 });
-        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `${spec.locale} ${width}: no horizontal overflow`);
-        const boxes = await servingControl.locator("button").evaluateAll((nodes) => nodes.map((node) => {
-          const { width: buttonWidth, height } = node.getBoundingClientRect();
-          return { width: buttonWidth, height };
-        }));
-        assert.equal(boxes.length, 3, `${spec.locale} ${width}: serving buttons`);
-        assert.ok(boxes.every((box) => box.width >= 44 && box.height >= 44), `${spec.locale} ${width}: 44px button targets`);
+        const baseSize = await reset.evaluate(node => parseFloat(getComputedStyle(node).fontSize));
+        for (const scale of [1, 2]) {
+          const label = `${spec.locale} ${width}px ${scale * 100}%`;
+          const style = scale === 2 ? await page.addStyleTag({ content: "html { font-size: 200% !important; }" }) : null;
+          try {
+            const layout = await reset.evaluate(async button => {
+              await document.fonts.ready;
+              const control = button.closest(".serving-control")!;
+              const guidance = document.getElementById("recipe-scaling-guidance")!;
+              const bounds = button.getBoundingClientRect();
+              const range = document.createRange();
+              range.selectNodeContents(button);
+              const text = range.getBoundingClientRect();
+              return {
+                fontSize: parseFloat(getComputedStyle(button).fontSize),
+                pageFits: document.documentElement.scrollWidth <= innerWidth,
+                controlFits: control.scrollWidth <= control.clientWidth,
+                textFits: text.top >= bounds.top - 1 && text.bottom <= bounds.bottom + 1 &&
+                  text.left >= bounds.left - 1 && text.right <= bounds.right + 1,
+                guidanceClear: bounds.bottom <= guidance.getBoundingClientRect().top + 1,
+                targets: Array.from(control.querySelectorAll("button"), node => {
+                  const { width, height } = node.getBoundingClientRect();
+                  return width >= 44 && height >= 44;
+                }),
+              };
+            });
+            assert.ok(Math.abs(layout.fontSize - baseSize * scale) < 0.1, `${label}: reset text size`);
+            assert.ok(layout.pageFits && layout.controlFits, `${label}: no horizontal overflow`);
+            assert.ok(layout.textFits, `${label}: reset text stays inside button`);
+            assert.ok(layout.guidanceClear, `${label}: reset stays above guidance`);
+            assert.deepEqual(layout.targets, [true, true, true], `${label}: 44px button targets`);
+          } finally {
+            await style?.evaluate(node => node.remove());
+          }
+        }
       }
 
       await reset.click();
