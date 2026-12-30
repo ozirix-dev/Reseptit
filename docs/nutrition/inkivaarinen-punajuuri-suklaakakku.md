@@ -1,8 +1,8 @@
 # Inkiväärinen punajuuri-suklaakakku – laskentamuistio
 
-30.12.2026 · [Resepti](../../reseptit/raakileet/inkivaarinen-punajuuri-suklaakakku.md) · lähdecommit `ba3a889becfda80c05a5f1e753d964edc017fa37` · 8 palaa
+30.12.2026 · [Resepti](../../reseptit/leivonnaiset/inkivaarinen-punajuuri-suklaakakku.md) · laskennan alkuperäinen lähdecommit `ba3a889becfda80c05a5f1e753d964edc017fa37` · 8 palaa
 
-ChatGPT, tekijän tarkistus. Sisäinen arvio, riippumaton tarkistus puuttuu. Ei julkaisuhyväksyntää.
+ChatGPT, tekijän tarkistus. Sisäinen arvio. [Claude tarkisti laskutoimitukset](https://github.com/ozirix-dev/Reseptit/pull/1244#issuecomment-8215754105). Makroja ei ole hyväksytty julkaistaviksi.
 
 ## Syötävät painot ja koostumus
 
