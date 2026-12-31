@@ -1352,6 +1352,13 @@
       "sha256": "9ce3e8ac73d8832f0bc28a8be092269c0cf963ef01e7ff88997000aac230081f",
       "source": "git-tracked",
       "approved": true
+    },
+    {
+      "path": "alkuruoat/rapeat-parmesaani-perunatikut.webp",
+      "bytes": 243240,
+      "sha256": "6d2b67b6ce80d69535f7646076071f76dfc8a8cfd7ed2e51e80cc2b684aa4b3b",
+      "source": "git-tracked",
+      "approved": true
     }
   ]
 }
