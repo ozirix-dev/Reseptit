@@ -66,7 +66,7 @@ ingredients:
     item: "svartpeppar"
   - amount: 1
     unit: "msk"
-    item: "vinäger av vin"
+    item: "vinsvinäger"
 ---
 
 # Soppa på ugnsgrönsaker och linser
@@ -77,7 +77,7 @@ Frysta grönsaker och röda linser kokar i samma kastrull. Den mixade soppan rä
 
 1. Skala lökarna och vitlöksklyftorna. Finhacka båda. Skölj linserna enligt anvisningen på förpackningen.
 2. Hetta upp rapsoljan i en kastrull. Låt lök, vitlök och paprikapulver mjukna i oljan i några minuter under omrörning.
-3. Tillsätt de frysta grönsakerna, vatten, linser, grönsaksbuljongtärning, socker, salt, svartpeppar och vinäger. Koka upp och låt koka i cirka 15 minuter. Rör om då och då och koka längre vid behov, tills linserna och grönsakerna är mjuka.
+3. Tillsätt de frysta grönsakerna, vatten, linser, grönsaksbuljongtärning, socker, salt, svartpeppar och vinsvinäger. Koka upp och låt koka i cirka 15 minuter. Rör om då och då och koka längre vid behov, tills linserna och grönsakerna är mjuka.
 4. Ta kastrullen från spisen. Mixa soppan slät med stavmixer. Smaka av och justera sältan vid behov.
 
 ## Anteckningar

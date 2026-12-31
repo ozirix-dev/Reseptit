@@ -1,5 +1,5 @@
 ---
-title: "Roasting vegetable and lentil soup"
+title: "Mixed vegetable and lentil soup"
 recipe_id: uunikasvis-linssikeitto
 url_slug: uunikasvis-linssikeitto
 category: paaruoka
@@ -69,9 +69,9 @@ ingredients:
     item: "wine vinegar"
 ---
 
-# Roasting vegetable and lentil soup
+# Mixed vegetable and lentil soup
 
-A frozen mix of roasting vegetables and red lentils cook in the same pan. Once puréed, the soup makes six vegetable-based servings.
+The frozen vegetables and red lentils cook in the same pan. Once puréed, the soup makes six vegetable-based servings.
 
 ## Instructions
 
