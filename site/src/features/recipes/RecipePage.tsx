@@ -82,6 +82,23 @@ function RecipePageContent({ entry, visit }: { entry: string | null; visit: stri
     }
   }, [guideTarget, hydrated, key, navigationType, previousLocation]);
   useEffect(() => {
+    const targetId = window.location.hash.slice(1);
+    if (!hydrated || !/^recipe-(?:step|prep)-/.test(targetId)) return;
+    const target = document.getElementById(targetId);
+    if (!target) return;
+    let cancelled = false;
+    // Fonts and hydrated controls can alter the native fragment position. Reapply the CSS scroll margin once layout settles.
+    void document.fonts.ready.then(() => requestAnimationFrame(() => {
+      if (cancelled || !target.isConnected) return;
+      const { top, bottom } = target.getBoundingClientRect();
+      const margin = Number.parseFloat(getComputedStyle(target).scrollMarginBlockStart) || 0;
+      if (top < margin || bottom > window.innerHeight) {
+        target.scrollIntoView({ block: "start", inline: "nearest", behavior: "instant" });
+      }
+    }));
+    return () => { cancelled = true; };
+  }, [hydrated, key, recipe?.routePath]);
+  useEffect(() => {
     if (!entry) return;
     // Keep cooking state in memory for a return to this visit only.
     if (servings === defaults && eatenPortion === 1 && completed.length === 0) {
@@ -171,7 +188,8 @@ function RecipePageContent({ entry, visit }: { entry: string | null; visit: stri
     {recipe.image ? <RecipeHeroImage key={recipe.image.src} image={recipe.image} /> : null}
     <p className="print-servings">{tools.servings}: {servings}</p>
     <div className="recipe-layout">
-      <section className="recipe-panel recipe-ingredients" aria-labelledby="recipe-ingredients-title"><div className="recipe-panel__heading"><h2 id="recipe-ingredients-title">{labels.ingredients}</h2><div className="serving-control" role="group" aria-labelledby="recipe-batch-label"><span id="recipe-batch-label">{portionWords.batch}</span>{hydrated ? <button type="button" aria-label={labels.decrease} disabled={servings <= 1} onClick={() => setServings(value => nextServingCount(value, -1))}>−</button> : null}<output aria-live="polite">{servings}</output>{hydrated ? <button type="button" aria-label={labels.increase} onClick={() => setServings(value => nextServingCount(value, 1))}>+</button> : null}</div></div>
+      <section className="recipe-panel recipe-ingredients" aria-labelledby="recipe-ingredients-title"><div className="recipe-panel__heading"><h2 id="recipe-ingredients-title">{labels.ingredients}</h2><div className="serving-control" role="group" aria-labelledby="recipe-batch-label" aria-describedby="recipe-scaling-guidance"><span id="recipe-batch-label">{portionWords.batch}</span>{hydrated ? <button type="button" aria-label={labels.decrease} disabled={servings <= 1} onClick={() => setServings(value => nextServingCount(value, -1))}>−</button> : null}<output aria-live="polite">{servings}</output>{hydrated ? <button type="button" aria-label={labels.increase} onClick={() => setServings(value => nextServingCount(value, 1))}>+</button> : null}{hydrated ? <button type="button" className="serving-control__reset" disabled={servings === defaults} onClick={() => setServings(defaults)}>{tools.resetServings}</button> : null}</div></div>
+        <p id="recipe-scaling-guidance" className="recipe-disclosure recipe-scaling-guidance">{tools.scalingGuidance}</p>
         <ul className="ingredient-list">{ingredients.map((ingredient, index) =>
           <li key={`${ingredient.item}-${index}`}>{formatRecipeIngredient(ingredient, servings, recipe.servings, locale)}</li>)}</ul>
         {ingredients.some(ingredient => hasFractionalEgg(ingredient, servings, recipe.servings))
