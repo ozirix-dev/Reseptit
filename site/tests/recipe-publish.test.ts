@@ -285,6 +285,20 @@ test('recipe-only preparation accepts the exact pending GK registry path', () =>
   }]), /Unsupported file/);
 });
 
+test('recipe-only preparation binds a Markdown calculation memo to its changed recipe', () => {
+  const source = (status: string) => ({ file: 'reseptit/paaruoat/synthetic-recipe.md', read: () => fixture('fi', status) });
+  const memo = (name: string) => ({ file: 'docs/nutrition/' + name + '.md', read: () => assert.fail('A memo is not parsed') });
+  const published = collectCandidates([memo('synthetic-recipe'), source('published')]);
+  assert.deepEqual(published.groups[0].evidence, ['docs/nutrition/synthetic-recipe.md']);
+  assert.deepEqual(published.excluded, []);
+  const draft = collectCandidates([memo('synthetic-recipe'), source('draft')]);
+  assert.deepEqual(draft.excluded, ['reseptit/paaruoat/synthetic-recipe.md', 'docs/nutrition/synthetic-recipe.md']);
+  assert.throws(() => collectCandidates([source('published'), memo('gi-gk-yllapito')]), /no changed recipe identity/);
+  for (const name of ['README', 'reviews/synthetic-recipe']) {
+    assert.throws(() => collectCandidates([source('published'), memo(name)]), /Unsupported file/);
+  }
+});
+
 test('pending GK registry accepts exact new FI additions but not historical rebinding', () => {
   const previous = { 'old-pending': base };
   const added = { ...previous, 'new-recipe': head };
