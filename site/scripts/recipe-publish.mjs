@@ -352,10 +352,10 @@ export async function cli(argv = process.argv.slice(2)) {
   const number = Number(values.pr);
   const result = values.wait === undefined ? await inspectPublish(number, values) : await waitForPublish(number, {
     ...values, seconds: Number(values.wait),
-  }, { onChange: state => console.error(state.code + ' â€” ' + state.next) });
+  }, { onChange: state => console.error(state.code + ' — ' + state.next) });
   if (values.json) console.log(JSON.stringify(result, null, 2));
   else {
-    console.log(result.repository + ' #' + result.pr + ' â€” ' + result.code);
+    console.log(result.repository + ' #' + result.pr + ' — ' + result.code);
     console.log('HEAD ' + result.head + ' | main ' + result.main);
     console.log('PR: ' + result.prState + (result.draft ? ' (Draft)' : '') +
       ' | approvals on HEAD: ' + result.reviews.currentApprovals + '/' + result.reviews.required +
