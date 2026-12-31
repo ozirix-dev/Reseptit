@@ -22,7 +22,7 @@ tags:
 - hunaja
 image:
   src: leivonnaiset/punajuuri-suklaakakku.webp
-  alt: Mörk rödbetschokladkaka och en skuren skiva på ljus botten
+  alt: Mörk rödbetschokladkaka och en skuren skiva på ljust underlag
   width: 1600
   height: 900
 ingredients:

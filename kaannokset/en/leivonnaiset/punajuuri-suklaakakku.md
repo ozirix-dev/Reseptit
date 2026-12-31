@@ -22,7 +22,7 @@ tags:
 - hunaja
 image:
   src: leivonnaiset/punajuuri-suklaakakku.webp
-  alt: Dark beetroot chocolate cake and one cut slice on a light base
+  alt: Dark beetroot chocolate cake and one cut slice on a light surface
   width: 1600
   height: 900
 ingredients:
