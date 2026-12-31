@@ -59,7 +59,7 @@ source_recipe: reseptit/jalkiruoat/mustikka-jogurttijaatelo.md
 ## หมายเหตุ
 
 - มีส่วนผสมของนม
-- ตรวจสอบแหล่งที่มาของเบอร์รีแช่แข็ง หากใช้บลูเบอร์รีแช่แข็งที่ไม่ได้มาจากฟินแลนด์ ให้ต้มเบอร์รี 2 นาที แล้วพักให้เย็นก่อนนำไปปั่น [คำแนะนำของหน่วยงานอาหารฟินแลนด์สำหรับเบอร์รีแช่แข็งนำเข้า](https://www.ruokavirasto.fi/elintarvikkeet/ohjeita-kuluttajille/turvallisen-kayton-ohjeet/ulkomaiset-pakastemarjat/)
+- ตรวจสอบแหล่งที่มาของเบอร์รีแช่แข็ง หากใช้บลูเบอร์รีแช่แข็งที่ไม่ได้มาจากฟินแลนด์ ให้ต้มเบอร์รี 2 นาที แล้วพักให้เย็นก่อนนำไปปั่น [คำแนะนำของหน่วยงานอาหารฟินแลนด์สำหรับเบอร์รีแช่แข็งที่ไม่ได้มาจากฟินแลนด์](https://www.ruokavirasto.fi/elintarvikkeet/ohjeita-kuluttajille/turvallisen-kayton-ohjeet/ulkomaiset-pakastemarjat/)
 - ในวิดีโอใช้วัตถุดิบหลักอย่างละหนึ่งถ้วยตวงสหรัฐฯ สูตรนี้ปัดปริมาณโยเกิร์ตเป็น 2.4 เดซิลิตรและบลูเบอร์รีแช่แข็งเป็นประมาณ 150 กรัม จำนวนที่และเวลาแช่แข็งเป็นค่าประมาณ [วิดีโอของ Smart Tips](https://www.facebook.com/reel/1622846009374391)
 - ภาพนี้เป็นภาพประกอบ AI ที่สร้างโดยอ้างอิงจากภาพหน้าจอ
 - ไอศกรีมโยเกิร์ตบลูเบอร์รีที่คล้ายกันก็ใช้ภาชนะตื้นเช่นกัน [สูตรเปรียบเทียบของ Giada De Laurentiis](https://www.foodnetwork.com/recipes/giada-de-laurentiis/blueberry-frozen-yogurt-2102384)

@@ -75,4 +75,4 @@ This oven-baked omelette with spinach and cottage cheese is cut into six pieces.
 - The video mentions four eggs, a cup of cottage cheese, two generous handfuls of spinach and a handful of mozzarella. The exact gram amounts, dish size and division of the cheese are our adaptation. [Original Facebook Reel](https://www.facebook.com/reel/1608544407107199)
 - The oven temperature in the video was unclear. The 190 °C given here is based on a similar oven bake. The baking time is an estimate. [Comparison recipe](https://cookingkitchn.com/recipes/cheesy-spinach-egg-casserole) · [Internal temperature of egg dishes](https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures)
 - AI-generated illustration.
-- The nutrition values are estimates based on the ingredient quantities. The small contribution of the smoked paprika is limited in the calculation.
+- The nutrition values are estimates based on the ingredient quantities. The smoked paprika is left out of the calculation because its contribution is small.

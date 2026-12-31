@@ -60,13 +60,13 @@ Fryst banan och mogen avokado mixas till en tjock glassmassa. Naturell yoghurt o
 1. Skeda ner avokadons fruktkött i en mixer. Tillsätt yoghurt, honung och citronsaft. Lägg i de frysta bananskivorna.
 2. Mixa tills blandningen är slät. Om massan fastnar på kannans sidor stannar du mixern och skrapar ner den mot kniven innan du fortsätter.
 3. Bred ut massan i en grund burk som tål att frysas, stäng locket och frys i ca 4 timmar.
-4. Låt glassen mjukna i rumstemperatur i 10–15 minuter eller tills du kan forma den till en kula. Dela upp i tre portioner.
+4. Låt glassen mjukna i rumstemperatur i 10–15 minuter eller tills det går att skopa en kula. Dela upp i tre portioner.
 
 ## Anteckningar
 
 - Tillagningstiden förutsätter att bananerna redan är frysta. Om du börjar med färska bananer skivar du dem och fryser bitarna i ett enda lager i förväg tills de är hårda.
 - **Allergener** · Innehåller mjölk.
 - Videons halva amerikanska kopp yoghurt har avrundats till 1,2 dl. Skeden honung i videon har här mätts som en matsked. [Ursprunglig Facebook Reel](https://www.facebook.com/reel/4585162721760171)
-- Antalet portioner är en uppskattning. Tiden för att mjukna bygger på en liknande avokadoglass och beror på burkens djup och frysens temperatur. [Yumna Jawads avokadoglass](https://feelgoodfoodie.net/recipe/avocado-ice-cream/)
+- Antalet portioner är en uppskattning. Mjukningstiden bygger på en liknande avokadoglass och beror på burkens djup och frysens temperatur. [Yumna Jawads avokadoglass](https://feelgoodfoodie.net/recipe/avocado-ice-cream/)
 - Ge inte honung till barn under ett år.
 - AI-genererad illustration.

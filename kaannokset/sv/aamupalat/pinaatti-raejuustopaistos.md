@@ -75,4 +75,4 @@ Ugnsomeletten med spenat och keso skärs i sex bitar. Mozzarellan gör omeletten
 - I videon nämns fyra ägg, en kopp keso, två rejäla nävar spenat och en näve mozzarella. De exakta grammängderna, formens storlek och fördelningen av osten är vår anpassning. [Ursprunglig Facebook Reel](https://www.facebook.com/reel/1608544407107199)
 - Ugnstemperaturen i videon var otydlig. Receptets 190 °C bygger på en liknande ugnsrätt. Gräddningstiden är en uppskattning. [Jämförelserecept](https://cookingkitchn.com/recipes/cheesy-spinach-egg-casserole) · [Innertemperatur för äggrätter](https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures)
 - AI-genererad illustration.
-- Näringsvärdena är uppskattningar som bygger på råvarornas mängder. Den lilla andelen rökt paprika är avgränsad i beräkningen.
+- Näringsvärdena är uppskattningar som bygger på råvarornas mängder. Den rökta paprikan ingår inte i beräkningen eftersom andelen är liten.
