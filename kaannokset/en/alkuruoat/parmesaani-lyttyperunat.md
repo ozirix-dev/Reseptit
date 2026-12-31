@@ -26,7 +26,7 @@ ingredients:
 - amount: 700
   unit: g
   item: small boiled potatoes
-  note: cooled, boiled without salt with skins
+  note: cooled, boiled in their skins without salt
 - amount: 30
   unit: g
   item: olive oil
@@ -53,15 +53,15 @@ Boiled potatoes are pressed flat and roasted with olive oil, garlic and parmesan
 
 ## Instructions
 
-1. Preheat the oven to 200 °C with constant heat. Line a baking sheet with parchment paper suitable for this temperature.
-2. Dry the surface of the potatoes and spread them on a tray. Flatten each potato with the bottom of a glass to a thickness of about 1-1.5 cm.
-3. Brush the potatoes with olive oil. Sprinkle salt, garlic powder and grated Parmesan on top.
-4. Roast on medium for about 30-35 minutes, until the edges are golden brown and crispy. Start checking at 25 minutes.
+1. Preheat the oven to 200 °C using top and bottom heat. Line a baking tray with baking paper suitable for this temperature.
+2. Pat the surface of the potatoes dry and spread them out on the tray. Flatten each potato with the bottom of a glass to a thickness of about 1–1.5 cm.
+3. Brush the potatoes with olive oil. Sprinkle the salt, garlic powder and grated parmesan on top.
+4. Roast on the middle rack for about 30–35 minutes, until the edges are golden brown and crisp. Start checking at 25 minutes.
 
 ## Notes
 
 - Contains milk.
-- The total time is calculated from pre-cooked and refrigerated potatoes. If you cook them in advance, drain them, divide into a shallow dish and immediately transfer to the refrigerator to cool. [Refrigeration instructions from the Food Agency](https://www.ruokavirasto.fi/elintarvikkeet/elintarvikeala/hygieeninen-toiminta/tuotanto--ja-kasittelyhygienia/jaahdyttaminen/)
-- Quantities are an agreement. The 400°F in the video is rounded to 200°C. [Reel by Micah Sterling Health](https://www.facebook.com/reel/2099371900782971)
-- [Parmesan potato recipe corresponding to K-Food](https://www.k-ruoka.fi/reseptit/litistetyt-parmesaaniperunat)
-- The image is a perception image made with artificial intelligence.
+- The total time assumes that the potatoes are already boiled and chilled. If you boil them in advance, drain them, divide them into a shallow dish and put them in the refrigerator to cool without delay. [Cooling instructions from the Finnish Food Authority](https://www.ruokavirasto.fi/elintarvikkeet/elintarvikeala/hygieeninen-toiminta/tuotanto--ja-kasittelyhygienia/jaahdyttaminen/)
+- The quantities are our adaptation. The 400 °F in the video is rounded to 200 °C. [Micah Sterling Health's Reel](https://www.facebook.com/reel/2099371900782971)
+- [Similar parmesan potato recipe from K-Ruoka](https://www.k-ruoka.fi/reseptit/litistetyt-parmesaaniperunat)
+- AI-generated illustration.

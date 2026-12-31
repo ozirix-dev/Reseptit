@@ -19,14 +19,14 @@ tags:
 - lisuke
 image:
   src: alkuruoat/parmesaani-lyttyperunat.webp
-  alt: En bricka med platt, gyllene parmesanpotatis
+  alt: En plåt med tillplattade, gyllene parmesanpotatisar
   width: 1600
   height: 900
 ingredients:
 - amount: 700
   unit: g
-  item: liten kokt potatis
-  note: kyld, kokt utan salt med skinn
+  item: små kokta potatisar
+  note: avsvalnade, kokta med skalet på utan salt
 - amount: 30
   unit: g
   item: olivolja
@@ -49,19 +49,19 @@ source_recipe: reseptit/alkuruoat/parmesaani-lyttyperunat.md
 
 ## Beskrivning
 
-Kokt potatis pressas platt och rostas med olivolja, vitlök och parmesan. Lämna lite mellanrum mellan potatisen på plåten så att kanterna blir knapriga.
+Kokt potatis plattas till och rostas med olivolja, vitlök och parmesan. Lämna lite mellanrum mellan potatisarna på plåten så att kanterna blir knapriga.
 
 ## Gör så här
 
-1. Värm ugnen till 200 °C med konstant värme. Klä en plåt med bakplåtspapper som lämpar sig för denna temperatur.
-2. Torka ytan på potatisen och fördela den på en bricka. Platta till varje potatis med botten av ett glas till ca 1-1,5 cm tjocklek.
-3. Pensla potatisen med olivolja. Strö salt, vitlökspulver och riven parmesan ovanpå.
-4. Rosta på medium i cirka 30-35 minuter, tills kanterna är gyllenbruna och krispiga. Börja kolla efter 25 minuter.
+1. Värm ugnen till 200 °C med över- och undervärme. Klä en plåt med bakplåtspapper som tål den temperaturen.
+2. Torka potatisarna torra på ytan och fördela dem på plåten. Platta till varje potatis med botten av ett glas till ca 1–1,5 cm tjocklek.
+3. Pensla potatisarna med olivolja. Strö över salt, vitlökspulver och riven parmesan.
+4. Rosta i mitten av ugnen i ca 30–35 minuter, tills kanterna är gyllenbruna och knapriga. Börja kontrollera efter 25 minuter.
 
 ## Anteckningar
 
 - Innehåller mjölk.
-- Den totala tiden är beräknad från förkokt och kyld potatis. Om du tillagar dem i förväg, låt dem rinna av, dela i en grund form och lägg omedelbart till kylen för att svalna. [Kylanvisningar från Livsmedelsverket](https://www.ruokavirasto.fi/elintarvikkeet/elintarvikeala/hygieeninen-toiminta/tuotanto--ja-kasittelyhygienia/jaahdyttaminen/)
-- Kvantiteter är en överenskommelse. 400°F i videon avrundas till 200°C. [Reel av Micah Sterling Health](https://www.facebook.com/reel/2099371900782971)
-- [Parmesan potatisrecept motsvarande K-Food](https://www.k-ruoka.fi/reseptit/litistetyt-parmesaaniperunat)
-- Bilden är en perceptionsbild gjord med artificiell intelligens.
+- Den totala tiden förutsätter att potatisen redan är kokt och kylförvarad. Om du kokar den i förväg häller du av vattnet, fördelar potatisen i ett grunt kärl och ställer den genast i kylskåpet för att svalna. [Finska Livsmedelsverkets anvisningar för nedkylning](https://www.ruokavirasto.fi/elintarvikkeet/elintarvikeala/hygieeninen-toiminta/tuotanto--ja-kasittelyhygienia/jaahdyttaminen/)
+- Mängderna är vår anpassning. Videons 400 °F har avrundats till 200 °C. [Micah Sterling Healths Reel](https://www.facebook.com/reel/2099371900782971)
+- [K-Ruokas liknande recept på parmesanpotatis](https://www.k-ruoka.fi/reseptit/litistetyt-parmesaaniperunat)
+- AI-genererad illustration.

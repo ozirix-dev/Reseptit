@@ -20,7 +20,7 @@ tags:
 - jogurtti
 image:
   src: jalkiruoat/mustikka-jogurttijaatelo.webp
-  alt: Light purple blueberry ice cream in a metal pan and two scoops in a glass bowl
+  alt: Light purple blueberry ice cream in a metal tin and two scoops in a glass bowl
   width: 1600
   height: 900
 ingredients:
@@ -30,7 +30,7 @@ ingredients:
   note: about 2.4 dl of thick yogurt, preferably 10% fat
 - amount: 150
   unit: g
-  item: domestic frozen blueberries
+  item: frozen blueberries from Finland
 - amount: 42
   unit: g
   item: runny honey
@@ -48,19 +48,19 @@ source_recipe: reseptit/jalkiruoat/mustikka-jogurttijaatelo.md
 
 ## Description
 
-Greek yogurt and frozen blueberries make ice cream flavored with honey and vanilla. Purée the ingredients in a blender and freeze in a shallow pan.
+Greek yogurt and frozen blueberries make an ice cream flavoured with honey and vanilla. Purée the ingredients in a blender and freeze in a shallow dish.
 
 ## Instructions
 
-1. Add yogurt, honey, vanilla extract and frozen blueberries to the blender. Puree until smooth. Stop the machine if necessary and scrape off the mass left on the edges before continuing.
-2. Spread the mixture into a shallow, freezer-proof dish. Cover and freeze for about 3-4 hours until the mass has solidified. You can stir the mass at the first and second hour so that it freezes more evenly.
-3. Let the ice cream soften at room temperature for about 10-15 minutes before serving. After longer freezing, it may need more time.
+1. Add the yogurt, honey, vanilla extract and frozen blueberries to a blender. Blend until smooth. If necessary, stop the machine and scrape down the mixture left on the sides before continuing.
+2. Spread the mixture in a shallow, freezer-proof dish. Cover and freeze for about 3–4 hours, until the mixture has frozen solid. You can stir the mixture after the first and second hours so that it freezes more evenly.
+3. Let the ice cream soften at room temperature for about 10–15 minutes before serving. After longer freezing, it may need more time.
 
 ## Notes
 
 - Contains milk.
-- Check the origin of the frozen berries. If using foreign frozen blueberries, boil them for two minutes and cool the mixture before pureeing. [The Finnish Food Agency's instructions for foreign frozen berries](https://www.ruokavirasto.fi/elintarvikkeet/ohjeita-kuluttajille/turvallisen-kayton-ohjeet/ulkomaiset-pakastemarjat/)
-- The reel contains one US cup of each main ingredient. Yogurt is rounded to 2.4 deciliters and frozen blueberries to about 150 grams. Serving amount and freezing time are estimates. [Smart Tips Reel](https://www.facebook.com/reel/1622846009374391)
-- The image is an artificial intelligence illustration modeled from screenshots.
-- The shallow dish is also used for the corresponding blueberry yogurt ice cream. [Giada De Laurentiis comparison guide](https://www.foodnetwork.com/recipes/giada-de-laurentiis/blueberry-frozen-yogurt-2102384)
-- Honey is not given to children under one year old.
+- Check the origin of the frozen berries. If you use frozen blueberries from outside Finland, boil them for two minutes and let the mixture cool before puréeing. [The Finnish Food Authority's instructions for foreign frozen berries](https://www.ruokavirasto.fi/elintarvikkeet/ohjeita-kuluttajille/turvallisen-kayton-ohjeet/ulkomaiset-pakastemarjat/)
+- The Reel uses one US cup of each main ingredient. The yogurt is rounded to 2.4 dl and the frozen blueberries to about 150 g. The number of servings and freezing time are estimates. [Smart Tips Reel](https://www.facebook.com/reel/1622846009374391)
+- The image is an AI illustration modelled on screenshots.
+- A shallow dish is also used for a similar blueberry frozen yogurt. [Giada De Laurentiis's comparison recipe](https://www.foodnetwork.com/recipes/giada-de-laurentiis/blueberry-frozen-yogurt-2102384)
+- Do not give honey to children under one year of age.
