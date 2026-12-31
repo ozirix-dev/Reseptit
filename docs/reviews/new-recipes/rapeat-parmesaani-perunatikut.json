@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "rapeat-parmesaani-perunatikut",
   "source_path": "reseptit/alkuruoat/rapeat-parmesaani-perunatikut.md",
-  "source_sha256": "b5ab226cff03db1dfd06f68fdb35c98ca11a3263d564cbeb366f2aaff02f0180",
+  "source_sha256": "b2ec716cd30bcc2f59daf720970ecb5d1a9d4896ae93235d9c9c1e6ecb7b854b",
   "decision": "approved",
   "reviewed_by": "DeepSeek Harness · riippumaton FI-julkaisukatselmoija (subagent fi-reviewer)",
   "reviewed_at": "2026-12-31",

@@ -103,7 +103,7 @@ valkosipulilla maustetun jogurttidipin kanssa.
   on inspiraatiolähde, ei varmennettu resepti.
 - Kuva on tekoälyllä tuotettu havainnekuva, ei dokumentoitu valmistuskuva.
 
-## Valmistustavan lähteet
+## Lähteet
 
 - [How Tasty – Parmesan Potato Sticks](https://www.how-tasty.com/parmesan-potato-sticks/)
 - [Spoons of Flavor – Crispy Mashed Potato Fries](https://spoonsofflavor.com/mashed-potato-fries/)
