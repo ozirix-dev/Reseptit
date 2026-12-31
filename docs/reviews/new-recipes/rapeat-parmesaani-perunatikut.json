@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "recipe_id": "rapeat-parmesaani-perunatikut",
+  "source_path": "reseptit/alkuruoat/rapeat-parmesaani-perunatikut.md",
+  "source_sha256": "b2ec716cd30bcc2f59daf720970ecb5d1a9d4896ae93235d9c9c1e6ecb7b854b",
+  "decision": "approved",
+  "reviewed_by": "DeepSeek Harness · riippumaton FI-julkaisukatselmoija (subagent fi-reviewer)",
+  "reviewed_at": "2026-12-31",
+  "origin": {
+    "kind": "adaptation",
+    "sources": [
+      "https://www.how-tasty.com/parmesan-potato-sticks/",
+      "https://spoonsofflavor.com/mashed-potato-fries/",
+      "https://retubeit.com/r/stick-di-pure-fritto"
+    ]
+  },
+  "nutrition_evidence": "docs/nutrition/calculations/rapeat-parmesaani-perunatikut.json",
+  "checks": {
+    "duplicates": {
+      "status": "pass",
+      "notes": "Repo-haku: recipe_id ja url_slug rapeat-parmesaani-perunatikut löytyvät vain tästä reseptistä; ei muita julkaistuja FI-reseptejä, käännöksiä tai successor-merkintää samalla tunnisteella. Lähin parmesaani-lyttyperunat on eri uuniresepti, ei kopio."
+    },
+    "ingredients": {
+      "status": "pass",
+      "notes": "500 g perunaa ja 60 g parmesaania vastaavat lähteitä (How Tasty 490 g / 60 g; Spoons of Flavor 500 g / noin 1/3 cup). 50 g perunajauhoa on uskottava sovitus: Spoons of Flavor käyttää 4 rkl + 1 rkl ripotteluun ja How Tasty 90 g. 0,5 g pippuria vastaa noin 1/4 tl. Valkosipulijauhe, ghee paistorasvana ja jogurttidippi ovat toimituksellisia valintoja. 40 g on merkitty imeytyväksi arvioksi, ei paistoksen kokonaismääräksi."
+    },
+    "method": {
+      "status": "pass",
+      "notes": "Kaksi ensisijaista lähdettä tukevat perunoiden keittämistä ja survomista, tärkkelyksellä sitomista, noin 1 cm:n paksuiseksi kaulimista, tikuiksi leikkaamista, upotuspaistoa 170–175 °C:ssa 5–7 minuuttia sekä valuttamista ritilällä. Jäähdytys 30–60 min ja ghee ovat sovitettuja muutoksia. Kolmas lähde (retubeit) palautti HTTP 429 kahdesti eikä ollut vertailussa; kahden ensisijaisen lähteen tuki riittää. Resepti ei väitä fyysistä koepaistoa; muistiinpano kertoo, ettei tarkkaa reseptiversiota ole koepaistettu, ja teksti on itsenäinen suomenkielinen sovitus, ei sanatarkka kopio."
+    },
+    "food_safety": {
+      "status": "pass",
+      "notes": "Perunat keitetään kypsiksi; rasva on 170–175 °C:ssa paksupohjaisessa kattilassa ja tikut peittyvät; paisto pienissä erissä, koetikku, valutus ritilällä ja ohje olla jättämättä kuumaa rasvaa valvomatta. Maito on ilmoitettu allergeeniksi (parmesaani, ghee, jogurtti). Ei P0/P1-löydöksiä."
+    },
+    "servings_and_time": {
+      "status": "pass",
+      "notes": "4 annosta on uskottava alkuruoka-/lisukeannos 500 g:sta perunoita ja 150 g:sta dippiä; lähteet antavat 36 tikkua ja 8 annosta, joten annosjako on sovitettu. 90 min on toimituksellinen kokonaisaika-arvio, joka olettaa noin 30 min jäähdytyksen; 60 min jäähdytyksellä aika voi olla pidempi. Aikaa ei ole mitattu."
+    },
+    "nutrition": {
+      "status": "pass",
+      "notes": "Riippumaton uudelleenlasku per100g-arvoista: netto 31,34425 → 31,34 g, kokonaishiilihydraatti 33,45 g, proteiini 8,75025 → 8,75 g ja rasva 17,985 → 17,99 g annosta kohti. sourceHash c91f29ca1126cdf2a15dd7daa5e5acc8b23b52c4019c950c1d517d429a4a246c vastaa reseptin 10 ainesriviä ja 4 annosta, ja lähdetietueet ovat yhdenmukaisia repon aiempien Fineli/AFCD-laskelmien kanssa. Jogurtti on Fineli 32201, rasvaa 10,047 g/100 g, mukana dipissä. 40 g ghee on merkitty oletukseksi, ei mitatuksi. Valkosipulijauhe on jätetty pois; enimmäisvaikutus 0,75 g kutakin makroa ja 6,75 kcal annosta kohti on dokumentoitu. Laskelman reviewerStatus on AUTOMATED ONLY; tämä riippumaton katselmointi on erillinen näyttö. Makrot voidaan julkaista laskennallisina arvioina."
+    },
+    "glycemic": {
+      "status": "unavailable",
+      "notes": "Hyväksyttyä reseptikohtaista GI/GK-laskelmaa eikä mittausta ole; reseptissä ja laskelmassa ei ole numeerista GK:ta. GK jätetään määrittämättä, ei nollaksi, ja muistiinpano kertoo tämän. Status unavailable on oikea."
+    }
+  },
+  "supplementary_evidence": {
+    "image_path": "kuvat/alkuruoat/rapeat-parmesaani-perunatikut.webp",
+    "image_sha256": "6d2b67b6ce80d69535f7646076071f76dfc8a8cfd7ed2e51e80cc2b684aa4b3b",
+    "image_review": "Riippumaton katselmoija tarkisti kuvan: kullanruskeita, rapeita, suorakaiteen muotoisia parmesaani-perunatikkuja keramiikkalautasella, yksi murtunut tikku, josta näkyy pehmeä vaalea perunasisus, ja pieni kulho paksua valkoista jogurttidippiä. Ei yrttejä, ketsuppia, majoneesia, käsiä, tekstiä, logoja eikä vesileimoja. Kuva on hyväksyttävä tekoälyllä tuotettu havainnekuva, ei dokumentoitu valmistuskuva.",
+    "nutrition_memo": "docs/nutrition/rapeat-parmesaani-perunatikut.md",
+    "physical_cook_test": false
+  }
+}
