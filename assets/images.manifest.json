@@ -3277,7 +3277,7 @@
       "verified-clean-clone-production-bootstrap"
     ],
     "publicFallback": {
-      "urlPrefix": "https://38877f69.recipavo-site.pages.dev/kuvat/",
+      "urlPrefix": "https://f956c139.recipavo-site.pages.dev/kuvat/",
       "purpose": "Secret-free restoration of already-published production sources only",
       "unavailableSnapshot": "Fail closed; maintainer must update the published snapshot or run the reviewed change in an owner branch"
     }
