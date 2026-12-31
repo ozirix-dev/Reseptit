@@ -4,10 +4,14 @@ recipe_id: rapeat-parmesaani-perunatikut
 url_slug: rapeat-parmesaani-perunatikut
 category: alkuruoka
 language: fi
-status: draft
+status: published
 servings: 4
 time_total_min: 90
 difficulty: helppo
+carbs_net_per_serving_g: 31.34
+carbs_total_per_serving_g: 33.45
+protein_per_serving_g: 8.75
+fat_per_serving_g: 17.99
 main_ingredient:
   - peruna
   - parmesaani
@@ -75,9 +79,10 @@ valkosipulilla maustetun jogurttidipin kanssa.
    parmesaani, valkosipulijauhe ja mausteet.
 4. Kauli massa leivinpaperien välissä
    noin senttimetrin paksuiseksi levyksi.
-5. Jäähdytä jääkaapissa 30–60 minuuttia.
-6. Leikkaa levy pitkiksi tikuiksi.
-7. Kuumenna paistamiseen riittävästi gheetä 170–175 °C:seen.
+5. Jäähdytä levy jääkaapissa 30–60 minuuttia, jotta se leikkautuu siististi.
+6. Leikkaa levy noin senttimetrin levyisiksi ja 8–12 senttimetrin pituisiksi tikuiksi.
+7. Kuumenna paksupohjaisessa kattilassa sen verran gheetä, että tikut peittyvät,
+   ja nosta lämpötila 170–175 °C:seen.
    Paista ensin yksi koetikku. Jos se pysyy koossa, paista loput
    pienissä erissä noin 5–7 minuuttia kullanruskeiksi.
    Valuta ritilällä. Älä jätä kuumaa rasvaa valvomatta.
@@ -87,13 +92,13 @@ valkosipulilla maustetun jogurttidipin kanssa.
 ## Muistiinpanot
 
 - Sisältää maitoa.
-- Resepti on toimituksellinen luonnos.
+- Resepti on toimituksellinen sovitus.
 - Valmistustapaa tukevat alla mainitut vertailureseptit.
 - Tarkkaa reseptiversiota ei ole koepaistettu.
 - Jos koetikku hajoaa, älä jatka koko erän paistamista.
-- Ravintoarvot ja GK eivät ole vielä
-  hyväksyttyjä.
-- Ravintolaskennan alustava oletus on 40 g ruokaan imeytyvää gheetä koko reseptissä. Imeytymistä ei ole mitattu.
+- Ravintoarvot ovat ainesosista laskettuja annosarvioita, jotka sisältävät dipin. Laskenta olettaa, että koko reseptistä imeytyy 40 g gheetä; imeytymistä ei ole mitattu.
+- Valkosipulijauhe on jätetty ravintolaskennasta pois puutteellisten polyolitietojen vuoksi. Sen arvioitu vaikutus on enintään 0,75 g kutakin julkaistua makroa kohti annosta.
+- Glykeemistä kuormaa (GK) ei ole määritetty, koska hyväksyttyä reseptikohtaista GI-/GK-laskelmaa ei ole.
 - [Alkuperäinen video](https://www.facebook.com/reel/3370890489774944)
   on inspiraatiolähde, ei varmennettu resepti.
 - Kuva on tekoälyllä tuotettu havainnekuva, ei dokumentoitu valmistuskuva.
