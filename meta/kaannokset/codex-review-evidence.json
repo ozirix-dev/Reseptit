@@ -11829,10 +11829,10 @@
   },
   "punajuuri-suklaakakku:en": {
     "source_hash": "0f3a9d349ef27d05c2a27bd7001ab9f4393c9de1b9f72d8daacb00c080b8e737",
-    "translation_hash": "98a84dac9108038e8b3e0b882aefd81871f756e8a13ba4813ad3b589e872f4bc",
-    "reviewed_at": "2026-11-15",
-    "reference": "docs/reviews/2026-11-15-20-reseptin-kielikatselmointi.md",
-    "correction_pr": 668,
+    "translation_hash": "bc061848388db77ca9853ca8e855751f90850283c48be04fb1780672f27912fd",
+    "reviewed_at": "2026-12-31",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1250#issuecomment-8267031809",
+    "correction_pr": 1250,
     "outcome": "pass",
     "findings": [
       {
@@ -11844,6 +11844,21 @@
         "severity": "P2",
         "status": "fixed",
         "summary": "17.11.2026, toisen copykierroksen jatkotarkistus. Uunisanaston jatkohaku. Uuniohjeen 175 °C ja FI:n tasalämpö vastaavat ylä- ja alalämpöä. Muut paisto- ja kypsyysehdot säilyvät. Tarkistettu julkinen teksti: site/scripts/public-recipe-copy-r2.ts. Näyttötekstin korjaus-PR #698."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "31.12.2026. Punajuuren kypsyys ja kuori, leipävuoka, uunitaso ja kokeilutikku vastaavat FI-ohjetta."
+      },
+      {
+        "severity": "P3",
+        "status": "fixed",
+        "summary": "31.12.2026. Kuvan alt-tekstin alusta on nyt pinta eikä pohja."
+      },
+      {
+        "severity": "P3",
+        "status": "open",
+        "summary": "31.12.2026. Tiedoston havainnekuva-rivillä on konekäännös. Se ei näy sivustolla, koska reviewedImageNote korvaa rivin. Korjataan erillisenä työnä."
       }
     ]
   },
@@ -12242,10 +12257,10 @@
   },
   "punajuuri-suklaakakku:sv": {
     "source_hash": "0f3a9d349ef27d05c2a27bd7001ab9f4393c9de1b9f72d8daacb00c080b8e737",
-    "translation_hash": "63eb07bf967cf6119d19a60c2ece57745771142443710ad0218e553778387886",
-    "reviewed_at": "2026-11-15",
-    "reference": "docs/reviews/2026-11-15-20-reseptin-kielikatselmointi.md",
-    "correction_pr": 668,
+    "translation_hash": "f709881644c829030781ec48b5ba618d9d6794936ea734e3dc5c23bf3b56824b",
+    "reviewed_at": "2026-12-31",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1250#issuecomment-8267031809",
+    "correction_pr": 1250,
     "outcome": "pass",
     "findings": [
       {
@@ -12257,6 +12272,21 @@
         "severity": "P2",
         "status": "fixed",
         "summary": "17.11.2026, toisen copykierroksen jatkotarkistus. Uunisanaston jatkohaku. Uuniohjeen 175 °C ja FI:n tasalämpö vastaavat ylä- ja alalämpöä. Muut paisto- ja kypsyysehdot säilyvät. Tarkistettu julkinen teksti: site/scripts/public-recipe-copy-r2.ts. Näyttötekstin korjaus-PR #698."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "31.12.2026. Punajuuren kypsyys ja kuori, leipävuoka, uunitaso ja kokeilutikku vastaavat FI-ohjetta."
+      },
+      {
+        "severity": "P3",
+        "status": "fixed",
+        "summary": "31.12.2026. Kuvan alt-tekstin alusta on nyt pinta eikä pohja."
+      },
+      {
+        "severity": "P3",
+        "status": "open",
+        "summary": "31.12.2026. Tiedoston havainnekuva-rivillä on konekäännös. Se ei näy sivustolla, koska reviewedImageNote korvaa rivin. Korjataan erillisenä työnä."
       }
     ]
   },
@@ -12619,16 +12649,26 @@
   },
   "punajuuri-suklaakakku:th": {
     "source_hash": "0f3a9d349ef27d05c2a27bd7001ab9f4393c9de1b9f72d8daacb00c080b8e737",
-    "translation_hash": "d3cbbc07b8a4e7ade124769c8e66c17311e10e3c44a1c69d666e65530c668006",
-    "reviewed_at": "2026-11-15",
-    "reference": "docs/reviews/2026-11-15-20-reseptin-kielikatselmointi.md",
-    "correction_pr": 668,
+    "translation_hash": "02664a41f2d968fa8044425b412bd6d95f558a6f9331eb061b93dfb167a04e81",
+    "reviewed_at": "2026-12-31",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1250#issuecomment-8267031809",
+    "correction_pr": 1250,
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "17.11.2026, toinen julkisen tekstin vertailu FI-ohjeeseen. Kuvahuomautus kertoo FI-lähteen mukaisesti kuvan tekoälyalkuperän ja havainnollistavan tehtävän. Näyttötekstit: site/scripts/public-recipe-copy-r2.ts."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "31.12.2026. Munat ja hunaja sekoitetaan punajuurisoseeseen, taikina paistetaan leipävuoassa ja kypsyysohje vastaa FI-ohjetta."
+      },
+      {
+        "severity": "P3",
+        "status": "open",
+        "summary": "31.12.2026. Tiedoston havainnekuva-rivillä on konekäännös. Se ei näy sivustolla, koska reviewedImageNote korvaa rivin. Korjataan erillisenä työnä."
       }
     ]
   },
