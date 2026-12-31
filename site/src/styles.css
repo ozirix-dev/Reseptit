@@ -213,7 +213,7 @@ button { font: inherit; }
 .recipe-about { max-width: 75ch; margin-top: .6rem; }
 .recipe-about > div { display: grid; gap: .65rem; padding: .5rem 0; }
 .print-servings { display: none; }
-.serving-control button { width: 44px; height: 44px; }
+.serving-control button { width: 44px; height: 44px; padding: 0; line-height: 1; }
 #recipe-instructions { scroll-margin-top: 1rem; }
 /* Keep the linked step visible when the recipe controls and image settle after first paint. */
 .recipe-instructions li[id^="recipe-step-"],

@@ -55,7 +55,6 @@ test("serving guidance, scaling and reset work across locales", async () => {
       assert.equal(originalServings % 2, 0, `${spec.recipeId}: even base serving count`);
 
       await page.goto(`${base}${recipe.routePath}`);
-      const servingControl = page.locator(".serving-control");
       const decrease = page.getByRole("button", { name: labels.decrease, exact: true });
       const increase = page.getByRole("button", { name: labels.increase, exact: true });
       const reset = page.locator(".serving-control__reset");
@@ -148,7 +147,7 @@ test("serving guidance, scaling and reset work across locales", async () => {
             assert.ok(layout.guidanceClear, `${label}: reset stays above guidance`);
             assert.deepEqual(layout.targets, [true, true, true], `${label}: 44px button targets`);
           } finally {
-            await style?.evaluate(node => node.remove());
+            await style?.evaluate(node => (node as Element).remove());
           }
         }
       }
