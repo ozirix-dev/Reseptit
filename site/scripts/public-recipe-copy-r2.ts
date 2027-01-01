@@ -224,35 +224,6 @@ const reviewedCopy: Readonly<Record<string, ReviewedRecipeCopy>> = {
       ["ตักมอลต์ออกแล้วชั่งน้ำหนัก 440 กรัม", "ตักเนื้อมันเทศออกแล้วชั่ง 440 กรัม"]
     ]
   },
-  "avokado-perunasampylat/en": {
-    "description": "Potato, avocado and Greek yogurt make six small rolls. Brush the tops with egg yolk and sprinkle with sesame seeds before baking.",
-    "method": [
-      ["Preheat the oven to 190 °C with constant heat. Prepare six silicone muffin tins or line the holes of the muffin tray with baking paper.", "Preheat the oven to 190 °C using top and bottom heat. Set out six individual silicone muffin cups, or line six wells of a muffin tin with paper muffin liners."],
-      ["Divide the dough into six pans, about 70 g each, and smooth the surfaces with a spoon. Break the texture of the yolk and spread a thin layer on the surface of the dough. Sprinkle sesame seeds on top.", "Divide the batter among the six cups, about 70 g in each, and smooth the tops with a spoon. Stir the yolk to loosen it, brush a thin layer over the tops and sprinkle with sesame seeds."],
-      ["Bake on medium for about 25-35 minutes. Start checking for doneness at 25 minutes. The rolls are ready when the surface is golden brown, the center has set and the internal temperature is at least 71 °C.", "Bake on the middle rack for about 25–35 minutes. Start checking at 25 minutes. The rolls are ready when golden on top, set in the centre and at least 71 °C inside."]
-    ]
-  },
-  "avokado-perunasampylat/sv": {
-    "description": "Potatis, avokado och grekisk yoghurt blir sex små frallor. Pensla med äggula och strö över sesamfrön före gräddningen.",
-    "method": [
-      ["Värm ugnen till 190 °C med konstant värme. Förbered sex muffinsformar i silikon eller klä hålen i muffinsplåten med bakplåtspapper.", "Värm ugnen till 190 °C med över- och undervärme. Ställ fram sex separata muffinsformar i silikon eller sätt pappersformar i sex hål i en muffinsplåt."],
-      ["Dela degen i sex formar, ca 70 g vardera, och jämna till ytorna med en sked. Bryt äggulans struktur och bred ut ett tunt lager på degens yta. Strö sesamfrön ovanpå.", "Fördela smeten i de sex formarna, cirka 70 g i varje. Jämna till ytan med en sked. Rör ihop äggulan, pensla på ett tunt lager och strö över sesamfrön."],
-      ["Grädda på medium i ca 25-35 minuter. Börja kontrollera om den är färdig efter 25 minuter. Rullarna är klara när ytan är gyllenbrun, mitten stelnat och innertemperaturen är minst 71 °C.", "Grädda mitt i ugnen i cirka 25–35 minuter. Kontrollera frallorna första gången efter 25 minuter. De är klara när de är gyllenbruna, mitten har stelnat och innertemperaturen är minst 71 °C."]
-    ]
-  },
-  "avokado-perunasampylat/th": {
-    "title": "ขนมปังก้อนมันฝรั่งกับอะโวคาโด",
-    "description": "มันฝรั่ง อะโวคาโด และกรีกโยเกิร์ตทำเป็นขนมปังก้อนเล็กได้หกชิ้น ทาไข่แดงและโรยงาก่อนอบ",
-    "method": [
-      ["เปิดเตาอบที่ 190 °C ด้วยไฟบน–ล่าง เตรียมพิมพ์มัฟฟินซิลิโคน 6 อัน หรือรองถาดมัฟฟินด้วยกระดาษรองอบ", "เปิดเตาอบที่ 190 °C ใช้ไฟบน–ล่าง เตรียมพิมพ์มัฟฟินซิลิโคนแยกหกใบ หรือใส่ถ้วยกระดาษรองอบในถาดมัฟฟินให้ครบหกช่อง"],
-      ["บดมันฝรั่งและอะโวคาโดที่เย็นแล้วด้วยส้อมให้เรียบที่สุด ในชามอีกใบ ตีไข่และโยเกิร์ตเบา ๆ", "ใช้ส้อมบดมันฝรั่งที่พักให้เย็นแล้วกับเนื้ออะโวคาโดให้เนียนที่สุด ตีไข่กับโยเกิร์ตพอเข้ากันในชามอีกใบ"],
-      ["แบ่งแป้งออกเป็นหกถาด ใบละประมาณ 70 กรัม ใช้ช้อนเกลี่ยให้เรียบ แบ่งเนื้อไข่แดงออกแล้วเกลี่ยเป็นชั้นบาง ๆ บนพื้นผิวของแป้ง โรยเมล็ดงาไว้ด้านบน", "แบ่งส่วนผสมใส่พิมพ์ทั้งหก ใบละประมาณ 70 กรัม แล้วใช้ช้อนเกลี่ยหน้าให้เรียบ คนไข่แดงให้เข้ากัน ทาบาง ๆ บนหน้าแล้วโรยงา"],
-      ["อบบนชั้นกลางของเตาอบประมาณ 25–35 นาที เริ่มตรวจสอบความสุกที่ 25 นาที ม้วนจะพร้อมเมื่อพื้นผิวเป็นสีน้ำตาลทอง ตั้งตรงกลางแล้ว และอุณหภูมิภายในไม่ต่ำกว่า 71 °C", "อบที่ชั้นกลางประมาณ 25–35 นาที เริ่มตรวจเมื่อครบ 25 นาที ขนมปังพร้อมเมื่อหน้าเป็นสีเหลืองทอง ตรงกลางอยู่ตัว และอุณหภูมิด้านในอย่างน้อย 71 °C"]
-    ],
-    "ingredientNote": [
-      ["น้ำหนักเยื่อกระดาษ", "น้ำหนักเฉพาะเนื้ออะโวคาโด"]
-    ]
-  },
   "bataatti-mustikkakakku/en": {
     description: "Weigh out 440 g of sweet potato after cooking and peeling it. Fold the frozen blueberries into the batter last and bake in a 20 cm tin.",
     "method": [
@@ -263,49 +234,6 @@ const reviewedCopy: Readonly<Record<string, ReviewedRecipeCopy>> = {
     description: "Väg upp 440 g sötpotatis när den är tillagad och skalad. Vänd ner de frysta blåbären sist och grädda kakan i en form på 20 cm.",
     "method": [
       ["Värm ugnen till 175°C med konstant värme.", "Värm ugnen till 175 °C med över- och undervärme."]
-    ]
-  },
-  "bataattibrowniet/en": {
-    "method": [
-      ["Preheat the oven to 175°C with constant heat.", "Preheat the oven to 175 °C using top and bottom heat."]
-    ]
-  },
-  "bataattibrowniet/sv": {
-    "method": [
-      ["Värm ugnen till 175°C med konstant värme.", "Värm ugnen till 175 °C med över- och undervärme."]
-    ]
-  },
-  "bataattibrowniet/th": {
-    "ingredientNote": [
-      ["เยื่อกระดาษที่ปอกเปลือกและเย็น", "เนื้อมันเทศที่ปอกเปลือกและพักให้เย็นแล้ว"]
-    ]
-  },
-  "bataattiletut/en": {
-    "description": "Sweet potato purée and eggs make small cinnamon pancakes. Serve them warm with blueberries and maple syrup.",
-    "method": [
-      ["Puree sweet potato and eggs until smooth. Mix in the baking powder and cinnamon.", "Blend the sweet potato and eggs until smooth, then mix in the baking powder and cinnamon."],
-      ["Heat a non-stick frying pan over medium heat and brush it with a thin layer of oil. Spoon small, about 7–8 cm long patties onto the pan.", "Heat a non-stick frying pan over medium heat and brush it lightly with oil. Spoon the batter into small pancakes about 7–8 cm across."],
-      ["Bake the rest of the patties in the same way. Divide into two portions and add blueberries and maple syrup.", "Fry the remaining batter the same way. Divide the pancakes into two servings and top with blueberries and maple syrup."]
-    ]
-  },
-  "bataattiletut/sv": {
-    "description": "Sötpotatispuré och ägg blir små plättar med smak av kanel. Servera dem varma med blåbär och lönnsirap.",
-    "method": [
-      ["Mosa sötpotatis och ägg tills det är slätt. Blanda i bakpulvret och kanelen.", "Mixa sötpotatisen med äggen till en slät smet. Blanda i bakpulvret och kanelen."],
-      ["Hetta upp en non-stick stekpanna på medelvärme och pensla den med ett tunt lager olja. Häll små, ca 7–8 cm långa biffar på pannan.", "Hetta upp en stekpanna med nonstickbeläggning på medelvärme och pensla den tunt med olja. Skeda ut smeten till plättar som är cirka 7–8 cm i diameter."],
-      ["Stek ca 3 minuter på första sidan, tills kanterna stelnat och botten är gyllenbrun. Vänd med en tunn spatel och grädda i ytterligare 2-3 minuter tills även mitten stelnat.", "Stek cirka 3 minuter på första sidan tills kanterna stelnat och undersidan är gyllenbrun. Vänd med en tunn stekspade och stek i ytterligare 2–3 minuter tills även mitten har stelnat."],
-      ["Grädda resten av biffarna på samma sätt. Dela i två delar och tillsätt blåbär och lönnsirap.", "Stek resten av smeten på samma sätt. Fördela plättarna på två portioner och toppa med blåbär och lönnsirap."]
-    ]
-  },
-  "bataattiletut/th": {
-    "description": "มันเทศบดกับไข่ทำเป็นแพนเค้กชิ้นเล็กหอมอบเชย เสิร์ฟอุ่น ๆ กับบลูเบอร์รีและเมเปิลไซรัป",
-    "method": [
-      ["ตั้งกระทะเคลือบสารกันติดบนไฟร้อนปานกลางแล้วทาด้วยน้ำมันบางๆ ตักขนมปังชิ้นเล็กยาวประมาณ 7–8 ซม. ลงบนกระทะ", "ตั้งกระทะเคลือบกันติดบนไฟปานกลางแล้วทาน้ำมันบาง ๆ ตักแป้งหยอดลงกระทะให้เป็นแพนเค้กชิ้นเล็กกว้างประมาณ 7–8 ซม."],
-      ["ทอดด้านแรกประมาณ 3 นาที จนกระทั่งขอบอยู่ตัวและด้านล่างเป็นสีน้ำตาลทอง หมุนด้วยไม้พายบาง ๆ แล้วอบต่ออีก 2-3 นาทีจนกระทั่งตรงกลางอยู่ตัว", "ทอดด้านแรกประมาณ 3 นาทีจนขอบอยู่ตัวและด้านล่างเป็นสีเหลืองทอง ใช้ตะหลิวบาง ๆ พลิกแล้วทอดต่ออีก 2–3 นาทีจนตรงกลางอยู่ตัว"],
-      ["อบไส้ที่เหลือด้วยวิธีเดียวกัน แบ่งออกเป็นสองส่วนและเพิ่มบลูเบอร์รี่และน้ำเชื่อมเมเปิ้ล", "ทอดแป้งที่เหลือแบบเดียวกัน แบ่งแพนเค้กเป็นสองที่ แล้วใส่บลูเบอร์รีกับเมเปิลไซรัป"]
-    ],
-    "ingredientNote": [
-      ["เยื่อกระดาษที่ปอกเปลือกและเย็น", "เนื้อมันเทศที่ปอกเปลือกและพักให้เย็นแล้ว"]
     ]
   },
   "chili-con-carne-kukkakaaliriisi/fi": {
@@ -669,32 +597,6 @@ const reviewedCopy: Readonly<Record<string, ReviewedRecipeCopy>> = {
   "siskonmakkarakeitto-juurekset/fi": {
     "ingredientItem": [
       ["laakerinlehteä,1 pieni kokonainen lehti", "laakerinlehteä, 1 pieni kokonainen lehti"]
-    ]
-  },
-  "suklaa-raejuustokakku/en": {
-    "description": "Blended cottage cheese and Greek yogurt give this crustless cake a smooth texture. Cocoa gives it a chocolate flavour, and honey softens the bitterness. Chill the cake before slicing for neat pieces.",
-    "method": [
-      ["Puree the cottage cheese, yogurt, eggs, cocoa and honey in a blender until the mass is smooth. Pour into a pan.", "Blend the cottage cheese, yogurt, eggs, cocoa and honey until smooth. Pour the batter into the prepared springform pan."],
-      ["Bake on a medium level for approximately 35–45 minutes. Check the cake for the first time at 35 minutes. The edges should be set and the center should still vibrate a little when moving the pan. Use a thermometer to make sure the center has reached 71°C.", "Bake on the middle rack for about 35–45 minutes. Check the cake at 35 minutes. The edges should be set and the centre should still wobble slightly when you gently move the pan. Check with a thermometer that the centre has reached 71 °C."],
-      ["Preheat the oven to 160 °C with constant heat.", "Preheat the oven to 160 °C using top and bottom heat."]
-    ]
-  },
-  "suklaa-raejuustokakku/sv": {
-    "description": "Mixa keso och grekisk yoghurt till en slät smet. Kakao ger kakan utan botten chokladsmak och honung rundar av kakaons beska. Kakan går lättare att skära när den är kylskåpskall.",
-    "method": [
-      ["Mixa keso, yoghurt, ägg, kakao och honung i en mixer tills massan är slät. Häll i en kastrull.", "Mixa keso, yoghurt, ägg, kakao och honung till en slät smet. Häll smeten i den förberedda springformen."],
-      ["Grädda på medelhög nivå i cirka 35–45 minuter. Kontrollera kakan första gången vid 35 minuter. Kanterna ska vara ställda och mitten ska fortfarande vibrera lite när man flyttar pannan. Använd en termometer för att kontrollera att mitten har nått 71°C.", "Grädda mitt i ugnen i cirka 35–45 minuter. Kontrollera kakan efter 35 minuter. Kanterna ska ha stelnat medan mitten fortfarande ska dallra lite när du försiktigt rör på formen. Kontrollera med termometer att mitten har nått 71 °C."],
-      ["Låt kakan svalna i formen på galler i ca 30 minuter. Lägg i kylen i minst 4 timmar. Ta bort från pannan när den är kall och skär i fyra bitar.", "Låt kakan svalna i formen på galler i cirka 30 minuter. Ställ den i kylskåp i minst 4 timmar. Lossa den kalla kakan från formen och skär den i fyra bitar."],
-      ["Värm ugnen till 160 °C med konstant värme.", "Värm ugnen till 160 °C med över- och undervärme."]
-    ]
-  },
-  "suklaa-raejuustokakku/th": {
-    "description": "ปั่นคอตเทจชีสกับกรีกโยเกิร์ตให้เนียนเป็นเนื้อเค้ก เค้กสูตรนี้ไม่มีฐาน โกโก้ให้รสช็อกโกแลต ส่วนน้ำผึ้งช่วยให้รสขมกลมกล่อมขึ้น แช่เย็นก่อนตัด เค้กจะเป็นชิ้นสวย",
-    "method": [
-      ["เปิดเตาอบที่ 160 °C ด้วยไฟบน–ล่าง วางด้านล่างของถาดสปริงฟอร์มขนาด 16 ซม. ด้วยกระดาษรองอบ", "เปิดเตาอบที่ 160 °C ใช้ไฟบน–ล่าง ปูกระดาษรองอบที่ก้นพิมพ์ถอดก้นขนาด 16 ซม."],
-      ["บดคอทเทจชีส โยเกิร์ต ไข่ โกโก้ และน้ำผึ้งในเครื่องปั่นจนเป็นเนื้อเดียวกัน เทลงในกระทะ", "ปั่นคอตเทจชีส โยเกิร์ต ไข่ โกโก้ และน้ำผึ้งจนเนียน แล้วเทส่วนผสมลงในพิมพ์ถอดก้นที่เตรียมไว้"],
-      ["อบในระดับปานกลางประมาณ 35–45 นาที ตรวจสอบเค้กครั้งแรกที่ 35 นาที ควรตั้งขอบไว้และตรงกลางควรสั่นเล็กน้อยเมื่อเคลื่อนย้ายกระทะ ใช้เทอร์โมมิเตอร์เพื่อให้แน่ใจว่าตรงกลางมีอุณหภูมิถึง 71°C", "อบที่ชั้นกลางประมาณ 35–45 นาที ตรวจดูครั้งแรกเมื่อครบ 35 นาที ขอบเค้กควรอยู่ตัว ส่วนตรงกลางยังสั่นเล็กน้อยเมื่อขยับพิมพ์เบา ๆ ใช้เทอร์โมมิเตอร์ตรวจว่าอุณหภูมิตรงกลางถึง 71 °C"],
-      ["ปล่อยให้เค้กเย็นในกระทะบนตะแกรงประมาณ 30 นาที ถ่ายโอนไปยังตู้เย็นเป็นเวลาอย่างน้อย 4 ชั่วโมง นำออกจากพิมพ์เมื่อเย็นแล้วตัดเป็นสี่ชิ้น", "พักเค้กไว้ในพิมพ์บนตะแกรงประมาณ 30 นาที แล้วแช่ตู้เย็นอย่างน้อย 4 ชั่วโมง เมื่อเค้กเย็นแล้วนำออกจากพิมพ์และตัดเป็นสี่ชิ้น"]
     ]
   },
   "tomaatti-kananmuna-wokki/en": {

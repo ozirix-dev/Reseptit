@@ -1,5 +1,5 @@
 ---
-title: Chokladkaka med keso och fem ingredienser
+title: Chokladkaka med keso – fem ingredienser
 recipe_id: suklaa-raejuustokakku
 url_slug: suklaa-raejuustokakku
 category: jalkiruoka
@@ -20,7 +20,7 @@ tags:
 - pohjaton
 image:
   src: jalkiruoat/suklaa-raejuustokakku.webp
-  alt: Bottenlös brun chokladkesokaka och en skuren bit på en ljus tallrik
+  alt: Brun chokladkaka med keso utan botten och en skuren bit på en ljus tallrik
   width: 1600
   height: 900
 ingredients:
@@ -49,25 +49,25 @@ translation_of: suklaa-raejuustokakku
 source_recipe: reseptit/jalkiruoat/suklaa-raejuustokakku.md
 ---
 
-# Chokladkaka med keso och fem ingredienser
+# Chokladkaka med keso – fem ingredienser
 
 ## Beskrivning
 
-Keso och grekisk yoghurt mosas till en mjuk kakmassa. Kakao ger den grundlösa kakan en chokladsmak och honung avrundar kakaons beska. Den kylskåpskalla kakan kan skäras i prydliga bitar.
+Mixa keso och grekisk yoghurt till en slät smet. Kakao ger kakan utan botten chokladsmak och honung rundar av kakaons beska. Kakan går lättare att skära när den är kylskåpskall.
 
 ## Gör så här
 
-1. Värm ugnen till 160 °C med konstant värme. Klä botten av en 16 cm springform med bakplåtspapper.
-2. Mixa keso, yoghurt, ägg, kakao och honung i en mixer tills massan är slät. Häll i en kastrull.
-3. Grädda på medelhög nivå i cirka 35–45 minuter. Kontrollera kakan första gången vid 35 minuter. Kanterna ska vara ställda och mitten ska fortfarande vibrera lite när man flyttar pannan. Använd en termometer för att kontrollera att mitten har nått 71°C.
-4. Låt kakan svalna i formen på galler i ca 30 minuter. Lägg i kylen i minst 4 timmar. Ta bort från pannan när den är kall och skär i fyra bitar.
+1. Värm ugnen till 160 °C med över- och undervärme. Klä botten av en springform på ca 16 cm med bakplåtspapper.
+2. Mixa keso, yoghurt, ägg, kakao och honung till en slät smet. Häll smeten i den förberedda springformen.
+3. Grädda mitt i ugnen i cirka 35–45 minuter. Kontrollera kakan första gången efter 35 minuter. Kanterna ska ha stelnat medan mitten fortfarande får dallra lite när du försiktigt rör på formen. Kontrollera med termometer att mitten har nått 71 °C.
+4. Låt kakan svalna i formen på galler i cirka 30 minuter. Ställ den i kylskåp i minst 4 timmar. Lossa den kalla kakan från formen och skär den i fyra bitar.
 
 ## Anteckningar
 
 - **Allergener** · Innehåller mjölk och ägg.
-- Videon nämner 250 g keso, 150 g yoghurt, 2 ägg och en stektemperatur på 160 °C. Fotot på den färdiga tårtan visar också det mörka bottenlagret. Instruktionerna följer de fem ingredienserna som nämns i videon och ger en bottenlös kaka. [Cravique Studios Facebook-rulle](https://www.facebook.com/reel/1898431937811356)
-- Mängderna kakao och honung är uppskattningar. Formens storlek, antalet portioner, gräddningstiden och tiderna för avsvalning och kylning har valts för det här receptet. Gräddningstiden är en uppskattning. [Recept Reels ingrediens recensioner](https://recipe-reels.com/recipes/1454)
-- Innertemperaturen baseras på tillagningsinstruktionerna för äggrätter. [FoodSafety.gov](https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures)
-- Bakning och kylning jämfördes med motsvarande keso-kakaokaka. [Jämförelseguide](https://divaliciousrecipes.com/chocolate-cottage-cheese-cheesecake/)
-- Honung ges inte till barn under ett år.
-- Bilden är en perceptionsbild gjord med artificiell intelligens.
+- I videon nämns 250 g keso, 150 g yoghurt, 2 ägg och gräddningstemperaturen 160 °C. Bilden på den färdiga kakan visar också ett mörkt bottenlager. Receptet följer de fem ingredienser som nämns i videon och ger en kaka utan botten. [Cravique Studios Facebook Reel](https://www.facebook.com/reel/1898431937811356)
+- Mängderna kakao och honung är uppskattningar. Formens storlek, antalet portioner, gräddningstiden och tiderna för avsvalning och kylning har valts för det här receptet. Gräddningstiden är en uppskattning. [Recipe Reels uppskattningar av ingredienserna](https://recipe-reels.com/recipes/1454)
+- Innertemperaturen bygger på tillagningsråd för äggrätter. [FoodSafety.gov](https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures)
+- Gräddningen och kylningen jämfördes med en liknande kaka med keso och kakao. [Jämförelserecept](https://divaliciousrecipes.com/chocolate-cottage-cheese-cheesecake/)
+- Ge inte honung till barn under ett år.
+- AI-genererad illustration.
