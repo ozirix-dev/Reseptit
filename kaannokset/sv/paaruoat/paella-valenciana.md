@@ -33,6 +33,7 @@ ingredients:
   - amount: 150
     unit: g
     item: gröna bönor
+    note: i bitar
   - amount: 150
     unit: g
     item: krossade tomater
@@ -54,6 +55,7 @@ ingredients:
   - amount: 1
     unit: st
     item: rosmarinkvist
+    note: valfritt
 source_language: fi
 source_recipe: reseptit/paaruoat/paella-valenciana.md
 translation_of: paella-valenciana

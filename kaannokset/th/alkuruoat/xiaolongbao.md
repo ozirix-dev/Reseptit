@@ -23,10 +23,10 @@ image:
 ingredients:
   - amount: 300
     unit: กรัม
-    item: แป้งสาลี
+    item: แป้งสาลีสำหรับทำแป้ง
   - amount: 170
     unit: ml
-    item: น้ำ
+    item: น้ำสำหรับทำแป้ง
   - amount: 300
     unit: กรัม
     item: หมูบด
@@ -35,10 +35,11 @@ ingredients:
     item: น้ำสต๊อก
   - amount: 5
     unit: กรัม
-    item: เจลาตินผง
+    item: เจลาตินผงสำหรับทำวุ้นน้ำสต๊อก
   - amount: 2
     unit: ชิ้น
     item: ต้นหอม
+    note: ซอย
   - amount: 1
     unit: ช้อนโต๊ะ
     item: ซีอิ๊ว
@@ -58,6 +59,7 @@ ingredients:
   - amount: 1
     unit: ช้อนโต๊ะ
     item: ขิง
+    note: ซอยเป็นเส้นบาง ๆ สำหรับเสิร์ฟ
 source_language: fi
 source_recipe: reseptit/alkuruoat/xiaolongbao.md
 translation_of: xiaolongbao

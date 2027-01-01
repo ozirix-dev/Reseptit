@@ -1,5 +1,5 @@
 ---
-title: Masala dosa och kryddig potatisfyllning
+title: Masala dosa med kryddig potatisfyllning
 recipe_id: masala-dosa
 url_slug: masala-dosa
 category: paaruoka
@@ -30,11 +30,11 @@ ingredients:
     item: basmatiris
   - amount: 100
     unit: g
-    item: urad dal linser
-    note: skalas och delas
+    item: urad dal-linser
+    note: skalade och delade
   - amount: 0.5
     unit: tsk
-    item: bockhornsklöver frön
+    item: bockhornsklöverfrön
   - amount: 1
     unit: tsk
     item: salt
@@ -75,7 +75,7 @@ source_recipe: reseptit/paaruoat/masala-dosa.md
 translation_of: masala-dosa
 ---
 
-# Masala dosa och kryddig potatisfyllning
+# Masala dosa med kryddig potatisfyllning
 
 En tunn, frasig dosa av jäst smet med ris och urad dal fylls med kryddig potatis. Servera med kokoschutney och sambar.
 
@@ -87,8 +87,8 @@ En tunn, frasig dosa av jäst smet med ris och urad dal fylls med kryddig potati
 
 1. Skölj riset och linserna var för sig. Blötlägg dem med bockhornsklöver i 4 timmar. Låt rinna av.
 2. Mixa ris och urad dal separat. Tillsätt lite vatten i taget, bara så mycket att blandningen går att mixa. Mixa urad dal slät och luftig och riset finkornigt. Blanda till en tjock men hällbar smet.
-3. Täck över smeten och jäs på en varm plats i 8–12 timmar. Blanda i saltet.
-4. Koka potatisen tills den är kokt och tärna den. Fräs senapsfrön, lök, ingefära, gurkmeja och curryblad i olja. Tillsätt potatisen och koriandern.
+3. Täck över smeten och låt den jäsa på en varm plats i 8–12 timmar. Blanda i saltet.
+4. Koka potatisen tills den är mjuk och tärna den. Fräs senapsfrön, lök, ingefära, gurkmeja och curryblad i olja. Tillsätt potatisen och koriandern.
 5. Rör om den jästa smeten och tillsätt vid behov lite vatten i taget tills den går att breda ut tunt med en slev. Hetta upp en stekpanna med non-stick-beläggning och bred ut en slev smet till en tunn cirkel.
 6. Stek på medelvärme tills ytan torkar och undersidan får färg. Tillsätt lite olja längs kanterna.
 7. Skeda potatisfyllningen i mitten, vik ihop dosan och servera genast.

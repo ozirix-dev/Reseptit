@@ -22,7 +22,7 @@ const cases = [
   {
     "locale": "en",
     "path": "kaannokset/en/jalkiruoat/gulab-jamun.md",
-    "blob": "fa8e4f8eede0a2ac4eb273a0a81ce83d1a492717",
+    "blob": "95740ccbcfaa789b7ef29122e5e8a06c92ebc545",
     "before": "Heat the oil gently.",
     "methodPhrase": "For the original four-serving batch, use about 1 litre of oil for deep-frying",
     "notePhrase": "For the original four-serving batch, the nutrition estimate assumes 30 g of oil is absorbed in total.",
@@ -31,7 +31,7 @@ const cases = [
   {
     "locale": "sv",
     "path": "kaannokset/sv/jalkiruoat/gulab-jamun.md",
-    "blob": "13bb0c692822c93f936d7fb62d33a85a91445229",
+    "blob": "b49235c4a66337eda83e3ea40752ad5cbb9f7725",
     "before": "Värm oljan försiktigt.",
     "methodPhrase": "Använd cirka 1 liter olja för friteringen av grundsatsen på fyra portioner",
     "notePhrase": "Näringsvärdet för grundsatsen på fyra portioner bygger på ett uppskattat totalt oljeupptag på 30 g.",
@@ -40,7 +40,7 @@ const cases = [
   {
     "locale": "th",
     "path": "kaannokset/th/jalkiruoat/gulab-jamun.md",
-    "blob": "7e8f4e8fe02e6fd1ee1c47a87bdf6c70cfc71e49",
+    "blob": "b38ad66955551eddb6032365f9445c41f6ab3db7",
     "before": "ตั้งน้ำมันให้ร้อนด้วยไฟอ่อน",
     "methodPhrase": "สำหรับสูตรพื้นฐาน 4 ที่ เตรียมน้ำมันประมาณ 1 ลิตรสำหรับทอดแบบน้ำมันท่วม",
     "notePhrase": "การประเมินโภชนาการของสูตรพื้นฐาน 4 ที่สมมติว่าขนมดูดซึมน้ำมันรวม 30 กรัม",

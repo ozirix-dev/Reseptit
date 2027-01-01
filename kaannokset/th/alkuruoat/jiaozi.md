@@ -26,19 +26,21 @@ image:
 ingredients:
   - amount: 300
     unit: กรัม
-    item: แป้งสาลี
+    item: แป้งสาลีสำหรับทำแป้ง
   - amount: 170
     unit: ml
-    item: น้ำ
+    item: น้ำสำหรับทำแป้ง
   - amount: 300
     unit: กรัม
     item: หมูบด
   - amount: 200
     unit: กรัม
     item: ผักกาดขาว
+    note: สับละเอียด
   - amount: 2
     unit: ชิ้น
     item: ต้นหอม
+    note: ซอย
   - amount: 1
     unit: ช้อนโต๊ะ
     item: ซีอิ๊ว

@@ -39,7 +39,7 @@ tags:
   - "eggs"
 image:
   src: aamupalat/meksikolainen-munakokkeli-pico-de-gallolla.webp
-  alt: "Photo of Scrambled eggs with pico de gallo on corn tortillas served for breakfast"
+  alt: "Scrambled eggs with pico de gallo on corn tortillas"
   width: 1536
   height: 1024
 carbs_net_per_serving_g: 28.3

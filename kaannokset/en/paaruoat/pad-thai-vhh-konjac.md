@@ -78,7 +78,7 @@ translation_of: pad-thai-vhh-konjac
 
 # Low-carb pad thai with shrimp and konjac noodles
 
-A tamarind, salty and slightly sweet variation of pad thai. Konjac noodles replace rice noodles; shrimp, tofu and egg make the dish filling.
+A tangy tamarind, salty and slightly sweet variation of pad thai. Konjac noodles replace rice noodles; shrimp, tofu and egg make the dish filling.
 
 ## Description
 

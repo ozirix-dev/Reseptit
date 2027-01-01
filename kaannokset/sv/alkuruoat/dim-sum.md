@@ -46,7 +46,7 @@ ingredients:
   - amount: 1
     unit: st
     item: vårlök
-    note: strimlad
+    note: finskuren
   - amount: 8
     unit: st
     item: färdiga bao-bullar

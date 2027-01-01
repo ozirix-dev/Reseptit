@@ -61,7 +61,7 @@ ingredients:
   - amount: 15
     unit: g
     item: fresh coriander
-    note: shredded
+    note: chopped
   - amount: 2
     unit: tbsp
     item: chili oil

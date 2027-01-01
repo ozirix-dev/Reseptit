@@ -55,7 +55,7 @@ ingredients:
   - amount: 2
     unit: piece
     item: garlic cloves
-    note: shredded
+    note: chopped
   - amount: 1
     unit: tbsp
     item: soy sauce

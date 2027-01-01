@@ -84,7 +84,7 @@ Buljongen kryddas enligt doseringsanvisningen för fiskfonden på förpackningen
 ## Gör så här
 
 1. Hacka löken. Skölj purjolöken noga och skiva. Skär blomkålen i små buketter.
-2. Hetta upp smöret i en kastrull. Fräs löken och purjolöken i några minuter tills de är mjuka.
+2. Hetta upp smör efter smak i en kastrull. Fräs löken och purjolöken i några minuter tills de är mjuka.
 3. Tillsätt vatten, fiskfond och hela svartpepparkorn. Koka upp.
 4. Tillsätt blomkålen och koka sakta i ca 6-8 minuter tills den precis är mjuk.
 5. Skär laxen i stora tärningar och lägg i grytan. Häll i vispgrädden och låt puttra på svag värme i några minuter tills laxen är genomkokt.

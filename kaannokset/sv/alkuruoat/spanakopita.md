@@ -20,7 +20,7 @@ tags:
   - "fetaost"
 image:
   src: paaruoat/spanakopita.webp
-  alt: Gyllene spanakopita filo paj med spenat och feta fyllning, skuren i bitar
+  alt: Gyllene spanakopita-filopaj med spenat- och fetafyllning, skuren i bitar
   width: 1279
   height: 853
 ingredients:
@@ -30,26 +30,26 @@ ingredients:
   - amount: 4
     unit: st
     item: vårlök
-    note: strimlad
+    note: finskuren
   - amount: 250
     unit: g
     item: fetaost
-    note: krossad
+    note: smulad
   - amount: 2
     unit: st
     item: ägg
-    note: "uppvispat"
+    note: "uppvispade"
   - amount: 15
     unit: g
     item: färsk dill
-    note: strimlad
+    note: hackad
   - amount: 160
     unit: g
     item: filodeg
   - amount: 100
     unit: ml
     item: olivolja
-    note: För smörjning av filo
+    note: till pensling av filodegen
   - amount: 0.5
     unit: tsk
     item: svartpeppar
@@ -65,11 +65,11 @@ fat_per_serving_g: 26.75
 
 # Spanakopita – grekisk spenat- och fetapaj
 
-Spenat, fetaost, dill och vårlök gömmer sig inuti de krispiga filolagren. Pajen passar som huvudrätt eller serveras i bitar.
+Spenat, fetaost, dill och vårlök gömmer sig inuti de krispiga filolagren. Pajen passar som huvudrätt eller kan serveras i bitar.
 
 ## Beskrivning
 
-Spenat, fetaost, dill och vårlök gömmer sig inuti de krispiga filolagren. Pajen passar som huvudrätt eller serveras i bitar.
+Spenat, fetaost, dill och vårlök gömmer sig inuti de krispiga filolagren. Pajen passar som huvudrätt eller kan serveras i bitar.
 
 ## Tillagning
 

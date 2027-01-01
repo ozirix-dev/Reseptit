@@ -86,7 +86,7 @@ Toppa riset med grönsaker som tillagats var för sig, nötkött, ägg och stark
 2. Krydda nötköttet med en matsked sojasås och hälften av vitlöken. Stek i het panna tills köttet är genomstekt och lägg åt sidan.
 3. Stek svampen i lite olja. Smaksätt med lite sojasås.
 4. Fräs moroten för sig i 2–3 minuter. Förväll spenat och böngroddar snabbt i kokande vatten, låt rinna av och smaksätt med lite sesamolja.
-5. Stek äggen och låt gärna gulorna vara rinniga om du vill.
+5. Stek äggen och låt gulorna vara rinniga om du vill.
 6. Fördela riset i skålar. Lägg grönsakerna och nötköttet ovanpå i separata grupper. Lägg ett ägg i mitten och servera med gochujangsås och sesamfrön.
 
 ## Anteckningar

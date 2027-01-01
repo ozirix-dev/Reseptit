@@ -39,7 +39,7 @@ tags:
 - "porridge"
 image:
   src: aamupalat/valimerellinen-tahinipuuro.webp
-  alt: "Photo of Oat porridge with tahini and orange served for breakfast"
+  alt: "Oat porridge with tahini and orange"
   width: 1536
   height: 1024
 carbs_net_per_serving_g: 40.34

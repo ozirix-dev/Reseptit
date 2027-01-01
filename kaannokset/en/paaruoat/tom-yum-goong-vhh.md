@@ -78,7 +78,7 @@ Sour, hot and herbal shrimp soup is seasoned with lemongrass, fresh ginger and k
 
 ## Description
 
-Lime juice is added at the end to preserve its fresh taste. You can leave out the spices in the broth.
+Lime juice is added at the end to preserve its fresh taste. You do not need to eat the whole seasonings in the broth.
 
 ## Preparation
 

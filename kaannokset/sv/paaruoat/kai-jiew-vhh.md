@@ -1,5 +1,5 @@
 ---
-title: Kai jiew – Thailändsk omelett med krispiga kanter
+title: Kai jiew – thailändsk omelett med krispiga kanter
 recipe_id: kai-jiew-vhh
 url_slug: kai-jiew-vhh
 category: paaruoka
@@ -20,7 +20,7 @@ tags:
   - VHH
 image:
   src: paaruoat/kai-jiew-vhh.webp
-  alt: En hög krispig kai jiew omelett med gurkskivor och örter
+  alt: En hög kai jiew-omelett med krispiga kanter, gurkskivor och örter
   width: 1280
   height: 853
 carbs_net_per_serving_g: 1.14
@@ -33,7 +33,7 @@ ingredients:
     item: ägg
   - amount: 10
     unit: g
-    item: Squid Brand fisksås
+    item: Squid Brand-fisksås
   - amount: 27
     unit: g
     item: neutral olja
@@ -59,9 +59,9 @@ source_recipe: reseptit/paaruoat/kai-jiew-vhh.md
 translation_of: kai-jiew-vhh
 ---
 
-# Kai jiew – Thailändsk omelett med krispiga kanter
+# Kai jiew – thailändsk omelett med krispiga kanter
 
-Kai jiew är en fluffig thailändsk omelett med knaprig kant kryddad med fisksås. Den tillagas snabbt och passar som en lätt måltid eller del av ett större matbord.
+Kai jiew är en fluffig thailändsk omelett med knaprig kant kryddad med fisksås. Den tillagas snabbt och passar som en lätt måltid eller en del av en större måltid.
 
 ## Beskrivning
 

@@ -21,7 +21,7 @@ tags:
   - finsk husmanskost
 image:
   src: paaruoat/keto-pinaattiletut.webp
-  alt: En hög spenatplättar med bär och ett ljust tillbehör
+  alt: En trave spenatplättar med bär och ett ljust tillbehör
   width: 1280
   height: 853
 ingredients:

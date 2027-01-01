@@ -33,6 +33,7 @@ ingredients:
   - amount: 150
     unit: g
     item: green beans
+    note: cut into pieces
   - amount: 150
     unit: g
     item: crushed tomatoes
@@ -54,6 +55,7 @@ ingredients:
   - amount: 1
     unit: piece
     item: rosemary sprig
+    note: optional
 source_language: fi
 source_recipe: reseptit/paaruoat/paella-valenciana.md
 translation_of: paella-valenciana

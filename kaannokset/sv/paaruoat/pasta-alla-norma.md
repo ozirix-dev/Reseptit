@@ -62,7 +62,7 @@ fat_per_serving_g: null
 
 # Pasta alla Norma med aubergine
 
-Detta är pecorinovarianten som tilläts i det tidigare receptet. Koka den angivna pennan 11 minuter;9 minuters al dente, rigatoni, annan ost eller kyld pasta behöver egna uppskattningar. Alla fyra näringsvärden hålls inne eftersom ostens polyolhalt inte är verifierad.
+Detta är pecorinovarianten som tilläts i det tidigare receptet. Koka den angivna pennan 11 minuter; 9 minuters al dente, rigatoni, annan ost eller kyld pasta behöver egna uppskattningar. Alla fyra näringsvärden hålls inne eftersom ostens polyolhalt inte är verifierad.
 
 ## Tillagning
 

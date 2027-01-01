@@ -32,12 +32,12 @@ const reviewedTransitions = new Map<string, { prior: string; current: string; pr
   }],
   ["kaannokset/en/paaruoat/hapanimela-porsas.md", {
     prior: "ffbe5fb8c8665f19dc072318947bcef5a29d5e98",
-    current: "12f80c50afd6bbaecc31bf3144870de066ec990e",
+    current: "f82d11f61debd461aaaf4c4b2c8cb609d20369a3",
     predecessor: porkServiceNotePredecessor,
   }],
   ["kaannokset/sv/paaruoat/hapanimela-porsas.md", {
     prior: "2e70e3c49dc2b39ba0ed4ef42b9451b32465a616",
-    current: "4a1e8ecc0950aa6932c067e6a3473b1af73994ba",
+    current: "5878b81638a92930bff3777d58b35f369a2189cd",
     predecessor: porkServiceNotePredecessor,
   }],
   ["kaannokset/th/paaruoat/hapanimela-porsas.md", {

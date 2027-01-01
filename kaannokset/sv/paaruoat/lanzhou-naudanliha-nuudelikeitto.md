@@ -61,7 +61,7 @@ ingredients:
   - amount: 15
     unit: g
     item: färsk koriander
-    note: strimlad
+    note: hackad
   - amount: 2
     unit: msk
     item: chiliolja

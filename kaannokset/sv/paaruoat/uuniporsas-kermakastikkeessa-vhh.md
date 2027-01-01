@@ -31,7 +31,7 @@ ingredients:
   item: rå fläskkarré
 - amount: 200
   unit: g
-  item: vispgrädde38%
+  item: vispgrädde, 38 % fett
 - amount: 200
   unit: g
   item: vatten

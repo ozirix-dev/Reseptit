@@ -20,7 +20,7 @@ tags:
   - paprika
 image:
   src: paaruoat/hapanimela-porsas.webp
-  alt: Shiny pork in a sweet and sour sauce with paprika and pineapple
+  alt: Shiny pork in a sweet and sour sauce with bell pepper and pineapple
   width: 1279
   height: 853
 ingredients:
@@ -42,7 +42,7 @@ ingredients:
     item: neutral oil
   - amount: 1
     unit: piece
-    item: red pepper
+    item: red bell pepper
     note: in pieces
   - amount: 1
     unit: piece
@@ -83,19 +83,19 @@ fat_per_serving_g: 15.4
 
 # Sweet and sour pork and vegetables
 
-Crispy fried pork and colorful vegetables get a tangy sweet sauce made from vinegar, pineapple and tomato.
+Crispy fried pork and colorful vegetables get a tangy, sweet sauce made from vinegar, pineapple and tomato.
 
 ## Description
 
-Crispy fried pork and colorful vegetables get a tangy sweet sauce made from vinegar, pineapple and tomato.
+Crispy fried pork and colorful vegetables get a tangy, sweet sauce made from vinegar, pineapple and tomato.
 
 ## Preparation
 
 1. Mix the pork cubes with egg, cornstarch and salt.
-2. Heat the oil in a pan and fry the pork in batches until golden brown and cooked. Set aside.
+2. Heat the oil in a pan and fry the pork in batches until golden brown and cooked through. Set aside.
 3. Fry the red bell pepper and onion for 3–4 minutes. Add pineapple.
 4. Mix ketchup, vinegar, sugar, soy sauce and water. Pour into a pan and bring to a boil.
-5. Return the pork to the pan and turn in the sauce. Serve with rice.
+5. Return the pork to the pan and turn to coat in the sauce. Serve with rice.
 
 ## Notes
 

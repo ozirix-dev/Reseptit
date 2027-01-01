@@ -24,7 +24,7 @@ tags:
   - sweet
 image:
   src: paaruoat/gulab-jamun.webp
-  alt: Gulab Jamun golden sweet balls glistening in syrup with pistachios
+  alt: Gulab jamun, golden sweet balls glistening in syrup with pistachios
   width: 1280
   height: 853
 ingredients:
@@ -48,11 +48,11 @@ ingredients:
   - amount: 250
     unit: g
     item: sugar
-    note: into the syrup
+    note: for the syrup
   - amount: 2.5
     unit: dl
     item: water
-    note: into the syrup
+    note: for the syrup
   - amount: 4
     unit: piece
     item: cardamom pods
@@ -94,4 +94,4 @@ The soft milk-powder dumplings are slowly fried until golden brown and soaked in
 
 ## Notes
 
-- Keep the oil on a low heat: too hot oil will darken the surface before the balls cook from the inside.
+- Keep the oil on a low heat: too hot oil will darken the surface before the balls are cooked through.

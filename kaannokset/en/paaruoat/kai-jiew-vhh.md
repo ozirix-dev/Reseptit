@@ -61,11 +61,11 @@ translation_of: kai-jiew-vhh
 
 # Kai jiew – Thai omelette with crispy edges
 
-Kai jiew is a fluffy, crispy-edged Thai omelette seasoned with fish sauce. It is prepared quickly and is suitable as a light meal or part of a larger dining table.
+Kai jiew is a fluffy, crispy-edged Thai omelette seasoned with fish sauce. It is prepared quickly and is suitable as a light meal or part of a larger meal.
 
 ## Description
 
-In hot oil, the omelet rises and gets crispy edges. Use a small, deep pan and fry the omelette in two batches if necessary.
+In hot oil, the omelette rises and gets crispy edges. Use a small, deep pan and fry the omelette in two batches if necessary.
 
 ## Preparation
 

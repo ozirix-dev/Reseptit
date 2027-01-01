@@ -39,7 +39,7 @@ tags:
 - "gröt"
 image:
   src: aamupalat/valimerellinen-tahinipuuro.webp
-  alt: "Serverad Havregröt med tahini och apelsin"
+  alt: "Havregröt med tahini och apelsin"
   width: 1536
   height: 1024
 carbs_net_per_serving_g: 40.34

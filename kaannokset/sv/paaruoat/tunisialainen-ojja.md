@@ -57,7 +57,7 @@ ingredients:
   - amount: 15
     unit: g
     item: färsk persilja
-    note: strimlad
+    note: hackad
   - amount: 160
     unit: g
     item: lantbröd

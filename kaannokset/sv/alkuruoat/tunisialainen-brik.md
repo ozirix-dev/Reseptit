@@ -41,7 +41,7 @@ ingredients:
   - amount: 15
     unit: g
     item: färsk persilja
-    note: strimlad
+    note: hackad
   - amount: 1
     unit: msk
     item: citronsaft

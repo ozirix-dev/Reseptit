@@ -42,7 +42,7 @@ tags:
 - "äggrätt"
 image:
   src: aamupalat/munakokkeli.webp
-  alt: "Serverad Krämig äggröra – uppvägd version"
+  alt: "Krämig äggröra"
   width: 1536
   height: 1024
 source_language: fi

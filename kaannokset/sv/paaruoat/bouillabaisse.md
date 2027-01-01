@@ -1,5 +1,5 @@
 ---
-title: Marseille bouillabaisse fisksoppa
+title: Bouillabaisse – fisksoppa från Marseille
 recipe_id: bouillabaisse
 url_slug: bouillabaisse
 category: paaruoka
@@ -20,7 +20,7 @@ tags:
   - "potatis"
 image:
   src: paaruoat/bouillabaisse.webp
-  alt: Bouillabaisse fisksoppa i saffransbuljong med vit fisk, musslor och räkor
+  alt: Fisksoppan bouillabaisse i saffransbuljong med vit fisk, musslor och räkor
   width: 1279
   height: 853
 ingredients:
@@ -81,7 +81,7 @@ fat_per_serving_g: 11.4
 
 ---
 
-# Marseille bouillabaisse fisksoppa
+# Bouillabaisse – fisksoppa från Marseille
 
 Provensalsk fisksoppa är smaksatt med tomat, fänkål och saffran. Servera med rostat bröd och rouillesås.
 

@@ -42,7 +42,7 @@ tags:
 - "äggrätt"
 image:
   src: aamupalat/paprikauunimunakkaat.webp
-  alt: "Serverad Ugnsomeletter i paprika – uppvägd version"
+  alt: "Ugnsomeletter i paprika"
   width: 1536
   height: 1024
 source_language: fi

@@ -17,11 +17,11 @@ const sources = {
   ],
   "en": [
     "kaannokset/en/aamupalat/indonesialainen-nasi-uduk-aamiaisella.md",
-    "0319f67ef7d747437bd8b4d518149057b649a27a"
+    "413043f292faeedeaf93fcbaa4846dea5cd49041"
   ],
   "sv": [
     "kaannokset/sv/aamupalat/indonesialainen-nasi-uduk-aamiaisella.md",
-    "83daee3763900f692909e788e34adbc07307a124"
+    "e2b516f24a4f269b5afd2ae9df4e6674299a43c1"
   ],
   "th": [
     "kaannokset/th/aamupalat/indonesialainen-nasi-uduk-aamiaisella.md",

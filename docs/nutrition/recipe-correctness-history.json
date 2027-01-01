@@ -1008,23 +1008,43 @@
     ]
   },
   "kaannokset/en/alkuruoat/xiaolongbao.md": {
-    "currentSha256": "72b6e8c557eeb7c520221e50c4f332956b49b5e72db8db3a9c6fb435f08bd2dc",
+    "currentSha256": "b14410bb704afdaa3ccc567ee1bcfc1f14a904a58becbfa6c4e725ff13bd8b30",
     "historicalSha256": "8f2070324a519f7d5d08acc3b9438c21484e93f088c4d1ad1b36c30e47f0789b",
     "inverseEdits": [
       [
-        79,
+        81,
         1,
         "1. Dissolve the gelatin in the stock and chill for at least 30 minutes until set, then cut into small cubes.\n"
       ],
       [
-        75,
+        77,
         1,
         "Homemade soup dumplings have a pork filling with chilled stock jelly that melts into broth as they steam.\n"
+      ],
+      [
+        61,
+        1,
+        ""
+      ],
+      [
+        41,
+        1,
+        ""
       ],
       [
         37,
         1,
         "    item: gelatin\n"
+      ],
+      [
+        28,
+        1,
+        "    item: water\n"
+      ],
+      [
+        25,
+        1,
+        "    item: wheat flour\n"
       ],
       [
         8,
@@ -1108,9 +1128,29 @@
     ]
   },
   "kaannokset/en/paaruoat/baozi.md": {
-    "currentSha256": "bb639a5801541dfbe36dbd04bda5ea0c0d3dec5acf6693a8a4785083ff199cdd",
+    "currentSha256": "afb632a3541349c4fab522a2598fc73de5ee48d7112075d3c0b34badc9646074",
     "historicalSha256": "e5eae99171166ac81cf07fd5866ebb5649524fa4da3d1f783406a50d83f6934c",
     "inverseEdits": [
+      [
+        88,
+        1,
+        "- Do not fill the steamer too full, as the rolls will grow as they cook.\n"
+      ],
+      [
+        83,
+        1,
+        "4. Put the filling in the middle and fold the edges to form a bun. Place on a square of baking paper.\n"
+      ],
+      [
+        76,
+        1,
+        "Soft rolls made of yeast dough are filled with juicy pork, cabbage and spring onions.\n"
+      ],
+      [
+        72,
+        1,
+        "Soft rolls made of yeast dough are filled with juicy pork, cabbage and spring onions.\n"
+      ],
       [
         66,
         1,
@@ -1120,6 +1160,11 @@
         63,
         2,
         "carbs_net_per_serving_g: 80.36\ncarbs_total_per_serving_g: 84.52\n"
+      ],
+      [
+        47,
+        1,
+        "    note: shredded\n"
       ]
     ]
   },
@@ -1377,23 +1422,53 @@
     ]
   },
   "kaannokset/sv/alkuruoat/xiaolongbao.md": {
-    "currentSha256": "87145922b656eb3a3698bad3f73ad5f9fd40dafb49ffbb2d093017ac82a25751",
+    "currentSha256": "9121efea6b2b564e53b2f29483182b51ef495af3e8cde37e84bb5cbacf4a27f9",
     "historicalSha256": "9759294d1d1ae44a36408d26c964bce312ed63096904b6bcd7c290ae45c1be62",
     "inverseEdits": [
       [
-        79,
+        81,
         1,
         "1. Lös upp gelatinet i buljongen och kyl i minst 30 minuter tills det stelnat. Skär sedan i små tärningar.\n"
       ],
       [
-        75,
+        77,
         1,
         "Hemgjorda soppdumplings har en fläskfyllning med kyld buljonggelé som smälter till buljong när de ångas.\n"
+      ],
+      [
+        61,
+        1,
+        ""
+      ],
+      [
+        57,
+        1,
+        "    note: för servering\n"
+      ],
+      [
+        41,
+        1,
+        ""
       ],
       [
         37,
         1,
         "    item: gelatin\n"
+      ],
+      [
+        31,
+        1,
+        "    item: malet fläsk\n"
+      ],
+      [
+        28,
+        1,
+        "    item: vatten\n"
+      ],
+      [
+        25,
+        1,
+        "    item: vetemjöl\n"
       ],
       [
         8,
@@ -1507,9 +1582,34 @@
     ]
   },
   "kaannokset/sv/paaruoat/baozi.md": {
-    "currentSha256": "a389d862bb7418849dc659ff26c95abc043f000b718dbb2df3e66f1bc56e23cb",
+    "currentSha256": "086b9bb2445dc98722780fbce7f38fdd03d0c10ccf0e2d7c1d9488e99407df13",
     "historicalSha256": "6b76bd87fc6730763e145d473b7567dcf38e4143f85e3f24485d6f77ae68990b",
     "inverseEdits": [
+      [
+        88,
+        1,
+        "- Fyll inte ångkokaren för full, eftersom rullarna växer när de tillagas.\n"
+      ],
+      [
+        83,
+        1,
+        "4. Lägg fyllningen i mitten och vik kanterna till en bulle. Lägg på en fyrkant med bakplåtspapper.\n"
+      ],
+      [
+        76,
+        1,
+        "Mjuka rullar gjorda av jästdeg är fyllda med saftigt fläsk, kål och vårlök.\n"
+      ],
+      [
+        72,
+        1,
+        "Mjuka rullar gjorda av jästdeg är fyllda med saftigt fläsk, kål och vårlök.\n"
+      ],
+      [
+        70,
+        1,
+        "# Baozi ångade bullar med fläskfyllning\n"
+      ],
       [
         66,
         1,
@@ -1519,6 +1619,26 @@
         63,
         2,
         "carbs_net_per_serving_g: 80.36\ncarbs_total_per_serving_g: 84.52\n"
+      ],
+      [
+        47,
+        1,
+        "    note: strimlad\n"
+      ],
+      [
+        39,
+        1,
+        "    item: malet fläsk\n"
+      ],
+      [
+        21,
+        1,
+        "  alt: Baozi ångade bullar, varav en är delad och fyllningen syns\n"
+      ],
+      [
+        1,
+        1,
+        "title: Baozi ångade bullar med fläskfyllning\n"
       ]
     ]
   },
@@ -1765,23 +1885,43 @@
     ]
   },
   "kaannokset/th/alkuruoat/xiaolongbao.md": {
-    "currentSha256": "6025a6c201522e97505c57e4afccfd6ffda6881d81bc78c26354338865060953",
+    "currentSha256": "1bb38806968d1bafba986771c2e6f309a7d8ee14b876abb9bcb1be08dc1e8afd",
     "historicalSha256": "51ce4d79159ae50049ffbee1e375bcf1c98f512912efb36a202e69d81dc76cb2",
     "inverseEdits": [
       [
-        79,
+        81,
         1,
         "1. ละลายเจลาตินในน้ำสต๊อกแล้วแช่เย็นอย่างน้อย 30 นาทีจนเซ็ตตัว จากนั้นหั่นเป็นชิ้นเล็ก\n"
       ],
       [
-        75,
+        77,
         1,
         "เกี๊ยวน้ำทำเองสอดไส้หมูและเจลลี่น้ำสต๊อกที่ละลายเป็นน้ำซุปเมื่อนึ่ง\n"
+      ],
+      [
+        61,
+        1,
+        ""
+      ],
+      [
+        41,
+        1,
+        ""
       ],
       [
         37,
         1,
         "    item: เจลาติน\n"
+      ],
+      [
+        28,
+        1,
+        "    item: น้ำ\n"
+      ],
+      [
+        25,
+        1,
+        "    item: แป้งสาลี\n"
       ],
       [
         8,
@@ -1897,9 +2037,14 @@
     ]
   },
   "kaannokset/th/paaruoat/kantonilainen-hoyrytetty-kala.md": {
-    "currentSha256": "d8db2726bfdfcf0aa29523bb64234771a0e82a0bfbcff2c1c7b22dd3aecf345d",
+    "currentSha256": "d568ab2bf69183b7fd8b5d532bef6e192ddf04b86aeb51a62ac6927e3946e155",
     "historicalSha256": "17f6272bc276623600a06bb1625904c3c107513a984cdd0e3d9c18b74725c377",
     "inverseEdits": [
+      [
+        76,
+        1,
+        "- เมื่อเทน้ำมันร้อน ให้ใช้ภาชนะที่มีขอบสูงและป้องกันมือของคุณจากการกระเด็น\n"
+      ],
       [
         51,
         4,
@@ -1914,6 +2059,11 @@
         45,
         1,
         "    unit: ชิ้น\n"
+      ],
+      [
+        40,
+        1,
+        "    item: น้ำมันที่เป็นกลาง\n"
       ]
     ]
   },
@@ -2554,7 +2704,7 @@
     ]
   },
   "kaannokset/sv/alkuruoat/dim-sum.md": {
-    "currentSha256": "39bcdab3e55620c4ccab76c55c40a83fcbfcdb45ad5acc87d832fca339a30d3b",
+    "currentSha256": "2c35c5948d692b432d5c39f63770a50063c4251c249651dbce0988b1401f8dd4",
     "historicalSha256": "2f0837a881262e4578013ba151c43888287e252fad18aa4d06b6a712f06ca14b",
     "inverseEdits": [
       [
@@ -2576,6 +2726,11 @@
         66,
         1,
         "# Kantonesisk variation av dim sum\n"
+      ],
+      [
+        48,
+        1,
+        "    note: strimlad\n"
       ],
       [
         35,
@@ -2979,7 +3134,7 @@
     ]
   },
   "kaannokset/sv/paaruoat/kana-tagine-sitruunalla.md": {
-    "currentSha256": "74c0c02d1f5b92c41fe1e4d149642a2186d9ca36a7c41971581bdf420fe44d42",
+    "currentSha256": "3a2f5786bd1f0bc1e8989b40632e83bbe7decf9d22176057b51787ed33058577",
     "historicalSha256": "eb12c7980f69684ab8a45eb9c2701e58db6e8b5a4382fae0360d6a372c7f91dc",
     "inverseEdits": [
       [
@@ -2991,6 +3146,11 @@
         73,
         1,
         "Långsambräserad kyckling är kryddad med ingefära, gurkmeja, konserverad citron och oliver. Servera med couscous eller bröd.\n"
+      ],
+      [
+        62,
+        1,
+        "    note: strimlad\n"
       ],
       [
         35,
@@ -3244,7 +3404,7 @@
     ]
   },
   "kaannokset/sv/paaruoat/lanzhou-naudanliha-nuudelikeitto.md": {
-    "currentSha256": "9ad580a8f449ec5ba20de7d39d3001f33d428d14742fdcf75a85076ca200d13e",
+    "currentSha256": "3b9eb7f88b3307f405583557efc65f2e84938f0e7fa17387b26a9127c5197808",
     "historicalSha256": "361cdacc37c137534ae0f256b3a5f92c2cdfa03bb0ffebc0c0356c680a7fd156",
     "inverseEdits": [
       [
@@ -3256,6 +3416,11 @@
         83,
         1,
         "1. Lägg köttet i en gryta och täck med vatten. Koka upp, skumma av skummet och häll av vattnet.\n"
+      ],
+      [
+        63,
+        1,
+        "    note: strimlad\n"
       ]
     ]
   },
@@ -3745,7 +3910,7 @@
     ]
   },
   "kaannokset/sv/paaruoat/tunisialainen-ojja.md": {
-    "currentSha256": "d15c2cba22cdbfa7890d6f2be21e5cc7f015380ab959dad80ab6502475104779",
+    "currentSha256": "0e3b9a47569304a3a7352373e9fa0580622b0b0c15e1e789df784b29f2c43e76",
     "historicalSha256": "daa878241c20f06c97ecf904bdd6a398a96a236bac9b00a14fdb05a3c1cfccf6",
     "inverseEdits": [
       [
@@ -3767,6 +3932,11 @@
         75,
         1,
         "Ojja är en kryddig tomat-pepparpanna där ägg kokas ovanpå såsen. Harissa tillför tunisisk värme till maten.\n"
+      ],
+      [
+        59,
+        1,
+        "    note: strimlad\n"
       ],
       [
         51,
@@ -3848,7 +4018,7 @@
     ]
   },
   "kaannokset/sv/paaruoat/vhh-lohikeitto-kukkakaalilla.md": {
-    "currentSha256": "5128791a36e29aef2610c018c24c7da59d1aeeaaf2012d4b012ce8dacb73359c",
+    "currentSha256": "98fecff5b376ed6d6f141d7ed8ac6917024da5a7a435b0fe3afead2d0e15fa8e",
     "historicalSha256": "28f3b0d24ff919ae8e6f28eb597b97fd06e9bde413b0465cf86c193a7dbd6617",
     "inverseEdits": [
       [
@@ -3971,13 +4141,53 @@
     ]
   },
   "kaannokset/th/paaruoat/kung-pao-kana.md": {
-    "currentSha256": "d9c9eba7a706c1a8a5d21671f193b7314d1dc126971691ac08c9322e5f4b584d",
+    "currentSha256": "fe05a30a32366811ec9a18af35a5a5537547000d0385e5a4fd1a2bdf32db2fe4",
     "historicalSha256": "2f950b26c3efdfaa12f2ce59353a89374439318569759cc7c4255019ac317d4b",
     "inverseEdits": [
       [
-        42,
+        89,
+        1,
+        "ไก่ผัดกับถั่วลิสงและพริก เสิร์ฟพร้อมข้าวขาวสุก\n"
+      ],
+      [
+        85,
+        1,
+        "ไก่ผัดกับถั่วลิสงและพริก เสิร์ฟพร้อมข้าวขาวสุก\n"
+      ],
+      [
+        61,
+        1,
+        ""
+      ],
+      [
+        57,
+        1,
+        ""
+      ],
+      [
+        46,
         2,
         "    item: กระเทียม\n"
+      ],
+      [
+        43,
+        1,
+        ""
+      ],
+      [
+        36,
+        1,
+        ""
+      ],
+      [
+        32,
+        1,
+        ""
+      ],
+      [
+        28,
+        1,
+        ""
       ]
     ]
   },
@@ -3993,13 +4203,58 @@
     ]
   },
   "kaannokset/th/paaruoat/pav-bhaji.md": {
-    "currentSha256": "c52d639687db6763e62f2617de4c08b0780646a40e0d3af8baa4ea1ffb689e82",
+    "currentSha256": "5eb6e0200ecb13141c55fe8bd7f37fde82055ed4361a331d7e07a56352e4974c",
     "historicalSha256": "8ec500607cbb0ff3d188bae77ba82b433ae921602ad0b00f87fdebfcddc39bd7",
     "inverseEdits": [
       [
-        50,
+        114,
+        1,
+        "6. ปิ้งขนมปังโรลกับเนยที่เหลือ แล้วเสิร์ฟพร้อมผักบด\n"
+      ],
+      [
+        106,
+        1,
+        "2. ผัดหอมหัวใหญ่กับน้ำมัน ใส่กระเทียมและเครื่องเทศที่ตวงไว้ ผัดสั้น ๆ\n"
+      ],
+      [
+        100,
+        1,
+        "มันฝรั่ง กะหล่ำดอก และถั่วลันเตาบดปรุงเครื่องเทศ เสิร์ฟกับขนมปังโรลนุ่ม\n"
+      ],
+      [
+        96,
+        1,
+        "มันฝรั่ง กะหล่ำดอก และถั่วลันเตาบดปรุงเครื่องเทศ เสิร์ฟกับขนมปังโรลนุ่ม\n"
+      ],
+      [
+        67,
+        1,
+        "    item: ปาปริก้า\n"
+      ],
+      [
+        54,
         2,
         "    item: กระเทียม\n"
+      ],
+      [
+        51,
+        1,
+        ""
+      ],
+      [
+        41,
+        1,
+        ""
+      ],
+      [
+        34,
+        1,
+        ""
+      ],
+      [
+        30,
+        1,
+        ""
       ]
     ]
   },
@@ -4420,18 +4675,48 @@
     ]
   },
   "kaannokset/en/alkuruoat/spanakopita.md": {
-    "currentSha256": "e7222bbab826dc1351c1726924dd7f35b10c68080eee61b7fef66028b6f5f185",
+    "currentSha256": "2bc43e4035ff8019edbbff05e71e4fc75fb939af8ff9a48f1933eb61e768c37a",
     "historicalSha256": "8b00203e1893c8e77622ec252be49f41118897e951f999f46f416e17038f3603",
     "inverseEdits": [
       [
         75,
         1,
         "1. Heat the oven to 190 degrees. Briefly blanch the spinach or wilt it in a frying pan. Cool and squeeze out the liquid thoroughly.\n"
+      ],
+      [
+        71,
+        1,
+        "Spinach, feta, dill and spring onion are hidden inside the crispy phyllo layers. The pie is suitable as a main course or served in pieces.\n"
+      ],
+      [
+        67,
+        1,
+        "Spinach, feta, dill and spring onion are hidden inside the crispy phyllo layers. The pie is suitable as a main course or served in pieces.\n"
+      ],
+      [
+        51,
+        1,
+        "    note: For greasing filo\n"
+      ],
+      [
+        44,
+        1,
+        "    note: shredded\n"
+      ],
+      [
+        36,
+        1,
+        "    note: crushed\n"
+      ],
+      [
+        32,
+        1,
+        "    note: shredded\n"
       ]
     ]
   },
   "kaannokset/en/alkuruoat/dim-sum.md": {
-    "currentSha256": "abd0fb5f2ccdc360f1d8fa3f6bc6bbb5d1d2465afd778508ad326965cbbf8b48",
+    "currentSha256": "5af24fba457965c6e271f55700ebeaa108c2ae0f2765170d0960ae1c6648d022",
     "historicalSha256": "88c76b74dfac1fa537c9b2c1f0f0ffa5ecc9fcd1873b61632668121a3c5e1a71",
     "inverseEdits": [
       [
@@ -4458,6 +4743,11 @@
         66,
         1,
         "# Cantonese variety of dim sum\n"
+      ],
+      [
+        48,
+        1,
+        "    note: shredded\n"
       ],
       [
         28,
@@ -4638,7 +4928,7 @@
     ]
   },
   "kaannokset/en/paaruoat/pad-thai-vhh-konjac.md": {
-    "currentSha256": "b2c4c3a632331aed20d86ad4deb1c2531066ac4b7b0481380731ed8c1300bc0e",
+    "currentSha256": "83bfe190a057138da3bd835d238b113d43ef74fbc89fdde5b2b4f3d1c8af8be6",
     "historicalSha256": "82e7add30a01acaccd050b46bbc211427e9291f02fc847005275b92408075bfd",
     "inverseEdits": [
       [
@@ -4871,24 +5161,29 @@
     ]
   },
   "kaannokset/en/paaruoat/chow-mein.md": {
-    "currentSha256": "788c0177b1e6369cd2909dd0193a0327bf17e2be51492ec20bf81cde821f1c21",
+    "currentSha256": "51d74d8b223bb481384fa8b9b520c45ba87284a1e074f44d6a75f7c036e6fdf1",
     "historicalSha256": "6cde020a79782b324ff074d94f957e78778f7d505c1717c56aeea061a60f5c7b",
     "inverseEdits": [
       [
         37,
-        1,
-        "    item: a clove of garlic\n"
+        2,
+        "    item: a clove of garlic\n    note: shredded\n"
       ]
     ]
   },
   "kaannokset/en/paaruoat/tom-yum-goong-vhh.md": {
-    "currentSha256": "af65796e63791d965ffe6febf6e0fe800904fd86d60c65ae7ef3e2d00b89c4d1",
+    "currentSha256": "d88bfffc95f1100ed601f1347ef02103418a52b2ca0d8e859f5a0b76716021a6",
     "historicalSha256": "8a183916ee50c0515551602971cb41b6a90932d0b6965678c70d05451db21049",
     "inverseEdits": [
       [
         93,
         1,
         "- The nutritional values ​​do not contain rice or coconut milk and are indicative.\n"
+      ],
+      [
+        80,
+        1,
+        "Lime juice is added at the end to preserve its fresh taste. You can leave out the spices in the broth.\n"
       ],
       [
         53,
@@ -5010,7 +5305,7 @@
     ]
   },
   "kaannokset/en/paaruoat/tunisialainen-ojja.md": {
-    "currentSha256": "75fccc0772d414d54883827626bbf855d5a2ea505ce4dbf73deada8195d016e5",
+    "currentSha256": "449326ec51bf193dfd985050aa343f02b1ef333e2dffc6a4d2a9fbc57141c0c2",
     "historicalSha256": "78d4feda18b66927eb41a2ddd0e47553cd4350c2c399a76a0a0a30792a4738de",
     "inverseEdits": [
       [
@@ -5024,14 +5319,19 @@
         "1. Heat the oil in a pan. Sauté the onion and paprika until soft for about 6 minutes.\n"
       ],
       [
+        59,
+        1,
+        "    note: shredded\n"
+      ],
+      [
         51,
         2,
         "    unit: kpl\n    item: egg\n"
       ],
       [
         35,
-        2,
-        "    unit: kpl\n    item: a clove of garlic\n"
+        3,
+        "    unit: kpl\n    item: a clove of garlic\n    note: shredded\n"
       ],
       [
         27,
@@ -5094,13 +5394,13 @@
     ]
   },
   "kaannokset/en/paaruoat/mala-xiang-guo.md": {
-    "currentSha256": "ec3ff01cf6ec345f9913934bc03cb1fabd754fd4e1a1be880bdef195368825c9",
+    "currentSha256": "e909186f132c0401b3622ee5f94f0cba0d106c4bad910356de7254fd7b376f12",
     "historicalSha256": "27d75548a1250df3c3acbecc45ac7a632effd2cc76d9f5da26d315dacbf8c8d1",
     "inverseEdits": [
       [
         56,
-        1,
-        "    item: a clove of garlic\n"
+        2,
+        "    item: a clove of garlic\n    note: shredded\n"
       ],
       [
         53,
@@ -5115,7 +5415,7 @@
     ]
   },
   "kaannokset/en/paaruoat/dan-dan-nuudelit.md": {
-    "currentSha256": "e37edaf2bf2dac869bb57a7a87eb52a5b67b43f9aadf477cc22e2e0c2db6fa83",
+    "currentSha256": "7e2d4232a074ebe69f08b02e050f6cc1a2cf070a31d8d158b174514fedb5bcf3",
     "historicalSha256": "61d560a4d15f77ac7df9ac58b23a6d1ec3cadc36ea3c68fe6ff40a596e5e6aa6",
     "inverseEdits": [
       [
@@ -5125,8 +5425,8 @@
       ],
       [
         36,
-        1,
-        "    item: a clove of garlic\n"
+        2,
+        "    item: a clove of garlic\n    note: shredded\n"
       ]
     ]
   },
@@ -5230,9 +5530,14 @@
     ]
   },
   "kaannokset/en/paaruoat/kana-tagine-sitruunalla.md": {
-    "currentSha256": "84d54d260b9a587a18d9bdfe1ab6e4b808227345c7ab17a5adada5067483ace3",
+    "currentSha256": "47bb57d71d26df8189a8ebb76a02f05e00a16f10afc619b59fc029e3835dab05",
     "historicalSha256": "16f7bb7d26274894dd47e3c41e15685d4d32db6feaab94b5e7b151f4db98f0e8",
     "inverseEdits": [
+      [
+        62,
+        1,
+        "    note: shredded\n"
+      ],
       [
         35,
         1,
@@ -5473,13 +5778,53 @@
     ]
   },
   "kaannokset/sv/alkuruoat/spanakopita.md": {
-    "currentSha256": "f7f5e5581ccbd8eb6c9a33fc1fd6813406dcdad0e0458278ae743dbbf6df20fd",
+    "currentSha256": "6778a269f367d24af1d826b83445baf720b75bdf8c9312846008ac687e9b4df7",
     "historicalSha256": "f95b98ad727d6b1a8f324eadfc80cfda2a55504265492d0ce20fda2229fee978",
     "inverseEdits": [
       [
         75,
         1,
         "1. Värm ugnen till 190 grader. Förväll spenaten hastigt eller låt den mjukna i en stekpanna. Låt svalna och krama ur vätskan ordentligt.\n"
+      ],
+      [
+        71,
+        1,
+        "Spenat, fetaost, dill och vårlök gömmer sig inuti de krispiga filolagren. Pajen passar som huvudrätt eller serveras i bitar.\n"
+      ],
+      [
+        67,
+        1,
+        "Spenat, fetaost, dill och vårlök gömmer sig inuti de krispiga filolagren. Pajen passar som huvudrätt eller serveras i bitar.\n"
+      ],
+      [
+        51,
+        1,
+        "    note: För smörjning av filo\n"
+      ],
+      [
+        44,
+        1,
+        "    note: strimlad\n"
+      ],
+      [
+        40,
+        1,
+        "    note: \"uppvispat\"\n"
+      ],
+      [
+        36,
+        1,
+        "    note: krossad\n"
+      ],
+      [
+        32,
+        1,
+        "    note: strimlad\n"
+      ],
+      [
+        22,
+        1,
+        "  alt: Gyllene spanakopita filo paj med spenat och feta fyllning, skuren i bitar\n"
       ]
     ]
   },
@@ -5642,6 +5987,1627 @@
         16,
         1,
         "    unit: kpl\n"
+      ]
+    ]
+  },
+  "kaannokset/sv/alkuruoat/samosa.md": {
+    "currentSha256": "09a027e5d3b3e5b4f303f7f4cfb72aa6f7d21adddd6b2f2ee62680504cef3342",
+    "historicalSha256": "bfdcd5cac8f4e2172f392cac5609f27eff3647277dabe7be83e261d0a173ae54",
+    "inverseEdits": [
+      [
+        91,
+        1,
+        "- Se till att fyllningen har svalnat innan du fyller på degen.\n"
+      ],
+      [
+        86,
+        2,
+        "5. Fyll kottarna med potatisblandningen och stäng kanterna försiktigt.\n6. Stek samosorna i 170-gradig olja i omgångar i 6-8 minuter tills de är krispiga och gyllenbruna. Låt rinna av med hushållspapper.\n"
+      ],
+      [
+        83,
+        2,
+        "2. Koka potatisen tills den är kokt och tärna den. Hetta upp en skvätt olja i en panna och rosta spiskumminen.\n3. Tillsätt potatis, ärtor, garam masala och chilipulver. Stek i några minuter. Rör ner koriander och svalna.\n"
+      ],
+      [
+        72,
+        1,
+        "# Samosas med potatis och ärtfyllning\n"
+      ],
+      [
+        26,
+        1,
+        "  alt: Trekantiga krispiga samosas med potatis-ärtfyllning och mintchutney\n"
+      ],
+      [
+        1,
+        1,
+        "title: Samosas med potatis och ärtfyllning\n"
+      ]
+    ]
+  },
+  "kaannokset/en/alkuruoat/samosa.md": {
+    "currentSha256": "c89e02e2c1dae9a9fc7dce96ff029ab14332ad4c4e1edb8d1fe1728cb0648da5",
+    "historicalSha256": "c851d6df5037f67b6fdf23176dbfc4ff5b010cd832404e60d72415b822ebb5a4",
+    "inverseEdits": [
+      [
+        86,
+        2,
+        "5. Fill the cones with the potato mixture and close the edges carefully.\n6. Fry the samosas in 170-degree oil in batches for 6-8 minutes until they are crispy and golden brown. Drain with paper towels.\n"
+      ],
+      [
+        83,
+        2,
+        "2. Boil the potatoes until cooked and dice them. Heat a splash of oil in a pan and toast the cumin.\n3. Add potatoes, peas, garam masala and chili powder. Fry for a few minutes. Stir in coriander and cool.\n"
+      ]
+    ]
+  },
+  "kaannokset/sv/alkuruoat/jiaozi.md": {
+    "currentSha256": "6c17a09ac39d0a45f2eea52adb6e6a52eb9e07abf6416b380e6d31bb1241ac66",
+    "historicalSha256": "e34adfa421aaadd646c897f319ba6076cdf26585337bc5ef1dd9949a8feb358f",
+    "inverseEdits": [
+      [
+        62,
+        1,
+        "    note: för servering\n"
+      ],
+      [
+        58,
+        1,
+        "    note: för servering\n"
+      ],
+      [
+        42,
+        1,
+        ""
+      ],
+      [
+        38,
+        1,
+        ""
+      ],
+      [
+        34,
+        1,
+        "    item: malet fläsk\n"
+      ],
+      [
+        31,
+        1,
+        "    item: vatten\n"
+      ],
+      [
+        28,
+        1,
+        "    item: vetemjöl\n"
+      ],
+      [
+        1,
+        1,
+        "title: Jiaozi dumplings med fläsk- och kålfyllning\n"
+      ]
+    ]
+  },
+  "kaannokset/en/alkuruoat/jiaozi.md": {
+    "currentSha256": "45bef3131895dc33d1239ff103d233fb6167a3cd13f4a6d001dd6ecde4ac75c3",
+    "historicalSha256": "a182dceb7b7bbfa887ff298943354d58d5251648af3cc0d2cb1b51924b91651c",
+    "inverseEdits": [
+      [
+        42,
+        1,
+        ""
+      ],
+      [
+        38,
+        1,
+        ""
+      ],
+      [
+        31,
+        1,
+        "    item: water\n"
+      ],
+      [
+        28,
+        1,
+        "    item: wheat flour\n"
+      ]
+    ]
+  },
+  "kaannokset/th/alkuruoat/jiaozi.md": {
+    "currentSha256": "15220b42979b58e31e620bec1c0eda6dd7e2eec172fbdd05f84412c8aa46fc96",
+    "historicalSha256": "7cedbc9b10b15e597d78d6bf5d0024f08f35a45d3979eeefd2e68e1ca7907c50",
+    "inverseEdits": [
+      [
+        42,
+        1,
+        ""
+      ],
+      [
+        38,
+        1,
+        ""
+      ],
+      [
+        31,
+        1,
+        "    item: น้ำ\n"
+      ],
+      [
+        28,
+        1,
+        "    item: แป้งสาลี\n"
+      ]
+    ]
+  },
+  "kaannokset/sv/paaruoat/nakkikeitto-kukkakaalilla.md": {
+    "currentSha256": "c9364f92d2da7f09deb69f5106b455dfed4d3de4e032dff374871d15f73aab47",
+    "historicalSha256": "b07c4f32ab48ccfdb233ee20289b8737e2e1c547c0fccde646e1ca10dfb4f4be",
+    "inverseEdits": [
+      [
+        87,
+        2,
+        "4. Skiva korvarna och lägg i soppan. Värm i 3-4 minuter utan att koka kraftigt.\n5. Ta bort lagerbladet, smaka av buljongen och salt vid behov. Avsluta med persilja.\n"
+      ],
+      [
+        80,
+        1,
+        "Lågkolhydratsoppa korv tillagas i en kastrull. Korven tillsätts först efter att grönsakerna har kokats, så att de förblir saftiga.\n"
+      ],
+      [
+        76,
+        1,
+        "Den välbekanta klara nakkisoppan ersätts av potatis med blomkål, selleri och purjolök. Buljongen är helt enkelt kryddad med lagerblad och svartpeppar.\n"
+      ]
+    ]
+  },
+  "kaannokset/en/paaruoat/nakkikeitto-kukkakaalilla.md": {
+    "currentSha256": "097c4eb0f7d97678c2a4d98f28c77b01cbeae6e424535a44769d9af92d60bc83",
+    "historicalSha256": "a80234550b11e63504665b965f4a7f47517f17f5b989dacb09744be9fe1623da",
+    "inverseEdits": [
+      [
+        87,
+        1,
+        "4. Slice the frankfurter sausages and add to the soup. Heat for 3-4 minutes without boiling strongly.\n"
+      ],
+      [
+        76,
+        1,
+        "The familiar clear sausage soup is replaced by potatoes with cauliflower, celery and leeks. The broth is simply seasoned with bay leaves and black pepper.\n"
+      ]
+    ]
+  },
+  "kaannokset/th/paaruoat/nakkikeitto-kukkakaalilla.md": {
+    "currentSha256": "bb7a9d9a86236cc7afc38afd7c444feb87ebef3a668e94f0361359201e38fdf8",
+    "historicalSha256": "04880bf3de02f307662b24ee9abf31552d67e005028ffb91d18eb74392fb764a",
+    "inverseEdits": [
+      [
+        93,
+        1,
+        "- เลือกไส้กรอกแฟรงก์เฟิร์ตที่มีคาร์โบไฮเดรตต่ำและตรวจสอบฉลาก ปริมาณกะหล่ำดอกและกระเทียมหอมทำให้สูตรนี้เป็นสูตรคาร์โบไฮเดรตต่ำ ไม่ใช่สูตรคีโตแบบเข้มงวด\n"
+      ],
+      [
+        84,
+        1,
+        "1. สับหัวหอม หั่นเซเลอรีและกระเทียมหอมเป็นแว่น แล้วแยกกะหล่ำดอกเป็นดอกเล็ก ๆ.\n"
+      ],
+      [
+        80,
+        1,
+        "ซุปนักกีคาร์โบไฮเดรตต่ำจัดทำขึ้นในหม้อเดียว นาคจะถูกเติมหลังจากที่ผักสุกแล้วเท่านั้นเพื่อให้ยังคงความชุ่มฉ่ำ\n"
+      ],
+      [
+        76,
+        1,
+        "ซุปนักกีใสที่คุ้นเคยถูกแทนที่ด้วยมันฝรั่งพร้อมดอกกะหล่ำ คื่นฉ่าย และกระเทียมหอม น้ำซุปปรุงรสด้วยใบกระวานและพริกไทยดำ\n"
+      ],
+      [
+        23,
+        1,
+        "  alt: ซุปใสไส้กรอกกับกะหล่ำดอก เซเลอรี กระเทียมหอม และพาร์สลีย์\n"
+      ]
+    ]
+  },
+  "kaannokset/sv/paaruoat/kung-pao-kana.md": {
+    "currentSha256": "662f6ff7e738e43f2a5be8e038927be70bca15d9525b798a812a464c95f3e125",
+    "historicalSha256": "202a9f5fd7de2176a48909292e5055edb903a7602d35c49558e255096b8c9dbe",
+    "inverseEdits": [
+      [
+        89,
+        1,
+        "Wokad kyckling, jordnötter och chili serveras med kokt vitt ris.\n"
+      ],
+      [
+        85,
+        1,
+        "Wokad kyckling, jordnötter och chili serveras med kokt vitt ris.\n"
+      ],
+      [
+        61,
+        1,
+        ""
+      ],
+      [
+        57,
+        1,
+        ""
+      ],
+      [
+        47,
+        1,
+        ""
+      ],
+      [
+        43,
+        1,
+        ""
+      ],
+      [
+        36,
+        1,
+        ""
+      ],
+      [
+        32,
+        1,
+        ""
+      ],
+      [
+        28,
+        1,
+        ""
+      ],
+      [
+        21,
+        1,
+        "  alt: Kung pao kyckling med rostade jordnötter, chili och vårlök\n"
+      ]
+    ]
+  },
+  "kaannokset/en/paaruoat/kung-pao-kana.md": {
+    "currentSha256": "209bdb0d7af46175669a17450b259188c3482b99657cfb2dd8bc80990a756cad",
+    "historicalSha256": "8ead784f543fb684e4029f591efc6e0e1e5048649e9e704e7d459ae2080c1c35",
+    "inverseEdits": [
+      [
+        93,
+        1,
+        "1. Mix the chicken with one tablespoon of soy sauce and cornstarch. Leave to season for 10 minutes.\n"
+      ],
+      [
+        89,
+        1,
+        "Stir-fried chicken, peanuts and chilies are served with cooked white rice.\n"
+      ],
+      [
+        85,
+        1,
+        "Stir-fried chicken, peanuts and chilies are served with cooked white rice.\n"
+      ],
+      [
+        61,
+        1,
+        ""
+      ],
+      [
+        57,
+        1,
+        ""
+      ],
+      [
+        47,
+        1,
+        ""
+      ],
+      [
+        43,
+        1,
+        ""
+      ],
+      [
+        36,
+        1,
+        ""
+      ],
+      [
+        32,
+        1,
+        ""
+      ],
+      [
+        28,
+        1,
+        ""
+      ]
+    ]
+  },
+  "kaannokset/sv/paaruoat/pav-bhaji.md": {
+    "currentSha256": "f33e2e3ccd8789f3b5fc8c4a926219a5f70b81bff8bba817290e0e2a10b3a849",
+    "historicalSha256": "127d15e2d9ee6623052e3e067b8d091868c1f90caacd311dec437e2f2df7cbb0",
+    "inverseEdits": [
+      [
+        114,
+        1,
+        "6. Rosta frallorna med resten av smöret och servera till grönsaksmoset.\n"
+      ],
+      [
+        106,
+        1,
+        "2. Fräs lök i olja. Tillsätt vitlök och de uppmätta kryddorna; fräs kort.\n"
+      ],
+      [
+        100,
+        1,
+        "Kryddigt mos av potatis, blomkål och ärtor serveras med mjuka vetefrallor.\n"
+      ],
+      [
+        96,
+        1,
+        "Kryddigt mos av potatis, blomkål och ärtor serveras med mjuka vetefrallor.\n"
+      ],
+      [
+        94,
+        1,
+        "# Pav bhaji – kryddig grönsaksmos från Mumbai\n"
+      ],
+      [
+        84,
+        1,
+        "    note: för servering\n"
+      ],
+      [
+        80,
+        1,
+        "    note: för servering\n"
+      ],
+      [
+        73,
+        1,
+        "    item: chiliflakes\n"
+      ],
+      [
+        67,
+        1,
+        "    item: paprikapulver\n"
+      ],
+      [
+        55,
+        1,
+        ""
+      ],
+      [
+        51,
+        1,
+        ""
+      ],
+      [
+        41,
+        1,
+        ""
+      ],
+      [
+        34,
+        1,
+        ""
+      ],
+      [
+        30,
+        1,
+        ""
+      ],
+      [
+        23,
+        1,
+        "  alt: Pav bhaji grönsakspuré med smörrostade rullar, lök och lime\n"
+      ],
+      [
+        1,
+        1,
+        "title: Pav bhaji – Mumbais kryddiga grönsakspuré\n"
+      ]
+    ]
+  },
+  "kaannokset/en/paaruoat/pav-bhaji.md": {
+    "currentSha256": "1dbe13df99f32525c9020e64ff5c17a5e839efd5a9bf088a80db83b9d1f1c1fd",
+    "historicalSha256": "16d53995106251af464d53d01f050bf40e3bcb64656183bab5b1b1876de5d386",
+    "inverseEdits": [
+      [
+        114,
+        1,
+        "6. Toast the soft rolls with the remaining butter and serve with the vegetable mash.\n"
+      ],
+      [
+        106,
+        1,
+        "2. Sauté onion in oil. Add garlic and the measured cumin, coriander, paprika, turmeric and chili; fry briefly.\n"
+      ],
+      [
+        100,
+        1,
+        "A spiced mash of potatoes, cauliflower and peas is served with soft wheat rolls.\n"
+      ],
+      [
+        96,
+        1,
+        "A spiced mash of potatoes, cauliflower and peas is served with soft wheat rolls.\n"
+      ],
+      [
+        67,
+        1,
+        "    item: paprika\n"
+      ],
+      [
+        55,
+        1,
+        ""
+      ],
+      [
+        51,
+        1,
+        ""
+      ],
+      [
+        41,
+        1,
+        ""
+      ],
+      [
+        34,
+        1,
+        ""
+      ],
+      [
+        30,
+        1,
+        ""
+      ],
+      [
+        23,
+        1,
+        "  alt: Pav bhaji vegetable puree with butter toasted rolls, onion and lime\n"
+      ],
+      [
+        1,
+        1,
+        "title: Pav bhaji – Mumbai's spicy vegetable puree\n"
+      ]
+    ]
+  },
+  "kaannokset/sv/paaruoat/paella-valenciana.md": {
+    "currentSha256": "8e7d4ff71d47b6ee31ef92f0ec9852349844b8d1fde0f9e60614d1dcbf527d9d",
+    "historicalSha256": "a24d38e1c0a21ef5e56c2666ef8a3d9283e45004e5b832e9531886b8d90c1674",
+    "inverseEdits": [
+      [
+        57,
+        1,
+        ""
+      ],
+      [
+        35,
+        1,
+        ""
+      ]
+    ]
+  },
+  "kaannokset/en/paaruoat/paella-valenciana.md": {
+    "currentSha256": "72993e21417c8df34bd955fb5bbff90695b9c3e16aff197a68c9e1a70df4fccc",
+    "historicalSha256": "7aa2354d95f3110703089f1b95c3f5e51fa4c1fecbce7466b4ef3ba4bd0475fd",
+    "inverseEdits": [
+      [
+        57,
+        1,
+        ""
+      ],
+      [
+        35,
+        1,
+        ""
+      ]
+    ]
+  },
+  "kaannokset/th/paaruoat/paella-valenciana.md": {
+    "currentSha256": "de428c276edbcfab16b0683d4f49d71c4df700ec30924824a6d999ea00d632c4",
+    "historicalSha256": "37185c6a21002288e3eddbbfa6da32e76998dac3772bd8956810af043ae6b12e",
+    "inverseEdits": [
+      [
+        57,
+        1,
+        ""
+      ],
+      [
+        35,
+        1,
+        ""
+      ]
+    ]
+  },
+  "kaannokset/sv/paaruoat/pad-thai-vhh-konjac.md": {
+    "currentSha256": "0df1949bc00466072703f6497b061630e7a62cc3af4b0c5eb3f2c9b3992481a1",
+    "historicalSha256": "52e47d80adabe0790064062af461addc21652c3fbad01d4e9572d7a2f49c2cdf",
+    "inverseEdits": [
+      [
+        98,
+        1,
+        "- konjaknudlar ersätter risnudlar. Kolhydraterna i tamarindpasta varierar; kontrollera förpackningens etikett.\n"
+      ],
+      [
+        88,
+        1,
+        "1. Skölj nudlarna med kallt vatten och torrstek i het panna i 3–4 minuter. Flytta åt sidan.\n"
+      ],
+      [
+        80,
+        1,
+        "En tamarind, salt och lätt söt variant av pad thai. konjaknudlar ersätter risnudlar; räkor, tofu och ägg gör rätten mättande.\n"
+      ],
+      [
+        61,
+        1,
+        "    note: krossad\n"
+      ],
+      [
+        45,
+        1,
+        "    item: mung böngroddar\n"
+      ]
+    ]
+  },
+  "kaannokset/sv/paaruoat/masala-dosa.md": {
+    "currentSha256": "b8dacaeb1a8350f12a364c4d075433b17dbf608e9eec3081d6df41ce66e90a3f",
+    "historicalSha256": "61268eac088f1436a7c63da03496eca52167629399093f05b168febf2bf2298c",
+    "inverseEdits": [
+      [
+        89,
+        2,
+        "3. Täck över smeten och jäs på en varm plats i 8–12 timmar. Blanda i saltet.\n4. Koka potatisen tills den är kokt och tärna den. Fräs senapsfrön, lök, ingefära, gurkmeja och curryblad i olja. Tillsätt potatisen och koriandern.\n"
+      ],
+      [
+        77,
+        1,
+        "# Masala dosa och kryddig potatisfyllning\n"
+      ],
+      [
+        36,
+        1,
+        "    item: bockhornsklöver frön\n"
+      ],
+      [
+        32,
+        2,
+        "    item: urad dal linser\n    note: skalas och delas\n"
+      ],
+      [
+        1,
+        1,
+        "title: Masala dosa och kryddig potatisfyllning\n"
+      ]
+    ]
+  },
+  "kaannokset/en/paaruoat/masala-dosa.md": {
+    "currentSha256": "0ab29866f7bd6ac076a0e4dcce80a0324aea9b337ec44e2a78068643a8751baa",
+    "historicalSha256": "f55edaedf06c30630d6a0abb61b604cc7f8a0df0ff6b104565d9bb109968f232",
+    "inverseEdits": [
+      [
+        90,
+        1,
+        "4. Boil the potatoes until cooked and dice them. Saute mustard seeds, onion, ginger, turmeric and curry leaves in oil. Add the potatoes and coriander.\n"
+      ],
+      [
+        77,
+        1,
+        "# Masala dosa and spicy potato filling\n"
+      ],
+      [
+        1,
+        1,
+        "title: Masala dosa and spicy potato filling\n"
+      ]
+    ]
+  },
+  "kaannokset/sv/paaruoat/tom-yum-goong-vhh.md": {
+    "currentSha256": "f6b27a3e208777d0cf3eea2c4421c8f5de60cf4cf87262e75f980b4ea651b1bd",
+    "historicalSha256": "96a2055ed2f6e33bfc766ff1087a14b5be6eff784f5d5b2cf035642435fcfa6d",
+    "inverseEdits": [
+      [
+        80,
+        1,
+        "Limejuice tillsätts i slutet för att bevara dess fräscha smak. Du kan utelämna kryddorna i buljongen.\n"
+      ],
+      [
+        76,
+        1,
+        "Syrlig, varm och örtig räksoppa är smaksatt med citrongräs, färsk ingefära och kaffirlimeblad. Den passar som lågkolhydratmåltid.\n"
+      ],
+      [
+        53,
+        1,
+        "    note: varmhet efter din smak\n"
+      ],
+      [
+        31,
+        1,
+        "    item: råskalade räkor\n"
+      ],
+      [
+        22,
+        1,
+        "  alt: Tom yum goong soppa med räkor, champinjoner, chili och färska örter\n"
+      ]
+    ]
+  },
+  "kaannokset/sv/paaruoat/kai-jiew-vhh.md": {
+    "currentSha256": "90bffe126cb8a37b2e2c3ef5ee6072d6f72f39874f6951ec73c2d7b44d816589",
+    "historicalSha256": "bfae80c6fbd0ef6ffb167adf2e60b5a54c3f83e7632bfeeb82332ecc16e3903f",
+    "inverseEdits": [
+      [
+        63,
+        1,
+        "Kai jiew är en fluffig thailändsk omelett med knaprig kant kryddad med fisksås. Den tillagas snabbt och passar som en lätt måltid eller del av ett större matbord.\n"
+      ],
+      [
+        61,
+        1,
+        "# Kai jiew – Thailändsk omelett med krispiga kanter\n"
+      ],
+      [
+        35,
+        1,
+        "    item: Squid Brand fisksås\n"
+      ],
+      [
+        22,
+        1,
+        "  alt: En hög krispig kai jiew omelett med gurkskivor och örter\n"
+      ],
+      [
+        1,
+        1,
+        "title: Kai jiew – Thailändsk omelett med krispiga kanter\n"
+      ]
+    ]
+  },
+  "kaannokset/en/paaruoat/kai-jiew-vhh.md": {
+    "currentSha256": "df059e9658783e085af9629e64c216f276fb65d4d3b41d4b920ad7926943cc79",
+    "historicalSha256": "c350b3e23c169542af9e118805987b95c99304b63dd0c46b093b422936fbd138",
+    "inverseEdits": [
+      [
+        67,
+        1,
+        "In hot oil, the omelet rises and gets crispy edges. Use a small, deep pan and fry the omelette in two batches if necessary.\n"
+      ],
+      [
+        63,
+        1,
+        "Kai jiew is a fluffy, crispy-edged Thai omelette seasoned with fish sauce. It is prepared quickly and is suitable as a light meal or part of a larger dining table.\n"
+      ]
+    ]
+  },
+  "kaannokset/sv/paaruoat/hapanimela-porsas.md": {
+    "currentSha256": "fc097f3d2deaaf84828a6a2dc6ee507dce684f469a1cce50d818eb9e9106f27a",
+    "historicalSha256": "447d2c7fd0ab2040e7a180e2c73550e9a68df28a128727cd6f44b88c7e172293",
+    "inverseEdits": [
+      [
+        89,
+        1,
+        "Krispigt stekt fläsk och färgglada grönsaker får en syrlig söt sås gjord på vinäger, ananas och tomat.\n"
+      ],
+      [
+        85,
+        1,
+        "Krispigt stekt fläsk och färgglada grönsaker får en syrlig söt sås gjord på vinäger, ananas och tomat.\n"
+      ],
+      [
+        22,
+        1,
+        "  alt: Glänsande fläsk i sötsur sås med paprika och ananas\n"
+      ]
+    ]
+  },
+  "kaannokset/en/paaruoat/hapanimela-porsas.md": {
+    "currentSha256": "ac0cad321ded870cc6b9df4310a3a1ee7c1c527fa497d83fe80be34a8d1707b9",
+    "historicalSha256": "6b0e5947f3fb795bd7961e32167672fad93b7a6337861f166ae8c90d95f82c03",
+    "inverseEdits": [
+      [
+        97,
+        1,
+        "5. Return the pork to the pan and turn in the sauce. Serve with rice.\n"
+      ],
+      [
+        94,
+        1,
+        "2. Heat the oil in a pan and fry the pork in batches until golden brown and cooked. Set aside.\n"
+      ],
+      [
+        89,
+        1,
+        "Crispy fried pork and colorful vegetables get a tangy sweet sauce made from vinegar, pineapple and tomato.\n"
+      ],
+      [
+        85,
+        1,
+        "Crispy fried pork and colorful vegetables get a tangy sweet sauce made from vinegar, pineapple and tomato.\n"
+      ],
+      [
+        44,
+        1,
+        "    item: red pepper\n"
+      ],
+      [
+        22,
+        1,
+        "  alt: Shiny pork in a sweet and sour sauce with paprika and pineapple\n"
+      ]
+    ]
+  },
+  "kaannokset/sv/paaruoat/rogan-josh.md": {
+    "currentSha256": "2388175717d7cc2885f44786d47dd1749c526623f05bdb9dd925961be4d5aedf",
+    "historicalSha256": "bc5c8b9932390e591db1c9a270fc027fe21e03b8b5e06138284d7d25a03bdaa6",
+    "inverseEdits": [
+      [
+        82,
+        1,
+        "2. Tillsätt vitlök, ingefära, 4 g malen spiskummin, 2 g malda korianderfrön, 4 g paprikapulver, 1 g chilipulver, en hel kanelstång som väger 2 g och fyra hela kardemummakapslar som tillsammans väger 1,6 g. Sänk värmen så att yoghurten inte skär sig. Tillsätt gradvis 200 g naturell yoghurt med 2,5% fett och 400 g vatten.\n"
+      ],
+      [
+        77,
+        1,
+        "# Kashmir Rogan Josh\n"
+      ],
+      [
+        22,
+        1,
+        "  alt: Rogan Josh lammcurry i en djupröd kryddad sås\n"
+      ],
+      [
+        1,
+        1,
+        "title: Kashmir Rogan Josh\n"
+      ]
+    ]
+  },
+  "kaannokset/sv/alkuruoat/pani-puri.md": {
+    "currentSha256": "301ad23a2c05804057b96af762a60c2652b2cb8110dc6d39daa3db0ddba8150b",
+    "historicalSha256": "098e51a8c63da4606f3dd0a97b9e26904a5e426c2a807a5ca015ff8d5dcbe0b8",
+    "inverseEdits": [
+      [
+        94,
+        2,
+        "4. Koka potatisen tills den är kokt och tärna den. Blanda potatisen och kikärtorna med salt och en nypa spiskummin.\n5. Puré mynta, koriander, tamarind, limejuice, spiskummin, chili och 4 dl kallt vatten. Krydda med salt.\n"
+      ],
+      [
+        87,
+        1,
+        "Krispiga puriskal är fyllda med potatis och kikärter och avslutas med syrligt mynta-tamarindvatten.\n"
+      ],
+      [
+        83,
+        1,
+        "Krispiga puriskal är fyllda med potatis och kikärter och avslutas med syrligt mynta-tamarindvatten.\n"
+      ],
+      [
+        26,
+        1,
+        "  alt: Pani Puri krispiga fyllda degbollar med kryddigt örtvatten\n"
+      ]
+    ]
+  },
+  "kaannokset/en/alkuruoat/pani-puri.md": {
+    "currentSha256": "12f6be13b6386b94b01c44702c4f3d8c2f49febae324f92b9d8478eed5bf9e98",
+    "historicalSha256": "1c83be6e31301c3feca68f11ba2e45e673cfc8771b43aef07b66223a52dc9111",
+    "inverseEdits": [
+      [
+        96,
+        1,
+        "6. Make a small opening in the top of the puri, fill with potatoes and chickpeas and serve with herbal water.\n"
+      ],
+      [
+        94,
+        1,
+        "4. Boil the potatoes until cooked and dice them. Mix the potato and chickpeas with salt and a pinch of cumin.\n"
+      ],
+      [
+        26,
+        1,
+        "  alt: Pani Puri crispy filled dough balls with spicy herbal water\n"
+      ]
+    ]
+  },
+  "kaannokset/th/alkuruoat/pani-puri.md": {
+    "currentSha256": "e51724bac3c3ff400b7d31c656bf42c1afa12b7eae5ad3124629eedb32a16c35",
+    "historicalSha256": "fe0fb0c48964a32ace42622c3a30ab5fef2ef8073bbdc6c1cb883d08348798c3",
+    "inverseEdits": [
+      [
+        95,
+        2,
+        "5. บดมิ้นต์ ผักชี มะขาม น้ำมะนาว ยี่หร่า พริก และน้ำเย็น 4 เดซิลิตร ปรุงรสด้วยเกลือ\n6. ทำช่องเล็กๆ ที่ด้านบนของปูริ เติมมันฝรั่งและถั่วชิกพี แล้วเสิร์ฟพร้อมน้ำสมุนไพร\n"
+      ],
+      [
+        91,
+        1,
+        "1. ผสมเซโมลินา แป้งสาลี และน้ำลงในแป้งที่เนื้อแน่น ปิดฝาและพักไว้ 20 นาที\n"
+      ],
+      [
+        87,
+        1,
+        "ปูริกรุบกรอบสอดไส้มันฝรั่งและถั่วชิกพี ปิดท้ายด้วยน้ำมิ้นต์-มะขามรสเปรี้ยว\n"
+      ],
+      [
+        83,
+        1,
+        "ปูริกรุบกรอบสอดไส้มันฝรั่งและถั่วชิกพี ปิดท้ายด้วยน้ำมิ้นต์-มะขามรสเปรี้ยว\n"
+      ],
+      [
+        58,
+        1,
+        "    note: น้ำผลไม้\n"
+      ],
+      [
+        26,
+        1,
+        "  alt: ปานีปุริ แป้งกรอบกรอบพร้อมน้ำสมุนไพรรสเผ็ด\n"
+      ]
+    ]
+  },
+  "kaannokset/sv/paaruoat/aloo-paratha.md": {
+    "currentSha256": "9dc6ea5c15f2cf2da5c05beb2950c67ae647cb0dcd68fcec9c11e5151891184c",
+    "historicalSha256": "91c8b360441eaa7ed75137c1a8b8e5e07a86ebf6e3093d39a9d32528cf510e6e",
+    "inverseEdits": [
+      [
+        77,
+        1,
+        "4. Lägg fyllningen i mitten av en cirkel, täck med den andra degen och nyp ihop kanterna. Kavla försiktigt ut till ett tunt tunnbröd.\n"
+      ],
+      [
+        74,
+        2,
+        "1. Blanda mjöl, salt och vatten. Knåda ihop till en mjuk deg och täck i 20 minuter.\n2. Koka potatisen tills den är kokt. Skala och mosa. Blanda i spiskummin, chili, garam masala och koriander.\n"
+      ],
+      [
+        25,
+        1,
+        "  alt: Aloo paratha - gyllene potatisfyllt bröd med yoghurt och ett picklat tillbehör\n"
+      ]
+    ]
+  },
+  "kaannokset/en/paaruoat/aloo-paratha.md": {
+    "currentSha256": "39a7ff1a19456649fcc013ec545e4a98c2edfd9e347502d6a366801cd7809684",
+    "historicalSha256": "7e88af040590a51864a24add71f3d13d577907a1567880b11ed672da99d5edc8",
+    "inverseEdits": [
+      [
+        77,
+        1,
+        "4. Put the filling in the center of one circle, cover with the second dough and pinch the edges. Gently roll out into a thin flatbread.\n"
+      ],
+      [
+        74,
+        2,
+        "1. Mix flour, salt and water. Knead into a soft dough and cover for 20 minutes.\n2. Boil the potatoes until cooked. Peel and mash. Mix in the cumin, chili, garam masala and coriander.\n"
+      ]
+    ]
+  },
+  "kaannokset/th/paaruoat/aloo-paratha.md": {
+    "currentSha256": "2675439dffb2bef5768bbe9e903188b043ad1b5dc5878450689be9e76df3f52c",
+    "historicalSha256": "f96f1e2a5cf1db4a4a25adac072bb21846bcb1879e7ad049c494e4f2b4218a69",
+    "inverseEdits": [
+      [
+        77,
+        1,
+        "4. ใส่ไส้ลงตรงกลางของวงกลมหนึ่งวง คลุมด้วยแป้งชิ้นที่สองแล้วบีบขอบ ค่อย ๆ คลึงให้เป็นแผ่นบาง\n"
+      ],
+      [
+        74,
+        1,
+        "1. ผสมแป้ง เกลือ และน้ำ นวดเป็นแป้งนุ่มแล้วปิดฝาไว้ 20 นาที\n"
+      ]
+    ]
+  },
+  "kaannokset/sv/jalkiruoat/gulab-jamun.md": {
+    "currentSha256": "4b80917d348a574be12a75e020b3c16cf4cb06f45b17312ab6f399a32991090c",
+    "historicalSha256": "c2fb17ae8aca2fe1f5512ff60d7c5677282bb6d7901a8056c94ff9feaca99b99",
+    "inverseEdits": [
+      [
+        91,
+        1,
+        "6. Lyft upp bollarna en stund på hushållspapper och överför dem till den varma sirapen i minst 30 minuter.\n"
+      ],
+      [
+        82,
+        1,
+        "De mjuka bollarna av mjölkpulverdeg steks långsamt tills de är gyllenbruna och blötläggs i en sirap smaksatt med rosenvatten och kardemumma.\n"
+      ],
+      [
+        78,
+        1,
+        "De mjuka bollarna av mjölkpulverdeg steks långsamt tills de är gyllenbruna och blötläggs i en sirap smaksatt med rosenvatten och kardemumma.\n"
+      ],
+      [
+        58,
+        1,
+        "    note: lätt krossad\n"
+      ],
+      [
+        54,
+        1,
+        "    note: ner i sirapen\n"
+      ],
+      [
+        50,
+        1,
+        "    note: ner i sirapen\n"
+      ],
+      [
+        26,
+        1,
+        "  alt: Gulab Jamun gyllene söta bollar glittrande i sirap med pistagenötter\n"
+      ]
+    ]
+  },
+  "kaannokset/en/jalkiruoat/gulab-jamun.md": {
+    "currentSha256": "9aba96a98cd71889cd5951484223db01fd62a24375d4a5c2a235021632630d21",
+    "historicalSha256": "c8e4a0f532c760c3389f46962ca36dab8c61630c3b85671a7a2fa4a2e07ab4e4",
+    "inverseEdits": [
+      [
+        96,
+        1,
+        "- Keep the oil on a low heat: too hot oil will darken the surface before the balls cook from the inside.\n"
+      ],
+      [
+        54,
+        1,
+        "    note: into the syrup\n"
+      ],
+      [
+        50,
+        1,
+        "    note: into the syrup\n"
+      ],
+      [
+        26,
+        1,
+        "  alt: Gulab Jamun golden sweet balls glistening in syrup with pistachios\n"
+      ]
+    ]
+  },
+  "kaannokset/th/jalkiruoat/gulab-jamun.md": {
+    "currentSha256": "2d0eabab32db83b9ca7562c369aed0f742f7261216ebc599915370ad8fa56593",
+    "historicalSha256": "efa2e75ad387b83674c1814c0264e4efc580747910583c64962571e3fb872f82",
+    "inverseEdits": [
+      [
+        96,
+        1,
+        "- ตั้งน้ำมันโดยใช้ไฟอ่อน: น้ำมันที่ร้อนเกินไปจะทำให้พื้นผิวคล้ำก่อนที่ลูกบอลจะสุกจากด้านใน\n"
+      ],
+      [
+        90,
+        2,
+        "5. ตั้งน้ำมันให้ร้อนด้วยไฟอ่อน ทอดแป้งปั้นก้อนด้วยไฟอ่อน 6–8 นาที คอยพลิกให้สุกทั่ว จนเป็นสีน้ำตาลทองทั่ว\n6. ยกลูกบอลขึ้นบนผ้ากระดาษสักครู่แล้วนำไปแช่ในน้ำเชื่อมอุ่นอย่างน้อย 30 นาที\n"
+      ],
+      [
+        54,
+        1,
+        "    note: ลงในน้ำเชื่อม\n"
+      ],
+      [
+        50,
+        1,
+        "    note: ลงในน้ำเชื่อม\n"
+      ]
+    ]
+  },
+  "kaannokset/sv/paaruoat/keto-pinaattiletut.md": {
+    "currentSha256": "a98818fd4a28c755341d0e1509d602af7ac284bcc442df4277348b7dd9bb9852",
+    "historicalSha256": "86a032f67bff7f57da30af8edee4017949f4ac8d78cb25388f26dd937b4c8f40",
+    "inverseEdits": [
+      [
+        23,
+        1,
+        "  alt: En hög spenatplättar med bär och ett ljust tillbehör\n"
+      ]
+    ]
+  },
+  "kaannokset/sv/paaruoat/bouillabaisse.md": {
+    "currentSha256": "4dcf061e55d4dfe33f5f5752647268b74dda093483da8c0176b0a4c8d9bddb16",
+    "historicalSha256": "1aa1eda5bc459dcf00425e78c562d5ad5bb1dff7a8be490fd1745939c3fcba5e",
+    "inverseEdits": [
+      [
+        83,
+        1,
+        "# Marseille bouillabaisse fisksoppa\n"
+      ],
+      [
+        22,
+        1,
+        "  alt: Bouillabaisse fisksoppa i saffransbuljong med vit fisk, musslor och räkor\n"
+      ],
+      [
+        1,
+        1,
+        "title: Marseille bouillabaisse fisksoppa\n"
+      ]
+    ]
+  },
+  "kaannokset/en/paaruoat/bouillabaisse.md": {
+    "currentSha256": "938c8b5094a7543f4a58388a45abaa2fefc55d79fec44fa1dada3af7e6c2a102",
+    "historicalSha256": "acff3d276d97886299e6ea5d8c2866c470f906547b943332cb797bd813c43be0",
+    "inverseEdits": [
+      [
+        83,
+        1,
+        "# Marseille bouillabaisse fish soup\n"
+      ],
+      [
+        1,
+        1,
+        "title: Marseille bouillabaisse fish soup\n"
+      ]
+    ]
+  },
+  "kaannokset/sv/paaruoat/pyttipannu-vhh.md": {
+    "currentSha256": "72fd999303209da5fa1b528d2c6398be3bacf57e604dfdf01ae11e554c312d93",
+    "historicalSha256": "d0c25613ee5a145c08678cf9264f87bed75db2196b3f6bcc7ea7f84204dc9a04",
+    "inverseEdits": [
+      [
+        75,
+        1,
+        "4. Tillsätt korv och lök. Stek i några minuter och tillsätt sedan zucchinin. Fortsätt att steka tills grönsakerna är kokta men inte vattniga. Krydda med peppar och kontrollera saltet.\n"
+      ],
+      [
+        56,
+        1,
+        "    note: strimlad\n"
+      ]
+    ]
+  },
+  "kaannokset/sv/paaruoat/bibimbap.md": {
+    "currentSha256": "6401965b376fc68c605f39eb608ac3849f0fcf22d0b0f8051fa9d29905d817fa",
+    "historicalSha256": "31845f1b135b02ef5d14eb1ed2d646bc6b56115b364c120c32ca13c2b9840f62",
+    "inverseEdits": [
+      [
+        88,
+        1,
+        "5. Stek äggen och låt gärna gulorna vara rinniga om du vill.\n"
+      ]
+    ]
+  },
+  "kaannokset/sv/paaruoat/pasta-alla-norma.md": {
+    "currentSha256": "d81e8c0f61d147b41e86c8eea4191283ceb8d053426934a462f94ffd4aca21ca",
+    "historicalSha256": "a6ed3333160fc61447b99ab29b646828787335d1e6a4e9296e73227c132776a2",
+    "inverseEdits": [
+      [
+        64,
+        1,
+        "Detta är pecorinovarianten som tilläts i det tidigare receptet. Koka den angivna pennan 11 minuter;9 minuters al dente, rigatoni, annan ost eller kyld pasta behöver egna uppskattningar. Alla fyra näringsvärden hålls inne eftersom ostens polyolhalt inte är verifierad.\n"
+      ]
+    ]
+  },
+  "kaannokset/sv/paaruoat/doner-kebab.md": {
+    "currentSha256": "36223e19dd2724d7c521bb205f9b5a1446cd0a8f876bfd2b0d15aa2fde394270",
+    "historicalSha256": "adb595f0d63f04dccece20f5be458e4b4233f5f6a1eb256652398620d3b0b419",
+    "inverseEdits": [
+      [
+        80,
+        1,
+        "1. Värm ugnen till 220°C. Blanda färs, yoghurt, riven lök, vitlök, torkade kryddor och salt.\n"
+      ],
+      [
+        76,
+        1,
+        "Fyra bröd väger totalt 240 g. Kålsalladen på 200 g består av 180 g kål,10 g vinäger och 10 g olivolja. All steksky och allt stekfett ingår i portionerna.\n"
+      ]
+    ]
+  },
+  "kaannokset/sv/leivonnaiset/tattarigaletit.md": {
+    "currentSha256": "ce7d15215295f73812277ef4a8c2eb6f20fa2a3dbe3a16b18067b2116389c0c8",
+    "historicalSha256": "0a031f4985d58f19edd6ef32e0ce171ed27273b9a334b6b621cbaccb2b68831e",
+    "inverseEdits": [
+      [
+        48,
+        1,
+        "# Bovetegalette\n"
+      ],
+      [
+        17,
+        1,
+        "  alt: \"Trave tunna vikta bovetegalette (AI-illustration)\"\n"
+      ],
+      [
+        1,
+        1,
+        "title: \"Bovetegalette\"\n"
+      ]
+    ]
+  },
+  "kaannokset/sv/jalkiruoat/vhh-brita-kakku.md": {
+    "currentSha256": "b991d88b135a655c08fb30b8de1e54873f2ead50c6162460c258e65301b47d69",
+    "historicalSha256": "1db893492366bfdb049f09e4782a92b7b27cfcaa9c6e5347d19e219749aa0a6a",
+    "inverseEdits": [
+      [
+        26,
+        1,
+        "  alt: \"Bit Britatårta med mandelbotten, maräng, grädde och jordgubbar\"\n"
+      ]
+    ]
+  },
+  "kaannokset/sv/aamupalat/paprikauunimunakkaat.md": {
+    "currentSha256": "b1fd721cbd36ce6d97f04aca5cbdfc090aafb8f22968f64a190025221217ea30",
+    "historicalSha256": "ed2b3e3db37647456447ed264899f4d4e9980de497cb85447229a1bb53faea67",
+    "inverseEdits": [
+      [
+        44,
+        1,
+        "  alt: \"Serverad Ugnsomeletter i paprika – uppvägd version\"\n"
+      ]
+    ]
+  },
+  "kaannokset/sv/aamupalat/meksikolainen-atole-maissipuuro.md": {
+    "currentSha256": "3c87ab07bdaf751eee3b0e0987e7fed49f1dd175bdf0b0c197aaec2bed18ead1",
+    "historicalSha256": "9d2a2f6164ebf18794278b183c7d7a93b038a72fe532762d1adeb618006a95a0",
+    "inverseEdits": [
+      [
+        41,
+        1,
+        "  alt: \"Serverad Mexikansk atole-majsgröt\"\n"
+      ]
+    ]
+  },
+  "kaannokset/sv/aamupalat/korealainen-gyeran-mari-kasviksilla.md": {
+    "currentSha256": "9b710a31a2ec5807ed5fb8397b052f17f678a3ec971410c662ad36ea68937f5e",
+    "historicalSha256": "87484286384b6728f165988bafe1af7964fd4bd94d76990a7292171aafc9c459",
+    "inverseEdits": [
+      [
+        41,
+        1,
+        "  alt: \"Serverad Koreansk äggrulle med grönsaker (gyeran-mari)\"\n"
+      ]
+    ]
+  },
+  "kaannokset/sv/aamupalat/thai-khao-tom-katkaravuilla.md": {
+    "currentSha256": "39c0f992ddfb75c9944d2c619bfdf80082a27aa2d3e8c39312596c9bdcb770c3",
+    "historicalSha256": "77a967e7f9c465715018935318be1ab7f493af32847a3a054617aa49187507d6",
+    "inverseEdits": [
+      [
+        41,
+        1,
+        "  alt: \"Serverad Thailändsk khao tom-rissoppa med räkor\"\n"
+      ]
+    ]
+  },
+  "kaannokset/sv/aamupalat/kiinalainen-kevatsipulipannukakku.md": {
+    "currentSha256": "4f27c67ea1c37f62c64c115e79a0322b5ec2b056ba436c40c22e9dec8f624b25",
+    "historicalSha256": "74096c772c2a59c90e168b562386173fc4cc85c2cde98820a9bb28bf63f18a39",
+    "inverseEdits": [
+      [
+        44,
+        1,
+        "  alt: \"Serverad Kinesiska pannkakor med salladslök\"\n"
+      ]
+    ]
+  },
+  "kaannokset/sv/aamupalat/valimerellinen-tahinipuuro.md": {
+    "currentSha256": "398292098f460eef5f90f6f0ae071ed3ec32d86d522caf2beb91f719df54766b",
+    "historicalSha256": "12fbd920785339f4cb12ed9c07c29d7ea4ebe638e0da7f8ee1ee5d54463946ed",
+    "inverseEdits": [
+      [
+        41,
+        1,
+        "  alt: \"Serverad Havregröt med tahini och apelsin\"\n"
+      ]
+    ]
+  },
+  "kaannokset/sv/aamupalat/meksikolainen-munakokkeli-pico-de-gallolla.md": {
+    "currentSha256": "ed27f14ae4960632744fdc13ca94787b3b6575b92be72996d6f201b11d7085db",
+    "historicalSha256": "de9288c683fd860b5fc2ecb450910d000bab362bdfbf137b86716055c6e22d7c",
+    "inverseEdits": [
+      [
+        41,
+        1,
+        "  alt: \"Serverad Äggröra med pico de gallo på majstortilla\"\n"
+      ]
+    ]
+  },
+  "kaannokset/sv/aamupalat/vietnamilainen-banh-mi-munalla.md": {
+    "currentSha256": "b89d29a9484e1e6df264937b7848006cd1354a3e09aae1d440c587fc960a1aed",
+    "historicalSha256": "32ea41ae941fe2306db700d5b4f8ee14a20de595dab80ac47fb4afcff3ac5a6d",
+    "inverseEdits": [
+      [
+        41,
+        1,
+        "  alt: \"Serverad Vietnamesisk bánh mì med ägg och färska grönsaker\"\n"
+      ]
+    ]
+  },
+  "kaannokset/sv/aamupalat/malesialainen-nasi-lemak-aamiaisella.md": {
+    "currentSha256": "84ba0b8c5cf678844bb36b4c5fdd944c2a2f9d32c6ff8292f4da018d2931a687",
+    "historicalSha256": "e7938ee17f2ac3ac10596c6bc14ad50e141faa9ab29db872d90c6782ec0e5336",
+    "inverseEdits": [
+      [
+        41,
+        1,
+        "  alt: \"Serverad Förenklad malaysisk nasi lemak till frukost\"\n"
+      ]
+    ]
+  },
+  "kaannokset/sv/aamupalat/munakokkeli.md": {
+    "currentSha256": "bf387a427e9a81facb444c0b4b0faf2cdb155e0c47436a35d67ba77f59fb27d6",
+    "historicalSha256": "de1e4cff8115d75ad50fb535e162e10e93b77f31699d502efce1e77607e8c1a1",
+    "inverseEdits": [
+      [
+        44,
+        1,
+        "  alt: \"Serverad Krämig äggröra – uppvägd version\"\n"
+      ]
+    ]
+  },
+  "kaannokset/sv/aamupalat/indonesialainen-nasi-uduk-aamiaisella.md": {
+    "currentSha256": "6ffb7039e7ee2a3775d30fbb59d75177be2dc0d2a5755bcbf5bdfd4bd010eca9",
+    "historicalSha256": "5c090f3aa11776107b2ae61b681c3ef38d55b3854662c49758f3ff7db3eefb35",
+    "inverseEdits": [
+      [
+        38,
+        1,
+        "  alt: \"Serverad Indonesisk nasi uduk med ägg och gurka\"\n"
+      ]
+    ]
+  },
+  "kaannokset/sv/aamupalat/karibia-jamaikalainen-munakokkeli.md": {
+    "currentSha256": "2a1d5f804fcc28097f6d040e5e48cc06e16f5b63d36026b7841669b114a96a5c",
+    "historicalSha256": "b42f9687bf2c28b0b91df364ca9db6941d093d63e9b68c02453c134bab799572",
+    "inverseEdits": [
+      [
+        41,
+        1,
+        "  alt: \"Serverad Jamaicansk äggröra med tomat och timjan\"\n"
+      ]
+    ]
+  },
+  "kaannokset/sv/aamupalat/thai-papaijajogurtti.md": {
+    "currentSha256": "ddae8f18781b23b3db4f48b00afc1060b1988f04e084a8678e35ddb63e442c40",
+    "historicalSha256": "1a39bb6a8acf47ab8b3e2793667a9af4b9ffee693e61a02371012ef9889b81e6",
+    "inverseEdits": [
+      [
+        38,
+        1,
+        "  alt: \"Serverad Papayayoghurt med färsk kokos\"\n"
+      ]
+    ]
+  },
+  "kaannokset/sv/aamupalat/karibia-maissipuuro-kookoksella.md": {
+    "currentSha256": "922d74f85cd9adf4be2b9852352c87073c45557b1719d490093479284500f3b5",
+    "historicalSha256": "fc1b9e848da27a0a42301a9a0a6f70a34e816dd11326a612a45d616efe7dbaba",
+    "inverseEdits": [
+      [
+        41,
+        1,
+        "  alt: \"Serverad Karibisk majsgröt med kokos\"\n"
+      ]
+    ]
+  },
+  "kaannokset/sv/aamupalat/lahi-ita-kikherne-shakshuka.md": {
+    "currentSha256": "9ec03bb7e66dc5bd3fc7ae706e07b9fa8f7f1fad6f7dca1431e200b430a41db9",
+    "historicalSha256": "2dbfd762c4781b11c234b858a8a0f5a97514e388a3e1ccfe0208641d2700e6bd",
+    "inverseEdits": [
+      [
+        45,
+        1,
+        "  alt: \"Serverad Shakshuka med kikärter, ägg och persilja\"\n"
+      ]
+    ]
+  },
+  "kaannokset/sv/aamupalat/kiinalainen-tomaattimunakas-riisilla.md": {
+    "currentSha256": "765607a1077f80183ee09d3df6ea673bc585eec74dd1f1d5f57e7ca549061e66",
+    "historicalSha256": "109a23a6b5463fc52291802f4ab69cdd336c21fda5594515b4a487152d2d4183",
+    "inverseEdits": [
+      [
+        41,
+        1,
+        "  alt: \"Serverad Kinesisk tomat- och äggröra med ris\"\n"
+      ]
+    ]
+  },
+  "kaannokset/sv/aamupalat/uunimunat-pinaatilla.md": {
+    "currentSha256": "de2edb6d2a62ae12dbaa35a4f8e8725d19ab443780dd14fd72f95bac733234d6",
+    "historicalSha256": "a58f13b671c8067951e755c2da55a2bca981b71ba7ea3c3589acac182d80363b",
+    "inverseEdits": [
+      [
+        50,
+        1,
+        "  alt: \"Serverad Ugnsägg med spenat – uppvägd version\"\n"
+      ]
+    ]
+  },
+  "kaannokset/sv/aamupalat/pohjoisafrikkalainen-harcha-juustolla.md": {
+    "currentSha256": "5bc62199b6004741fa8f2fe19cced35032728afd4707859de7a06f10a99757dd",
+    "historicalSha256": "c5f80deb2383e7ff7dca2882e6382701d8cc74e6ec2f36751ba587cbb085a285",
+    "inverseEdits": [
+      [
+        41,
+        1,
+        "  alt: \"Serverad Nordafrikanska harcha-grynkakor med färskost\"\n"
+      ]
+    ]
+  },
+  "kaannokset/sv/aamupalat/indonesialainen-pisang-goreng-aamiaiseksi.md": {
+    "currentSha256": "98a0b0289793a483ab41000205524fc58b5cb4576ad60a2c1038e040d4ff3494",
+    "historicalSha256": "08386efda2a97b68ea8afa497037837699c129dd6807c0b28c391f69c244e5b0",
+    "inverseEdits": [
+      [
+        44,
+        1,
+        "  alt: \"Serverad Indonesiska pisang goreng – pannstekta bananer\"\n"
+      ]
+    ]
+  },
+  "kaannokset/en/alkuruoat/tunisialainen-brik.md": {
+    "currentSha256": "d9196ebe3a614737b6e5fa4147a1dda9887ae5a1ba8327d6cf478a857cbaffc1",
+    "historicalSha256": "439931c68cd671cf761139217777528852a4f3e3efd056cc53fde52c62997922",
+    "inverseEdits": [
+      [
+        43,
+        1,
+        "    note: shredded\n"
+      ]
+    ]
+  },
+  "kaannokset/en/paaruoat/lanzhou-naudanliha-nuudelikeitto.md": {
+    "currentSha256": "9150be5d2dc0c4977cb683abb3e8f524a527cd9104240e8e811b48dfc73950fa",
+    "historicalSha256": "4ab3a22e9ea47c252787ea01a1dd1664072e411de3f05d9bc41f419fc225f144",
+    "inverseEdits": [
+      [
+        63,
+        1,
+        "    note: shredded\n"
+      ]
+    ]
+  },
+  "kaannokset/en/paaruoat/pyttipannu-vhh.md": {
+    "currentSha256": "18eab14ab8fc1a3f9fdfcff1cb188c14ffec37522283d4039ee49ae9bc842b1e",
+    "historicalSha256": "fbcdce364dbf0d9f9519cd968ae8dba5b592337b59a4dea550490a3e0c702afe",
+    "inverseEdits": [
+      [
+        56,
+        1,
+        "    note: shredded\n"
+      ]
+    ]
+  },
+  "kaannokset/sv/alkuruoat/tunisialainen-brik.md": {
+    "currentSha256": "9236e2f65b428f7cfbd1cfa9d52894416636cb31337ba0c64fd87fea42e9bd06",
+    "historicalSha256": "633a9155951e4b7f1e88ffc234c09313b6026b1b9cfb6f3bf5970e88d3a61668",
+    "inverseEdits": [
+      [
+        43,
+        1,
+        "    note: strimlad\n"
+      ]
+    ]
+  },
+  "kaannokset/th/paaruoat/pyttipannu-vhh.md": {
+    "currentSha256": "2b532aa65247e3e56c0c5abf27328556a6b7d4441ece5273b32a962155b7cb40",
+    "historicalSha256": "5247e65949b16af97d4ae33b13ce1145d1a2b3cdad48a878a01e90723464cca7",
+    "inverseEdits": [
+      [
+        56,
+        1,
+        "    note: ฉีก\n"
+      ]
+    ]
+  },
+  "kaannokset/en/aamupalat/paprikauunimunakkaat.md": {
+    "currentSha256": "2bc193a3b52d7a726bdfc8ba18b58e0c8bc14ce710e6d53f60f7db2529c5340c",
+    "historicalSha256": "062e0e78f68c141990390363da273c34f662c0ca8160b5e560495f1bdd7c4a06",
+    "inverseEdits": [
+      [
+        44,
+        1,
+        "  alt: \"Photo of Baked bell pepper omelets – weighed version served for breakfast\"\n"
+      ]
+    ]
+  },
+  "kaannokset/en/aamupalat/meksikolainen-atole-maissipuuro.md": {
+    "currentSha256": "4641c4b012087c06d6492243452190b1fbf79c6bbcf22df79db66ac936c5989d",
+    "historicalSha256": "5b48f5fe813002922d5b294cbaa382144565a821f63a3a6f33de675cfbfad0d7",
+    "inverseEdits": [
+      [
+        41,
+        1,
+        "  alt: \"Photo of Mexican atole-style corn porridge served for breakfast\"\n"
+      ]
+    ]
+  },
+  "kaannokset/en/aamupalat/korealainen-gyeran-mari-kasviksilla.md": {
+    "currentSha256": "002342116bf3008cc070e342c55cc157d72fe966c0aecb9c85b89f75d4bb286c",
+    "historicalSha256": "d94ad7e5ded1eb10859b3d3e02e829eca3b3e8fabd564c6450268b8ecc1f6c30",
+    "inverseEdits": [
+      [
+        41,
+        1,
+        "  alt: \"Photo of Korean vegetable egg roll (gyeran-mari) served for breakfast\"\n"
+      ]
+    ]
+  },
+  "kaannokset/en/aamupalat/thai-khao-tom-katkaravuilla.md": {
+    "currentSha256": "958ae4e9bbd8fcd309df3189e29d63ecdaff7d23ea4d1a2d50cdabf1209d73e8",
+    "historicalSha256": "390ed80ad51455471b0c25d31aef52a0a15e93e76d8dcfba14af08e8e0bc073b",
+    "inverseEdits": [
+      [
+        41,
+        1,
+        "  alt: \"Photo of Thai khao tom rice soup with shrimp served for breakfast\"\n"
+      ]
+    ]
+  },
+  "kaannokset/en/aamupalat/kiinalainen-kevatsipulipannukakku.md": {
+    "currentSha256": "350ce8a32fe53e54391b9d979b5997f5c86d6a2d0a5b7413c1638d03f4cd9de4",
+    "historicalSha256": "f588d825004706b523c51551bd2ca5228b3dcf4128dd798b27fa80ac6c413edf",
+    "inverseEdits": [
+      [
+        44,
+        1,
+        "  alt: \"Photo of Chinese scallion pancakes served for breakfast\"\n"
+      ]
+    ]
+  },
+  "kaannokset/en/aamupalat/valimerellinen-tahinipuuro.md": {
+    "currentSha256": "038a7c72d66b97347b8e0df2a31d60a3110081b1fa968b8afbd4dcb9a98b02b7",
+    "historicalSha256": "e619bc88a15312f868454c472eb8d92253e552d53a7f991aae29fba08f350fd6",
+    "inverseEdits": [
+      [
+        41,
+        1,
+        "  alt: \"Photo of Oat porridge with tahini and orange served for breakfast\"\n"
+      ]
+    ]
+  },
+  "kaannokset/en/aamupalat/meksikolainen-munakokkeli-pico-de-gallolla.md": {
+    "currentSha256": "ffd7d471948e6f610082108954b25ed12ae33878a3e3819aa8c8b4df67a59c85",
+    "historicalSha256": "120bd4541a13237500492a154551404201e4ccdc3c89547f1a4779b94334da60",
+    "inverseEdits": [
+      [
+        41,
+        1,
+        "  alt: \"Photo of Scrambled eggs with pico de gallo on corn tortillas served for breakfast\"\n"
+      ]
+    ]
+  },
+  "kaannokset/en/aamupalat/vietnamilainen-banh-mi-munalla.md": {
+    "currentSha256": "9ee2871f894063267901f92a9b84c95d36a2ea68e2378df56ef23884e92d3eeb",
+    "historicalSha256": "2a8edeb41c12871574b179f06ad0a6ae6508f7aea8f746760357162609879348",
+    "inverseEdits": [
+      [
+        41,
+        1,
+        "  alt: \"Photo of Vietnamese egg bánh mì with fresh vegetables served for breakfast\"\n"
+      ]
+    ]
+  },
+  "kaannokset/en/aamupalat/malesialainen-nasi-lemak-aamiaisella.md": {
+    "currentSha256": "2969c454e942b88c6a086b295b2d43184dc4dd4fcecdeab75043663c7139e7e1",
+    "historicalSha256": "8d0c5ef88da3b7d8e282dc21fd57debc9f52aaaa92b7d50494fd14d9b63376ca",
+    "inverseEdits": [
+      [
+        41,
+        1,
+        "  alt: \"Photo of Simplified Malaysian nasi lemak breakfast served for breakfast\"\n"
+      ]
+    ]
+  },
+  "kaannokset/en/aamupalat/munakokkeli.md": {
+    "currentSha256": "a8cb52739571f0ec691e6b1cd331fcb75e33c2df8315fe549d8a4d530dd3c813",
+    "historicalSha256": "259ebb8d1461d0d47f919020dc4f120c9df0fb1f6973a0aaf4b21d7886defe11",
+    "inverseEdits": [
+      [
+        44,
+        1,
+        "  alt: \"Photo of Creamy scrambled eggs – weighed version served for breakfast\"\n"
+      ]
+    ]
+  },
+  "kaannokset/en/aamupalat/indonesialainen-nasi-uduk-aamiaisella.md": {
+    "currentSha256": "371d16633f748bb678d6407bdaacf4b398313fc81ba6f9483a36b4ffa426db1b",
+    "historicalSha256": "2da7dcc237fe603878f21e087e61bbbbc71470b12d139c9fe44293b00d40aed1",
+    "inverseEdits": [
+      [
+        38,
+        1,
+        "  alt: \"Photo of Indonesian nasi uduk with egg and cucumber served for breakfast\"\n"
+      ]
+    ]
+  },
+  "kaannokset/en/aamupalat/karibia-jamaikalainen-munakokkeli.md": {
+    "currentSha256": "9ce4b852880fdde076a159b96a6219c8dbeae11e873ff94a18addff349e82e02",
+    "historicalSha256": "e4e4646d19811a66d260cf89a08d6ee6321450dbb52db9a107053520c61d0d66",
+    "inverseEdits": [
+      [
+        41,
+        1,
+        "  alt: \"Photo of Jamaican-style scrambled eggs with tomato and thyme served for breakfast\"\n"
+      ]
+    ]
+  },
+  "kaannokset/en/aamupalat/thai-papaijajogurtti.md": {
+    "currentSha256": "40fb196cb3843ed6c6bc7fd0683fd363f630867b51d4cf2cc645e472d5019197",
+    "historicalSha256": "a338537cf40a51568045a22e212b3fa7e756cd388a1830c3ed5fd61ddf6d70c4",
+    "inverseEdits": [
+      [
+        38,
+        1,
+        "  alt: \"Photo of Papaya yogurt with fresh coconut served for breakfast\"\n"
+      ]
+    ]
+  },
+  "kaannokset/en/aamupalat/karibia-maissipuuro-kookoksella.md": {
+    "currentSha256": "36749d1e7314c8c52ed527c7943452ee89335dd0e9dfc30763a7f04280dba70e",
+    "historicalSha256": "3094cc71c939991c90b43f5027e54294b0307c2d36fc1ea663e39da2f01d1767",
+    "inverseEdits": [
+      [
+        41,
+        1,
+        "  alt: \"Photo of Caribbean coconut cornmeal porridge served for breakfast\"\n"
+      ]
+    ]
+  },
+  "kaannokset/en/aamupalat/lahi-ita-kikherne-shakshuka.md": {
+    "currentSha256": "610f1ade799d55faa946978ddd43cfdc3ae900fdd1edb459408b9a4393ef2899",
+    "historicalSha256": "d7c3fde408b49644bd4c0ef4e80a9a5f3f455e4370405c5f12495afd84699c93",
+    "inverseEdits": [
+      [
+        45,
+        1,
+        "  alt: \"Photo of Chickpea shakshuka with eggs and parsley served for breakfast\"\n"
+      ]
+    ]
+  },
+  "kaannokset/en/aamupalat/kiinalainen-tomaattimunakas-riisilla.md": {
+    "currentSha256": "982de24ca76f6048391ee972ee67f4cceb7ad281df34fc0560400ef75c48b2c6",
+    "historicalSha256": "77bc035a258b5642584c4ca28d164969b2246b42da5676ccdaae5bb3f4673b47",
+    "inverseEdits": [
+      [
+        41,
+        1,
+        "  alt: \"Photo of Chinese tomato and egg stir-fry with rice served for breakfast\"\n"
+      ]
+    ]
+  },
+  "kaannokset/en/aamupalat/uunimunat-pinaatilla.md": {
+    "currentSha256": "7bb165ab67a4826b073663ddec404b77921b123d86235e5dd71be9e80c1fbc47",
+    "historicalSha256": "00c54af9400b14c5e7a2a077bb023f61c0c50ce82cda6b324c4b8221f55c5471",
+    "inverseEdits": [
+      [
+        50,
+        1,
+        "  alt: \"Photo of Baked eggs with spinach – weighed version served for breakfast\"\n"
+      ]
+    ]
+  },
+  "kaannokset/en/aamupalat/pohjoisafrikkalainen-harcha-juustolla.md": {
+    "currentSha256": "e1ea3ea90a56b37e68484845906e02ab30922fbfb0cff006581c4019eee271e8",
+    "historicalSha256": "d19098066631c63a3a494db83d5c5218055bef66b6efd5acc4da416c15a046d8",
+    "inverseEdits": [
+      [
+        41,
+        1,
+        "  alt: \"Photo of North African harcha semolina flatbreads with cream cheese served for breakfast\"\n"
+      ]
+    ]
+  },
+  "kaannokset/en/aamupalat/indonesialainen-pisang-goreng-aamiaiseksi.md": {
+    "currentSha256": "10ef9452b1ca360b287f8b1b5c1751e5dd22d5cc37f886344770685170205a25",
+    "historicalSha256": "cd4067886746c47e18a666390327e8cff068e0e29099849a76afcf6d6de64b70",
+    "inverseEdits": [
+      [
+        44,
+        1,
+        "  alt: \"Photo of Indonesian pisang goreng banana fritters served for breakfast\"\n"
+      ]
+    ]
+  },
+  "kaannokset/sv/paaruoat/uuniporsas-kermakastikkeessa-vhh.md": {
+    "currentSha256": "c256de3de954e62d909596d759ee64f160e46645d126da3ba5c85d51258371ef",
+    "historicalSha256": "860a2b2859835bf22e269ade3e0685af15889bbb2025b77922cd9a9dcff0c500",
+    "inverseEdits": [
+      [
+        33,
+        1,
+        "  item: vispgrädde38%\n"
       ]
     ]
   }

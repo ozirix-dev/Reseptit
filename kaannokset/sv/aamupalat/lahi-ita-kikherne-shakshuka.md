@@ -43,7 +43,7 @@ tags:
 - "frukosträtt"
 image:
   src: aamupalat/lahi-ita-kikherne-shakshuka.webp
-  alt: "Serverad Shakshuka med kikärter, ägg och persilja"
+  alt: "Shakshuka med kikärter, ägg och persilja"
   width: 1536
   height: 1024
 source_language: fi

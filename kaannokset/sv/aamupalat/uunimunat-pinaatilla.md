@@ -48,7 +48,7 @@ tags:
 - "äggrätt"
 image:
   src: aamupalat/uunimunat-pinaatilla.webp
-  alt: "Serverad Ugnsägg med spenat – uppvägd version"
+  alt: "Ugnsägg med spenat"
   width: 1536
   height: 1024
 source_language: fi

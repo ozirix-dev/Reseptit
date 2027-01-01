@@ -20,7 +20,7 @@ tags:
   - paprika
 image:
   src: paaruoat/hapanimela-porsas.webp
-  alt: Glänsande fläsk i sötsur sås med paprika och ananas
+  alt: Glänsande fläsk i sötsyrlig sås med paprika och ananas
   width: 1279
   height: 853
 ingredients:
@@ -83,11 +83,11 @@ fat_per_serving_g: 15.4
 
 # Sötsyrligt fläsk och grönsaker
 
-Krispigt stekt fläsk och färgglada grönsaker får en syrlig söt sås gjord på vinäger, ananas och tomat.
+Krispigt stekt fläsk och färgglada grönsaker får en sötsyrlig sås gjord på vinäger, ananas och tomat.
 
 ## Beskrivning
 
-Krispigt stekt fläsk och färgglada grönsaker får en syrlig söt sås gjord på vinäger, ananas och tomat.
+Krispigt stekt fläsk och färgglada grönsaker får en sötsyrlig sås gjord på vinäger, ananas och tomat.
 
 ## Tillagning
 

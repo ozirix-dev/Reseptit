@@ -25,7 +25,7 @@ const cases = [
   {
     id: "keto-pinaattiletut", category: "paaruoat", servings: 3,
     image: "kuvat/paaruoat/keto-pinaattiletut.webp", imageBlob: "c3cf853182de277b3f3b483f391b5a257d9d6371",
-    sources: ["884807dcdd6d10945e6874ab2e4f27ccb4fe3fa3", "ea9875c2306fd5c4d0f03494103001e25f5c6da7", "4c7d990402d2a3f4fe1d682ff263c51a376f051c", "0bdc2bcfec4ed42f7c8a8a503a24ced97644de03"],
+    sources: ["884807dcdd6d10945e6874ab2e4f27ccb4fe3fa3", "ea9875c2306fd5c4d0f03494103001e25f5c6da7", "424b5f97405ef890dd18705e2929e41a925b9e51", "0bdc2bcfec4ed42f7c8a8a503a24ced97644de03"],
     nutrition: { carbsNetG: 2.08, carbsTotalG: 3.71, proteinG: 11.82, fatG: 19.93 },
     notes: ["Kuvassa on marjoja", "The picture shows berries", "Bilden visar bär", "ในภาพมีผลเบอร์รี"],
   },

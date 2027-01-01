@@ -74,19 +74,19 @@ translation_status:
 ---
 # Korvsoppa med blomkål
 
-Den välbekanta klara nakkisoppan ersätts av potatis med blomkål, selleri och purjolök. Buljongen är helt enkelt kryddad med lagerblad och svartpeppar.
+I den välbekanta klara korvsoppan ersätts potatisen med blomkål, selleri och purjolök. Buljongen är enkelt kryddad med lagerblad och svartpeppar.
 
 ## Beskrivning
 
-Lågkolhydratsoppa korv tillagas i en kastrull. Korven tillsätts först efter att grönsakerna har kokats, så att de förblir saftiga.
+Denna korvsoppa med få kolhydrater tillagas i en enda kastrull. Korven tillsätts först när grönsakerna är färdigkokta, så att den förblir saftig.
 
 ## Gör så här
 
 1. Hacka löken, skiva sellerin och purjolöken och dela blomkålen i små buketter.
 2. Koka upp köttbuljongen. Tillsätt lök, selleri, purjolök, lagerblad och svartpeppar. Koka på låg värme i 5 minuter.
 3. Tillsätt blomkålen och koka i cirka 8 minuter till, tills den är mjuk med lite tuggmotstånd.
-4. Skiva korvarna och lägg i soppan. Värm i 3-4 minuter utan att koka kraftigt.
-5. Ta bort lagerbladet, smaka av buljongen och salt vid behov. Avsluta med persilja.
+4. Skiva korvarna och lägg i soppan. Värm i 3–4 minuter utan att koka kraftigt.
+5. Ta bort lagerbladet, smaka av buljongen och salta vid behov. Avsluta med persilja.
 
 ## Anteckningar
 

@@ -20,7 +20,7 @@ tags:
   - VHH
 image:
   src: paaruoat/tom-yum-goong-vhh.webp
-  alt: Tom yum goong soppa med räkor, champinjoner, chili och färska örter
+  alt: Tom yum goong-soppa med räkor, svamp, chili och färska örter
   width: 1280
   height: 853
 carbs_net_per_serving_g: 4.66
@@ -29,7 +29,7 @@ protein_per_serving_g: 28.8
 ingredients:
   - amount: 500
     unit: g
-    item: råskalade räkor
+    item: råa skalade räkor
   - amount: 200
     unit: g
     item: ostronskivling eller champinjoner
@@ -51,7 +51,7 @@ ingredients:
   - amount: 24
     unit: g
     item: röd chili
-    note: varmhet efter din smak
+    note: anpassa hettan efter smak
   - amount: 30
     unit: g
     item: Squid Brand-fisksås
@@ -74,11 +74,11 @@ fat_per_serving_g: 2.38
 
 # Tom yum goong – thailändsk räksoppa
 
-Syrlig, varm och örtig räksoppa är smaksatt med citrongräs, färsk ingefära och kaffirlimeblad. Den passar som lågkolhydratmåltid.
+Syrlig, het och örtig räksoppa är smaksatt med citrongräs, färsk ingefära och kaffirlimeblad. Den passar som lågkolhydratmåltid.
 
 ## Beskrivning
 
-Limejuice tillsätts i slutet för att bevara dess fräscha smak. Du kan utelämna kryddorna i buljongen.
+Limejuice tillsätts i slutet för att bevara dess friska smak. Kryddorna i buljongen behöver inte ätas.
 
 ## Tillagning
 

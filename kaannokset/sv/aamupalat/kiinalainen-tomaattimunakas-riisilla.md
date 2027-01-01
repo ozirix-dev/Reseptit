@@ -39,7 +39,7 @@ tags:
   - "ägg"
 image:
   src: aamupalat/kiinalainen-tomaattimunakas-riisilla.webp
-  alt: "Serverad Kinesisk tomat- och äggröra med ris"
+  alt: "Kinesisk tomat- och äggröra med ris"
   width: 1536
   height: 1024
 carbs_net_per_serving_g: 42.1
