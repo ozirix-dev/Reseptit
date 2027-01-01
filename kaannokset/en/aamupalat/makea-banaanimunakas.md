@@ -68,12 +68,12 @@ Ripe banana sweetens this pan-fried omelette. Cinnamon and vanilla give it a fla
 ## Instructions
 
 1. Mash the banana with a fork until smooth. Whisk in the eggs, cinnamon and vanilla extract.
-2. Heat the oil in a non-stick pan of about 20 cm on medium heat. Pour the mixture into the pan and spread evenly.
-3. Reduce the heat to low. Cover the pan and cook for about 4–6 minutes, until the top is set all over. If the centre is still runny, keep cooking with the lid on.
-4. Use a spatula to fold the omelette in half and slide it onto a plate. Add blueberries and drizzle with honey.
+2. Heat the oil in a non-stick pan of about 20 cm over medium heat. Pour in the mixture and spread it evenly.
+3. Reduce the heat to fairly low. Cover the pan and cook for about 4–6 minutes, until the top is set all over. If the centre is still runny, keep cooking with the lid on.
+4. Use a spatula to fold the omelette in half and slide it onto a plate. Add the blueberries and drizzle with honey.
 
 ## Notes
 
 - Contains egg.
-- The vanilla powder in the video has been replaced with vanilla extract. Serving with blueberries and honey is an adjustment made based on the picture. [Wellness Tips USA's Facebook Reel](https://www.facebook.com/reel/1111232558038849)
-- The picture is an AI-generated illustration.
+- The vanilla powder in the video has been replaced with vanilla extract. Serving with blueberries and honey is our adaptation based on the picture. [Wellness Tips USA on Facebook Reels](https://www.facebook.com/reel/1111232558038849)
+- AI-generated illustration.

@@ -20,7 +20,7 @@ tags:
 - suklaa
 image:
   src: valipalat/jaaiset-banaani-suklaapalat.webp
-  alt: Isiga banan-chokladchips med ett lager choklad och rostade hackade jordnötter
+  alt: Frysta banan- och chokladbitar med synligt chokladlager och hackade rostade jordnötter
   width: 1600
   height: 900
 carbs_total_per_serving_g: 16.42
@@ -41,7 +41,7 @@ ingredients:
 - amount: 30
   unit: g
   item: osaltade jordnötter
-  note: väg upp innan stekning
+  note: väg före rostning
 source_language: fi
 translation_of: jaaiset-banaani-suklaapalat
 source_recipe: reseptit/valipalat/jaaiset-banaani-suklaapalat.md
@@ -51,19 +51,19 @@ source_recipe: reseptit/valipalat/jaaiset-banaani-suklaapalat.md
 
 ## Beskrivning
 
-Banan, jordnötssmör och mörk choklad fryser in till ett ark som kan brytas i bitar. Rostade jordnötter strös ovanpå ger crunch.
+Banan, jordnötssmör och mörk choklad fryser till en platta som du kan bryta i bitar. Rostade jordnötter på toppen ger knaprighet.
 
 ## Gör så här
 
-1. Klä en frysplåt med bakplåtspapper. Skala bananerna och platta till dem med en gaffel till en enhetlig skiva ca 6 mm tjock. Frys i 30 minuter tills toppen stelnat.
-2. Rör ner jordnötssmöret tills det är slätt. Om den är styv, värm den några sekunder i mikron. Bred ut jordnötssmöret på bananplåten och frys in i cirka en timme så att ytan tål chokladpåläggningen.
-3. Rosta jordnötterna lätt i en torr panna, låt dem svalna och hacka dem. Hacka chokladen och smält den i mikron i korta skurar, rör om då och då. Bred ut chokladen tunt ovanpå jordnötssmöret och strö över de hackade jordnötterna direkt för att det ska fästa.
-4. Frys i minst 4 timmar eller över natten tills plattan är helt frusen. Ta bort bakplåtspappret och vik skivan i cirka nio bitar. Servera kyld.
+1. Klä en bricka som får plats i frysen med bakplåtspapper. Skala bananerna och platta till dem med en gaffel till en jämn platta, ca 6 mm tjock. Frys i 30 minuter tills ytan har stelnat.
+2. Rör jordnötssmöret slätt. Om det är stelt kan du värma det några sekunder i mikron. Bred ut jordnötssmöret på bananplattan och frys i ungefär en timme så att ytan håller när du brer på chokladen.
+3. Rosta jordnötterna lätt i en torr stekpanna, låt dem svalna och hacka dem. Bryt chokladen i bitar och smält den i mikron i korta omgångar. Rör om emellan. Bred ut chokladen tunt över jordnötssmöret och strö genast över de hackade jordnötterna så att de fastnar.
+4. Frys i minst 4 timmar eller över natten tills plattan är genomfrusen. Ta bort bakplåtspappret och bryt plattan i ungefär nio bitar. Servera frysta.
 
 ## Anteckningar
 
-- Förvara bitarna i frysen i en tät behållare. Om biten är för hård att äta direkt från frysen, låt den mjukna i ett par minuter.
-- **Allergener** · Innehåller jordnötter. Kontrollera chokladetiketter för andra allergener, såsom mjölk eller soja.
-- Rullen använder tre bananer och är lager med jordnötssmör, mörk choklad och krossade nötter. I denna version valdes rostade jordnötter till ytan. [Daily Wellness USA:s Facebook-rulle](https://www.facebook.com/reel/1473562588250274)
-- Grammängderna för jordnötssmör och choklad är avrundade omräkningar från referensguiden. Mängden hackade jordnötter är en uppskattning. De mellanliggande och slutliga frystiderna baseras på referensguiden och är uppskattningar. [Kelsey Kunik – Chokladjordnötssmör Bananbark](https://graciouslynourished.com/chocolate-peanut-butter-banana-bark-viral-recipe-made-easy/)
-- Bilden är en perceptionsbild gjord med artificiell intelligens.
+- Förvara bitarna i frysen i en sluten behållare. Om en bit är för hård att äta direkt från frysen, låt den mjukna i ett par minuter.
+- **Allergener** · Innehåller jordnötter. Kontrollera på chokladens förpackning om den innehåller andra allergener, till exempel mjölk eller soja.
+- I reeln används tre bananer som varvas med jordnötssmör, mörk choklad och hackade nötter. I den här versionen valdes rostade jordnötter till toppen. [Facebook Reel från Daily Wellness USA](https://www.facebook.com/reel/1473562588250274)
+- Grammängderna för jordnötssmör och choklad är avrundade omräkningar från jämförelsereceptet. Mängden hackade jordnötter är en uppskattning. Tiderna för mellanfrysning och slutfrysning bygger på jämförelsereceptet och är uppskattningar. [Kelsey Kunik – Chocolate Peanut Butter Banana Bark](https://graciouslynourished.com/chocolate-peanut-butter-banana-bark-viral-recipe-made-easy/)
+- AI-genererad illustration.

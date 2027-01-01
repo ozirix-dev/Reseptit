@@ -303,3 +303,7 @@ the linked project workflow instructions.
 - Keep all GK/F25/nutrition/history/review/translation controls and the
   existing one-writer-per-branch rule. A batch command never grants merge,
   deployment or ownership of another session's active PR.
+
+## Data PR
+
+- Data PR -tallennus noudattaa Masterin standardia: https://github.com/ozirix-dev/Master/blob/main/handbook/data-pr.md
