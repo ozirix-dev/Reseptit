@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "kukkakaali-mustapaputacot",
   "source_path": "reseptit/paaruoat/kukkakaali-mustapaputacot.md",
-  "source_sha256": "44e8cacc905f448ca6f23914d5269fea685b825c3d87369b0f62528df60989fa",
+  "source_sha256": "46fad8d2b1dd72f219d3f9f1de2d6028f873c117e80f6a02a28be248b6528f7d",
   "decision": "approved",
   "reviewed_by": "Chat 2",
   "reviewed_at": "2026-11-26",
@@ -70,29 +70,29 @@
         "path": "reseptit/paaruoat/kukkakaali-mustapaputacot.md",
         "language": "fi",
         "slug": "kukkakaali-mustapaputacot",
-        "sha256": "44e8cacc905f448ca6f23914d5269fea685b825c3d87369b0f62528df60989fa",
-        "semantic_sha256": "597729137aac11683807cc4ff8049d1fb7790e15d2392819a7d19a110bf948e9"
+        "sha256": "46fad8d2b1dd72f219d3f9f1de2d6028f873c117e80f6a02a28be248b6528f7d",
+        "semantic_sha256": "a066e0965358790d015405068885a93da4f5abbd3575b4dcd9c7fe8880493034"
       },
       {
         "path": "kaannokset/en/paaruoat/kukkakaali-mustapaputacot.md",
         "language": "en",
         "slug": "kukkakaali-mustapaputacot-en",
-        "sha256": "fba83046319f984207352cd0c24be0c64c09894b089c3d0b3ba88465a14326a5",
-        "semantic_sha256": "cbc8aed630666440d86ec9f7af80c65b39160036b7466eb99b0c5bd3cbc4ddb0"
+        "sha256": "e4837d459b01a6c91aed83fee16c96a344eb148dfe55aaba03a8cccb9bd6650b",
+        "semantic_sha256": "bed47142af8d804586466af57b4d167e222a46ef8fcc12df2e1485e7c675fcd4"
       },
       {
         "path": "kaannokset/sv/paaruoat/kukkakaali-mustapaputacot.md",
         "language": "sv",
         "slug": "kukkakaali-mustapaputacot-sv",
-        "sha256": "09729ae2346e687d6db0367490454fa78a54fa1a07ead9601a10dc527018fe3f",
-        "semantic_sha256": "452b50f9261e92538b6428c4e285ae51f0648089e057430485a1841c4ba89ee6"
+        "sha256": "6f93d59b7e9a113ecb7a1b05a0c7250b1a4fcbef5e907be7eee682ddce457fbe",
+        "semantic_sha256": "3e3e563b6786aa70e39c5050b41f890ddc7ba8869c4ece8850d063e52b1b72db"
       },
       {
         "path": "kaannokset/th/paaruoat/kukkakaali-mustapaputacot.md",
         "language": "th",
         "slug": "kukkakaali-mustapaputacot-th",
-        "sha256": "6967e64aa70e71402888c825180e58218b59a730dcabf9ab9ed0306cab41d3ae",
-        "semantic_sha256": "d117034ef3eef3de5d7ce5bef66de9e1d547b67b669af8f982edaaeda817b8c1"
+        "sha256": "7d6ebe0fb2222aae771d460033ed5f034570243d6f19fd5fc9a31487a670abd9",
+        "semantic_sha256": "b0d468995aa76c30967b2091ddbcf844b11ec28a28b79c9e4ac972ae47801952"
       }
     ]
   },
@@ -119,7 +119,7 @@
     },
     "nutrition": {
       "status": "pass",
-      "notes": "8 keskikokoisen maissitortillan tuote ja kappalemassa, 400g mustapaputölkin valutettu massa, kukkakaalin/avokadon syötävä massa ja valutettu sipulimarinaadi."
+      "notes": "Makroarvot ovat yleisiin elintarviketietoihin perustuvia arvioita, eivät varmennettuja tuotearvoja. Laskelma ja arvio päivitettiin 2027-01-01."
     },
     "glycemic": {
       "status": "unavailable",
@@ -131,5 +131,15 @@
     "reviewed_at": "2026-11-26",
     "scope": "FI, EN, SV ja TH yhdessä. Täsmärevision katselmointi ja sisällöltään rajattu julkaisutilan muutos.",
     "findings": []
+  },
+  "nutrition_update": {
+    "reviewed_at": "2027-01-01",
+    "reviewer": "Claude-arvioagentti, ei muutoksen tekijä; käynnistetty tekijän istunnosta",
+    "url": "https://github.com/ozirix-dev/Reseptit/pull/1269#issuecomment-8278662277",
+    "head": "57a044bb58074d8231240f7ede8e873e14685461",
+    "decision": "PUBLISH_ESTIMATES",
+    "scope": "Neljä makrokenttää ja niihin liittyvä huomautus. Muut tarkistukset säilyvät aiemman arvion mukaisina. Aiempi päätös arvojen pidättämisestä korvautuu.",
+    "calculation_sha256": "ab6a711775ce6792c2fde34b7eef54e8b9d37e9b6d22cea6cb682ee4d304911b",
+    "previous_source_sha256": "44e8cacc905f448ca6f23914d5269fea685b825c3d87369b0f62528df60989fa"
   }
 }

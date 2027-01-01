@@ -12,10 +12,10 @@ time_total_min: 40
 difficulty: "helppo"
 main_ingredient: ["kukkakaali","mustapapu"]
 cooking_method: ["paahtaminen"]
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 39.67
+carbs_total_per_serving_g: 52.85
+protein_per_serving_g: 12.55
+fat_per_serving_g: 18.71
 image:
   src: paaruoat/kukkakaali-mustapaputacot.webp
   alt: "Kolme tacoa, joissa on paahdettua kukkakaalia, mustapapuja, avokadoa ja pikkelöityä punasipulia"
@@ -60,7 +60,7 @@ ingredients:
     item: "avokado"
   - amount: 8
     unit: "kpl"
-    item: "pehmeää keskikokoista maissitortillaa"
+    item: "pehmeää keskikokoista maissitortillaa, noin 30 g/kpl"
 ---
 
 # Kukkakaali-mustapaputacot

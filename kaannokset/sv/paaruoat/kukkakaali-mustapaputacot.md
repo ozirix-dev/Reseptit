@@ -13,10 +13,10 @@ time_total_min: 40
 difficulty: "lätt"
 main_ingredient: ["kukkakaali","mustapapu"]
 cooking_method: ["paahtaminen"]
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 39.67
+carbs_total_per_serving_g: 52.85
+protein_per_serving_g: 12.55
+fat_per_serving_g: 18.71
 image:
   src: paaruoat/kukkakaali-mustapaputacot.webp
   alt: "Tre tacos med rostad blomkål, svarta bönor, avokado och picklad rödlök"
@@ -61,7 +61,7 @@ ingredients:
     item: "avokado"
   - amount: 8
     unit: "st"
-    item: "mellanstora mjuka majstortillor"
+    item: "mellanstora mjuka majstortillor, cirka 30 g styck"
 ---
 
 # Blomkålstacos med svarta bönor

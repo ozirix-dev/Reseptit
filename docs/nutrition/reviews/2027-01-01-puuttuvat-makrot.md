@@ -122,3 +122,68 @@ kuin aiemmissa laskelmissa. Virheen suuruutta ei tiedetä.
 Sama oletus koskee myös eriä 33325 ja 33326. Omistajan aiempi päätös koski PR:iä
 1264 ja 1265. Omistaja antoi 1.1.2027 toteuttajan päättää jatkosta, ja toteuttaja
 päätti käyttää samaa oletusta.
+
+## Erä 33327
+
+Yhdeksän reseptiä lisää. Aiemmin arvot puuttuivat, koska tuotteita, massoja
+tai hävikkiä ei ollut varmistettu. Erä korvaa nämä kirjaukset arvioilla.
+
+Reseptitekstiin täsmennettiin kukkakaali-mustapaputacojen maissitortillan
+koko: noin 30 g/kpl.
+
+Lukuihin vaikuttavat valinnat:
+
+- Neljälle tuotteelle ei ollut tietokantariviä, joten niissä käytetään yhden
+  esimerkkituotteen pakkaustietoja. Tuotteet ovat kecap manis, kuorittu
+  pakaste-edamame, rapea paahdettu salottisipuli ja täysmaidosta tehty
+  vaniljajogurtti. Resepti ei nimeä tuotetta, joten oma tuote voi poiketa.
+  Pakkauksesta puuttuva kuitu tai polyolit ovat Finelin vertailuriviltä.
+- Edamamen hiilihydraatti on tuotteesta riippuen 2,6–6,5 g/100 g. Laskelma
+  käyttää arvoa 6,5 g. Vähähiilihydraattisella tuotteella annoksessa on noin
+  2,9 g vähemmän nettohiilihydraattia.
+- Salottirouheen pakkaus ei kerro kuitua. Ilmoitetun hiilihydraatin
+  oletetaan sisältävän sen. Vaikutus on enintään 0,41 g annosta kohti.
+- Kecap maniksen pakkaustiedot ovat 100 millilitraa kohti. Muunnos grammoiksi
+  käyttää arvioitua tiheyttä 1,33 g/ml, joka ei vaikuta tulokseen.
+- Gado-gadon maapähkinävoi on 1,07 g/ml ja currytahna Mae Ployn punainen
+  tahna.
+- Popcornissa kaikki jyvät ja öljy lasketaan syödyiksi, joten niiden
+  määrät ovat ylärajoja.
+- Myskikurpitsan kokonaispainosta 80 % lasketaan syötäväksi. Koko
+  liemimäärä lasketaan mukaan, vaikka sitä voi jäädä yli.
+- Hernekeiton herne on AFCD:n riviltä (40,9 g nettohiilihydraattia/100 g).
+  Finelin rivillä 371 arvo on 27,2 g, jolla annoksessa olisi noin 8 g
+  vähemmän. Finelin riviä ei käytetä, koska sen ravintoaineiden summa, noin
+  59 g/100 g, on kuivalle herneelle liian pieni. Khao pad pu jäi pois, koska
+  siinä kumpikaan rivi ei ollut selvästi virheellinen.
+- Hernekeiton liotusveteen liukenevaa osaa ei vähennetä.
+- Saaristolaisleivän mallas on 50 g/dl. Sively, voitelurasva ja korppujauhot
+  lasketaan kokonaan syödyiksi.
+- Keiton sitruunaruoho poistetaan ennen tarjoilua, joten sitä ei lasketa.
+
+Kirsikkaclafoutis jäi ilman arvoja. Vuoasta ravisteltavan sokerin määrä on
+auki, ja kirsikat sisältävät sorbitolia.
+
+## Erä 33328
+
+Neljä reseptiä lisää: moo hong, kai palo, nam tok moo ja tofu
+appelsiini-inkiväärikastikkeessa. Erä korvaa aiemmat kirjaukset, joissa
+arvot puuttuivat tuotteiden, massojen tai hävikin vuoksi.
+
+Lukuihin vaikuttavat valinnat:
+
+- Porsaan kylki on AFCD:n raa'an, nahattoman kyljen riviltä (26,2 g
+  rasvaa/100 g). Muissa lähteissä rasvaa on 15–30,9 g/100 g, joten annoksen
+  rasva voi olla noin 19 g pienempi tai 8 g suurempi. Moo hongin resepti ei
+  kerro, onko kylki nahaton. Padassa sulava rasva lasketaan syödyksi. Jos sitä kuoritaan
+  pois, rasvaa on vähemmän.
+- Nam tok moon marinadi lasketaan kokonaan, vaikka ylimäärä pyyhitään pois.
+  Marinadin osuus on enintään noin 2,2 g nettohiilihydraattia annosta
+  kohti. Grillaushävikkiä ei vähennetä.
+- Kai palon makea tumma soijakastike lasketaan kecap maniksen
+  pakkaustiedoista ja viisimauste kanelina. Paistettu tofu on brittiläisen
+  CoFID 2021 -taulukon riviltä, ja sen kuitu AFCD:n kiinteästä tofusta.
+- Tofureseptin tofu on Finelin kiinteä tofu 35619, ja sen kuitu on AFCD:stä.
+  Kaikki maissitärkkelys ja kastike lasketaan syödyiksi.
+  Agavesiirappi on Matvaretabellenin riviltä 09.179.
+- Tähtianis ja kanelitanko poistetaan, joten niitä ei lasketa.

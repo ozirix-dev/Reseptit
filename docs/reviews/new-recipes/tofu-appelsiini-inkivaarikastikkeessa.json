@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "tofu-appelsiini-inkivaarikastikkeessa",
   "source_path": "reseptit/paaruoat/tofu-appelsiini-inkivaarikastikkeessa.md",
-  "source_sha256": "3210d78f045d393a5d3ff786502a9041c65dd607706e80530c118e3507a55ad2",
+  "source_sha256": "e8f4e6e268b7d5668e82b1e81882aa1ce2212ce8037f20346984193a67436f3d",
   "decision": "approved",
   "reviewed_by": "Chat 2",
   "reviewed_at": "2026-11-26",
@@ -70,29 +70,29 @@
         "path": "reseptit/paaruoat/tofu-appelsiini-inkivaarikastikkeessa.md",
         "language": "fi",
         "slug": "tofu-appelsiini-inkivaarikastikkeessa",
-        "sha256": "3210d78f045d393a5d3ff786502a9041c65dd607706e80530c118e3507a55ad2",
-        "semantic_sha256": "990eed32884878686451907daaa9a6c6da9bdd519617dd190e13e849d8977f96"
+        "sha256": "e8f4e6e268b7d5668e82b1e81882aa1ce2212ce8037f20346984193a67436f3d",
+        "semantic_sha256": "e7f56b278fbcfac8bce5c6a084ea16ad50a84e2adb692dfbe68c9e7e78fa837a"
       },
       {
         "path": "kaannokset/en/paaruoat/tofu-appelsiini-inkivaarikastikkeessa.md",
         "language": "en",
         "slug": "tofu-appelsiini-inkivaarikastikkeessa-en",
-        "sha256": "9c3c405965e9a7e38268a85d77244943493c678a19241e4a752ae09c78f1932a",
-        "semantic_sha256": "71efef8418460a83999eb6240e4ab8984c28bcc1a99cfe406c30fb52e6720aee"
+        "sha256": "3178a80369be6a4699ad34b6b96502e02c9cb91186bf80a147a28fd6231f0381",
+        "semantic_sha256": "df2163dce00c9aed4be0d8548b9688391b4bf204e59373ed9d6ce57e5ff88513"
       },
       {
         "path": "kaannokset/sv/paaruoat/tofu-appelsiini-inkivaarikastikkeessa.md",
         "language": "sv",
         "slug": "tofu-appelsiini-inkivaarikastikkeessa-sv",
-        "sha256": "e0acf3609f28e47c7eb0dec5968d3bb8d7fbc9eb47cf811ea7bf443c6d4ca13b",
-        "semantic_sha256": "7315a1c6bdeed23d6c11e100733361f7024de03443ec764feb8d07dc16f0d6e4"
+        "sha256": "2ce49dc78d14d3ce075682e7ff4df630e9dfde7298365845e8f7e7dd681187d4",
+        "semantic_sha256": "5af572959e8c1fe624569286087ba5a516c60822291251dd826d4bf9df176100"
       },
       {
         "path": "kaannokset/th/paaruoat/tofu-appelsiini-inkivaarikastikkeessa.md",
         "language": "th",
         "slug": "tofu-appelsiini-inkivaarikastikkeessa-th",
-        "sha256": "c3bc41f2353f81dedcf5160498c0668b9568e61e286e767964d32c89308a0935",
-        "semantic_sha256": "97c6263a5d106a757f9438d6e1090dc857ded31c31d2729aa5524fdaf024e8d4"
+        "sha256": "ed272bce1ca0d8f1f770680a578e9bab40e0f7156745551896d459d9c5202e73",
+        "semantic_sha256": "f12274169e0ee3edb33434c8b246dd029260855de772713acccbae01d403d65e"
       }
     ]
   },
@@ -119,7 +119,7 @@
     },
     "nutrition": {
       "status": "pass",
-      "notes": "350g erittäin kiinteän tofun tuote ja puristushävikki, 45ml tärkkelyksen massa/tarttuma, 45ml agavesiirapin ja vähäsuolaisen soijan tuote, valutettujen vesikastanjoiden 125ml massa, kasvikset."
+      "notes": "Makroarvot ovat yleisiin elintarviketietoihin perustuvia arvioita, eivät varmennettuja tuotearvoja. Laskelma ja arvio päivitettiin 2027-01-01."
     },
     "glycemic": {
       "status": "unavailable",
@@ -131,5 +131,15 @@
     "reviewed_at": "2026-11-26",
     "scope": "FI, EN, SV ja TH yhdessä. Täsmärevision katselmointi ja sisällöltään rajattu julkaisutilan muutos.",
     "findings": []
+  },
+  "nutrition_update": {
+    "reviewed_at": "2027-01-01",
+    "reviewer": "Claude-arvioagentti, ei muutoksen tekijä; käynnistetty tekijän istunnosta",
+    "url": "https://github.com/ozirix-dev/Reseptit/pull/1269#issuecomment-8278780212",
+    "head": "c63af048d5148217258a90b8041225baa5e669ba",
+    "decision": "PUBLISH_ESTIMATES",
+    "scope": "Neljä makrokenttää ja niihin liittyvä huomautus. Muut tarkistukset säilyvät aiemman arvion mukaisina. Aiempi päätös arvojen pidättämisestä korvautuu.",
+    "calculation_sha256": "8e5f49bd0a5938c976acf10fd847da783caa318df248e901021bc9d9f8afc855",
+    "previous_source_sha256": "3210d78f045d393a5d3ff786502a9041c65dd607706e80530c118e3507a55ad2"
   }
 }

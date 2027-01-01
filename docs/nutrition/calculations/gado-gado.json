@@ -1,116 +1,574 @@
 {
   "recipeId": "gado-gado",
   "sourceHash": "bd0645b4970bd5a56ceb08cf071b0aee7c6adcb091dfc2b5fc125a0f062aab1a",
-  "calculatedAt": "2026-11-26",
+  "calculatedAt": "2027-01-01",
+  "batchId": "batch-33327",
   "servings": 2,
-  "scope": "Yksi reseptissä määritelty annos. Katselmointiin ehdotetaan kaikkien julkisten ravintoarvojen pidätystä.",
+  "scope": "Raw-ingredient estimate for the recipe as published, divided into equal servings. Generic food rows represent unnamed products. Kitchen measures, cooking losses and serving yield were not weighed.",
   "reviewerStatus": "AUTOMATED ONLY",
   "carbohydrateOutput": "AVAILABLE_EXCLUDING_FIBRE",
   "ingredients": [
     {
+      "item": "100-prosenttista maapähkinävoita",
       "amount": 80,
       "unit": "ml",
-      "item": "100-prosenttista maapähkinävoita",
-      "excludedReason": "Ravintoarvion koko annosta koskeva määrällinen lähdenäyttö puuttuu."
+      "state": "as listed in AFCD: Peanut butter, smooth & crunchy, no added sugar or salt",
+      "matchEvidence": "AFCD Peanut butter, smooth & crunchy, no added sugar or salt. Peanut butter without added sugar or salt.",
+      "gramsPerUnit": 1.07,
+      "conversionEvidence": "Mass set for this recipe: 1 ml = 1.07 g. Estimated household measure, not weighed.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "afcd-F006579-release-3",
+        "name": "Peanut butter, smooth & crunchy, no added sugar or salt",
+        "sourceUrl": "https://www.foodstandards.gov.au/science-data/monitoringnutrition/afcd",
+        "retrievedAt": "2026-10-24",
+        "licence": "FSANZ AFCD Release 3; CC BY-SA 3.0 Australia; Australian data limitation applies",
+        "state": "as listed in AFCD: Peanut butter, smooth & crunchy, no added sugar or salt",
+        "basis": "per100g-as-sold",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "AFCD paired available carbohydrate with/without sugar alcohols",
+        "per100g": {
+          "carbohydrate": 9.4,
+          "fibre": 6.5,
+          "polyols": 0,
+          "protein": 24.3,
+          "fat": 54.3
+        }
+      }
     },
     {
+      "item": "punaista thaicurrytahnaa",
       "amount": 20,
       "unit": "ml",
-      "item": "punaista thaicurrytahnaa",
-      "excludedReason": "Ravintoarvion koko annosta koskeva määrällinen lähdenäyttö puuttuu."
+      "state": "as sold; label values per 100 g",
+      "matchEvidence": "Mae Ploy Red Curry Paste, 400 g: Published ingredient declaration contains no polyol ingredient.",
+      "gramsPerUnit": 1.1,
+      "conversionEvidence": "Mass set for this recipe: 1 ml = 1.1 g. Estimated household measure, not weighed.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "mae-ploy-red-curry-paste-2026-10-24",
+        "name": "Mae Ploy Red Curry Paste, 400 g",
+        "sourceUrl": "https://sainsburys.co.uk/groceries/product/mae-ploy-red-curry-paste-400g",
+        "retrievedAt": "2026-10-24",
+        "licence": "Retailer-published product label facts; product reference only, not an open-database licence",
+        "state": "as sold; label values per 100 g",
+        "basis": "per100g-as-sold",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Published ingredient declaration contains no polyol ingredient.",
+        "per100g": {
+          "kcal": 163,
+          "protein": 6.1,
+          "fat": 1.6,
+          "carbohydrate": 24.2,
+          "fibre": 13.5,
+          "sugars": 7.3,
+          "polyols": 0
+        }
+      }
     },
     {
+      "item": "indonesialaista makeaa soijakastiketta (kecap manis)",
       "amount": 15,
       "unit": "ml",
-      "item": "indonesialaista makeaa soijakastiketta (kecap manis)",
-      "excludedReason": "Ravintoarvion koko annosta koskeva määrällinen lähdenäyttö puuttuu."
+      "state": "sweet-soy-sauce",
+      "matchEvidence": "Conimex Bango Kecap Manis, label per 100 ml converted to 100 g: The label table is per 100 ml, which its 62 kcal per 15 ml portion confirms: carbohydrate 101 g, protein 1.5 g and fat under 0.5 g. It is divided by an estimated density of 1.33 g/ml, and the same density converts the recipe volume, so it cancels out. Two other Indonesian sweet soy sauces list 91 and 108 g per 100 ml. The ingredients are sugar, water, salt and soya bean, with no polyol ingredient. Fibre and polyols are not stated; Fineli 31 (soy sauce) reports 0 for both and is used as the reference. This is a generic reference, not a product measurement.",
+      "gramsPerUnit": 1.33,
+      "conversionEvidence": "Mass set for this recipe: 1 ml = 1.33 g. Estimated household measure, not weighed.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "bango-kecap-manis-per-100g-from-per-100ml-2027-01-01",
+        "name": "Conimex Bango Kecap Manis, label per 100 ml converted to 100 g",
+        "sourceUrl": "https://www.tesco.com/shop/en-GB/products/317288257",
+        "retrievedAt": "2026-10-21",
+        "licence": "Retailer-published product label facts; product reference only, not an open-database licence",
+        "state": "sweet-soy-sauce",
+        "basis": "per100g-as-sold",
+        "carbohydrateDefinition": "EU_TOTAL_INCLUDING_POLYOLS",
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "The label table is per 100 ml, which its 62 kcal per 15 ml portion confirms: carbohydrate 101 g, protein 1.5 g and fat under 0.5 g. It is divided by an estimated density of 1.33 g/ml, and the same density converts the recipe volume, so it cancels out. Two other Indonesian sweet soy sauces list 91 and 108 g per 100 ml. The ingredients are sugar, water, salt and soya bean, with no polyol ingredient. Fibre and polyols are not stated; Fineli 31 (soy sauce) reports 0 for both and is used as the reference. This is a generic reference, not a product measurement.",
+        "per100g": {
+          "carbohydrate": 75.9,
+          "fibre": 0,
+          "polyols": 0,
+          "protein": 1.13,
+          "fat": 0.38
+        }
+      }
     },
     {
+      "item": "sambal oelek -chilitahnaa",
       "amount": 5,
       "unit": "ml",
-      "item": "sambal oelek -chilitahnaa",
-      "excludedReason": "Ravintoarvion koko annosta koskeva määrällinen lähdenäyttö puuttuu."
+      "state": "as listed in AFCD: Chilli (chili), red, raw",
+      "matchEvidence": "AFCD Chilli (chili), red, raw. Raw red chilli as a proxy for sambal oelek, which is mostly chilli.",
+      "gramsPerUnit": 1.05,
+      "conversionEvidence": "Mass set for this recipe: 1 ml = 1.05 g. Estimated household measure, not weighed.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "afcd-F002901-release-3",
+        "name": "Chilli (chili), red, raw",
+        "sourceUrl": "https://www.foodstandards.gov.au/science-data/monitoringnutrition/afcd",
+        "retrievedAt": "2026-10-24",
+        "licence": "FSANZ AFCD Release 3; CC BY-SA 3.0 Australia; Australian data limitation applies",
+        "state": "as listed in AFCD: Chilli (chili), red, raw",
+        "basis": "per100g-as-sold",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "AFCD paired available carbohydrate with/without sugar alcohols",
+        "per100g": {
+          "carbohydrate": 4.8,
+          "fibre": 7.2,
+          "polyols": 0,
+          "protein": 1.4,
+          "fat": 0.7
+        }
+      }
     },
     {
+      "item": "suolaa",
       "amount": 0.5,
       "unit": "tl",
-      "item": "suolaa",
-      "excludedReason": "Ravintoarvion koko annosta koskeva määrällinen lähdenäyttö puuttuu."
+      "state": "excluded",
+      "matchEvidence": "Salt contains none of the four macronutrients.",
+      "edibleFraction": 1,
+      "edibleEvidence": "Ingredient basis is the documented edible amount",
+      "retainedFraction": 1,
+      "retentionEvidence": "All ingredient mass is included; no discarded cooking liquid or fat",
+      "excludedReason": "Salt",
+      "omissionImpactUpperBoundPerServing": {
+        "kcal": 0,
+        "netCarbohydrate": 0,
+        "totalCarbohydrate": 0,
+        "protein": 0,
+        "fat": 0
+      },
+      "omissionImpactEvidence": "Contains no carbohydrate, fibre, polyols, protein or fat."
     },
     {
+      "item": "isoa valkosipulinkynttä",
       "amount": 1,
       "unit": "kpl",
-      "item": "isoa valkosipulinkynttä",
-      "excludedReason": "Ravintoarvion koko annosta koskeva määrällinen lähdenäyttö puuttuu."
+      "state": "as listed in AFCD: Garlic, peeled, fresh, raw",
+      "matchEvidence": "AFCD Garlic, peeled, fresh, raw.",
+      "gramsPerUnit": 3,
+      "conversionEvidence": "Estimated mass of this kitchen measure: 1 kpl = 3 g. Estimated household measure, not weighed.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "afcd-F004193-release-3",
+        "name": "Garlic, peeled, fresh, raw",
+        "sourceUrl": "https://www.foodstandards.gov.au/science-data/monitoringnutrition/afcd",
+        "retrievedAt": "2026-10-24",
+        "licence": "FSANZ AFCD Release 3; CC BY-SA 3.0 Australia; Australian data limitation applies",
+        "state": "as listed in AFCD: Garlic, peeled, fresh, raw",
+        "basis": "per100g-as-sold",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "AFCD paired available carbohydrate with/without sugar alcohols",
+        "per100g": {
+          "carbohydrate": 10.2,
+          "fibre": 16.9,
+          "polyols": 0,
+          "protein": 6.1,
+          "fat": 2.8
+        }
+      }
     },
     {
+      "item": "limettimehua",
       "amount": 22.5,
       "unit": "ml",
-      "item": "limettimehua",
-      "excludedReason": "Ravintoarvion koko annosta koskeva määrällinen lähdenäyttö puuttuu."
+      "state": "as listed in AFCD: Juice, lime",
+      "matchEvidence": "AFCD Juice, lime. Lime juice; a whole lime is taken as 30 g of juice.",
+      "gramsPerUnit": 1,
+      "conversionEvidence": "Estimated mass of this kitchen measure: 1 ml = 1 g. Estimated household measure, not weighed.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "afcd-F004729-release-3",
+        "name": "Juice, lime",
+        "sourceUrl": "https://www.foodstandards.gov.au/science-data/monitoringnutrition/afcd",
+        "retrievedAt": "2026-10-24",
+        "licence": "FSANZ AFCD Release 3; CC BY-SA 3.0 Australia; Australian data limitation applies",
+        "state": "as listed in AFCD: Juice, lime",
+        "basis": "per100g-as-sold",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "AFCD paired available carbohydrate with/without sugar alcohols",
+        "per100g": {
+          "carbohydrate": 1.2,
+          "fibre": 3.6,
+          "polyols": 0,
+          "protein": 0.8,
+          "fat": 0.1
+        }
+      }
     },
     {
-      "amount": 125,
-      "unit": "ml",
       "item": "täysrasvaista makeuttamatonta kookosmaitoa",
-      "excludedReason": "Ravintoarvion koko annosta koskeva määrällinen lähdenäyttö puuttuu."
-    },
-    {
       "amount": 125,
       "unit": "ml",
-      "item": "vettä",
-      "excludedReason": "Ravintoarvion koko annosta koskeva määrällinen lähdenäyttö puuttuu."
+      "state": "as listed in AFCD: Coconut, milk, canned, regular fat",
+      "matchEvidence": "AFCD Coconut, milk, canned, regular fat.",
+      "gramsPerUnit": 0.92,
+      "conversionEvidence": "Estimated mass of this kitchen measure: 1 ml = 0.92 g. Estimated household measure, not weighed.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "afcd-F002991-release-3",
+        "name": "Coconut, milk, canned, regular fat",
+        "sourceUrl": "https://www.foodstandards.gov.au/science-data/monitoringnutrition/afcd",
+        "retrievedAt": "2026-10-24",
+        "licence": "FSANZ AFCD Release 3; CC BY-SA 3.0 Australia; Australian data limitation applies",
+        "state": "as listed in AFCD: Coconut, milk, canned, regular fat",
+        "basis": "per100g-as-sold",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "AFCD paired available carbohydrate with/without sugar alcohols",
+        "per100g": {
+          "carbohydrate": 1.7,
+          "fibre": 0,
+          "polyols": 0,
+          "protein": 1.4,
+          "fat": 15.4
+        }
+      }
     },
     {
+      "item": "vettä",
+      "amount": 125,
+      "unit": "ml",
+      "state": "excluded",
+      "matchEvidence": "Water contains none of the four macronutrients.",
+      "edibleFraction": 1,
+      "edibleEvidence": "Ingredient basis is the documented edible amount",
+      "retainedFraction": 1,
+      "retentionEvidence": "All ingredient mass is included; no discarded cooking liquid or fat",
+      "excludedReason": "Water",
+      "omissionImpactUpperBoundPerServing": {
+        "kcal": 0,
+        "netCarbohydrate": 0,
+        "totalCarbohydrate": 0,
+        "protein": 0,
+        "fat": 0
+      },
+      "omissionImpactEvidence": "Contains no carbohydrate, fibre, polyols, protein or fat."
+    },
+    {
+      "item": "pestyä pinaattia",
       "amount": 150,
       "unit": "g",
-      "item": "pestyä pinaattia",
-      "excludedReason": "Ravintoarvion koko annosta koskeva määrällinen lähdenäyttö puuttuu."
+      "state": "RAW",
+      "matchEvidence": "Fineli 33456 PINAATTI.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "fineli-33456-release-20",
+        "name": "PINAATTI",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/33456",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "RAW",
+        "basis": "per100g-edible",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 0.25,
+          "FIBT": 1.3,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
+        "per100g": {
+          "carbohydrate": 0.25,
+          "fibre": 1.3,
+          "polyols": 0,
+          "protein": 2.1,
+          "fat": 0.56
+        }
+      }
     },
     {
+      "item": "mungpavun ituja",
       "amount": 250,
       "unit": "g",
-      "item": "mungpavun ituja",
-      "excludedReason": "Ravintoarvion koko annosta koskeva määrällinen lähdenäyttö puuttuu."
+      "state": "as listed in AFCD: Sprout, bean, fresh, raw",
+      "matchEvidence": "AFCD Sprout, bean, fresh, raw. Raw bean sprout; AFCD analysed row for the cooked sprouts in the recipe.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "afcd-F008806-release-3",
+        "name": "Sprout, bean, fresh, raw",
+        "sourceUrl": "https://www.foodstandards.gov.au/science-data/monitoringnutrition/afcd",
+        "retrievedAt": "2026-10-24",
+        "licence": "FSANZ AFCD Release 3; CC BY-SA 3.0 Australia; Australian data limitation applies",
+        "state": "as listed in AFCD: Sprout, bean, fresh, raw",
+        "basis": "per100g-as-sold",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "AFCD paired available carbohydrate with/without sugar alcohols",
+        "per100g": {
+          "carbohydrate": 1.6,
+          "fibre": 1.3,
+          "polyols": 0,
+          "protein": 3.1,
+          "fat": 0.1
+        }
+      }
     },
     {
-      "amount": 200,
-      "unit": "g",
       "item": "perunoita, kuorittuina",
-      "excludedReason": "Ravintoarvion koko annosta koskeva määrällinen lähdenäyttö puuttuu."
-    },
-    {
       "amount": 200,
       "unit": "g",
-      "item": "kurkkua",
-      "excludedReason": "Ravintoarvion koko annosta koskeva määrällinen lähdenäyttö puuttuu."
+      "state": "RAW",
+      "matchEvidence": "Fineli 205 PERUNA, VANHA, KUORITTU. Peeled potato.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "fineli-205-release-20",
+        "name": "PERUNA, VANHA, KUORITTU",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/205",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "RAW",
+        "basis": "per100g-edible",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 15.5,
+          "FIBT": 1.4,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
+        "per100g": {
+          "carbohydrate": 15.5,
+          "fibre": 1.4,
+          "polyols": 0,
+          "protein": 1.88,
+          "fat": 0.114
+        }
+      }
     },
     {
+      "item": "kurkkua",
+      "amount": 200,
+      "unit": "g",
+      "state": "RAW",
+      "matchEvidence": "Fineli 346 KURKKU.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "fineli-346-release-20",
+        "name": "KURKKU",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/346",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "RAW",
+        "basis": "per100g-edible",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 1.4,
+          "FIBT": 1.1,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
+        "per100g": {
+          "carbohydrate": 1.4,
+          "fibre": 1.1,
+          "polyols": 0,
+          "protein": 0.65,
+          "fat": 0.1
+        }
+      }
+    },
+    {
+      "item": "kovaksi keitettyä kananmunaa",
       "amount": 2,
       "unit": "kpl",
-      "item": "kovaksi keitettyä kananmunaa",
-      "excludedReason": "Ravintoarvion koko annosta koskeva määrällinen lähdenäyttö puuttuu."
+      "state": "RAW",
+      "matchEvidence": "Fineli 858 KANANMUNA, KUORETON.",
+      "gramsPerUnit": 55,
+      "conversionEvidence": "Estimated mass of this kitchen measure: 1 kpl = 55 g. Estimated household measure, not weighed.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "fineli-858-release-20",
+        "name": "KANANMUNA, KUORETON",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/858",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "RAW",
+        "basis": "per100g-edible",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 0.3,
+          "FIBT": 0,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
+        "per100g": {
+          "carbohydrate": 0.3,
+          "fibre": 0,
+          "polyols": 0,
+          "protein": 12.61,
+          "fat": 9.24
+        }
+      }
     },
     {
+      "item": "rypsiöljyä",
       "amount": 30,
       "unit": "ml",
-      "item": "rypsiöljyä",
-      "excludedReason": "Ravintoarvion koko annosta koskeva määrällinen lähdenäyttö puuttuu."
+      "state": "IND",
+      "matchEvidence": "Fineli 541 RUOKAÖLJY KESKIARVO, 87 % RYPSI- 8 % AURINGONKUKKA- JA 5% OLIIVIÖLJY. Rapeseed-based cooking oil.",
+      "gramsPerUnit": 0.9,
+      "conversionEvidence": "Fineli portion mass: 1 ml = 0.9 g. Estimated household measure, not weighed.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed fat is counted as eaten. Fat left in the pan or dish is an unmeasured loss.",
+      "record": {
+        "id": "fineli-541-release-20",
+        "name": "RUOKAÖLJY KESKIARVO, 87 % RYPSI- 8 % AURINGONKUKKA- JA 5% OLIIVIÖLJY",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/541",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "IND",
+        "basis": "per100g-edible",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 0,
+          "FIBT": 0,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
+        "per100g": {
+          "carbohydrate": 0,
+          "fibre": 0,
+          "polyols": 0,
+          "protein": 0,
+          "fat": 99.9
+        }
+      }
     },
     {
+      "item": "valmista tempeä",
       "amount": 200,
       "unit": "g",
-      "item": "valmista tempeä",
-      "excludedReason": "Ravintoarvion koko annosta koskeva määrällinen lähdenäyttö puuttuu."
+      "state": "ind-fineli-31249",
+      "matchEvidence": "TEMPEH + AFCD F000459 polyol reference: Fineli 31249 leaves polyols blank. AFCD Release 3 F000459 (Bean, soya (soy), dried, boiled, drained) reports the same available carbohydrate with and without sugar alcohols, a difference of 0 g/100 g, and is used as the polyol reference for this food. Carbohydrate, fibre, protein and fat are Fineli 31249 values.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "fineli-31249-with-afcd-F000459-polyol-2027-01-01",
+        "name": "TEMPEH + AFCD F000459 polyol reference",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/31249",
+        "retrievedAt": "2027-01-01",
+        "licence": "THL, Fineli Release 20, CC BY 4.0; FSANZ AFCD Release 3, CC BY-SA 3.0 Australia, for the polyol reference",
+        "state": "ind-fineli-31249",
+        "basis": "per100g-edible",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli 31249 leaves polyols blank. AFCD Release 3 F000459 (Bean, soya (soy), dried, boiled, drained) reports the same available carbohydrate with and without sugar alcohols, a difference of 0 g/100 g, and is used as the polyol reference for this food. Carbohydrate, fibre, protein and fat are Fineli 31249 values.",
+        "per100g": {
+          "carbohydrate": 5.5,
+          "fibre": 4.3,
+          "polyols": 0,
+          "protein": 18.54,
+          "fat": 10.8
+        }
+      }
     },
     {
+      "item": "hienonnettuja paahdettuja maapähkinöitä",
       "amount": 15,
       "unit": "ml",
-      "item": "hienonnettuja paahdettuja maapähkinöitä",
-      "excludedReason": "Ravintoarvion koko annosta koskeva määrällinen lähdenäyttö puuttuu."
+      "state": "as listed in AFCD: Nut, peanut, without skin, roasted, with oil, unsalted",
+      "matchEvidence": "AFCD Nut, peanut, without skin, roasted, with oil, unsalted. Oil-roasted unsalted peanuts as a proxy for roasted unsalted peanuts.",
+      "gramsPerUnit": 0.6,
+      "conversionEvidence": "Mass set for this recipe: 1 ml = 0.6 g. Estimated household measure, not weighed.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "afcd-F006110-release-3",
+        "name": "Nut, peanut, without skin, roasted, with oil, unsalted",
+        "sourceUrl": "https://www.foodstandards.gov.au/science-data/monitoringnutrition/afcd",
+        "retrievedAt": "2026-10-24",
+        "licence": "FSANZ AFCD Release 3; CC BY-SA 3.0 Australia; Australian data limitation applies",
+        "state": "as listed in AFCD: Nut, peanut, without skin, roasted, with oil, unsalted",
+        "basis": "per100g-as-sold",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "AFCD paired available carbohydrate with/without sugar alcohols",
+        "per100g": {
+          "carbohydrate": 14.1,
+          "fibre": 6.2,
+          "polyols": 0,
+          "protein": 25.1,
+          "fat": 52.8
+        }
+      }
     }
-  ],
-  "publicationStatus": "WITHHELD_SOURCE_INCOMPLETE",
-  "withholdingReason": "Maapähkinävoin 80 ml massa, tempen ja tahnojen tuotteet, öljyretentio, perunan kypsä saanto.",
-  "batchId": "batch-33313"
+  ]
 }

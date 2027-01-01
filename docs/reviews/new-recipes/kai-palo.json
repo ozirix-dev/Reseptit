@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "kai-palo",
   "source_path": "reseptit/paaruoat/kai-palo.md",
-  "source_sha256": "8da3376c6ba9e40d92f3f7c216b30a0c2711fc14764a8f7b47ad27b3c61c22fa",
+  "source_sha256": "301b1a307a7be9b3e5cb40a62cd8db317a392a73444e16501992eea50b6def2e",
   "decision": "approved",
   "reviewed_by": "Chat 2",
   "reviewed_at": "2026-11-26",
@@ -70,29 +70,29 @@
         "path": "reseptit/paaruoat/kai-palo.md",
         "language": "fi",
         "slug": "kai-palo",
-        "sha256": "8da3376c6ba9e40d92f3f7c216b30a0c2711fc14764a8f7b47ad27b3c61c22fa",
-        "semantic_sha256": "b8b40ce727c12a9690cb2422199472e6a4f7e9b5bbb1b44dc2c536a5452aa25e"
+        "sha256": "301b1a307a7be9b3e5cb40a62cd8db317a392a73444e16501992eea50b6def2e",
+        "semantic_sha256": "d8bcfff58493537c8978f75ff47382944d5cf387d4158f3b80a6aa38403b046a"
       },
       {
         "path": "kaannokset/en/paaruoat/kai-palo.md",
         "language": "en",
         "slug": "kai-palo-en",
-        "sha256": "f444a4641b94dd714d451946f88c6f26d111a237ac53dbdd907989c805c9ad88",
-        "semantic_sha256": "e7b5e50ee6a9d9e9ecca59839930a3baab26b00a20b9f3f188f93219cf13a200"
+        "sha256": "6e4cbf79dd54068e68f9f15154637574856d8f4fda5b1f0b6766bfaa9fcfa27a",
+        "semantic_sha256": "c2e9d9ddee0813f56a11a7b49421b3ddf73cb6593a73abcd9491b9ceadd011ae"
       },
       {
         "path": "kaannokset/sv/paaruoat/kai-palo.md",
         "language": "sv",
         "slug": "kai-palo-sv",
-        "sha256": "b21f0b1d7cd4399624b6a2c858467e0860b4b7ae217ee0a8b305a884c66620cb",
-        "semantic_sha256": "7db8c6725c9ee25c56be35087eb4b2fd6ecce52089811f0a3343eb0cf12e59ad"
+        "sha256": "7b8d8ffc5603a1adf87e6d6a6390cb889a75019442b6cf2d32046336c5391f6c",
+        "semantic_sha256": "272c22e9e5360702ec8f055aa529a17269ab748443713ac135d4d1ff4c42467c"
       },
       {
         "path": "kaannokset/th/paaruoat/kai-palo.md",
         "language": "th",
         "slug": "kai-palo-th",
-        "sha256": "1770202b45304e134c7b841186ab0a6e5c4ca1096c5207ba17f56b765b6d42ab",
-        "semantic_sha256": "49febf83fc4b71bab92941ec8d7c53dd7a423ef50d22094ca2fbbbbca6b467d8"
+        "sha256": "baf9e282bcac96238732a62f0a19e672120b28ab53bc336583a397fc30d7ec1f",
+        "semantic_sha256": "ebcc581c448db08c0b475c0a1f3288ab3c3fb7408de532b45bf4087072aaed7d"
       }
     ]
   },
@@ -121,7 +121,7 @@
     },
     "nutrition": {
       "status": "pass",
-      "notes": "Paistetun tofun tuotekoostumus ja öljy, porsaan kyljen rasva, munien massa, sokeri ja soijat."
+      "notes": "Makroarvot ovat yleisiin elintarviketietoihin perustuvia arvioita, eivät varmennettuja tuotearvoja. Laskelma ja arvio päivitettiin 2027-01-01."
     },
     "duplicates": {
       "status": "pass",
@@ -137,5 +137,15 @@
     "scope": "Published draft wording only. Earlier content, safety, nutrition and image decisions retained.",
     "base": "89458a132f0d84bfc32917bb7a0c1b396abb1aa9",
     "review_package_sha256": "0fa259b7c2b5cdbed1f5ab1a10d051b2e83cdc7ad8b924e470861aa621797335"
+  },
+  "nutrition_update": {
+    "reviewed_at": "2027-01-01",
+    "reviewer": "Claude-arvioagentti, ei muutoksen tekijä; käynnistetty tekijän istunnosta",
+    "url": "https://github.com/ozirix-dev/Reseptit/pull/1269#issuecomment-8278780212",
+    "head": "c63af048d5148217258a90b8041225baa5e669ba",
+    "decision": "PUBLISH_ESTIMATES",
+    "scope": "Neljä makrokenttää ja niihin liittyvä huomautus. Muut tarkistukset säilyvät aiemman arvion mukaisina. Aiempi päätös arvojen pidättämisestä korvautuu.",
+    "calculation_sha256": "51b0ad566e450191420b09178037bbb6d6aa01621b999d37e8b3081aa496f3a9",
+    "previous_source_sha256": "8da3376c6ba9e40d92f3f7c216b30a0c2711fc14764a8f7b47ad27b3c61c22fa"
   }
 }

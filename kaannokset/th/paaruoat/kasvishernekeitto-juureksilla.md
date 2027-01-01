@@ -41,6 +41,11 @@ ingredients:
   - amount: 1
     unit: g
     item: "มาร์จอรัมแห้ง"
+carbs_net_per_serving_g: 28.67
+carbs_total_per_serving_g: 40.42
+protein_per_serving_g: 13.53
+fat_per_serving_g: 1.43
+
 ---
 
 # ซุปถั่วลันเตาแห้งกับผักหัวแบบฟินแลนด์
@@ -58,4 +63,4 @@ ingredients:
 
 - แหล่งอ้างอิงสำหรับเปรียบเทียบวิธีทำ: https://www.martat.fi/reseptit/kasvishernekeitto/
 
-- ยังระบุข้อมูลโภชนาการต่อหนึ่งที่อย่างน่าเชื่อถือไม่ได้
+- ข้อมูลโภชนาการที่แสดงเป็นค่าประมาณต่อหนึ่งที่จากส่วนผสม

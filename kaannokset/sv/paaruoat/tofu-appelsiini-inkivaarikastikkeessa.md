@@ -13,10 +13,10 @@ time_total_min: 35
 difficulty: "lätt"
 main_ingredient: ["tofu","appelsiini","inkivaari"]
 cooking_method: ["paistaminen"]
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 28.03
+carbs_total_per_serving_g: 34.24
+protein_per_serving_g: 19.11
+fat_per_serving_g: 15.22
 image:
   src: paaruoat/tofu-appelsiini-inkivaarikastikkeessa.webp
   alt: "Brynta tofutärningar med röd paprika i strimlor och gröna grönsaker"

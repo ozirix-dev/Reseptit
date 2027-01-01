@@ -34,10 +34,10 @@ ingredients:
   - amount: 0.25
     unit: "tl"
     item: "jauhettua mustapippuria"
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 4.97
+carbs_total_per_serving_g: 8.31
+protein_per_serving_g: 9.78
+fat_per_serving_g: 12.02
 translation_languages:
   - en
   - sv

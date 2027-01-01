@@ -10,10 +10,10 @@ time_total_min: 55
 difficulty: "medium"
 main_ingredient: ["broileri","riisinuudelit","kookosmaito"]
 cooking_method: ["keitto"]
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 48.93
+carbs_total_per_serving_g: 53.56
+protein_per_serving_g: 26.15
+fat_per_serving_g: 28.42
 source_language: "fi"
 source_recipe: "reseptit/paaruoat/soto-ayam-kookosmaidolla.md"
 translation_of: "soto-ayam-kookosmaidolla"
@@ -61,4 +61,4 @@ An Indonesian-Malaysian style spiced soup with coconut milk, chicken, rice noodl
 
 - Contains egg. Check stock and fried shallot labels for allergens, especially celery and wheat. Weights for noodles, chicken, galangal, ginger, sprouts and crispy shallots are editorial adaptations of unspecified source quantities. This is not presented as a Thai recipe.
 - Reference source: Bee Yinn Low, <https://rasamalaysia.com/soto-ayam-recipe/>
-- Recipe adapted from the cited source. Nutrition and GL are not determined; Recipavo has not tested it in its own kitchen.
+- Recipe adapted from the cited source. Available nutrition values are ingredient-based estimates per serving. GL is not determined; Recipavo has not tested it in its own kitchen.

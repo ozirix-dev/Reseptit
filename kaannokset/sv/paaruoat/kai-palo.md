@@ -10,10 +10,10 @@ time_total_min: 120
 difficulty: "medel"
 main_ingredient: ["porsaan kylki","kananmuna","tofu"]
 cooking_method: ["haudutus"]
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 15.52
+carbs_total_per_serving_g: 17.62
+protein_per_serving_g: 52.54
+fat_per_serving_g: 66.9
 source_language: "fi"
 source_recipe: "reseptit/paaruoat/kai-palo.md"
 translation_of: "kai-palo"
@@ -54,4 +54,4 @@ Kokta ägg, fläsksida och stekt tofu sjuds i sötsalt femkryddsbuljong.
 
 - Innehåller ägg och soja; kontrollera såser och tofu för vete. Ris ingår inte. Använd färdigstekt tofu, inte torr tofu med samma vikt.
 - Receptkälla: Marion Grasby, <https://www.marionskitchen.com/thai-braised-pork-egg/>
-- Recept baserat på den angivna källan. Näringsvärden och GL ej fastställda; inget eget kökstest av Recipavo.
+- Recept baserat på den angivna källan. Tillgängliga näringsvärden per portion är uppskattningar utifrån ingredienserna. GL ej fastställd; inget eget kökstest av Recipavo.

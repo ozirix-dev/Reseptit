@@ -40,6 +40,11 @@ ingredients:
   - amount: 1
     unit: g
     item: "kuivattua meiramia"
+carbs_net_per_serving_g: 28.67
+carbs_total_per_serving_g: 40.42
+protein_per_serving_g: 13.53
+fat_per_serving_g: 1.43
+
 ---
 
 # Kasvishernekeitto juureksilla
@@ -57,4 +62,4 @@ Kuivatuista vihreistä herneistä keitetty ruokaisa keitto saa makeutta porkkana
 
 - Valmistuksen vertailulähde: https://www.martat.fi/reseptit/kasvishernekeitto/
 
-- Annoksen ravintoarvoja ei voitu määrittää luotettavasti.
+- Saatavilla olevat ravintoarvot ovat ainesosiin perustuvia arvioita annosta kohti.

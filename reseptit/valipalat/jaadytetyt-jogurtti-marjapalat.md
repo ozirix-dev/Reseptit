@@ -28,10 +28,10 @@ ingredients:
   - amount: 30
     unit: "g"
     item: "granolaa"
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 6.35
+carbs_total_per_serving_g: 6.76
+protein_per_serving_g: 1.93
+fat_per_serving_g: 2.15
 translation_languages:
   - en
   - sv

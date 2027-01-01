@@ -10,10 +10,10 @@ time_total_min: 165
 difficulty: "ปานกลาง"
 main_ingredient: ["porsaan lapa"]
 cooking_method: ["grillaus"]
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 8.9
+carbs_total_per_serving_g: 10.86
+protein_per_serving_g: 32.05
+fat_per_serving_g: 21.73
 source_language: "fi"
 source_recipe: "reseptit/paaruoat/nam-tok-moo.md"
 translation_of: "nam-tok-moo"
@@ -53,4 +53,4 @@ ingredients:
 
 - มีปลาและหอย อาจมีถั่วเหลืองและข้าวสาลี ปรับความหนาของหมูสำหรับครัวบ้าน ไม่รวมข้าวเหนียวที่เสิร์ฟเพิ่ม
 - แหล่งสูตร: Suwanee Lennon, <https://www.simplysuwanee.com/moo-namtok/>
-- สูตรอาหารที่ปรับจากแหล่งอ้างอิง ยังไม่ระบุคุณค่าทางโภชนาการและ GL และ Recipavo ยังไม่ได้ทดลองทำเอง
+- สูตรอาหารที่ปรับจากแหล่งอ้างอิง ข้อมูลโภชนาการที่แสดงเป็นค่าประมาณต่อหนึ่งที่จากส่วนผสม ยังไม่ระบุ GL และ Recipavo ยังไม่ได้ทดลองทำเอง

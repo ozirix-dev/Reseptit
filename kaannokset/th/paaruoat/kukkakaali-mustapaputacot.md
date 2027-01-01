@@ -13,10 +13,10 @@ time_total_min: 40
 difficulty: "ง่าย"
 main_ingredient: ["kukkakaali","mustapapu"]
 cooking_method: ["paahtaminen"]
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 39.67
+carbs_total_per_serving_g: 52.85
+protein_per_serving_g: 12.55
+fat_per_serving_g: 18.71
 image:
   src: paaruoat/kukkakaali-mustapaputacot.webp
   alt: "ทาโก้สามชิ้นใส่ดอกกะหล่ำอบ ถั่วดำ อะโวคาโด และหอมแดงดอง"
@@ -61,7 +61,7 @@ ingredients:
     item: "อะโวคาโด"
   - amount: 8
     unit: "ชิ้น"
-    item: "แผ่นตอร์ติญาข้าวโพดเนื้อนุ่มขนาดกลาง"
+    item: "แผ่นตอร์ติญาข้าวโพดเนื้อนุ่มขนาดกลาง แผ่นละประมาณ 30 กรัม"
 ---
 
 # ทาโก้ดอกกะหล่ำกับถั่วดำ

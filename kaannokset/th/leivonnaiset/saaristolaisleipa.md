@@ -58,10 +58,10 @@ ingredients:
   - amount: 50
     unit: "ml"
     item: "ไซรัปสีเข้มสำหรับทาผิว"
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 28.81
+carbs_total_per_serving_g: 31.59
+protein_per_serving_g: 4.36
+fat_per_serving_g: 0.91
 ---
 
 # ขนมปังมอลต์ไรย์แบบหมู่เกาะฟินแลนด์

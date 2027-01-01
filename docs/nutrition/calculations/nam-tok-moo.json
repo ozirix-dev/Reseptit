@@ -1,98 +1,478 @@
 {
   "recipeId": "nam-tok-moo",
   "sourceHash": "e39e4f5b1e483de1962876e5c2610a008eece453d787794c8c9288e371896052",
-  "calculatedAt": "2026-11-26",
+  "calculatedAt": "2027-01-01",
+  "batchId": "batch-33328",
   "servings": 4,
-  "scope": "Yksi reseptissä määritelty annos. Katselmointiin ehdotetaan kaikkien julkisten ravintoarvojen pidätystä.",
+  "scope": "Raw-ingredient estimate for the recipe as published, divided into equal servings. Generic food rows represent unnamed products. Kitchen measures, cooking losses and serving yield were not weighed.",
   "reviewerStatus": "AUTOMATED ONLY",
   "carbohydrateOutput": "AVAILABLE_EXCLUDING_FIBRE",
   "ingredients": [
     {
+      "item": "luutonta porsaan lapaa",
       "amount": 680,
       "unit": "g",
-      "item": "luutonta porsaan lapaa",
-      "excludedReason": "Ravintoarvion koko annosta koskeva määrällinen lähdenäyttö puuttuu."
+      "state": "as listed in AFCD: Pork, forequarter shoulder roast, untrimmed, raw",
+      "matchEvidence": "AFCD Pork, forequarter shoulder roast, untrimmed, raw. Untrimmed raw pork shoulder. Grilling losses are not deducted.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "afcd-F006929-release-3",
+        "name": "Pork, forequarter shoulder roast, untrimmed, raw",
+        "sourceUrl": "https://www.foodstandards.gov.au/science-data/monitoringnutrition/afcd",
+        "retrievedAt": "2026-10-24",
+        "licence": "FSANZ AFCD Release 3; CC BY-SA 3.0 Australia; Australian data limitation applies",
+        "state": "as listed in AFCD: Pork, forequarter shoulder roast, untrimmed, raw",
+        "basis": "per100g-as-sold",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "AFCD paired available carbohydrate with/without sugar alcohols",
+        "per100g": {
+          "carbohydrate": 0,
+          "fibre": 0,
+          "polyols": 0,
+          "protein": 17.6,
+          "fat": 12.5
+        }
+      }
     },
     {
+      "item": "osterikastiketta marinadiin",
       "amount": 30,
       "unit": "ml",
-      "item": "osterikastiketta marinadiin",
-      "excludedReason": "Ravintoarvion koko annosta koskeva määrällinen lähdenäyttö puuttuu."
+      "state": "as listed in AFCD: Sauce, oyster, commercial",
+      "matchEvidence": "AFCD Sauce, oyster, commercial. Commercial oyster sauce. The whole marinade is counted, although the excess is wiped off.",
+      "gramsPerUnit": 1.2,
+      "conversionEvidence": "Mass set for this recipe: 1 ml = 1.2 g. Estimated household measure, not weighed.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "afcd-F008026-release-3",
+        "name": "Sauce, oyster, commercial",
+        "sourceUrl": "https://www.foodstandards.gov.au/science-data/monitoringnutrition/afcd",
+        "retrievedAt": "2026-10-24",
+        "licence": "FSANZ AFCD Release 3; CC BY-SA 3.0 Australia; Australian data limitation applies",
+        "state": "as listed in AFCD: Sauce, oyster, commercial",
+        "basis": "per100g-as-sold",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "AFCD paired available carbohydrate with/without sugar alcohols",
+        "per100g": {
+          "carbohydrate": 21,
+          "fibre": 0.3,
+          "polyols": 0,
+          "protein": 2.8,
+          "fat": 1
+        }
+      }
     },
     {
+      "item": "kalakastiketta marinadiin",
       "amount": 15,
       "unit": "ml",
-      "item": "kalakastiketta marinadiin",
-      "excludedReason": "Ravintoarvion koko annosta koskeva määrällinen lähdenäyttö puuttuu."
+      "state": "as listed in AFCD: Sauce, fish, commercial",
+      "matchEvidence": "AFCD Sauce, fish, commercial. Commercial fish sauce.",
+      "gramsPerUnit": 1.2,
+      "conversionEvidence": "Mass set for this recipe: 1 ml = 1.2 g. Estimated household measure, not weighed.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "afcd-F008004-release-3",
+        "name": "Sauce, fish, commercial",
+        "sourceUrl": "https://www.foodstandards.gov.au/science-data/monitoringnutrition/afcd",
+        "retrievedAt": "2026-10-24",
+        "licence": "FSANZ AFCD Release 3; CC BY-SA 3.0 Australia; Australian data limitation applies",
+        "state": "as listed in AFCD: Sauce, fish, commercial",
+        "basis": "per100g-as-sold",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "AFCD paired available carbohydrate with/without sugar alcohols",
+        "per100g": {
+          "carbohydrate": 4.4,
+          "fibre": 1.2,
+          "polyols": 0,
+          "protein": 6.8,
+          "fat": 0.3
+        }
+      }
     },
     {
+      "item": "limettimehua marinadiin",
       "amount": 30,
       "unit": "ml",
-      "item": "limettimehua marinadiin",
-      "excludedReason": "Ravintoarvion koko annosta koskeva määrällinen lähdenäyttö puuttuu."
+      "state": "as listed in AFCD: Juice, lime",
+      "matchEvidence": "AFCD Juice, lime. Lime juice; a whole lime is taken as 30 g of juice.",
+      "gramsPerUnit": 1,
+      "conversionEvidence": "Estimated mass of this kitchen measure: 1 ml = 1 g. Estimated household measure, not weighed.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "afcd-F004729-release-3",
+        "name": "Juice, lime",
+        "sourceUrl": "https://www.foodstandards.gov.au/science-data/monitoringnutrition/afcd",
+        "retrievedAt": "2026-10-24",
+        "licence": "FSANZ AFCD Release 3; CC BY-SA 3.0 Australia; Australian data limitation applies",
+        "state": "as listed in AFCD: Juice, lime",
+        "basis": "per100g-as-sold",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "AFCD paired available carbohydrate with/without sugar alcohols",
+        "per100g": {
+          "carbohydrate": 1.2,
+          "fibre": 3.6,
+          "polyols": 0,
+          "protein": 0.8,
+          "fat": 0.1
+        }
+      }
     },
     {
+      "item": "ohuita salottisipuliviipaleita",
       "amount": 80,
       "unit": "ml",
-      "item": "ohuita salottisipuliviipaleita",
-      "excludedReason": "Ravintoarvion koko annosta koskeva määrällinen lähdenäyttö puuttuu."
+      "state": "as listed in AFCD: Shallot, peeled, fresh, raw",
+      "matchEvidence": "AFCD Shallot, peeled, fresh, raw.",
+      "gramsPerUnit": 0.4,
+      "conversionEvidence": "Mass set for this recipe: 1 ml = 0.4 g. Estimated household measure, not weighed.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "afcd-F008227-release-3",
+        "name": "Shallot, peeled, fresh, raw",
+        "sourceUrl": "https://www.foodstandards.gov.au/science-data/monitoringnutrition/afcd",
+        "retrievedAt": "2026-10-24",
+        "licence": "FSANZ AFCD Release 3; CC BY-SA 3.0 Australia; Australian data limitation applies",
+        "state": "as listed in AFCD: Shallot, peeled, fresh, raw",
+        "basis": "per100g-as-sold",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "AFCD paired available carbohydrate with/without sugar alcohols",
+        "per100g": {
+          "carbohydrate": 3.1,
+          "fibre": 2.9,
+          "polyols": 0,
+          "protein": 1.5,
+          "fat": 0.1
+        }
+      }
     },
     {
+      "item": "kalakastiketta salaattiin",
       "amount": 22.5,
       "unit": "ml",
-      "item": "kalakastiketta salaattiin",
-      "excludedReason": "Ravintoarvion koko annosta koskeva määrällinen lähdenäyttö puuttuu."
+      "state": "as listed in AFCD: Sauce, fish, commercial",
+      "matchEvidence": "AFCD Sauce, fish, commercial. Commercial fish sauce.",
+      "gramsPerUnit": 1.2,
+      "conversionEvidence": "Mass set for this recipe: 1 ml = 1.2 g. Estimated household measure, not weighed.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "afcd-F008004-release-3",
+        "name": "Sauce, fish, commercial",
+        "sourceUrl": "https://www.foodstandards.gov.au/science-data/monitoringnutrition/afcd",
+        "retrievedAt": "2026-10-24",
+        "licence": "FSANZ AFCD Release 3; CC BY-SA 3.0 Australia; Australian data limitation applies",
+        "state": "as listed in AFCD: Sauce, fish, commercial",
+        "basis": "per100g-as-sold",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "AFCD paired available carbohydrate with/without sugar alcohols",
+        "per100g": {
+          "carbohydrate": 4.4,
+          "fibre": 1.2,
+          "polyols": 0,
+          "protein": 6.8,
+          "fat": 0.3
+        }
+      }
     },
     {
+      "item": "limettimehua salaattiin",
       "amount": 30,
       "unit": "ml",
-      "item": "limettimehua salaattiin",
-      "excludedReason": "Ravintoarvion koko annosta koskeva määrällinen lähdenäyttö puuttuu."
+      "state": "as listed in AFCD: Juice, lime",
+      "matchEvidence": "AFCD Juice, lime. Lime juice; a whole lime is taken as 30 g of juice.",
+      "gramsPerUnit": 1,
+      "conversionEvidence": "Estimated mass of this kitchen measure: 1 ml = 1 g. Estimated household measure, not weighed.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "afcd-F004729-release-3",
+        "name": "Juice, lime",
+        "sourceUrl": "https://www.foodstandards.gov.au/science-data/monitoringnutrition/afcd",
+        "retrievedAt": "2026-10-24",
+        "licence": "FSANZ AFCD Release 3; CC BY-SA 3.0 Australia; Australian data limitation applies",
+        "state": "as listed in AFCD: Juice, lime",
+        "basis": "per100g-as-sold",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "AFCD paired available carbohydrate with/without sugar alcohols",
+        "per100g": {
+          "carbohydrate": 1.2,
+          "fibre": 3.6,
+          "polyols": 0,
+          "protein": 0.8,
+          "fat": 0.1
+        }
+      }
     },
     {
+      "item": "jauhettua valkopippuria",
       "amount": 0.5,
       "unit": "tl",
-      "item": "jauhettua valkopippuria",
-      "excludedReason": "Ravintoarvion koko annosta koskeva määrällinen lähdenäyttö puuttuu."
+      "state": "as listed in AFCD: Pepper, black, ground",
+      "matchEvidence": "AFCD Pepper, black, ground. Ground black pepper; also a proxy for white pepper.",
+      "gramsPerUnit": 2,
+      "conversionEvidence": "Mass set for this recipe: 1 tl = 2 g. Estimated household measure, not weighed.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "afcd-F006618-release-3",
+        "name": "Pepper, black, ground",
+        "sourceUrl": "https://www.foodstandards.gov.au/science-data/monitoringnutrition/afcd",
+        "retrievedAt": "2026-10-24",
+        "licence": "FSANZ AFCD Release 3; CC BY-SA 3.0 Australia; Australian data limitation applies",
+        "state": "as listed in AFCD: Pepper, black, ground",
+        "basis": "per100g-as-sold",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "AFCD paired available carbohydrate with/without sugar alcohols",
+        "per100g": {
+          "carbohydrate": 38.6,
+          "fibre": 25.3,
+          "polyols": 0,
+          "protein": 10.4,
+          "fat": 3.3
+        }
+      }
     },
     {
+      "item": "sokeria",
       "amount": 1,
       "unit": "tl",
-      "item": "sokeria",
-      "excludedReason": "Ravintoarvion koko annosta koskeva määrällinen lähdenäyttö puuttuu."
+      "state": "IND",
+      "matchEvidence": "Fineli 1 SOKERI. Sugar.",
+      "gramsPerUnit": 4,
+      "conversionEvidence": "Fineli portion mass: 1 tl = 4 g. Estimated household measure, not weighed.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "fineli-1-release-20",
+        "name": "SOKERI",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/1",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "IND",
+        "basis": "per100g-edible",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 99.9,
+          "FIBT": 0,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
+        "per100g": {
+          "carbohydrate": 99.9,
+          "fibre": 0,
+          "polyols": 0,
+          "protein": 0,
+          "fat": 0
+        }
+      }
     },
     {
-      "amount": 60,
-      "unit": "ml",
       "item": "tuoretta korianteria",
-      "excludedReason": "Ravintoarvion koko annosta koskeva määrällinen lähdenäyttö puuttuu."
-    },
-    {
       "amount": 60,
       "unit": "ml",
-      "item": "mintunlehtiä",
-      "excludedReason": "Ravintoarvion koko annosta koskeva määrällinen lähdenäyttö puuttuu."
+      "state": "as listed in AFCD: Coriander, fresh, raw",
+      "matchEvidence": "AFCD Coriander, fresh, raw. Fresh coriander leaf; also a proxy for coriander root, 2 g each.",
+      "gramsPerUnit": 0.2,
+      "conversionEvidence": "Mass set for this recipe: 1 ml = 0.2 g. Estimated household measure, not weighed.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "afcd-F003192-release-3",
+        "name": "Coriander, fresh, raw",
+        "sourceUrl": "https://www.foodstandards.gov.au/science-data/monitoringnutrition/afcd",
+        "retrievedAt": "2026-10-24",
+        "licence": "FSANZ AFCD Release 3; CC BY-SA 3.0 Australia; Australian data limitation applies",
+        "state": "as listed in AFCD: Coriander, fresh, raw",
+        "basis": "per100g-as-sold",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "AFCD paired available carbohydrate with/without sugar alcohols",
+        "per100g": {
+          "carbohydrate": 1.9,
+          "fibre": 3.2,
+          "polyols": 0,
+          "protein": 3.1,
+          "fat": 0.6
+        }
+      }
     },
     {
+      "item": "mintunlehtiä",
+      "amount": 60,
+      "unit": "ml",
+      "state": "as listed in AFCD: Mint, fresh, raw",
+      "matchEvidence": "AFCD Mint, fresh, raw.",
+      "gramsPerUnit": 0.2,
+      "conversionEvidence": "Mass set for this recipe: 1 ml = 0.2 g. Estimated household measure, not weighed.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "afcd-F005700-release-3",
+        "name": "Mint, fresh, raw",
+        "sourceUrl": "https://www.foodstandards.gov.au/science-data/monitoringnutrition/afcd",
+        "retrievedAt": "2026-10-24",
+        "licence": "FSANZ AFCD Release 3; CC BY-SA 3.0 Australia; Australian data limitation applies",
+        "state": "as listed in AFCD: Mint, fresh, raw",
+        "basis": "per100g-as-sold",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "AFCD paired available carbohydrate with/without sugar alcohols",
+        "per100g": {
+          "carbohydrate": 4.4,
+          "fibre": 7.2,
+          "polyols": 0,
+          "protein": 3.1,
+          "fat": 1.1
+        }
+      }
+    },
+    {
+      "item": "kevätsipuli",
       "amount": 1,
       "unit": "kpl",
-      "item": "kevätsipuli",
-      "excludedReason": "Ravintoarvion koko annosta koskeva määrällinen lähdenäyttö puuttuu."
+      "state": "as listed in AFCD: Onion, spring, fresh, raw",
+      "matchEvidence": "AFCD Onion, spring, fresh, raw.",
+      "gramsPerUnit": 15,
+      "conversionEvidence": "Estimated mass of this kitchen measure: 1 kpl = 15 g. Estimated household measure, not weighed.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "afcd-F006250-release-3",
+        "name": "Onion, spring, fresh, raw",
+        "sourceUrl": "https://www.foodstandards.gov.au/science-data/monitoringnutrition/afcd",
+        "retrievedAt": "2026-10-24",
+        "licence": "FSANZ AFCD Release 3; CC BY-SA 3.0 Australia; Australian data limitation applies",
+        "state": "as listed in AFCD: Onion, spring, fresh, raw",
+        "basis": "per100g-as-sold",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "AFCD paired available carbohydrate with/without sugar alcohols",
+        "per100g": {
+          "carbohydrate": 4.6,
+          "fibre": 1.9,
+          "polyols": 0,
+          "protein": 1.7,
+          "fat": 0.2
+        }
+      }
     },
     {
+      "item": "paahdettua tahmariisijauhetta",
       "amount": 37.5,
       "unit": "ml",
-      "item": "paahdettua tahmariisijauhetta",
-      "excludedReason": "Ravintoarvion koko annosta koskeva määrällinen lähdenäyttö puuttuu."
+      "state": "RAW",
+      "matchEvidence": "Fineli 182 JAUHO, RIISIJAUHO, RIISIHIUTALE. Rice flour as a proxy for roasted glutinous rice powder, 0.6 g/ml.",
+      "gramsPerUnit": 0.6,
+      "conversionEvidence": "Mass set for this recipe: 1 ml = 0.6 g. Estimated household measure, not weighed.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "fineli-182-release-20",
+        "name": "JAUHO, RIISIJAUHO, RIISIHIUTALE",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/182",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "RAW",
+        "basis": "per100g-edible",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 79.3,
+          "FIBT": 2.3,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
+        "per100g": {
+          "carbohydrate": 79.3,
+          "fibre": 2.3,
+          "polyols": 0,
+          "protein": 7.69,
+          "fat": 1.4
+        }
+      }
     },
     {
+      "item": "chilihiutaleita",
       "amount": 15,
       "unit": "ml",
-      "item": "chilihiutaleita",
-      "excludedReason": "Ravintoarvion koko annosta koskeva määrällinen lähdenäyttö puuttuu."
+      "state": "as listed in AFCD: Chilli (chili), dried, ground",
+      "matchEvidence": "AFCD Chilli (chili), dried, ground. Ground chilli as a proxy for chilli flakes.",
+      "gramsPerUnit": 0.35,
+      "conversionEvidence": "Mass set for this recipe: 1 ml = 0.35 g. Estimated household measure, not weighed.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "afcd-F002893-release-3",
+        "name": "Chilli (chili), dried, ground",
+        "sourceUrl": "https://www.foodstandards.gov.au/science-data/monitoringnutrition/afcd",
+        "retrievedAt": "2026-10-24",
+        "licence": "FSANZ AFCD Release 3; CC BY-SA 3.0 Australia; Australian data limitation applies",
+        "state": "as listed in AFCD: Chilli (chili), dried, ground",
+        "basis": "per100g-as-sold",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "AFCD paired available carbohydrate with/without sugar alcohols",
+        "per100g": {
+          "carbohydrate": 12.9,
+          "fibre": 34.2,
+          "polyols": 0,
+          "protein": 12.3,
+          "fat": 14.3
+        }
+      }
     }
-  ],
-  "publicationStatus": "WITHHELD_SOURCE_INCOMPLETE",
-  "withholdingReason": "Marinadin poisjäävä osuus, grillihävikki, 37,5 ml riisijauheen massa ja kastiketuotteet.",
-  "batchId": "batch-33313"
+  ]
 }

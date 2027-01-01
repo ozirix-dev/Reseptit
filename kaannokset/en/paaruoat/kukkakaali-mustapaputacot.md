@@ -13,10 +13,10 @@ time_total_min: 40
 difficulty: "easy"
 main_ingredient: ["kukkakaali","mustapapu"]
 cooking_method: ["paahtaminen"]
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 39.67
+carbs_total_per_serving_g: 52.85
+protein_per_serving_g: 12.55
+fat_per_serving_g: 18.71
 image:
   src: paaruoat/kukkakaali-mustapaputacot.webp
   alt: "Three tacos with roasted cauliflower, black beans, avocado and pickled red onion"
@@ -61,7 +61,7 @@ ingredients:
     item: "avocado"
   - amount: 8
     unit: "pcs"
-    item: "medium soft corn tortillas"
+    item: "medium soft corn tortillas, about 30 g each"
 ---
 
 # Cauliflower and black bean tacos

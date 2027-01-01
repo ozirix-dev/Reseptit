@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "moo-hong",
   "source_path": "reseptit/paaruoat/moo-hong.md",
-  "source_sha256": "0ef8bdadd78dfe0ce3fd05e66544bbb1b68e4e24f9d86abe7ef77ffac0d013e4",
+  "source_sha256": "689b99e4bf11d9edfc60185c2cbe54ff919f4c2fe59beba6ef60e556f932af59",
   "decision": "approved",
   "reviewed_by": "Chat 2",
   "reviewed_at": "2026-11-26",
@@ -70,29 +70,29 @@
         "path": "reseptit/paaruoat/moo-hong.md",
         "language": "fi",
         "slug": "moo-hong",
-        "sha256": "0ef8bdadd78dfe0ce3fd05e66544bbb1b68e4e24f9d86abe7ef77ffac0d013e4",
-        "semantic_sha256": "fb7c53dd633f3160ffab9abe989c06c4eb0f20fea7cb1a594c43a459a774f98b"
+        "sha256": "689b99e4bf11d9edfc60185c2cbe54ff919f4c2fe59beba6ef60e556f932af59",
+        "semantic_sha256": "b8483cb9ec3f04ed259d62d892740aff00cf418b9220b9d1ff86bc2f6177290d"
       },
       {
         "path": "kaannokset/en/paaruoat/moo-hong.md",
         "language": "en",
         "slug": "moo-hong-en",
-        "sha256": "a8ad7de050d65c38dc1ab1dfb678641f9fbf1133f26f5a9aeb6675a73d15b199",
-        "semantic_sha256": "c35fd2d2312b41e0577a133363e02b4f77511a76e190b9bf0ef2ca18c03fc602"
+        "sha256": "9b8efc2e203cc6e9439ae080f393df8577edc260b93fc2660455bb0d854081e3",
+        "semantic_sha256": "24065568de88a36865dab70b1930aa05f3005fcef6209be97d68c51c8417c96b"
       },
       {
         "path": "kaannokset/sv/paaruoat/moo-hong.md",
         "language": "sv",
         "slug": "moo-hong-sv",
-        "sha256": "d52eb5a272ba55f43654086a81eed1aaa8f9a759b020246eaafea7be57a7c1fc",
-        "semantic_sha256": "60d67e6383323c9194dc5483be9374970e9a53f88bd64369b689897ba7523b27"
+        "sha256": "47468b105c407f72da72ee7082d5ee8a98196c91aa2416d0eb4aea0b928e36af",
+        "semantic_sha256": "c837df9a5dc982deb15be8c70503182eb34498578fa0c4726e303ce23e6f4720"
       },
       {
         "path": "kaannokset/th/paaruoat/moo-hong.md",
         "language": "th",
         "slug": "moo-hong-th",
-        "sha256": "758f4972ae3a1285172eed86a203b20212529df9afc0718b802847373a9b8126",
-        "semantic_sha256": "3a4532221a13d068511fc221abd3c7f143cb03308c130206b6e2f9f71b27ff8d"
+        "sha256": "65ce51e870a5e5c73885010d5b328613a93a69599eed90f11041416c6e55da22",
+        "semantic_sha256": "c4e376a9024336ae86df1c3a8e6afa55fc223496fb2eeb4c7119407712596ccf"
       }
     ]
   },
@@ -121,7 +121,7 @@
     },
     "nutrition": {
       "status": "pass",
-      "notes": "Porsaan kyljen rasvakoostumus ja haudutuksessa syöty kastike/rasva, palmusokerin massa ja soijat."
+      "notes": "Makroarvot ovat yleisiin elintarviketietoihin perustuvia arvioita, eivät varmennettuja tuotearvoja. Laskelma ja arvio päivitettiin 2027-01-01."
     },
     "duplicates": {
       "status": "pass",
@@ -137,5 +137,15 @@
     "scope": "Published draft wording only. Earlier content, safety, nutrition and image decisions retained.",
     "base": "89458a132f0d84bfc32917bb7a0c1b396abb1aa9",
     "review_package_sha256": "0fa259b7c2b5cdbed1f5ab1a10d051b2e83cdc7ad8b924e470861aa621797335"
+  },
+  "nutrition_update": {
+    "reviewed_at": "2027-01-01",
+    "reviewer": "Claude-arvioagentti, ei muutoksen tekijä; käynnistetty tekijän istunnosta",
+    "url": "https://github.com/ozirix-dev/Reseptit/pull/1269#issuecomment-8278780212",
+    "head": "c63af048d5148217258a90b8041225baa5e669ba",
+    "decision": "PUBLISH_ESTIMATES",
+    "scope": "Neljä makrokenttää ja niihin liittyvä huomautus. Muut tarkistukset säilyvät aiemman arvion mukaisina. Aiempi päätös arvojen pidättämisestä korvautuu.",
+    "calculation_sha256": "d77eb8f0170b180b7f8f3e29262828d2ed351f1a51dd282fac4c928af37fc519",
+    "previous_source_sha256": "0ef8bdadd78dfe0ce3fd05e66544bbb1b68e4e24f9d86abe7ef77ffac0d013e4"
   }
 }

@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "gado-gado",
   "source_path": "reseptit/paaruoat/gado-gado.md",
-  "source_sha256": "e5cc621eac088b212dd090375012e3a0447c4acb7fd2bb5e10903fec1b756472",
+  "source_sha256": "38470cb120ee5ca8df067f9ae85f56889a3c81c28bab7a57c621cb216fb45c79",
   "decision": "approved",
   "reviewed_by": "Chat 2",
   "reviewed_at": "2026-11-26",
@@ -70,29 +70,29 @@
         "path": "reseptit/paaruoat/gado-gado.md",
         "language": "fi",
         "slug": "gado-gado",
-        "sha256": "e5cc621eac088b212dd090375012e3a0447c4acb7fd2bb5e10903fec1b756472",
-        "semantic_sha256": "b07bc35f5e51a901cfd9cd73f524df5a27c36882d9fafa8d8f0c999e5c68332f"
+        "sha256": "38470cb120ee5ca8df067f9ae85f56889a3c81c28bab7a57c621cb216fb45c79",
+        "semantic_sha256": "fa2bf162bbbfd37e7d4d1a865b477b36ca6ffbab761632b285b2e7af127dfcc9"
       },
       {
         "path": "kaannokset/en/paaruoat/gado-gado.md",
         "language": "en",
         "slug": "gado-gado-en",
-        "sha256": "4a658c52b2cd0491b7f2947e71052a5691c5cb80cafa2ce8dfcbc2f452e0bc42",
-        "semantic_sha256": "24520a769644df40bdd8e6469a81baa05d29d57f54e3dfd59836dfa1afe72315"
+        "sha256": "db301303cb25129fc57c2d5961fdb1f4d648cce4c4c0f08b847811b428417a4d",
+        "semantic_sha256": "da1c9fa094a6b4c0aa02a0a6a115dbf56d2609669177db61a8a0b40867986fae"
       },
       {
         "path": "kaannokset/sv/paaruoat/gado-gado.md",
         "language": "sv",
         "slug": "gado-gado-sv",
-        "sha256": "a351d0d36b3a9531b4260707bb7f945399489d5c5a8b2447c8473cafb43b9ecc",
-        "semantic_sha256": "68168173243b3a717490dfd779cc176447586b89794ad838659efdec6efd3c60"
+        "sha256": "a9df22e60af526607542f8fa6d1b9d2ed373a7481f67056e5471a72aa88aabfc",
+        "semantic_sha256": "30b118ce8bac71fb980dd0b5c15cfdf73a65d9df64c49c3286cf7ac6992a8eb9"
       },
       {
         "path": "kaannokset/th/paaruoat/gado-gado.md",
         "language": "th",
         "slug": "gado-gado-th",
-        "sha256": "9ba8307e388b9d06628b437201096d6d2a9e1c71171bf812cb0253d81c052a2f",
-        "semantic_sha256": "920da6017045240f74a829357dc7c5852db7f7390139bc01cb7738b627221ebf"
+        "sha256": "2ae5df1dde7d155955e5d70df092a91f379d34c87d4eefa63b1ef5ddc7f878c3",
+        "semantic_sha256": "5192a6385d50eb6f5b9abda8e6146eb65f63d00df1343e6caddb102327d47ced"
       }
     ]
   },
@@ -121,7 +121,7 @@
     },
     "nutrition": {
       "status": "pass",
-      "notes": "Maapähkinävoin 80 ml massa, tempen ja tahnojen tuotteet, öljyretentio, perunan kypsä saanto."
+      "notes": "Makroarvot ovat yleisiin elintarviketietoihin perustuvia arvioita, eivät varmennettuja tuotearvoja. Laskelma ja arvio päivitettiin 2027-01-01."
     },
     "duplicates": {
       "status": "pass",
@@ -137,5 +137,15 @@
     "scope": "Published draft wording only. Earlier content, safety, nutrition and image decisions retained.",
     "base": "89458a132f0d84bfc32917bb7a0c1b396abb1aa9",
     "review_package_sha256": "0fa259b7c2b5cdbed1f5ab1a10d051b2e83cdc7ad8b924e470861aa621797335"
+  },
+  "nutrition_update": {
+    "reviewed_at": "2027-01-01",
+    "reviewer": "Claude-arvioagentti, ei muutoksen tekijä; käynnistetty tekijän istunnosta",
+    "url": "https://github.com/ozirix-dev/Reseptit/pull/1269#issuecomment-8278662277",
+    "head": "57a044bb58074d8231240f7ede8e873e14685461",
+    "decision": "PUBLISH_ESTIMATES",
+    "scope": "Neljä makrokenttää ja niihin liittyvä huomautus. Muut tarkistukset säilyvät aiemman arvion mukaisina. Aiempi päätös arvojen pidättämisestä korvautuu.",
+    "calculation_sha256": "8655b7aa2aa8c2a3f7700e9f8a89b9026468a5ed5c6200406f0c6c0e47d723cf",
+    "previous_source_sha256": "e5cc621eac088b212dd090375012e3a0447c4acb7fd2bb5e10903fec1b756472"
   }
 }

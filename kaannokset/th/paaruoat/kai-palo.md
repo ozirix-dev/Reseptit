@@ -10,10 +10,10 @@ time_total_min: 120
 difficulty: "ปานกลาง"
 main_ingredient: ["porsaan kylki","kananmuna","tofu"]
 cooking_method: ["haudutus"]
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 15.52
+carbs_total_per_serving_g: 17.62
+protein_per_serving_g: 52.54
+fat_per_serving_g: 66.9
 source_language: "fi"
 source_recipe: "reseptit/paaruoat/kai-palo.md"
 translation_of: "kai-palo"
@@ -54,4 +54,4 @@ ingredients:
 
 - มีไข่และถั่วเหลือง ตรวจฉลากซีอิ๊วและเต้าหู้เรื่องข้าวสาลี ไม่รวมข้าว ใช้เต้าหู้ทอดสำเร็จ ไม่ใช้เต้าหู้แห้งน้ำหนักเท่ากัน
 - แหล่งสูตร: Marion Grasby, <https://www.marionskitchen.com/thai-braised-pork-egg/>
-- สูตรอาหารที่ปรับจากแหล่งอ้างอิง ยังไม่ระบุคุณค่าทางโภชนาการและ GL และ Recipavo ยังไม่ได้ทดลองทำเอง
+- สูตรอาหารที่ปรับจากแหล่งอ้างอิง ข้อมูลโภชนาการที่แสดงเป็นค่าประมาณต่อหนึ่งที่จากส่วนผสม ยังไม่ระบุ GL และ Recipavo ยังไม่ได้ทดลองทำเอง

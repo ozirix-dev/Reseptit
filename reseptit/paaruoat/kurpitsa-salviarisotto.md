@@ -12,10 +12,10 @@ time_total_min: 50
 difficulty: "keskitaso"
 main_ingredient: ["myskikurpitsa","riisi"]
 cooking_method: ["haudutus","paahtaminen"]
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 72.82
+carbs_total_per_serving_g: 79.05
+protein_per_serving_g: 14.28
+fat_per_serving_g: 28.31
 image:
   src: paaruoat/kurpitsa-salviarisotto.webp
   alt: "Oranssia kurpitsarisottoa, päällä paahdettuja kurpitsakuutioita ja salvianlehtiä"

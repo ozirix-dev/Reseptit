@@ -41,6 +41,11 @@ ingredients:
   - amount: 1
     unit: g
     item: "torkad mejram"
+carbs_net_per_serving_g: 28.67
+carbs_total_per_serving_g: 40.42
+protein_per_serving_g: 13.53
+fat_per_serving_g: 1.43
+
 ---
 
 # Vegetarisk ärtsoppa med rotfrukter
@@ -58,4 +63,4 @@ Morot och palsternacka ger sötma åt den matiga soppan på torkade gröna ärte
 
 - Jämförelsekälla för tillagningen: https://www.martat.fi/reseptit/kasvishernekeitto/
 
-- Det gick inte att fastställa tillförlitliga näringsvärden per portion.
+- Tillgängliga näringsvärden per portion är uppskattningar utifrån ingredienserna.

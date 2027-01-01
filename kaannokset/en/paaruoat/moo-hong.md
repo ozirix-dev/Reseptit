@@ -10,10 +10,10 @@ time_total_min: 210
 difficulty: "medium"
 main_ingredient: ["porsaan kylki"]
 cooking_method: ["haudutus"]
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 11.07
+carbs_total_per_serving_g: 11.75
+protein_per_serving_g: 32.62
+fat_per_serving_g: 44.66
 source_language: "fi"
 source_recipe: "reseptit/paaruoat/moo-hong.md"
 translation_of: "moo-hong"
@@ -50,4 +50,4 @@ Pork belly simmers with star anise, cinnamon and two soy sauces.
 
 - Contains soy; check for wheat. Rice is separate. No additional frying oil; use a heavy pot over gentle heat so sugar does not burn.
 - Recipe source: Praew, <https://hungryinthailand.com/moo-hong/>
-- Recipe adapted from the cited source. Nutrition and GL undetermined; no Recipavo kitchen trial.
+- Recipe adapted from the cited source. Available nutrition values are ingredient-based estimates per serving. GL undetermined; no Recipavo kitchen trial.

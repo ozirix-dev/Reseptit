@@ -10,10 +10,10 @@ time_total_min: 55
 difficulty: "ปานกลาง"
 main_ingredient: ["broileri","riisinuudelit","kookosmaito"]
 cooking_method: ["keitto"]
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 48.93
+carbs_total_per_serving_g: 53.56
+protein_per_serving_g: 26.15
+fat_per_serving_g: 28.42
 source_language: "fi"
 source_recipe: "reseptit/paaruoat/soto-ayam-kookosmaidolla.md"
 translation_of: "soto-ayam-kookosmaidolla"
@@ -61,4 +61,4 @@ ingredients:
 
 - มีไข่ ตรวจฉลากน้ำสต๊อกและหอมเจียวเรื่องสารก่อภูมิแพ้ โดยเฉพาะเซเลอรีและข้าวสาลี น้ำหนักเส้น ไก่ ข่า ขิง ถั่วงอก และหอมเจียวเป็นการกำหนดปริมาณเพิ่มเติมจากสูตรอ้างอิง ไม่ระบุว่าเป็นอาหารไทย
 - แหล่งสูตร: Bee Yinn Low, <https://rasamalaysia.com/soto-ayam-recipe/>
-- สูตรอาหารที่ปรับจากแหล่งอ้างอิง ยังไม่ระบุคุณค่าทางโภชนาการและ GL และ Recipavo ยังไม่ได้ทดลองทำเอง
+- สูตรอาหารที่ปรับจากแหล่งอ้างอิง ข้อมูลโภชนาการที่แสดงเป็นค่าประมาณต่อหนึ่งที่จากส่วนผสม ยังไม่ระบุ GL และ Recipavo ยังไม่ได้ทดลองทำเอง

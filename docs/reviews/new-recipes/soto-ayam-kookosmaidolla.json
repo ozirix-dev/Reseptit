@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "soto-ayam-kookosmaidolla",
   "source_path": "reseptit/paaruoat/soto-ayam-kookosmaidolla.md",
-  "source_sha256": "1f0759e8c365c63a67ba921dd8403f422680fddba76a225e339a689c1f1dbc4c",
+  "source_sha256": "b98b671e5898269bf5f0647fb5c852890911b29ba49672b87a41156c4ec8dbec",
   "decision": "approved",
   "reviewed_by": "Chat 2",
   "reviewed_at": "2026-11-26",
@@ -70,29 +70,29 @@
         "path": "reseptit/paaruoat/soto-ayam-kookosmaidolla.md",
         "language": "fi",
         "slug": "soto-ayam-kookosmaidolla",
-        "sha256": "1f0759e8c365c63a67ba921dd8403f422680fddba76a225e339a689c1f1dbc4c",
-        "semantic_sha256": "b5a51c02988a524d44b2b81c02bedc1e40de8c09b3407bf2784d06eed92cfb40"
+        "sha256": "b98b671e5898269bf5f0647fb5c852890911b29ba49672b87a41156c4ec8dbec",
+        "semantic_sha256": "67b5b3c3b23c658e8d763074ea3809b76017f39553b68f63d9bbd3f724106a2f"
       },
       {
         "path": "kaannokset/en/paaruoat/soto-ayam-kookosmaidolla.md",
         "language": "en",
         "slug": "soto-ayam-kookosmaidolla-en",
-        "sha256": "345a8794304dfc724d23f5468ca2a4797fba9b5a737ffe521441ac5107f2fc6b",
-        "semantic_sha256": "dd2fd3048e4caa8166704e1df424b4c6d57430e8a143f0147a3bb2fb58a013c9"
+        "sha256": "19af3e33413eb1b7842110af2ee0c2f6bff115ecb733d3d40f4e0167a71b1177",
+        "semantic_sha256": "0fc3a05beb54ec31dc72ff4aa691063d593cff335ab2e51364a87147dde32672"
       },
       {
         "path": "kaannokset/sv/paaruoat/soto-ayam-kookosmaidolla.md",
         "language": "sv",
         "slug": "soto-ayam-kookosmaidolla-sv",
-        "sha256": "1a915ecabe17190fbc5bebfc5d195cde994ca6835212add535c78eaec64ad264",
-        "semantic_sha256": "bbc5b079e7eb1b59c0e9d15e0c782d0c900dd8ff055dd6efc37902487ba4fc4c"
+        "sha256": "0caf91cb3e401344256efb2da270220abaff3579d91576ff856c4ce4ed7051d6",
+        "semantic_sha256": "efe910467d5f57b012273cbb4a105480298dc836759ce44bc4fd3f923a9f04b1"
       },
       {
         "path": "kaannokset/th/paaruoat/soto-ayam-kookosmaidolla.md",
         "language": "th",
         "slug": "soto-ayam-kookosmaidolla-th",
-        "sha256": "7be612d7b201b7310e5d3add5d2cc97ea821c80c6d125831b31d738abd4e70a9",
-        "semantic_sha256": "4fe5f45fd1f3c9603a36487c5ce5c0cf35d577e19df9ea62173501c1ec6f0780"
+        "sha256": "76310725c2dd3fe145e3a6041a11ae61fd801214df7a52696574f34e65390459",
+        "semantic_sha256": "51969d23764ba5b162a340dab83ea1c64f5bbc5fbbec1d392252f7e60f37c125"
       }
     ]
   },
@@ -121,7 +121,7 @@
     },
     "nutrition": {
       "status": "pass",
-      "notes": "Kuivan vermisellin, kookosmaidon, liemen ja sipulirouheen täsmätuotteet, muna-/limettimassat ja öljyretentio."
+      "notes": "Makroarvot ovat yleisiin elintarviketietoihin perustuvia arvioita, eivät varmennettuja tuotearvoja. Laskelma ja arvio päivitettiin 2027-01-01."
     },
     "duplicates": {
       "status": "pass",
@@ -137,5 +137,15 @@
     "scope": "Published draft wording only. Earlier content, safety, nutrition and image decisions retained.",
     "base": "89458a132f0d84bfc32917bb7a0c1b396abb1aa9",
     "review_package_sha256": "0fa259b7c2b5cdbed1f5ab1a10d051b2e83cdc7ad8b924e470861aa621797335"
+  },
+  "nutrition_update": {
+    "reviewed_at": "2027-01-01",
+    "reviewer": "Claude-arvioagentti, ei muutoksen tekijä; käynnistetty tekijän istunnosta",
+    "url": "https://github.com/ozirix-dev/Reseptit/pull/1269#issuecomment-8278662277",
+    "head": "57a044bb58074d8231240f7ede8e873e14685461",
+    "decision": "PUBLISH_ESTIMATES",
+    "scope": "Neljä makrokenttää ja niihin liittyvä huomautus. Muut tarkistukset säilyvät aiemman arvion mukaisina. Aiempi päätös arvojen pidättämisestä korvautuu.",
+    "calculation_sha256": "ff2b3338312e9b9f83ef61b4c840d5b081e7867977a4ee237c7fcdb026ff8b9f",
+    "previous_source_sha256": "1f0759e8c365c63a67ba921dd8403f422680fddba76a225e339a689c1f1dbc4c"
   }
 }

@@ -10,10 +10,10 @@ time_total_min: 120
 difficulty: "keskitaso"
 main_ingredient: ["porsaan kylki","kananmuna","tofu"]
 cooking_method: ["haudutus"]
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 15.52
+carbs_total_per_serving_g: 17.62
+protein_per_serving_g: 52.54
+fat_per_serving_g: 66.9
 translation_languages: ["en","sv","th"]
 translation_status: {"en":"published","sv":"published","th":"published"}
 image:
@@ -53,4 +53,4 @@ Keitetyt munat, porsaan kylki ja paistettu tofu hautuvat makeansuolaisessa viisi
 
 - Sisältää kananmunaa ja soijaa; tarkista vehnä soijakastikkeissa ja tofutuotteessa. Riisi ei sisälly annokseen. Valitse valmis paistettu tofu, älä korvaa samalla painolla kuivaa tofutuotetta.
 - Vertailulähde: Marion Grasby, <https://www.marionskitchen.com/thai-braised-pork-egg/>
-- Lähteisiin perustuva resepti. Ravintoarvot ja GK määrittämättä; Recipavon omaa valmistustestiä ei ole tehty.
+- Lähteisiin perustuva resepti. Saatavilla olevat ravintoarvot ovat ainesosiin perustuvia arvioita annosta kohti. GK määrittämättä; Recipavon omaa valmistustestiä ei ole tehty.

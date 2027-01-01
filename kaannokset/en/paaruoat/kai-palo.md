@@ -10,10 +10,10 @@ time_total_min: 120
 difficulty: "medium"
 main_ingredient: ["porsaan kylki","kananmuna","tofu"]
 cooking_method: ["haudutus"]
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 15.52
+carbs_total_per_serving_g: 17.62
+protein_per_serving_g: 52.54
+fat_per_serving_g: 66.9
 source_language: "fi"
 source_recipe: "reseptit/paaruoat/kai-palo.md"
 translation_of: "kai-palo"
@@ -54,4 +54,4 @@ Boiled eggs, pork belly and fried tofu simmer in a sweet-savoury five-spice brot
 
 - Contains egg and soy; check soy sauces and tofu product for wheat. Rice is not included. Use ready-fried tofu, not dry tofu at the same weight.
 - Recipe source: Marion Grasby, <https://www.marionskitchen.com/thai-braised-pork-egg/>
-- Recipe adapted from the cited source. Nutrition and GL undetermined; no Recipavo kitchen trial.
+- Recipe adapted from the cited source. Available nutrition values are ingredient-based estimates per serving. GL undetermined; no Recipavo kitchen trial.

@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "kasvishernekeitto-juureksilla",
   "source_path": "reseptit/paaruoat/kasvishernekeitto-juureksilla.md",
-  "source_sha256": "0e06aeb7062e3c9d584c620e709db45d963ff608be4e4e552bc7a5a8f3e4c833",
+  "source_sha256": "7f891633c343e794c00f4d4ddde968428da6271a7b4b3785cf38b561cdfd9a4a",
   "decision": "approved",
   "reviewed_by": "Chat-2",
   "reviewed_at": "2026-11-25",
@@ -36,7 +36,7 @@
     },
     "nutrition": {
       "status": "pass",
-      "notes": "Kaikki neljä arvoa pidätetään. Kuivan herneen 371 ei yksin vastaa liotettua hernettä, kun liotusvesi kaadetaan pois. Kypsää saantoa ei ole punnittu."
+      "notes": "Makroarvot ovat yleisiin elintarviketietoihin perustuvia arvioita, eivät varmennettuja tuotearvoja. Laskelma ja arvio päivitettiin 2027-01-01."
     },
     "glycemic": {
       "status": "unavailable",
@@ -98,30 +98,40 @@
         "path": "kaannokset/en/paaruoat/kasvishernekeitto-juureksilla.md",
         "language": "en",
         "slug": "kasvishernekeitto-juureksilla-en",
-        "sha256": "e628d57b5a6132e2ae0d3668f85e169b778065bad18840798a27af1a719193ee",
-        "semantic_sha256": "1f256c4ffbe7608ffffd327730c0c1f3efe0b1c63e6e9b2eedeb0ef3f1aa5ac0"
+        "sha256": "29147c381585522a214d07d86df705f31f80b5ebee67517cb4913e030cdfb813",
+        "semantic_sha256": "be16d6f46a023bd6881c2238eeb7e3cec45f87ea13835cc448564adda961c7f5"
       },
       {
         "path": "kaannokset/sv/paaruoat/kasvishernekeitto-juureksilla.md",
         "language": "sv",
         "slug": "kasvishernekeitto-juureksilla-sv",
-        "sha256": "a854d6f6e460cb6509b668151998d42d1438c85686c36d088512fa84df01b1f1",
-        "semantic_sha256": "63ee6ec5b6a6382148249c89e69cfa91a7538542c18a199258c5262bf743b472"
+        "sha256": "aef4f83afcf0c1ad7ac1236d43d84474519fb24043830979675511ce28cd5681",
+        "semantic_sha256": "b6d6716ea568e1cd5f30494a4209dec0ee75ea7bf847a77cb41b27d62feab6af"
       },
       {
         "path": "kaannokset/th/paaruoat/kasvishernekeitto-juureksilla.md",
         "language": "th",
         "slug": "kasvishernekeitto-juureksilla-th",
-        "sha256": "feec8948e9fe774e7bd3c46471c13b99a17fa91c9a2768e5d387c22f435ad5c3",
-        "semantic_sha256": "ea7ee631e9fcfcaafc812df64094efa37f55f8fad054b863cf8c2bcd044a3bb7"
+        "sha256": "7371fed28b2d2244475a2b1d1a60a150adc114edc02ef08922c8c51ea6387919",
+        "semantic_sha256": "0b780765be625d6f1c92634c59d4b7716027ea18f9e8b78567cfd66524b16328"
       },
       {
         "path": "reseptit/paaruoat/kasvishernekeitto-juureksilla.md",
         "language": "fi",
         "slug": "kasvishernekeitto-juureksilla",
-        "sha256": "0e06aeb7062e3c9d584c620e709db45d963ff608be4e4e552bc7a5a8f3e4c833",
-        "semantic_sha256": "ae614a2b83cdf62171b0aec7b00547f4fc5c83ebe3015b396bcebc57dd15d5d0"
+        "sha256": "7f891633c343e794c00f4d4ddde968428da6271a7b4b3785cf38b561cdfd9a4a",
+        "semantic_sha256": "ff7fdadc7575d36ec3369e8413676f9cf497201948278618890d7147799ca5a6"
       }
     ]
+  },
+  "nutrition_update": {
+    "reviewed_at": "2027-01-01",
+    "reviewer": "Claude-arvioagentti, ei muutoksen tekijä; käynnistetty tekijän istunnosta",
+    "url": "https://github.com/ozirix-dev/Reseptit/pull/1269#issuecomment-8278662277",
+    "head": "57a044bb58074d8231240f7ede8e873e14685461",
+    "decision": "PUBLISH_ESTIMATES",
+    "scope": "Neljä makrokenttää ja niihin liittyvä huomautus. Muut tarkistukset säilyvät aiemman arvion mukaisina. Aiempi päätös arvojen pidättämisestä korvautuu.",
+    "calculation_sha256": "fa48af59883df148875c979b8e34fa9d2cbf47d92de96b6f8d2dbfe78618543c",
+    "previous_source_sha256": "0e06aeb7062e3c9d584c620e709db45d963ff608be4e4e552bc7a5a8f3e4c833"
   }
 }

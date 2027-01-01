@@ -31,10 +31,10 @@ ingredients:
   - amount: 2
     unit: "g"
     item: "เกลือป่นละเอียด"
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 9.33
+carbs_total_per_serving_g: 11.04
+protein_per_serving_g: 2.19
+fat_per_serving_g: 10.19
 ---
 
 # ป๊อปคอร์นปาปริการมควัน

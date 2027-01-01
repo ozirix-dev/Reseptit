@@ -1,0 +1,19 @@
+{
+  "batchId": "batch-33328",
+  "calculatedAt": "2027-01-01",
+  "scope": "Puuttuvien makroarvojen täydennys, kuudes erä. Yhdistelmätietueet ja niiden perusteet ovat laskelmatiedostoissa.",
+  "recipes": [
+    {
+      "recipeId": "moo-hong"
+    },
+    {
+      "recipeId": "kai-palo"
+    },
+    {
+      "recipeId": "nam-tok-moo"
+    },
+    {
+      "recipeId": "tofu-appelsiini-inkivaarikastikkeessa"
+    }
+  ]
+}
