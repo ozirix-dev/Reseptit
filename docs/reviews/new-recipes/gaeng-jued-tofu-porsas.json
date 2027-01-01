@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "gaeng-jued-tofu-porsas",
   "source_path": "reseptit/paaruoat/gaeng-jued-tofu-porsas.md",
-  "source_sha256": "e5383bb4da16e42959cabcd14ddd8410495c6dd79c4876b2437fd1a45326ea8f",
+  "source_sha256": "9295f00209706ba0df3870cdf83090c366b8c4a49e92fff362ede85ca24dd369",
   "decision": "approved",
   "reviewed_by": "Chat 2",
   "reviewed_at": "2026-11-26",
@@ -70,29 +70,29 @@
         "path": "reseptit/paaruoat/gaeng-jued-tofu-porsas.md",
         "language": "fi",
         "slug": "gaeng-jued-tofu-porsas",
-        "sha256": "e5383bb4da16e42959cabcd14ddd8410495c6dd79c4876b2437fd1a45326ea8f",
-        "semantic_sha256": "8cbe6ae506f42d2f9c115d26425c3f1d89c20e7707c53440117cc37c7585a234"
+        "sha256": "9295f00209706ba0df3870cdf83090c366b8c4a49e92fff362ede85ca24dd369",
+        "semantic_sha256": "dda1af080fa89319b21904dea01c2f4275418707fddb857e89864fbfdd853b4b"
       },
       {
         "path": "kaannokset/en/paaruoat/gaeng-jued-tofu-porsas.md",
         "language": "en",
         "slug": "gaeng-jued-tofu-porsas-en",
-        "sha256": "04eff1ff600f9a310e98bb7b3d14dab9e23677e3aa0c5d5da6a9b3d7c74633ee",
-        "semantic_sha256": "43a84269500cdcf762a2c9a26f6809f444ff902812c94db9ed457f1f79055038"
+        "sha256": "6655e224471181e88b47514ffe0e6b4b6bee3f928336a2f0a72d06d8a86da01f",
+        "semantic_sha256": "571e88e5a8ed2abf0f6e42ea4e8debd54b3a9ad1d0f99a7a1a29af3a5ab05ed0"
       },
       {
         "path": "kaannokset/sv/paaruoat/gaeng-jued-tofu-porsas.md",
         "language": "sv",
         "slug": "gaeng-jued-tofu-porsas-sv",
-        "sha256": "c6738a04bfa8313150ac0ba86973d97ab78ff4394e1e7c81494694f0c337dbf2",
-        "semantic_sha256": "0f3f1e54a952933b913c8520921a1761f53ceecc1bf862cac6d28ff215008c07"
+        "sha256": "e1b3754a18d2d522fb4739820ed2fec1e80d1200da1a40a11ce75409ace07b8b",
+        "semantic_sha256": "0c00296ce7f26ae56761709f254a13051e0bbf9a901621c9d2206827f5a0862c"
       },
       {
         "path": "kaannokset/th/paaruoat/gaeng-jued-tofu-porsas.md",
         "language": "th",
         "slug": "gaeng-jued-tofu-porsas-th",
-        "sha256": "f95c4c7453f4a1a4553fdc0616cf7bab864279de864603b4a4ca449db0bff593",
-        "semantic_sha256": "2b5e63c66e8374da0de9a0d63278ff71ea00ffa90c4dc217c92dcb137d1c2d4f"
+        "sha256": "a722ac63dfd380f33addfbb1988e3ce61733ab229ca9ca58b39d453058cfeb73",
+        "semantic_sha256": "92b4f33dc6bbdcfcf82e9a3d7af73755b0f2ee08e59bbe3288a10325df17b1d8"
       }
     ]
   },
@@ -121,7 +121,7 @@
     },
     "nutrition": {
       "status": "pass",
-      "notes": "Tofun ja jauhelihan täsmäkoostumus, 950 ml kanaliemi, sipulien ja kiinankaalin massat sekä kastikkeet."
+      "notes": "Makroarvot ovat yleisiin elintarviketietoihin perustuvia arvioita, eivät varmennettuja tuotearvoja. Laskelma ja arvio päivitettiin 2027-01-01."
     },
     "duplicates": {
       "status": "pass",
@@ -137,5 +137,15 @@
     "scope": "Published draft wording only. Earlier content, safety, nutrition and image decisions retained.",
     "base": "89458a132f0d84bfc32917bb7a0c1b396abb1aa9",
     "review_package_sha256": "0fa259b7c2b5cdbed1f5ab1a10d051b2e83cdc7ad8b924e470861aa621797335"
+  },
+  "nutrition_update": {
+    "reviewed_at": "2027-01-01",
+    "reviewer": "Claude-arvioagentti, ei muutoksen tekijä; käynnistetty tekijän istunnosta",
+    "url": "https://github.com/ozirix-dev/Reseptit/pull/1268#issuecomment-8278489819",
+    "head": "b7098a1810f9e508fae19d1dda82808173f0693b",
+    "decision": "PUBLISH_ESTIMATES",
+    "scope": "Neljä makrokenttää ja niihin liittyvä huomautus. Muut tarkistukset säilyvät aiemman arvion mukaisina. Aiempi päätös arvojen pidättämisestä korvautuu.",
+    "calculation_sha256": "da53e40612ba512429d7ac1fd19ad88a5a28c49fa0f63088da4e527c954698f3",
+    "previous_source_sha256": "e5383bb4da16e42959cabcd14ddd8410495c6dd79c4876b2437fd1a45326ea8f"
   }
 }

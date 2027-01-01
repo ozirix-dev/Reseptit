@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "kukkakaali-mantelipihvit",
   "source_path": "reseptit/paaruoat/kukkakaali-mantelipihvit.md",
-  "source_sha256": "c9c880836ae5a27ad01dac53081bbe5616e5b5d1afdd667d47f43684e1caff12",
+  "source_sha256": "7885f07f2137475f7d80a82ee93f2ad40a0aa2c4e566ac2863a960b90fd732ca",
   "decision": "approved",
   "reviewed_by": "Chat 2",
   "reviewed_at": "2026-11-26",
@@ -71,29 +71,29 @@
         "path": "reseptit/paaruoat/kukkakaali-mantelipihvit.md",
         "language": "fi",
         "slug": "kukkakaali-mantelipihvit",
-        "sha256": "c9c880836ae5a27ad01dac53081bbe5616e5b5d1afdd667d47f43684e1caff12",
-        "semantic_sha256": "f53eb4f8d4ac77b60be99521d47a69e67a2a202187ba81f9e53fcf586e2dddac"
+        "sha256": "7885f07f2137475f7d80a82ee93f2ad40a0aa2c4e566ac2863a960b90fd732ca",
+        "semantic_sha256": "179048374f6e50a5320841da8fd06184e2d45cea7b21b596bf6e531a803d30b1"
       },
       {
         "path": "kaannokset/en/paaruoat/kukkakaali-mantelipihvit.md",
         "language": "en",
         "slug": "kukkakaali-mantelipihvit-en",
-        "sha256": "404807d331aac39420d6703958a7cb0a0bfe2f040d1a300176082c47fd8754f6",
-        "semantic_sha256": "2b5e8b340a311508df06b443025226967c553f13db71cccfde80c9f96b839069"
+        "sha256": "9f9ad2a22100f0ca56e5039e660dda4d35a8c9f720de3715fe17dd435c4402cd",
+        "semantic_sha256": "ea9168b52999aea5cb52e59e9a87d095462ecf4d764f1f597cc65ab8c7c80fc0"
       },
       {
         "path": "kaannokset/sv/paaruoat/kukkakaali-mantelipihvit.md",
         "language": "sv",
         "slug": "kukkakaali-mantelipihvit-sv",
-        "sha256": "371cfd2cb4c6b6489eb8d201bddcbb90584abe351a7d01d5ff546f82c8021492",
-        "semantic_sha256": "7810b91be1f26fe64cc79c7b90427f206d6c3af1b3ac681fc5aa9b43af81df94"
+        "sha256": "d36f72226854b6a68444dc26c838c92d0b7edc20efb1cfebb6af863f489b5988",
+        "semantic_sha256": "274d5857bde260dfe37387ea4508459059ad1017e1e6254b52c1a3901ff65765"
       },
       {
         "path": "kaannokset/th/paaruoat/kukkakaali-mantelipihvit.md",
         "language": "th",
         "slug": "kukkakaali-mantelipihvit-th",
-        "sha256": "149399ebfd7666e738c8d2bbb2a54c4d4d610bb569aadf372bc30c0e98b363dd",
-        "semantic_sha256": "ae4516d96c074675fec7016eaba9fe23f9641a9011768827ffd80350c03044e5"
+        "sha256": "408ede9dc5d69d422b4331e14165e13c0c0a33d8e060a4161e0c70a90ab4a981",
+        "semantic_sha256": "92405b147af316dc933259e344f178d637c2037b9693f4851ad95d3b7d938efb"
       }
     ]
   },
@@ -120,7 +120,7 @@
     },
     "nutrition": {
       "status": "pass",
-      "notes": "½ kukkakaalin syötävä nuppumassa, 1.25dl mantelijauheen ja 62.5ml tapiokatärkkelyksen massat, 3 munan syötävä massa, 30ml paistoöljyn syöty määrä."
+      "notes": "Makroarvot ovat yleisiin elintarviketietoihin perustuvia arvioita, eivät varmennettuja tuotearvoja. Laskelma ja arvio päivitettiin 2027-01-01."
     },
     "glycemic": {
       "status": "unavailable",
@@ -132,5 +132,15 @@
     "reviewed_at": "2026-11-26",
     "scope": "FI, EN, SV ja TH yhdessä. Täsmärevision katselmointi ja sisällöltään rajattu julkaisutilan muutos.",
     "findings": []
+  },
+  "nutrition_update": {
+    "reviewed_at": "2027-01-01",
+    "reviewer": "Claude-arvioagentti, ei muutoksen tekijä; käynnistetty tekijän istunnosta",
+    "url": "https://github.com/ozirix-dev/Reseptit/pull/1268#issuecomment-8278489819",
+    "head": "b7098a1810f9e508fae19d1dda82808173f0693b",
+    "decision": "PUBLISH_ESTIMATES",
+    "scope": "Neljä makrokenttää ja niihin liittyvä huomautus. Muut tarkistukset säilyvät aiemman arvion mukaisina. Aiempi päätös arvojen pidättämisestä korvautuu.",
+    "calculation_sha256": "8f2d3e7f925d77c085bd887c8cee833014014d1aeb0040fab399520d1106b849",
+    "previous_source_sha256": "c9c880836ae5a27ad01dac53081bbe5616e5b5d1afdd667d47f43684e1caff12"
   }
 }

@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "uuniperunat-raejuusto-hernetaytteella",
   "source_path": "reseptit/paaruoat/uuniperunat-raejuusto-hernetaytteella.md",
-  "source_sha256": "16ba2b9921f56bcff73e5b35207e969728aed7cdbaf01faa28211a068e5c62b5",
+  "source_sha256": "eb57bc75e30fc0e75f5599efab99e3368d0260b13da9028acee1202e18f5cbf0",
   "decision": "approved",
   "reviewed_by": "Chat-2",
   "reviewed_at": "2026-11-25",
@@ -36,7 +36,7 @@
     },
     "nutrition": {
       "status": "pass",
-      "notes": "Kaikki neljä arvoa pidätetään. Kuorineen punnitun perunan syötävää osuutta ja lajiketta ei ole varmistettu."
+      "notes": "Makroarvot ovat yleisiin elintarviketietoihin perustuvia arvioita, eivät varmennettuja tuotearvoja. Laskelma ja arvio päivitettiin 2027-01-01."
     },
     "glycemic": {
       "status": "unavailable",
@@ -98,30 +98,40 @@
         "path": "kaannokset/en/paaruoat/uuniperunat-raejuusto-hernetaytteella.md",
         "language": "en",
         "slug": "uuniperunat-raejuusto-hernetaytteella-en",
-        "sha256": "01900d4c61794016dc701756af730a090dca007acbf3066c635bdb1ce50b0d48",
-        "semantic_sha256": "a1bc6137f5e67a8c61a92b68290bfe03441eb68057ee610fda99f80a7bb7f54a"
+        "sha256": "fc31344c4810002f4bb6af81e64fa46d21757751faa33b23d5d7a10e7c2aef5e",
+        "semantic_sha256": "b5052c8fcc110f1dbdeefcdab5e48e7f0fb0d6ae7807a1e9416ace3792148ff3"
       },
       {
         "path": "kaannokset/sv/paaruoat/uuniperunat-raejuusto-hernetaytteella.md",
         "language": "sv",
         "slug": "uuniperunat-raejuusto-hernetaytteella-sv",
-        "sha256": "7ef3dba17068eca09b958c4eb1cd7a74e06ad444ed8ed7f6b7e9ba52addb8bac",
-        "semantic_sha256": "3287838b2cf3ab3bff4cca1c9a6c784e5b47168adff211f9feae424de9117ed7"
+        "sha256": "d252442ee3ac0bb0d51e3be57e97af1cb058a2762c6680e05547810d15b33ea4",
+        "semantic_sha256": "d47cd20be66d0fa1ab771a08df1b3ba068a616cdcf16a51d958b322288ce00b1"
       },
       {
         "path": "kaannokset/th/paaruoat/uuniperunat-raejuusto-hernetaytteella.md",
         "language": "th",
         "slug": "uuniperunat-raejuusto-hernetaytteella-th",
-        "sha256": "91bd0064d354fb9049ac4e85d01020c2750f4b0f13b78ad6bcf7e0f694939580",
-        "semantic_sha256": "2184ceaf221f0742df20c7759a3392a145ce6a76671234a6c6c599ba6d839401"
+        "sha256": "081c93f79a48a3019c44a783062f6db2834fd9255ec99bf875d37b4a554689ed",
+        "semantic_sha256": "18d81be6ff30fb5f73dfb9497d5bcb94b3c4330316220c8b6dfa169db79729c8"
       },
       {
         "path": "reseptit/paaruoat/uuniperunat-raejuusto-hernetaytteella.md",
         "language": "fi",
         "slug": "uuniperunat-raejuusto-hernetaytteella",
-        "sha256": "16ba2b9921f56bcff73e5b35207e969728aed7cdbaf01faa28211a068e5c62b5",
-        "semantic_sha256": "810a991b0eb84a30519c2a18d0b241d4723876eb3869f4f5e425268f557160e3"
+        "sha256": "eb57bc75e30fc0e75f5599efab99e3368d0260b13da9028acee1202e18f5cbf0",
+        "semantic_sha256": "31cd096f14551b25d7189e15068999b62b294ff4a710e00ca5fb7b374b1d6ca8"
       }
     ]
+  },
+  "nutrition_update": {
+    "reviewed_at": "2027-01-01",
+    "reviewer": "Claude-arvioagentti, ei muutoksen tekijä; käynnistetty tekijän istunnosta",
+    "url": "https://github.com/ozirix-dev/Reseptit/pull/1268#issuecomment-8278489819",
+    "head": "b7098a1810f9e508fae19d1dda82808173f0693b",
+    "decision": "PUBLISH_ESTIMATES",
+    "scope": "Neljä makrokenttää ja niihin liittyvä huomautus. Muut tarkistukset säilyvät aiemman arvion mukaisina. Aiempi päätös arvojen pidättämisestä korvautuu.",
+    "calculation_sha256": "d5c003cccb9c87084d05d213b197df687529e9e362027b2fbf9ac0eeff190933",
+    "previous_source_sha256": "16ba2b9921f56bcff73e5b35207e969728aed7cdbaf01faa28211a068e5c62b5"
   }
 }

@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "palak-chana-pinaattikikherneet",
   "source_path": "reseptit/paaruoat/palak-chana-pinaattikikherneet.md",
-  "source_sha256": "9380a485c3d91a46093dfc24d5e6797efd19d1f84cff68b2e57419166497fb3d",
+  "source_sha256": "5e982a20cefd539f6a97b3feb2fe4b1d68d29e7b2c269ef1f9ebde240751b534",
   "decision": "approved",
   "reviewed_by": "Chat 2",
   "reviewed_at": "2026-11-26",
@@ -70,29 +70,29 @@
         "path": "reseptit/paaruoat/palak-chana-pinaattikikherneet.md",
         "language": "fi",
         "slug": "palak-chana-pinaattikikherneet",
-        "sha256": "9380a485c3d91a46093dfc24d5e6797efd19d1f84cff68b2e57419166497fb3d",
-        "semantic_sha256": "5d73c94406ad1fa020a93a8e1f0f1dfa7afe4d17bea8e231e9a8bd411fb20280"
+        "sha256": "5e982a20cefd539f6a97b3feb2fe4b1d68d29e7b2c269ef1f9ebde240751b534",
+        "semantic_sha256": "8219441f93cc72426036354277a9e411a5be1bc2accbf0ede3cf986199cc7128"
       },
       {
         "path": "kaannokset/en/paaruoat/palak-chana-pinaattikikherneet.md",
         "language": "en",
         "slug": "palak-chana-pinaattikikherneet-en",
-        "sha256": "f08dac5654e9e16c38476634559b8e2a79d613ce0a46652d557636ffe3ef9cd6",
-        "semantic_sha256": "6e6362761a7e2d43aec0d3596b00696a36e98abcec11d44c75db455f3822f02a"
+        "sha256": "7d9fb766abfbc473683907700e0d5b4f34fe42f4069e81c1397c77375a197433",
+        "semantic_sha256": "6f0ad00d8dffd0051c07ae975596e0904c0faabd98ef326ed1dd7cbdea804561"
       },
       {
         "path": "kaannokset/sv/paaruoat/palak-chana-pinaattikikherneet.md",
         "language": "sv",
         "slug": "palak-chana-pinaattikikherneet-sv",
-        "sha256": "9b471408d3cababf01d809d95d5355619dce4b0c169a9f90011af02adf564a35",
-        "semantic_sha256": "32fb1ed7a182ff3d8f8069a3cf5d2a007a79d9f27c3b4dd7065654fe8610657d"
+        "sha256": "5262a8da860fd30a052dbb37f3929b61da866bc8147af93c04ebd2fa5caa3691",
+        "semantic_sha256": "6a42246bc434466cf00615efcbcaa12351b88e2dbbfc0ec6ecc6833ca6475cd2"
       },
       {
         "path": "kaannokset/th/paaruoat/palak-chana-pinaattikikherneet.md",
         "language": "th",
         "slug": "palak-chana-pinaattikikherneet-th",
-        "sha256": "c79382be8d45085de8175dbbefd928378b30f87453728d79697fcdb71f3f24a7",
-        "semantic_sha256": "ce7ed6c6157339183728cedc73885026545a04b06ffe5c292751c73041d2287a"
+        "sha256": "0a4ae72d9986a1ac837d8cf9426ba1367e6cc9949312774861ea1b55ab3d7cef",
+        "semantic_sha256": "7cce546e53067aee1ce48bc8006afb674db84082f62fefe51855c1b9d3d9c40f"
       }
     ]
   },
@@ -119,7 +119,7 @@
     },
     "nutrition": {
       "status": "pass",
-      "notes": "7.2dl kypsien valutettujen säilykekikherneiden massa, 11dl ilmavasti mitatun pinaatin massa, 2cm inkiväärin syötävä massa ja mausteseoksen koostumus."
+      "notes": "Makroarvot ovat yleisiin elintarviketietoihin perustuvia arvioita, eivät varmennettuja tuotearvoja. Laskelma ja arvio päivitettiin 2027-01-01."
     },
     "glycemic": {
       "status": "unavailable",
@@ -170,5 +170,15 @@
       }
     ],
     "nutritionCalculationSha256": "2193e8bf9f8676ed89b9b58a957a850e1c05dd93bf89b341792b6379e184eb16"
+  },
+  "nutrition_update": {
+    "reviewed_at": "2027-01-01",
+    "reviewer": "Claude-arvioagentti, ei muutoksen tekijä; käynnistetty tekijän istunnosta",
+    "url": "https://github.com/ozirix-dev/Reseptit/pull/1268#issuecomment-8278489819",
+    "head": "b7098a1810f9e508fae19d1dda82808173f0693b",
+    "decision": "PUBLISH_ESTIMATES",
+    "scope": "Neljä makrokenttää ja niihin liittyvä huomautus. Muut tarkistukset säilyvät aiemman arvion mukaisina. Aiempi päätös arvojen pidättämisestä korvautuu.",
+    "calculation_sha256": "9a20219e6a98471ca91506e4a7a56cf41b928a5dd326dd6e36c63ab549442df9",
+    "previous_source_sha256": "9380a485c3d91a46093dfc24d5e6797efd19d1f84cff68b2e57419166497fb3d"
   }
 }

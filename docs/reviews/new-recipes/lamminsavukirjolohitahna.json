@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "lamminsavukirjolohitahna",
   "source_path": "reseptit/valipalat/lamminsavukirjolohitahna.md",
-  "source_sha256": "bfdd3593df4a18e319663d25fdb20741404cace061a0376a6d92f011e8784f72",
+  "source_sha256": "03ea5ccc910fe2782f0aac8d8414cb5aa3ea65ba1edb6f95a8f7c09d108ade51",
   "decision": "approved",
   "reviewed_by": "Kokki-Codex",
   "reviewed_at": "2026-11-25",
@@ -49,29 +49,29 @@
         "path": "reseptit/valipalat/lamminsavukirjolohitahna.md",
         "language": "fi",
         "slug": "lamminsavukirjolohitahna",
-        "sha256": "bfdd3593df4a18e319663d25fdb20741404cace061a0376a6d92f011e8784f72",
-        "semantic_sha256": "0bfcd3266a74ac8acc950f373e3950bcb9df0f0c5181ddc529786ccc1bd51001"
+        "sha256": "03ea5ccc910fe2782f0aac8d8414cb5aa3ea65ba1edb6f95a8f7c09d108ade51",
+        "semantic_sha256": "9498e65929d354166f7d25ba55cba6978c9214ffa5c80578b36af7e0e2a6f98c"
       },
       {
         "path": "kaannokset/en/valipalat/lamminsavukirjolohitahna.md",
         "language": "en",
         "slug": "lamminsavukirjolohitahna-en",
-        "sha256": "50562c00484515f7fa93a9134ead430fc193e759863d165fc749490d6d94247f",
-        "semantic_sha256": "cb991d2bb701d8e7374fc4d6ba4277f3c60f2b730539ddab606d7130d1d69726"
+        "sha256": "6d7de88c64035e55f97b8249795ffd9b5434da7c29725699cf33a4f3acdf0707",
+        "semantic_sha256": "c92abdd389647a5969a3a552e268e84d47473794f71a7e55011ec81f3e19c897"
       },
       {
         "path": "kaannokset/sv/valipalat/lamminsavukirjolohitahna.md",
         "language": "sv",
         "slug": "lamminsavukirjolohitahna-sv",
-        "sha256": "a59a3caea89aa6e806bef40037c6234de700eaa7021d3f0f7010a7a687df1faa",
-        "semantic_sha256": "98afc8f4af68cd7672ee4f886a7517e01de5a58ddcdcfe08ca38446e381e9362"
+        "sha256": "7ccdfbae0ee01dc5e71d03435cf71dda5d1ffc4764282443d8b072728421e7bf",
+        "semantic_sha256": "0f3f3ebf61bd99b6d1d5fb53b2ab14e2d0e25aeebc9a86fd0f165c3fb487af27"
       },
       {
         "path": "kaannokset/th/valipalat/lamminsavukirjolohitahna.md",
         "language": "th",
         "slug": "lamminsavukirjolohitahna-th",
-        "sha256": "23a33357a0599a69642e0dd2a22ab587a13bd3666d90232dafeb63ec2f6e823a",
-        "semantic_sha256": "e8ffa7432d66cb7be0b38e52ee232d96016287af8d2a3354097d89fd5c9900b9"
+        "sha256": "5e0ea1083211b0d455d080c61d607113d09cce070121c3a2585b7767b43fa0a4",
+        "semantic_sha256": "ac79a0d7969b0cf3ebecfb887b4dcdd5bd7e87c0a68926738d45205c9af3cbbf"
       }
     ],
     "final_independent_delta": "pending"
@@ -99,7 +99,7 @@
     },
     "nutrition": {
       "status": "pass",
-      "notes": "Fineli 33414 jättää kirjolohen polyolit tyhjiksi. Tuorejuuston rasvapitoisuus vaihtelee."
+      "notes": "Makroarvot ovat yleisiin elintarviketietoihin perustuvia arvioita, eivät varmennettuja tuotearvoja. Laskelma ja arvio päivitettiin 2027-01-01."
     },
     "glycemic": {
       "status": "unavailable",
@@ -111,5 +111,15 @@
     "reviewed_at": "2026-11-25",
     "scope": "FI, EN, SV ja TH. Aiempi Chat-2:n sisältökatselmointi ja ehdokkaan kielisidosten vertailu. Lopullinen riippumaton delta odottaa PR-katselmointia.",
     "findings": []
+  },
+  "nutrition_update": {
+    "reviewed_at": "2027-01-01",
+    "reviewer": "Claude-arvioagentti, ei muutoksen tekijä; käynnistetty tekijän istunnosta",
+    "url": "https://github.com/ozirix-dev/Reseptit/pull/1268#issuecomment-8278489819",
+    "head": "b7098a1810f9e508fae19d1dda82808173f0693b",
+    "decision": "PUBLISH_ESTIMATES",
+    "scope": "Neljä makrokenttää ja niihin liittyvä huomautus. Muut tarkistukset säilyvät aiemman arvion mukaisina. Aiempi päätös arvojen pidättämisestä korvautuu.",
+    "calculation_sha256": "b54589bcfeac28185035f42d8c1fc9dc7ea40a509b131f10d679ec3153c916ff",
+    "previous_source_sha256": "bfdd3593df4a18e319663d25fdb20741404cace061a0376a6d92f011e8784f72"
   }
 }

@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "perinteinen-vaniljakastike",
   "source_path": "reseptit/jalkiruoat/perinteinen-vaniljakastike.md",
-  "source_sha256": "80b9f10ca12e98dd7795828d3b0ed94e008fde1bf3945cd66552c31826c70cca",
+  "source_sha256": "eca42989394e7f00550598dc1fbe75222cf28e54f314af873f59162227a05d77",
   "decision": "approved",
   "reviewed_by": "Chat-2",
   "reviewed_at": "2026-11-25",
@@ -38,7 +38,7 @@
     },
     "nutrition": {
       "status": "pass",
-      "notes": "Kanoninen laskenta tarkistettu. Aitoa vaniljaa sisältävän vaniljasokerin kuitua ja polyoleja ei ilmoiteta. Proteiini ja rasva kattavat kaikki ainekset. Chat-2 vahvisti annosarvion ja pidätysten rajauksen tälle katselmoidulle versiolle."
+      "notes": "Makroarvot ovat yleisiin elintarviketietoihin perustuvia arvioita, eivät varmennettuja tuotearvoja. Laskelma ja arvio päivitettiin 2027-01-01."
     },
     "glycemic": {
       "status": "unavailable",
@@ -89,29 +89,29 @@
         "path": "reseptit/jalkiruoat/perinteinen-vaniljakastike.md",
         "language": "fi",
         "slug": "perinteinen-vaniljakastike",
-        "sha256": "80b9f10ca12e98dd7795828d3b0ed94e008fde1bf3945cd66552c31826c70cca",
-        "semantic_sha256": "88d30d4a46e4be656f99275e470a54b762cb8a0b960ff3ba9920d06d670dfc91"
+        "sha256": "eca42989394e7f00550598dc1fbe75222cf28e54f314af873f59162227a05d77",
+        "semantic_sha256": "1f9d9f72e72764d9685bf7234278c3ad74c625005c82b27c8af2ea36d12eb634"
       },
       {
         "path": "kaannokset/en/jalkiruoat/perinteinen-vaniljakastike.md",
         "language": "en",
         "slug": "perinteinen-vaniljakastike-en",
-        "sha256": "434557f49f8b682766943edf1a693c893ccc32ddd484ccce7baf38c2390f1555",
-        "semantic_sha256": "d1deaa79c011a0516115e963bf18f173e9a5969e73dcfe17e5409716e5497eae"
+        "sha256": "5569fef1f8a24033b2dcdb2e7057c7163357999ab223694b13531c2763dc3cc8",
+        "semantic_sha256": "0ab8ccd9ec745cc8c01b83b6cb635b6f20ac5f947783a83bd57de60f5e918b4f"
       },
       {
         "path": "kaannokset/sv/jalkiruoat/perinteinen-vaniljakastike.md",
         "language": "sv",
         "slug": "perinteinen-vaniljakastike-sv",
-        "sha256": "d41d224e0360290b600acb28f96c33f8d45a4c83c30743f9ff7c977a80f5374e",
-        "semantic_sha256": "735ac346531441ffc01d7250611bd8772cd2103dd53a3f87d172b2ee1b5ee209"
+        "sha256": "e06df367e1baecc170f98ed2c2afca42087eb322aa9377943611d170778c5140",
+        "semantic_sha256": "43c1c71508696aad836a554b87cc8ec651b273bf5fe2b2412b32608b24f343c8"
       },
       {
         "path": "kaannokset/th/jalkiruoat/perinteinen-vaniljakastike.md",
         "language": "th",
         "slug": "perinteinen-vaniljakastike-th",
-        "sha256": "07fafa8ecefb8f74034db86646c7a9662de4ac4e74f9d20960650b9554eb503d",
-        "semantic_sha256": "7d647c730ddc008c0c2e04364a69440a5e1b65ecb2499d652634061b3b7e2ea3"
+        "sha256": "d5b32b2260a79bb2b6cf0d369d050cfe203fd3853f6751110aad1dff130a26f0",
+        "semantic_sha256": "52da4080470089416c1c0ffe66a1827e539969f75860ea5b05bf9f2543b0761a"
       }
     ],
     "nutrition_sha256": "fad0b39f7b44276320147a6b37b2d4b440666f1addb54283da450f239909bb47",
@@ -124,5 +124,15 @@
     "reference": "https://github.com/ozirix-dev/Reseptit/pull/993#issuecomment-7154517398",
     "decision": "pass"
   },
-  "review_reference": "https://github.com/ozirix-dev/Reseptit/pull/993#issuecomment-7154517398"
+  "review_reference": "https://github.com/ozirix-dev/Reseptit/pull/993#issuecomment-7154517398",
+  "nutrition_update": {
+    "reviewed_at": "2027-01-01",
+    "reviewer": "Claude-arvioagentti, ei muutoksen tekijä; käynnistetty tekijän istunnosta",
+    "url": "https://github.com/ozirix-dev/Reseptit/pull/1268#issuecomment-8278489819",
+    "head": "b7098a1810f9e508fae19d1dda82808173f0693b",
+    "decision": "PUBLISH_ESTIMATES",
+    "scope": "Neljä makrokenttää ja niihin liittyvä huomautus. Muut tarkistukset säilyvät aiemman arvion mukaisina. Aiempi päätös arvojen pidättämisestä korvautuu.",
+    "calculation_sha256": "944770bbb411c6e608ad6be3595864022d02796afa00c5649e48865000d2dec0",
+    "previous_source_sha256": "80b9f10ca12e98dd7795828d3b0ed94e008fde1bf3945cd66552c31826c70cca"
+  }
 }
