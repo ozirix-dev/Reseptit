@@ -21,25 +21,25 @@ tags:
 - seesami
 image:
   src: leivonnaiset/avokado-perunasampylat.webp
-  alt: Golden avocado potato rolls with a sesame coating, one of which is split
+  alt: Golden brown avocado and potato rolls topped with sesame seeds, one of them cut open
   width: 1600
   height: 900
 ingredients:
 - amount: 180
   unit: g
   item: boiled floury potato
-  note: peeled, boiled without salt, well drained and cooled weight
+  note: weight after peeling, boiling without salt, draining well and cooling
 - amount: 100
   unit: g
   item: ripe avocado
-  note: pulp weight
+  note: weight of the flesh
 - amount: 100
   unit: g
   item: egg without shell
   note: about 2 eggs
 - amount: 35
   unit: g
-  item: unflavored thick Greek yogurt
+  item: thick plain Greek yogurt
 - amount: 5
   unit: g
   item: baking powder
@@ -49,10 +49,10 @@ ingredients:
 - amount: 17
   unit: g
   item: egg yolk
-  note: about one yolk, to lubricate the surface
+  note: about one yolk, for brushing the tops
 - amount: 8
   unit: g
-  item: peeled sesame seeds
+  item: hulled sesame seeds
 source_language: fi
 translation_of: avokado-perunasampylat
 source_recipe: reseptit/leivonnaiset/avokado-perunasampylat.md
@@ -62,19 +62,19 @@ source_recipe: reseptit/leivonnaiset/avokado-perunasampylat.md
 
 ## Description
 
-Small rolls mixed with potato, avocado and Greek yogurt. The surface will be smeared with yolk and sesame seeds. The portion makes six pieces.
+Potato, avocado and Greek yogurt make six small rolls. Brush the tops with egg yolk and sprinkle with sesame seeds before baking.
 
 ## Instructions
 
-1. Preheat the oven to 190 °C with constant heat. Prepare six silicone muffin tins or line the holes of the muffin tray with baking paper.
-2. Mash the cooled potato and avocado with a fork as smooth as possible. In another bowl, whisk the eggs and yogurt lightly.
-3. Mix the egg mixture with the potato-avocado puree. Sprinkle in the baking powder and salt and mix until smooth.
-4. Divide the dough into six pans, about 70 g each, and smooth the surfaces with a spoon. Break the texture of the yolk and spread a thin layer on the surface of the dough. Sprinkle sesame seeds on top.
-5. Bake on medium for about 25-35 minutes. Start checking for doneness at 25 minutes. The rolls are ready when the surface is golden brown, the center has set and the internal temperature is at least 71 °C.
-6. Let it rest in the molds for 10 minutes. Remove to a wire rack and cool before slicing.
+1. Preheat the oven to 190 °C using top and bottom heat. Set out six individual silicone muffin cups, or line six wells of a muffin tin with paper muffin liners.
+2. Mash the cooled potato and avocado with a fork until as smooth as possible. In another bowl, whisk the eggs and yogurt lightly.
+3. Mix the egg mixture into the mashed potato and avocado. Sprinkle in the baking powder and salt and mix until smooth.
+4. Divide the batter among the six cups, about 70 g in each, and smooth the tops with a spoon. Stir the yolk to loosen it, brush a thin layer over the tops and sprinkle with sesame seeds.
+5. Bake on the middle rack for about 25–35 minutes. Start checking at 25 minutes. The rolls are ready when golden brown on top, set in the centre and at least 71 °C inside.
+6. Leave to rest in the cups for 10 minutes. Transfer to a wire rack and let cool before cutting open.
 
 ## Notes
 
-- Inspiration: [Ren Nakamura's Facebook Reel](https://www.facebook.com/reel/1129552859726321). The quantities and the casserole are the adaptation of this recipe. The total time is an estimate, which includes cooking the potatoes and cooling the rolls.
+- Inspiration: [Ren Nakamura's Facebook Reel](https://www.facebook.com/reel/1129552859726321). The quantities and baking in muffin cups are our adaptation. The total time is an estimate that includes boiling the potatoes and cooling the rolls.
 - Contains egg, milk and sesame.
-- The image is a perception image made with artificial intelligence.
+- AI-generated illustration.

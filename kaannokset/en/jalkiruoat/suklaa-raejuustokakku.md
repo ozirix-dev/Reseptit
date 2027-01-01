@@ -20,7 +20,7 @@ tags:
 - pohjaton
 image:
   src: jalkiruoat/suklaa-raejuustokakku.webp
-  alt: Bottomless brown chocolate cottage cheese cake and a cut piece on a light plate
+  alt: Crustless brown chocolate cottage cheese cake and a cut piece on a light plate
   width: 1600
   height: 900
 ingredients:
@@ -39,7 +39,7 @@ ingredients:
 - amount: 16
   unit: g
   item: unsweetened cocoa powder
-  note: about 3 even tbsp
+  note: about 3 level tbsp
 - amount: 63
   unit: g
   item: runny honey
@@ -53,21 +53,21 @@ source_recipe: reseptit/jalkiruoat/suklaa-raejuustokakku.md
 
 ## Description
 
-Cottage cheese and Greek yogurt are pureed into a soft cake mass. Cocoa gives the baseless cake a chocolate taste and honey rounds out the bitterness of the cocoa. The refrigerator-cold cake can be cut into neat pieces.
+Blended cottage cheese and Greek yogurt give this crustless cake a smooth texture. Cocoa gives it a chocolate flavour, and honey softens the bitterness. Chill the cake before slicing for neat pieces.
 
 ## Instructions
 
-1. Preheat the oven to 160 °C with constant heat. Line the bottom of a 16 cm springform pan with baking paper.
-2. Puree the cottage cheese, yogurt, eggs, cocoa and honey in a blender until the mass is smooth. Pour into a pan.
-3. Bake on a medium level for approximately 35–45 minutes. Check the cake for the first time at 35 minutes. The edges should be set and the center should still vibrate a little when moving the pan. Use a thermometer to make sure the center has reached 71°C.
-4. Let the cake cool in the pan on a wire rack for about 30 minutes. Transfer to the refrigerator for at least 4 hours. Remove from pan when cold and cut into four pieces.
+1. Preheat the oven to 160 °C using top and bottom heat. Line the bottom of a springform tin of about 16 cm with baking paper.
+2. Blend the cottage cheese, yogurt, eggs, cocoa and honey until smooth. Pour the batter into the prepared springform tin.
+3. Bake on the middle rack for about 35–45 minutes. Check the cake for the first time at 35 minutes. The edges should be set and the centre may still wobble slightly when you gently move the tin. Check with a thermometer that the centre has reached 71 °C.
+4. Let the cake cool in the tin on a wire rack for about 30 minutes. Transfer to the refrigerator for at least 4 hours. Remove from the tin when cold and cut into four pieces.
 
 ## Notes
 
 - **Allergens** · Contains milk and egg.
-- The video mentions 250 g of cottage cheese, 150 g of yogurt, 2 eggs and a frying temperature of 160 °C. The photo of the finished cake also shows the dark bottom layer. The instructions follow the five ingredients mentioned in the video and produce a bottomless cake. [Cravique Studio's Facebook reel](https://www.facebook.com/reel/1898431937811356)
-- The amounts of cocoa and honey are estimates. The pan size, number of servings, baking time and cooling times were chosen for this recipe. Baking time is an estimate. [Recipe Reels ingredient reviews](https://recipe-reels.com/recipes/1454)
-- The internal temperature is based on the cooking instructions for egg dishes. [FoodSafety.gov](https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures)
-- Baking and cooling were compared to the corresponding cottage cheese-cocoa cake. [Comparison guide](https://divaliciousrecipes.com/chocolate-cottage-cheese-cheesecake/)
-- Honey is not given to children under one year old.
-- The image is a perception image made with artificial intelligence.
+- The video mentions 250 g of cottage cheese, 150 g of yogurt, 2 eggs and a baking temperature of 160 °C. The picture of the finished cake also shows a dark base layer. This recipe follows the five ingredients mentioned in the video and makes a crustless cake. [Cravique Studio's Facebook Reel](https://www.facebook.com/reel/1898431937811356)
+- The amounts of cocoa and honey are estimates. The pan size, number of servings, baking time and cooling times were chosen for this recipe. The baking time is an estimate. [Ingredient estimates from Recipe Reels](https://recipe-reels.com/recipes/1454)
+- The internal temperature is based on cooking guidance for egg dishes. [FoodSafety.gov](https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures)
+- The baking and cooling were compared with a similar cottage cheese and cocoa cake. [Comparison recipe](https://divaliciousrecipes.com/chocolate-cottage-cheese-cheesecake/)
+- Do not give honey to children under one year of age.
+- AI-generated illustration.
