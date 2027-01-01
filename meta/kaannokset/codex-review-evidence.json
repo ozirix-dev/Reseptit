@@ -5854,17 +5854,23 @@
   },
   "chole-bhature:th": {
     "source_hash": "5154801a4292bd32c3b0f9e60c73f774811df8eab716161413963843317a6d6b",
-    "translation_hash": "4bd1033ca0b62aa33a064e4e93681ded4206493ecc6edc14407bf49426aca366",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-40-kielikatselmointi.md. Keitinliemi tulee kikherneistä. 12 tunnin liotus, 30 minuutin lepo ja 180 °C:n paisto säilyvät.",
+    "translation_hash": "28457065b565dbd328056f21802478b96d52ee0022b54a95b9a196b99f15a310",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1256#issuecomment-8269555591",
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "Keitinliemi tulee kikherneistä. 12 tunnin liotus, 30 minuutin lepo ja 180 °C:n paisto säilyvät."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Kikherneiden valutus, hauduttaminen, leipien paisto, mausteseos ja valkosipulinkynnet vastaavat FI-ohjetta."
       }
-    ]
+    ],
+    "correction_pr": 1256
   },
   "dal-makhani:en": {
     "source_hash": "cd5010c2f6ad7c49f978049495034f9d254ea457fae1b3a46dc0cd31be772ac8",
@@ -6964,9 +6970,9 @@
   },
   "lihapullat-kermakastikkeessa-vhh:th": {
     "source_hash": "d05b1da9041cacd150555a4a6e52524be18ab01de55d9924a1a744fb4132612f",
-    "translation_hash": "a0cf74f6c58b3d7951eb985f63bb035df938f3ccca6ac1be711e64098f0e8f0d",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-seuraavat-40-kielikatselmointi.md. Käännökset erottavat taikinan kerman kastikkeen kermasta ja ohjaavat kypsentämään lihapullat kauttaaltaan ennen niiden palauttamista kastikkeeseen.",
+    "translation_hash": "ffc05579b08840e969091568cda46c5f33f2d3b4bd3c7509252237e1de25266a",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1256#issuecomment-8269555591",
     "outcome": "pass",
     "findings": [
       {
@@ -6978,8 +6984,14 @@
         "severity": "P2",
         "status": "fixed",
         "summary": "17.11.2026, toinen julkisen tekstin vertailu FI-ohjeeseen. Mantelijauho, kukkakaalimuusi ja kermakastike säilyvät esittelyssä. Lihaliemi vaikuttaa suolaisuuteen, joten suolaa lisätään maltillisesti. Näyttötekstit: site/scripts/public-recipe-copy-r2.ts."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Kuvaus, kukkakaalin keittäminen ja valutus sekä muusin ainekset vastaavat FI-ohjetta."
       }
-    ]
+    ],
+    "correction_pr": 1256
   },
   "mala-xiang-guo:en": {
     "source_hash": "dd8e94128fda43bf5700c7b4851c38f609ca57f0467274ac226564f3e0c6571e",
@@ -7011,17 +7023,23 @@
   },
   "mala-xiang-guo:th": {
     "source_hash": "dd8e94128fda43bf5700c7b4851c38f609ca57f0467274ac226564f3e0c6571e",
-    "translation_hash": "f50edaeae1b66e10031e3c95ab15de81659ce1e48aabe746b9158e8d1528b6d2",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-seuraavat-40-kielikatselmointi.md. Käännöksissä parsakaali ja lootusjuuri esikeitetään, kana kypsennetään erissä ja tofu sekä kasvikset lisätään lopuksi. Alkuperäisversion makrot puuttuvat.",
+    "translation_hash": "d2b5068bf32a273e9f99394aef8526a3071f0fb7a3f210f8264210c5e5ea981b",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1256#issuecomment-8269555591",
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "Käännöksissä parsakaali ja lootusjuuri esikeitetään, kana kypsennetään erissä ja tofu sekä kasvikset lisätään lopuksi. Alkuperäisversion makrot puuttuvat."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Kuvaus, leikkuutavat, valutus ja valkosipulinkynnet vastaavat FI-ohjetta."
       }
-    ]
+    ],
+    "correction_pr": 1256
   },
   "marokkolainen-couscous:en": {
     "source_hash": "f66e64f223f2a46c9ec58f7ff5ecf0ee26e21c654f76026844a63c43443078fc",
@@ -8184,17 +8202,23 @@
   },
   "samosa:th": {
     "source_hash": "d4c50a32cbae66926b312fe2338325adf9193efa1144c8ab11ee50ce6304f451",
-    "translation_hash": "611b8a55385ad5f13df4cbb6c64cbd7d04ed98d5153ca118433a37e8d323727d",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-seuraavat-60-kielikatselmointi.md. Ohjeet erottavat taikinaöljyn ja friteerausöljyn sekä näyttävät, miten kahdeksasta soikiosta syntyy 16 kartiota.",
+    "translation_hash": "7dcc9068d241b1261bc10730a65abe28c65b019d2f67fdf3595e09e19cc0290a",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1256#issuecomment-8269555591",
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "Ohjeet erottavat taikinaöljyn ja friteerausöljyn sekä näyttävät, miten kahdeksasta soikiosta syntyy 16 kartiota."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Juustokuminan paahtaminen, paistoöljyn lämpötila, valutus ja täytteen herneet vastaavat FI-ohjetta."
       }
-    ]
+    ],
+    "correction_pr": 1256
   },
   "shakshuka:en": {
     "source_hash": "4c2176d980ddaed9d8feabd39dd058aff8762ab44609c35b4ab82361a216972c",
@@ -11986,10 +12010,10 @@
   },
   "ananas-kanelijuoma-sitruunalla:en": {
     "source_hash": "8a23a86d0125901fa97cb11136ab69ce70640d24b51483254c7478c07259ddb0",
-    "translation_hash": "3d5ef2d96f0579031edbeb97c45a87639ac3a407e378bfd3932381c44a6d3dda",
-    "reviewed_at": "2026-11-23",
-    "reference": "docs/reviews/2026-11-23-issue-369-pilot-source-clarifications.md",
-    "correction_pr": 704,
+    "translation_hash": "933254070c76f8bec10729b546b9c738cdb3cf6836f80f5bdf35455dcb1833e2",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1256#issuecomment-8269555591",
+    "correction_pr": 1256,
     "outcome": "pass",
     "findings": [
       {
@@ -12006,6 +12030,11 @@
         "severity": "P2",
         "status": "fixed",
         "summary": "17.11.2026. Tuotannon huomautusten copykorjaus ja muodostetun EN-tekstin vertailu FI-lähteeseen. Vesi- ja kanelimäärän valinta, inkivääriä sisältävän vertailureseptin siivilöinti sekä kanelin ravintoarvojen poisjättö ja 0,35 g/annos on tarkistettu laskenta-aineistosta (0,7 g / 2). TH:n sitruuna on เลมอน myös huomautuksessa ja alt-tekstissä. Aiemmat esittely- ja valmistusohjekorjaukset on verrattu mainin muodostettuun sisältöön. Ainesosat, määrät, työvaiheet, ravintoarvot ja lähdeosoitteet on verrattu FI-lähteeseen. Avoimia havaintoja ei ole."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Julkinen kuvaus ja ohje siirretty käännöstiedostoon, hedelmälihan punnitus selkeytetty."
       }
     ]
   },
@@ -12535,10 +12564,10 @@
   },
   "ananas-kanelijuoma-sitruunalla:sv": {
     "source_hash": "8a23a86d0125901fa97cb11136ab69ce70640d24b51483254c7478c07259ddb0",
-    "translation_hash": "347e478b5a9fd246eb269b3366b7132bcd256d282544b6d5bf79c71111132592",
-    "reviewed_at": "2026-11-23",
-    "reference": "docs/reviews/2026-11-23-issue-369-pilot-source-clarifications.md",
-    "correction_pr": 704,
+    "translation_hash": "4e73f3bdcc9957570aa606f25a031ef2e10a962a75625a031057edb8546eacbf",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1256#issuecomment-8269504636",
+    "correction_pr": 1256,
     "outcome": "pass",
     "findings": [
       {
@@ -12555,6 +12584,11 @@
         "severity": "P2",
         "status": "fixed",
         "summary": "17.11.2026. Tuotannon huomautusten copykorjaus ja muodostetun SV-tekstin vertailu FI-lähteeseen. Vesi- ja kanelimäärän valinta, inkivääriä sisältävän vertailureseptin siivilöinti sekä kanelin ravintoarvojen poisjättö ja 0,35 g/annos on tarkistettu laskenta-aineistosta (0,7 g / 2). TH:n sitruuna on เลมอน myös huomautuksessa ja alt-tekstissä. Aiemmat esittely- ja valmistusohjekorjaukset on verrattu mainin muodostettuun sisältöön. Ainesosat, määrät, työvaiheet, ravintoarvot ja lähdeosoitteet on verrattu FI-lähteeseen. Avoimia havaintoja ei ole."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Julkinen kuvaus ja ohje siirretty käännöstiedostoon, videon mitta on cup."
       }
     ]
   },
@@ -13044,10 +13078,10 @@
   },
   "ananas-kanelijuoma-sitruunalla:th": {
     "source_hash": "8a23a86d0125901fa97cb11136ab69ce70640d24b51483254c7478c07259ddb0",
-    "translation_hash": "888b0b8aac2ea83d6b768e1411274cb97d98f0db8ec5bb5c7c57a8654834a78b",
-    "reviewed_at": "2026-11-23",
-    "reference": "docs/reviews/2026-11-23-issue-369-pilot-source-clarifications.md",
-    "correction_pr": 704,
+    "translation_hash": "868191f5618545db82215a4752ab62f50a2210277289df6a801aad43d1c6ba73",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1256#issuecomment-8269504636",
+    "correction_pr": 1256,
     "outcome": "pass",
     "findings": [
       {
@@ -13069,6 +13103,11 @@
         "severity": "P2",
         "status": "fixed",
         "summary": "17.11.2026. Tuotannon huomautusten copykorjaus ja muodostetun TH-tekstin vertailu FI-lähteeseen. Vesi- ja kanelimäärän valinta, inkivääriä sisältävän vertailureseptin siivilöinti sekä kanelin ravintoarvojen poisjättö ja 0,35 g/annos on tarkistettu laskenta-aineistosta (0,7 g / 2). TH:n sitruuna on เลมอน myös huomautuksessa ja alt-tekstissä. Aiemmat esittely- ja valmistusohjekorjaukset on verrattu mainin muodostettuun sisältöön. Ainesosat, määrät, työvaiheet, ravintoarvot ja lähdeosoitteet on verrattu FI-lähteeseen. Avoimia havaintoja ei ole."
+      },
+      {
+        "severity": "P3",
+        "status": "fixed",
+        "summary": "1.1.2027. Julkinen kuvaus ja ohje siirretty käännöstiedostoon."
       }
     ]
   },

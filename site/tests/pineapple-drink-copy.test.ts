@@ -25,7 +25,7 @@ const preservedDisplay = {
   "en": {
     "description": "Blend fresh pineapple, lemon juice, cold water and a pinch of cinnamon for a refreshing drink. The blended pineapple pulp gives it body.",
     "instructionsText": [
-      "Rinse the pineapple and lemon before cutting. Remove the skin and hard center of the pineapple. Cut and weigh 330 g of pulp. Squeeze lemon juice.",
+      "Rinse the pineapple and lemon before cutting. Remove the skin and hard center of the pineapple. Cut the pineapple into chunks and weigh out 330 g of flesh. Squeeze the lemon.",
       "Measure water and lemon juice into a blender. Add the pineapple chunks and cinnamon. Puree until the drink is as smooth as possible.",
       "Divide the unstrained drink between two glasses and serve cold. If necessary, stir the drink before serving, as the cinnamon may sink to the bottom."
     ]
