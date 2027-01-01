@@ -97,7 +97,7 @@ En snabb wok, känd från Sichuan, där mör kyckling och rostade jordnötter m�
 
 3. Hetta upp en wok, tillsätt oljan och stek kycklingen i omgångar tills den är genomstekt. Lägg åt sidan.
 
-4. Stek chili, vitlök och ingefära hastigt. Lägg tillbaka kycklingen, tillsätt såsen och rör tills den blir glansig.
+4. Stek chili, vitlök och ingefära i cirka 30 sekunder. Lägg tillbaka kycklingen, tillsätt såsen och rör tills den blir glansig.
 
 5. Vänd ner jordnötter och vårlök. Servera med riset.
 

@@ -97,7 +97,7 @@ A quick stir-fry known from Sichuan, where tender chicken and roasted peanuts me
 
 3. Heat a wok, add the oil and fry the chicken in batches until cooked through. Set aside.
 
-4. Fry chilies, garlic and ginger briefly. Return chicken, add sauce and stir until glossy.
+4. Fry the chilies, garlic and ginger for about 30 seconds. Return the chicken to the wok, add the sauce and stir until glossy.
 
 5. Stir in peanuts and spring onion. Serve with the cooked rice.
 

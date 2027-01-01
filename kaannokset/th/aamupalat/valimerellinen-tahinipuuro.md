@@ -39,7 +39,7 @@ tags:
 - "โจ๊ก"
 image:
   src: aamupalat/valimerellinen-tahinipuuro.webp
-  alt: "ภาพอาหาร โจ๊กข้าวโอ๊ตทาฮินีกับส้ม พร้อมเสิร์ฟ"
+  alt: "ภาพประกอบโจ๊กกับมะเดื่อและถั่ว ผลไม้ในสูตรนี้คือส้ม"
   width: 1536
   height: 1024
 carbs_net_per_serving_g: 40.34

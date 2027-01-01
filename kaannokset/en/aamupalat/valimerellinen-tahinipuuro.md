@@ -39,7 +39,7 @@ tags:
 - "porridge"
 image:
   src: aamupalat/valimerellinen-tahinipuuro.webp
-  alt: "Oat porridge with tahini and orange"
+  alt: "Illustration of porridge with figs and nuts; the fruit in this version is orange"
   width: 1536
   height: 1024
 carbs_net_per_serving_g: 40.34

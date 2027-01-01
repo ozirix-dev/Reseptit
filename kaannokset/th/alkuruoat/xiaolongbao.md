@@ -23,10 +23,10 @@ image:
 ingredients:
   - amount: 300
     unit: กรัม
-    item: แป้งสาลีสำหรับทำแป้ง
+    item: แป้งสาลีสำหรับทำแผ่นแป้ง
   - amount: 170
     unit: ml
-    item: น้ำสำหรับทำแป้ง
+    item: น้ำสำหรับทำแผ่นแป้ง
   - amount: 300
     unit: กรัม
     item: หมูบด

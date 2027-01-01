@@ -1885,7 +1885,7 @@
     ]
   },
   "kaannokset/th/alkuruoat/xiaolongbao.md": {
-    "currentSha256": "1bb38806968d1bafba986771c2e6f309a7d8ee14b876abb9bcb1be08dc1e8afd",
+    "currentSha256": "c9796204298a63efda99e2bdea3c51d5402b9ea2d9ddf9061d3ddd814270ba61",
     "historicalSha256": "51ce4d79159ae50049ffbee1e375bcf1c98f512912efb36a202e69d81dc76cb2",
     "inverseEdits": [
       [
@@ -4141,9 +4141,14 @@
     ]
   },
   "kaannokset/th/paaruoat/kung-pao-kana.md": {
-    "currentSha256": "fe05a30a32366811ec9a18af35a5a5537547000d0385e5a4fd1a2bdf32db2fe4",
+    "currentSha256": "3a1365962095814a4adaf4be3c79d88bcfb4a1339f8d03c320ff0b4c67993a9a",
     "historicalSha256": "2f950b26c3efdfaa12f2ce59353a89374439318569759cc7c4255019ac317d4b",
     "inverseEdits": [
+      [
+        99,
+        1,
+        "4. ผัดพริก กระเทียม และขิงสั้น ๆ ใส่ไก่กลับลงไป เติมซอสและผัดจนเงา\n"
+      ],
       [
         89,
         1,
@@ -6115,9 +6120,19 @@
     ]
   },
   "kaannokset/th/alkuruoat/jiaozi.md": {
-    "currentSha256": "15220b42979b58e31e620bec1c0eda6dd7e2eec172fbdd05f84412c8aa46fc96",
+    "currentSha256": "b4b19301656c6300d086e30dcbcb926bb24a34c084889b6518fdb2ae1cf7d59c",
     "historicalSha256": "7cedbc9b10b15e597d78d6bf5d0024f08f35a45d3979eeefd2e68e1ca7907c50",
     "inverseEdits": [
+      [
+        84,
+        1,
+        "2. บีบน้ำส่วนเกินจากกะหล่ำปลี ผสมกับหมูบด ต้นหอม ซีอิ๊ว น้ำมันงา ขิง และเกลือ\n"
+      ],
+      [
+        72,
+        1,
+        "# เกี๊ยวเจียวจือไส้หมูและกะหล่ำปลี\n"
+      ],
       [
         42,
         1,
@@ -6209,9 +6224,14 @@
     ]
   },
   "kaannokset/sv/paaruoat/kung-pao-kana.md": {
-    "currentSha256": "662f6ff7e738e43f2a5be8e038927be70bca15d9525b798a812a464c95f3e125",
+    "currentSha256": "7cff806f9b48d1d9fcedd86d48dd29da2027cd48a36f6490f7c15271cf754a40",
     "historicalSha256": "202a9f5fd7de2176a48909292e5055edb903a7602d35c49558e255096b8c9dbe",
     "inverseEdits": [
+      [
+        99,
+        1,
+        "4. Stek chili, vitlök och ingefära hastigt. Lägg tillbaka kycklingen, tillsätt såsen och rör tills den blir glansig.\n"
+      ],
       [
         89,
         1,
@@ -6265,9 +6285,14 @@
     ]
   },
   "kaannokset/en/paaruoat/kung-pao-kana.md": {
-    "currentSha256": "209bdb0d7af46175669a17450b259188c3482b99657cfb2dd8bc80990a756cad",
+    "currentSha256": "4c2e2b41eb7c8035f5efb225a0f604600d87a4a9fba8d1384084bb26cd643533",
     "historicalSha256": "8ead784f543fb684e4029f591efc6e0e1e5048649e9e704e7d459ae2080c1c35",
     "inverseEdits": [
+      [
+        99,
+        1,
+        "4. Fry chilies, garlic and ginger briefly. Return chicken, add sauce and stir until glossy.\n"
+      ],
       [
         93,
         1,
@@ -7183,7 +7208,7 @@
     ]
   },
   "kaannokset/sv/aamupalat/valimerellinen-tahinipuuro.md": {
-    "currentSha256": "398292098f460eef5f90f6f0ae071ed3ec32d86d522caf2beb91f719df54766b",
+    "currentSha256": "c1a35db293c2efc07045d13812d20a7bd2d87448916ba3cdc9ad34e550cec01a",
     "historicalSha256": "12fbd920785339f4cb12ed9c07c29d7ea4ebe638e0da7f8ee1ee5d54463946ed",
     "inverseEdits": [
       [
@@ -7447,7 +7472,7 @@
     ]
   },
   "kaannokset/en/aamupalat/valimerellinen-tahinipuuro.md": {
-    "currentSha256": "038a7c72d66b97347b8e0df2a31d60a3110081b1fa968b8afbd4dcb9a98b02b7",
+    "currentSha256": "e1964287914404dc7d0e78853030d3a6ca8cd2b70909e46d8d950259d117a7e9",
     "historicalSha256": "e619bc88a15312f868454c472eb8d92253e552d53a7f991aae29fba08f350fd6",
     "inverseEdits": [
       [
@@ -7608,6 +7633,22 @@
         33,
         1,
         "  item: vispgrädde38%\n"
+      ]
+    ]
+  },
+  "kaannokset/th/paaruoat/hapanimela-porsas.md": {
+    "currentSha256": "1f9592874250c22b3253482acedf81cc169c95e195404272cef5437b66255637",
+    "historicalSha256": "1f9592874250c22b3253482acedf81cc169c95e195404272cef5437b66255637",
+    "inverseEdits": []
+  },
+  "kaannokset/th/aamupalat/valimerellinen-tahinipuuro.md": {
+    "currentSha256": "5deae70c7fa41935bd512f94c82ca519e6aa41dfaf313405e9bc9a91f89b9360",
+    "historicalSha256": "14e2af6b02a0875c393b682f6dc9fd2d1d87774a8d4e782b981870a86f4ba891",
+    "inverseEdits": [
+      [
+        41,
+        1,
+        "  alt: \"ภาพอาหาร โจ๊กข้าวโอ๊ตทาฮินีกับส้ม พร้อมเสิร์ฟ\"\n"
       ]
     ]
   }
