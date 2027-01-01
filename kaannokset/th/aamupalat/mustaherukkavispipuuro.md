@@ -15,10 +15,10 @@ cooking_method:
 - keittäminen
 - vatkaaminen
 tags: []
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 29
+carbs_total_per_serving_g: 31.91
+protein_per_serving_g: 3.31
+fat_per_serving_g: 0.62
 image:
   src: aamupalat/mustaherukkavispipuuro.webp
   alt: โจ๊กเซโมลินาตีฟูสีม่วงจากแบล็กเคอร์แรนต์ในถ้วยขนม

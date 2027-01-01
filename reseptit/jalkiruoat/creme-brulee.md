@@ -9,10 +9,10 @@ servings: 4
 time_total_min: 240
 difficulty: "keskitaso"
 main_ingredient: ["kerma"]
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 18.24
+carbs_total_per_serving_g: 18.24
+protein_per_serving_g: 5.49
+fat_per_serving_g: 37.56
 translation_languages: ["en","sv","th"]
 translation_status: {"en":"draft","sv":"draft","th":"draft"}
 image:

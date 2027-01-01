@@ -52,6 +52,11 @@ ingredients:
   - amount: 0.5
     unit: "g"
     item: "ลูกจันทน์เทศป่น"
+carbs_net_per_serving_g: 23.07
+carbs_total_per_serving_g: 26.43
+protein_per_serving_g: 4.11
+fat_per_serving_g: 5.81
+
 ---
 
 # แครอตอบกับข้าวแบบฟินแลนด์

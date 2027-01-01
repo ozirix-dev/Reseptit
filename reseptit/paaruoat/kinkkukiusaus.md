@@ -52,6 +52,11 @@ ingredients:
   - amount: 1
     unit: "g"
     item: "rouhittua mustapippuria"
+carbs_net_per_serving_g: 29.74
+carbs_total_per_serving_g: 33.17
+protein_per_serving_g: 12.37
+fat_per_serving_g: 12.62
+
 ---
 
 # Kinkkukiusaus

@@ -44,6 +44,11 @@ ingredients:
   - amount: 4
     unit: g
     item: "salt"
+carbs_net_per_serving_g: 20.87
+carbs_total_per_serving_g: 32.54
+protein_per_serving_g: 10.75
+fat_per_serving_g: 6.18
+
 ---
 
 # Tomato and White Bean Stew

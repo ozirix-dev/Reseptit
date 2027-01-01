@@ -39,6 +39,11 @@ ingredients:
     unit: g
     item: vastapuristettua sitruunamehua
     note: noin yhdestä sitruunasta
+carbs_net_per_serving_g: 22.04
+carbs_total_per_serving_g: 24.25
+protein_per_serving_g: 2.92
+fat_per_serving_g: 6.16
+
 ---
 
 # Avokado-banaanijäätelö jogurtilla

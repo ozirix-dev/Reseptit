@@ -12,10 +12,10 @@ time_total_min: 90
 difficulty: "helppo"
 main_ingredient: ["linssi","tomaatti"]
 cooking_method: ["haudutus"]
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 102.37
+carbs_total_per_serving_g: 119.05
+protein_per_serving_g: 31.47
+fat_per_serving_g: 11.19
 image:
   src: paaruoat/linssibolognese.webp
   alt: "Spagettia, jonka päällä on tomaattista linssikastiketta"

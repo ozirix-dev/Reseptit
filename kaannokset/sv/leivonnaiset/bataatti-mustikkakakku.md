@@ -53,6 +53,11 @@ ingredients:
 source_language: fi
 translation_of: bataatti-mustikkakakku
 source_recipe: reseptit/leivonnaiset/bataatti-mustikkakakku.md
+carbs_net_per_serving_g: 18.59
+carbs_total_per_serving_g: 20.7
+protein_per_serving_g: 5.04
+fat_per_serving_g: 3.08
+
 ---
 
 # Mjölfri sötpotatiskaka med blåbär

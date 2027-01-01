@@ -19,9 +19,9 @@ image:
   alt: "Löksoppa i en skål med gratinerat ostbröd; AI-illustration"
   width: 960
   height: 640
-carbs_net_per_serving_g: 27.75
-protein_per_serving_g: 12.65
-fat_per_serving_g: 14.51
+carbs_net_per_serving_g: 26
+protein_per_serving_g: 12.51
+fat_per_serving_g: 14.45
 ingredients:
   - amount: 650
     unit: g
@@ -44,6 +44,8 @@ ingredients:
   - amount: 100
     unit: g
     item: "emmentalerost (cirka 27–30 % fett)"
+carbs_total_per_serving_g: 29.02
+
 ---
 
 # Löksoppa med ostbröd

@@ -1,56 +1,246 @@
 {
   "recipeId": "tattarigaletit",
   "sourceHash": "630c146760eb7c6babd9e0eaf4f1a3241dcd51b99b2e8e5609c69796509ffe41",
-  "calculatedAt": "2026-11-25",
+  "calculatedAt": "2027-01-01",
+  "batchId": "batch-33321",
   "servings": 10,
-  "scope": "Yksi reseptin määrittelemä annos. Ravintoarvio pidätetään puuttuvan lähdenäytön vuoksi.",
+  "scope": "Raw-ingredient estimate for the recipe as published, divided into equal servings. Generic food rows represent unnamed products. Kitchen measures, cooking losses and serving yield were not weighed.",
   "reviewerStatus": "AUTOMATED ONLY",
   "carbohydrateOutput": "AVAILABLE_EXCLUDING_FIBRE",
   "ingredients": [
     {
+      "item": "tattarijauhoja",
       "amount": 120,
       "unit": "g",
-      "item": "tattarijauhoja",
-      "excludedReason": "Koko annoksen laskennan lähdenäyttö on keskeneräinen."
+      "state": "raw-fineli-161",
+      "matchEvidence": "JAUHO, TATTARISUURIMO TAI -JAUHO + F32081 polyol reference: Fineli 161 leaves polyols blank. Fineli Release 20 32081 (MURO, TATTARIHIUTALE, TOP FOOD SUN FLAKES) reports polyols 0 g/100 g for the same grain and is used as the polyol reference. All other values are Fineli 161.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All ingredient mass is counted as eaten; no discarded liquid or trimming is deducted.",
+      "record": {
+        "id": "fineli-161-with-afcd-F32081-polyol-2027-01-01",
+        "name": "JAUHO, TATTARISUURIMO TAI -JAUHO + F32081 polyol reference",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/161",
+        "retrievedAt": "2027-01-01",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "raw-fineli-161",
+        "basis": "per100g-edible",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli 161 leaves polyols blank. Fineli Release 20 32081 (MURO, TATTARIHIUTALE, TOP FOOD SUN FLAKES) reports polyols 0 g/100 g for the same grain and is used as the polyol reference. All other values are Fineli 161.",
+        "per100g": {
+          "carbohydrate": 60.45,
+          "fibre": 5.8,
+          "polyols": 0,
+          "protein": 13,
+          "fat": 2
+        }
+      }
     },
     {
+      "item": "hienoa suolaa",
       "amount": 0.75,
       "unit": "tl",
-      "item": "hienoa suolaa",
-      "excludedReason": "Koko annoksen laskennan lähdenäyttö on keskeneräinen."
+      "state": "excluded",
+      "matchEvidence": "Salt contains none of the four macronutrients.",
+      "edibleFraction": 1,
+      "edibleEvidence": "Ingredient basis is the documented edible amount",
+      "retainedFraction": 1,
+      "retentionEvidence": "All ingredient mass is included; no discarded cooking liquid or fat",
+      "excludedReason": "Salt",
+      "omissionImpactUpperBoundPerServing": {
+        "kcal": 0,
+        "netCarbohydrate": 0,
+        "totalCarbohydrate": 0,
+        "protein": 0,
+        "fat": 0
+      },
+      "omissionImpactEvidence": "Contains no carbohydrate, fibre, polyols, protein or fat."
     },
     {
+      "item": "isoa kananmunaa",
       "amount": 2,
       "unit": "kpl",
-      "item": "isoa kananmunaa",
-      "excludedReason": "Koko annoksen laskennan lähdenäyttö on keskeneräinen."
+      "state": "RAW",
+      "matchEvidence": "Fineli 858 KANANMUNA, KUORETON.",
+      "gramsPerUnit": 55,
+      "conversionEvidence": "Kitchen-measure mass used in this repository: 1 kpl = 55 g. Estimated household measure, not weighed.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All ingredient mass is counted as eaten; no discarded liquid or trimming is deducted.",
+      "record": {
+        "id": "fineli-858-release-20",
+        "name": "KANANMUNA, KUORETON",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/858",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "RAW",
+        "basis": "per100g-edible",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 0.3,
+          "FIBT": 0,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
+        "per100g": {
+          "carbohydrate": 0.3,
+          "fibre": 0,
+          "polyols": 0,
+          "protein": 12.61,
+          "fat": 9.24
+        }
+      }
     },
     {
+      "item": "maitoa",
       "amount": 227,
       "unit": "g",
-      "item": "maitoa",
-      "excludedReason": "Koko annoksen laskennan lähdenäyttö on keskeneräinen."
+      "state": "IND",
+      "matchEvidence": "Fineli 33466 MAITO, KESKIARVO, D-VITAMIINIA 1 UG. Average drinking milk, because the recipe does not fix the fat content.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All ingredient mass is counted as eaten; no discarded liquid or trimming is deducted.",
+      "record": {
+        "id": "fineli-33466-release-20",
+        "name": "MAITO, KESKIARVO, D-VITAMIINIA 1 UG",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/33466",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "IND",
+        "basis": "per100g-edible",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 4.833,
+          "FIBT": 0,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
+        "per100g": {
+          "carbohydrate": 4.833,
+          "fibre": 0,
+          "polyols": 0,
+          "protein": 3.02,
+          "fat": 1.7
+        }
+      }
     },
     {
+      "item": "sulatettua suolatonta voita",
       "amount": 14,
       "unit": "g",
-      "item": "sulatettua suolatonta voita",
-      "excludedReason": "Koko annoksen laskennan lähdenäyttö on keskeneräinen."
+      "state": "IND",
+      "matchEvidence": "Fineli 576 VOI, SUOLATON.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed fat is counted as eaten. Fat left in the pan or dish is an unmeasured loss.",
+      "record": {
+        "id": "fineli-576-release-20",
+        "name": "VOI, SUOLATON",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/576",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "IND",
+        "basis": "per100g-edible",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 0.8,
+          "FIBT": 0,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
+        "per100g": {
+          "carbohydrate": 0.8,
+          "fibre": 0,
+          "polyols": 0,
+          "protein": 1.19,
+          "fat": 81.3
+        }
+      }
     },
     {
+      "item": "vettä",
       "amount": 80,
       "unit": "ml",
-      "item": "vettä",
-      "excludedReason": "Koko annoksen laskennan lähdenäyttö on keskeneräinen."
+      "state": "excluded",
+      "matchEvidence": "Water contains none of the four macronutrients.",
+      "edibleFraction": 1,
+      "edibleEvidence": "Ingredient basis is the documented edible amount",
+      "retainedFraction": 1,
+      "retentionEvidence": "All ingredient mass is included; no discarded cooking liquid or fat",
+      "excludedReason": "Water",
+      "omissionImpactUpperBoundPerServing": {
+        "kcal": 0,
+        "netCarbohydrate": 0,
+        "totalCarbohydrate": 0,
+        "protein": 0,
+        "fat": 0
+      },
+      "omissionImpactEvidence": "Contains no carbohydrate, fibre, polyols, protein or fat."
     },
     {
+      "item": "rypsiöljyä paistamiseen",
       "amount": 10,
       "unit": "ml",
-      "item": "rypsiöljyä paistamiseen",
-      "excludedReason": "Koko annoksen laskennan lähdenäyttö on keskeneräinen."
+      "state": "IND",
+      "matchEvidence": "Fineli 541 RUOKAÖLJY KESKIARVO, 87 % RYPSI- 8 % AURINGONKUKKA- JA 5% OLIIVIÖLJY. Rapeseed-based cooking oil.",
+      "gramsPerUnit": 0.9,
+      "conversionEvidence": "Fineli portion mass: 1 ml = 0.9 g. Estimated household measure, not weighed.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed fat is counted as eaten. Fat left in the pan or dish is an unmeasured loss.",
+      "record": {
+        "id": "fineli-541-release-20",
+        "name": "RUOKAÖLJY KESKIARVO, 87 % RYPSI- 8 % AURINGONKUKKA- JA 5% OLIIVIÖLJY",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/541",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "IND",
+        "basis": "per100g-edible",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 0,
+          "FIBT": 0,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
+        "per100g": {
+          "carbohydrate": 0,
+          "fibre": 0,
+          "polyols": 0,
+          "protein": 0,
+          "fat": 99.9
+        }
+      }
     }
-  ],
-  "publicationStatus": "WITHHELD_SOURCE_INCOMPLETE",
-  "withholdingReason": "Finelin tattarituotteen 161 polyolit ovat tyhjät. Paistorasvan toteutunut määrä avoin.",
-  "batchId": "batch-33311"
+  ]
 }

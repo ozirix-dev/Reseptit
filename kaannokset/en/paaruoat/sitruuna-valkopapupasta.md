@@ -13,10 +13,10 @@ time_total_min: 25
 difficulty: "easy"
 main_ingredient: ["valkopapu","pasta","sitruuna"]
 cooking_method: ["keittaminen"]
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 76.56
+carbs_total_per_serving_g: 87.4
+protein_per_serving_g: 19.28
+fat_per_serving_g: 2.39
 image:
   src: paaruoat/sitruuna-valkopapupasta.webp
   alt: "A bowl of pasta with white beans and leafy greens"

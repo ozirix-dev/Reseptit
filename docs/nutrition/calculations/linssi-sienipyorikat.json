@@ -1,111 +1,558 @@
 {
   "recipeId": "linssi-sienipyorikat",
   "sourceHash": "a7c34d26cb5784c312977f5077ea31ae6a5bf848a307f274b7c8fca89cf9b5ce",
-  "calculatedAt": "2026-11-26",
+  "calculatedAt": "2027-01-01",
+  "batchId": "batch-33322",
   "servings": 4,
-  "scope": "Yksi reseptin määrittelemä annos. Ravintoarvot pidätetään puuttuvan lähdenäytön vuoksi.",
+  "scope": "Raw-ingredient estimate for the recipe as published, divided into equal servings. Generic food rows represent unnamed products. Kitchen measures, cooking losses and serving yield were not weighed.",
   "reviewerStatus": "AUTOMATED ONLY",
   "carbohydrateOutput": "AVAILABLE_EXCLUDING_FIBRE",
   "ingredients": [
     {
-      "amount": 120,
-      "unit": "ml",
       "item": "kuivia vihreitä linssejä",
-      "excludedReason": "Koko annoksen laskennan lähdenäyttö on keskeneräinen."
-    },
-    {
       "amount": 120,
       "unit": "ml",
-      "item": "hienonnettua sipulia",
-      "excludedReason": "Koko annoksen laskennan lähdenäyttö on keskeneräinen."
+      "state": "DRIE",
+      "matchEvidence": "Fineli 399 LINSSI, VIHREÄ/RUSKEA, KUIVATTU.",
+      "gramsPerUnit": 0.8,
+      "conversionEvidence": "Fineli portion mass: 1 ml = 0.8 g. Estimated household measure, not weighed.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All ingredient mass is counted as eaten; no discarded liquid or trimming is deducted.",
+      "record": {
+        "id": "fineli-399-release-20",
+        "name": "LINSSI, VIHREÄ/RUSKEA, KUIVATTU",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/399",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "DRIE",
+        "basis": "per100g-edible",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 45.7,
+          "FIBT": 8.9,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
+        "per100g": {
+          "carbohydrate": 45.7,
+          "fibre": 8.9,
+          "polyols": 0,
+          "protein": 24.38,
+          "fat": 1.13
+        }
+      }
     },
     {
+      "item": "hienonnettua sipulia",
+      "amount": 120,
+      "unit": "ml",
+      "state": "RAW",
+      "matchEvidence": "Fineli 335 SIPULI, KELTASIPULI.",
+      "gramsPerUnit": 0.9,
+      "conversionEvidence": "Fineli portion mass: 1 ml = 0.9 g. Estimated household measure, not weighed.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All ingredient mass is counted as eaten; no discarded liquid or trimming is deducted.",
+      "record": {
+        "id": "fineli-335-release-20",
+        "name": "SIPULI, KELTASIPULI",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/335",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "RAW",
+        "basis": "per100g-edible",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 4.8,
+          "FIBT": 1.2,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
+        "per100g": {
+          "carbohydrate": 4.8,
+          "fibre": 1.2,
+          "polyols": 0,
+          "protein": 1.25,
+          "fat": 0.1
+        }
+      }
+    },
+    {
+      "item": "valkosipulinkynttä",
       "amount": 2,
       "unit": "kpl",
-      "item": "valkosipulinkynttä",
-      "excludedReason": "Koko annoksen laskennan lähdenäyttö on keskeneräinen."
+      "state": "as listed in AFCD: Garlic, peeled, fresh, raw",
+      "matchEvidence": "AFCD Garlic, peeled, fresh, raw.",
+      "gramsPerUnit": 3,
+      "conversionEvidence": "Kitchen-measure mass used in this repository: 1 kpl = 3 g. Estimated household measure, not weighed.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All ingredient mass is counted as eaten; no discarded liquid or trimming is deducted.",
+      "record": {
+        "id": "afcd-F004193-release-3",
+        "name": "Garlic, peeled, fresh, raw",
+        "sourceUrl": "https://www.foodstandards.gov.au/science-data/monitoringnutrition/afcd",
+        "retrievedAt": "2026-10-24",
+        "licence": "FSANZ AFCD Release 3; CC BY-SA 3.0 Australia; Australian data limitation applies",
+        "state": "as listed in AFCD: Garlic, peeled, fresh, raw",
+        "basis": "per100g-as-sold",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "AFCD paired available carbohydrate with/without sugar alcohols",
+        "per100g": {
+          "carbohydrate": 10.2,
+          "fibre": 16.9,
+          "polyols": 0,
+          "protein": 6.1,
+          "fat": 2.8
+        }
+      }
     },
     {
+      "item": "viljeltyjä herkkusieniä",
       "amount": 225,
       "unit": "g",
-      "item": "viljeltyjä herkkusieniä",
-      "excludedReason": "Koko annoksen laskennan lähdenäyttö on keskeneräinen."
+      "state": "as listed in AFCD: Mushroom, common, fresh, raw",
+      "matchEvidence": "AFCD Mushroom, common, fresh, raw. Raw common cultivated mushroom; AFCD row used because Fineli 345 leaves polyols blank. Its reported polyols are included in total carbohydrate.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All ingredient mass is counted as eaten; no discarded liquid or trimming is deducted.",
+      "record": {
+        "id": "afcd-F005946-release-3",
+        "name": "Mushroom, common, fresh, raw",
+        "sourceUrl": "https://www.foodstandards.gov.au/science-data/monitoringnutrition/afcd",
+        "retrievedAt": "2026-10-24",
+        "licence": "FSANZ AFCD Release 3; CC BY-SA 3.0 Australia; Australian data limitation applies",
+        "state": "as listed in AFCD: Mushroom, common, fresh, raw",
+        "basis": "per100g-as-sold",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "AFCD paired available carbohydrate with/without sugar alcohols",
+        "per100g": {
+          "carbohydrate": 0.8,
+          "fibre": 1.4,
+          "polyols": 1.2,
+          "protein": 2.2,
+          "fat": 0.8
+        }
+      }
     },
     {
-      "amount": 120,
-      "unit": "ml",
       "item": "kaurahiutaleita",
-      "excludedReason": "Koko annoksen laskennan lähdenäyttö on keskeneräinen."
-    },
-    {
       "amount": 120,
       "unit": "ml",
-      "item": "saksanpähkinöitä",
-      "excludedReason": "Koko annoksen laskennan lähdenäyttö on keskeneräinen."
+      "state": "as listed in AFCD: Oats, rolled, uncooked",
+      "matchEvidence": "AFCD Oats, rolled, uncooked. Plain rolled oats, same food and dry state; the AFCD row is used because the Fineli oat row leaves polyols blank.",
+      "gramsPerUnit": 0.4,
+      "conversionEvidence": "Kitchen-measure mass used in this repository: 1 ml = 0.4 g. Estimated household measure, not weighed.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All ingredient mass is counted as eaten; no discarded liquid or trimming is deducted.",
+      "record": {
+        "id": "afcd-F006143-release-3",
+        "name": "Oats, rolled, uncooked",
+        "sourceUrl": "https://www.foodstandards.gov.au/science-data/monitoringnutrition/afcd",
+        "retrievedAt": "2026-10-24",
+        "licence": "FSANZ AFCD Release 3; CC BY-SA 3.0 Australia; Australian data limitation applies",
+        "state": "as listed in AFCD: Oats, rolled, uncooked",
+        "basis": "per100g-as-sold",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "AFCD paired available carbohydrate with/without sugar alcohols",
+        "per100g": {
+          "carbohydrate": 54.5,
+          "fibre": 9.5,
+          "polyols": 0,
+          "protein": 12.2,
+          "fat": 9.5
+        }
+      }
     },
     {
+      "item": "saksanpähkinöitä",
+      "amount": 120,
+      "unit": "ml",
+      "state": "RAW",
+      "matchEvidence": "Fineli 376 PÄHKINÄ, SAKSANPÄHKINÄ.",
+      "gramsPerUnit": 0.6,
+      "conversionEvidence": "Fineli portion mass: 1 ml = 0.6 g. Estimated household measure, not weighed.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All ingredient mass is counted as eaten; no discarded liquid or trimming is deducted.",
+      "record": {
+        "id": "fineli-376-release-20",
+        "name": "PÄHKINÄ, SAKSANPÄHKINÄ",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/376",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "RAW",
+        "basis": "per100g-edible",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 3.2,
+          "FIBT": 5.2,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
+        "per100g": {
+          "carbohydrate": 3.2,
+          "fibre": 5.2,
+          "polyols": 0,
+          "protein": 15.23,
+          "fat": 65.21
+        }
+      }
+    },
+    {
+      "item": "jauhettua pellavansiementä",
       "amount": 15,
       "unit": "ml",
-      "item": "jauhettua pellavansiementä",
-      "excludedReason": "Koko annoksen laskennan lähdenäyttö on keskeneräinen."
+      "state": "DRIE",
+      "matchEvidence": "Fineli 30991 PELLAVANSIEMEN, KOKONAINEN.",
+      "gramsPerUnit": 0.65,
+      "conversionEvidence": "Fineli portion mass: 1 ml = 0.65 g. Estimated household measure, not weighed.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All ingredient mass is counted as eaten; no discarded liquid or trimming is deducted.",
+      "record": {
+        "id": "fineli-30991-release-20",
+        "name": "PELLAVANSIEMEN, KOKONAINEN",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/30991",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "DRIE",
+        "basis": "per100g-edible",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 2.418,
+          "FIBT": 26.4,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
+        "per100g": {
+          "carbohydrate": 2.418,
+          "fibre": 26.4,
+          "polyols": 0,
+          "protein": 22.1,
+          "fat": 43.8
+        }
+      }
     },
     {
+      "item": "vettä pellavaseokseen",
       "amount": 45,
       "unit": "ml",
-      "item": "vettä pellavaseokseen",
-      "excludedReason": "Koko annoksen laskennan lähdenäyttö on keskeneräinen."
+      "state": "excluded",
+      "matchEvidence": "Water contains none of the four macronutrients.",
+      "edibleFraction": 1,
+      "edibleEvidence": "Ingredient basis is the documented edible amount",
+      "retainedFraction": 1,
+      "retentionEvidence": "All ingredient mass is included; no discarded cooking liquid or fat",
+      "excludedReason": "Water",
+      "omissionImpactUpperBoundPerServing": {
+        "kcal": 0,
+        "netCarbohydrate": 0,
+        "totalCarbohydrate": 0,
+        "protein": 0,
+        "fat": 0
+      },
+      "omissionImpactEvidence": "Contains no carbohydrate, fibre, polyols, protein or fat."
     },
     {
+      "item": "tuoretta pinaattia",
       "amount": 120,
       "unit": "ml",
-      "item": "tuoretta pinaattia",
-      "excludedReason": "Koko annoksen laskennan lähdenäyttö on keskeneräinen."
+      "state": "RAW",
+      "matchEvidence": "Fineli 33456 PINAATTI.",
+      "gramsPerUnit": 0.5,
+      "conversionEvidence": "Fineli portion mass: 1 ml = 0.5 g. Estimated household measure, not weighed.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All ingredient mass is counted as eaten; no discarded liquid or trimming is deducted.",
+      "record": {
+        "id": "fineli-33456-release-20",
+        "name": "PINAATTI",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/33456",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "RAW",
+        "basis": "per100g-edible",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 0.25,
+          "FIBT": 1.3,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
+        "per100g": {
+          "carbohydrate": 0.25,
+          "fibre": 1.3,
+          "polyols": 0,
+          "protein": 2.1,
+          "fat": 0.56
+        }
+      }
     },
     {
-      "amount": 60,
-      "unit": "ml",
       "item": "tuoretta persiljaa",
-      "excludedReason": "Koko annoksen laskennan lähdenäyttö on keskeneräinen."
-    },
-    {
       "amount": 60,
       "unit": "ml",
+      "state": "RAW",
+      "matchEvidence": "Fineli 333 PERSILJA.",
+      "gramsPerUnit": 0.15,
+      "conversionEvidence": "Kitchen-measure mass used in this repository: 1 ml = 0.15 g. Estimated household measure, not weighed.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All ingredient mass is counted as eaten; no discarded liquid or trimming is deducted.",
+      "record": {
+        "id": "fineli-333-release-20",
+        "name": "PERSILJA",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/333",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "RAW",
+        "basis": "per100g-edible",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 1.1,
+          "FIBT": 2.9,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
+        "per100g": {
+          "carbohydrate": 1.1,
+          "fibre": 2.9,
+          "polyols": 0,
+          "protein": 1.38,
+          "fat": 0.2
+        }
+      }
+    },
+    {
       "item": "tuoretta basilikaa",
-      "excludedReason": "Koko annoksen laskennan lähdenäyttö on keskeneräinen."
+      "amount": 60,
+      "unit": "ml",
+      "state": "as listed in AFCD: Basil, green, fresh, raw",
+      "matchEvidence": "AFCD Basil, green, fresh, raw.",
+      "gramsPerUnit": 0.2,
+      "conversionEvidence": "Kitchen-measure mass used in this repository: 1 ml = 0.2 g. Estimated household measure, not weighed.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All ingredient mass is counted as eaten; no discarded liquid or trimming is deducted.",
+      "record": {
+        "id": "afcd-F000396-release-3",
+        "name": "Basil, green, fresh, raw",
+        "sourceUrl": "https://www.foodstandards.gov.au/science-data/monitoringnutrition/afcd",
+        "retrievedAt": "2026-10-24",
+        "licence": "FSANZ AFCD Release 3; CC BY-SA 3.0 Australia; Australian data limitation applies",
+        "state": "as listed in AFCD: Basil, green, fresh, raw",
+        "basis": "per100g-as-sold",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "AFCD paired available carbohydrate with/without sugar alcohols",
+        "per100g": {
+          "carbohydrate": 0.2,
+          "fibre": 3.3,
+          "polyols": 0,
+          "protein": 2.6,
+          "fat": 0.5
+        }
+      }
     },
     {
-      "amount": 2.5,
-      "unit": "ml",
       "item": "kuivattua oreganoa",
-      "excludedReason": "Koko annoksen laskennan lähdenäyttö on keskeneräinen."
-    },
-    {
       "amount": 2.5,
       "unit": "ml",
+      "state": "as listed in AFCD: Oregano, dried",
+      "matchEvidence": "AFCD Oregano, dried.",
+      "gramsPerUnit": 0.2,
+      "conversionEvidence": "Kitchen-measure mass used in this repository: 1 ml = 0.2 g. Estimated household measure, not weighed.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All ingredient mass is counted as eaten; no discarded liquid or trimming is deducted.",
+      "record": {
+        "id": "afcd-F006281-release-3",
+        "name": "Oregano, dried",
+        "sourceUrl": "https://www.foodstandards.gov.au/science-data/monitoringnutrition/afcd",
+        "retrievedAt": "2026-10-24",
+        "licence": "FSANZ AFCD Release 3; CC BY-SA 3.0 Australia; Australian data limitation applies",
+        "state": "as listed in AFCD: Oregano, dried",
+        "basis": "per100g-as-sold",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "AFCD paired available carbohydrate with/without sugar alcohols",
+        "per100g": {
+          "carbohydrate": 26.4,
+          "fibre": 42.5,
+          "polyols": 0,
+          "protein": 9,
+          "fat": 4.3
+        }
+      }
+    },
+    {
       "item": "kuivattua timjamia",
-      "excludedReason": "Koko annoksen laskennan lähdenäyttö on keskeneräinen."
+      "amount": 2.5,
+      "unit": "ml",
+      "state": "as listed in AFCD: Thyme, dried, ground",
+      "matchEvidence": "AFCD Thyme, dried, ground.",
+      "gramsPerUnit": 0.1,
+      "conversionEvidence": "Kitchen-measure mass used in this repository: 1 ml = 0.1 g. Estimated household measure, not weighed.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All ingredient mass is counted as eaten; no discarded liquid or trimming is deducted.",
+      "record": {
+        "id": "afcd-F009160-release-3",
+        "name": "Thyme, dried, ground",
+        "sourceUrl": "https://www.foodstandards.gov.au/science-data/monitoringnutrition/afcd",
+        "retrievedAt": "2026-10-24",
+        "licence": "FSANZ AFCD Release 3; CC BY-SA 3.0 Australia; Australian data limitation applies",
+        "state": "as listed in AFCD: Thyme, dried, ground",
+        "basis": "per100g-as-sold",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "AFCD paired available carbohydrate with/without sugar alcohols",
+        "per100g": {
+          "carbohydrate": 26.9,
+          "fibre": 37,
+          "polyols": 0,
+          "protein": 9.1,
+          "fat": 7.4
+        }
+      }
     },
     {
-      "amount": 15,
-      "unit": "ml",
       "item": "sherryviinietikkaa",
-      "excludedReason": "Koko annoksen laskennan lähdenäyttö on keskeneräinen."
-    },
-    {
       "amount": 15,
       "unit": "ml",
-      "item": "kookosöljyä",
-      "excludedReason": "Koko annoksen laskennan lähdenäyttö on keskeneräinen."
+      "state": "as listed in AFCD: Vinegar (except balsamic vinegar)",
+      "matchEvidence": "AFCD Vinegar (except balsamic vinegar).",
+      "gramsPerUnit": 1,
+      "conversionEvidence": "Kitchen-measure mass used in this repository: 1 ml = 1 g. Estimated household measure, not weighed.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All ingredient mass is counted as eaten; no discarded liquid or trimming is deducted.",
+      "record": {
+        "id": "afcd-F009498-release-3",
+        "name": "Vinegar (except balsamic vinegar)",
+        "sourceUrl": "https://www.foodstandards.gov.au/science-data/monitoringnutrition/afcd",
+        "retrievedAt": "2026-10-24",
+        "licence": "FSANZ AFCD Release 3; CC BY-SA 3.0 Australia; Australian data limitation applies",
+        "state": "as listed in AFCD: Vinegar (except balsamic vinegar)",
+        "basis": "per100g-as-sold",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "AFCD paired available carbohydrate with/without sugar alcohols",
+        "per100g": {
+          "carbohydrate": 0,
+          "fibre": 0,
+          "polyols": 0,
+          "protein": 0,
+          "fat": 0
+        }
+      }
     },
     {
+      "item": "kookosöljyä",
+      "amount": 15,
+      "unit": "ml",
+      "state": "as listed in AFCD: Oil, coconut",
+      "matchEvidence": "AFCD Oil, coconut.",
+      "gramsPerUnit": 0.9,
+      "conversionEvidence": "Kitchen-measure mass used in this repository: 1 ml = 0.9 g. Estimated household measure, not weighed.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed fat is counted as eaten. Fat left in the pan or dish is an unmeasured loss.",
+      "record": {
+        "id": "afcd-F006163-release-3",
+        "name": "Oil, coconut",
+        "sourceUrl": "https://www.foodstandards.gov.au/science-data/monitoringnutrition/afcd",
+        "retrievedAt": "2026-10-24",
+        "licence": "FSANZ AFCD Release 3; CC BY-SA 3.0 Australia; Australian data limitation applies",
+        "state": "as listed in AFCD: Oil, coconut",
+        "basis": "per100g-as-sold",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "AFCD paired available carbohydrate with/without sugar alcohols",
+        "per100g": {
+          "carbohydrate": 0,
+          "fibre": 0,
+          "polyols": 0,
+          "protein": 0,
+          "fat": 99.7
+        }
+      }
+    },
+    {
+      "item": "suolaa ja mustapippuria maun mukaan",
       "amount": null,
       "unit": "",
-      "item": "suolaa ja mustapippuria maun mukaan",
-      "excludedReason": "Koko annoksen laskennan lähdenäyttö on keskeneräinen."
+      "state": "excluded",
+      "matchEvidence": "No complete composition row is used for 'suolaa ja mustapippuria maun mukaan' (small seasoning amount).",
+      "edibleFraction": 1,
+      "edibleEvidence": "Ingredient basis is the documented edible amount",
+      "retainedFraction": 1,
+      "retentionEvidence": "All ingredient mass is included; no discarded cooking liquid or fat",
+      "excludedReason": "Small seasoning amount without a complete composition row",
+      "omissionImpactUpperBoundPerServing": {
+        "kcal": 2.25,
+        "netCarbohydrate": 0.25,
+        "totalCarbohydrate": 0.25,
+        "protein": 0.25,
+        "fat": 0.25
+      },
+      "omissionImpactEvidence": "Mass bound: 1 g in the whole recipe (assumed maximum, no amount given), 0.25 g per serving. Each macronutrient is at most the full mass, and energy at most 9 kcal/g."
     }
-  ],
-  "publicationStatus": "WITHHELD_SOURCE_INCOMPLETE",
-  "withholdingReason": "Kuivien vihreiden linssien 120 ml, kaurahiutaleiden 120 ml, saksanpähkinöiden 120 ml ja jauhetun pellavan 15 ml tarvitsevat aine-/tilakohtaiset massat; yrttien ja sipulin massat, kookosöljyn retentio."
-,
-  "batchId": "batch-33312"
+  ]
 }

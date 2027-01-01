@@ -13,10 +13,10 @@ time_total_min: 110
 difficulty: "ง่าย"
 main_ingredient: ["okra","tomaatti"]
 cooking_method: ["haudutus"]
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 9.3
+carbs_total_per_serving_g: 16.62
+protein_per_serving_g: 6.53
+fat_per_serving_g: 12.9
 image:
   src: paaruoat/okramuhennos-tomaateilla.webp
   alt: "ฝักกระเจี๊ยบเขียวในสตูว์มะเขือเทศสีแดง"

@@ -18,10 +18,10 @@ image:
   alt: "Vaaleankeltaista ananas-banaanijäätelöä kulhossa, koristeena ananasta ja limeä"
   width: 1448
   height: 1086
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 19.38
+carbs_total_per_serving_g: 21.44
+protein_per_serving_g: 1.52
+fat_per_serving_g: 5.14
 ingredients:
   - amount: 240
     unit: g

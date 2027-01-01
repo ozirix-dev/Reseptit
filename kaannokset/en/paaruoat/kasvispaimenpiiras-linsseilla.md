@@ -13,10 +13,10 @@ time_total_min: 120
 difficulty: "medium"
 main_ingredient: ["linssi","peruna"]
 cooking_method: ["haudutus","uuni"]
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 33.48
+carbs_total_per_serving_g: 39.78
+protein_per_serving_g: 10.79
+fat_per_serving_g: 10.45
 image:
   src: paaruoat/kasvispaimenpiiras-linsseilla.webp
   alt: "A serving of lentil bake with a mashed potato crust being lifted from a baking dish"

@@ -49,10 +49,10 @@ image:
   alt: "A sliced vendace pie with a dark rye crust and layers of small fish"
   width: 1536
   height: 1024
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 38.54
+carbs_total_per_serving_g: 45.3
+protein_per_serving_g: 25.98
+fat_per_serving_g: 22.13
 ---
 
 # Savonian vendace pie (muikkukukko)

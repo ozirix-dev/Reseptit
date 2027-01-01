@@ -37,6 +37,11 @@ ingredients:
   - amount: 25
     unit: g
     item: "rypsiöljyä paistamiseen"
+carbs_net_per_serving_g: 23.96
+carbs_total_per_serving_g: 29.48
+protein_per_serving_g: 8.09
+fat_per_serving_g: 11.07
+
 ---
 
 # Punajuuri-kaurapihvit

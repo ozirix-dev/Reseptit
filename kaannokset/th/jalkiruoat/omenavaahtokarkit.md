@@ -39,6 +39,11 @@ ingredients:
 source_language: fi
 translation_of: omenavaahtokarkit
 source_recipe: reseptit/jalkiruoat/omenavaahtokarkit.md
+carbs_net_per_serving_g: 1.56
+carbs_total_per_serving_g: 1.9
+protein_per_serving_g: 0.56
+fat_per_serving_g: 0.02
+
 ---
 
 # มาร์ชแมลโลว์แอปเปิล

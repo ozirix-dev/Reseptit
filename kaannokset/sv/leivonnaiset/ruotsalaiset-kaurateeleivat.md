@@ -52,10 +52,10 @@ ingredients:
   - amount: 1
     unit: "dl"
     item: "fiberhavregryn till garnering"
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 43.31
+carbs_total_per_serving_g: 46.17
+protein_per_serving_g: 8.36
+fat_per_serving_g: 8.38
 ---
 
 # Tekakor med havregryn

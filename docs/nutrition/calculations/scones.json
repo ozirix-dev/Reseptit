@@ -1,74 +1,374 @@
 {
   "recipeId": "scones",
   "sourceHash": "27fe6812c00be307fa613887bdb3d1bcd1d4cf834c7df5cec18bcb68da16c1e2",
-  "calculatedAt": "2026-11-25",
+  "calculatedAt": "2027-01-01",
+  "batchId": "batch-33321",
   "servings": 12,
-  "scope": "Yksi annos kyseisen reseptin ilmoittamasta annosmäärästä.",
+  "scope": "Raw-ingredient estimate for the recipe as published, divided into equal servings. Generic food rows represent unnamed products. Kitchen measures, cooking losses and serving yield were not weighed.",
   "reviewerStatus": "AUTOMATED ONLY",
   "carbohydrateOutput": "AVAILABLE_EXCLUDING_FIBRE",
   "ingredients": [
     {
+      "item": "vehnäjauhoja",
       "amount": 240,
       "unit": "g",
-      "item": "vehnäjauhoja",
-      "excludedReason": "Tätä ainesosaa ei käytetä kokonaisen annoksen laskemiseen ilman reseptikohtaista riittävää lähtönäyttöä."
+      "state": "RAW",
+      "matchEvidence": "Fineli 110 JAUHO, VEHNÄJAUHO, PUOLIKARKEA. Plain wheat flour; strong bread flour is represented by the same generic row.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All ingredient mass is counted as eaten; no discarded liquid or trimming is deducted.",
+      "record": {
+        "id": "fineli-110-release-20",
+        "name": "JAUHO, VEHNÄJAUHO, PUOLIKARKEA",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/110",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "RAW",
+        "basis": "per100g-edible",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 73.998,
+          "FIBT": 3.5,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
+        "per100g": {
+          "carbohydrate": 73.998,
+          "fibre": 3.5,
+          "polyols": 0,
+          "protein": 11.6,
+          "fat": 1.56
+        }
+      }
     },
     {
+      "item": "täysjyvävehnäjauhoja",
       "amount": 113,
       "unit": "g",
-      "item": "täysjyvävehnäjauhoja",
-      "excludedReason": "Tätä ainesosaa ei käytetä kokonaisen annoksen laskemiseen ilman reseptikohtaista riittävää lähtönäyttöä."
+      "state": "RAW",
+      "matchEvidence": "Fineli 111 JAUHO, GRAHAMJAUHO. Graham (whole-grain) wheat flour represents whole-wheat flour.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All ingredient mass is counted as eaten; no discarded liquid or trimming is deducted.",
+      "record": {
+        "id": "fineli-111-release-20",
+        "name": "JAUHO, GRAHAMJAUHO",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/111",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "RAW",
+        "basis": "per100g-edible",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 61.723,
+          "FIBT": 9.9,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
+        "per100g": {
+          "carbohydrate": 61.723,
+          "fibre": 9.9,
+          "polyols": 0,
+          "protein": 12.9,
+          "fat": 2.46
+        }
+      }
     },
     {
+      "item": "leivinjauhetta",
       "amount": 14,
       "unit": "g",
-      "item": "leivinjauhetta",
-      "excludedReason": "Tätä ainesosaa ei käytetä kokonaisen annoksen laskemiseen ilman reseptikohtaista riittävää lähtönäyttöä."
+      "state": "as listed in AFCD: Baking powder, dry powder",
+      "matchEvidence": "AFCD Baking powder, dry powder. Baking powder, same food type; AFCD row used because Fineli 74 leaves polyols blank.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All ingredient mass is counted as eaten; no discarded liquid or trimming is deducted.",
+      "record": {
+        "id": "afcd-F000247-release-3",
+        "name": "Baking powder, dry powder",
+        "sourceUrl": "https://www.foodstandards.gov.au/science-data/monitoringnutrition/afcd",
+        "retrievedAt": "2026-10-24",
+        "licence": "FSANZ AFCD Release 3; CC BY-SA 3.0 Australia; Australian data limitation applies",
+        "state": "as listed in AFCD: Baking powder, dry powder",
+        "basis": "per100g-as-sold",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "AFCD paired available carbohydrate with/without sugar alcohols",
+        "per100g": {
+          "carbohydrate": 19.8,
+          "fibre": 0.4,
+          "polyols": 0,
+          "protein": 0.8,
+          "fat": 0.3
+        }
+      }
     },
     {
+      "item": "ruokasoodaa",
       "amount": 0.5,
       "unit": "tl",
-      "item": "ruokasoodaa",
-      "excludedReason": "Tätä ainesosaa ei käytetä kokonaisen annoksen laskemiseen ilman reseptikohtaista riittävää lähtönäyttöä."
+      "state": "as listed in AFCD: Baking soda (bicarbonate), dry powder",
+      "matchEvidence": "AFCD Baking soda (bicarbonate), dry powder. Sodium bicarbonate contains none of the four macronutrients.",
+      "gramsPerUnit": 5,
+      "conversionEvidence": "Kitchen-measure mass used in this repository: 1 tl = 5 g. Estimated household measure, not weighed.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All ingredient mass is counted as eaten; no discarded liquid or trimming is deducted.",
+      "record": {
+        "id": "afcd-F000248-release-3",
+        "name": "Baking soda (bicarbonate), dry powder",
+        "sourceUrl": "https://www.foodstandards.gov.au/science-data/monitoringnutrition/afcd",
+        "retrievedAt": "2026-10-24",
+        "licence": "FSANZ AFCD Release 3; CC BY-SA 3.0 Australia; Australian data limitation applies",
+        "state": "as listed in AFCD: Baking soda (bicarbonate), dry powder",
+        "basis": "per100g-as-sold",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "AFCD paired available carbohydrate with/without sugar alcohols",
+        "per100g": {
+          "carbohydrate": 0,
+          "fibre": 0,
+          "polyols": 0,
+          "protein": 0,
+          "fat": 0
+        }
+      }
     },
     {
+      "item": "suolaa",
       "amount": 0.75,
       "unit": "tl",
-      "item": "suolaa",
-      "excludedReason": "Tätä ainesosaa ei käytetä kokonaisen annoksen laskemiseen ilman reseptikohtaista riittävää lähtönäyttöä."
+      "state": "excluded",
+      "matchEvidence": "Salt contains none of the four macronutrients.",
+      "edibleFraction": 1,
+      "edibleEvidence": "Ingredient basis is the documented edible amount",
+      "retainedFraction": 1,
+      "retentionEvidence": "All ingredient mass is included; no discarded cooking liquid or fat",
+      "excludedReason": "Salt",
+      "omissionImpactUpperBoundPerServing": {
+        "kcal": 0,
+        "netCarbohydrate": 0,
+        "totalCarbohydrate": 0,
+        "protein": 0,
+        "fat": 0
+      },
+      "omissionImpactEvidence": "Contains no carbohydrate, fibre, polyols, protein or fat."
     },
     {
+      "item": "kylmää voita",
       "amount": 56,
       "unit": "g",
-      "item": "kylmää voita",
-      "excludedReason": "Tätä ainesosaa ei käytetä kokonaisen annoksen laskemiseen ilman reseptikohtaista riittävää lähtönäyttöä."
+      "state": "IND",
+      "matchEvidence": "Fineli 500 VOI.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed fat is counted as eaten. Fat left in the pan or dish is an unmeasured loss.",
+      "record": {
+        "id": "fineli-500-release-20",
+        "name": "VOI",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/500",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "IND",
+        "basis": "per100g-edible",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 0.8,
+          "FIBT": 0,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
+        "per100g": {
+          "carbohydrate": 0.8,
+          "fibre": 0,
+          "polyols": 0,
+          "protein": 1.19,
+          "fat": 81.3
+        }
+      }
     },
     {
+      "item": "sokeria",
       "amount": 25,
       "unit": "g",
-      "item": "sokeria",
-      "excludedReason": "Tätä ainesosaa ei käytetä kokonaisen annoksen laskemiseen ilman reseptikohtaista riittävää lähtönäyttöä."
+      "state": "IND",
+      "matchEvidence": "Fineli 1 SOKERI. Sugar. Vanilla sugar is counted as sugar; its trace vanilla is ignored.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All ingredient mass is counted as eaten; no discarded liquid or trimming is deducted.",
+      "record": {
+        "id": "fineli-1-release-20",
+        "name": "SOKERI",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/1",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "IND",
+        "basis": "per100g-edible",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 99.9,
+          "FIBT": 0,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
+        "per100g": {
+          "carbohydrate": 99.9,
+          "fibre": 0,
+          "polyols": 0,
+          "protein": 0,
+          "fat": 0
+        }
+      }
     },
     {
+      "item": "piimää",
       "amount": 227,
       "unit": "g",
-      "item": "piimää",
-      "excludedReason": "Tätä ainesosaa ei käytetä kokonaisen annoksen laskemiseen ilman reseptikohtaista riittävää lähtönäyttöä."
+      "state": "IND",
+      "matchEvidence": "Fineli 612 PIIMÄ, RASVATON, D-VIT 1 UG.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All ingredient mass is counted as eaten; no discarded liquid or trimming is deducted.",
+      "record": {
+        "id": "fineli-612-release-20",
+        "name": "PIIMÄ, RASVATON, D-VIT 1 UG",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/612",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "IND",
+        "basis": "per100g-edible",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 3.6,
+          "FIBT": 0,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
+        "per100g": {
+          "carbohydrate": 3.6,
+          "fibre": 0,
+          "polyols": 0,
+          "protein": 2.88,
+          "fat": 0.1
+        }
+      }
     },
     {
+      "item": "vehnäjauhoja työpöydän jauhotukseen (käytä tarpeen mukaan)",
       "amount": 10,
       "unit": "g",
-      "item": "vehnäjauhoja työpöydän jauhotukseen (käytä tarpeen mukaan)",
-      "excludedReason": "Tätä ainesosaa ei käytetä kokonaisen annoksen laskemiseen ilman reseptikohtaista riittävää lähtönäyttöä."
+      "state": "RAW",
+      "matchEvidence": "Fineli 110 JAUHO, VEHNÄJAUHO, PUOLIKARKEA. Plain wheat flour; strong bread flour is represented by the same generic row.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed dusting flour is counted as eaten; the part left on the work surface is not measured.",
+      "record": {
+        "id": "fineli-110-release-20",
+        "name": "JAUHO, VEHNÄJAUHO, PUOLIKARKEA",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/110",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "RAW",
+        "basis": "per100g-edible",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 73.998,
+          "FIBT": 3.5,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
+        "per100g": {
+          "carbohydrate": 73.998,
+          "fibre": 3.5,
+          "polyols": 0,
+          "protein": 11.6,
+          "fat": 1.56
+        }
+      }
     },
     {
+      "item": "voita pellin voiteluun",
       "amount": 5,
       "unit": "g",
-      "item": "voita pellin voiteluun",
-      "excludedReason": "Tätä ainesosaa ei käytetä kokonaisen annoksen laskemiseen ilman reseptikohtaista riittävää lähtönäyttöä."
+      "state": "IND",
+      "matchEvidence": "Fineli 500 VOI.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed fat is counted as eaten. Fat left in the pan or dish is an unmeasured loss.",
+      "record": {
+        "id": "fineli-500-release-20",
+        "name": "VOI",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/500",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "IND",
+        "basis": "per100g-edible",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 0.8,
+          "FIBT": 0,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
+        "per100g": {
+          "carbohydrate": 0.8,
+          "fibre": 0,
+          "polyols": 0,
+          "protein": 1.19,
+          "fat": 81.3
+        }
+      }
     }
-  ],
-  "publicationStatus": "WITHHELD_SOURCE_INCOMPLETE",
-  "withholdingReason": "Piimän koostumus sekä skonssien pinnalle tai pellille jäävän jauhon ja voiteluvoin osuudet ovat avoimia.",
-  "batchId": "batch-33310"
+  ]
 }

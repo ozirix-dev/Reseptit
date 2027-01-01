@@ -49,10 +49,10 @@ ingredients:
   - amount: 15
     unit: "g"
     item: "tomusokeria pinnalle"
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 50.95
+carbs_total_per_serving_g: 52.96
+protein_per_serving_g: 7.4
+fat_per_serving_g: 15.06
 translation_languages:
   - en
   - sv

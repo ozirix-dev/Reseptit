@@ -12,10 +12,10 @@ time_total_min: 40
 difficulty: "helppo"
 main_ingredient: ["bataatti","kikherne"]
 cooking_method: ["haudutus"]
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 40.91
+carbs_total_per_serving_g: 51.09
+protein_per_serving_g: 11.27
+fat_per_serving_g: 25.22
 image:
   src: paaruoat/kikherne-bataatticurry.webp
   alt: "Kikhernecurry, jossa on oransseja bataattikuutioita ja vihreitä lehtiä"

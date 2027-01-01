@@ -13,10 +13,10 @@ time_total_min: 80
 difficulty: "ปานกลาง"
 main_ingredient: ["pinaatti","ricotta"]
 cooking_method: ["uuni"]
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 31.8
+carbs_total_per_serving_g: 35.04
+protein_per_serving_g: 21.61
+fat_per_serving_g: 33.9
 image:
   src: paaruoat/pinaatti-ricottacannelloni.webp
   alt: "คันเนลโลนีอบสีทองในซอสมะเขือเทศ เห็นไส้ผักโขมกับริคอตตาที่ปลาย"

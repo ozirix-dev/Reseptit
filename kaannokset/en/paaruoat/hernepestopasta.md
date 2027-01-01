@@ -13,10 +13,10 @@ time_total_min: 30
 difficulty: "easy"
 main_ingredient: ["herne","pasta"]
 cooking_method: ["keittaminen"]
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 63.96
+carbs_total_per_serving_g: 70.44
+protein_per_serving_g: 18.4
+fat_per_serving_g: 34.18
 image:
   src: paaruoat/hernepestopasta.webp
   alt: "Pasta coated in green pea pesto and topped with whole peas"

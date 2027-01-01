@@ -61,6 +61,11 @@ ingredients:
   - amount: 12
     unit: "g"
     item: "ผักชีลาวสด"
+carbs_net_per_serving_g: 25.42
+carbs_total_per_serving_g: 29.95
+protein_per_serving_g: 6.88
+fat_per_serving_g: 3.65
+
 ---
 
 # ซุปผักฤดูร้อนแบบฟินแลนด์

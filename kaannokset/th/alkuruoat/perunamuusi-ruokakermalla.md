@@ -29,6 +29,11 @@ ingredients:
   - amount: 4
     unit: g
     item: "เกลือ"
+carbs_net_per_serving_g: 28.17
+carbs_total_per_serving_g: 30.5
+protein_per_serving_g: 3.84
+fat_per_serving_g: 4.36
+
 ---
 
 # มันฝรั่งบดครีม

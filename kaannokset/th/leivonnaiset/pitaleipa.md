@@ -40,10 +40,10 @@ ingredients:
   - amount: 15
     unit: "g"
     item: "แป้งสาลีอเนกประสงค์สำหรับโรยโต๊ะ (ใช้เท่าที่จำเป็น)"
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 35.73
+carbs_total_per_serving_g: 37.58
+protein_per_serving_g: 5.71
+fat_per_serving_g: 3.89
 ---
 
 # ขนมปังพิตา

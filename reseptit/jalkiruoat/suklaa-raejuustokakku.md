@@ -39,6 +39,11 @@ ingredients:
     unit: g
     item: juoksevaa hunajaa
     note: noin 3 rkl
+carbs_net_per_serving_g: 16.42
+carbs_total_per_serving_g: 17.63
+protein_per_serving_g: 15.35
+fat_per_serving_g: 8.2
+
 ---
 
 # Viiden aineksen suklaa-raejuustokakku

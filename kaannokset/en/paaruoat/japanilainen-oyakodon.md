@@ -42,10 +42,10 @@ image:
   alt: "Chicken, onion and set egg over rice"
   width: 1536
   height: 1024
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 67.18
+carbs_total_per_serving_g: 69.02
+protein_per_serving_g: 37.68
+fat_per_serving_g: 10.24
 ---
 
 # Japanese chicken and egg rice bowl (oyakodon)

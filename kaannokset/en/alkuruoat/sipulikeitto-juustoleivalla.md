@@ -19,9 +19,9 @@ image:
   alt: "A bowl of onion soup topped with melted cheese toast; AI illustration"
   width: 960
   height: 640
-carbs_net_per_serving_g: 27.75
-protein_per_serving_g: 12.65
-fat_per_serving_g: 14.51
+carbs_net_per_serving_g: 26
+protein_per_serving_g: 12.51
+fat_per_serving_g: 14.45
 ingredients:
   - amount: 650
     unit: g
@@ -44,6 +44,8 @@ ingredients:
   - amount: 100
     unit: g
     item: "Emmental cheese (about 27–30% fat)"
+carbs_total_per_serving_g: 29.02
+
 ---
 
 # Onion Soup with Cheese Toast

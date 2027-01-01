@@ -31,6 +31,11 @@ ingredients:
     unit: kpl
     item: liivatelehteä
     note: liottamiseen lisäksi kylmää vettä
+carbs_net_per_serving_g: 1.56
+carbs_total_per_serving_g: 1.9
+protein_per_serving_g: 0.56
+fat_per_serving_g: 0.02
+
 ---
 
 # Omenavaahtokarkit

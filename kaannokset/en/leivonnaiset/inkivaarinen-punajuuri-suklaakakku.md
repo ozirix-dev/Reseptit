@@ -19,10 +19,10 @@ tags:
   - suklaakakku
   - inkivääri
   - hunaja
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 12.07
+carbs_total_per_serving_g: 15.95
+protein_per_serving_g: 6.51
+fat_per_serving_g: 9.15
 image:
   src: leivonnaiset/inkivaarinen-punajuuri-suklaakakku.webp
   alt: "A round, dark beetroot chocolate cake with one slice cut, on a pale serving plate."

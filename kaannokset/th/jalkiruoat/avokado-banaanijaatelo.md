@@ -47,6 +47,11 @@ ingredients:
 source_language: fi
 translation_of: avokado-banaanijaatelo
 source_recipe: reseptit/jalkiruoat/avokado-banaanijaatelo.md
+carbs_net_per_serving_g: 22.04
+carbs_total_per_serving_g: 24.25
+protein_per_serving_g: 2.92
+fat_per_serving_g: 6.16
+
 ---
 
 # ไอศกรีมอะโวคาโด กล้วย และโยเกิร์ต

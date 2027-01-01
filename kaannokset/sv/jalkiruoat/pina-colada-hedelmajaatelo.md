@@ -40,10 +40,10 @@ tags:
   - kookosmaito
   - vegaaninen
   - maidoton
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 19.38
+carbs_total_per_serving_g: 21.44
+protein_per_serving_g: 1.52
+fat_per_serving_g: 5.14
 image:
   src: jalkiruoat/pina-colada-hedelmajaatelo.webp
   alt: Ljusgul ananas- och bananglass i en skål, garnerad med ananas och lime.

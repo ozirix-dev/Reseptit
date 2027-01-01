@@ -1,190 +1,212 @@
 {
   "recipeId": "bataatti-mustikkakakku",
   "sourceHash": "5e307bb3f55b20f32ef494555398eaf54bef3d47573a927bf64caebde89ee2db",
-  "calculatedAt": "2026-11-15",
-  "batchId": "batch-572",
+  "calculatedAt": "2027-01-01",
+  "batchId": "batch-33323",
   "servings": 8,
-  "scope": "Ingredient accounting for eight equal slices. Fineli Release 20 and AFCD Release 3 reference composition. No measured cooked weight or laboratory result.",
+  "scope": "Raw-ingredient estimate for the recipe as published, divided into equal servings. Generic food rows represent unnamed products. Kitchen measures, cooking losses and serving yield were not weighed.",
   "reviewerStatus": "AUTOMATED ONLY",
-  "publicationStatus": "WITHHELD_SOURCE_INCOMPLETE",
-  "withholdingReason": "Aggregate polyol data are unverified for multiple ingredients. The public macro fields stay empty.",
   "carbohydrateOutput": "AVAILABLE_EXCLUDING_FIBRE",
   "ingredients": [
     {
+      "item": "kypsää bataattia",
       "amount": 440,
       "unit": "g",
-      "item": "kypsää bataattia",
+      "state": "BAK",
+      "matchEvidence": "Fineli 30600 BATAATTI, UUNISSA.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All ingredient mass is counted as eaten; no discarded liquid or trimming is deducted.",
       "record": {
-        "id": "fineli-30600",
+        "id": "fineli-30600-release-20",
         "name": "BATAATTI, UUNISSA",
-        "sourceUrl": "https://fineli.fi/fineli/fi/elintarvikkeet/30600",
-        "retrievedAt": "2026-11-15",
-        "licence": "THL Fineli Release 20, CC BY 4.0",
-        "state": "oven-baked peeled sweet potato flesh",
-        "basis": "per100g-prepared",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/30600",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "BAK",
+        "basis": "per100g-edible",
         "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 18.293,
+          "FIBT": 2.717,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
         "per100g": {
           "carbohydrate": 18.293,
           "fibre": 2.717,
-          "polyols": 0.0,
+          "polyols": 0,
           "protein": 1.71,
           "fat": 0.054
-        },
-        "polyolsSourceVerified": true,
-        "polyolsEvidence": "Reported sugar alcohol value in the pinned Fineli Release 20 reference."
-      },
-      "state": "oven-baked peeled sweet potato flesh",
-      "matchEvidence": "Fineli matches the cooked oven-baked peeled sweet potato input.",
-      "edibleFraction": 1,
-      "edibleEvidence": "The charged ingredient mass is edible as written. The sweet potato is weighed cooked and peeled and the egg without its shell.",
-      "retainedFraction": 1,
-      "retentionEvidence": "All weighed ingredients are folded into the batter. No baked yield or nutrient retention was measured."
+        }
+      }
     },
     {
+      "item": "kananmunaa ilman kuorta",
       "amount": 250,
       "unit": "g",
-      "item": "kananmunaa ilman kuorta",
+      "state": "RAW",
+      "matchEvidence": "Fineli 858 KANANMUNA, KUORETON.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All ingredient mass is counted as eaten; no discarded liquid or trimming is deducted.",
       "record": {
-        "id": "fineli-858",
+        "id": "fineli-858-release-20",
         "name": "KANANMUNA, KUORETON",
-        "sourceUrl": "https://fineli.fi/fineli/fi/elintarvikkeet/858",
-        "retrievedAt": "2026-11-15",
-        "licence": "THL Fineli Release 20, CC BY 4.0",
-        "state": "raw edible egg without shell",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/858",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "RAW",
         "basis": "per100g-edible",
         "carbohydrateDefinition": "EU_AVAILABLE",
-        "per100g": {
-          "carbohydrate": 0.3,
-          "fibre": 0.0,
-          "polyols": 0.0,
-          "protein": 12.61,
-          "fat": 9.24
+        "componentValues": {
+          "CHO": 0.3,
+          "FIBT": 0,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
         },
         "polyolsSourceVerified": true,
-        "polyolsEvidence": "Reported sugar alcohol value in the pinned Fineli Release 20 reference."
-      },
-      "state": "raw edible egg without shell",
-      "matchEvidence": "Fineli raw edible whole egg without shell.",
-      "edibleFraction": 1,
-      "edibleEvidence": "The charged ingredient mass is edible as written. The sweet potato is weighed cooked and peeled and the egg without its shell.",
-      "retainedFraction": 1,
-      "retentionEvidence": "All weighed ingredients are folded into the batter. No baked yield or nutrient retention was measured."
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
+        "per100g": {
+          "carbohydrate": 0.3,
+          "fibre": 0,
+          "polyols": 0,
+          "protein": 12.61,
+          "fat": 9.24
+        }
+      }
     },
     {
+      "item": "leivinjauhetta",
       "amount": 4,
       "unit": "g",
-      "item": "leivinjauhetta",
+      "state": "drie-fineli-74",
+      "matchEvidence": "LEIVINJAUHE + F000247 polyol reference: Fineli 74 leaves polyols blank. AFCD Release 3 F000247 (Baking powder, dry powder) reports the same available carbohydrate with and without sugar alcohols, a difference of 0 g/100 g, and is used as the polyol reference for this food. Carbohydrate, fibre, protein and fat are Fineli 74 values.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All ingredient mass is counted as eaten; no discarded liquid or trimming is deducted.",
       "record": {
-        "id": "fineli-74",
-        "name": "LEIVINJAUHE",
-        "sourceUrl": "https://fineli.fi/fineli/fi/elintarvikkeet/74",
-        "retrievedAt": "2026-11-15",
-        "licence": "THL Fineli Release 20, CC BY 4.0",
-        "state": "dry baking powder",
-        "basis": "per100g-as-sold",
+        "id": "fineli-74-with-afcd-F000247-polyol-2027-01-01",
+        "name": "LEIVINJAUHE + F000247 polyol reference",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/74",
+        "retrievedAt": "2027-01-01",
+        "licence": "THL, Fineli Release 20, CC BY 4.0; FSANZ AFCD Release 3, CC BY-SA 3.0 Australia, for the polyol reference",
+        "state": "drie-fineli-74",
+        "basis": "per100g-edible",
         "carbohydrateDefinition": "EU_AVAILABLE",
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli 74 leaves polyols blank. AFCD Release 3 F000247 (Baking powder, dry powder) reports the same available carbohydrate with and without sugar alcohols, a difference of 0 g/100 g, and is used as the polyol reference for this food. Carbohydrate, fibre, protein and fat are Fineli 74 values.",
         "per100g": {
           "carbohydrate": 37.8,
           "fibre": 0.5,
-          "polyols": null,
+          "polyols": 0,
           "protein": 5.2,
-          "fat": 0.0
-        },
-        "polyolsSourceVerified": false
-      },
-      "state": "dry baking powder",
-      "matchEvidence": "Fineli generic baking powder; product composition may differ.",
-      "edibleFraction": 1,
-      "edibleEvidence": "The charged ingredient mass is edible as written. The sweet potato is weighed cooked and peeled and the egg without its shell.",
-      "retainedFraction": 1,
-      "retentionEvidence": "All weighed ingredients are folded into the batter. No baked yield or nutrient retention was measured."
+          "fat": 0
+        }
+      }
     },
     {
+      "item": "jauhettua kanelia",
       "amount": 2.5,
       "unit": "g",
-      "item": "jauhettua kanelia",
+      "state": "as listed in AFCD: Cinnamon, dried, ground",
+      "matchEvidence": "AFCD Cinnamon, dried, ground.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All ingredient mass is counted as eaten; no discarded liquid or trimming is deducted.",
       "record": {
-        "id": "afcd-F002963",
+        "id": "afcd-F002963-release-3",
         "name": "Cinnamon, dried, ground",
-        "sourceUrl": "https://www.foodstandards.gov.au/science-data/food-nutrient-databases/afcd/search/food/F002963",
-        "retrievedAt": "2026-11-15",
-        "licence": "FSANZ, Australian Food Composition Database Release 3, Data User Licence Agreement based on CC BY-SA 3.0 Australia",
-        "state": "dry ground cinnamon",
+        "sourceUrl": "https://www.foodstandards.gov.au/science-data/monitoringnutrition/afcd",
+        "retrievedAt": "2026-10-24",
+        "licence": "FSANZ AFCD Release 3; CC BY-SA 3.0 Australia; Australian data limitation applies",
+        "state": "as listed in AFCD: Cinnamon, dried, ground",
         "basis": "per100g-as-sold",
         "carbohydrateDefinition": "EU_AVAILABLE",
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "AFCD paired available carbohydrate with/without sugar alcohols",
         "per100g": {
           "carbohydrate": 27.5,
-          "polyols": null,
           "fibre": 53.1,
+          "polyols": 0,
           "protein": 4,
           "fat": 1.2
-        },
-        "polyolsSourceVerified": false
-      },
-      "state": "dry ground cinnamon",
-      "matchEvidence": "AFCD generic ground cinnamon, source composition may differ by origin.",
-      "edibleFraction": 1,
-      "edibleEvidence": "The charged ingredient mass is edible as written. The sweet potato is weighed cooked and peeled and the egg without its shell.",
-      "retainedFraction": 1,
-      "retentionEvidence": "All weighed ingredients are folded into the batter. No baked yield or nutrient retention was measured."
+        }
+      }
     },
     {
+      "item": "puhdasta vaahterasiirappia",
       "amount": 80,
       "unit": "g",
-      "item": "puhdasta vaahterasiirappia",
+      "state": "as listed in AFCD: Syrup, maple, pure",
+      "matchEvidence": "AFCD Syrup, maple, pure.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All ingredient mass is counted as eaten; no discarded liquid or trimming is deducted.",
       "record": {
-        "id": "afcd-F009052",
+        "id": "afcd-F009052-release-3",
         "name": "Syrup, maple, pure",
-        "sourceUrl": "https://www.foodstandards.gov.au/science-data/food-nutrient-databases/afcd/search/food/F009052",
-        "retrievedAt": "2026-11-15",
-        "licence": "FSANZ, Australian Food Composition Database Release 3, Data User Licence Agreement based on CC BY-SA 3.0 Australia",
-        "state": "pure maple syrup",
+        "sourceUrl": "https://www.foodstandards.gov.au/science-data/monitoringnutrition/afcd",
+        "retrievedAt": "2026-10-24",
+        "licence": "FSANZ AFCD Release 3; CC BY-SA 3.0 Australia; Australian data limitation applies",
+        "state": "as listed in AFCD: Syrup, maple, pure",
         "basis": "per100g-as-sold",
         "carbohydrateDefinition": "EU_AVAILABLE",
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "AFCD paired available carbohydrate with/without sugar alcohols",
         "per100g": {
           "carbohydrate": 67,
-          "polyols": null,
           "fibre": 0,
+          "polyols": 0,
           "protein": 0,
           "fat": 0.1
-        },
-        "polyolsSourceVerified": false
-      },
-      "state": "pure maple syrup",
-      "matchEvidence": "AFCD pure maple syrup, not pancake syrup. The data are borrowed primarily from USDA SR Legacy 169661.",
-      "edibleFraction": 1,
-      "edibleEvidence": "The charged ingredient mass is edible as written. The sweet potato is weighed cooked and peeled and the egg without its shell.",
-      "retainedFraction": 1,
-      "retentionEvidence": "All weighed ingredients are folded into the batter. No baked yield or nutrient retention was measured."
+        }
+      }
     },
     {
+      "item": "kotimaisia pakastemustikoita",
       "amount": 115,
       "unit": "g",
-      "item": "kotimaisia pakastemustikoita",
+      "state": "raw-fineli-442",
+      "matchEvidence": "MUSTIKKA, METSÄMUSTIKKA + F001290 polyol reference: Fineli 442 leaves polyols blank. AFCD Release 3 F001290 (Blueberry, raw) reports the same available carbohydrate with and without sugar alcohols, a difference of 0 g/100 g, and is used as the polyol reference for this food. Carbohydrate, fibre, protein and fat are Fineli 442 values.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All ingredient mass is counted as eaten; no discarded liquid or trimming is deducted.",
       "record": {
-        "id": "fineli-442",
-        "name": "MUSTIKKA, METSÄMUSTIKKA",
-        "sourceUrl": "https://fineli.fi/fineli/fi/elintarvikkeet/442",
-        "retrievedAt": "2026-11-15",
-        "licence": "THL Fineli Release 20, CC BY 4.0",
-        "state": "edible Finnish bilberries, frozen unsweetened",
+        "id": "fineli-442-with-afcd-F001290-polyol-2027-01-01",
+        "name": "MUSTIKKA, METSÄMUSTIKKA + F001290 polyol reference",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/442",
+        "retrievedAt": "2027-01-01",
+        "licence": "THL, Fineli Release 20, CC BY 4.0; FSANZ AFCD Release 3, CC BY-SA 3.0 Australia, for the polyol reference",
+        "state": "raw-fineli-442",
         "basis": "per100g-edible",
         "carbohydrateDefinition": "EU_AVAILABLE",
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli 442 leaves polyols blank. AFCD Release 3 F001290 (Blueberry, raw) reports the same available carbohydrate with and without sugar alcohols, a difference of 0 g/100 g, and is used as the polyol reference for this food. Carbohydrate, fibre, protein and fat are Fineli 442 values.",
         "per100g": {
           "carbohydrate": 10.182,
           "fibre": 3.1,
-          "polyols": null,
+          "polyols": 0,
           "protein": 0.821,
           "fat": 1.059
-        },
-        "polyolsSourceVerified": false
-      },
-      "state": "edible Finnish bilberries, frozen unsweetened",
-      "matchEvidence": "Fineli wild bilberry is used as a generic proxy for the same species frozen without added sugar.",
-      "edibleFraction": 1,
-      "edibleEvidence": "The charged ingredient mass is edible as written. The sweet potato is weighed cooked and peeled and the egg without its shell.",
-      "retainedFraction": 1,
-      "retentionEvidence": "All weighed ingredients are folded into the batter. No baked yield or nutrient retention was measured."
+        }
+      }
     }
   ]
 }

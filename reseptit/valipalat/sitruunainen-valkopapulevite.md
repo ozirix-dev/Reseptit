@@ -39,10 +39,10 @@ ingredients:
   - amount: 30
     unit: "ml"
     item: "vettä"
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 8.1
+carbs_total_per_serving_g: 13.77
+protein_per_serving_g: 5.2
+fat_per_serving_g: 7.21
 translation_languages:
   - en
   - sv

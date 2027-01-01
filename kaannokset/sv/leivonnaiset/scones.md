@@ -49,10 +49,10 @@ ingredients:
   - amount: 5
     unit: "g"
     item: "smör till plåten"
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 24.26
+carbs_total_per_serving_g: 25.93
+protein_per_serving_g: 4.25
+fat_per_serving_g: 4.71
 ---
 
 # Scones med kärnmjölk

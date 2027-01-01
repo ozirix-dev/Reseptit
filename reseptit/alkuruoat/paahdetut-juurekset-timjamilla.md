@@ -39,6 +39,9 @@ ingredients:
   - amount: 3
     unit: g
     item: "suolaa"
+carbs_total_per_serving_g: 18.33
+fat_per_serving_g: 6.76
+
 ---
 
 # Paahdettua lanttua, porkkanaa ja palsternakkaa

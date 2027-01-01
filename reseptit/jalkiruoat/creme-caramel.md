@@ -9,10 +9,10 @@ servings: 6
 time_total_min: 300
 difficulty: "keskitaso"
 main_ingredient: ["kananmuna"]
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 44.06
+carbs_total_per_serving_g: 44.06
+protein_per_serving_g: 7.03
+fat_per_serving_g: 7.4
 translation_languages: ["en","sv","th"]
 translation_status: {"en":"draft","sv":"draft","th":"draft"}
 image:

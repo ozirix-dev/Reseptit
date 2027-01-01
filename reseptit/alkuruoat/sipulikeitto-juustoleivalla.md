@@ -18,9 +18,9 @@ image:
   alt: "Sipulikeittoa kulhossa sulatetulla juustoleivällä; tekoälykuvitus"
   width: 960
   height: 640
-carbs_net_per_serving_g: 27.75
-protein_per_serving_g: 12.65
-fat_per_serving_g: 14.51
+carbs_net_per_serving_g: 26
+protein_per_serving_g: 12.51
+fat_per_serving_g: 14.45
 ingredients:
   - amount: 650
     unit: g
@@ -43,6 +43,8 @@ ingredients:
   - amount: 100
     unit: g
     item: "emmentaljuustoa (rasvaa noin 27–30 %)"
+carbs_total_per_serving_g: 29.02
+
 ---
 
 # Sipulikeitto juustoleivällä

@@ -52,6 +52,11 @@ ingredients:
   - amount: 1
     unit: "g"
     item: "mustapippuria"
+carbs_net_per_serving_g: 28.91
+carbs_total_per_serving_g: 31.53
+protein_per_serving_g: 19.03
+fat_per_serving_g: 18.97
+
 ---
 
 # Liha-perunasoselaatikko

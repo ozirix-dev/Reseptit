@@ -1,0 +1,25 @@
+{
+  "batchId": "batch-33323",
+  "calculatedAt": "2027-01-01",
+  "scope": "Puuttuvien makroarvojen täydennys, erä 3/3. Hiilihydraattitietueet ovat samat kuin aiemmin katselmoidussa annosarviossa. Yhdistelmätietueet ja niiden perusteet ovat laskelmatiedostoissa.",
+  "recipes": [
+    {
+      "recipeId": "mustaherukkavispipuuro"
+    },
+    {
+      "recipeId": "avokado-banaanijaatelo"
+    },
+    {
+      "recipeId": "suklaa-raejuustokakku"
+    },
+    {
+      "recipeId": "bataatti-mustikkakakku"
+    },
+    {
+      "recipeId": "punajuuri-suklaakakku"
+    },
+    {
+      "recipeId": "omenavaahtokarkit"
+    }
+  ]
+}
