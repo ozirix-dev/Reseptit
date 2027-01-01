@@ -1573,17 +1573,23 @@
   },
   "keto-pannukakku:sv": {
     "source_hash": "5f32373aab6aebf510a12dff72bbf512923143e25b6229e55da15a0633ca8d01",
-    "translation_hash": "c18c59fc5cd7a16e7b5c5905b3f1c4ff7cf8f510510c0742656bf3befa93c50b",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-seuraavat-60-kielikatselmointi.md. Käännöksissä juokseva taikina kaadetaan kuumalle voille ja paistetaan 20–25 minuuttia.",
+    "translation_hash": "c48b3b955c82fa03218b19e1c937b96421241d0aa5d41cc0144ae89176926e90",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1259#issuecomment-8270699291",
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "Käännöksissä juokseva taikina kaadetaan kuumalle voille ja paistetaan 20–25 minuuttia."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: kuvateksti."
       }
-    ]
+    ],
+    "correction_pr": 1259
   },
   "keto-pannukakku:th": {
     "source_hash": "5f32373aab6aebf510a12dff72bbf512923143e25b6229e55da15a0633ca8d01",
@@ -5535,19 +5541,33 @@
   },
   "hummus:sv": {
     "source_hash": "755e8d35f1ce4b853b9e5e9397cf3a851f267235a95301580081fc1cbf9c134b",
-    "translation_hash": "9a53c782b814e28a22d8787ba600c8dc7007f2cd87342aa3a7e9ecd8a71f287e",
-    "reviewed_at": "2026-11-12",
-    "reference": "docs/reviews/2026-11-12-vanhojen-reseptien-kielikatselmointi-era-4.md. FI Git blob cd792d70d50753a5f8f93eeca030ec3743cfb209. Tahini ja kypsät huuhdellut kikherneet, tilkka vettä vähitellen sekä paprikajauhe. Kuvan pitaleipä on tarjoiluehdotus.",
+    "translation_hash": "0e3607fcaf2deee203d2f38853a2b869360eb39d809146c9fc684148a091d704",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1259#issuecomment-8270699291",
     "outcome": "pass",
-    "findings": []
+    "findings": [
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: kuvateksti, ainesosien nimet, kuvaus."
+      }
+    ],
+    "correction_pr": 1259
   },
   "hummus:th": {
     "source_hash": "755e8d35f1ce4b853b9e5e9397cf3a851f267235a95301580081fc1cbf9c134b",
-    "translation_hash": "0d1b234e0e74514c6fe2ba5d8e0141cd101b4cb7b1a0fe97a0191cbcf51d6953",
-    "reviewed_at": "2026-11-12",
-    "reference": "docs/reviews/2026-11-12-vanhojen-reseptien-kielikatselmointi-era-4.md. FI Git blob cd792d70d50753a5f8f93eeca030ec3743cfb209. Tahini ja kypsät huuhdellut kikherneet, tilkka vettä vähitellen sekä paprikajauhe. Kuvan pitaleipä on tarjoiluehdotus.",
+    "translation_hash": "b03e17c895e28028e128454883bc46b3e8d6a0de497216eb5bc0ad920647bb13",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1259#issuecomment-8270699291",
     "outcome": "pass",
-    "findings": []
+    "findings": [
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: ainesosien nimet, kuvaus."
+      }
+    ],
+    "correction_pr": 1259
   },
   "gazpacho:en": {
     "source_hash": "93a75fbf882225b1aa91c496fa65308c85a58f30234c27d16907eb7a765575a2",
@@ -5559,11 +5579,18 @@
   },
   "gazpacho:sv": {
     "source_hash": "93a75fbf882225b1aa91c496fa65308c85a58f30234c27d16907eb7a765575a2",
-    "translation_hash": "bae8529db84ad6003cc44911841eed21fb02e10eaceb694ed43424402a80344b",
-    "reviewed_at": "2026-11-12",
-    "reference": "docs/reviews/2026-11-12-vanhojen-reseptien-kielikatselmointi-era-4.md. FI Git blob 61b92f37817a09c4d04bdaba1acc378c1918f0a3. Tuore punainen paprika ja valinnainen leipä; kylmäsäilytyksen tunti ja 80 minuutin kokonaisaika.",
+    "translation_hash": "86b9f9edb3b84356948868da137800a49242e9f3fb3787dfed3824b7b6fba939",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1259#issuecomment-8270699291",
     "outcome": "pass",
-    "findings": []
+    "findings": [
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: ainesosien esikäsittelyt, ainesosien nimet, kuvaus, valmistusvaiheet, muistiinpanot."
+      }
+    ],
+    "correction_pr": 1259
   },
   "gazpacho:th": {
     "source_hash": "93a75fbf882225b1aa91c496fa65308c85a58f30234c27d16907eb7a765575a2",
@@ -6582,17 +6609,23 @@
   },
   "kermainen-lohipata:sv": {
     "source_hash": "98316bae2f848de8889c21a773fce82120600b863132f845543d846d94f27ffc",
-    "translation_hash": "f85fad99bc0db83476ef9420089e028f2c5b0ffc4341f45aab98faf2d244787d",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-seuraavat-40-kielikatselmointi.md. Pinaatti sekoitetaan Thai-ohjeessa kastikkeeseen ennen uunia. Kaikissa kielissä filee kypsyy kastikkeessa 200 °C:ssa.",
+    "translation_hash": "80b59d7d47ef335d15c666eba3c9bd4d95ed5886a95d6791ce478ea8955a0000",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1259#issuecomment-8270699291",
     "outcome": "pass",
     "findings": [
       {
         "severity": "P3",
         "status": "fixed",
         "summary": "17.11.2026 verrattu julkista esittelyä FI-ohjeeseen. Lohi ja pinaatti kypsyvät kermakastikkeessa uunissa. Kasvislisuke on valinnainen. Julkinen teksti muodostuu tiedostossa site/scripts/public-recipe-copy.ts."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: kuvaus, valmistusvaiheet, muistiinpanot."
       }
-    ]
+    ],
+    "correction_pr": 1259
   },
   "kermainen-lohipata:th": {
     "source_hash": "98316bae2f848de8889c21a773fce82120600b863132f845543d846d94f27ffc",
@@ -7409,17 +7442,23 @@
   },
   "medu-vada:sv": {
     "source_hash": "28a3071d4428d1abb849b90a34027a2bcf9f90bddfe04094a81054ff8fbbe6c0",
-    "translation_hash": "cfba3aa123092acad852985ac66affecaec5031cc2b7720de110f5cbfea053d3",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-seuraavat-40-kielikatselmointi.md. Friteerausohje erottaa 170 °C:een kuumennettavan paistoöljyn ja arvioidun 50 g:n imeytymän. Käännökset käyttävät selkeää paisto- ja valutusohjetta.",
+    "translation_hash": "3405fd362c94fbc131fbfa78c76520ec287ddac6447253ba5c45885a0450e357",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1259#issuecomment-8270699291",
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "Friteerausohje erottaa 170 °C:een kuumennettavan paistoöljyn ja arvioidun 50 g:n imeytymän. Käännökset käyttävät selkeää paisto- ja valutusohjetta."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: ainesosien nimet, ainesosien esikäsittelyt, kuvaus, valmistusvaiheet, muistiinpanot."
       }
-    ]
+    ],
+    "correction_pr": 1259
   },
   "medu-vada:th": {
     "source_hash": "28a3071d4428d1abb849b90a34027a2bcf9f90bddfe04094a81054ff8fbbe6c0",
@@ -7676,17 +7715,23 @@
   },
   "pad-kra-pao-vhh:sv": {
     "source_hash": "7485dc24c7e345695f02e69982a59749b48245c8b0709649fefdd873bac9a15b",
-    "translation_hash": "7bd4cdb2231816d5e63b5605ff3a4872ef32b1783a26e4619ffabfa8e4e3eef1",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-seuraavat-40-kielikatselmointi.md. Ohje edellyttää porsaan jauhelihan kypsentämistä kauttaaltaan. Thai-käännöksessä täsmennetään pannun käyttö ja basilikan kääntely.",
+    "translation_hash": "3319cf0c4e39c3354b1a61a1622b201425a5475095de60d154d7b5c48eb67034",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1259#issuecomment-8270699291",
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "Ohje edellyttää porsaan jauhelihan kypsentämistä kauttaaltaan. Thai-käännöksessä täsmennetään pannun käyttö ja basilikan kääntely."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: kuvateksti, ainesosien nimet, ainesosien esikäsittelyt, kuvaus, valmistusvaiheet, muistiinpanot."
       }
-    ]
+    ],
+    "correction_pr": 1259
   },
   "pad-kra-pao-vhh:th": {
     "source_hash": "7485dc24c7e345695f02e69982a59749b48245c8b0709649fefdd873bac9a15b",
@@ -7844,31 +7889,43 @@
   },
   "palak-paneer:sv": {
     "source_hash": "5f992702a61a4a90382aa565c6b92e233568de5bfc33b62ea0f4a012eac4b823",
-    "translation_hash": "50438e4e249b17f0b4a11ca5a95e2f92d75cad1c014a571b434c2262cfec1abf",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-seuraavat-40-kielikatselmointi.md. Käännökset säilyttävät minuutin ryöppäyksen ja lisäävät paneerin vasta kastikkeen loppuvaiheessa. Alkuperäisversion makrot puuttuvat.",
+    "translation_hash": "e527c23c179e8c57021de799dcf58007e8d4fa7a4263cdb00cc0a62f08d2972c",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1259#issuecomment-8270699291",
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "Käännökset säilyttävät minuutin ryöppäyksen ja lisäävät paneerin vasta kastikkeen loppuvaiheessa. Alkuperäisversion makrot puuttuvat."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: kuvateksti, ainesosien nimet, kuvaus, valmistusvaiheet."
       }
-    ]
+    ],
+    "correction_pr": 1259
   },
   "palak-paneer:th": {
     "source_hash": "5f992702a61a4a90382aa565c6b92e233568de5bfc33b62ea0f4a012eac4b823",
-    "translation_hash": "77b3a9218d14a49b79604c32099c80af7ba777a4c4ba0013def9ff7adeb98659",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-seuraavat-40-kielikatselmointi.md. Käännökset säilyttävät minuutin ryöppäyksen ja lisäävät paneerin vasta kastikkeen loppuvaiheessa. Alkuperäisversion makrot puuttuvat.",
+    "translation_hash": "52882621eef4644eca3dfb3ac034ced7c7f69ade2b70d09e1df8f196f460cee3",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1259#issuecomment-8270699291",
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "Käännökset säilyttävät minuutin ryöppäyksen ja lisäävät paneerin vasta kastikkeen loppuvaiheessa. Alkuperäisversion makrot puuttuvat."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: ainesosien nimet."
       }
-    ]
+    ],
+    "correction_pr": 1259
   },
   "panang-curry-kanalla-vhh:en": {
     "source_hash": "5e8f877ceadc69b6fb1a333191af73f9ac1ed0bb0abebd977c3b96169e7a8e73",
@@ -7904,11 +7961,18 @@
   },
   "paneer-tikka:sv": {
     "source_hash": "20bb0384f48b0946eba1223c61ddb2cf1fdd669576b911b7c77f7df4762a2feb",
-    "translation_hash": "c32fd95669993b2662262fa1632c7bfaa4c2cf613333d0737ddfcd6305e33e6b",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-seuraavat-40-kielikatselmointi.md. Käännökset kuvaavat marinoinnin jääkaapissa, grillivastuksen ja vartaan kääntämisen kerran. Alkuperäisversion makrot puuttuvat.",
+    "translation_hash": "bb25a3f5816e2e5ce349010729116aa1ec6b90105d986242d572f81af9be25be",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1259#issuecomment-8270699291",
     "outcome": "pass",
-    "findings": []
+    "findings": [
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: otsikko, kuvateksti, valmistusvaiheet, muistiinpanot."
+      }
+    ],
+    "correction_pr": 1259
   },
   "paneer-tikka:th": {
     "source_hash": "20bb0384f48b0946eba1223c61ddb2cf1fdd669576b911b7c77f7df4762a2feb",
@@ -8832,17 +8896,23 @@
   },
   "tangyuan:sv": {
     "source_hash": "2803533be0f8bcf887145750221865f7eb94761909e805d70786d5ca51e3b473",
-    "translation_hash": "7bb8d3d3bb60853b0490077c1cdb679efeadf18165b590840c5a4c3971c0a74e",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-seuraavat-60-kielikatselmointi.md. Käännöksissä makea inkivääriliemi erotetaan pallojen keitinvedestä. Glutinous tarkoittaa tahmeaa riisiä. Alkuperäisen makrot puuttuvat.",
+    "translation_hash": "c60350c6d3dbe6a5e91240ecc6e24c19bc0664ca35a8f02164bb744d0e91ae1c",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1259#issuecomment-8270699291",
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "Käännöksissä makea inkivääriliemi erotetaan pallojen keitinvedestä. Glutinous tarkoittaa tahmeaa riisiä. Alkuperäisen makrot puuttuvat."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: otsikko, kuvateksti, ainesosien esikäsittelyt, valmistusvaiheet, muistiinpanot."
       }
-    ]
+    ],
+    "correction_pr": 1259
   },
   "tangyuan:th": {
     "source_hash": "2803533be0f8bcf887145750221865f7eb94761909e805d70786d5ca51e3b473",
@@ -13243,10 +13313,10 @@
   },
   "taateliketsuppi:th": {
     "source_hash": "05cbc349098885e4649047820c1249c7da43163a353461df17bba3240da1e363",
-    "translation_hash": "e5361a77ce90d037d22f7602a30663aabeed6bb0f077eefead40f4cc3892a041",
+    "translation_hash": "fe88ca9ea7dcc3212487f350da2d5ba06e4811805c0162eaca91c91b8d4e1d63",
     "reviewed_at": "2027-01-01",
-    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1254#issuecomment-8269120688",
-    "correction_pr": 1254,
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1259#issuecomment-8270699291",
+    "correction_pr": 1259,
     "outcome": "pass",
     "findings": [
       {
@@ -13263,6 +13333,11 @@
         "severity": "P2",
         "status": "fixed",
         "summary": "1.1.2027. Kuvaus, sovitusmaininta ja lähdeviitteet vastaavat FI-lähdettä."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: ainesosien nimet."
       }
     ]
   },
