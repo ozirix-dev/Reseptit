@@ -1,5 +1,5 @@
 ---
-title: low-carb-khao kha moo – braised pork with cauliflower rice
+title: Low-carb khao kha moo – braised pork with cauliflower rice
 recipe_id: khao-kha-moo-vhh
 url_slug: khao-kha-moo-vhh
 category: paaruoka
@@ -59,7 +59,7 @@ ingredients:
     item: star anise
   - amount: 14
     unit: g
-    item: a clove of garlic
+    item: garlic cloves
     note: crushed
   - amount: 220
     unit: g
@@ -79,7 +79,7 @@ source_recipe: reseptit/paaruoat/khao-kha-moo-vhh.md
 translation_of: khao-kha-moo-vhh
 ---
 
-# low-carb-khao kha moo – braised pork with cauliflower rice
+# Low-carb khao kha moo – braised pork with cauliflower rice
 
 Khao kha moo is pork stewed for a long time in a spicy broth. In this low-carb variation, the portion is served with cauliflower rice, and the sweetness of the broth is adjusted with erythritol.
 
@@ -100,4 +100,4 @@ The mild braising makes the pork shoulder tender and allows the spices to season
 ## Notes
 
 - Cauliflower rice replaces regular rice; erythritol replaces part of traditional palm sugar. The taste is not exactly the same as the original version.
-- The nutritional values ​​are indicative and depend on the fat content of the meat and the broth.
+- The nutritional values are indicative and depend on the fat content of the meat and the broth.

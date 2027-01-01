@@ -34,7 +34,7 @@ ingredients:
     item: doubanjiang chili paste
   - amount: 2
     unit: piece
-    item: a clove of garlic
+    item: garlic cloves
     note: in slices
   - amount: 1
     unit: tbsp
@@ -42,7 +42,7 @@ ingredients:
     note: in slices
   - amount: 1
     unit: tsp
-    item: sichuan pepper
+    item: Sichuan pepper
   - amount: 1
     unit: piece
     item: cinnamon stick
@@ -80,16 +80,16 @@ translation_of: sichuan-hot-pot
 
 # Sichuan hot pot at home
 
-A shared table meal where thin pieces of meat and vegetables are cooked in a hot, spicy broth. The hotness of the broth can be adjusted.
+A shared table meal where thin pieces of meat and vegetables are cooked in a hot, spicy broth. The heat of the broth can be adjusted.
 
 ## Description
 
-A shared table meal where thin pieces of meat and vegetables are cooked in a hot, spicy broth. The hotness of the broth can be adjusted.
+A shared table meal where thin pieces of meat and vegetables are cooked in a hot, spicy broth. The heat of the broth can be adjusted.
 
 ## Preparation
 
 1. Heat the oil in a pot. Fry the chili paste, garlic, ginger, Sichuan pepper, cinnamon and star anise for a minute.
-2. Pour the stock into the pot and bring to a boil. Simmer on low heat for 20 minutes. If desired, strain the whole spices.
+2. Pour the stock into the pot and bring to a boil. Simmer on low heat for 20 minutes. If desired, strain out the whole spices.
 3. Pour the stock into a heat-resistant pot suitable for use at the table. Keep it simmering on a hob or a tabletop hot-pot cooker designed for cooking food.
 4. Add small portions of meat, tofu, mushrooms and cabbage to the broth. Cook the meat all over and the vegetables until soft.
 5. Cook the noodles in the stock according to the packet instructions. Finely chop the spring onions and divide between small dipping bowls. Add a little boiling stock from the pot to each bowl. Serve immediately as a dip for the cooked food.

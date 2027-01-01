@@ -80,17 +80,17 @@ The warm Isan-style minced meat salad gets its flavor from lime, fish sauce, chi
 
 ## Description
 
-Roasted rice powder brings traditional roastiness and texture. A small amount is optional.
+Roasted rice powder brings a traditional toasted flavor and texture. A small amount is optional.
 
 ## Preparation
 
 1. Heat water in a pan. Add the minced meat and cook over low heat, crumbling until the meat is completely cooked.
 2. Remove the pan from the stove. Mix in the fish sauce, lime juice and chili.
 3. Add the toasted rice powder if using. Toss with the shallot, mint and coriander.
-4. Taste and adjust saltiness, acidity and hotness.
+4. Taste and adjust saltiness, acidity and heat.
 5. Serve warm with cabbage wedges and cucumber slices.
 
 ## Notes
 
-- Rice powder can be left out if you want to minimize carbohydrates; a small amount belongs to the traditional taste of the larbi.
-- Nutritional values ​​are indicative and calculated with rice powder.
+- Rice powder can be left out if you want to minimize carbohydrates; a small amount belongs to the traditional taste of larb.
+- Nutritional values are indicative and calculated with rice powder.

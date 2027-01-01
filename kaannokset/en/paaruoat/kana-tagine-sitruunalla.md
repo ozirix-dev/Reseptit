@@ -33,7 +33,7 @@ ingredients:
     note: sliced
   - amount: 2
     unit: piece
-    item: a clove of garlic
+    item: garlic cloves
     note: "finely chopped"
   - amount: 1
     unit: tsp

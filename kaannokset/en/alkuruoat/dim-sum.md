@@ -1,5 +1,5 @@
 ---
-title: Cantonese variety of dim sum
+title: Cantonese dim sum selection
 recipe_id: dim-sum
 url_slug: dim-sum
 category: alkuruoka
@@ -26,7 +26,7 @@ image:
 ingredients:
   - amount: 12
     unit: piece
-    item: dumpling dough sheets
+    item: dumpling wrappers
   - amount: 200
     unit: g
     item: shrimps
@@ -64,22 +64,22 @@ source_recipe: reseptit/alkuruoat/dim-sum.md
 translation_of: dim-sum
 ---
 
-# Cantonese variety of dim sum
+# Cantonese dim sum selection
 
-Easy home brunch dim sum is made from ready-made dumpling shells, shrimp and pork filling, and steamed buns.
+Easy home brunch dim sum is made from ready-made dumpling wrappers, shrimp and pork filling, and steamed buns.
 
 ## Description
 
-Easy home brunch dim sum is made from ready-made dumpling shells, shrimp and pork filling, and steamed buns.
+Easy home brunch dim sum is made from ready-made dumpling wrappers, shrimp and pork filling, and steamed buns.
 
 ## Preparation
 
 1. Mix shrimp, ground pork, 1 tbsp soy sauce, sesame oil, corn starch and spring onion.
-2. Divide the filling among the dough sheets. Fold the edges upwards into open dumplings and firmly press the filling into place.
+2. Divide the filling among the wrappers. Fold the edges upwards into open dumplings and firmly press the filling into place.
 3. Place the dumplings on baking paper in the steaming basket. Steam over boiling water for 8-10 minutes until the filling is cooked.
 4. Steam the bao buns according to the instructions on the package.
 5. Mix 3 tbsp soy sauce and 1 tbsp rice vinegar as a dipping sauce. Serve the dumplings and bao buns warm.
 
 ## Notes
 
-- This is a variety of dim sum adapted to the home kitchen, not a single traditional dim sum dish.
+- This is a dim sum selection adapted to the home kitchen, not a single traditional dim sum dish.

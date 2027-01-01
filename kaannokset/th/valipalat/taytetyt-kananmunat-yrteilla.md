@@ -14,7 +14,7 @@ source_recipe: reseptit/valipalat/taytetyt-kananmunat-yrteilla.md
 translation_of: taytetyt-kananmunat-yrteilla
 ingredients:
   - amount: 6
-    unit: kpl
+    unit: ฟอง
     item: ไข่ไก่ขนาดกลาง
   - amount: 55
     unit: g

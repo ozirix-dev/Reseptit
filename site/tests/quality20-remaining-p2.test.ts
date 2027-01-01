@@ -32,7 +32,7 @@ const cases = [
   {
     id: "pad-kra-pao-vhh", category: "paaruoat", servings: 4,
     image: "kuvat/paaruoat/pad-kra-pao-vhh.webp", imageBlob: null,
-    sources: ["93a52ad822e505b064dae7f4eb7263a2c269d1c3", "f4b20407ed6a0ee3c867e84e801fefab8b398ef2", "22415abc2d79f6ea729c47bec5f77c8305a2326a", "dfb59871717efdb6d26191628f2da45b4694a0af"],
+    sources: ["93a52ad822e505b064dae7f4eb7263a2c269d1c3", "162368bd7c42c0fbbabd89adedb4713e60a37188", "22415abc2d79f6ea729c47bec5f77c8305a2326a", "dfb59871717efdb6d26191628f2da45b4694a0af"],
     nutrition: { carbsNetG: 4.87, carbsTotalG: 9.85, proteinG: 42.67, fatG: 28.2 },
     notes: null,
   },

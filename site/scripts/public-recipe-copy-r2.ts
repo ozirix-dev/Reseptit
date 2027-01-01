@@ -17,12 +17,22 @@ interface ReviewedRecipeCopy {
 // stay in their source files. Edits match the approved display text before this pass.
 const reviewedCopy: Readonly<Record<string, ReviewedRecipeCopy>> = {
   // The sources of these five recipes are sealed by GK approvals, so their
-  // Swedish and Thai wording is corrected for display only.
+  // English, Swedish and Thai wording is corrected for display only.
   "chettinad-kana/sv": {
     title: "Chettinad-kyckling med rostade kryddor",
     description: "Chettinad-kycklingen från Tamil Nadu är känd för sina rostade hela kryddor, svartpeppar och fylliga tomatsås.",
     ingredientItem: [["en vitlöksklyfta", "vitlöksklyftor"]],
     notes: [["– Justera", "- Justera"]],
+  },
+  "chettinad-kana/en": { ingredientItem: [["a clove of garlic", "garlic cloves"]] },
+  "pad-kee-mao-vhh-konjac/en": {
+    ingredientItem: [["a clove of garlic", "garlic cloves"]],
+    method: [["add the beans and paprika", "add the beans and red pepper"]],
+    notes: [["- konjac noodles", "- Konjac noodles"]],
+  },
+  "pad-see-ew-vhh-konjac/en": {
+    description: "The salty-sweet Thai wok gets its flavor from soy sauces, egg and vegetables fried in a hot pan. Konjac noodles replace the traditional wide rice noodles.",
+    ingredientItem: [["a clove of garlic", "garlic cloves"]],
   },
   "chettinad-kana/th": { ingredientItem: [["กระเทียม", "กลีบกระเทียม"]] },
   "pad-kee-mao-vhh-konjac/sv": {
@@ -609,14 +619,17 @@ const reviewedCopy: Readonly<Record<string, ReviewedRecipeCopy>> = {
   },
   "vhh-kaalilaatikko/en": {
     "useSeoDescription": true,
+    "method": [["Bake at 175 degrees until", "Bake at 175 °C until"]],
     "nutritionBasis": "Use the exact ingredient compositions and edible weights listed. Keep all liquid, fat and spices in the dish. The salt quantity is unchanged from the original recipe."
   },
   "vhh-kaalilaatikko/sv": {
     "useSeoDescription": true,
+    "method": [["Grädda i 175 grader tills", "Grädda i 175 °C tills"]],
     "nutritionBasis": "Använd ingredienslistans exakta sammansättningar och ätliga vikter. All vätska, allt fett och alla kryddor stannar i rätten. Saltmängden är oförändrad från originalreceptet."
   },
   "vhh-kaalilaatikko/th": {
     "useSeoDescription": true,
+    "method": [["อบที่ 175 องศาจน", "อบที่ 175 °C จน"]],
     "nutritionBasis": "ใช้ส่วนประกอบและน้ำหนักส่วนที่กินได้ตามรายการอย่างเคร่งครัด เก็บของเหลว ไขมัน และเครื่องเทศทั้งหมดไว้ในอาหาร ปริมาณเกลือคงเดิมตามสูตรต้นฉบับ"
   },
   "vhh-korvapuustit/fi": {

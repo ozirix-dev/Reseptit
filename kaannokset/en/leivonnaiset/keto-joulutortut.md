@@ -31,7 +31,7 @@ ingredients:
     unit: g
     item: "plain lactose-free cream cheese (25% fat)"
   - amount: 1
-    unit: kpl
+    unit: piece
     item: egg
   - amount: 40
     unit: g

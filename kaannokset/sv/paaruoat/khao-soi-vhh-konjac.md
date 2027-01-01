@@ -1,5 +1,5 @@
 ---
-title: Lågkolhydrat-Khao Soi med kyckling och konjaknudlar
+title: Khao soi med låg kolhydrathalt – kyckling och konjaknudlar
 recipe_id: khao-soi-vhh-konjac
 url_slug: khao-soi-vhh-konjac
 category: paaruoka
@@ -33,7 +33,7 @@ ingredients:
   - amount: 600
     unit: g
     item: kycklinglårbitar
-    note: benfritt
+    note: benfria
   - amount: 400
     unit: g
     item: fullfet kokosmjölk
@@ -76,17 +76,17 @@ source_recipe: reseptit/paaruoat/khao-soi-vhh-konjac.md
 translation_of: khao-soi-vhh-konjac
 ---
 
-# Lågkolhydrat-Khao Soi med kyckling och konjaknudlar
+# Khao soi med låg kolhydrathalt – kyckling och konjaknudlar
 
-Khao soi är en nordthailändsk currynudelsoppa. Denna lågkolhydrat-variant är gjord med konjaknudlar istället för traditionella nudlar. Rik kokosbuljong, kyckling och inlagd senapskål behåller den välbekanta smakkombinationen.
+Khao soi är en nordthailändsk currynudelsoppa. Denna lågkolhydratvariant är gjord med konjaknudlar istället för traditionella nudlar. Rik kokosbuljong, kyckling och inlagd senapskål behåller den välbekanta smakkombinationen.
 
 ## Beskrivning
 
-Röd currypasta, currypulver och gurkmeja bildar den lättillgängliga Khao soi kryddbasen.
+Röd currypasta, currypulver och gurkmeja bildar en lättillgänglig kryddbas för khao soi.
 
 ## Tillagning
 
-1. Fräs currypastan, currypulver och gurkmeja i en gryta på låg värme i någon minut.
+1. Fräs currypastan, currypulver och gurkmeja i en gryta på låg värme i en minut.
 2. Tillsätt kokosmjölk och blanda. Tillsätt kyckling och kycklingbuljong. Koka upp.
 3. Sjud under lock i ca 30 minuter tills kycklingen är helt genomstekt och mör.
 4. Smaksätt med fisksås, limejuice och erytritol.
@@ -95,5 +95,5 @@ Röd currypasta, currypulver och gurkmeja bildar den lättillgängliga Khao soi 
 
 ## Anteckningar
 
-- konjaknudlar ersätter traditionella nudlar. Sockerhalten i currypasta och inlagd kål varierar.
+- Konjaknudlar ersätter traditionella nudlar. Sockerhalten i currypasta och inlagd kål varierar.
 - Näringsvärdena är vägledande.

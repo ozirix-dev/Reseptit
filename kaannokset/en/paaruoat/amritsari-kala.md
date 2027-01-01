@@ -52,7 +52,7 @@ ingredients:
     item: salt
   - amount: 1
     unit: piece
-    item: clove of garlic
+    item: garlic clove
     note: crushed
   - amount: 2
     unit: tbsp
@@ -79,8 +79,8 @@ The Punjabi Amritsari fish gets its crispy crust from chickpea flour, yogurt and
 ## Preparation
 
 1. Thaw the pollock in the refrigerator ahead of time. Cut into bite-sized pieces if needed and pat dry.
-2. Mix yogurt, chickpea flour, lemon juice, ajwain, paprika, chili, salt and garlic into a smooth dough.
-3. Roll the fish pieces in the dough and leave to marinate in the refrigerator for 20 minutes.
+2. Mix yogurt, chickpea flour, lemon juice, ajwain, paprika, chili, salt and garlic into a smooth batter.
+3. Coat the fish pieces in the batter and leave to marinate in the refrigerator for 20 minutes.
 4. Heat a thin layer of oil in a frying pan over medium heat.
 5. Fry the fish pieces in batches for 3–4 minutes per side until the coating is crisp and the fish is cooked.
 6. Serve with lemon wedges and mint chutney.

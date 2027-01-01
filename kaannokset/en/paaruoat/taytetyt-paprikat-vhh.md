@@ -53,7 +53,7 @@ ingredients:
     item: ground black pepper
   - amount: 150
     unit: g
-    item: grated semi-hard cheese
+    item: grated semi-hard cheese, 25–35% fat according to the composition comparison
   - amount: 13.5
     unit: g
     item: olive oil
@@ -70,7 +70,7 @@ translation_of: taytetyt-paprikat-vhh
 
 1. Heat the oven to 200 °C. Halve and trim 640 g edible red peppers.
 2. Brown 500 g 17%-fat beef mince and 70 g onion in all 13.5 g olive oil. Add 150 g crushed tomatoes, 16 g tomato paste, 2 g dried oregano, 1 g black pepper and salt. Simmer for 5 min.
-3. Fill the peppers with all filling and top with 150 g semi-hard grated cheese. Bake for 25–30 min until the pepper is soft and the meat cooked through. Divide everything into four portions; separate salad is excluded.
+3. Fill the peppers with all the filling and top with 150 g semi-hard grated cheese. Bake for 25–30 min until the pepper is soft and the meat cooked through. Divide everything into four portions; separate salad is excluded.
 
 ## Notes
 

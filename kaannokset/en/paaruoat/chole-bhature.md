@@ -34,8 +34,8 @@ ingredients:
     note: soaked overnight
   - amount: 1
     unit: piece
-    item: a tea bag
-    note: optional, darken the broth
+    item: tea bag
+    note: optional, darkens the broth
   - amount: 2
     unit: tbsp
     item: oil
@@ -45,7 +45,7 @@ ingredients:
     note: "finely chopped"
   - amount: 2
     unit: piece
-    item: a clove of garlic
+    item: garlic cloves
     note: "finely chopped"
   - amount: 20
     unit: g
@@ -56,7 +56,7 @@ ingredients:
     item: crushed tomatoes
   - amount: 2
     unit: tsp
-    item: of the chole masala spice mixture
+    item: chole masala spice mix
   - amount: 1
     unit: tsp
     item: ground cumin
@@ -100,7 +100,7 @@ Punjabi chole bhature combines an aromatic chickpea curry sauce with airy fried 
 2. Saute the onion in oil. Add garlic and ginger, fry for a while. Add tomato, chole masala and cumin. Simmer for 10 minutes.
 3. Add the chickpeas and a splash of the chickpea cooking liquid. Simmer for 15 minutes and crush a few chickpeas to thicken the sauce.
 4. Mix flour, yogurt, baking powder and salt. Add water gradually and knead into a soft dough. Cover and let rest for 30 minutes.
-5. Divide the dough into 6 parts and roll into oval loaves. Heat the frying oil to about 180 degrees.
+5. Divide the dough into 6 parts and roll into oval breads. Heat the frying oil to about 180 °C.
 6. Fry the bhature one at a time, press lightly with a slotted spoon to make them rise. Turn and fry until golden brown.
 7. Serve the breads hot with the chickpea curry.
 

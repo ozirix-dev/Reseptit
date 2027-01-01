@@ -38,7 +38,7 @@ ingredients:
     item: doubanjiang chili paste
   - amount: 2
     unit: piece
-    item: a clove of garlic
+    item: garlic cloves
     note: "finely chopped"
   - amount: 1
     unit: tbsp
@@ -59,7 +59,7 @@ ingredients:
     note: for mixing the starch
   - amount: 0.5
     unit: tsp
-    item: ground sichuan pepper
+    item: ground Sichuan pepper
   - amount: 2
     unit: piece
     item: spring onions
@@ -85,9 +85,9 @@ The Sichuan-style tofu dish combines soft tofu, minced meat, chili bean paste an
 1. Heat the oil in a pan and brown the minced meat.
 2. Add chili paste, garlic and ginger. Fry for a minute, stirring.
 3. Add water and soy sauce. Bring to a boil and carefully add the tofu. Simmer for 8 minutes.
-4. Mix cornstarch with a tablespoon of water. Pour into the pan in a thin strip and stir until the sauce thickens a little.
+4. Mix cornstarch with a tablespoon of water. Pour into the pan in a thin stream and stir until the sauce thickens a little.
 5. Sprinkle Sichuan pepper and spring onion on top. Serve with 150 g of cooked long-grain rice per person.
 
 ## Notes
 
-- Doubanjiang is a salty and fiery fermented bean-chili paste. Add it gradually according to your own hotness preference.
+- Doubanjiang is a salty and fiery fermented bean-chili paste. Add it gradually according to your own heat preference.

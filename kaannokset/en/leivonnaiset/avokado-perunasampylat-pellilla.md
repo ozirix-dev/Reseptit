@@ -24,7 +24,7 @@ ingredients:
     item: ripe avocado
     note: Weight of the flesh.
   - amount: 1
-    unit: kpl
+    unit: piece
     item: egg
     note: About 55 g without the shell.
   - amount: 20

@@ -44,11 +44,11 @@ ingredients:
     item: Thai basil leaves
   - amount: 10.5
     unit: g
-    item: a clove of garlic
+    item: garlic cloves
   - amount: 24
     unit: g
     item: red chili
-    note: hotness according to your taste
+    note: adjust the heat to taste
   - amount: 30
     unit: g
     item: Squid Brand fish sauce
@@ -82,10 +82,10 @@ Holy basil, fish sauce and chili bring a recognizable flavor to the dish. Caulif
 2. Add the oil and fry the ground pork, breaking it up, until cooked through.
 3. Add garlic and chili. Fry for about 30 seconds.
 4. Mix in fish sauce, soy sauce and erythritol. Add the basil and toss until the leaves soften.
-5. Heat the cauliflower rice in a pan until cooked but crisp.
+5. Heat the cauliflower rice in a pan until cooked but still firm.
 6. Fry the eggs separately with hot oil until the edges are crispy. Serve over minced meat and cauliflower rice.
 
 ## Notes
 
 - In the low-carb variant, the rice is replaced by cauliflower rice. Check the product descriptions of the sauces.
-- The nutritional values ​​are indicative and depend on the fat content of the minced meat and the sauces.
+- The nutritional values are indicative and depend on the fat content of the minced meat and the sauces.

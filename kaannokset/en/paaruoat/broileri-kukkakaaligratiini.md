@@ -23,7 +23,7 @@ tags:
   - low carb
 image:
   src: paaruoat/broileri-kukkakaaligratiini.webp
-  alt: Broiler and cauliflower in a creamy cheese-glazed gratin
+  alt: Chicken and cauliflower in a creamy cheese-glazed gratin
   width: 1280
   height: 853
 ingredients:

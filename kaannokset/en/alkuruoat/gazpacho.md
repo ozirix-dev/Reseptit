@@ -38,7 +38,7 @@ ingredients:
     note: seeds removed
   - amount: 1
     unit: piece
-    item: a clove of garlic
+    item: garlic clove
   - amount: 2
     unit: tbsp
     item: sherry vinegar or red wine vinegar

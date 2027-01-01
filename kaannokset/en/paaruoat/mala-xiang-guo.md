@@ -19,7 +19,7 @@ tags:
   - vegetables
 image:
   src: paaruoat/mala-xiang-guo.webp
-  alt: Ma la Xiang Guo dry pan with chili, chicken, mushrooms and crispy vegetables
+  alt: Ma la xiang guo dry pot with chili, chicken, mushrooms and crispy vegetables
   width: 1279
   height: 853
 ingredients:
@@ -51,10 +51,10 @@ ingredients:
     item: doubanjiang chili paste
   - amount: 1
     unit: tsp
-    item: sichuan pepper
+    item: Sichuan pepper
   - amount: 2
     unit: piece
-    item: a clove of garlic
+    item: garlic cloves
     note: shredded
   - amount: 1
     unit: tbsp

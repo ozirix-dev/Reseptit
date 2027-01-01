@@ -24,7 +24,7 @@ ingredients:
     item: mogen avokado
     note: Fruktköttets vikt.
   - amount: 1
-    unit: kpl
+    unit: st
     item: ägg
     note: Cirka 55 g utan skal.
   - amount: 20

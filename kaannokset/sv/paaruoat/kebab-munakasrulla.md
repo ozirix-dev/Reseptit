@@ -16,7 +16,7 @@ source_recipe: reseptit/paaruoat/kebab-munakasrulla.md
 translation_of: kebab-munakasrulla
 ingredients:
   - amount: 6
-    unit: kpl
+    unit: st
     item: ägg
     note: Storlek M, cirka 55 g per ägg utan skal.
   - amount: 5
@@ -36,15 +36,15 @@ ingredients:
     unit: tsk
     item: rapsolja
   - amount: 1
-    unit: kpl
+    unit: st
     item: rödlök
     note: Medelstor, cirka 55 g per lök när den är skalad.
   - amount: 2
-    unit: kpl
+    unit: st
     item: tomater
     note: Cirka 125 g per tomat.
   - amount: 0.5
-    unit: kpl
+    unit: st
     item: gurka
     note: En hel gurka väger cirka 400 g.
   - amount: 100

@@ -100,7 +100,7 @@ Punjabi chole bhature kombinerar en aromatisk kikärtscurrysås med luftigt stek
 2. Fräs löken i olja. Tillsätt vitlök och ingefära, fräs en stund. Tillsätt tomat, chole masala och spiskummin. Sjud i 10 minuter.
 3. Tillsätt kikärtorna och en skvätt av kikärternas kokvatten. Sjud i 15 minuter och krossa några kikärtor för att tjockna såsen.
 4. Blanda mjöl, yoghurt, bakpulver och salt. Tillsätt vatten gradvis och knåda till en mjuk deg. Täck över och låt vila i 30 minuter.
-5. Dela degen i 6 delar och kavla till ovala bröd. Hetta upp frityroljan till ca 180 grader.
+5. Dela degen i 6 delar och kavla till ovala bröd. Hetta upp frityroljan till ca 180 °C.
 6. Fritera ett bhaturebröd i taget. Tryck till lätt med en hålslev så att brödet puffar upp. Vänd och stek tills de är gyllenbruna.
 7. Servera bröden varma med kikärtscurryn.
 

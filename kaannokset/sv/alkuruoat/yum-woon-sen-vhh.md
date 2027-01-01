@@ -21,7 +21,7 @@ tags:
   - VHH
 image:
   src: paaruoat/yum-woon-sen-vhh.webp
-  alt: Yum Woon sen sallad med konjaknudlar, räkor, fläskfärs och lime
+  alt: Yum woon sen-sallad med konjaknudlar, räkor, fläskfärs och lime
   width: 1280
   height: 853
 carbs_net_per_serving_g: 2.15
@@ -34,7 +34,7 @@ ingredients:
     item: "KoRo färdigkokta konjaknudlar"
   - amount: 200
     unit: g
-    item: malet fläsk
+    item: fläskfärs
   - amount: 200
     unit: g
     item: skalade räkor
@@ -79,7 +79,7 @@ translation_of: yum-woon-sen-vhh
 
 # Lågkolhydratversion av Yum Woon Sen med räkor och konjaknudlar
 
-Yum Woon Sen sen kan kännas igen på den fräscha såsen av lime, fisksås och chili. Denna lågkolhydrat-variant använder konjaknudlar istället för mungbönnudlar.
+Yum woon sen känns igen på den fräscha såsen av lime, fisksås och chili. Denna lågkolhydratvariant använder konjaknudlar istället för mungbönsnudlar.
 
 ## Beskrivning
 
@@ -88,13 +88,13 @@ Salladen ska blandas med dressingen precis innan servering, så att grönsakerna
 ## Tillagning
 
 1. Skölj konjaknudlarna väl, låt rinna av och torrstek i panna i 3–4 minuter. Överför till en skål för att svalna.
-2. Hetta upp oljan i en panna och stek fläskfärsen genomstekt. Krydda med en fjärdedel av fisksåsen och ställ åt sidan.
-3. Koka räkorna i kokande vatten i 1-2 minuter tills de är kokta. Dränera.
+2. Hetta upp oljan i en panna och stek fläskfärsen tills den är genomstekt. Krydda med en fjärdedel av fisksåsen och ställ åt sidan.
+3. Koka räkorna i kokande vatten i 1–2 minuter tills de är kokta. Låt dem rinna av.
 4. Blanda resten av fisksåsen med limejuice, erytritol och chili till en dressing.
 5. Tillsätt nudlar, köttfärs, räkor, tomat, lök och selleri i skålen. Häll över såsen och blanda.
 6. Avsluta med koriander och servera genast.
 
 ## Anteckningar
 
-- konjaknudlar ersätter mungbönsnudlar. Mängden erytritol kan justeras efter den söta och sura balansen.
+- Konjaknudlar ersätter mungbönsnudlar. Mängden erytritol kan justeras efter den söta och sura balansen.
 - Näringsvärdena är ungefärliga uppskattningar och påverkas av produkter och portionsstorlek.

@@ -35,10 +35,10 @@ ingredients:
     note: "for the marinade"
   - amount: 1
     unit: piece
-    item: lemon juice
+    item: lemon, juiced
   - amount: 2
     unit: piece
-    item: a clove of garlic
+    item: garlic cloves
     note: crushed
   - amount: 1
     unit: tbsp
@@ -56,7 +56,7 @@ ingredients:
     note: grated
   - amount: 1
     unit: piece
-    item: a clove of garlic
+    item: garlic clove
     note: "for the tzatziki"
   - amount: 4
     unit: piece

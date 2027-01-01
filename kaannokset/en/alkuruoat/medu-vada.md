@@ -70,12 +70,12 @@ An airy batter made from urad dal lentils is fried into rings and served with sa
 ## Preparation
 
 1. Rinse the urad dal and soak in cold water for 3–4 hours. Drain well.
-2. Puree the lentils in small batches with very little water into a thick, spongy paste.
+2. Puree the lentils in small batches with very little water into a thick, fluffy paste.
 3. Mix in chili, ginger, curry leaves, salt and rice flour.
-4. Wet your hands. Shape the dough into balls and make a hole in the middle.
+4. Wet your hands. Shape the batter into balls and make a hole in the middle.
 5. Heat the deep-frying oil to 170 °C. Fry a few vadas at a time for 3–4 minutes per side, until golden and cooked through.
 6. Remove to paper towels to drain. Serve hot with chutney or sambar soup.
 
 ## Notes
 
-- The dough holds together better when the lentils are carefully drained and pureed without excess water.
+- The batter holds together better when the lentils are carefully drained and pureed without excess water.

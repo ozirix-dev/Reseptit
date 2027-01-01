@@ -20,7 +20,7 @@ const cases = [
   {
     "locale": "en",
     "path": "kaannokset/en/alkuruoat/gazpacho.md",
-    "blob": "ceab50d7bd11dac188c93a02564415920061ae2a",
+    "blob": "ffbfa51487bac4506cc0bb67974c2378a5379007",
     "old": "Add bread if you want.",
     "newPhrase": "The displayed nutrition figures are calculated for the four-serving batch with bread included.",
     "notePhrase": "The displayed nutrition figures include two slices of white bread (50 g total)"

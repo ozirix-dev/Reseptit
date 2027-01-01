@@ -44,7 +44,7 @@ ingredients:
     item: soy sauce
   - amount: 10.5
     unit: g
-    item: a clove of garlic
+    item: garlic cloves
     note: crushed
   - amount: 20
     unit: g
@@ -76,7 +76,7 @@ translation_of: gai-yang-vhh
 
 # Gai yang – Thai grilled chicken with low-carb side dishes
 
-Isan-style gai yang gets its flavor from garlic, coriander, fish sauce and white pepper. The chicken is marinated and grilled or baked in the oven; Cauliflower rice is served as a side dish.
+Isan-style gai yang gets its flavor from garlic, coriander, fish sauce and white pepper. The chicken is marinated and grilled or baked in the oven. Cauliflower rice is served as a side dish.
 
 ## Description
 
@@ -85,12 +85,12 @@ Let the chicken marinate for at least 30 minutes if you have time. When cooking 
 ## Preparation
 
 1. Mix fish sauce, soy sauce, garlic, coriander, white pepper, erythritol and lime juice.
-2. Turn the chicken in the marinade. Allow to season for 30 minutes or overnight in the refrigerator.
-3. Heat the oven to 220 degrees or prepare the grill for medium heat.
+2. Turn the chicken in the marinade. Leave to marinate for 30 minutes or overnight in the refrigerator.
+3. Heat the oven to 220 °C or prepare the grill for medium heat.
 4. Grill or oven-roast the chicken until fully cooked and nicely browned, turning occasionally. Check the thickest part for doneness.
 5. Heat the cauliflower rice in a pan. Serve with chicken and cucumber slices.
 
 ## Notes
 
 - The cooking time depends on the size of the pieces and whether you use the grill or the oven.
-- Check the labels on the sauces. The nutritional values ​​are indicative.
+- Check the labels on the sauces. The nutritional values are indicative.

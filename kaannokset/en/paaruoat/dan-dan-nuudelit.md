@@ -34,7 +34,7 @@ ingredients:
     item: neutral oil
   - amount: 2
     unit: piece
-    item: a clove of garlic
+    item: garlic cloves
     note: shredded
   - amount: 1
     unit: tbsp
@@ -91,4 +91,4 @@ Sichuan-style noodles are served with pork sauce seasoned with sesame, chili and
 
 ## Notes
 
-- The hotness of chili oil varies. Add a little of it first and adjust the dose by tasting.
+- The heat of chili oil varies. Add a little of it first and adjust the dose by tasting.

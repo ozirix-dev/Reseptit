@@ -22,7 +22,7 @@ tags:
 - low carb
 image:
   src: paaruoat/uuniporsas-kermakastikkeessa-vhh.webp
-  alt: Sliced ​​roast pork with creamy sauce, cauliflower mash and green beans
+  alt: Sliced roast pork with creamy sauce, cauliflower mash and green beans
   width: 1280
   height: 853
 ingredients:

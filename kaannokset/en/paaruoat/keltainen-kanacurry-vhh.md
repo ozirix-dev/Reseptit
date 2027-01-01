@@ -1,5 +1,5 @@
 ---
-title: low-carb yellow chicken curry with cauliflower
+title: Low-carb yellow chicken curry with cauliflower
 recipe_id: keltainen-kanacurry-vhh
 url_slug: keltainen-kanacurry-vhh
 category: paaruoka
@@ -72,13 +72,13 @@ source_recipe: reseptit/paaruoat/keltainen-kanacurry-vhh.md
 translation_of: keltainen-kanacurry-vhh
 ---
 
-# low-carb yellow chicken curry with cauliflower
+# Low-carb yellow chicken curry with cauliflower
 
 Gaeng garee or yellow curry is a mildly spicy coconut curry. In this low-carb version, cauliflower replaces the potato and soaks up the aromatic sauce.
 
 ## Description
 
-Cauliflower cooks soft in curry but keeps its shape. If you like a firmer texture, add cauliflower only towards the end of cooking.
+Cauliflower turns soft in the curry but keeps its shape. If you like a firmer texture, add cauliflower only towards the end of cooking.
 
 ## Preparation
 

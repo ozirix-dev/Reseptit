@@ -31,7 +31,7 @@ ingredients:
     unit: g
     item: "ครีมชีสรสธรรมชาติชนิดปราศจากแลคโตส (ไขมัน 25%)"
   - amount: 1
-    unit: kpl
+    unit: ฟอง
     item: ไข่
   - amount: 40
     unit: g
