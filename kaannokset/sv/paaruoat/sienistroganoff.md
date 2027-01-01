@@ -13,10 +13,10 @@ time_total_min: 30
 difficulty: "lätt"
 main_ingredient: ["herkkusieni","hapankerma"]
 cooking_method: ["haudutus"]
-carbs_net_per_serving_g: 7.2
-carbs_total_per_serving_g: 13.74
-protein_per_serving_g: 5.49
-fat_per_serving_g: 10.68
+carbs_net_per_serving_g: 7.13
+carbs_total_per_serving_g: 13.49
+protein_per_serving_g: 5.4
+fat_per_serving_g: 10.67
 image:
   src: paaruoat/sienistroganoff.webp
   alt: "Skivad svamp i en krämig sås"
@@ -46,7 +46,7 @@ ingredients:
     item: "vegetarisk worcestershiresås"
   - amount: 45
     unit: "ml"
-    item: "syrad grädde (gräddfil), cirka 18 % fett"
+    item: "syrad grädde, cirka 18 % fett"
   - amount: 50
     unit: "ml"
     item: "hackad färsk persilja"
@@ -60,7 +60,7 @@ Brynt svamp sjuder i paprikakryddad buljong.
 
 1. Hacka lök, vitlök och svamp. Fräs löken mjuk i oljan i cirka 5 minuter. Tillsätt paprikapulver och vitlök och fräs i ytterligare en minut.
 2. Tillsätt svampen och stek på ganska hög värme i cirka 5 minuter. Rör om ofta tills svampen mjuknar och vätskan har kokat bort.
-3. Häll i buljong och worcestershiresås. Koka i cirka 5 minuter tills såsen tjocknar något. Ta av pannan från värmen, rör ner gräddfilen och det mesta av persiljan och strö resten ovanpå.
+3. Häll i buljong och worcestershiresås. Koka i cirka 5 minuter tills såsen tjocknar något. Ta av pannan från värmen, rör ner den syrade grädden och det mesta av persiljan och strö resten ovanpå.
 
 ## Anteckningar
 

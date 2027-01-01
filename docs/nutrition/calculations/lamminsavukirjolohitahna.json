@@ -123,7 +123,7 @@
       "amount": 90,
       "unit": "g",
       "state": "IND",
-      "matchEvidence": "Fineli 34764 TUOREJUUSTO, RASVAA 25 %, MAUSTAMATON, LAKTOOSITON. Plain cream cheese, 25 % fat. The recipe does not fix the fat content: plain products in Fineli range from 11 to 25 %.",
+      "matchEvidence": "Fineli 34764 TUOREJUUSTO, RASVAA 25 %, MAUSTAMATON, LAKTOOSITON. Plain cream cheese, 25 % fat, as stated in the recipe.",
       "edibleFraction": 1,
       "edibleEvidence": "The listed amount is taken as the edible amount.",
       "retainedFraction": 1,

@@ -13,10 +13,10 @@ time_total_min: 30
 difficulty: "ง่าย"
 main_ingredient: ["herkkusieni","hapankerma"]
 cooking_method: ["haudutus"]
-carbs_net_per_serving_g: 7.2
-carbs_total_per_serving_g: 13.74
-protein_per_serving_g: 5.49
-fat_per_serving_g: 10.68
+carbs_net_per_serving_g: 7.13
+carbs_total_per_serving_g: 13.49
+protein_per_serving_g: 5.4
+fat_per_serving_g: 10.67
 image:
   src: paaruoat/sienistroganoff.webp
   alt: "เห็ดหั่นแว่นในซอสครีมข้น"

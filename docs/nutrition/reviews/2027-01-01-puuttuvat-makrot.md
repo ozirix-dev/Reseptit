@@ -15,6 +15,9 @@ Riippumaton arvio on [PR:ssä 1264](https://github.com/ozirix-dev/Reseptit/pull/
 
 ## Ilman arvoja jäivät
 
+Lista kuvaa ensimmäisen erän tilannetta. Osa resepteistä sai arvot myöhemmin,
+ks. erä 33326.
+
 - Kesäkeitto, kinkkukiusaus, liha-perunasoselaatikko ja savolainen
   muikkukukko: aiempi päätös olla julkaisematta arvoja on voimassa.
 - Palak chana: pinaatin paino on epäselvä.
@@ -60,7 +63,7 @@ Lukuihin vaikuttavat valinnat:
 - Mustapapujen kuitu ja polyolit ovat säilykekidneypavun riviltä.
 - Kaikki listattu öljy lasketaan syödyksi, joten rasva on yläarvio.
 
-Arvion perusteella ilman uusia arvoja jäivät:
+Arvion perusteella ilman uusia arvoja jäivät (osa sai arvot erässä 33326):
 
 - Cornwallilaistyyliset naudanlihapiiraat: aiempi päätös pidättää arvot,
   koska pallealihan rasvaa ja taikinan hukkaa ei tunneta.
@@ -99,6 +102,9 @@ Muut valinnat:
   voi muuttaa nettohiilihydraattia enintään noin 0,8 g annosta kohti.
 - Vaniljakastikkeen 8 g vaniljasokeria on laskettu sokerina. Sitä on 1,3 g
   annosta kohti.
+- Sienistroganoffin sienet on laskettu herkkusieninä, koska osterivinokkaiden
+  osuutta ei ole annettu. Jos puolet on osterivinokkaita, nettohiilihydraattia
+  on noin 1,4 g enemmän annosta kohti.
 - Kappaleina tai tilavuutena annetut kasvikset on muunnettu grammoiksi
   arviomassoilla: puolikas valkokaali 600 g, puolikas kukkakaali 300 g,
   minipaprika 25 g ja 11 dl pinaattia 220 g.
