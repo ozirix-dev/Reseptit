@@ -332,11 +332,18 @@
   },
   "gai-yang-vhh:sv": {
     "source_hash": "cb57ce3fb2e6a50c91ed7e2898b2984c62833f069783e9a7ada355ec9a987e01",
-    "translation_hash": "65f6d86cba85b71c0d0d20660d05518658f063bf8f2014131693f8a716404ce6",
-    "reviewed_at": "2026-11-04",
-    "reference": "V2 riskierä 2, main 358bbadf9e8f28db254bcfc3bd68c4bdcc8f6e5c",
+    "translation_hash": "c9c1a113856df8063f614b975968b40846ffa8f657f531983a64260df70c667d",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1258#issuecomment-8270698962",
     "outcome": "pass",
-    "findings": []
+    "findings": [
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: otsikko, kuvateksti, ainesosien nimet, ainesosien esikäsittelyt, kuvaus, valmistusvaiheet, muistiinpanot."
+      }
+    ],
+    "correction_pr": 1258
   },
   "gai-yang-vhh:th": {
     "source_hash": "cb57ce3fb2e6a50c91ed7e2898b2984c62833f069783e9a7ada355ec9a987e01",
@@ -1460,9 +1467,9 @@
   },
   "keltainen-kanacurry-vhh:sv": {
     "source_hash": "ef0e01433ec55e40f3f122c551c2dfe0eac5e7caadaeb13e66911ed1b20092ac",
-    "translation_hash": "30488ec16f7b6e1e564e3dbaadc6eccc2375430662d193ca0a915ca7dbcd2112",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-seuraavat-60-kielikatselmointi.md. Kuvauksessa kukkakaali imee kastiketta. Thai-ohjeessa tahnaa paistetaan minuutti ja kukkakaali kypsennetään samassa curryliemessä.",
+    "translation_hash": "cb269aa458c442be44c493e70f601d4f83eb7634ea41d2ed975a94a22f50bb4c",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1258#issuecomment-8270698962",
     "outcome": "pass",
     "findings": [
       {
@@ -1474,8 +1481,14 @@
         "severity": "P2",
         "status": "fixed",
         "summary": "Kuvauksessa kukkakaali imee kastiketta. Thai-ohjeessa tahnaa paistetaan minuutti ja kukkakaali kypsennetään samassa curryliemessä."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: otsikko, ainesosien esikäsittelyt, kuvaus, valmistusvaiheet, muistiinpanot."
       }
-    ]
+    ],
+    "correction_pr": 1258
   },
   "keltainen-kanacurry-vhh:th": {
     "source_hash": "ef0e01433ec55e40f3f122c551c2dfe0eac5e7caadaeb13e66911ed1b20092ac",
@@ -1602,17 +1615,23 @@
   },
   "ketopizza-pofiber-pohjalla:sv": {
     "source_hash": "37abeb2d7628f0bcf36c09674ca284c974fb2a9cc2cd600057ab123e111c4b9b",
-    "translation_hash": "52b14bc0b9ba7a40a1e5883dbc85f01b997e7bc078f1a91c6c348e04c3e9f1a5",
-    "reviewed_at": "2026-11-04",
-    "reference": "V2 riskierä 2, main 358bbadf9e8f28db254bcfc3bd68c4bdcc8f6e5c",
+    "translation_hash": "f2a7b59e2e3026b7f09ed8332fbf5d6359928857cf280d38b416d219c01a34e7",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1258#issuecomment-8270698962",
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "17.11.2026, toinen julkisen tekstin vertailu FI-ohjeeseen. Pohjan juusto, tuorejuusto ja muna sitovat taikinan. Punnitut täytteet ovat 50 g kutakin kinkkua, paprikaa ja herkkusieniä kuten FI-esittelyssä. Näyttötekstit: site/scripts/public-recipe-copy-r2.ts."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: kuvaus, muistiinpanot."
       }
-    ]
+    ],
+    "correction_pr": 1258
   },
   "ketopizza-pofiber-pohjalla:th": {
     "source_hash": "37abeb2d7628f0bcf36c09674ca284c974fb2a9cc2cd600057ab123e111c4b9b",
@@ -1649,9 +1668,9 @@
   },
   "khao-kha-moo-vhh:sv": {
     "source_hash": "4aac5d1df526ef6186a26aa4e5c18326732b10459dd233ec6435d44f24c97cf1",
-    "translation_hash": "10f6ed620b43705dc05f50f045a2e6bbd1c6586b244317d31dfa46f3283462c9",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-seuraavat-60-kielikatselmointi.md. Kahden luetteloidun kalakastikerivin käyttö selvennettiin. Soijakastike on ainesluettelon vaalea soija, ja jo keitetyt munat lisätään viimeiseksi 20 minuutiksi.",
+    "translation_hash": "0dca0402a351d86e908081582cd927fb4a0980e5b77925c3210064893201bd47",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1258#issuecomment-8270698962",
     "outcome": "pass",
     "findings": [
       {
@@ -1663,8 +1682,14 @@
         "severity": "P2",
         "status": "fixed",
         "summary": "Kahden luetteloidun kalakastikerivin käyttö selvennettiin. Soijakastike on ainesluettelon vaalea soija, ja jo keitetyt munat lisätään viimeiseksi 20 minuutiksi."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: otsikko, kuvateksti, ainesosien nimet, ainesosien esikäsittelyt, kuvaus."
       }
-    ]
+    ],
+    "correction_pr": 1258
   },
   "khao-kha-moo-vhh:th": {
     "source_hash": "4aac5d1df526ef6186a26aa4e5c18326732b10459dd233ec6435d44f24c97cf1",
@@ -1701,9 +1726,9 @@
   },
   "khao-man-gai-vhh:sv": {
     "source_hash": "48b61b2ec3841fcdbda84f1a612e228350611d2f5514ebd07e0475af0846b1e4",
-    "translation_hash": "f2f04f60ca97418064b6aa4413b65d6d19bc468c3794cdfbfdfbf6e954ae18fb",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-seuraavat-60-kielikatselmointi.md. Tarjoiluvaiheessa nimetään kukkakaaliriisi ja ruotsin ohjeessa kastiketta ohennetaan keitinliemellä. Broileri kypsennetään vähintään 75 °C:een, ja kastikkeessa käytetään nimettyä soijapaputahnaa.",
+    "translation_hash": "910f5161b849c6ba4b613f968cbb53032d921e7c8ad9c5e862f4f012fe052ee1",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1258#issuecomment-8270698962",
     "outcome": "pass",
     "findings": [
       {
@@ -1715,8 +1740,14 @@
         "severity": "P2",
         "status": "fixed",
         "summary": "Tarjoiluvaiheessa nimetään kukkakaaliriisi ja ruotsin ohjeessa kastiketta ohennetaan keitinliemellä. Broileri kypsennetään vähintään 75 °C:een, ja kastikkeessa käytetään nimettyä soijapaputahnaa."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: otsikko, kuvateksti, ainesosien esikäsittelyt, kuvaus, valmistusvaiheet, muistiinpanot."
       }
-    ]
+    ],
+    "correction_pr": 1258
   },
   "khao-man-gai-vhh:th": {
     "source_hash": "48b61b2ec3841fcdbda84f1a612e228350611d2f5514ebd07e0475af0846b1e4",
@@ -2414,19 +2445,33 @@
   },
   "mapo-tofu:sv": {
     "source_hash": "dd39769ba0eb81e30888edbf1a47c82569283d861a1aeaf013533ab82a6ca659",
-    "translation_hash": "891ec24185d388045c9c7e787748dcec26f9b321a7fc1851ff865288d4e46263",
-    "reviewed_at": "2026-11-05",
-    "reference": "Codex source comparison for owner-approved Mapo tofu rice clarification, PR #292 comment 6664633388",
+    "translation_hash": "25d90b258113bdda78a5c0a75edefef9a2cc6940723e546bde43f6b9966390d7",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1258#issuecomment-8270698962",
     "outcome": "pass",
-    "findings": []
+    "findings": [
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: kuvateksti, ainesosien nimet, valmistusvaiheet, muistiinpanot."
+      }
+    ],
+    "correction_pr": 1258
   },
   "mapo-tofu:th": {
     "source_hash": "dd39769ba0eb81e30888edbf1a47c82569283d861a1aeaf013533ab82a6ca659",
-    "translation_hash": "6f54548bf0bbd6118d47606ea2a7f8e810ddf586a83b83f16ce6433c37ca5887",
-    "reviewed_at": "2026-11-05",
-    "reference": "Codex source comparison for owner-approved Mapo tofu rice clarification, PR #292 comment 6664633388",
+    "translation_hash": "52c38e6e0b7b6827d3892563ed9bb82b96f085a7a241f30f4dd1054c420b09b9",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1258#issuecomment-8270698962",
     "outcome": "pass",
-    "findings": []
+    "findings": [
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: ainesosien nimet."
+      }
+    ],
+    "correction_pr": 1258
   },
   "marjainen-chiavanukas:en": {
     "source_hash": "7be49a76ba413f833152041eeff209447d72886b313986f222f25fcea25c6d2b",
@@ -3837,11 +3882,18 @@
   },
   "tom-kha-gai-vhh:sv": {
     "source_hash": "1a7fc6df92d3c99198556cb8be9f522ac956076b023f5a206d84b46f85713539",
-    "translation_hash": "24d8ff1abd4f31ea6bb49301442a9a07560f13cb03093bdbee43828f8a99a71f",
-    "reviewed_at": "2026-11-04",
-    "reference": "V2 riskierä / lähdecommit 6034aa9880dbc774639e58c2926c05f6100e7fc6",
+    "translation_hash": "49011807c993ff6670219253c7a002695aa219ee1bc5a4bb78296945b3e10fe1",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1258#issuecomment-8270698962",
     "outcome": "pass",
-    "findings": []
+    "findings": [
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: otsikko, ainesosien esikäsittelyt, kuvaus."
+      }
+    ],
+    "correction_pr": 1258
   },
   "tom-kha-gai-vhh:th": {
     "source_hash": "1a7fc6df92d3c99198556cb8be9f522ac956076b023f5a206d84b46f85713539",
@@ -5543,11 +5595,18 @@
   },
   "broileri-kukkakaaligratiini:sv": {
     "source_hash": "163a1e28c29b3ee6a417add335e12f555361acb0d1e3963c5ae3343336375442",
-    "translation_hash": "2ba6696052b0a43b50275017f7e896112fd9cd408e2e4f35f7420cfb93d4c1b1",
-    "reviewed_at": "2026-11-12",
-    "reference": "docs/reviews/2026-11-12-vanhojen-reseptien-kielikatselmointi-era-4.md. FI Git blob bf8ff8251dee80cf56284274d5bbced832cafac8. Broilerin 75 °C:n varmistus paksuimmasta palasta, nestemäinen kuohukerma ja juustoraaste. Ainesosat, annosjako ja laskenta samat.",
+    "translation_hash": "350c1b9b7392cf6484777f78b162367de3fd148091074a3059207a857ebec8e6",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1258#issuecomment-8270698962",
     "outcome": "pass",
-    "findings": []
+    "findings": [
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: kuvateksti."
+      }
+    ],
+    "correction_pr": 1258
   },
   "broileri-kukkakaaligratiini:th": {
     "source_hash": "163a1e28c29b3ee6a417add335e12f555361acb0d1e3963c5ae3343336375442",
@@ -5762,10 +5821,10 @@
   },
   "amritsari-kala:sv": {
     "source_hash": "220d32cf7f6dd1a306f4a5d741cea7a063e3f4c26a845b1f4d75c68ff97e7f41",
-    "translation_hash": "2ea3749d728cbacefce76b8abb28502a1d36134f882321ed2920562adf40dfcb",
-    "reviewed_at": "2026-11-15",
-    "reference": "docs/reviews/2026-11-15-recipe-correctness-audit-fixes.md | Independent Codex source comparison by recipe and locale",
-    "correction_pr": 656,
+    "translation_hash": "574fd0e595d21736b67d09ea6a89806be2dd7892efb1d79b144c2f09f01699e4",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1258#issuecomment-8270698962",
+    "correction_pr": 1258,
     "outcome": "pass",
     "findings": [
       {
@@ -5777,15 +5836,20 @@
         "severity": "P2",
         "status": "fixed",
         "summary": "40 minutes starts from thawed saithe. The fish is thawed in the refrigerator beforehand."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: otsikko, kuvateksti, ainesosien nimet, kuvaus, valmistusvaiheet, muistiinpanot."
       }
     ]
   },
   "amritsari-kala:th": {
     "source_hash": "220d32cf7f6dd1a306f4a5d741cea7a063e3f4c26a845b1f4d75c68ff97e7f41",
-    "translation_hash": "75480ec1eba1a7daed445de706b60799e02b610b777181fad0ce66548dc6498d",
-    "reviewed_at": "2026-11-15",
-    "reference": "docs/reviews/2026-11-15-recipe-correctness-audit-fixes.md | Independent Codex source comparison by recipe and locale",
-    "correction_pr": 656,
+    "translation_hash": "0edaa562731a5552c31f07efd1aed1f131acda2ec01d86776556ae4087da1d7f",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1258#issuecomment-8270698962",
+    "correction_pr": 1258,
     "outcome": "pass",
     "findings": [
       {
@@ -5797,6 +5861,11 @@
         "severity": "P2",
         "status": "fixed",
         "summary": "40 minutes starts from thawed saithe. The fish is thawed in the refrigerator beforehand."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: ainesosien nimet."
       }
     ]
   },
@@ -5816,31 +5885,43 @@
   },
   "char-siu:sv": {
     "source_hash": "663c0d6f601b92e44a086ca9bc9a5571f52040c90c0b752c8b41303e45ee323b",
-    "translation_hash": "0d218bf9db9de8af80b756b12ae4b02a13ca709e6f76e1a5124fcaa2ae3adfdf",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-40-kielikatselmointi.md. Raakaan lihaan koskematon valelumarinaadi, 70 °C:n sisälämpö, keitetty riisi kuuluu annokseen.",
+    "translation_hash": "e770b3a07c3a5dc0eb179a2757291066bbd6a37c596f456c2cf8e005d9a202a5",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1258#issuecomment-8270698962",
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "Raakaan lihaan koskematon valelumarinaadi, 70 °C:n sisälämpö, keitetty riisi kuuluu annokseen."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: otsikko, kuvateksti, ainesosien esikäsittelyt, ainesosien nimet, valmistusvaiheet, muistiinpanot."
       }
-    ]
+    ],
+    "correction_pr": 1258
   },
   "char-siu:th": {
     "source_hash": "663c0d6f601b92e44a086ca9bc9a5571f52040c90c0b752c8b41303e45ee323b",
-    "translation_hash": "34f6dc2d0adec5435472ec2cb8fd7472000952c20f7b4fe41775651dee7c9b5b",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-40-kielikatselmointi.md. Raakaan lihaan koskematon valelumarinaadi, 70 °C:n sisälämpö, keitetty riisi kuuluu annokseen.",
+    "translation_hash": "da13ddc68b944641ed579d26a956c8dfabc776deab5d747314109ca51a7c65da",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1258#issuecomment-8270698962",
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "Raakaan lihaan koskematon valelumarinaadi, 70 °C:n sisälämpö, keitetty riisi kuuluu annokseen."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: ainesosien nimet."
       }
-    ]
+    ],
+    "correction_pr": 1258
   },
   "chole-bhature:en": {
     "source_hash": "5154801a4292bd32c3b0f9e60c73f774811df8eab716161413963843317a6d6b",
@@ -5858,17 +5939,23 @@
   },
   "chole-bhature:sv": {
     "source_hash": "5154801a4292bd32c3b0f9e60c73f774811df8eab716161413963843317a6d6b",
-    "translation_hash": "6d388ead9cbe8fad0035a8a4f8056ed1e3e8779f304b432c84309acdb7b111ef",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-40-kielikatselmointi.md. Keitinliemi tulee kikherneistä. 12 tunnin liotus, 30 minuutin lepo ja 180 °C:n paisto säilyvät.",
+    "translation_hash": "1c9e660891479002c67d3c4b09499b7f86a505c4c2694008e34a4c99872c8d22",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1258#issuecomment-8270698962",
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "Keitinliemi tulee kikherneistä. 12 tunnin liotus, 30 minuutin lepo ja 180 °C:n paisto säilyvät."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: ainesosien esikäsittelyt, ainesosien nimet, valmistusvaiheet."
       }
-    ]
+    ],
+    "correction_pr": 1258
   },
   "chole-bhature:th": {
     "source_hash": "5154801a4292bd32c3b0f9e60c73f774811df8eab716161413963843317a6d6b",
@@ -5906,31 +5993,43 @@
   },
   "dal-makhani:sv": {
     "source_hash": "cd5010c2f6ad7c49f978049495034f9d254ea457fae1b3a46dc0cd31be772ac8",
-    "translation_hash": "37e3d3fbc0cf6f97ef714e5c0c91af46ae873ac3373f922e56899e116af77df1",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-40-kielikatselmointi.md. Kidneypapujen liotus, liotusveden vaihto ja reipas alkukeitto. Keitinliemi ja nestemäinen kuohukerma.",
+    "translation_hash": "465d7039fb24cb466044b31a2b9ea11313b33d9087a195b3348c2b8f7c668d3a",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1258#issuecomment-8270698962",
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "Kidneypapujen liotus, liotusveden vaihto ja reipas alkukeitto. Keitinliemi ja nestemäinen kuohukerma."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: ainesosien nimet, ainesosien esikäsittelyt, kuvaus."
       }
-    ]
+    ],
+    "correction_pr": 1258
   },
   "dal-makhani:th": {
     "source_hash": "cd5010c2f6ad7c49f978049495034f9d254ea457fae1b3a46dc0cd31be772ac8",
-    "translation_hash": "c799d3f20f107ab8c02da43582b31b9dcce0e34821eda07e6f1f390e166e8722",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-40-kielikatselmointi.md. Kidneypapujen liotus, liotusveden vaihto ja reipas alkukeitto. Keitinliemi ja nestemäinen kuohukerma.",
+    "translation_hash": "41690e941538c5b6e5a12694d7664c66f1de5eb7b3494c9f03db5f30a549e4fe",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1258#issuecomment-8270698962",
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "Kidneypapujen liotus, liotusveden vaihto ja reipas alkukeitto. Keitinliemi ja nestemäinen kuohukerma."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: ainesosien nimet."
       }
-    ]
+    ],
+    "correction_pr": 1258
   },
   "dan-dan-nuudelit:en": {
     "source_hash": "8608f3a685b16f5a6d65c8f9db403db09cb8e6f8ba01196987a9ae42fa37638e",
@@ -5948,31 +6047,43 @@
   },
   "dan-dan-nuudelit:sv": {
     "source_hash": "8608f3a685b16f5a6d65c8f9db403db09cb8e6f8ba01196987a9ae42fa37638e",
-    "translation_hash": "c4f4cf286206dfdd6cff2c529e6f3103495893030ad34275afaac450a6274ed0",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-40-kielikatselmointi.md. Seesamitahna, musta riisiviinietikka ja desilitra talteen otettua nuudelivettä. Paksoi valinnainen.",
+    "translation_hash": "a0f3ee73a6973886ed46d8eac7fd58815ca536aab1ab774046de995ff3cea231",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1258#issuecomment-8270698962",
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "Seesamitahna, musta riisiviinietikka ja desilitra talteen otettua nuudelivettä. Paksoi valinnainen."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: otsikko, kuvateksti, ainesosien nimet, ainesosien esikäsittelyt, valmistusvaiheet, muistiinpanot."
       }
-    ]
+    ],
+    "correction_pr": 1258
   },
   "dan-dan-nuudelit:th": {
     "source_hash": "8608f3a685b16f5a6d65c8f9db403db09cb8e6f8ba01196987a9ae42fa37638e",
-    "translation_hash": "5b2f00218d0e267245044bd13ea41baca490143367c63b550b76156701632bf9",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-40-kielikatselmointi.md. Seesamitahna, musta riisiviinietikka ja desilitra talteen otettua nuudelivettä. Paksoi valinnainen.",
+    "translation_hash": "964dae617f06b6c575ab651e5a6ea62b70a4c432e9cca6e456119e61471f826e",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1258#issuecomment-8270698962",
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "Seesamitahna, musta riisiviinietikka ja desilitra talteen otettua nuudelivettä. Paksoi valinnainen."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: ainesosien nimet."
       }
-    ]
+    ],
+    "correction_pr": 1258
   },
   "gulab-jamun:en": {
     "source_hash": "e33b221893372529a765b3a9055ac67d9c13629acae89b0c377b917eca464344",
@@ -6074,17 +6185,23 @@
   },
   "idli-sambar:sv": {
     "source_hash": "3216531cc355be25273b8514f6f12faba9bef325e63a2bf91d32e09f9960caf7",
-    "translation_hash": "f5ca9b0ebe1186e1d8ae43d5adb47bbde8c584c90bde895cec46735ac815c6e9",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-40-kielikatselmointi.md. Erikseen liotettu riisi ja urad, erikseen keitettävä punainen linssi. 4 h + 8–12 h ja 10–12 min höyrytys. Mausteöljy keittoon.",
+    "translation_hash": "70cc1880db1cbd7f23f950f8644bedbd981ab9123ab9e7057f09e7679e139a40",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1258#issuecomment-8270698962",
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "Erikseen liotettu riisi ja urad, erikseen keitettävä punainen linssi. 4 h + 8–12 h ja 10–12 min höyrytys. Mausteöljy keittoon."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: kuvateksti, ainesosien nimet, ainesosien esikäsittelyt, kuvaus, muistiinpanot."
       }
-    ]
+    ],
+    "correction_pr": 1258
   },
   "idli-sambar:th": {
     "source_hash": "3216531cc355be25273b8514f6f12faba9bef325e63a2bf91d32e09f9960caf7",
@@ -6225,17 +6342,23 @@
   },
   "jauhelihakastike-kesakurpitsanuudeleilla:sv": {
     "source_hash": "a0449b8c4a5743ed7b710035b5bee22dad97cdcde4993c555b7dcaa70f67124f",
-    "translation_hash": "776dc1c592b325964a49576d2fd11ebf49bacf90d7707918df96a0415027eaae",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-40-kielikatselmointi.md. Jauheliha, tomaattipyree ja nestemäinen kuohukerma. Kesäkurpitsa suikaloidaan kuorimaveitsellä ja paistetaan 2–3 minuuttia.",
+    "translation_hash": "140a9020171dc51c7fb14e1c7a15e2c1c66d2939a61adb08e6c074f0cc83e889",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1258#issuecomment-8270698962",
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "Jauheliha, tomaattipyree ja nestemäinen kuohukerma. Kesäkurpitsa suikaloidaan kuorimaveitsellä ja paistetaan 2–3 minuuttia."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: valmistusvaiheet."
       }
-    ]
+    ],
+    "correction_pr": 1258
   },
   "jauhelihakastike-kesakurpitsanuudeleilla:th": {
     "source_hash": "a0449b8c4a5743ed7b710035b5bee22dad97cdcde4993c555b7dcaa70f67124f",
@@ -6261,31 +6384,43 @@
   },
   "kana-tagine-sitruunalla:sv": {
     "source_hash": "3d91cb6ec49ade0779c7cb8b1e248efa1d45533622802f8e04d4e0327366b32d",
-    "translation_hash": "e2ab8bafa864a2cccc90202fe92958665f45fb2bdee5eb40d01217c12a9b07d7",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-seuraavat-40-kielikatselmointi.md. Kaikki kielet ohjaavat hauduttamaan kannen alla käyttövalmiissa kanaliemessä 45 + 10 minuuttia ja käyttämään säilötyn sitruunan kuorta. Alkuperäisversion makrot puuttuvat.",
+    "translation_hash": "78c42ea799f076535b9137eb5302e1b0a82d2d17d15a6bbb91c09c94fbd31dfa",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1258#issuecomment-8270698962",
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "Kaikki kielet ohjaavat hauduttamaan kannen alla käyttövalmiissa kanaliemessä 45 + 10 minuuttia ja käyttämään säilötyn sitruunan kuorta. Alkuperäisversion makrot puuttuvat."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: ainesosien nimet, kuvaus."
       }
-    ]
+    ],
+    "correction_pr": 1258
   },
   "kana-tagine-sitruunalla:th": {
     "source_hash": "3d91cb6ec49ade0779c7cb8b1e248efa1d45533622802f8e04d4e0327366b32d",
-    "translation_hash": "119e7241fea8e071690c3513c2a02dbc1a54246c3362bca23dbbf0e791e74106",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-seuraavat-40-kielikatselmointi.md. Kaikki kielet ohjaavat hauduttamaan kannen alla käyttövalmiissa kanaliemessä 45 + 10 minuuttia ja käyttämään säilötyn sitruunan kuorta. Alkuperäisversion makrot puuttuvat.",
+    "translation_hash": "606ff6b8742b27d7bd8772433df0f541acbdc97a10e9492128481ee96221ca4e",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1258#issuecomment-8270698962",
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "Kaikki kielet ohjaavat hauduttamaan kannen alla käyttövalmiissa kanaliemessä 45 + 10 minuuttia ja käyttämään säilötyn sitruunan kuorta. Alkuperäisversion makrot puuttuvat."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: ainesosien nimet."
       }
-    ]
+    ],
+    "correction_pr": 1258
   },
   "kanakorma-kukkakaaliriisilla:en": {
     "source_hash": "5ad88321668bf9fb872ca0d44ad8b2d893554d891ada72b59638c1ff164c444e",
@@ -6303,17 +6438,23 @@
   },
   "kanakorma-kukkakaaliriisilla:sv": {
     "source_hash": "5ad88321668bf9fb872ca0d44ad8b2d893554d891ada72b59638c1ff164c444e",
-    "translation_hash": "c30fa9d6cc62595e3f77361ed43a2dd184ae92ea8fca19c4e92cf6b1c31c6c20",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-seuraavat-40-kielikatselmointi.md. Thai-ohjeessa ruskistetaan kuutioitu broileri ja raastetaan kukkakaali. Kaikissa kielissä kypsennetään kana kauttaaltaan ja paistetaan kukkakaaliriisi erikseen.",
+    "translation_hash": "ae495f374b01b9e44dc5237a974b559ec26c343aa510aab2493348e4da198b26",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1258#issuecomment-8270698962",
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "Thai-ohjeessa ruskistetaan kuutioitu broileri ja raastetaan kukkakaali. Kaikissa kielissä kypsennetään kana kauttaaltaan ja paistetaan kukkakaaliriisi erikseen."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: ainesosien nimet."
       }
-    ]
+    ],
+    "correction_pr": 1258
   },
   "kanakorma-kukkakaaliriisilla:th": {
     "source_hash": "5ad88321668bf9fb872ca0d44ad8b2d893554d891ada72b59638c1ff164c444e",
@@ -6345,17 +6486,23 @@
   },
   "karjalanpaisti-vhh:sv": {
     "source_hash": "e7280a22ec136f7f8e4f065ade19948bddb3358f3b61d5f63c432a48068cc61e",
-    "translation_hash": "48bcbf4cda352006c1c04b7d3aa55a77dbd63931610345e7632cccb2ad0abba3",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-seuraavat-40-kielikatselmointi.md. Käännösten nimitys vastaa kannellisessa uunipadassa haudutettavia naudan- ja porsaanpaloja. Padan 150 °C ja kaalin 225 °C pidetään erillään.",
+    "translation_hash": "3963cbd4a5548adb19fb13aa7be796552d3d22123c04a7673ebfafaa5e9cdf07",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1258#issuecomment-8270698962",
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "Käännösten nimitys vastaa kannellisessa uunipadassa haudutettavia naudan- ja porsaanpaloja. Padan 150 °C ja kaalin 225 °C pidetään erillään."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: kuvateksti, kuvaus, valmistusvaiheet, muistiinpanot."
       }
-    ]
+    ],
+    "correction_pr": 1258
   },
   "karjalanpaisti-vhh:th": {
     "source_hash": "e7280a22ec136f7f8e4f065ade19948bddb3358f3b61d5f63c432a48068cc61e",
@@ -6381,31 +6528,43 @@
   },
   "kerala-kalacurry:sv": {
     "source_hash": "3964e4f18ad8f59020fa1c185775ac158c48e9d17ed5e0bb3872dfbcdbb4f1cb",
-    "translation_hash": "9ed55b41d6579bd1c8546ac8e36ecf2c4bc53bfa2fc5142b992b184298bd8c1d",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-seuraavat-40-kielikatselmointi.md. Pakasteseiti sulatetaan pakkauksen mukaan, ja kalalle annetaan selkeä kypsyysmerkki. Tamarindiveden siivilöinti ja kookosmaidon mieto lämpö vastaavat FI-ohjetta.",
+    "translation_hash": "2ce923373f635d4c013b5be18e931658ee2f3c23fd8392d90164dd96afc75dee",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1258#issuecomment-8270698962",
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "Pakasteseiti sulatetaan pakkauksen mukaan, ja kalalle annetaan selkeä kypsyysmerkki. Tamarindiveden siivilöinti ja kookosmaidon mieto lämpö vastaavat FI-ohjetta."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: otsikko, ainesosien nimet."
       }
-    ]
+    ],
+    "correction_pr": 1258
   },
   "kerala-kalacurry:th": {
     "source_hash": "3964e4f18ad8f59020fa1c185775ac158c48e9d17ed5e0bb3872dfbcdbb4f1cb",
-    "translation_hash": "436e153c48b1b0f8155f158467bae6da0e6011618f2a551f07adfeadd625ef57",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-seuraavat-40-kielikatselmointi.md. Pakasteseiti sulatetaan pakkauksen mukaan, ja kalalle annetaan selkeä kypsyysmerkki. Tamarindiveden siivilöinti ja kookosmaidon mieto lämpö vastaavat FI-ohjetta.",
+    "translation_hash": "5839c19f6d5678afa389c0de605c625c435eb1a9f19001b2fec88ca622e130a3",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1258#issuecomment-8270698962",
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "Pakasteseiti sulatetaan pakkauksen mukaan, ja kalalle annetaan selkeä kypsyysmerkki. Tamarindiveden siivilöinti ja kookosmaidon mieto lämpö vastaavat FI-ohjetta."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: ainesosien nimet."
       }
-    ]
+    ],
+    "correction_pr": 1258
   },
   "kermainen-lohipata:en": {
     "source_hash": "98316bae2f848de8889c21a773fce82120600b863132f845543d846d94f27ffc",
@@ -6470,17 +6629,23 @@
   },
   "kesakurpitsalasagne-vhh:sv": {
     "source_hash": "066267b22b5a8a9a6c9cd574b101030498a4fabe566bacfd4061ab873262f537",
-    "translation_hash": "569906a0eb662b8b1cb1cdfbf937b3b771fade5d47eba88d18d65c87251d08d1",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-seuraavat-40-kielikatselmointi.md. Käännökset ohjaavat kerrostamaan kesäkurpitsan, kastikkeen ja kerman uunivuokaan sekä antamaan lasagnen vetäytyä 10 minuuttia.",
+    "translation_hash": "0be1e955d7a328b18bfb879f5753ba845453cf7e3b668e1dae58b7f0cc37315e",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1258#issuecomment-8270698962",
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "Käännökset ohjaavat kerrostamaan kesäkurpitsan, kastikkeen ja kerman uunivuokaan sekä antamaan lasagnen vetäytyä 10 minuuttia."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: valmistusvaiheet."
       }
-    ]
+    ],
+    "correction_pr": 1258
   },
   "kesakurpitsalasagne-vhh:th": {
     "source_hash": "066267b22b5a8a9a6c9cd574b101030498a4fabe566bacfd4061ab873262f537",
@@ -6518,10 +6683,10 @@
   },
   "keto-joulutortut:sv": {
     "source_hash": "6f70928f4d10f1a45728763d5913b0f4454624dabcd232d2270757c649c49425",
-    "translation_hash": "786fd2ae4e03cb4ee74894d710eb090d226b85c56899f9952e7c849cf567fa7a",
-    "reviewed_at": "2026-11-15",
-    "reference": "docs/reviews/2026-11-15-recipe-correctness-audit-fixes.md | Independent Codex source comparison by recipe and locale",
-    "correction_pr": 656,
+    "translation_hash": "9ccd91fc71c1369fe7b0ab84c540273bebe7f6ad519ae6fa11cafdea579aa257",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1258#issuecomment-8270698962",
+    "correction_pr": 1258,
     "outcome": "pass",
     "findings": [
       {
@@ -6533,6 +6698,11 @@
         "severity": "P2",
         "status": "fixed",
         "summary": "Plain 25% lactose-free cream cheese and revised per-pastry nutrition values match the Finnish recipe and Fineli source."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: kuvateksti, yksiköt."
       }
     ]
   },
@@ -6761,17 +6931,23 @@
   },
   "kukkakaaligratiini-pekonilla:sv": {
     "source_hash": "c580dfcccb80a861312e05a90ac8e0084623771f1db5bf1930a802bab9954c4c",
-    "translation_hash": "bfcd2fa49bc5e244b53347941ac121ce8932a07d0290be69719268c2acf35240",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-seuraavat-40-kielikatselmointi.md. Käännökset ohjaavat valuttamaan kukkakaalin ja kokoamaan gratiinin uunivuokaan. Thai-ohjeen kakkuviittaus on korjattu.",
+    "translation_hash": "d27b4328f0dd7873e2f5fb00f1a2ade28c093ca3e95bb553462642050b24c761",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1258#issuecomment-8270698962",
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "Käännökset ohjaavat valuttamaan kukkakaalin ja kokoamaan gratiinin uunivuokaan. Thai-ohjeen kakkuviittaus on korjattu."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: kuvateksti."
       }
-    ]
+    ],
+    "correction_pr": 1258
   },
   "kukkakaaligratiini-pekonilla:th": {
     "source_hash": "c580dfcccb80a861312e05a90ac8e0084623771f1db5bf1930a802bab9954c4c",
@@ -6817,11 +6993,18 @@
   },
   "kung-pao-kana:th": {
     "source_hash": "ad22d3b575c9caef5046f06e8a04a4e419f5dc397ff674ff0738412c8a541b2a",
-    "translation_hash": "69e5879ee431add5b8d523a3c9ffad84782cab22b4bf13911b107c0d7c4c7576",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-seuraavat-40-kielikatselmointi.md. Englannin ja ruotsin ohjeet edellyttävät broilerin kypsentämistä kauttaaltaan. Paahdetut maapähkinät lisätään lopussa ja luettelon riisi tarjoillaan kypsänä.",
+    "translation_hash": "1f139240d44207b24ea4fe13107a6ac700c6416aec2485bca5cf0acfe3bbe57c",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1258#issuecomment-8270698962",
     "outcome": "pass",
-    "findings": []
+    "findings": [
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: ainesosien nimet, ainesosien esikäsittelyt."
+      }
+    ],
+    "correction_pr": 1258
   },
   "lahi-ita-menemen-sumakilla:en": {
     "source_hash": "8478e32db03e539bc3b573376b2ed3992f0adaaf2a77bfa9baf8398398b5c00f",
@@ -6863,17 +7046,23 @@
   },
   "lanzhou-naudanliha-nuudelikeitto:sv": {
     "source_hash": "410cda09e005436da6a28b90c89bdadf11776d2b0ec497b22f75e39e8ea1a4ed",
-    "translation_hash": "cad1fc4b77560abc3ac00ba100229a0fc782e2186bde85d57f1a4d3274e83b1e",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-seuraavat-40-kielikatselmointi.md. Käännöksissä täsmennetään ensimmäisen keitinveden pois kaataminen ja kannellinen haudutus kahdessa litrassa uutta vettä. Alkuperäisversion makrot puuttuvat.",
+    "translation_hash": "83398a58859ccdece5056639a99309e2fb24b8b549556526294067947b84c0a2",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1258#issuecomment-8270698962",
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "Käännöksissä täsmennetään ensimmäisen keitinveden pois kaataminen ja kannellinen haudutus kahdessa litrassa uutta vettä. Alkuperäisversion makrot puuttuvat."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: valmistusvaiheet, muistiinpanot."
       }
-    ]
+    ],
+    "correction_pr": 1258
   },
   "lanzhou-naudanliha-nuudelikeitto:th": {
     "source_hash": "410cda09e005436da6a28b90c89bdadf11776d2b0ec497b22f75e39e8ea1a4ed",
@@ -6905,17 +7094,23 @@
   },
   "larb-moo-vhh:sv": {
     "source_hash": "8819439cdf1aec6c146923a13897ccb1487b91a1e02901fc779b55e5f1916027",
-    "translation_hash": "d8bf09c41b59352d8c493d3a11a3cb4b6895e813aa17a9f933a96f18ca0414b4",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-seuraavat-40-kielikatselmointi.md. Käännöksissä käytetään paahdettua riisijauhetta ja valmiiksi kypsennetyn porsaan joukkoon käänneltyjä yrttejä. Ravintoarvio sisältää valinnaisen riisijauheen.",
+    "translation_hash": "cf16993f954f83a435affcc0e82c7746e23cab849475a2284714ae04f92b933f",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1258#issuecomment-8270698962",
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "Käännöksissä käytetään paahdettua riisijauhetta ja valmiiksi kypsennetyn porsaan joukkoon käänneltyjä yrttejä. Ravintoarvio sisältää valinnaisen riisijauheen."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: kuvateksti, ainesosien nimet, kuvaus, valmistusvaiheet, muistiinpanot."
       }
-    ]
+    ],
+    "correction_pr": 1258
   },
   "larb-moo-vhh:th": {
     "source_hash": "8819439cdf1aec6c146923a13897ccb1487b91a1e02901fc779b55e5f1916027",
@@ -6976,9 +7171,9 @@
   },
   "lihapullat-kermakastikkeessa-vhh:sv": {
     "source_hash": "d05b1da9041cacd150555a4a6e52524be18ab01de55d9924a1a744fb4132612f",
-    "translation_hash": "f02979ee640e602fce44638b55015002296c487a110f4d89fb2ff9f76292384a",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-seuraavat-40-kielikatselmointi.md. Käännökset erottavat taikinan kerman kastikkeen kermasta ja ohjaavat kypsentämään lihapullat kauttaaltaan ennen niiden palauttamista kastikkeeseen.",
+    "translation_hash": "0fa7a1d2a4e3ac4a869bf2ac210dcdc06798cdc189be816901f9da29b67e9fe6",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1258#issuecomment-8270698962",
     "outcome": "pass",
     "findings": [
       {
@@ -6990,8 +7185,14 @@
         "severity": "P2",
         "status": "fixed",
         "summary": "17.11.2026, toinen julkisen tekstin vertailu FI-ohjeeseen. Mantelijauho, kukkakaalimuusi ja kermakastike säilyvät esittelyssä. Lihaliemi vaikuttaa suolaisuuteen, joten suolaa lisätään maltillisesti. Näyttötekstit: site/scripts/public-recipe-copy-r2.ts."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: kuvaus, valmistusvaiheet, muistiinpanot."
       }
-    ]
+    ],
+    "correction_pr": 1258
   },
   "lihapullat-kermakastikkeessa-vhh:th": {
     "source_hash": "d05b1da9041cacd150555a4a6e52524be18ab01de55d9924a1a744fb4132612f",
@@ -7034,17 +7235,23 @@
   },
   "mala-xiang-guo:sv": {
     "source_hash": "dd8e94128fda43bf5700c7b4851c38f609ca57f0467274ac226564f3e0c6571e",
-    "translation_hash": "ff0ae043c92e0b60f8aedbf915bd73ea98f59fe1c8d93dd68195d6547c23f55d",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-seuraavat-40-kielikatselmointi.md. Käännöksissä parsakaali ja lootusjuuri esikeitetään, kana kypsennetään erissä ja tofu sekä kasvikset lisätään lopuksi. Alkuperäisversion makrot puuttuvat.",
+    "translation_hash": "5cc7078730a52524f21e18d4c05d7777a848cd180f6ce5658eac5b825f6c75d2",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1258#issuecomment-8270698962",
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "Käännöksissä parsakaali ja lootusjuuri esikeitetään, kana kypsennetään erissä ja tofu sekä kasvikset lisätään lopuksi. Alkuperäisversion makrot puuttuvat."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: kuvateksti, ainesosien nimet, ainesosien esikäsittelyt, valmistusvaiheet, muistiinpanot."
       }
-    ]
+    ],
+    "correction_pr": 1258
   },
   "mala-xiang-guo:th": {
     "source_hash": "dd8e94128fda43bf5700c7b4851c38f609ca57f0467274ac226564f3e0c6571e",
@@ -7154,17 +7361,23 @@
   },
   "massaman-curry-kanalla-vhh:sv": {
     "source_hash": "fb062eb18032e44bb3462396ec0deb51ef9a41f0b72954770d9baa91b9901927",
-    "translation_hash": "5e2a30383ac3b1cc60bd57de5c9dc0257f933ebb6c275009908db5d0e4a0aaa1",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-seuraavat-40-kielikatselmointi.md. Käännökset erottavat padan kukkakaalin erillisestä kukkakaaliriisistä ja säilyttävät nauriin, tuotesidotun currytahnan ja broilerin kypsyysvaatimuksen.",
+    "translation_hash": "c78e5171b93660440f6a309e01f56143daf0a8fdfe73d4c2fcc81920920bb3a3",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1258#issuecomment-8270698962",
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "Käännökset erottavat padan kukkakaalin erillisestä kukkakaaliriisistä ja säilyttävät nauriin, tuotesidotun currytahnan ja broilerin kypsyysvaatimuksen."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: otsikko, kuvateksti, kuvaus, valmistusvaiheet, muistiinpanot."
       }
-    ]
+    ],
+    "correction_pr": 1258
   },
   "massaman-curry-kanalla-vhh:th": {
     "source_hash": "fb062eb18032e44bb3462396ec0deb51ef9a41f0b72954770d9baa91b9901927",
@@ -7894,11 +8107,18 @@
   },
   "pav-bhaji:th": {
     "source_hash": "f80f741104a71066c6c1b1c9c01346a1aa05916bf0605278a5f0aaa7eb461659",
-    "translation_hash": "f532981d6007c5095ed573d27e0167151ffac71056cbaf612450698c29bf945b",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-seuraavat-60-kielikatselmointi.md. Kasvikset keitetään, sose ohennetaan keitinvedellä ja punnittu voi jaetaan kasvissoseen ja sämpylöiden kesken.",
+    "translation_hash": "c0f397a6196afcb10b7e555b4aaeca4637c0af62f9d7d7621090fdd104437bcc",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1258#issuecomment-8270698962",
     "outcome": "pass",
-    "findings": []
+    "findings": [
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: ainesosien nimet, ainesosien esikäsittelyt."
+      }
+    ],
+    "correction_pr": 1258
   },
   "pekingin-ankka:en": {
     "source_hash": "de3ff5454550072ef7230250b24a5166e1954a85502b08474da9a67ae1497e1c",
@@ -7916,17 +8136,23 @@
   },
   "pekingin-ankka:sv": {
     "source_hash": "de3ff5454550072ef7230250b24a5166e1954a85502b08474da9a67ae1497e1c",
-    "translation_hash": "d8b0b51fc8aebdf7fb085f9338dfa5d578946411dab942789f98586ba948f07b",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-seuraavat-60-kielikatselmointi.md. Käännökset ohjaavat paahtamaan uuniritilällä ja suojaamaan muut elintarvikkeet jääkaappikuivauksen aikana. Mittauskohdat ja 74 °C:n sisälämpö täsmennettiin.",
+    "translation_hash": "d72726e529851c7b9bff1d19317cae8cb53aa62239a1a0de21c92977fedd369e",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1258#issuecomment-8270698962",
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "Käännökset ohjaavat paahtamaan uuniritilällä ja suojaamaan muut elintarvikkeet jääkaappikuivauksen aikana. Mittauskohdat ja 74 °C:n sisälämpö täsmennettiin."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: kuvaus, valmistusvaiheet, muistiinpanot."
       }
-    ]
+    ],
+    "correction_pr": 1258
   },
   "pekingin-ankka:th": {
     "source_hash": "de3ff5454550072ef7230250b24a5166e1954a85502b08474da9a67ae1497e1c",
@@ -8013,17 +8239,23 @@
   },
   "poronkaristys-kukkakaalimuusilla:sv": {
     "source_hash": "e5b1cd02b5e3c3787b32eaff22642c69ad63c9a9999ed255cdee4576826e608f",
-    "translation_hash": "7a95e4ed9a60f2b067fe5658788e52431d3dda0be6928943c82e7a54e82cb8a5",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-seuraavat-60-kielikatselmointi.md. Ohjeissa ruskistetaan poro erissä, haudutetaan kannen alla ja valutetaan kukkakaali ennen muusia.",
+    "translation_hash": "450a4865d9f500b4c0d9ef9510613fd6de4bf37f9a23a525e6c6c34b5b028074",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1258#issuecomment-8270698962",
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "Ohjeissa ruskistetaan poro erissä, haudutetaan kannen alla ja valutetaan kukkakaali ennen muusia."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: valmistusvaiheet."
       }
-    ]
+    ],
+    "correction_pr": 1258
   },
   "poronkaristys-kukkakaalimuusilla:th": {
     "source_hash": "e5b1cd02b5e3c3787b32eaff22642c69ad63c9a9999ed255cdee4576826e608f",
@@ -8055,11 +8287,18 @@
   },
   "punainen-kanacurry-vhh:sv": {
     "source_hash": "bf7f4d9bbbecf188007d815807d46260c8beea845285581eca0a43e5fc151dbf",
-    "translation_hash": "a12e27f095ec7efcc24906cd430102a05dfc1d3060f6c6b72d08b7b3b04f951a",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-seuraavat-60-kielikatselmointi.md. Käännöksissä punainen paprika nimetään vihannekseksi ja bambunversot lisätään vasta broilerin haudutuksen jälkeen.",
+    "translation_hash": "ee425780c659b196d7b0e6ed2afcfe4ddc9491b24e2c9c7d16128f2471559f33",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1258#issuecomment-8270698962",
     "outcome": "pass",
-    "findings": []
+    "findings": [
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: otsikko, ainesosien esikäsittelyt, ainesosien nimet, kuvaus, muistiinpanot."
+      }
+    ],
+    "correction_pr": 1258
   },
   "punainen-kanacurry-vhh:th": {
     "source_hash": "bf7f4d9bbbecf188007d815807d46260c8beea845285581eca0a43e5fc151dbf",
@@ -8109,11 +8348,18 @@
   },
   "rahkapiirakka-vhh:sv": {
     "source_hash": "1e0bbe0847b03f7888075011c5356cc95662ca116cc04fdbfb3e216513740f31",
-    "translation_hash": "f1c24636b3574f651c2b736de548d1381acc05c68c76155598a6825fbfdb4bf4",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-seuraavat-60-kielikatselmointi.md. Thai-ohjeessa vaalea rahkatäyte kaadetaan mantelipohjalle. Paisto ja jäähdytys säilyvät kaikilla kielillä.",
+    "translation_hash": "41afad05e0e41c37b6f6209976450c15faef67496d8c78f376afb114b0888c9f",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1258#issuecomment-8270698962",
     "outcome": "pass",
-    "findings": []
+    "findings": [
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: otsikko."
+      }
+    ],
+    "correction_pr": 1258
   },
   "rahkapiirakka-vhh:th": {
     "source_hash": "1e0bbe0847b03f7888075011c5356cc95662ca116cc04fdbfb3e216513740f31",
@@ -8211,17 +8457,23 @@
   },
   "roujiamo:sv": {
     "source_hash": "dd6eff2abbeb94dbf7d69d639ca650eb2ce596229ff9a0f1bdce52b3de9b82f8",
-    "translation_hash": "2923446abf914d41af9e81da1581799bdeb87b23ed5a42886566fe2d232ec872",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-seuraavat-60-kielikatselmointi.md. Ohjeissa erotetaan kaksi soijakastiketta, kaulitaan neljä leipää ja kostutetaan täyte keitinliemellä. Makrot puuttuvat.",
+    "translation_hash": "82e9eabec6a3b59d7b845e293e370b6ca407eeb500413f517df0f64278c6c1f8",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1258#issuecomment-8270698962",
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "Ohjeissa erotetaan kaksi soijakastiketta, kaulitaan neljä leipää ja kostutetaan täyte keitinliemellä. Makrot puuttuvat."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: kuvaus, muistiinpanot."
       }
-    ]
+    ],
+    "correction_pr": 1258
   },
   "roujiamo:th": {
     "source_hash": "dd6eff2abbeb94dbf7d69d639ca650eb2ce596229ff9a0f1bdce52b3de9b82f8",
@@ -8319,31 +8571,43 @@
   },
   "sichuan-hot-pot:sv": {
     "source_hash": "67f811c58c74d08d84c5819eb9f778c656dc520479beaa85cddd4817605c31d0",
-    "translation_hash": "3095bcb5c4459ef94f42c5a5f088ea92064dc7786be647596ab4ed312dc8b668",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-seuraavat-60-kielikatselmointi.md. Ruotsin ja thain ohjeissa liha kypsennetään läpi. Raaka liha käsitellään eri välineillä ja dippiin käytetään kiehuvaa lientä.",
+    "translation_hash": "388a08b889329890751ac0858c34a158ec7cbd230264de013a4d7aa6de1b6c47",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1258#issuecomment-8270698962",
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "Ruotsin ja thain ohjeissa liha kypsennetään läpi. Raaka liha käsitellään eri välineillä ja dippiin käytetään kiehuvaa lientä."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: ainesosien nimet, kuvaus, valmistusvaiheet, muistiinpanot."
       }
-    ]
+    ],
+    "correction_pr": 1258
   },
   "sichuan-hot-pot:th": {
     "source_hash": "67f811c58c74d08d84c5819eb9f778c656dc520479beaa85cddd4817605c31d0",
-    "translation_hash": "77fe193480b4bd076a0d01a7d3bb3684285c83784905cabf5b815271e5a679cf",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-seuraavat-60-kielikatselmointi.md. Ruotsin ja thain ohjeissa liha kypsennetään läpi. Raaka liha käsitellään eri välineillä ja dippiin käytetään kiehuvaa lientä.",
+    "translation_hash": "fe1fa85bd41d944d8ee79e5b6dcfa91be2b07977f008516a1a62b9651cca67fa",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1258#issuecomment-8270698962",
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "Ruotsin ja thain ohjeissa liha kypsennetään läpi. Raaka liha käsitellään eri välineillä ja dippiin käytetään kiehuvaa lientä."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: ainesosien nimet, ainesosien esikäsittelyt."
       }
-    ]
+    ],
+    "correction_pr": 1258
   },
   "siskonmakkarakeitto-juurekset:en": {
     "source_hash": "754e131b47f9a725a2a3b8439d78e976e8160391452c0996c73d0d6367b91c5b",
@@ -8409,25 +8673,38 @@
   },
   "souvlaki:sv": {
     "source_hash": "b061864ca1662898353cb10c46d5a778560b6bc8f60e93d8156b4c1856bc6f3f",
-    "translation_hash": "e121962be600d86ac7a9dc628d56aa0dcc3a316a8c55279e7ce11ca87487d641",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-seuraavat-60-kielikatselmointi.md. Marinointi tehdään jääkaapissa, tzatziki pidetään kylmänä ja vartaat kypsennetään kauttaaltaan.",
+    "translation_hash": "ff5347eb1a32aa3c49dcce4aa68a6727d7f9836bc6687e62112d40c2e85a5bfa",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1258#issuecomment-8270698962",
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "Marinointi tehdään jääkaapissa, tzatziki pidetään kylmänä ja vartaat kypsennetään kauttaaltaan."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: ainesosien nimet, ainesosien esikäsittelyt, kuvaus, valmistusvaiheet, muistiinpanot."
       }
-    ]
+    ],
+    "correction_pr": 1258
   },
   "souvlaki:th": {
     "source_hash": "b061864ca1662898353cb10c46d5a778560b6bc8f60e93d8156b4c1856bc6f3f",
-    "translation_hash": "d886e78a025e33a57c7d77f0f8dfa9830ae68eaa29de8aa251fb191bb6982c85",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-seuraavat-60-kielikatselmointi.md. Marinointi tehdään jääkaapissa, tzatziki pidetään kylmänä ja vartaat kypsennetään kauttaaltaan.",
+    "translation_hash": "00d5bd76709e2167ebbf6d303c1ce31094c0fdd34e406800e41e4688281744ce",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1258#issuecomment-8270698962",
     "outcome": "pass",
-    "findings": []
+    "findings": [
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: ainesosien nimet."
+      }
+    ],
+    "correction_pr": 1258
   },
   "spanakopita:en": {
     "source_hash": "cb5e5b32e22ff435df61be40bf82dbf44547fa9d1ed5731ba35562bdd4d5dcb5",
@@ -8497,19 +8774,33 @@
   },
   "tandoorikana:en": {
     "source_hash": "49b338142b7264a5f3cd03486aee34e7180fa2c9c6b1ebc3853a42907ea87688",
-    "translation_hash": "890acd0449f1d84f59878414c2e07b3f3652a2d76c67fc34b32cf05eb2fd679a",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-seuraavat-60-kielikatselmointi.md. Poistin FI-ohjeesta toistetun marinoinnin ja palautin kieliversioiden paistojärjestyksen. Thai-ohje käyttää nahatonta reisilihaa ja jokainen kieli säilyttää 75 °C:n tarkistuksen.",
+    "translation_hash": "e10cec8a72ff63cd6e1a88838c25efb38903f0dc6ab161be1a4c1d5c13aa7a70",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1258#issuecomment-8270698962",
     "outcome": "pass",
-    "findings": []
+    "findings": [
+      {
+        "severity": "P1",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin raaka-aine nahattomaksi reisilihaksi (oli kokonaiset koipireidet), valkosipulinkynnet, marinointi ja sisälämpötilan ohje."
+      }
+    ],
+    "correction_pr": 1258
   },
   "tandoorikana:sv": {
     "source_hash": "49b338142b7264a5f3cd03486aee34e7180fa2c9c6b1ebc3853a42907ea87688",
-    "translation_hash": "ee98ee5efe11702eb0bc36ee05f4f235620cf51864cd9951b1b65e939b4484c8",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-seuraavat-60-kielikatselmointi.md. Poistin FI-ohjeesta toistetun marinoinnin ja palautin kieliversioiden paistojärjestyksen. Thai-ohje käyttää nahatonta reisilihaa ja jokainen kieli säilyttää 75 °C:n tarkistuksen.",
+    "translation_hash": "466f748cf6f4dd4834fb46d1dc559507ab7fc5c12aa17ff53886271259f25842",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1258#issuecomment-8270698962",
     "outcome": "pass",
-    "findings": []
+    "findings": [
+      {
+        "severity": "P1",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin raaka-aine nahattomaksi reisilihaksi (oli kokonaiset koipireidet), kynsien yksikkö, kuvaus ja grillivastuksen ja sisälämpötilan ohjeet."
+      }
+    ],
+    "correction_pr": 1258
   },
   "tandoorikana:th": {
     "source_hash": "49b338142b7264a5f3cd03486aee34e7180fa2c9c6b1ebc3853a42907ea87688",
@@ -8577,11 +8868,18 @@
   },
   "taytetyt-paprikat-vhh:sv": {
     "source_hash": "0345fa0b4102efca46dd9445b34a60b0c5298a782877703107de637eb042f0bc",
-    "translation_hash": "741357395b4b13a8ebf16d63f105667b7169e859f4c17697c5d0825c6200ec2c",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-seuraavat-60-kielikatselmointi.md. Jauheliha ja paprikat kypsennetään kokonaan. Kaikki täyte ja juusto kuuluvat neljään annokseen, erillinen salaatti on tarjoiluehdotus.",
+    "translation_hash": "df9c451325a82843630741964a767670ab754fe2a223b553200362f286465b73",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1258#issuecomment-8270698962",
     "outcome": "pass",
-    "findings": []
+    "findings": [
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: otsikko, kuvateksti, ainesosien nimet, valmistusvaiheet."
+      }
+    ],
+    "correction_pr": 1258
   },
   "taytetyt-paprikat-vhh:th": {
     "source_hash": "0345fa0b4102efca46dd9445b34a60b0c5298a782877703107de637eb042f0bc",
@@ -8601,17 +8899,23 @@
   },
   "thai-vihrea-curry-kanalla-vhh:sv": {
     "source_hash": "5fdd95833d49fe9a5b1f2855ba7a8685791b1356ab5aaa8bc1e77de06f4998a6",
-    "translation_hash": "42b9a8e755b025f035a0055b66ae99b05365daa172974392c24814fca86476da",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-seuraavat-60-kielikatselmointi.md. Thai-ohje täsmentää broilerin kääntelyn, thaibasilikan ja kukkakaaliriisin. Käännöksissä kana kypsyy kokonaan.",
+    "translation_hash": "b10b4cd4c3d990ab56f4eb39ab7cdb3003c9852ecc866d8cfa845b34ced39d4f",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1258#issuecomment-8270698962",
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "Thai-ohje täsmentää broilerin kääntelyn, thaibasilikan ja kukkakaaliriisin. Käännöksissä kana kypsyy kokonaan."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: ainesosien nimet, valmistusvaiheet, muistiinpanot."
       }
-    ]
+    ],
+    "correction_pr": 1258
   },
   "thai-vihrea-curry-kanalla-vhh:th": {
     "source_hash": "5fdd95833d49fe9a5b1f2855ba7a8685791b1356ab5aaa8bc1e77de06f4998a6",
@@ -8751,17 +9055,23 @@
   },
   "tunisialainen-ojja:sv": {
     "source_hash": "39adb9d47a9b7e016133e8cfaceeea4092d9c6083b47b0fc86583dd7dc086799",
-    "translation_hash": "a4f084ac09b90411de7a2b0f08820027b490499123c4c71f7f7c82290f1f07de",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-seuraavat-60-kielikatselmointi.md. FI-ohjeessa tomaattikastike valmistetaan kerran. Neljän munan kypsennys kannen alla erotetaan persiljan ja leivän tarjoilusta.",
+    "translation_hash": "fbea7afe45ec679c4ccf9c79281b77ba812afcd4a286bd8b5c7a56ea8f4a717c",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1258#issuecomment-8270698962",
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "FI-ohjeessa tomaattikastike valmistetaan kerran. Neljän munan kypsennys kannen alla erotetaan persiljan ja leivän tarjoilusta."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: kuvateksti, yksiköt, ainesosien nimet, ainesosien esikäsittelyt, kuvaus, valmistusvaiheet, muistiinpanot."
       }
-    ]
+    ],
+    "correction_pr": 1258
   },
   "tunisialainen-ojja:th": {
     "source_hash": "39adb9d47a9b7e016133e8cfaceeea4092d9c6083b47b0fc86583dd7dc086799",
@@ -8817,31 +9127,43 @@
   },
   "vada-pav:sv": {
     "source_hash": "3130c5676803ec5a44a2c1bbbfa66e5f08c58ba027c59737b9926ceb98584e8a",
-    "translation_hash": "8a4a4b02241b5ead48408afc658d7cf4f3c530f19b5c96a5de4b155105856693",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-seuraavat-60-kielikatselmointi.md. Chutney merkitään valinnaiseksi lisukkeeksi. Taikinakuori paistetaan kypsäksi, ja friteerausöljyn käyttö erotetaan arvioidusta imeytymästä.",
+    "translation_hash": "06f7b87049e6b088880f1aa0775f6c7f46d8969c12c1add974fd9545337c135e",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1258#issuecomment-8270698962",
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "Chutney merkitään valinnaiseksi lisukkeeksi. Taikinakuori paistetaan kypsäksi, ja friteerausöljyn käyttö erotetaan arvioidusta imeytymästä."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: otsikko, ainesosien nimet, ainesosien esikäsittelyt."
       }
-    ]
+    ],
+    "correction_pr": 1258
   },
   "vada-pav:th": {
     "source_hash": "3130c5676803ec5a44a2c1bbbfa66e5f08c58ba027c59737b9926ceb98584e8a",
-    "translation_hash": "3155b223d62858ca1d86dcdc06606b5ffa83e5c25080e8ccaaac6a00e75bf531",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-seuraavat-60-kielikatselmointi.md. Chutney merkitään valinnaiseksi lisukkeeksi. Taikinakuori paistetaan kypsäksi, ja friteerausöljyn käyttö erotetaan arvioidusta imeytymästä.",
+    "translation_hash": "ff60f5503828cd3adbaef6754eeaf5713a0c3b3aa39269e299f89315b8b7b963",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1258#issuecomment-8270698962",
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "Chutney merkitään valinnaiseksi lisukkeeksi. Taikinakuori paistetaan kypsäksi, ja friteerausöljyn käyttö erotetaan arvioidusta imeytymästä."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: ainesosien nimet."
       }
-    ]
+    ],
+    "correction_pr": 1258
   },
   "vhh-kaalikaarryleet:en": {
     "source_hash": "cf6c397445aa75b8fdddd4f0d9b6a4091e13718455d13657f6540c6664743e47",
@@ -8859,17 +9181,23 @@
   },
   "vhh-kaalikaarryleet:sv": {
     "source_hash": "cf6c397445aa75b8fdddd4f0d9b6a4091e13718455d13657f6540c6664743e47",
-    "translation_hash": "f44805605c7f6eee6346cce6cf456258c1d3979aa1a2b2f37b604aa8f6c8fb4a",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-seuraavat-60-kielikatselmointi.md. Käännökset erottavat kaalin keitinveden vuoan paistoliemestä. Jauhelihatäytteen läpikypsyys tarkistetaan ennen tarjoilua.",
+    "translation_hash": "3b4bc63dcb9c20bc3bbd5008f6d737746b03243483b49d1cd18c662bdc7f92b4",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1258#issuecomment-8270698962",
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "Käännökset erottavat kaalin keitinveden vuoan paistoliemestä. Jauhelihatäytteen läpikypsyys tarkistetaan ennen tarjoilua."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: otsikko, kuvateksti, valmistusvaiheet."
       }
-    ]
+    ],
+    "correction_pr": 1258
   },
   "vhh-kaalikaarryleet:th": {
     "source_hash": "cf6c397445aa75b8fdddd4f0d9b6a4091e13718455d13657f6540c6664743e47",
@@ -8985,11 +9313,18 @@
   },
   "vhh-lihamureke:sv": {
     "source_hash": "793037237465dc917ec512195b2b8d3dd1e3189f745efc9dc05b5e70e24a7141",
-    "translation_hash": "05a9a9f39da8ce503c203be671609c9331d5e5672416a91c522d883691147822",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-seuraavat-60-kielikatselmointi.md. Kesäkurpitsaa ei puristeta, koko mitattu määrä käytetään. Mureke paistetaan kauttaaltaan kypsäksi.",
+    "translation_hash": "86337d3c9de539fb659abf66a8add1c4ac240f12752ac69e614aaad2be95535f",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1258#issuecomment-8270698962",
     "outcome": "pass",
-    "findings": []
+    "findings": [
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: otsikko, kuvateksti, ainesosien nimet."
+      }
+    ],
+    "correction_pr": 1258
   },
   "vhh-lihamureke:th": {
     "source_hash": "793037237465dc917ec512195b2b8d3dd1e3189f745efc9dc05b5e70e24a7141",
@@ -9015,17 +9350,23 @@
   },
   "vhh-lihapiirakka:sv": {
     "source_hash": "184e910af9b9b949f3fbcbc626fc7883f02598b69745381ef59a3d5575728e41",
-    "translation_hash": "154b5b05e1b9953bdea49b334d4997328c6547cb40ca44cd7816da1e74eac5dc",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-seuraavat-60-kielikatselmointi.md. Avoimen piirakan täyte kaadetaan piirakkapohjalle eikä paistinpannuun. Paisto ja jauhelihan sekä munan kypsyys on ilmaistu kaikilla kielillä.",
+    "translation_hash": "eeee31794923524daf2250d6595bf77242839409ca74928ff80844c991d4a886",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1258#issuecomment-8270698962",
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "Avoimen piirakan täyte kaadetaan piirakkapohjalle eikä paistinpannuun. Paisto ja jauhelihan sekä munan kypsyys on ilmaistu kaikilla kielillä."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: otsikko."
       }
-    ]
+    ],
+    "correction_pr": 1258
   },
   "vhh-lihapiirakka:th": {
     "source_hash": "184e910af9b9b949f3fbcbc626fc7883f02598b69745381ef59a3d5575728e41",
@@ -9057,11 +9398,18 @@
   },
   "vhh-lohikeitto-kukkakaalilla:sv": {
     "source_hash": "f5e654db357742ccdd121f800c964f78a6e83a52ba784e3ef9e3f0396f9edae2",
-    "translation_hash": "2c6da3b6025182361ea1af9e8d48e1f0eae616bf12a12333d7e8abdf2a2dc537",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-seuraavat-60-kielikatselmointi.md. Vesi ja tiivistetty kalafondi erotetaan. Lohipalat kypsennetään miedolla lämmöllä ja tilli lisätään viimeiseksi.",
+    "translation_hash": "d7e11301be084b8727a68182ca2f6e9041cc642239006c33f2def645abb74611",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1258#issuecomment-8270698962",
     "outcome": "pass",
-    "findings": []
+    "findings": [
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: otsikko, kuvaus, valmistusvaiheet."
+      }
+    ],
+    "correction_pr": 1258
   },
   "vhh-lohikeitto-kukkakaalilla:th": {
     "source_hash": "f5e654db357742ccdd121f800c964f78a6e83a52ba784e3ef9e3f0396f9edae2",
@@ -9141,17 +9489,23 @@
   },
   "vhh-runebergintortut:sv": {
     "source_hash": "fb8828adeda49a953c916075c99953eeb4d8ccd42bf189bce6b2ce15511b657b",
-    "translation_hash": "2c302b62c0518e096fbf038320dcb0a4db51ff84fa321e26f03dfc0b1897c592",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-seuraavat-60-kielikatselmointi.md. Kuudelle tortulle jaetaan kaikki vadelmat. Kuvassa on tuore vadelma, ja ohjeessa käytetään ainesluettelon vadelmia.",
+    "translation_hash": "21d2038e4fff241db4c23e6469bccd51c558857b21dc26a9afc5aeafc59f3467",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1258#issuecomment-8270698962",
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "Kuudelle tortulle jaetaan kaikki vadelmat. Kuvassa on tuore vadelma, ja ohjeessa käytetään ainesluettelon vadelmia."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: otsikko."
       }
-    ]
+    ],
+    "correction_pr": 1258
   },
   "vhh-runebergintortut:th": {
     "source_hash": "fb8828adeda49a953c916075c99953eeb4d8ccd42bf189bce6b2ce15511b657b",
@@ -9412,16 +9766,21 @@
   },
   "chow-mein:th": {
     "source_hash": "9bcc7c672f15e46f7976a09150cb66affd61c5f9792dce41f06f277cc6a7a7b3",
-    "translation_hash": "497ca8b9efc6999c292a7d8b09a256f334ef80bef9eb9e5cd09da75da8bac04b",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-recipavo-kymmenen-kielikatselmointia.md",
-    "correction_pr": 539,
+    "translation_hash": "da00ec7203e47004c16b8b8757018fa9c09697c46585c951ab3b25647343c3a9",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1258#issuecomment-8270698962",
+    "correction_pr": 1258,
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "Wokpaistaminen, broilerin läpikypsyys ja ainesten kääntely kuumaksi ilmaistu täsmällisesti."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: ainesosien nimet."
       }
     ]
   },
@@ -9442,16 +9801,21 @@
   },
   "chow-mein:sv": {
     "source_hash": "9bcc7c672f15e46f7976a09150cb66affd61c5f9792dce41f06f277cc6a7a7b3",
-    "translation_hash": "2e06000642291407217fb4919bc08f0844fe2f0cd5db754d9d2892061333701b",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-recipavo-kymmenen-kielikatselmointia.md",
-    "correction_pr": 539,
+    "translation_hash": "9dc6d41a1243d9e1b7fa9d1bec26766b3b57b4678eb68b50aabce4627f1d9b18",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1258#issuecomment-8270698962",
+    "correction_pr": 1258,
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "Wokpaistaminen, broilerin läpikypsyys ja ainesten kääntely kuumaksi ilmaistu täsmällisesti."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: ainesosien nimet, ainesosien esikäsittelyt, valmistusvaiheet, muistiinpanot."
       }
     ]
   },
@@ -9487,16 +9851,21 @@
   },
   "congee-riisipuuro:sv": {
     "source_hash": "63043c7be6c076d6ec58adc28ae616dab1102777c254af0e3ecd485559d46162",
-    "translation_hash": "0ce302a79010f4c5b750821898696d5a9b43928aac5c1010421c209f3f727d90",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-recipavo-kymmenen-kielikatselmointia.md",
-    "correction_pr": 539,
+    "translation_hash": "3e4fb9049efbf5478c9a2a2eb05b5b66da6efeb023aae564eb10357bfc8d679c",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1258#issuecomment-8270698962",
+    "correction_pr": 1258,
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "Käytetään ainesluettelon kanalientä ja valinnaista keitettyä kananmunaa. Haudutetaan kansi raollaan ja sekoitetaan."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: otsikko, ainesosien nimet, valmistusvaiheet, muistiinpanot."
       }
     ]
   },
@@ -9532,16 +9901,21 @@
   },
   "dim-sum:sv": {
     "source_hash": "8e64400f786a46f50e255cf16829cce0cca6e19c6bf8be62bedf4b1d27e0bc9b",
-    "translation_hash": "2573971d8d9e0b21abc5fcd482f9d9aca59f8f5f075d6a4b0f73e5afc13466de",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-recipavo-kymmenen-kielikatselmointia.md",
-    "correction_pr": 539,
+    "translation_hash": "ac96558340fedb7c93e1a299201c6e28fb39fcdaf88eac4d289172a3f71fc78f",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1258#issuecomment-8270698962",
+    "correction_pr": 1258,
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "Porsasjauheliha, täytteen ja dipin erilliset soijamäärät sekä riisiviinietikka ilmaistu selvästi."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: otsikko, ainesosien nimet, kuvaus, muistiinpanot."
       }
     ]
   },
