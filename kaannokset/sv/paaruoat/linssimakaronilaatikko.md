@@ -31,7 +31,7 @@ ingredients:
     item: "Coop torkade gröna linser"
   - amount: 500
     unit: g
-    item: "lättmjölk, 1,5% fett"
+    item: "mellanmjölk, 1,5 % fett"
   - amount: 110
     unit: g
     item: "ägg utan skal"

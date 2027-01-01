@@ -197,26 +197,6 @@ const reviewedCopy: Readonly<Record<string, ReviewedRecipeCopy>> = {
       ["Kanelin pieni osuus on rajattu laskelmassa.", "Kanelin ravintoarvoja ei ole laskettu mukaan. Reseptissä on 0,35 g kanelia annosta kohti."]
     ]
   },
-  "ananas-kanelijuoma-sitruunalla/en": {
-    "description": "Blend fresh pineapple, lemon juice, cold water and a pinch of cinnamon for a refreshing drink. The blended pineapple pulp gives it body."
-  },
-  "ananas-kanelijuoma-sitruunalla/sv": {
-    "description": "Mixa färsk ananas, citronsaft, kallt vatten och en nypa kanel till en frisk dryck. Fruktköttet får vara kvar och ger drycken fyllighet.",
-    "method": [
-      ["Skär och väg 330 g massa. Pressa citronsaft.", "Skär ananasen i bitar och väg upp 330 g fruktkött. Pressa citronen."],
-      ["Puré tills drinken är så slät som möjligt.", "Mixa tills drycken är så slät som möjligt."],
-      ["Dela i två glas och servera kallt. Rör eventuellt om i drinken innan servering, eftersom kanelen kan sjunka till botten.", "Fördela drycken i två glas och servera kall. Rör om före servering vid behov, eftersom kanelen kan sjunka till botten."]
-    ]
-  },
-  "ananas-kanelijuoma-sitruunalla/th": {
-    "method": [
-      ["ล้างสับปะรดและมะนาวก่อนหั่น ปอกเปลือกและแข็งตรงกลางของสับปะรดออก ตัดและชั่งน้ำหนักเยื่อกระดาษ 330 กรัม บีบน้ำมะนาว.", "ล้างสับปะรดและมะนาวก่อนหั่น ปอกเปลือกสับปะรดและตัดแกนแข็งออก หั่นเนื้อสับปะรดแล้วชั่ง 330 กรัม จากนั้นคั้นมะนาว"],
-      ["ล้างสับปะรดและมะนาวก่อนหั่น", "ล้างสับปะรดและเลมอนก่อนหั่น"],
-      ["จากนั้นคั้นมะนาว", "จากนั้นคั้นน้ำเลมอน"],
-      ["ตวงน้ำและน้ำมะนาวลงในเครื่องปั่น เพิ่มชิ้นสับปะรดและอบเชย บดจนเครื่องดื่มเนียนที่สุด", "ตวงน้ำกับน้ำเลมอนใส่เครื่องปั่น ใส่สับปะรดที่หั่นไว้และอบเชย แล้วปั่นให้เนียนที่สุด"]
-    ],
-    "description": "ปั่นสับปะรดสดกับน้ำเลมอน น้ำเย็น และอบเชยเล็กน้อยเป็นเครื่องดื่มรสสดชื่น เนื้อสับปะรดที่ปั่นรวมลงไปทำให้เครื่องดื่มมีเนื้อสัมผัส"
-  },
   "omenavaahtokarkit/en": {
     "ingredientNote": [
       ["peeled and without seed coat", "peeled and cored"]

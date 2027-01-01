@@ -49,17 +49,17 @@ source_recipe: reseptit/valipalat/ananas-kanelijuoma-sitruunalla.md
 
 ## Beskrivning
 
-Färsk ananas, citronsaft, kallt vatten och en nypa kanel mosas till en uppfriskande drink. Fruktköttet av ananasen finns kvar och ger struktur åt drycken.
+Mixa färsk ananas, citronsaft, kallt vatten och en nypa kanel till en frisk dryck. Fruktköttet får vara kvar och ger drycken fyllighet.
 
 ## Gör så här
 
-1. Skölj ananasen och citronen innan du skär. Ta bort skalet och den hårda mitten av ananasen. Skär och väg 330 g massa. Pressa citronsaft.
-2. Mät upp vatten och citronsaft i en mixer. Tillsätt ananasbitarna och kanelen. Puré tills drinken är så slät som möjligt.
+1. Skölj ananasen och citronen innan du skär. Ta bort skalet och den hårda mitten av ananasen. Skär ananasen i bitar och väg upp 330 g fruktkött. Pressa citronen.
+2. Mät upp vatten och citronsaft i en mixer. Tillsätt ananasbitarna och kanelen. Mixa tills drycken är så slät som möjligt.
 3. Fördela den osilade drycken i två glas och servera kall. Rör om före servering vid behov, eftersom kanelen kan sjunka till botten.
 
 ## Anteckningar
 
-- I videon används två koppar ananas, en halv citron, ett glas vatten och en sked kanel. Mängden vatten och den lilla mängden kanel har valts för den här versionen. [Original Facebook-rulle](https://www.facebook.com/reel/862663536867684)
+- I videon används två cups ananas, en halv citron, ett glas vatten och en sked kanel. Mängden vatten och den lilla mängden kanel har valts för den här versionen. [Ursprunglig Facebook Reel](https://www.facebook.com/reel/862663536867684)
 - Samma huvudsmaker finns i jämförelsereceptet, där ananas också mixas med ingefära och drycken silas. [Jämförelserecept](https://atelizabethstable.com/pineapple-cinnamon-wellness-shots/)
-- Bilden är en perceptionsbild gjord med artificiell intelligens.
+- AI-genererad illustration.
 - Näringsvärdena är uppskattningar baserade på mängderna av ingredienserna. Kanelens näringsvärden ingår inte i beräkningen. Receptet innehåller 0,35 g kanel per portion.
