@@ -50,7 +50,7 @@ ingredients:
     item: ägg
   - amount: 200
     unit: g
-    item: "lättmjölk, 1,5 %"
+    item: "mellanmjölk, 1,5 % fett"
   - amount: 200
     unit: g
     item: "matlagningsgrädde, 15 % fett"

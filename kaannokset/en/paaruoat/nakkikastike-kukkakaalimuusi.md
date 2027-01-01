@@ -71,23 +71,23 @@ translation_status:
 ---
 # Sausage Sauce with Cauliflower Mash
 
-Quick sausage sauce cooks in a pan until creamy, and instead of mashed potatoes, cauliflower mash finished with butter is served.
+This quick sausage sauce turns creamy in the pan and is served with buttery cauliflower mash instead of mashed potatoes.
 
 ## Description
 
-The familiar everyday food is suitable for a low-carbohydrate diet when the sauce is thickened by boiling and cauliflower is chosen as an addition. Check the amount of carbohydrates in the sausage on the product packaging.
+This familiar everyday dish suits a low-carbohydrate diet when the sauce is thickened by simmering and cauliflower is served on the side. Check the carbohydrate content of the sausages on the package.
 
 ## Preparation
 
 1. Slice the frankfurter sausages and finely chop the onion. Brown the sausages in a frying pan, then add the onion and soften it.
-2. Pour the meat broth and whipping cream into the pan. Mix in the mustard and black pepper. Simmer gently for 8-10 minutes until the sauce thickens a bit. Taste before adding salt.
-3. Chop the cauliflower and cook in salted water until soft. Drain carefully and allow excess steam to evaporate.
-4. Puree the cauliflower with butter. Season with salt and serve with sausage sauce.
+2. Pour the beef stock and whipping cream into the pan. Mix in the mustard and black pepper. Simmer gently for 8-10 minutes until the sauce thickens slightly. Taste before adding salt.
+3. Chop the cauliflower and cook in salted water until soft. Drain thoroughly and let the excess steam evaporate.
+4. Puree the cauliflower with butter. Season with salt and serve with the sausage sauce.
 
 ## Notes
 
-- Choose as low-carb frankfurter sausages as possible and check the ingredient list.
-- If you want the sauce to be thicker, let it boil a little longer. Do not use wheat flour.
+- Choose frankfurters with as few carbohydrates as possible and check the ingredient list.
+- If you want the sauce to be thicker, let it simmer a little longer. Do not use wheat flour.
 
 GK and nutrition apply only to these weighed edible ingredients and this serving count. GK is a LOW-confidence modelled estimate: the applied GI codes are not measurements of this dish. Small documented omissions contribute uncertainty. Suggested side dishes are outside the calculation. Changes to products or amounts require a new estimate.
 

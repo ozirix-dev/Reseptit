@@ -61,21 +61,21 @@ fat_per_serving_g: 30.07
 
 # Neapolitan Margherita pizza
 
-The simple filling of a Neapolitan pizza is tomato, mozzarella, basil and olive oil. A hot oven browns the airy border.
+The simple topping of a Neapolitan pizza is tomato, mozzarella, basil and olive oil. A hot oven browns the airy crust.
 
 ## Description
 
-The simple filling of a Neapolitan pizza is tomato, mozzarella, basil and olive oil. A hot oven browns the airy border.
+The simple topping of a Neapolitan pizza is tomato, mozzarella, basil and olive oil. A hot oven browns the airy crust.
 
 ## Preparation
 
-1. Mix water and yeast. Add the flour and salt and knead into a dough for about 8 minutes. Cover and rise in a warm place for about an hour.
-2. Heat the oven with the pizza stone as hot as possible, preferably 250 degrees or hotter.
+1. Mix water and yeast. Add the flour and salt and knead into a dough for about 8 minutes. Cover and leave to rise in a warm place for about an hour.
+2. Heat the oven with the pizza stone as hot as possible, preferably 250 °C or hotter.
 3. Divide the dough into two parts and stretch with your hands into thin bases. Leave the edges a little thicker.
 4. Spread the crushed tomatoes on the bases and add the torn mozzarella.
 5. Bake the pizzas one at a time on a hot baking sheet or stone for 7-10 minutes until the edges are browned. Add basil and olive oil after baking.
 
 ## Notes
 
-- Drain the mozzarella well so that the filling does not water the base.
+- Drain the mozzarella well so that the topping does not make the base soggy.
 - Estimated total time is 100 minutes: 20 min making the dough and shaping the pizzas, 60 min rising, 20 min baking two pizzas one after the other. Preheat the oven and pizza stone while the dough rises.

@@ -31,7 +31,7 @@ ingredients:
     item: "Coop torkade gröna linser"
   - amount: 500
     unit: g
-    item: "lättmjölk, 1,5% fett"
+    item: "mellanmjölk, 1,5 % fett"
   - amount: 110
     unit: g
     item: "ägg utan skal"
@@ -70,7 +70,7 @@ Finsk vegetarisk makaronilåda där gröna linser ersätter köttfärs. Inte en 
 2. Koka 220 g torra Myllyn Paras-makaroner i cirka 5–6 minuter (normal koktid enligt förpackningen cirka 8 minuter). Makaronerna tillagas vidare i ugnen. Häll av och väg.
 3. Mjukstek 40 g hackad lök i 15 g olivolja. Tillsätt 2 g paprikapulver och 1 g torkad timjan.
 4. Blanda makaroner, linser och lök i en form. Vispa 500 g mjölk med 110 g ägg utan skal, 5 g salt och 1 g svartpeppar och häll över.
-5. Riv 100 g Valio Emmental 17% och strö över. Grädda vid 190 °C i 35–45 minuter tills lådan stelnat. Låt vila 10 minuter och dela i sex lika portioner.
+5. Riv 100 g Valio Emmental 17% och strö över. Grädda vid 190 °C i 35–45 minuter tills mitten har stannat och ytan har fått färg. Låt vila 10 minuter och dela i sex lika portioner.
 6. Väg den färdiga lådan. Avdunstning tar inte bort kolhydraterna ur satsen.
 
 ## Anteckningar

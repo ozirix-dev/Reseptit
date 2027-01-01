@@ -70,7 +70,7 @@ A Finnish oven-baked macaroni casserole with green lentils in place of minced me
 2. Boil 220 g dry Myllyn Paras elbow macaroni for about 5–6 minutes (the normal package time is about 8 minutes). It will cook further in the oven. Drain and weigh.
 3. Soften 40 g chopped onion in 15 g olive oil. Add 2 g paprika powder and 1 g dried thyme.
 4. Combine macaroni, lentils and onion in a baking dish. Whisk 500 g milk with 110 g shelled egg, 5 g salt and 1 g black pepper; pour over.
-5. Grate 100 g Valio Emmental 17% and sprinkle on top. Bake at 190 °C for 35–45 minutes until set. Rest for 10 minutes and divide into six equal portions.
+5. Grate 100 g Valio Emmental 17% and sprinkle on top. Bake at 190 °C for 35–45 minutes until the centre is set and the top has browned. Rest for 10 minutes and divide into six equal portions.
 6. Weigh the cooked casserole. Evaporation does not remove the carbohydrates from the batch.
 
 ## Notes
