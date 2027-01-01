@@ -14,6 +14,9 @@ export function recipeFileStem(recipeId: string): string {
   return Object.hasOwn(RECIPE_FILE_STEMS, recipeId) ? RECIPE_FILE_STEMS[recipeId]! : recipeId;
 }
 
+/** A file named after a listed recipe_id would be shadowed by the real file, so reject it. */
 export function recipeIdFromFileStem(stem: string): string {
+  if (Object.hasOwn(RECIPE_FILE_STEMS, stem))
+    throw new Error("Recipe file name conflicts with listed identity: " + stem);
   return idsByStem.get(stem) ?? stem;
 }

@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdtemp, readdir, readFile, rm } from "node:fs/promises";
+import { copyFile, mkdir, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import test from "node:test";
@@ -58,4 +58,27 @@ test("changed files of a renamed recipe resolve to one recipe_id and its real ev
 
 test("an unlisted file name and recipe_id mismatch is still rejected", async () => {
   await assert.rejects(readEvidenceEntries(root, ["pyttipannu-vhh"]), /FI identity mismatch/);
+});
+
+test("a file named after a listed recipe_id is rejected instead of being shadowed", () => {
+  for (const id of Object.keys(RECIPE_FILE_STEMS)) {
+    for (const base of ["reseptit", "kaannokset/en"])
+      assert.throws(() => changedRecipeIds(`${base}/paaruoat/${id}.md`), /conflicts with listed identity/);
+  }
+});
+
+test("the queue reads translations of a renamed recipe from its real file", async () => {
+  const dir = await mkdtemp(path.join(tmpdir(), "recipe-file-queue-"));
+  try {
+    const source = "reseptit/paaruoat/pyttipannu-vhh.md";
+    const target = "kaannokset/en/paaruoat/pyttipannu-vhh.md";
+    await mkdir(path.join(dir, path.dirname(source)), {recursive: true});
+    await mkdir(path.join(dir, path.dirname(target)), {recursive: true});
+    await copyFile(path.join(root, source), path.join(dir, source));
+    await writeFile(path.join(dir, target), "---\nlanguage: en\n---\n\nInvalid.\n");
+    const queues = await partitionFromLedger(dir, {recipes: {"vhh-pyttipannu": {}}}, {}, {});
+    assert.match(queues.needs_review[0]?.reasons.join(" ") ?? "", /en: invalid translation metadata/);
+  } finally {
+    await rm(dir, {recursive: true, force: true});
+  }
 });
