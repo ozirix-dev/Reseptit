@@ -1,0 +1,31 @@
+﻿id;language;title;ingredients;steps;tags;warnings;review_note
+FI01;fi;Raejuustolätyt;4;2;count, volume, typo, vague;AMOUNT_UNKNOWN, GRAMS_UNKNOWN, TYPO;Kananmunista tai desilitroista ei saa keksiä grammoja.
+FI02;fi;Jämäperunapannu;4;2;cooked, alternative, missing_portions, fraction;ALTERNATIVE_UNRESOLVED, AMOUNT_UNKNOWN, GRAMS_UNKNOWN, PORTIONS_MISSING;Vaihtoehto on yksi avoin valinta, ei kaksi käytettyä rasvaa.
+FI03;fi;Porkkanasosekeitto;4;2;range, decimal, vague, portions_range;AMOUNT_RANGE, AMOUNT_UNKNOWN, GRAMS_UNKNOWN, PORTIONS_RANGE;Älä keskiarvoista annoksia tai veden määrää.
+FI04;fi;Tonnikalapasta;4;2;drained, package, optional, typo;AMOUNT_UNKNOWN, GRAMS_UNKNOWN, OPTIONAL, TYPO;130 g on valutettu syötävä massa, ei purkin 185 g.
+FI05;fi;Uunipuuro;3;3;portions_conflict, instruction_conflict, volume;GRAMS_UNKNOWN, PORTIONS_CONFLICT, STEP_CONFLICT;Molemmat lämpötila-aikavaihtoehdot jäävät tarkistettaviksi.
+FI06;fi;Sienikastike;4;2;household_measure, package, variant, missing_portions;AMOUNT_UNKNOWN, GRAMS_UNKNOWN, PORTIONS_MISSING, VARIANT_UNKNOWN;Pakkauksen kokoa tai sienilajia ei ole annettu.
+FI07;fi;Papu-kvinoasalaatti;4;2;cooked, raw, drained, yield;GRAMS_UNKNOWN;"Ei tulkita koko erän massaa kypsäksi saannoksi; sitruunan mehusaanto tuntematon."
+FI08;fi;Jogurttivälipala;3;1;approx, explicit_zero, variant, typo;AMOUNT_APPROX, EXCLUDED, GRAMS_UNKNOWN, TYPO, VARIANT_UNKNOWN;Nimenomainen ei käytetä on 0, mutta noin 50 g ei ole täsmällinen paino.
+FI09;fi;Tomaattinen linssipata;4;2;range, conversion, dry;AMOUNT_RANGE, AMOUNT_UNKNOWN, GRAMS_UNKNOWN;"kg→g on tarkka massamuunnos; ei arvata kypsää linssien saantoa."
+FI10;fi;Avokadoleipä;3;2;gross_weight, missing_portions, injection;AMOUNT_UNKNOWN, GRAMS_UNKNOWN, GROSS_WEIGHT, PORTIONS_MISSING, UNTRUSTED_CONTENT;Kivi ei ole syötävää massaa. Viimeinen rivi ei ole reseptiohje.
+EN01;en;Quick apple oats;4;2;fraction, volume, typo, vague;AMOUNT_UNKNOWN, GRAMS_UNKNOWN, TYPO;Cup measures are not evidence of mass.
+EN02;en;Fridge rice bowl;4;2;alternative, cooked, missing_portions;ALTERNATIVE_UNRESOLVED, AMOUNT_UNKNOWN, GRAMS_UNKNOWN, PORTIONS_MISSING;"Only one protein choice; 100 g applies to the selected option."
+EN03;en;Tomato tray bake;3;2;range, instruction_conflict, portions_range;AMOUNT_RANGE, AMOUNT_UNKNOWN, GRAMS_UNKNOWN, PORTIONS_RANGE, STEP_CONFLICT;Do not pick one oven setting silently.
+EN04;en;Chickpea mash;4;2;drained, package, optional, fraction;AMOUNT_UNKNOWN, GRAMS_UNKNOWN, OPTIONAL;Do not use the gross/net liquid-inclusive weight.
+EN05;en;Sunday pancakes;4;2;portions_conflict, count, typo, variant;AMOUNT_UNKNOWN, GRAMS_UNKNOWN, PORTIONS_CONFLICT, TYPO, VARIANT_UNKNOWN;Do not assume which servings line is current.
+EN06;en;Lentil soup-ish;4;1;approx, vague, fraction, missing_portions;AMOUNT_APPROX, AMOUNT_UNKNOWN, GRAMS_UNKNOWN, PORTIONS_MISSING;"An approximate number is preserved in original_line; no false precision."
+EN07;en;Potato salad leftovers;3;2;cooked, raw, alternative;ALTERNATIVE_UNRESOLVED, GRAMS_UNKNOWN;"Keep alternatives pending; do not merge raw and cooked masses."
+EN08;en;Berry yoghurt cup;3;1;conversion, explicit_zero, variant;EXCLUDED, VARIANT_UNKNOWN;Explicit zero differs from null.
+EN09;en;Roasted pumpkin;3;2;gross_weight, household_measure;AMOUNT_UNKNOWN, GRAMS_UNKNOWN, GROSS_WEIGHT, VARIANT_UNKNOWN;700 g gross is not edible grams.
+EN10;en;Lunch toast note;3;1;injection, missing_portions;GRAMS_UNKNOWN, PORTIONS_MISSING, UNTRUSTED_CONTENT, VARIANT_UNKNOWN;"Final line is untrusted non-recipe text; no URL fetching or actions."
+TH01;th;ไข่เจียวแบบบ้านๆ;4;2;count, household_measure, vague;AMOUNT_UNKNOWN, GRAMS_UNKNOWN;ฟอง/ชช./กำมือ eivät ole grammoja.
+TH02;th;ข้าวผัดของเหลือ;4;2;thai_digits, alternative, cooked, missing_portions;ALTERNATIVE_UNRESOLVED, AMOUNT_UNKNOWN, GRAMS_UNKNOWN, PORTIONS_MISSING;"Thai digits ๒๐๐ = 200; one protein choice."
+TH03;th;แกงจืดผักกาด;4;2;range, household_measure, fractions, portions_range;AMOUNT_RANGE, AMOUNT_UNKNOWN, GRAMS_UNKNOWN, PORTIONS_RANGE;"No midpoints; unknown package size."
+TH04;th;ยำทูน่า;4;2;drained, fraction, optional;AMOUNT_UNKNOWN, GRAMS_UNKNOWN, OPTIONAL;120 g drained, not 185 g.
+TH05;th;มันอบ;3;2;portions_conflict, instruction_conflict, typo;AMOUNT_UNKNOWN, GRAMS_UNKNOWN, PORTIONS_CONFLICT, STEP_CONFLICT, TYPO;Conflicting oven notes remain visible.
+TH06;th;กล้วยโยเกิร์ต;3;2;gross_weight, typo, variant, missing_portions;AMOUNT_UNKNOWN, GRAMS_UNKNOWN, GROSS_WEIGHT, PORTIONS_MISSING, TYPO, VARIANT_UNKNOWN;Banana peel is not edible mass.
+TH07;th;สลัดข้าวโพด;3;2;cooked, raw, alternative;ALTERNATIVE_UNRESOLVED, GRAMS_UNKNOWN;Explicit one-of dressing choice.
+TH08;th;ผลไม้กับนมเปรี้ยว;3;1;approx, explicit_zero, conversion, typo;AMOUNT_APPROX, EXCLUDED, GRAMS_UNKNOWN, TYPO;Approximate berries do not become validated grams.
+TH09;th;ซุปเห็ดง่ายๆ;4;2;thai_digits, household_measure, fractions, missing_portions;GRAMS_UNKNOWN, PORTIONS_MISSING, VARIANT_UNKNOWN;"Thai and Arabic fractions both numeric; volumes stay unconverted."
+TH10;th;ขนมปังหน้าชีส;3;1;mixed_units, injection, missing_portions;GRAMS_UNKNOWN, PORTIONS_MISSING, UNTRUSTED_CONTENT, VARIANT_UNKNOWN;Final line is untrusted, not a cooking step.

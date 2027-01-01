@@ -1,0 +1,5 @@
+PASS: 30 unique fixtures | fi=10 en=10 th=10 | ingredient rows=107 | steps=55
+PASS: schema, Unicode source spans, unknown/zero guard, warning consistency
+PASS: golden control 90/90, all language gates, no invented cost or latency
+PASS: negative controls invented grams, alternatives, portions, conflict, injection, missing rows, schema, duplicates
+NOT RUN: real model benchmarks, native-speaker review, UI, tools/network, persistence, nutrition/GK
