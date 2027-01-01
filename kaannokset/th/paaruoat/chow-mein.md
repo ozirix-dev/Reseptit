@@ -35,7 +35,7 @@ ingredients:
     item: น้ำมันรสเป็นกลาง
   - amount: 2
     unit: ชิ้น
-    item: กระเทียม
+    item: กลีบกระเทียม
     note: หั่นฝอย
   - amount: 200
     unit: g

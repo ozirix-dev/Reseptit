@@ -58,15 +58,15 @@ translation_of: pekingin-ankka
 
 # Pekinganka i hemköket
 
-Hemkökets version av Pekinganka: knaperstekt anka serverad i tunna strimlor med gurka, vårlök och hoisinsås.
+Hemkökets version av pekinganka: knaperstekt anka serverad i tunna pannkakor med gurka, vårlök och hoisinsås.
 
 ## Beskrivning
 
-Hemkökets version av Pekinganka: knaperstekt anka serverad i tunna strimlor med gurka, vårlök och hoisinsås.
+Hemkökets version av pekinganka: knaperstekt anka serverad i tunna pannkakor med gurka, vårlök och hoisinsås.
 
 ## Tillagning
 
-1. Torka ankan ordentligt. Blanda honung, vinäger och salt i en skvätt varmt vatten och pensla blandningen över ytan på ankan.
+1. Torka ankan ordentligt. Blanda honung, vinäger och salt i en skvätt hett vatten och pensla blandningen över ytan på ankan.
 2. Lägg ankan på galler över en plåt med kant. Låt torka utan lock längst ner i kylen i minst 6 timmar, skild från mat som äts direkt.
 3. Värm ugnen till 220 °C. Stek ankan på ugnsgaller över en plåt med kant i cirka 20 minuter. Sänk till 170 °C och fortsätt i cirka 90 minuter eller tills den tjockaste delen av bröstet och insidan av låret båda når minst 74 °C. Låt inte termometern vidröra benet.
 4. Låt ankan vila i 15 minuter. Skär köttet och det knapriga skinnet i tunna bitar.
@@ -74,5 +74,5 @@ Hemkökets version av Pekinganka: knaperstekt anka serverad i tunna strimlor med
 
 ## Anteckningar
 
-– Koktiden för ankan beror på storleken. Kontrollera om den är klar med en koksond.
-- Beräknad totaltid är 510 minuter: 25 min förberedelser, 360 min torkning i kylskåp, 110 min stekning i ugn, 15 min vila. Längre torkning ökar totaltiden; kontrollera tillagningen med en matlagningstermometer.
+- Tillagningstiden för ankan beror på storleken. Kontrollera med en stektermometer att den är klar.
+- Beräknad totaltid är 510 minuter: 25 min förberedelser, 360 min torkning i kylskåp, 110 min stekning i ugn, 15 min vila. Längre torkning ökar totaltiden; kontrollera med termometer att ankan är klar.

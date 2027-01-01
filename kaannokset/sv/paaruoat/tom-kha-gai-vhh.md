@@ -1,5 +1,5 @@
 ---
-title: lågkolhydrat tom kha gai – kokosnötskycklingsoppa
+title: Tom kha gai med låg kolhydrathalt – kokossoppa med kyckling
 recipe_id: tom-kha-gai-vhh
 url_slug: tom-kha-gai-vhh
 category: paaruoka
@@ -31,7 +31,7 @@ ingredients:
   - amount: 600
     unit: g
     item: skinnfritt kycklinglårkött
-    note: skär i lagom stora bitar
+    note: skuret i lagom stora bitar
   - amount: 400
     unit: g
     item: fullfet kokosmjölk
@@ -74,13 +74,13 @@ source_recipe: reseptit/paaruoat/tom-kha-gai-vhh.md
 translation_of: tom-kha-gai-vhh
 ---
 
-# lågkolhydrat tom kha gai – kokosnötskycklingsoppa
+# Tom kha gai med låg kolhydrathalt – kokossoppa med kyckling
 
-Tom kha gai är en aromatisk thailändsk kycklingsoppa där kokosmjölk mjukar upp smakerna av lime, färsk ingefära och citrongräs. Denna lågkolhydrat-version serveras utan ris.
+Tom kha gai är en aromatisk thailändsk kycklingsoppa där kokosmjölk rundar av smakerna av lime, färsk ingefära och citrongräs. Denna lågkolhydratversion serveras utan ris.
 
 ## Beskrivning
 
-Soppans citrongräs och limeblad ger buljongen dess doft; du kan lämna dem oätna. Tillsätt limefrukten först på slutet.
+Soppans citrongräs och limeblad ger buljongen dess doft; de behöver inte ätas. Tillsätt limejuicen först på slutet.
 
 ## Tillagning
 

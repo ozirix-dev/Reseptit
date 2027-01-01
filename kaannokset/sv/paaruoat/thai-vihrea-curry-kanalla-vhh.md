@@ -57,10 +57,10 @@ ingredients:
     item: erytritol från Foodin
   - amount: 2
     unit: g
-    item: kaffir limeblad
+    item: kaffirlimeblad
   - amount: 20
     unit: g
-    item: Thai basilika
+    item: thaibasilika
   - amount: 13.5
     unit: g
     item: neutral olja
@@ -82,12 +82,12 @@ Hettan och sockerhalten i currypastor varierar. Börja med en måttlig mängd oc
 ## Tillagning
 
 1. Skär kycklingen i lagom stora bitar. Skär zucchinin och auberginen i klyftor.
-2. Hetta upp oljan i en gryta. Stek currypastan på låg värme i någon minut.
+2. Hetta upp oljan i en gryta. Stek currypastan på låg värme i en minut.
 3. Rör ner cirka en deciliter kokosmjölk. Lägg i kycklingen och vänd runt bitarna under tillagningen.
 4. Tillsätt resterande kokosmjölk, fisksås, erytritol och kaffirlimeblad. Sjud i 10 minuter.
-5. Tillsätt grönsakerna och låt puttra ytterligare 8–10 minuter tills kycklingen är genomstekt och grönsakerna mjuka.
+5. Tillsätt grönsakerna och låt puttra ytterligare 8–10 minuter tills kycklingen är genomstekt och grönsakerna är klara men har tuggmotstånd.
 6. Rör ner basilikan. Hetta upp blomkålsriset i en panna och servera med curryn.
 
 ## Anteckningar
 
-– Näringsvärdena är vägledande och beror på märket på currypasta och kokosmjölk.
+- Näringsvärdena är vägledande och beror på vilket märke av currypasta och kokosmjölk du använder.

@@ -23,7 +23,7 @@ tags:
   - lågkolhydrat
 image:
   src: paaruoat/kukkakaaligratiini-pekonilla.webp
-  alt: Guldbrun osttoppad blomkålsgratäng med bacon
+  alt: Gyllenbrun osttoppad blomkålsgratäng med bacon
   width: 1280
   height: 853
 ingredients:

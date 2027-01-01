@@ -42,7 +42,7 @@ ingredients:
     item: ผงพะโล้จีน
   - amount: 1
     unit: ชิ้น
-    item: กระเทียม
+    item: กลีบกระเทียม
     note: ขูด
   - amount: 1
     unit: ช้อนโต๊ะ

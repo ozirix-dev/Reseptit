@@ -26,8 +26,8 @@ image:
 ingredients:
   - amount: 800
     unit: g
-    item: hela kycklingklubbor med lår
-    note: utan skinn, med snitt i köttet
+    item: skinnfritt kycklinglårkött
+    note: med snitt i köttet
   - amount: 200
     unit: g
     item: naturell yoghurt
@@ -47,9 +47,9 @@ ingredients:
     unit: tsk
     item: mald koriander
   - amount: 2
-    unit: kpl
-    item: en vitlöksklyfta
-    note: krossad
+    unit: st
+    item: vitlöksklyftor
+    note: krossade
   - amount: 15
     unit: g
     item: färsk ingefära
@@ -71,19 +71,19 @@ fat_per_serving_g: 11.01
 
 # Tandoorikyckling i ugnen
 
-Kyckling marinerad i yoghurt och kryddor steks i varm ugn eller grill tills den är genomstekt på ytan och saftig på insidan.
+Kyckling marinerad i yoghurt och kryddor steks i varm ugn eller grill tills den är rostad på ytan och saftig på insidan.
 
 ## Beskrivning
 
-Kyckling marinerad i yoghurt och kryddor steks i varm ugn eller grill tills den är genomstekt på ytan och saftig på insidan.
+Kyckling marinerad i yoghurt och kryddor steks i varm ugn eller grill tills den är rostad på ytan och saftig på insidan.
 
 ## Tillagning
 
 1. Blanda yoghurt, citronsaft, kryddor, vitlök, ingefära, salt och olja.
 2. Rulla kycklingen i marinaden och låt den marinera i kylen minst en timme, gärna över natten.
 3. Värm ugnen till 230 grader. Lägg kycklingen på gallret på plåten.
-4. Grädda i 35-45 minuter, vänd en gång. Koka till sist med grillmotstånd tills ytan är rostad.
-5. Kontrollera att slaktkycklingens innertemperatur är minst 75 °C. Låt vila i 5 minuter innan servering.
+4. Grädda i 35-45 minuter, vänd en gång. Ge ytan färg under ugnens grillelement på slutet.
+5. Kontrollera att kycklingens innertemperatur är minst 75 °C. Låt vila i 5 minuter innan servering.
 
 ## Anteckningar
 

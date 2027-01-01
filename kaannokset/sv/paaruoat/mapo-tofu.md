@@ -19,7 +19,7 @@ tags:
   - fläsk
 image:
   src: paaruoat/mapo-tofu.webp
-  alt: Mapo tofu med tofutärningar, köttfärs, chili och salladslök
+  alt: Mapo tofu med tofutärningar, köttfärs, chili och vårlök
   width: 1279
   height: 853
 ingredients:
@@ -29,7 +29,7 @@ ingredients:
     note: "tärnad"
   - amount: 200
     unit: g
-    item: malet fläsk
+    item: fläskfärs
   - amount: 1
     unit: msk
     item: neutral olja
@@ -38,7 +38,7 @@ ingredients:
     item: doubanjiang chilipasta
   - amount: 2
     unit: st
-    item: en vitlöksklyfta
+    item: vitlöksklyftor
     note: "finhackad"
   - amount: 1
     unit: msk
@@ -83,11 +83,11 @@ Tofurätten i Sichuan-stil kombinerar mjuk tofu, köttfärs, chilibönpasta och 
 ## Tillagning
 
 1. Hetta upp oljan i en panna och bryn köttfärsen.
-2. Tillsätt chilipasta, vitlök och ingefära. Stek i en minut, rör om.
+2. Tillsätt chilipasta, vitlök och ingefära. Stek under omrörning i en minut.
 3. Tillsätt vatten och sojasås. Koka upp och tillsätt försiktigt tofun. Sjud i 8 minuter.
-4. Blanda majsstärkelse med en matsked vatten. Häll i pannan i en tunn remsa och rör tills såsen tjocknar lite.
+4. Blanda majsstärkelse med en matsked vatten. Häll i pannan i en tunn stråle och rör tills såsen tjocknar något.
 5. Strö Sichuanpeppar och vårlök ovanpå. Servera med 150 g kokt långkornigt ris per person.
 
 ## Anteckningar
 
-– Doubanjiang är en salt och eldig fermenterad bön-chilipasta. Lägg till det gradvis enligt dina egna preferenser för varmhet.
+- Doubanjiang är en salt och eldig fermenterad bön- och chilipasta. Tillsätt den lite i taget efter hur stark mat du tycker om.

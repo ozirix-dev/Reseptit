@@ -42,7 +42,7 @@ ingredients:
     item: lök
   - amount: 2
     unit: tsk
-    item: korma krydda
+    item: kormakrydda
   - amount: 1
     unit: msk
     item: smör

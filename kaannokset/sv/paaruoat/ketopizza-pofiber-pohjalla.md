@@ -56,11 +56,11 @@ translation_of: ketopizza-pofiber-pohjalla
 
 # Pizza med Pofiberbotten
 
-Den ostiga, mjuka Pofiberbotten bakas i varm ugn till en pizza med krispiga kanter. Receptet använder uppmätt skinka, paprika och champinjoner; väg eventuella byten.
+Den ostiga, mjuka Pofiberbotten bakas i varm ugn till en pizza med krispiga kanter. Pålägget är 50 g skinka, 50 g paprika och 50 g champinjoner; väg eventuella byten.
 
 ## Beskrivning
 
-Bottenosten, färskosten och ägget binder Pofiber till en deg. Receptet gör en stor pizza eller pannpizza för två.
+Osten, färskosten och ägget binder Pofiber till en deg. Receptet gör en stor pizza eller pannpizza för två.
 
 ## Gör så här
 
@@ -74,5 +74,5 @@ Bottenosten, färskosten och ägget binder Pofiber till en deg. Receptet gör en
 
 ## Anteckningar
 
-– Botten behöver oftast inte vara förgräddad.
+- Botten behöver oftast inte förgräddas.
 - Kolhydratmängden beror på vilka produkter du använder och portionsstorleken. Beräkna den utifrån förpackningarnas näringsvärden och räkna även med tillbehör och fyllningar.

@@ -1,5 +1,5 @@
 ---
-title: lågkolhydrat-fyllda paprikor med köttfärs och ost
+title: Paprikor fyllda med köttfärs och ost
 recipe_id: taytetyt-paprikat-vhh
 url_slug: taytetyt-paprikat-vhh
 category: paaruoka
@@ -26,7 +26,7 @@ tags:
   - köttfärs
 image:
   src: paaruoat/taytetyt-paprikat-vhh.webp
-  alt: Paprika fyllda med köttfärs och smält ost med grönsallad
+  alt: Paprikor fyllda med köttfärs och smält ost med grönsallad
   width: 1280
   height: 853
 ingredients:
@@ -53,7 +53,7 @@ ingredients:
     item: malen svartpeppar
   - amount: 150
     unit: g
-    item: riven halvhård ost
+    item: riven halvhård ost, fetthalt 25–35 % enligt sammansättningsjämförelsen
   - amount: 13.5
     unit: g
     item: olivolja
@@ -64,13 +64,13 @@ source_language: fi
 source_recipe: reseptit/paaruoat/taytetyt-paprikat-vhh.md
 translation_of: taytetyt-paprikat-vhh
 ---
-# lågkolhydrat-fyllda paprikor med köttfärs och ost
+# Paprikor fyllda med köttfärs och ost
 
 ## Tillagning
 
 1. Värm ugnen till 200 °C. Halvera och ansa 640 g ätbar röd paprika.
 2. Bryn 500 g nötfärs med 17% fett och 70 g lök i hela 13,5 g olivolja. Tillsätt 150 g krossade tomater, 16 g tomatpuré, 2 g torkad oregano, 1 g svartpeppar och salt. Sjud i 5 min.
-3. Fyll paprikorna med hela fyllningen och strö över 150 g riven halvhård ost. Grädda i 25–30 min tills paprika är mjuk och köttet genomstekt. Dela allt i fyra portioner; separat sallad ingår inte.
+3. Fyll paprikorna med hela fyllningen och strö över 150 g riven halvhård ost. Grädda i 25–30 min tills paprikan är mjuk och köttet genomstekt. Dela allt i fyra portioner; separat sallad ingår inte.
 
 ## Anteckningar
 

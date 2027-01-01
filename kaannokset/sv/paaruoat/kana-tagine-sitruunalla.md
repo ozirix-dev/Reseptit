@@ -33,7 +33,7 @@ ingredients:
     note: skivad
   - amount: 2
     unit: st
-    item: en vitlöksklyfta
+    item: vitlöksklyftor
     note: "finhackad"
   - amount: 1
     unit: tsk
@@ -71,11 +71,11 @@ translation_of: kana-tagine-sitruunalla
 
 # Marockansk kycklingtagine med citron och oliver
 
-Långsambräserad kyckling är kryddad med ingefära, gurkmeja, konserverad citron och oliver. Servera med couscous eller bröd.
+Långsamt bräserad kyckling är kryddad med ingefära, gurkmeja, konserverad citron och oliver. Servera med couscous eller bröd.
 
 ## Beskrivning
 
-Långsambräserad kyckling är kryddad med ingefära, gurkmeja, konserverad citron och oliver. Servera med couscous eller bröd.
+Långsamt bräserad kyckling är kryddad med ingefära, gurkmeja, konserverad citron och oliver. Servera med couscous eller bröd.
 
 ## Tillagning
 

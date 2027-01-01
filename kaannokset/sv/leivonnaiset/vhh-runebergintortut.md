@@ -1,5 +1,5 @@
 ---
-title: lågkolhydrat-Runebergstårtor
+title: Runebergstårtor med låg kolhydrathalt
 recipe_id: vhh-runebergintortut
 url_slug: vhh-runebergintortut
 category: leivonnainen
@@ -57,7 +57,7 @@ fat_per_serving_g: 18.67
 
 ---
 
-# lågkolhydrat-Runebergstårtor
+# Runebergstårtor med låg kolhydrathalt
 
 De här Runebergstårtorna bakas med mandelmjöl, kvarg och kardemumma.
 

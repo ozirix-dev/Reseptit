@@ -17,7 +17,7 @@ tags:
   - finsk husmanskost
 image:
   src: leivonnaiset/keto-joulutortut.webp
-  alt: Guldbruna jultårtor med plommonsyltcentrum på ett fat
+  alt: Gyllenbruna julstjärnor med plommonsylt i mitten på ett fat
   width: 1280
   height: 853
 ingredients:
@@ -31,7 +31,7 @@ ingredients:
     unit: g
     item: "naturell laktosfri färskost (25 % fett)"
   - amount: 1
-    unit: kpl
+    unit: st
     item: ägg
   - amount: 40
     unit: g

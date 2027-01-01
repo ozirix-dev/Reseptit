@@ -48,7 +48,8 @@ ingredients:
     item: หอมหัวใหญ่
   - amount: 2
     unit: ชิ้น
-    item: กระเทียม
+    item: กลีบกระเทียม
+    note: บดขยี้
   - amount: 400
     unit: กรัม
     item: มะเขือเทศบด

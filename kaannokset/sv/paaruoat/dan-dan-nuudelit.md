@@ -1,5 +1,5 @@
 ---
-title: Dan dan nudlar med fläsksås
+title: Dan dan-nudlar med fläsksås
 recipe_id: dan-dan-nuudelit
 url_slug: dan-dan-nuudelit
 category: paaruoka
@@ -19,7 +19,7 @@ tags:
   - fläsk
 image:
   src: paaruoat/dan-dan-nuudelit.webp
-  alt: Dan dan nudelskål med chiliolja, malet fläsk, jordnötter och vårlök
+  alt: Skål med dan dan-nudlar, chiliolja, fläskfärs, jordnötter och vårlök
   width: 1279
   height: 853
 ingredients:
@@ -28,14 +28,14 @@ ingredients:
     item: vetenudlar
   - amount: 300
     unit: g
-    item: malet fläsk
+    item: fläskfärs
   - amount: 1
     unit: msk
     item: neutral olja
   - amount: 2
     unit: st
-    item: en vitlöksklyfta
-    note: strimlad
+    item: vitlöksklyftor
+    note: hackade
   - amount: 1
     unit: msk
     item: sojasås
@@ -73,7 +73,7 @@ fat_per_serving_g: 31.03
 
 ---
 
-# Dan dan nudlar med fläsksås
+# Dan dan-nudlar med fläsksås
 
 Nudlar i Sichuan-stil serveras med fläsksås kryddad med sesam, chili och soja.
 
@@ -84,11 +84,11 @@ Nudlar i Sichuan-stil serveras med fläsksås kryddad med sesam, chili och soja.
 ## Tillagning
 
 1. Koka nudlarna enligt förpackningen. Tillsätt pak choi i kokvattnet den sista minuten om du använder det. Spara en deciliter kokvatten.
-2. Bryn köttfärsen i olja. Tillsätt vitlök och soja och fräs tills det är genomstekt.
+2. Bryn fläskfärsen i oljan. Tillsätt vitlök och soja och fräs tills det är genomstekt.
 3. Blanda sesampasta, chiliolja, svart risvinäger och det sparade nudelvattnet i en skål för att få en slät sås.
-4. Dela såsen i skålar. Tillsätt nudlarna och malet fläsk.
+4. Dela såsen i skålar. Tillsätt nudlarna och fläskfärsen.
 5. Avsluta med krossade jordnötter och vårlök. Rör om innan du äter.
 
 ## Anteckningar
 
-– Chilioljans hetta varierar. Tillsätt lite av det först och justera dosen genom att smaka av.
+- Chilioljans hetta varierar. Tillsätt lite av det först och justera mängden genom att smaka av.

@@ -51,7 +51,7 @@ ingredients:
     item: เกลือ
   - amount: 1
     unit: ชิ้น
-    item: กระเทียม
+    item: กลีบกระเทียม
     note: บดขยี้
   - amount: 2
     unit: ช้อนโต๊ะ

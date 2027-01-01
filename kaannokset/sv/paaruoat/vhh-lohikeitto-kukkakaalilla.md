@@ -1,5 +1,5 @@
 ---
-title: Krämig lågkolhydrat-laxsoppa med blomkål
+title: Krämig laxsoppa med blomkål och låg kolhydrathalt
 recipe_id: vhh-lohikeitto-kukkakaalilla
 url_slug: vhh-lohikeitto-kukkakaalilla
 category: paaruoka
@@ -73,21 +73,21 @@ source_recipe: reseptit/paaruoat/vhh-lohikeitto-kukkakaalilla.md
 translation_of: vhh-lohikeitto-kukkakaalilla
 ---
 
-# Krämig lågkolhydrat-laxsoppa med blomkål
+# Krämig laxsoppa med blomkål och låg kolhydrathalt
 
-I denna lågkolhydratversion av finsk krämig laxsoppa ersätts potatis med blomkål. Fiskfond, vispgrädde och dill håller smaken välbekant full.
+I denna lågkolhydratversion av finsk krämig laxsoppa ersätts potatis med blomkål. Fiskfond, vispgrädde och dill håller smaken välbekant fyllig.
 
 ## Beskrivning
 
-Buljongen kryddas enligt doseringsanvisningen för fiskfonden på förpackningen. Blomkål kokar snabbt och håller en fin konsistens i soppan, när du tillsätter den först efter att buljongen har kokat upp.
+Buljongen kryddas enligt doseringsanvisningen för fiskfonden på förpackningen. Blomkålen kokar snabbt och behåller en fin konsistens i soppan när du tillsätter den först efter att buljongen har kokat upp.
 
 ## Gör så här
 
 1. Hacka löken. Skölj purjolöken noga och skiva. Skär blomkålen i små buketter.
-2. Hetta upp smöret i en kastrull efter smak. Fräs löken och purjolöken i några minuter tills de är mjuka.
+2. Hetta upp smöret i en kastrull. Fräs löken och purjolöken i några minuter tills de är mjuka.
 3. Tillsätt vatten, fiskfond och hela svartpepparkorn. Koka upp.
 4. Tillsätt blomkålen och koka sakta i ca 6-8 minuter tills den precis är mjuk.
-5. Skär laxen i stora tärningar och lägg i grytan. Häll i vispgrädden och låt puttra på svag värme i några minuter tills laxen är genomstekt.
+5. Skär laxen i stora tärningar och lägg i grytan. Häll i vispgrädden och låt puttra på svag värme i några minuter tills laxen är genomkokt.
 6. Smaka av och tillsätt salt om det behövs. Rör ner den hackade dillen och servera genast.
 
 ## Anteckningar

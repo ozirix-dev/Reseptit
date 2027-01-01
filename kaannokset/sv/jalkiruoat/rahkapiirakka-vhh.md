@@ -1,5 +1,5 @@
 ---
-title: lågkolhydrat-kvargpaj
+title: Lågkolhydratpaj med kvarg
 recipe_id: rahkapiirakka-vhh
 url_slug: rahkapiirakka-vhh
 category: jalkiruoka
@@ -57,7 +57,7 @@ fat_per_serving_g: 23.9
 
 ---
 
-# lågkolhydrat-kvargpaj
+# Lågkolhydratpaj med kvarg
 
 Ett pajskal av mandelmjöl fylls med kvarg, ägg och grädde.
 

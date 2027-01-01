@@ -40,7 +40,7 @@ ingredients:
     item: เมล็ดมัสตาร์ด
   - amount: 2
     unit: ชิ้น
-    item: กระเทียม
+    item: กลีบกระเทียม
     note: บดขยี้
   - amount: 0.5
     unit: ช้อนชา

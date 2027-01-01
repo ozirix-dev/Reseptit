@@ -71,7 +71,7 @@ Blomkål som mosas med grädde ersätter det vanliga potatismoset.
 1. Bryn renskav och lök i smör i en panna i omgångar.
 2. Tillsätt vattnet och sjud under lock i cirka 25 minuter. Smaksätt med salt och peppar.
 3. Koka blomkålen mjuk, låt den rinna av ordentligt och mixa den med grädden.
-4. Servera med blomkålspuré.
+4. Servera renskaven med blomkålsmoset.
 
 ## Anteckningar
 

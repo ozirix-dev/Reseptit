@@ -1,5 +1,5 @@
 ---
-title: Saftig lågkolhydrat-köttfärslimpa
+title: Saftig köttfärslimpa med låg kolhydrathalt
 recipe_id: vhh-lihamureke
 url_slug: vhh-lihamureke
 category: paaruoka
@@ -22,13 +22,13 @@ tags:
 - lågkolhydrat
 image:
   src: paaruoat/vhh-lihamureke.webp
-  alt: Skivad köttfärslimpa med blomkålspuré och gröna bönor
+  alt: Skivad köttfärslimpa med blomkålsmos och gröna bönor
   width: 1280
   height: 853
 ingredients:
 - amount: 800
   unit: g
-  item: nötfärs17%
+  item: nötfärs, 17 % fett
 - amount: 200
   unit: g
   item: zucchini, inte urpressad
@@ -37,7 +37,7 @@ ingredients:
   item: ägg utan skal
 - amount: 100
   unit: g
-  item: vispgrädde38%
+  item: vispgrädde, 38 % fett
 - amount: 55
   unit: g
   item: gul lök
@@ -55,7 +55,7 @@ source_recipe: reseptit/paaruoat/vhh-lihamureke.md
 translation_of: vhh-lihamureke
 ---
 
-# Saftig lågkolhydrat-köttfärslimpa
+# Saftig köttfärslimpa med låg kolhydrathalt
 
 ## Tillagning
 

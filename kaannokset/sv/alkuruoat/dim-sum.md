@@ -1,5 +1,5 @@
 ---
-title: Kantonesisk variation av dim sum
+title: Kantonesiskt dim sum-urval
 recipe_id: dim-sum
 url_slug: dim-sum
 category: alkuruoka
@@ -33,7 +33,7 @@ ingredients:
     note: skalade och hackade
   - amount: 150
     unit: g
-    item: malet fläsk
+    item: fläskfärs
   - amount: 1
     unit: msk
     item: sojasås
@@ -64,13 +64,13 @@ source_recipe: reseptit/alkuruoat/dim-sum.md
 translation_of: dim-sum
 ---
 
-# Kantonesisk variation av dim sum
+# Kantonesiskt dim sum-urval
 
-Enkel hembrunch dim sum är gjord av färdiga degark till dumplings, räkor och fläskfyllning och ångade bullar.
+En enkel dim sum-brunch hemma görs av färdiga dumplingdegark med räk- och fläskfyllning samt ångade bullar.
 
 ## Beskrivning
 
-Enkel hembrunch dim sum är gjord av färdiga degark till dumplings, räkor och fläskfyllning och ångade bullar.
+En enkel dim sum-brunch hemma görs av färdiga dumplingdegark med räk- och fläskfyllning samt ångade bullar.
 
 ## Tillagning
 
@@ -82,4 +82,4 @@ Enkel hembrunch dim sum är gjord av färdiga degark till dumplings, räkor och 
 
 ## Anteckningar
 
-– Det här är en variant av dim sum anpassad för hemköket, inte en enda traditionell dim sum-rätt.
+- Det här är ett dim sum-urval anpassat för hemköket, inte en enda traditionell dim sum-rätt.

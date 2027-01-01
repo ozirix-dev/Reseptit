@@ -1,5 +1,5 @@
 ---
-title: Kerala kokos fisk curry
+title: Fiskcurry med kokos från Kerala
 recipe_id: kerala-kalacurry
 url_slug: kerala-kalacurry
 category: paaruoka
@@ -37,7 +37,7 @@ ingredients:
     note: "finhackad"
   - amount: 2
     unit: st
-    item: en vitlöksklyfta
+    item: vitlöksklyftor
     note: "finhackad"
   - amount: 15
     unit: g
@@ -78,7 +78,7 @@ fat_per_serving_g: 22.7
 
 ---
 
-# Kerala kokos fisk curry
+# Fiskcurry med kokos från Kerala
 
 Sydindisk fiskcurry kombinerar de aromatiska smakerna av kokosmjölk, tamarind och curryblad. Servera med ångat ris.
 

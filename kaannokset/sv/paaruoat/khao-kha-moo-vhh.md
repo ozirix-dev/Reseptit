@@ -1,5 +1,5 @@
 ---
-title: lågkolhydrat-khao kha moo – bräserat fläsk med blomkålsris
+title: Khao kha moo med låg kolhydrathalt – bräserat fläsk med blomkålsris
 recipe_id: khao-kha-moo-vhh
 url_slug: khao-kha-moo-vhh
 category: paaruoka
@@ -21,7 +21,7 @@ tags:
   - "VHH"
 image:
   src: paaruoat/khao-kha-moo-vhh.webp
-  alt: Bräserat fläsk i Khao kha moo-stil, ägg, gröna grönsaker och blomkålsris
+  alt: Bräserat fläsk i khao kha moo-stil, ägg, gröna grönsaker och blomkålsris
   width: 1280
   height: 853
 carbs_net_per_serving_g: 6.93
@@ -38,7 +38,7 @@ ingredients:
     item: kycklingbuljong
   - amount: 30
     unit: g
-    item: lätt sojasås
+    item: ljus sojasås
   - amount: 15
     unit: g
     item: "Squid Brand fisksås"
@@ -59,8 +59,8 @@ ingredients:
     item: stjärnanis
   - amount: 14
     unit: g
-    item: en vitlöksklyfta
-    note: krossad
+    item: vitlöksklyftor
+    note: krossade
   - amount: 220
     unit: g
     item: ägg
@@ -79,13 +79,13 @@ source_recipe: reseptit/paaruoat/khao-kha-moo-vhh.md
 translation_of: khao-kha-moo-vhh
 ---
 
-# lågkolhydrat-khao kha moo – bräserat fläsk med blomkålsris
+# Khao kha moo med låg kolhydrathalt – bräserat fläsk med blomkålsris
 
-Khao kha moo är griskött som stuvas länge i en kryddig buljong. I denna lågkolhydrat-variant serveras portionen med blomkålsris, och buljongens sötma justeras med erytritol.
+Khao kha moo är fläskkött som får sjuda länge i en kryddig buljong. I denna lågkolhydratvariant serveras portionen med blomkålsris, och buljongens sötma justeras med erytritol.
 
 ## Beskrivning
 
-Den milda bräseringen gör fläskbogen mör och låter kryddorna krydda hela buljongen. Maten är lämplig att laga dagen innan.
+Den varsamma tillagningen gör fläskbogen mör och låter kryddorna smaksätta hela buljongen. Rätten går bra att laga dagen innan.
 
 ## Tillagning
 

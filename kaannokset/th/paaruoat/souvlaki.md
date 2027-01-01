@@ -38,7 +38,7 @@ ingredients:
     item: น้ำมะนาว
   - amount: 2
     unit: ชิ้น
-    item: กระเทียม
+    item: กลีบกระเทียม
     note: บดขยี้
   - amount: 1
     unit: ช้อนโต๊ะ
@@ -56,7 +56,7 @@ ingredients:
     note: ขูด
   - amount: 1
     unit: ชิ้น
-    item: กระเทียม
+    item: กลีบกระเทียม
     note: "สำหรับซอสซาซิกิ"
   - amount: 4
     unit: ชิ้น

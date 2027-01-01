@@ -1,5 +1,5 @@
 ---
-title: Amritsari fisk i en kryddad kikärtsmjölskorpa
+title: Amritsari-fisk i en kryddad kikärtsmjölskorpa
 recipe_id: amritsari-kala
 url_slug: amritsari-kala
 category: paaruoka
@@ -19,7 +19,7 @@ tags:
   - fisk
 image:
   src: paaruoat/amritsari-kala.webp
-  alt: Amritsari fiskbitar i en knaprig kryddad kikärtsskorpa med citron- och
+  alt: Amritsari-fiskbitar i en knaprig kryddad kikärtsskorpa med citron och
     mintchutney
   width: 1280
   height: 853
@@ -39,7 +39,7 @@ ingredients:
     item: citronsaft
   - amount: 1
     unit: tsk
-    item: ajwain frön
+    item: ajwainfrön
     note: eller spiskummin
   - amount: 1
     unit: tsk
@@ -68,23 +68,23 @@ fat_per_serving_g: 10.81
 
 ---
 
-# Amritsari fisk i en kryddad kikärtsmjölskorpa
+# Amritsari-fisk i en kryddad kikärtsmjölskorpa
 
-Punjabi Amritsari-fisken får sin krispiga skorpa från kikärtsmjöl, yoghurt och aromatiska kryddor.
+Amritsari-fisken från Punjab får sin krispiga skorpa av kikärtsmjöl, yoghurt och aromatiska kryddor.
 
 ## Beskrivning
 
-Punjabi Amritsari-fisken får sin krispiga skorpa från kikärtsmjöl, yoghurt och aromatiska kryddor. Räkna med 40 minuter från tinad fisk.
+Amritsari-fisken från Punjab får sin krispiga skorpa av kikärtsmjöl, yoghurt och aromatiska kryddor. Räkna med 40 minuter från tinad fisk.
 
 ## Tillagning
 
 1. Tina sejen i kylskåp i förväg. Skär den vid behov i munsbitar och klappa fisken torr.
-2. Blanda yoghurt, kikärtsmjöl, citronsaft, ajwain, paprika, chili, salt och vitlök till en smidig deg.
-3. Rulla in fiskbitarna i degen och låt marinera i kylen i 20 minuter.
+2. Blanda yoghurt, kikärtsmjöl, citronsaft, ajwain, paprika, chili, salt och vitlök till en jämn smet.
+3. Vänd fiskbitarna i smeten och låt marinera i kylen i 20 minuter.
 4. Hetta upp ett tunt lager olja i en stekpanna på medelvärme.
 5. Stek fiskbitarna i omgångar 3–4 minuter per sida tills paneringen är frasig och fisken genomstekt.
 6. Servera med citronklyftor och mintchutney.
 
 ## Anteckningar
 
-– Undvik för hög panntemperatur så att kikärtsmjölskorpan inte mörknar innan fisken är tillagad.
+- Undvik för hög panntemperatur så att kikärtsmjölskorpan inte mörknar innan fisken är genomstekt.

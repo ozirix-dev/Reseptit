@@ -1,5 +1,5 @@
 ---
-title: Kinesisk congee risgröt
+title: Kinesisk congee-risgröt
 recipe_id: congee-riisipuuro
 url_slug: congee-riisipuuro
 category: paaruoka
@@ -48,7 +48,7 @@ ingredients:
     note: för servering
   - amount: 2
     unit: st
-    item: kokt ägg
+    item: kokta ägg
     note: "halverat, valfritt"
 source_language: fi
 source_recipe: reseptit/paaruoat/congee-riisipuuro.md
@@ -60,7 +60,7 @@ fat_per_serving_g: 5.14
 
 ---
 
-# Kinesisk congee risgröt
+# Kinesisk congee-risgröt
 
 Långkokt risgrynsgröt är en mjuk och mild vardagsrätt som kan serveras med ingefära, vårlök och andra salta tillbehör.
 
@@ -71,10 +71,10 @@ Långkokt risgrynsgröt är en mjuk och mild vardagsrätt som kan serveras med i
 ## Tillagning
 
 1. Skölj riset med kallt vatten.
-2. Lägg riset, kycklingbuljongen och saltet i grytan. Koka upp och sjuda på mycket låg värme med locket på glänt i ca 60 minuter. Rör om då och då.
-3. När riset har brutit ner till en mjuk gröt, rör ner ingefäran och koka i ytterligare 5 minuter.
+2. Lägg riset, kycklingbuljongen och saltet i grytan. Koka upp och låt sjuda på mycket låg värme med locket på glänt i ca 60 minuter. Rör om då och då.
+3. När riset har kokat sönder till en mjuk gröt rör du ner ingefäran och kokar i ytterligare 5 minuter.
 4. Dela gröten i skålar. Tillsätt vårlök, soja och sesamolja. Servera med halverade kokta ägg om så önskas.
 
 ## Anteckningar
 
-– Gröt tjocknar när den svalnar. Vid servering, tillsätt varmt vatten eller buljong om du vill ha det tunnare.
+- Gröten tjocknar när den svalnar. Tillsätt varmt vatten eller buljong vid serveringen om du vill ha den tunnare.

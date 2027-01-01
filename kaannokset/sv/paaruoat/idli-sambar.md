@@ -21,17 +21,17 @@ tags:
   - "frukost"
 image:
   src: paaruoat/idli-sambar.webp
-  alt: Mjuka idli riskakor med sambar linssoppa och kokosnötchutney
+  alt: Mjuka idli-riskakor med sambar-linssoppa och kokosnötchutney
   width: 1280
   height: 853
 ingredients:
   - amount: 250
     unit: g
-    item: idli ris eller gröt ris
+    item: idli-ris eller grötris
   - amount: 100
     unit: g
-    item: urad dal linser
-    note: skalas och delas
+    item: urad dal-linser
+    note: skalade och delade
   - amount: 1
     unit: tsk
     item: salt
@@ -55,7 +55,7 @@ ingredients:
     item: tamarindpasta
   - amount: 1
     unit: msk
-    item: av sambar kryddblandningen
+    item: sambar-kryddblandning
   - amount: 1
     unit: tsk
     item: senapsfrön
@@ -80,11 +80,11 @@ translation_of: idli-sambar
 
 # Idli och sambar – ångkokta riskakor med linssoppa
 
-Den sydindiska klassikern serverar jästa, ångade riskakor med en syrlig linsgrönsakssoppa.
+Den sydindiska klassikern består av jästa, ångkokta riskakor med en syrlig lins- och grönsakssoppa.
 
 ## Beskrivning
 
-Den sydindiska klassikern serverar jästa, ångade riskakor med en syrlig linsgrönsakssoppa.
+Den sydindiska klassikern består av jästa, ångkokta riskakor med en syrlig lins- och grönsakssoppa.
 
 ## Tillagning
 
@@ -98,4 +98,4 @@ Den sydindiska klassikern serverar jästa, ångade riskakor med en syrlig linsgr
 
 ## Anteckningar
 
-– Jäsning kräver en varm plats och kan pågå längre på en sval plats.
+- Jäsningen kräver en varm plats och kan ta längre tid där det är svalt.

@@ -1,5 +1,5 @@
 ---
-title: Gai yang – Thai grillad kyckling med lågkolhydrat-tillbehör
+title: Gai yang – thailändsk grillad kyckling med lågkolhydrattillbehör
 recipe_id: gai-yang-vhh
 url_slug: gai-yang-vhh
 category: paaruoka
@@ -23,7 +23,7 @@ tags:
   - "VHH"
 image:
   src: paaruoat/gai-yang-vhh.webp
-  alt: Gai yang grillad kyckling på gyllenbrun yta, örtsås och blomkålsris
+  alt: Gai yang-grillad kyckling med gyllenbrun yta, örtsås och blomkålsris
   width: 1280
   height: 853
 carbs_net_per_serving_g: 4.78
@@ -43,8 +43,8 @@ ingredients:
     item: sojasås
   - amount: 10.5
     unit: g
-    item: en vitlöksklyfta
-    note: krossad
+    item: vitlöksklyftor
+    note: krossade
   - amount: 20
     unit: g
     item: färsk koriander
@@ -73,23 +73,23 @@ source_recipe: reseptit/paaruoat/gai-yang-vhh.md
 translation_of: gai-yang-vhh
 ---
 
-# Gai yang – Thai grillad kyckling med lågkolhydrat-tillbehör
+# Gai yang – thailändsk grillad kyckling med lågkolhydrattillbehör
 
-Gai yang i Isan-stil får sin smak från vitlök, koriander, fisksås och vitpeppar. Kycklingen marineras och grillas eller bakas i ugnen; Blomkålsris serveras som tillbehör.
+Gai yang i Isan-stil får sin smak av vitlök, koriander, fisksås och vitpeppar. Kycklingen marineras och grillas eller tillagas i ugnen; blomkålsris serveras som tillbehör.
 
 ## Beskrivning
 
-Låt kycklingen marinera i minst 30 minuter om du har tid. Vid tillagning i ugnen hjälper grillmotståndet till att bryna ytan.
+Låt kycklingen marinera i minst 30 minuter om du har tid. Vid tillagning i ugnen hjälper ugnens grillelement till att ge ytan färg.
 
 ## Tillagning
 
 1. Blanda fisksås, soja, vitlök, koriander, vitpeppar, erytritol och limejuice.
-2. Vänd kycklingen i marinaden. Låt krydda i 30 minuter eller över natten i kylen.
-3. Värm ugnen till 220 grader eller förbered grillen för medelvärme.
+2. Vänd kycklingen i marinaden. Låt dra i 30 minuter eller över natten i kylen.
+3. Värm ugnen till 220 °C eller förbered grillen för medelvärme.
 4. Grilla eller ugnsstek kycklingen tills den är genomstekt och har fin färg. Vänd då och då och kontrollera den tjockaste delen.
 5. Hetta upp blomkålsriset i en panna. Servera med kyckling och gurkskivor.
 
 ## Anteckningar
 
-– Tillagningstiden beror på bitarnas storlek och om du använder grillen eller ugnen.
+- Tillagningstiden beror på bitarnas storlek och om du använder grillen eller ugnen.
 - Kontrollera etiketterna på såserna. Näringsvärdena är vägledande.
