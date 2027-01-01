@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "mango-lassi",
   "source_path": "reseptit/valipalat/mango-lassi.md",
-  "source_sha256": "180c70f6952510bd23253c38db179f68bfcf10e10406610fed1a5b259353eb5f",
+  "source_sha256": "ce52f39eefd0fd9079416cb7ef25f5369b5d716054692a8d55b9f9ed0416741e",
   "decision": "approved",
   "reviewed_by": "Kokki-Codex",
   "reviewed_at": "2026-11-25",
@@ -36,7 +36,7 @@
     },
     "nutrition": {
       "status": "pass",
-      "notes": "Jogurttivertailun rasvapitoisuus ja limen sekä kardemumman lähderivit ovat avoimia. Mangon ja hunajan SUGOH-havainto puuttuu. Kaikki neljä arvoa jäävät määrittämättömiksi."
+      "notes": "Makroarvot ovat yleisiin elintarviketietoihin perustuvia arvioita, eivät varmennettuja tuotearvoja. Laskelma ja arvio päivitettiin 2027-01-01."
     },
     "glycemic": {
       "status": "unavailable",
@@ -106,31 +106,41 @@
         "path": "reseptit/valipalat/mango-lassi.md",
         "language": "fi",
         "slug": "mango-lassi",
-        "sha256": "180c70f6952510bd23253c38db179f68bfcf10e10406610fed1a5b259353eb5f",
-        "semantic_sha256": "bd6b1f9085d23348c3bd66a5e9461edb9ef532ee23ec87a28e465f34343dab7f"
+        "sha256": "ce52f39eefd0fd9079416cb7ef25f5369b5d716054692a8d55b9f9ed0416741e",
+        "semantic_sha256": "04ccd8ff6ea7e618c895ccf785459a23f95bb84404595d37a97631e910db142b"
       },
       {
         "path": "kaannokset/en/valipalat/mango-lassi.md",
         "language": "en",
         "slug": "mango-lassi-en",
-        "sha256": "b9b80d05df1b28195259b09ad768386ad59f16fa4d9b2c852f87b988e2bc842f",
-        "semantic_sha256": "ee805ed1b70cae532b2f7b273343c0074ffc57dede41e3a6a1df08c1fff4af22"
+        "sha256": "6a5293d023863d036cf85017d66638abd6b3260c1c4cb6affd647c950c388133",
+        "semantic_sha256": "3b92deab5e333411c4db498a83199fe573dffb0e421abd4a80269cdf24163e9a"
       },
       {
         "path": "kaannokset/sv/valipalat/mango-lassi.md",
         "language": "sv",
         "slug": "mango-lassi-sv",
-        "sha256": "4ae186a03399be75d7cbf9c680b7eef4baa4d5f8b4e625043ed3e9f0a0350fe6",
-        "semantic_sha256": "02078c3fb9b363f4d757d86ce4e2d551c2c249490ab3dbab59c4b270463dad3a"
+        "sha256": "a9b0798f1f7c4efeaaffd0977b55da2866cd5ad44cfef7b53830299e4f0713c2",
+        "semantic_sha256": "fd80eb3df8ad5ae0b7995203881bbf67fe1a83698b726007891b6c9fd4557b91"
       },
       {
         "path": "kaannokset/th/valipalat/mango-lassi.md",
         "language": "th",
         "slug": "mango-lassi-th",
-        "sha256": "fce3de6a06b4af2e741d3e82628cfac37733bc579daefe2bd6ab82184cb5373e",
-        "semantic_sha256": "7e15f56240aa3cbaab02ab0442c8bef7f79918ea0ec805ec4378a1e03d6e45a5"
+        "sha256": "63b11b8d3ac389c3fc010d3da965b925431225cb8dc5c20fe0c222156b46b372",
+        "semantic_sha256": "b27a158843ad0da256efc871f5c98f774b5faa845ce2b6c493218629d9fd88ee"
       }
     ],
     "final_independent_delta": "pending"
+  },
+  "nutrition_update": {
+    "reviewed_at": "2027-01-01",
+    "reviewer": "Claude-arvioagentti, ei muutoksen tekijä; käynnistetty tekijän istunnosta",
+    "url": "https://github.com/ozirix-dev/Reseptit/pull/1264#issuecomment-8274915481",
+    "head": "de329b3dd10284eac997c04d07fb0b81c94db5cc",
+    "decision": "PUBLISH_ESTIMATES",
+    "scope": "Neljä makrokenttää ja niihin liittyvä huomautus. Muut tarkistukset säilyvät aiemman arvion mukaisina. Aiempi päätös arvojen pidättämisestä korvautuu.",
+    "calculation_sha256": "340fcdfc1361cb25449ddfbd3ac18b64f47db611ea3028abc9052097f51cfbb2",
+    "previous_source_sha256": "180c70f6952510bd23253c38db179f68bfcf10e10406610fed1a5b259353eb5f"
   }
 }

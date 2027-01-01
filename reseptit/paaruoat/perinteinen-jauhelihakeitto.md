@@ -32,7 +32,7 @@ image:
   height: 640
 carbs_net_per_serving_g: 23.29
 protein_per_serving_g: 20.62
-fat_per_serving_g: 10.46
+fat_per_serving_g: 10.45
 ingredients:
   - amount: 500
     unit: "g"
@@ -67,6 +67,8 @@ ingredients:
   - amount: 10
     unit: "g"
     item: "persiljaa"
+carbs_total_per_serving_g: 26.89
+
 ---
 
 # Perinteinen jauhelihakeitto

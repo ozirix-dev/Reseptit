@@ -29,6 +29,11 @@ ingredients:
   - amount: 4
     unit: g
     item: "salt"
+carbs_net_per_serving_g: 28.17
+carbs_total_per_serving_g: 30.5
+protein_per_serving_g: 3.84
+fat_per_serving_g: 4.36
+
 ---
 
 # Creamy Mashed Potatoes
@@ -46,4 +51,4 @@ Floury potatoes and warm cooking cream make a fluffy mash. Serve it with dishes 
 - Contains milk. Drain and discard the cooking water.
 - Method reference: https://www.valio.fi/reseptit/perunamuusi-ruokakermalla/
 
-- Reliable nutrition values could not be determined for one serving.
+- Available nutrition values are ingredient-based estimates per serving.

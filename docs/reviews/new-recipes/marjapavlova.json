@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "marjapavlova",
   "source_path": "reseptit/jalkiruoat/marjapavlova.md",
-  "source_sha256": "844df9b2137e24b37a240d41756d9d428c38589d5dfa5fdd09eff4969584f0b7",
+  "source_sha256": "69175c6d34aeb5f3eb8414601efb1cb8ae484a5ce80e72394502fde611626238",
   "decision": "approved",
   "reviewed_by": "Misc",
   "reviewed_at": "2026-11-29",
@@ -43,7 +43,7 @@
     },
     "nutrition": {
       "status": "pass",
-      "notes": "Misc hyväksyi näkyvän pidätyksen. Neljä ravintokenttää ovat null ja Recipe JSON-LD ei sisällä ravintoarvoja. 133 ml:n pastöroidun valkuaisen tarkka tuote ja massa, crème fraîchen rasvapitoisuus sekä marjoihin lisättävän tomusokerin ruokalusikallinen grammoina puuttuvat.",
+      "notes": "Makroarvot ovat yleisiin elintarviketietoihin perustuvia arvioita, eivät varmennettuja tuotearvoja. Laskelma ja arvio päivitettiin 2027-01-01.",
       "reference": "https://github.com/ozirix-dev/ReportHub/blob/342ab867974fe373dffcb654ab23a878477fb22c/reports/active/2026-11-29-recipavo-tuotannon-reseptimaara.md#L520"
     },
     "glycemic": {
@@ -75,5 +75,15 @@
     "receipt_id": "C2-J03-FI-ONLY-966B7ACD",
     "candidate_tree": "966b7acd8d683dcf87d27f5f10d894778d12555b",
     "scope": "FI-only. Four null values and EN/SV/TH Drafts."
+  },
+  "nutrition_update": {
+    "reviewed_at": "2027-01-01",
+    "reviewer": "Claude-arvioagentti, ei muutoksen tekijä; käynnistetty tekijän istunnosta",
+    "url": "https://github.com/ozirix-dev/Reseptit/pull/1264#issuecomment-8274915481",
+    "head": "de329b3dd10284eac997c04d07fb0b81c94db5cc",
+    "decision": "PUBLISH_ESTIMATES",
+    "scope": "Neljä makrokenttää ja niihin liittyvä huomautus. Muut tarkistukset säilyvät aiemman arvion mukaisina. Aiempi päätös arvojen pidättämisestä korvautuu.",
+    "calculation_sha256": "aac08462325369dfb74b49f95a219666bcebe0f5746a10a9a9d654c3986937b1",
+    "previous_source_sha256": "844df9b2137e24b37a240d41756d9d428c38589d5dfa5fdd09eff4969584f0b7"
   }
 }

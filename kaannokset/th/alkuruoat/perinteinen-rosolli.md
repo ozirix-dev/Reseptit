@@ -24,8 +24,8 @@ image:
   alt: "สลัดโรซอลลีหั่นเต๋าในชาม มีซอสครีมสีชมพูเสิร์ฟแยก ภาพประกอบสร้างด้วยเอไอ"
   width: 960
   height: 640
-carbs_net_per_serving_g: 13.73
-protein_per_serving_g: 2.05
+carbs_net_per_serving_g: 13.7
+protein_per_serving_g: 2.04
 fat_per_serving_g: 6.74
 ingredients:
   - amount: 300
@@ -61,6 +61,8 @@ ingredients:
   - amount: 0.5
     unit: "g"
     item: "พริกไทยขาว"
+carbs_total_per_serving_g: 16.5
+
 ---
 
 # สลัดบีตรูตโรซอลลีแบบฟินแลนด์กับซอสครีม

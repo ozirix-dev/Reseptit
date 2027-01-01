@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "paahdetut-juurekset-timjamilla",
   "source_path": "reseptit/alkuruoat/paahdetut-juurekset-timjamilla.md",
-  "source_sha256": "b276b8929a3fcf80b31eb9df53e55295d456b044a42d7133f635f2f8a111ba9a",
+  "source_sha256": "cce4024e38bc356ccd6219d68d5ab323b21a5fce3ed38f91d965ec48faedaff4",
   "decision": "approved",
   "reviewed_by": "Chat-2",
   "reviewed_at": "2026-11-25",
@@ -36,7 +36,7 @@
     },
     "nutrition": {
       "status": "pass",
-      "notes": "Julkaistaan vain sidotut kentät. Timjamin kuitu- ja polyolitiedot puuttuvat. Öljy lasketaan käytetyn, ei mitatun ruokaan jäävän määrän perusteella."
+      "notes": "Makroarvot ovat yleisiin elintarviketietoihin perustuvia arvioita, eivät varmennettuja tuotearvoja. Laskelma ja arvio päivitettiin 2027-01-01."
     },
     "glycemic": {
       "status": "unavailable",
@@ -98,30 +98,40 @@
         "path": "kaannokset/en/alkuruoat/paahdetut-juurekset-timjamilla.md",
         "language": "en",
         "slug": "paahdettu-lanttu-porkkana-palsternakka-en",
-        "sha256": "0e4a18f3067fa3a5269166b8bfd6aa6887436046a2cfe3e8c3daf7827d8492be",
-        "semantic_sha256": "b3a59e219fcc3cefd5cb8a23281b3a2954db72d5a91fadbb2fbc51a3a089514c"
+        "sha256": "a87beab2e61e14643dd92effdf973fd1eccf0b5e6c2c3e020764420794ee8529",
+        "semantic_sha256": "d6636fbe42c1d19b90614e9bad91fa5f6920cee53171d0c67d3d33cf4f22ec74"
       },
       {
         "path": "kaannokset/sv/alkuruoat/paahdetut-juurekset-timjamilla.md",
         "language": "sv",
         "slug": "paahdettu-lanttu-porkkana-palsternakka-sv",
-        "sha256": "02d8a0ace00aba7e6db504ba4ec49a55f2d3adfadbcf219b0ddd644f38fd4f90",
-        "semantic_sha256": "8327ffecd9265e4671000e2fd53ad7f105c96e2c3bfe22fd33912e956cbb1d1e"
+        "sha256": "643d6ace5dc8d3968b540d981274aed458b5754840466aed24f2a94805e5527e",
+        "semantic_sha256": "e784077be588ef38785328690b44ee66fa6201d8221912afd732e314fc457608"
       },
       {
         "path": "kaannokset/th/alkuruoat/paahdetut-juurekset-timjamilla.md",
         "language": "th",
         "slug": "paahdettu-lanttu-porkkana-palsternakka-th",
-        "sha256": "bfc6e8d8117e5870f4504b79ca1934e9a945246831208507e6bd196ce2ff119b",
-        "semantic_sha256": "9c8f64714963defb96eae53a9b8576e3334c266a0bbb340663479e74ba33b4a5"
+        "sha256": "f61e02628fa93b081bbbd077b73d740d14ffaba62ed7c8c6aa0358baed75ba62",
+        "semantic_sha256": "755538a48d74c8e94e0a02648fcf5aa56d01d8a5d9529f0943874e174daa74e1"
       },
       {
         "path": "reseptit/alkuruoat/paahdetut-juurekset-timjamilla.md",
         "language": "fi",
         "slug": "paahdettu-lanttu-porkkana-palsternakka",
-        "sha256": "b276b8929a3fcf80b31eb9df53e55295d456b044a42d7133f635f2f8a111ba9a",
-        "semantic_sha256": "480c58cd35e2c707a32786fea681a42c27f488a185898d60ced9546841ed78a5"
+        "sha256": "cce4024e38bc356ccd6219d68d5ab323b21a5fce3ed38f91d965ec48faedaff4",
+        "semantic_sha256": "3c40fb2ad16b39243d6cb6e5b31a3ac5c6290b09f1265a74f1e9a7b4508cc7ab"
       }
     ]
+  },
+  "nutrition_update": {
+    "reviewed_at": "2027-01-01",
+    "reviewer": "Claude-arvioagentti, ei muutoksen tekijä; käynnistetty tekijän istunnosta",
+    "url": "https://github.com/ozirix-dev/Reseptit/pull/1264#issuecomment-8274915481",
+    "head": "de329b3dd10284eac997c04d07fb0b81c94db5cc",
+    "decision": "PUBLISH_ESTIMATES",
+    "scope": "Neljä makrokenttää ja niihin liittyvä huomautus. Muut tarkistukset säilyvät aiemman arvion mukaisina. Aiempi päätös arvojen pidättämisestä korvautuu.",
+    "calculation_sha256": "a6e7ad03bd9666e518a4e5683d9dd79651a258dda9e572e4d6fa4102f9939805",
+    "previous_source_sha256": "b276b8929a3fcf80b31eb9df53e55295d456b044a42d7133f635f2f8a111ba9a"
   }
 }

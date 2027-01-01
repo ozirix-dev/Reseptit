@@ -57,6 +57,11 @@ translation_status:
   en: published
   sv: published
   th: published
+carbs_net_per_serving_g: 23.07
+carbs_total_per_serving_g: 26.43
+protein_per_serving_g: 4.11
+fat_per_serving_g: 5.81
+
 ---
 
 # Perinteinen porkkanalaatikko
@@ -75,4 +80,4 @@ Porkkanasose ja maitoinen riisipuuro sekoitetaan ja paistetaan vuoassa. Muskotti
 - Sisältää maitoa ja kananmunaa.
 - Vertailulähteet (eri valmistusversioita): https://www.martat.fi/reseptit/porkkanalaatikko/ ja / and https://www.k-ruoka.fi/reseptit/porkkanalaatikko-soseesta
 
-- Annoksen ravintoarvoja ei voitu määrittää luotettavasti.
+- Saatavilla olevat ravintoarvot ovat ainesosiin perustuvia arvioita annosta kohti.

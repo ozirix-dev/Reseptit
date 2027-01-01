@@ -1,44 +1,178 @@
 {
   "recipeId": "paahdetut-kikherneet",
   "sourceHash": "27964736ecd8cbdbd01800278583e782104e69fcff97b09eb4f306677b0bd967",
-  "calculatedAt": "2026-11-25",
+  "calculatedAt": "2027-01-01",
+  "batchId": "batch-33322",
   "servings": 4,
-  "scope": "Yksi annos kyseisen reseptin ilmoittamasta annosmäärästä.",
+  "scope": "Raw-ingredient estimate for the recipe as published, divided into equal servings. Generic food rows represent unnamed products. Kitchen measures, cooking losses and serving yield were not weighed.",
   "reviewerStatus": "AUTOMATED ONLY",
   "carbohydrateOutput": "AVAILABLE_EXCLUDING_FIBRE",
   "ingredients": [
     {
+      "item": "säilykekikherneitä, valutettuna",
       "amount": 230,
       "unit": "g",
-      "item": "säilykekikherneitä, valutettuna",
-      "excludedReason": "Tätä ainesosaa ei käytetä kokonaisen annoksen laskemiseen ilman reseptikohtaista riittävää lähtönäyttöä."
+      "state": "BOIL",
+      "matchEvidence": "Fineli 11089 KIKHERNE SUOLATTOMASSA VEDESSÄ.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "fineli-11089-release-20",
+        "name": "KIKHERNE SUOLATTOMASSA VEDESSÄ",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/11089",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "BOIL",
+        "basis": "per100g-edible",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 17.6,
+          "FIBT": 5,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
+        "per100g": {
+          "carbohydrate": 17.6,
+          "fibre": 5,
+          "polyols": 0,
+          "protein": 8.44,
+          "fat": 2.5
+        }
+      }
     },
     {
+      "item": "rypsiöljyä",
       "amount": 15,
       "unit": "ml",
-      "item": "rypsiöljyä",
-      "excludedReason": "Tätä ainesosaa ei käytetä kokonaisen annoksen laskemiseen ilman reseptikohtaista riittävää lähtönäyttöä."
+      "state": "IND",
+      "matchEvidence": "Fineli 541 RUOKAÖLJY KESKIARVO, 87 % RYPSI- 8 % AURINGONKUKKA- JA 5% OLIIVIÖLJY. Rapeseed-based cooking oil.",
+      "gramsPerUnit": 0.9,
+      "conversionEvidence": "Fineli portion mass: 1 ml = 0.9 g. Estimated household measure, not weighed.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed fat is counted as eaten. Fat left in the pan or dish is an unmeasured loss.",
+      "record": {
+        "id": "fineli-541-release-20",
+        "name": "RUOKAÖLJY KESKIARVO, 87 % RYPSI- 8 % AURINGONKUKKA- JA 5% OLIIVIÖLJY",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/541",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "IND",
+        "basis": "per100g-edible",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 0,
+          "FIBT": 0,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
+        "per100g": {
+          "carbohydrate": 0,
+          "fibre": 0,
+          "polyols": 0,
+          "protein": 0,
+          "fat": 99.9
+        }
+      }
     },
     {
+      "item": "jauhettua juustokuminaa",
       "amount": 1,
       "unit": "tl",
-      "item": "jauhettua juustokuminaa",
-      "excludedReason": "Tätä ainesosaa ei käytetä kokonaisen annoksen laskemiseen ilman reseptikohtaista riittävää lähtönäyttöä."
+      "state": "as listed in AFCD: Cumin (cummin) seed, dried, ground",
+      "matchEvidence": "AFCD Cumin (cummin) seed, dried, ground.",
+      "gramsPerUnit": 2,
+      "conversionEvidence": "Estimated mass of this kitchen measure: 1 tl = 2 g. Estimated household measure, not weighed.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "afcd-F003327-release-3",
+        "name": "Cumin (cummin) seed, dried, ground",
+        "sourceUrl": "https://www.foodstandards.gov.au/science-data/monitoringnutrition/afcd",
+        "retrievedAt": "2026-10-24",
+        "licence": "FSANZ AFCD Release 3; CC BY-SA 3.0 Australia; Australian data limitation applies",
+        "state": "as listed in AFCD: Cumin (cummin) seed, dried, ground",
+        "basis": "per100g-as-sold",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "AFCD paired available carbohydrate with/without sugar alcohols",
+        "per100g": {
+          "carbohydrate": 33.7,
+          "fibre": 10.5,
+          "polyols": 0,
+          "protein": 17.8,
+          "fat": 22.3
+        }
+      }
     },
     {
+      "item": "cayennepippuria",
       "amount": 0.25,
       "unit": "tl",
-      "item": "cayennepippuria",
-      "excludedReason": "Tätä ainesosaa ei käytetä kokonaisen annoksen laskemiseen ilman reseptikohtaista riittävää lähtönäyttöä."
+      "state": "as listed in AFCD: Chilli (chili), dried, ground",
+      "matchEvidence": "AFCD Chilli (chili), dried, ground.",
+      "gramsPerUnit": 2,
+      "conversionEvidence": "Estimated mass of this kitchen measure: 1 tl = 2 g. Estimated household measure, not weighed.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "afcd-F002893-release-3",
+        "name": "Chilli (chili), dried, ground",
+        "sourceUrl": "https://www.foodstandards.gov.au/science-data/monitoringnutrition/afcd",
+        "retrievedAt": "2026-10-24",
+        "licence": "FSANZ AFCD Release 3; CC BY-SA 3.0 Australia; Australian data limitation applies",
+        "state": "as listed in AFCD: Chilli (chili), dried, ground",
+        "basis": "per100g-as-sold",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "AFCD paired available carbohydrate with/without sugar alcohols",
+        "per100g": {
+          "carbohydrate": 12.9,
+          "fibre": 34.2,
+          "polyols": 0,
+          "protein": 12.3,
+          "fat": 14.3
+        }
+      }
     },
     {
+      "item": "hienoa suolaa",
       "amount": 1,
       "unit": "g",
-      "item": "hienoa suolaa",
-      "excludedReason": "Tätä ainesosaa ei käytetä kokonaisen annoksen laskemiseen ilman reseptikohtaista riittävää lähtönäyttöä."
+      "state": "excluded",
+      "matchEvidence": "Salt contains none of the four macronutrients.",
+      "edibleFraction": 1,
+      "edibleEvidence": "Ingredient basis is the documented edible amount",
+      "retainedFraction": 1,
+      "retentionEvidence": "All ingredient mass is included; no discarded cooking liquid or fat",
+      "excludedReason": "Salt",
+      "omissionImpactUpperBoundPerServing": {
+        "kcal": 0,
+        "netCarbohydrate": 0,
+        "totalCarbohydrate": 0,
+        "protein": 0,
+        "fat": 0
+      },
+      "omissionImpactEvidence": "Contains no carbohydrate, fibre, polyols, protein or fat."
     }
-  ],
-  "publicationStatus": "WITHHELD_SOURCE_INCOMPLETE",
-  "withholdingReason": "Tuotteen ravintoilmoituksen valutuspohjaa ei ole vahvistettu. Huuhtelun ja pellille jäävän öljyn vaikutusta ei ole sidottu annokseen.",
-  "batchId": "batch-33310"
+  ]
 }

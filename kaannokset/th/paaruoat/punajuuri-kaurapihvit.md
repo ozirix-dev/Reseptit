@@ -38,6 +38,11 @@ ingredients:
   - amount: 25
     unit: g
     item: "น้ำมันคาโนลาสำหรับทอด"
+carbs_net_per_serving_g: 23.96
+carbs_total_per_serving_g: 29.48
+protein_per_serving_g: 8.09
+fat_per_serving_g: 11.07
+
 ---
 
 # บีตรูตผสมข้าวโอ๊ตทอด
@@ -55,4 +60,4 @@ ingredients:
 - มีข้าวโอ๊ตและไข่
 - แหล่งอ้างอิงสำหรับเปรียบเทียบวิธีทำ: https://www.martat.fi/reseptit/kauraiset-kasvispihvit/
 
-- ยังระบุข้อมูลโภชนาการต่อหนึ่งที่อย่างน่าเชื่อถือไม่ได้
+- ข้อมูลโภชนาการที่แสดงเป็นค่าประมาณต่อหนึ่งที่จากส่วนผสม

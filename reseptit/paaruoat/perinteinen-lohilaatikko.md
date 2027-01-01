@@ -57,6 +57,11 @@ translation_status:
   en: published
   sv: published
   th: published
+carbs_net_per_serving_g: 37.32
+carbs_total_per_serving_g: 40.54
+protein_per_serving_g: 31.45
+fat_per_serving_g: 28.08
+
 ---
 
 # Perinteinen lohilaatikko munamaidolla
@@ -76,4 +81,4 @@ Perinteinen suomalainen uuniruoka.
 - Sisältää kalaa, maitoa ja kananmunaa.
 - Valmistuksen vertailulähde / Reference: https://www.k-ruoka.fi/reseptit/lohi-perunalaatikko
 
-- Annoksen ravintoarvoja ei voitu määrittää luotettavasti.
+- Saatavilla olevat ravintoarvot ovat ainesosiin perustuvia arvioita annosta kohti.

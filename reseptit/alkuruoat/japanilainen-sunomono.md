@@ -32,10 +32,10 @@ image:
   alt: "Ohuita kurkkuviipaleita ja wakamea lasikulhossa"
   width: 1536
   height: 1024
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 4.12
+carbs_total_per_serving_g: 5
+protein_per_serving_g: 0.52
+fat_per_serving_g: 0.08
 ---
 
 # Japanilainen kurkku-wakamesalaatti (sunomono)
@@ -52,6 +52,6 @@ Ohuet kurkut ja wakame maustetaan makeanhappamalla riisietikalla.
 
 ## Muistiinpanot
 
-- Ravintoarviota ei julkaista, koska kaikkien ainesosien ravintotietoa ei voitu vahvistaa.
+- Saatavilla olevat ravintoarvot ovat ainesosiin perustuvia arvioita annosta kohti.
 - GK-arviota ei voida laskea luotettavasti.
 - Kuva on tekoälyllä luotu havainnekuva. [Valmistuslähde](https://www.justonecookbook.com/sunomono-with-cucumber-and-wakame/)

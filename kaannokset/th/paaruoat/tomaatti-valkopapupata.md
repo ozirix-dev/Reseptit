@@ -44,6 +44,11 @@ ingredients:
   - amount: 4
     unit: g
     item: "เกลือ"
+carbs_net_per_serving_g: 20.87
+carbs_total_per_serving_g: 32.54
+protein_per_serving_g: 10.75
+fat_per_serving_g: 6.18
+
 ---
 
 # สตูถั่วขาวซอสมะเขือเทศ
@@ -61,4 +66,4 @@ ingredients:
 - ชั่งถั่วหลังล้างและสะเด็ดน้ำ
 - แหล่งอ้างอิงสำหรับเปรียบเทียบวิธีทำ: https://www.k-ruoka.fi/reseptit/helppo-papupata
 
-- ยังระบุข้อมูลโภชนาการต่อหนึ่งที่อย่างน่าเชื่อถือไม่ได้
+- ข้อมูลโภชนาการที่แสดงเป็นค่าประมาณต่อหนึ่งที่จากส่วนผสม

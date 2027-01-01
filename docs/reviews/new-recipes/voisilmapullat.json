@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "voisilmapullat",
   "source_path": "reseptit/leivonnaiset/voisilmapullat.md",
-  "source_sha256": "123ff428ccb4f82036562ec5201c436964ddcee49f840b60b011c883084b1554",
+  "source_sha256": "3ae7452409acc1f71075b038d7101b9fa43de3e21ba53f9e736213c4f64836e5",
   "decision": "approved",
   "reviewed_by": "Kokki-Codex",
   "reviewed_at": "2026-11-25",
@@ -47,29 +47,29 @@
         "path": "reseptit/leivonnaiset/voisilmapullat.md",
         "language": "fi",
         "slug": "voisilmapullat",
-        "sha256": "123ff428ccb4f82036562ec5201c436964ddcee49f840b60b011c883084b1554",
-        "semantic_sha256": "16ca0f8598b20573cf3ce13f5a242c250b5acf3aae9930def2c5b8dc177a1e07"
+        "sha256": "3ae7452409acc1f71075b038d7101b9fa43de3e21ba53f9e736213c4f64836e5",
+        "semantic_sha256": "5bdf454c385da8d4b78c5618a1f85c0a78542b9fb9c480bcd3fd28846ff69210"
       },
       {
         "path": "kaannokset/en/leivonnaiset/voisilmapullat.md",
         "language": "en",
         "slug": "voisilmapullat-en",
-        "sha256": "874c993e8ffcf6543257376a202f804763675c7626fc1a431578e8a8e7c90c83",
-        "semantic_sha256": "46b586bbf18a92ec4e7ef559f3ef86987ac1d322633322296021705c6db03828"
+        "sha256": "b69cdb224f1c3072776742da92106e240485e858fbabfad0de80621a5dd996c1",
+        "semantic_sha256": "d67574e210f851a2a0fec1756be01a4ffb51bbfdf82f4bad0fe0b3504c2cc42f"
       },
       {
         "path": "kaannokset/sv/leivonnaiset/voisilmapullat.md",
         "language": "sv",
         "slug": "voisilmapullat-sv",
-        "sha256": "046e8388a419147dd560e52eb276116d0b937ce48c27533d3c1a7d8bad7a6a9e",
-        "semantic_sha256": "51720fa75641a7de97da050acfa5ab0f9e1bac5c358356327fd9c7dc73c52d60"
+        "sha256": "1415265139a6cae754200a768ff3c817ac0d77060b7c705f074d70fa572d37fa",
+        "semantic_sha256": "928ce0f00f937ce1a77964e6cc419ef2b516da08c5b443d97101487281d2122d"
       },
       {
         "path": "kaannokset/th/leivonnaiset/voisilmapullat.md",
         "language": "th",
         "slug": "voisilmapullat-th",
-        "sha256": "b9e70eb6b6f3c887d75a65bec2aac0efc57c48195fdd23082b1844de48ae411a",
-        "semantic_sha256": "86eacf6b927f944a2023b45b21d6761f947c39d3f08ef30616274eb4ef9ef8d7"
+        "sha256": "fa19f9d89dc7ac5d5c81d2579fadb6c7848582875016093f78ade9cbdd738559",
+        "semantic_sha256": "3f6fd33e9d0d642fa93e06b4880e517372ed877ed76d0954ca3f0677f52eccae"
       }
     ],
     "final_independent_delta": "pending"
@@ -97,7 +97,7 @@
     },
     "nutrition": {
       "status": "pass",
-      "notes": "Jauhotuksen ja munavoitelun annosrajaus ratkaistava."
+      "notes": "Makroarvot ovat yleisiin elintarviketietoihin perustuvia arvioita, eivät varmennettuja tuotearvoja. Laskelma ja arvio päivitettiin 2027-01-01."
     },
     "glycemic": {
       "status": "unavailable",
@@ -109,5 +109,15 @@
     "reviewed_at": "2026-11-25",
     "scope": "FI, EN, SV ja TH. Aiempi Chat-2:n sisältökatselmointi ja ehdokkaan kielisidosten vertailu. Lopullinen riippumaton delta odottaa PR-katselmointia.",
     "findings": []
+  },
+  "nutrition_update": {
+    "reviewed_at": "2027-01-01",
+    "reviewer": "Claude-arvioagentti, ei muutoksen tekijä; käynnistetty tekijän istunnosta",
+    "url": "https://github.com/ozirix-dev/Reseptit/pull/1264#issuecomment-8274915481",
+    "head": "de329b3dd10284eac997c04d07fb0b81c94db5cc",
+    "decision": "PUBLISH_ESTIMATES",
+    "scope": "Neljä makrokenttää ja niihin liittyvä huomautus. Muut tarkistukset säilyvät aiemman arvion mukaisina. Aiempi päätös arvojen pidättämisestä korvautuu.",
+    "calculation_sha256": "94e1c7bcbfc7ff7d901b7ff8556ae1bd4144eb6a93da59469022ab876e18e085",
+    "previous_source_sha256": "123ff428ccb4f82036562ec5201c436964ddcee49f840b60b011c883084b1554"
   }
 }

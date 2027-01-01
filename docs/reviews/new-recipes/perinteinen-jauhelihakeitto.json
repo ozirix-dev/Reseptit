@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "perinteinen-jauhelihakeitto",
   "source_path": "reseptit/paaruoat/perinteinen-jauhelihakeitto.md",
-  "source_sha256": "d3efc93169dbfe83cf7ed72a35fbfc8029f654a0bcc68d3dfdccb8e488c24f73",
+  "source_sha256": "66ded19269316239aff0a7dcd63679fd8f12193300b0f0d879bb89db96bd0b71",
   "decision": "approved",
   "reviewed_by": "Chat-2",
   "reviewed_at": "2026-11-25",
@@ -36,7 +36,7 @@
     },
     "nutrition": {
       "status": "pass",
-      "notes": "Julkaistaan vain sidotut kentät. Mustapippurin kuitu ja polyolit puuttuvat. Liemitiiviste on Finelin yleinen arvio."
+      "notes": "Makroarvot ovat yleisiin elintarviketietoihin perustuvia arvioita, eivät varmennettuja tuotearvoja. Laskelma ja arvio päivitettiin 2027-01-01."
     },
     "glycemic": {
       "status": "unavailable",
@@ -98,30 +98,40 @@
         "path": "kaannokset/en/paaruoat/perinteinen-jauhelihakeitto.md",
         "language": "en",
         "slug": "perinteinen-jauhelihakeitto-en",
-        "sha256": "98e60d61c48907dffd6964d3fb72f480ad15be76f6cc298e3c434ef2a0708f42",
-        "semantic_sha256": "314071c2db5a56763309d63f30f8252561f2bb688a75177461fd238fb98fa756"
+        "sha256": "9f6873e7c787e7c18962c8b2e45a4fbbb2439d913dcca7f201458509f3e4e449",
+        "semantic_sha256": "69fd626de3ddb36ca0531e680bee5868343d50ea8b66652a78d0f810d3f43649"
       },
       {
         "path": "kaannokset/sv/paaruoat/perinteinen-jauhelihakeitto.md",
         "language": "sv",
         "slug": "perinteinen-jauhelihakeitto-sv",
-        "sha256": "0abb6a5b14a6370b19a4115af89794c4f415f6301aa9dcf2bca1f7acaa9067b2",
-        "semantic_sha256": "8376555f01445cda6827eac594585bcb6f8c3f643e7371ca445565556227c9a1"
+        "sha256": "126486c3be174f957061f3c25a114dcfddf80bc4d9653f3f9f6fc9b1c17a8ab7",
+        "semantic_sha256": "74161c793ef9d790040c3c8b6afa58f4ceedbf09f087788bed85722918f1a403"
       },
       {
         "path": "kaannokset/th/paaruoat/perinteinen-jauhelihakeitto.md",
         "language": "th",
         "slug": "perinteinen-jauhelihakeitto-th",
-        "sha256": "94a6cd3b232e566ac71a2a0daf9ac77b71c7fe967b86b93f6e4e7b301f2646ba",
-        "semantic_sha256": "5cb7e479a21a8a297771b0848dd324f2968d03a01b19c1328ed2eef157ee5769"
+        "sha256": "2c99aa316b0f92c524ce9d7ae705e4e8146a6b216e28241b83417aaf642cb4ff",
+        "semantic_sha256": "91dbfb17e34a9c962f5b7e9347f70bd72906e11daaeec4abc478ad092be60b1d"
       },
       {
         "path": "reseptit/paaruoat/perinteinen-jauhelihakeitto.md",
         "language": "fi",
         "slug": "perinteinen-jauhelihakeitto",
-        "sha256": "d3efc93169dbfe83cf7ed72a35fbfc8029f654a0bcc68d3dfdccb8e488c24f73",
-        "semantic_sha256": "b00a48fba6692a664554eefd9924467e6ccf31a924e82ee6e04eec2d0ea23c58"
+        "sha256": "66ded19269316239aff0a7dcd63679fd8f12193300b0f0d879bb89db96bd0b71",
+        "semantic_sha256": "82ab70b8571883c8ff04fe7641c262c28dd85efe5b71d0a138e1eaf4d3656a76"
       }
     ]
+  },
+  "nutrition_update": {
+    "reviewed_at": "2027-01-01",
+    "reviewer": "Claude-arvioagentti, ei muutoksen tekijä; käynnistetty tekijän istunnosta",
+    "url": "https://github.com/ozirix-dev/Reseptit/pull/1264#issuecomment-8274915481",
+    "head": "de329b3dd10284eac997c04d07fb0b81c94db5cc",
+    "decision": "PUBLISH_ESTIMATES",
+    "scope": "Neljä makrokenttää ja niihin liittyvä huomautus. Muut tarkistukset säilyvät aiemman arvion mukaisina. Aiempi päätös arvojen pidättämisestä korvautuu.",
+    "calculation_sha256": "961a854b41000df342ca40fcd39ace7cbd882a44e052c565169989f13831bd37",
+    "previous_source_sha256": "d3efc93169dbfe83cf7ed72a35fbfc8029f654a0bcc68d3dfdccb8e488c24f73"
   }
 }

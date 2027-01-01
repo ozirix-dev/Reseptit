@@ -33,10 +33,10 @@ image:
   alt: "แตงกวาฝานบางและวากาเมะในชามแก้ว"
   width: 1536
   height: 1024
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 4.12
+carbs_total_per_serving_g: 5
+protein_per_serving_g: 0.52
+fat_per_serving_g: 0.08
 ---
 
 # สลัดแตงกวากับวากาเมะแบบญี่ปุ่น
@@ -53,6 +53,6 @@ fat_per_serving_g: null
 
 ## หมายเหตุ
 
-- ไม่ระบุค่าทางโภชนาการเนื่องจากยังตรวจสอบข้อมูลของส่วนผสมได้ไม่ครบ
+- ข้อมูลโภชนาการที่แสดงเป็นค่าประมาณต่อหนึ่งที่จากส่วนผสม
 - ยังไม่สามารถประมาณค่าภาระน้ำตาลได้อย่างน่าเชื่อถือ
 - ภาพประกอบสร้างด้วยปัญญาประดิษฐ์ [แหล่งสูตร](https://www.justonecookbook.com/sunomono-with-cucumber-and-wakame/)

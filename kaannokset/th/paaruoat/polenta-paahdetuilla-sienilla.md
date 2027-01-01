@@ -13,10 +13,10 @@ time_total_min: 50
 difficulty: "ง่าย"
 main_ingredient: ["polenta","herkkusieni"]
 cooking_method: ["uuni"]
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 25.08
+carbs_total_per_serving_g: 32.84
+protein_per_serving_g: 16.15
+fat_per_serving_g: 29
 image:
   src: paaruoat/polenta-paahdetuilla-sienilla.webp
   alt: "โพเลนตาสีเหลืองวางหน้าด้วยเห็ดอบ"

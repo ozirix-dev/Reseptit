@@ -1,0 +1,82 @@
+{
+  "batchId": "batch-33322",
+  "calculatedAt": "2027-01-01",
+  "scope": "Puuttuvien makroarvojen täydennys, erä 2/3. Yhdistelmätietueet ja niiden perusteet ovat laskelmatiedostoissa.",
+  "recipes": [
+    {
+      "recipeId": "ruislimppu-hapanjuurella"
+    },
+    {
+      "recipeId": "pehmeat-pretzelit"
+    },
+    {
+      "recipeId": "hernepestopasta"
+    },
+    {
+      "recipeId": "japanilainen-oyakodon"
+    },
+    {
+      "recipeId": "kasvispaimenpiiras-linsseilla"
+    },
+    {
+      "recipeId": "kikherne-bataatticurry"
+    },
+    {
+      "recipeId": "linssi-sienipyorikat"
+    },
+    {
+      "recipeId": "linssibolognese"
+    },
+    {
+      "recipeId": "okramuhennos-tomaateilla"
+    },
+    {
+      "recipeId": "perinteinen-lohilaatikko"
+    },
+    {
+      "recipeId": "perinteinen-porkkanalaatikko"
+    },
+    {
+      "recipeId": "pinaatti-ricottacannelloni"
+    },
+    {
+      "recipeId": "polenta-paahdetuilla-sienilla"
+    },
+    {
+      "recipeId": "punajuuri-kaurapihvit"
+    },
+    {
+      "recipeId": "sitruuna-valkopapupasta"
+    },
+    {
+      "recipeId": "tomaatti-valkopapupata"
+    },
+    {
+      "recipeId": "uuniseiti-sitruunalla-ja-tillilla"
+    },
+    {
+      "recipeId": "mango-lassi"
+    },
+    {
+      "recipeId": "omena-kanelikaurapatukat"
+    },
+    {
+      "recipeId": "paahdettu-pahkina-siemensekoitus"
+    },
+    {
+      "recipeId": "paahdetut-kikherneet"
+    },
+    {
+      "recipeId": "sitruunainen-valkopapulevite"
+    },
+    {
+      "recipeId": "taateli-maapahkinavoipalat"
+    },
+    {
+      "recipeId": "misomunakoiso"
+    },
+    {
+      "recipeId": "japanilainen-sunomono"
+    }
+  ]
+}

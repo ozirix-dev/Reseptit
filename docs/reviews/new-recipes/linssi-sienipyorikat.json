@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "linssi-sienipyorikat",
   "source_path": "reseptit/paaruoat/linssi-sienipyorikat.md",
-  "source_sha256": "400b352ae8564ac697459d79204754791c03dbf8a2df31cc9b62fda30db8ab2d",
+  "source_sha256": "2ff99373cfde5c1593ccc75a29902bc17ad589826781f7f1e1f75383af6c80c4",
   "decision": "approved",
   "reviewed_by": "Chat 2",
   "reviewed_at": "2026-11-26",
@@ -70,29 +70,29 @@
         "path": "reseptit/paaruoat/linssi-sienipyorikat.md",
         "language": "fi",
         "slug": "linssi-sienipyorikat",
-        "sha256": "400b352ae8564ac697459d79204754791c03dbf8a2df31cc9b62fda30db8ab2d",
-        "semantic_sha256": "65ca4d2faa0cfbd7466def52f6c6ecdf8e92c9493654a986fc50ffd9f3eb8f48"
+        "sha256": "2ff99373cfde5c1593ccc75a29902bc17ad589826781f7f1e1f75383af6c80c4",
+        "semantic_sha256": "604eb9fb310116a89757ffb710cb4462bc922b16a97523187938dd19c82bf8a0"
       },
       {
         "path": "kaannokset/en/paaruoat/linssi-sienipyorikat.md",
         "language": "en",
         "slug": "linssi-sienipyorikat-en",
-        "sha256": "ec4799bf1aa0db3e4f5e8f9cf042b40cadcf97b50688f681b571df4c13e42afb",
-        "semantic_sha256": "cb3a83a5c9abc6b038c35b24d8fb1ff364e40d840092c4406a5521f4e4029be5"
+        "sha256": "a315600187800c2c8793e417becf75a1d35f2ff6fb2086be59fa6359bb545b93",
+        "semantic_sha256": "a2108559c02972df3bb3931623e25e2fce3652358bef60b3e333d7cf184b085f"
       },
       {
         "path": "kaannokset/sv/paaruoat/linssi-sienipyorikat.md",
         "language": "sv",
         "slug": "linssi-sienipyorikat-sv",
-        "sha256": "84e7075233f7628f9801f472b39eeb08f4d8e8182b7feeee143a3b0d875760a1",
-        "semantic_sha256": "58dcd4e41a6e7a73f232cf2a82445c52420b36f67adb2cf35258662b25b663e7"
+        "sha256": "ecf8f1c1de90003e2e25d8cdcd72fca1e5d798f72ff009b1fa7588c44e9b7fbd",
+        "semantic_sha256": "1987fec73bd83d3d70dfc8addebd4cba04c4e7fd756675f5babf28ca3fc22937"
       },
       {
         "path": "kaannokset/th/paaruoat/linssi-sienipyorikat.md",
         "language": "th",
         "slug": "linssi-sienipyorikat-th",
-        "sha256": "3d88b3eb912d66887f5c5300ea35e9edd8ce99ef227d62ffa4e4c620588fc64f",
-        "semantic_sha256": "0978a704dadd4b4b301880c93f4edb1fb6aef1d647dd1270f2bcf48f3d77841c"
+        "sha256": "83712d81c1252a0f8c340995c2d94468352a0138612af89cead080eab4fbe14f",
+        "semantic_sha256": "48776df38f4dc3f281f61be7d3f57d405ddad7baa0589a4678fafed0322e54e6"
       }
     ]
   },
@@ -119,7 +119,7 @@
     },
     "nutrition": {
       "status": "pass",
-      "notes": "Kuivien vihreiden linssien 120 ml, kaurahiutaleiden 120 ml, saksanpähkinöiden 120 ml ja jauhetun pellavan 15 ml tarvitsevat aine-/tilakohtaiset massat; yrttien ja sipulin massat, kookosöljyn retentio."
+      "notes": "Makroarvot ovat yleisiin elintarviketietoihin perustuvia arvioita, eivät varmennettuja tuotearvoja. Laskelma ja arvio päivitettiin 2027-01-01."
     },
     "glycemic": {
       "status": "unavailable",
@@ -131,5 +131,15 @@
     "reviewed_at": "2026-11-26",
     "scope": "FI, EN, SV ja TH yhdessä. Täsmärevision katselmointi ja sisällöltään rajattu julkaisutilan muutos.",
     "findings": []
+  },
+  "nutrition_update": {
+    "reviewed_at": "2027-01-01",
+    "reviewer": "Claude-arvioagentti, ei muutoksen tekijä; käynnistetty tekijän istunnosta",
+    "url": "https://github.com/ozirix-dev/Reseptit/pull/1264#issuecomment-8274915481",
+    "head": "de329b3dd10284eac997c04d07fb0b81c94db5cc",
+    "decision": "PUBLISH_ESTIMATES",
+    "scope": "Neljä makrokenttää ja niihin liittyvä huomautus. Muut tarkistukset säilyvät aiemman arvion mukaisina. Aiempi päätös arvojen pidättämisestä korvautuu.",
+    "calculation_sha256": "e3e2347eccd4e2caeb131d882316d238b29c6cf9a0c164428a7dfff69ef3671e",
+    "previous_source_sha256": "400b352ae8564ac697459d79204754791c03dbf8a2df31cc9b62fda30db8ab2d"
   }
 }

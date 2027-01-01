@@ -43,10 +43,10 @@ ingredients:
   - amount: 200
     unit: "กรัม"
     item: "บิลเบอร์รีป่า"
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 38.44
+carbs_total_per_serving_g: 40.07
+protein_per_serving_g: 5.21
+fat_per_serving_g: 16.4
 ---
 
 # พายบิลเบอร์รีแบบฟินแลนด์

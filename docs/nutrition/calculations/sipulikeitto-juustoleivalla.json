@@ -1,9 +1,10 @@
 {
   "recipeId": "sipulikeitto-juustoleivalla",
   "sourceHash": "9ec27ad6bb1b7ae0371693351ebda28f6687e590a07cdaf449517ebfa2bd5c89",
-  "calculatedAt": "2026-11-25",
+  "calculatedAt": "2027-01-01",
+  "batchId": "batch-33321",
   "servings": 4,
-  "scope": "Yksi annos reseptin 4 annoksesta. Vain listatut ainekset; erikseen ehdotetut lisukkeet jäävät ulkopuolelle. Mustapippurin kuitu ja polyolit puuttuvat. Liemi ja vaalea leipä ovat yleisiä Fineli-viitteitä.",
+  "scope": "Raw-ingredient estimate for the recipe as published, divided into equal servings. Generic food rows represent unnamed products. Kitchen measures, cooking losses and serving yield were not weighed.",
   "reviewerStatus": "AUTOMATED ONLY",
   "carbohydrateOutput": "AVAILABLE_EXCLUDING_FIBRE",
   "ingredients": [
@@ -11,213 +12,271 @@
       "item": "kuorittua keltasipulia",
       "amount": 650,
       "unit": "g",
-      "state": "kuorittua keltasipulia",
-      "matchEvidence": "Vertaile ainesosaan nimettyä Fineli Release 20 -tietuetta.",
+      "state": "RAW",
+      "matchEvidence": "Fineli 335 SIPULI, KELTASIPULI.",
       "edibleFraction": 1,
-      "edibleEvidence": "Luettelon punnittu käyttömäärä tai syötävän kappaleen annosviite.",
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
       "retainedFraction": 1,
-      "retentionEvidence": "Alustava reseptin ainemääräpohjainen skenaario: tämä rivi lasketaan kokonaisuudessaan mukaan. Muun osuuden varmennus tarkastetaan ennen hyväksyntää.",
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
       "record": {
         "id": "fineli-335-release-20",
         "name": "SIPULI, KELTASIPULI",
-        "sourceUrl": "https://fineli.fi/fineli/fi/elintarvikkeet/335",
-        "licence": "THL Fineli Release 20, CC BY 4.0",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/335",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "RAW",
         "basis": "per100g-edible",
         "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 4.8,
+          "FIBT": 1.2,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
         "polyolsSourceVerified": true,
-        "polyolsEvidence": "Fineli Release 20, SUGOH.",
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
         "per100g": {
           "carbohydrate": 4.8,
           "fibre": 1.2,
           "polyols": 0,
           "protein": 1.25,
           "fat": 0.1
-        },
-        "state": "kuorittua keltasipulia",
-        "retrievedAt": "2026-11-25"
+        }
       }
     },
     {
       "item": "rypsiöljyä",
       "amount": 20,
       "unit": "g",
-      "state": "rypsiöljyä",
-      "matchEvidence": "Vertaile ainesosaan nimettyä Fineli Release 20 -tietuetta.",
+      "state": "IND",
+      "matchEvidence": "Fineli 541 RUOKAÖLJY KESKIARVO, 87 % RYPSI- 8 % AURINGONKUKKA- JA 5% OLIIVIÖLJY. Rapeseed-based cooking oil.",
       "edibleFraction": 1,
-      "edibleEvidence": "Luettelon punnittu käyttömäärä tai syötävän kappaleen annosviite.",
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
       "retainedFraction": 1,
-      "retentionEvidence": "Alustava reseptin ainemääräpohjainen skenaario: tämä rivi lasketaan kokonaisuudessaan mukaan. Muun osuuden varmennus tarkastetaan ennen hyväksyntää.",
+      "retentionEvidence": "All listed fat is counted as eaten. Fat left in the pan or dish is an unmeasured loss.",
       "record": {
-        "id": "fineli-535-release-20",
-        "name": "RYPSIÖLJY",
-        "sourceUrl": "https://fineli.fi/fineli/fi/elintarvikkeet/535",
-        "licence": "THL Fineli Release 20, CC BY 4.0",
+        "id": "fineli-541-release-20",
+        "name": "RUOKAÖLJY KESKIARVO, 87 % RYPSI- 8 % AURINGONKUKKA- JA 5% OLIIVIÖLJY",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/541",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "IND",
         "basis": "per100g-edible",
         "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 0,
+          "FIBT": 0,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
         "polyolsSourceVerified": true,
-        "polyolsEvidence": "Fineli Release 20, SUGOH.",
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
         "per100g": {
           "carbohydrate": 0,
           "fibre": 0,
           "polyols": 0,
           "protein": 0,
-          "fat": 100
-        },
-        "state": "rypsiöljyä",
-        "retrievedAt": "2026-11-25"
+          "fat": 99.9
+        }
       }
     },
     {
       "item": "valmista kasvislientä",
       "amount": 800,
       "unit": "g",
-      "state": "valmista kasvislientä",
-      "matchEvidence": "Vertaile ainesosaan nimettyä Fineli Release 20 -tietuetta.",
+      "state": "BOIL",
+      "matchEvidence": "Fineli 29026 KASVISLIEMI, LAIMENNETTU. Diluted vegetable stock, generic.",
       "edibleFraction": 1,
-      "edibleEvidence": "Luettelon punnittu käyttömäärä tai syötävän kappaleen annosviite.",
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
       "retainedFraction": 1,
-      "retentionEvidence": "Alustava reseptin ainemääräpohjainen skenaario: tämä rivi lasketaan kokonaisuudessaan mukaan. Muun osuuden varmennus tarkastetaan ennen hyväksyntää.",
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
       "record": {
         "id": "fineli-29026-release-20",
         "name": "KASVISLIEMI, LAIMENNETTU",
-        "sourceUrl": "https://fineli.fi/fineli/fi/elintarvikkeet/29026",
-        "licence": "THL Fineli Release 20, CC BY 4.0",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/29026",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "BOIL",
         "basis": "per100g-edible",
         "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 0.411,
+          "FIBT": 0.055,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
         "polyolsSourceVerified": true,
-        "polyolsEvidence": "Fineli Release 20, SUGOH.",
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
         "per100g": {
           "carbohydrate": 0.411,
           "fibre": 0.055,
           "polyols": 0,
           "protein": 0.29,
           "fat": 0.716
-        },
-        "state": "valmista kasvislientä",
-        "retrievedAt": "2026-11-25"
+        }
       }
     },
     {
       "item": "vehnäjauhoja",
       "amount": 12,
       "unit": "g",
-      "state": "vehnäjauhoja",
-      "matchEvidence": "Vertaile ainesosaan nimettyä Fineli Release 20 -tietuetta.",
+      "state": "RAW",
+      "matchEvidence": "Fineli 110 JAUHO, VEHNÄJAUHO, PUOLIKARKEA. Plain wheat flour; strong bread flour is represented by the same generic row.",
       "edibleFraction": 1,
-      "edibleEvidence": "Luettelon punnittu käyttömäärä tai syötävän kappaleen annosviite.",
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
       "retainedFraction": 1,
-      "retentionEvidence": "Alustava reseptin ainemääräpohjainen skenaario: tämä rivi lasketaan kokonaisuudessaan mukaan. Muun osuuden varmennus tarkastetaan ennen hyväksyntää.",
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
       "record": {
         "id": "fineli-110-release-20",
         "name": "JAUHO, VEHNÄJAUHO, PUOLIKARKEA",
-        "sourceUrl": "https://fineli.fi/fineli/fi/elintarvikkeet/110",
-        "licence": "THL Fineli Release 20, CC BY 4.0",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/110",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "RAW",
         "basis": "per100g-edible",
         "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 73.998,
+          "FIBT": 3.5,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
         "polyolsSourceVerified": true,
-        "polyolsEvidence": "Fineli Release 20, SUGOH.",
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
         "per100g": {
           "carbohydrate": 73.998,
           "fibre": 3.5,
           "polyols": 0,
           "protein": 11.6,
           "fat": 1.56
-        },
-        "state": "vehnäjauhoja",
-        "retrievedAt": "2026-11-25"
+        }
       }
     },
     {
       "item": "mustapippuria",
       "amount": 1,
       "unit": "g",
-      "state": "mustapippuria",
-      "matchEvidence": "Vertaile ainesosaan nimettyä Fineli Release 20 -tietuetta.",
+      "state": "as listed in AFCD: Pepper, black, ground",
+      "matchEvidence": "AFCD Pepper, black, ground.",
       "edibleFraction": 1,
-      "edibleEvidence": "Luettelon punnittu käyttömäärä tai syötävän kappaleen annosviite.",
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
       "retainedFraction": 1,
-      "retentionEvidence": "Alustava reseptin ainemääräpohjainen skenaario: tämä rivi lasketaan kokonaisuudessaan mukaan. Muun osuuden varmennus tarkastetaan ennen hyväksyntää.",
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
       "record": {
-        "id": "fineli-11177-release-20",
-        "name": "MUSTAPIPPURI",
-        "sourceUrl": "https://fineli.fi/fineli/fi/elintarvikkeet/11177",
-        "licence": "THL Fineli Release 20, CC BY 4.0",
-        "basis": "per100g-edible",
+        "id": "afcd-F006618-release-3",
+        "name": "Pepper, black, ground",
+        "sourceUrl": "https://www.foodstandards.gov.au/science-data/monitoringnutrition/afcd",
+        "retrievedAt": "2026-10-24",
+        "licence": "FSANZ AFCD Release 3; CC BY-SA 3.0 Australia; Australian data limitation applies",
+        "state": "as listed in AFCD: Pepper, black, ground",
+        "basis": "per100g-as-sold",
         "carbohydrateDefinition": "EU_AVAILABLE",
-        "polyolsSourceVerified": false,
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "AFCD paired available carbohydrate with/without sugar alcohols",
         "per100g": {
-          "carbohydrate": 38.31,
-          "fibre": null,
-          "polyols": null,
-          "protein": 10.9,
+          "carbohydrate": 38.6,
+          "fibre": 25.3,
+          "polyols": 0,
+          "protein": 10.4,
           "fat": 3.3
-        },
-        "state": "mustapippuria",
-        "retrievedAt": "2026-11-25"
+        }
       }
     },
     {
       "item": "vaaleaa vehnäleipää, 4 viipaletta",
       "amount": 120,
       "unit": "g",
-      "state": "vaaleaa vehnäleipää, 4 viipaletta",
-      "matchEvidence": "Vertaile ainesosaan nimettyä Fineli Release 20 -tietuetta.",
+      "state": "BAK",
+      "matchEvidence": "Fineli 1309 VAALEA LEIPÄ, PATONKI/RANSKANLEIPÄ, VESI, VEHNÄJAUHO, TEOLLINEN.",
       "edibleFraction": 1,
-      "edibleEvidence": "Luettelon punnittu käyttömäärä tai syötävän kappaleen annosviite.",
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
       "retainedFraction": 1,
-      "retentionEvidence": "Alustava reseptin ainemääräpohjainen skenaario: tämä rivi lasketaan kokonaisuudessaan mukaan. Muun osuuden varmennus tarkastetaan ennen hyväksyntää.",
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
       "record": {
         "id": "fineli-1309-release-20",
         "name": "VAALEA LEIPÄ, PATONKI/RANSKANLEIPÄ, VESI, VEHNÄJAUHO, TEOLLINEN",
-        "sourceUrl": "https://fineli.fi/fineli/fi/elintarvikkeet/1309",
-        "licence": "THL Fineli Release 20, CC BY 4.0",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/1309",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "BAK",
         "basis": "per100g-edible",
         "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 56.033,
+          "FIBT": 2.746,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
         "polyolsSourceVerified": true,
-        "polyolsEvidence": "Fineli Release 20, SUGOH.",
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
         "per100g": {
           "carbohydrate": 56.033,
           "fibre": 2.746,
           "polyols": 0,
           "protein": 8.97,
           "fat": 1.187
-        },
-        "state": "vaaleaa vehnäleipää, 4 viipaletta",
-        "retrievedAt": "2026-11-25"
+        }
       }
     },
     {
       "item": "emmentaljuustoa (rasvaa noin 27–30 %)",
       "amount": 100,
       "unit": "g",
-      "state": "emmentaljuustoa (rasvaa noin 27–30 %)",
-      "matchEvidence": "Vertaile ainesosaan nimettyä Fineli Release 20 -tietuetta.",
+      "state": "IND",
+      "matchEvidence": "Fineli 642 JUUSTO, EMMENTALJUUSTO, RASVAA 27-30 %, PUNALEIMA.",
       "edibleFraction": 1,
-      "edibleEvidence": "Luettelon punnittu käyttömäärä tai syötävän kappaleen annosviite.",
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
       "retainedFraction": 1,
-      "retentionEvidence": "Alustava reseptin ainemääräpohjainen skenaario: tämä rivi lasketaan kokonaisuudessaan mukaan. Muun osuuden varmennus tarkastetaan ennen hyväksyntää.",
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
       "record": {
         "id": "fineli-642-release-20",
         "name": "JUUSTO, EMMENTALJUUSTO, RASVAA 27-30 %, PUNALEIMA",
-        "sourceUrl": "https://fineli.fi/fineli/fi/elintarvikkeet/642",
-        "licence": "THL Fineli Release 20, CC BY 4.0",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/642",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "IND",
         "basis": "per100g-edible",
         "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 0,
+          "FIBT": 0,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
         "polyolsSourceVerified": true,
-        "polyolsEvidence": "Fineli Release 20, SUGOH.",
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
         "per100g": {
           "carbohydrate": 0,
           "fibre": 0,
           "polyols": 0,
           "protein": 27.88,
           "fat": 30
-        },
-        "state": "emmentaljuustoa (rasvaa noin 27–30 %)",
-        "retrievedAt": "2026-11-25"
+        }
       }
     }
-  ],
-  "batchId": "batch-33309",
-  "publicationStatus": "WITHHELD_SOURCE_INCOMPLETE",
-  "withholdingReason": "Mustapippurin kuitu ja polyolit puuttuvat. Liemi ja vaalea leipä ovat yleisiä Fineli-viitteitä."
+  ]
 }

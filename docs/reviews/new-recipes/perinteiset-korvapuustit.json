@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "perinteiset-korvapuustit",
   "source_path": "reseptit/leivonnaiset/perinteiset-korvapuustit.md",
-  "source_sha256": "923f7372153d9cb776eb281057bd0fc0d42eb8b2fe411a2c1b829f2d448261d6",
+  "source_sha256": "7c75313637f59a5e88c3a906248efe36722ff332b7c7588e8d85a2bab659313d",
   "decision": "approved",
   "reviewed_by": "Chat-2",
   "reviewed_at": "2026-11-25",
@@ -36,7 +36,7 @@
     },
     "nutrition": {
       "status": "pass",
-      "notes": "Kaikki neljä arvoa pidätetään. Mausteissa on puuttuvia kenttiä ja voitelumunan tartuntamassaa ei mitattu. Annos on yksi pala noin 30:stä."
+      "notes": "Makroarvot ovat yleisiin elintarviketietoihin perustuvia arvioita, eivät varmennettuja tuotearvoja. Laskelma ja arvio päivitettiin 2027-01-01."
     },
     "glycemic": {
       "status": "unavailable",
@@ -98,30 +98,40 @@
         "path": "kaannokset/en/leivonnaiset/perinteiset-korvapuustit.md",
         "language": "en",
         "slug": "perinteiset-korvapuustit-en",
-        "sha256": "748eb9b31693c75a58ecede528ca79dbba5ab5728d8347acf1dba9a05bf259ae",
-        "semantic_sha256": "d9ad7d14090e5661a9b6f51d0abcc50fb0e52f446d2d108fd7c6147d917e5a80"
+        "sha256": "1214fa32d23203459aa6bef931699baace0a88328fdbd74c0b644a840c803788",
+        "semantic_sha256": "145221c890e2173c48b3f936c430d05d41077ab46f627cc568ce9b8ec3a994ef"
       },
       {
         "path": "kaannokset/sv/leivonnaiset/perinteiset-korvapuustit.md",
         "language": "sv",
         "slug": "perinteiset-korvapuustit-sv",
-        "sha256": "d9fdacd12a449a7e5b2cfc7061de0c747e9c2e68b4e197f651a28d51f0458e07",
-        "semantic_sha256": "3be040eb9797477ab2b41bbfd7f6808569695743445be9bf99118c19d10e293e"
+        "sha256": "99efbdcae69ca4a737c8ab56b6bb2cd1d168ac30d9f0d748e2c13740d31cba8a",
+        "semantic_sha256": "859482f82a45b0a98fc4db8145dedd6de12b4b5af9ed86857369ba030f48ef4f"
       },
       {
         "path": "kaannokset/th/leivonnaiset/perinteiset-korvapuustit.md",
         "language": "th",
         "slug": "perinteiset-korvapuustit-th",
-        "sha256": "14fa3180b09d9d7fdc446e38d7b336bbf170d7bdb332b4088ee0fec52b9ff31c",
-        "semantic_sha256": "9dc982e4ba657f79b5ebf253c9623fc5be02d09a47fe38740d65fd1fa16b0cf4"
+        "sha256": "47a0cefad8692d33b09bdfa47cf837b7b63813425be0dd8785673f5dc442f9e8",
+        "semantic_sha256": "2525901e89af45a18fa42a9c0f0a71d078a5e7289824d2104176c74e19b1c269"
       },
       {
         "path": "reseptit/leivonnaiset/perinteiset-korvapuustit.md",
         "language": "fi",
         "slug": "perinteiset-korvapuustit",
-        "sha256": "923f7372153d9cb776eb281057bd0fc0d42eb8b2fe411a2c1b829f2d448261d6",
-        "semantic_sha256": "7d1229c0165bce778c007c5fd4b3963ca5a7f751ae43557c4957572d3d42f8f3"
+        "sha256": "7c75313637f59a5e88c3a906248efe36722ff332b7c7588e8d85a2bab659313d",
+        "semantic_sha256": "7431d974093fa8771b5421e137ae2129866d3418820ac20e36456e7f5c63ead4"
       }
     ]
+  },
+  "nutrition_update": {
+    "reviewed_at": "2027-01-01",
+    "reviewer": "Claude-arvioagentti, ei muutoksen tekijä; käynnistetty tekijän istunnosta",
+    "url": "https://github.com/ozirix-dev/Reseptit/pull/1264#issuecomment-8274915481",
+    "head": "de329b3dd10284eac997c04d07fb0b81c94db5cc",
+    "decision": "PUBLISH_ESTIMATES",
+    "scope": "Neljä makrokenttää ja niihin liittyvä huomautus. Muut tarkistukset säilyvät aiemman arvion mukaisina. Aiempi päätös arvojen pidättämisestä korvautuu.",
+    "calculation_sha256": "7d938efb49af8288570734ab46259584cced611ff8ef8573910a9dc3147b6a03",
+    "previous_source_sha256": "923f7372153d9cb776eb281057bd0fc0d42eb8b2fe411a2c1b829f2d448261d6"
   }
 }

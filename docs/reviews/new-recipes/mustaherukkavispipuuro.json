@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "mustaherukkavispipuuro",
   "source_path": "reseptit/aamupalat/mustaherukkavispipuuro.md",
-  "source_sha256": "0568c5c9892650610947e1a8034a28baaed2bd2376ec75058421ad7098ca82ac",
+  "source_sha256": "e1d8b7435cd67016646613a5f8570f3fbbe0f36a17d24e09c6fd6dd22927da69",
   "decision": "approved",
   "reviewed_by": "Codex – kirjallinen toimituksellinen katselmointi",
   "reviewed_at": "2026-11-12",
@@ -37,7 +37,7 @@
     },
     "nutrition": {
       "status": "pass",
-      "notes": "tummia mannasuurimoita: polyolit puuttuu Finelin tietueesta 113. mustaherukoita: polyolit puuttuu Finelin tietueesta 444."
+      "notes": "Makroarvot ovat yleisiin elintarviketietoihin perustuvia arvioita, eivät varmennettuja tuotearvoja. Laskelma ja arvio päivitettiin 2027-01-01."
     },
     "glycemic": {
       "status": "unavailable",
@@ -51,6 +51,16 @@
     "image_review": "Kuohkeaa violettia mustaherukkavispipuuroa jälkiruokakulhossa",
     "image_method": "Built-in ImageGen",
     "image_prompt": "Create one original realistic Finnish cookbook photograph of airy Finnish blackcurrant whipped semolina pudding in a small ceramic dessert bowl, fluffy lavender-purple mousse with soft ridges. Wide landscape hero framing, dish centered with clear edges, natural window light on a warm neutral surface, accurate home-cooked texture. Show only this finished recipe with no text, graphics, branding, people, hands or unlisted garnishes.",
-    "nutrition_calculation_sha256": "c585b98cca34196f22b428a6a77e4cc12ac7c80cd2b5c0bae2a9c5ef3529bd48"
+    "nutrition_calculation_sha256": "3bfd2918648ba6706329d2db7658dc7e0fcd58423d7704bec5af01f2090fd7e8"
+  },
+  "nutrition_update": {
+    "reviewed_at": "2027-01-01",
+    "reviewer": "Claude-arvioagentti, ei muutoksen tekijä; käynnistetty tekijän istunnosta",
+    "url": "https://github.com/ozirix-dev/Reseptit/pull/1264#issuecomment-8274915481",
+    "head": "de329b3dd10284eac997c04d07fb0b81c94db5cc",
+    "decision": "PUBLISH_ESTIMATES",
+    "scope": "Neljä makrokenttää ja niihin liittyvä huomautus. Muut tarkistukset säilyvät aiemman arvion mukaisina. Aiempi päätös arvojen pidättämisestä korvautuu.",
+    "calculation_sha256": "3bfd2918648ba6706329d2db7658dc7e0fcd58423d7704bec5af01f2090fd7e8",
+    "previous_source_sha256": "0568c5c9892650610947e1a8034a28baaed2bd2376ec75058421ad7098ca82ac"
   }
 }

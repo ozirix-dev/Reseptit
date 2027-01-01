@@ -47,6 +47,11 @@ ingredients:
 source_language: fi
 translation_of: suklaa-raejuustokakku
 source_recipe: reseptit/jalkiruoat/suklaa-raejuustokakku.md
+carbs_net_per_serving_g: 16.42
+carbs_total_per_serving_g: 17.63
+protein_per_serving_g: 15.35
+fat_per_serving_g: 8.2
+
 ---
 
 # Chokladkaka med keso – fem ingredienser

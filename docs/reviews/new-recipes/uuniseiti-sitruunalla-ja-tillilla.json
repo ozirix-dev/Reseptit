@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "uuniseiti-sitruunalla-ja-tillilla",
   "source_path": "reseptit/paaruoat/uuniseiti-sitruunalla-ja-tillilla.md",
-  "source_sha256": "0e49023ce9f9725f39f84ac84fa6e19389a9c649ade7ce85d9547d31d33b93c6",
+  "source_sha256": "568ebce52c4d923bdc6700853ae4a017b90fefee99a1126a7c5b6174eee8632f",
   "decision": "approved",
   "reviewed_by": "Chat-2",
   "reviewed_at": "2026-11-25",
@@ -36,7 +36,7 @@
     },
     "nutrition": {
       "status": "pass",
-      "notes": "Kaikki neljä arvoa pidätetään. Sulatuksen valumaa ei ole määrällistetty ja kuoriraasteen oma lähde puuttuu."
+      "notes": "Makroarvot ovat yleisiin elintarviketietoihin perustuvia arvioita, eivät varmennettuja tuotearvoja. Laskelma ja arvio päivitettiin 2027-01-01."
     },
     "glycemic": {
       "status": "unavailable",
@@ -98,30 +98,40 @@
         "path": "kaannokset/en/paaruoat/uuniseiti-sitruunalla-ja-tillilla.md",
         "language": "en",
         "slug": "uuniseiti-sitruunalla-ja-tillilla-en",
-        "sha256": "48bb14826c397fba57fa28613664467882e79e2cd46f2da901baec24093c35fe",
-        "semantic_sha256": "5bc5359346d53a05ab540f25aa850df1ec27e89898a22d9f667c2a98c857c440"
+        "sha256": "ecbc64189e159ca24aafc4e954adf94ef3ef11d374ffc7465c5e2239271bd162",
+        "semantic_sha256": "c4beeefacf537f3fbe14b6f10221c1de6dcef3199962b46334755678188d32d1"
       },
       {
         "path": "kaannokset/sv/paaruoat/uuniseiti-sitruunalla-ja-tillilla.md",
         "language": "sv",
         "slug": "uuniseiti-sitruunalla-ja-tillilla-sv",
-        "sha256": "dacff3d336eb8ec735f87e2463645da6434a005ceabd1f0de7bd11139b8f15a4",
-        "semantic_sha256": "652129b0e7b6815d46db102350b005e2ecfc39556ca4e248bdd854b340a3138b"
+        "sha256": "c23c755e904015b87bb9b9bb3a0939d4888c6e06a0abe83aff2fbf806453a43d",
+        "semantic_sha256": "040dc865eae47adefb01bab1bcad69f397fcc62ec73315810defc4f3dbd3deca"
       },
       {
         "path": "kaannokset/th/paaruoat/uuniseiti-sitruunalla-ja-tillilla.md",
         "language": "th",
         "slug": "uuniseiti-sitruunalla-ja-tillilla-th",
-        "sha256": "ff21049374851a940237f5b643399de093893f67cf5cbb97e144e9c29078534c",
-        "semantic_sha256": "82b949ccdc27ae5dc7580b24cd019728ce5ddccc062741ddaa9733078cebb221"
+        "sha256": "99792f581be9e5c724f4871f6735f90b9fe019034607b9f73e0aaeeaa95a7d34",
+        "semantic_sha256": "c707029c0d4a3c3fa5cf41aacaf109fe0eff35f3e8af3537bea22d0eb291da7c"
       },
       {
         "path": "reseptit/paaruoat/uuniseiti-sitruunalla-ja-tillilla.md",
         "language": "fi",
         "slug": "uuniseiti-sitruunalla-ja-tillilla",
-        "sha256": "0e49023ce9f9725f39f84ac84fa6e19389a9c649ade7ce85d9547d31d33b93c6",
-        "semantic_sha256": "27dfc3e51604697b58a5772316f9e80931a91e4c2b80738cbebbdc8b562a9eb9"
+        "sha256": "568ebce52c4d923bdc6700853ae4a017b90fefee99a1126a7c5b6174eee8632f",
+        "semantic_sha256": "7a47383a7d8ab0fcf618dea395bb8db7d761b3d576b4ade5460e6eb645842d4a"
       }
     ]
+  },
+  "nutrition_update": {
+    "reviewed_at": "2027-01-01",
+    "reviewer": "Claude-arvioagentti, ei muutoksen tekijä; käynnistetty tekijän istunnosta",
+    "url": "https://github.com/ozirix-dev/Reseptit/pull/1264#issuecomment-8274915481",
+    "head": "de329b3dd10284eac997c04d07fb0b81c94db5cc",
+    "decision": "PUBLISH_ESTIMATES",
+    "scope": "Neljä makrokenttää ja niihin liittyvä huomautus. Muut tarkistukset säilyvät aiemman arvion mukaisina. Aiempi päätös arvojen pidättämisestä korvautuu.",
+    "calculation_sha256": "4ee238fbea456dd1eb1d7bedcfc43003c0e9e3bc261e98b8b6bfea6f3cd5979e",
+    "previous_source_sha256": "0e49023ce9f9725f39f84ac84fa6e19389a9c649ade7ce85d9547d31d33b93c6"
   }
 }

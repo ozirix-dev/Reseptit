@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "ruislimppu-hapanjuurella",
   "source_path": "reseptit/leivonnaiset/ruislimppu-hapanjuurella.md",
-  "source_sha256": "b6632d0e085cb147f1203b2b3b606641ff89cbf313a98168a839a0b0f6e56ed2",
+  "source_sha256": "08794a7e2561e6a8f39ac4b9391d0ef41a0662cd860f565c62432ff3b8310f5c",
   "decision": "approved",
   "reviewed_by": "Kokki-Codex",
   "reviewed_at": "2026-11-25",
@@ -47,29 +47,29 @@
         "path": "reseptit/leivonnaiset/ruislimppu-hapanjuurella.md",
         "language": "fi",
         "slug": "ruislimppu-hapanjuurella",
-        "sha256": "b6632d0e085cb147f1203b2b3b606641ff89cbf313a98168a839a0b0f6e56ed2",
-        "semantic_sha256": "37a3eae658703c334f92bd4d84167a72f06583882deef6cb1f3281032b347c00"
+        "sha256": "08794a7e2561e6a8f39ac4b9391d0ef41a0662cd860f565c62432ff3b8310f5c",
+        "semantic_sha256": "c04d4a0b77b9482fba8850a162b788c3eb9c478b6be6bd2023cb8119b10382d6"
       },
       {
         "path": "kaannokset/en/leivonnaiset/ruislimppu-hapanjuurella.md",
         "language": "en",
         "slug": "ruislimppu-hapanjuurella-en",
-        "sha256": "e1784bb388ccfaacd6ff6e1431a873a997fc8d9a5b1ab4c76f29fd9467f48e9c",
-        "semantic_sha256": "75e3da3b701a0a183bf3da389693f4e2f1cf610092207d1a331fa16ac46816ae"
+        "sha256": "d582916a93abf0918723afe06f27355fb32ef050e0f1a1fe8bc8d8c2453d35e2",
+        "semantic_sha256": "ac1555699dfd75c20ab732911e7ce10e637c700e6aaa2730adeed0de12bd10e7"
       },
       {
         "path": "kaannokset/sv/leivonnaiset/ruislimppu-hapanjuurella.md",
         "language": "sv",
         "slug": "ruislimppu-hapanjuurella-sv",
-        "sha256": "99cfe4b7d1dbf1b5d24aa35345e61c1beedf0a634c7000413c0e3008afaa935e",
-        "semantic_sha256": "79911306d5e3f22981b24dffb59c5aa49d8fca2ee66252331d342defe171738e"
+        "sha256": "741d19bad3b60d3d5887c73b711c3e3b1374ce1739eabd6ed995fc49ffa45fe3",
+        "semantic_sha256": "4f5c1f3a3da8f58bfda8b5c1fca1e25a9dad863e3569d717a8617b956bc71c98"
       },
       {
         "path": "kaannokset/th/leivonnaiset/ruislimppu-hapanjuurella.md",
         "language": "th",
         "slug": "ruislimppu-hapanjuurella-th",
-        "sha256": "a8f75faadaa53a406f9cc4ef62f0301425b8aba2cd4b50eb4abcb9d133250e56",
-        "semantic_sha256": "489902e75027aa548d08e6bb15576876d3711597d52fbcb44526b3a8dc26dc57"
+        "sha256": "fffa0173845effedfcd89ea0e3ef8eb708879a327598bf4d1631c0021b48da45",
+        "semantic_sha256": "195a60965cfd829568c9c7ad4affc7c39483a4c189446ac2f0c1f08c2b80e63f"
       }
     ],
     "final_independent_delta": "pending"
@@ -97,7 +97,7 @@
     },
     "nutrition": {
       "status": "pass",
-      "notes": "Juuren ravintoarvion lähtökohdaksi tarvitaan juuren todellinen jauho-vesisuhde ja jauhotuksen käyttömäärä."
+      "notes": "Makroarvot ovat yleisiin elintarviketietoihin perustuvia arvioita, eivät varmennettuja tuotearvoja. Laskelma ja arvio päivitettiin 2027-01-01."
     },
     "glycemic": {
       "status": "unavailable",
@@ -109,5 +109,15 @@
     "reviewed_at": "2026-11-25",
     "scope": "FI, EN, SV ja TH. Aiempi Chat-2:n sisältökatselmointi ja ehdokkaan kielisidosten vertailu. Lopullinen riippumaton delta odottaa PR-katselmointia.",
     "findings": []
+  },
+  "nutrition_update": {
+    "reviewed_at": "2027-01-01",
+    "reviewer": "Claude-arvioagentti, ei muutoksen tekijä; käynnistetty tekijän istunnosta",
+    "url": "https://github.com/ozirix-dev/Reseptit/pull/1264#issuecomment-8274915481",
+    "head": "de329b3dd10284eac997c04d07fb0b81c94db5cc",
+    "decision": "PUBLISH_ESTIMATES",
+    "scope": "Neljä makrokenttää ja niihin liittyvä huomautus. Muut tarkistukset säilyvät aiemman arvion mukaisina. Aiempi päätös arvojen pidättämisestä korvautuu.",
+    "calculation_sha256": "c072fdf66cada385fa19c626c5b369f0416c0bf17eec49df9275369af050e119",
+    "previous_source_sha256": "b6632d0e085cb147f1203b2b3b606641ff89cbf313a98168a839a0b0f6e56ed2"
   }
 }

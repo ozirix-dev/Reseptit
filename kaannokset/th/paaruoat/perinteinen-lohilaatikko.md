@@ -52,6 +52,11 @@ ingredients:
   - amount: 0.8
     unit: "g"
     item: "ออลสไปซ์ป่น"
+carbs_net_per_serving_g: 37.32
+carbs_total_per_serving_g: 40.54
+protein_per_serving_g: 31.45
+fat_per_serving_g: 28.08
+
 ---
 
 # ปลาแซลมอนกับมันฝรั่งอบแบบฟินแลนด์ใส่นมไข่
@@ -71,4 +76,4 @@ ingredients:
 - มีปลา นม และไข่
 - Valmistuksen vertailulähde / Reference: https://www.k-ruoka.fi/reseptit/lohi-perunalaatikko
 
-- ยังระบุข้อมูลโภชนาการต่อหนึ่งที่อย่างน่าเชื่อถือไม่ได้
+- ข้อมูลโภชนาการที่แสดงเป็นค่าประมาณต่อหนึ่งที่จากส่วนผสม

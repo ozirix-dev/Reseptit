@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "ruotsalaiset-kaurateeleivat",
   "source_path": "reseptit/leivonnaiset/ruotsalaiset-kaurateeleivat.md",
-  "source_sha256": "f2231821c3817c7c645653f75be5efc40cf4d0d9e874587d0f637fa578d2c9d8",
+  "source_sha256": "67fb605ce1f8e4c5c6ad7bf6b7a5ce46cc4154c179f414e291d24bfe86d9d13f",
   "decision": "approved",
   "reviewed_by": "Kokki-Codex",
   "reviewed_at": "2026-11-25",
@@ -47,29 +47,29 @@
         "path": "reseptit/leivonnaiset/ruotsalaiset-kaurateeleivat.md",
         "language": "fi",
         "slug": "ruotsalaiset-kaurateeleivat",
-        "sha256": "f2231821c3817c7c645653f75be5efc40cf4d0d9e874587d0f637fa578d2c9d8",
-        "semantic_sha256": "a73fbf185a46c4f3fcff2826cf8867de44fe5968ce404c3eeddc9f9aa7a50ef6"
+        "sha256": "67fb605ce1f8e4c5c6ad7bf6b7a5ce46cc4154c179f414e291d24bfe86d9d13f",
+        "semantic_sha256": "516a1b78da0701a7e93e43c89a591a7e44b53766f16fb3f264d70cd545e8976f"
       },
       {
         "path": "kaannokset/en/leivonnaiset/ruotsalaiset-kaurateeleivat.md",
         "language": "en",
         "slug": "ruotsalaiset-kaurateeleivat-en",
-        "sha256": "149dd41bcce906d6013cd5d9c293eea33e5ee2a666f59c1d3e42ce8bc968b0f9",
-        "semantic_sha256": "501294ba9737ed61030b9f858c0334c55bd173e4231123cf0eaa60a6b0f5acc8"
+        "sha256": "0e4047dcda7c7bb6e98e82d8bc6668b2f2fd2cc9aa0247e7d7dd300aa4dacc26",
+        "semantic_sha256": "e563ba7ce21a76c450271e0b41a1b004688693db5dce00a731873ce2491337a7"
       },
       {
         "path": "kaannokset/sv/leivonnaiset/ruotsalaiset-kaurateeleivat.md",
         "language": "sv",
         "slug": "ruotsalaiset-kaurateeleivat-sv",
-        "sha256": "1ab58c944387876ff558c2970a4b5933aa1b69adc7b15943b20841ce84a808f9",
-        "semantic_sha256": "7f96dc53bfa8b3ff96eacca308ad2158f45eb0d92fc33aaf16fa4f9847afb4ea"
+        "sha256": "429b566fcd213d5d895b6c3d7464637fb0037122476113557eb0e19e675ddda0",
+        "semantic_sha256": "71cafe078fcb449a1881555acdd8d08dbd0e8ce920f4562c9b4015f326e0f4bc"
       },
       {
         "path": "kaannokset/th/leivonnaiset/ruotsalaiset-kaurateeleivat.md",
         "language": "th",
         "slug": "ruotsalaiset-kaurateeleivat-th",
-        "sha256": "8578c4d7a4ab2a865e7b22d68c20d505df0fc50390cd3b6eb9cdb88345d32db0",
-        "semantic_sha256": "4107516a0d50860f751fa5354477c92975c8fa91e2efcdb34d3091e8e67d7572"
+        "sha256": "f47ee0b368c5290a8da8ebe0ced7c05c25bef2d83d555a3e189003d51536672e",
+        "semantic_sha256": "d5f2cd784bce61e2c7931b7710443bd0c815cae8b0f1edf199baa5b23e7170ec"
       }
     ],
     "final_independent_delta": "pending"
@@ -97,7 +97,7 @@
     },
     "nutrition": {
       "status": "pass",
-      "notes": "Kauran ravintolähde, paistossa tarttuvat pintahiutaleet ja siirapin tuotelähde tarvitsevat vahvistuksen."
+      "notes": "Makroarvot ovat yleisiin elintarviketietoihin perustuvia arvioita, eivät varmennettuja tuotearvoja. Laskelma ja arvio päivitettiin 2027-01-01."
     },
     "glycemic": {
       "status": "unavailable",
@@ -109,5 +109,15 @@
     "reviewed_at": "2026-11-25",
     "scope": "FI, EN, SV ja TH. Aiempi Chat-2:n sisältökatselmointi ja ehdokkaan kielisidosten vertailu. Lopullinen riippumaton delta odottaa PR-katselmointia.",
     "findings": []
+  },
+  "nutrition_update": {
+    "reviewed_at": "2027-01-01",
+    "reviewer": "Claude-arvioagentti, ei muutoksen tekijä; käynnistetty tekijän istunnosta",
+    "url": "https://github.com/ozirix-dev/Reseptit/pull/1264#issuecomment-8274915481",
+    "head": "de329b3dd10284eac997c04d07fb0b81c94db5cc",
+    "decision": "PUBLISH_ESTIMATES",
+    "scope": "Neljä makrokenttää ja niihin liittyvä huomautus. Muut tarkistukset säilyvät aiemman arvion mukaisina. Aiempi päätös arvojen pidättämisestä korvautuu.",
+    "calculation_sha256": "ce65e2d056bc46947b8f7759f4d3b2a09784f303650471af7bc45437eb0c5948",
+    "previous_source_sha256": "f2231821c3817c7c645653f75be5efc40cf4d0d9e874587d0f637fa578d2c9d8"
   }
 }

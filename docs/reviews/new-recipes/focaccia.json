@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "focaccia",
   "source_path": "reseptit/leivonnaiset/focaccia.md",
-  "source_sha256": "0213cc91387a4fd6ea932f77d738c0082a00c0ef4857ecb89ec4355b741c2a4a",
+  "source_sha256": "90f79772bba0855c5d99c29a71b3bf76957db9cc085a75c8a7e0ee07f1eafded",
   "decision": "approved",
   "reviewed_by": "Kokki-Codex",
   "reviewed_at": "2026-11-25",
@@ -36,7 +36,7 @@
     },
     "nutrition": {
       "status": "pass",
-      "notes": "Taikinan jauhojen ja hiivan vastaavuus sekä pellille ja pinnalle jäävän öljyn jako ovat avoimia. Pellille jäävää öljyä ei ole punnittu. Kaikki neljä arvoa jäävät määrittämättömiksi."
+      "notes": "Makroarvot ovat yleisiin elintarviketietoihin perustuvia arvioita, eivät varmennettuja tuotearvoja. Laskelma ja arvio päivitettiin 2027-01-01."
     },
     "glycemic": {
       "status": "unavailable",
@@ -106,31 +106,41 @@
         "path": "reseptit/leivonnaiset/focaccia.md",
         "language": "fi",
         "slug": "focaccia",
-        "sha256": "0213cc91387a4fd6ea932f77d738c0082a00c0ef4857ecb89ec4355b741c2a4a",
-        "semantic_sha256": "ec189f126a490d9d6abf3d7e4cb43118fa549e283f202bd986ce335456095dd5"
+        "sha256": "90f79772bba0855c5d99c29a71b3bf76957db9cc085a75c8a7e0ee07f1eafded",
+        "semantic_sha256": "8cc5c7f6fbe9be8080f6d81b3fe3af885590d1ff74dc23bc30815779b3f7c612"
       },
       {
         "path": "kaannokset/en/leivonnaiset/focaccia.md",
         "language": "en",
         "slug": "focaccia-en",
-        "sha256": "ffd63823f0517ca468227490df592107349a1e882db92c2cd1b1a21e56b2d75f",
-        "semantic_sha256": "9fccea13f8c41d6c795874679ef568d8cbdeed8f2a0fbc64ff3a7c2cec9c27ea"
+        "sha256": "5b7f836438ef97682fb2081012f594e3ae4b5a72a05efbc56bb6dbc9fb695c11",
+        "semantic_sha256": "36743f9390c74e59ecafa24726eea5beffa3d14745711af1f76435ca1a41df76"
       },
       {
         "path": "kaannokset/sv/leivonnaiset/focaccia.md",
         "language": "sv",
         "slug": "focaccia-sv",
-        "sha256": "d9e4212337cc326cb418c0170a2b52668269021f5b5946761e38baf084e44e2e",
-        "semantic_sha256": "874337c2cee22b4248fe2c1d5fc69e0905bfb0c7877d2f5600eb087cf1cafe5c"
+        "sha256": "3ec509957f2f59e0e6fdf7ab2451bb51ae7f4c2cc35916597a9973418bec411d",
+        "semantic_sha256": "f76f33fb1075ceb3d95e8380fd068835217c0449b3399f8b7b2e18163326b02c"
       },
       {
         "path": "kaannokset/th/leivonnaiset/focaccia.md",
         "language": "th",
         "slug": "focaccia-th",
-        "sha256": "768f7fde95a46e3edfffaa8d37645842e391516ec3a1e53cac8cc2a50182734e",
-        "semantic_sha256": "9fc888f4eeb3c1d15a556854cec9a8f6539038c03634b2e9c19e9be87837d3b2"
+        "sha256": "b05958cb7ef1eb9f45997cd120cade1881361565ef13f0f622e0af38a11b0a0f",
+        "semantic_sha256": "575820de01c50d7bbfe06a8c0236acf2e06fbba625db1d849af5a53d27d3a7e1"
       }
     ],
     "final_independent_delta": "pending"
+  },
+  "nutrition_update": {
+    "reviewed_at": "2027-01-01",
+    "reviewer": "Claude-arvioagentti, ei muutoksen tekijä; käynnistetty tekijän istunnosta",
+    "url": "https://github.com/ozirix-dev/Reseptit/pull/1264#issuecomment-8274915481",
+    "head": "de329b3dd10284eac997c04d07fb0b81c94db5cc",
+    "decision": "PUBLISH_ESTIMATES",
+    "scope": "Neljä makrokenttää ja niihin liittyvä huomautus. Muut tarkistukset säilyvät aiemman arvion mukaisina. Aiempi päätös arvojen pidättämisestä korvautuu.",
+    "calculation_sha256": "6a2ca181cece542a362f41253b96832ac33e94864d35e2934eb0fdbfe71a981f",
+    "previous_source_sha256": "0213cc91387a4fd6ea932f77d738c0082a00c0ef4857ecb89ec4355b741c2a4a"
   }
 }

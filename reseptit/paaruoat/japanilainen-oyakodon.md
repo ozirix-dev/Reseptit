@@ -41,10 +41,10 @@ image:
   alt: "Kanaa, sipulia ja hyytynyttä munaa riisin päällä"
   width: 1536
   height: 1024
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 67.18
+carbs_total_per_serving_g: 69.02
+protein_per_serving_g: 37.68
+fat_per_serving_g: 10.24
 ---
 
 # Japanilainen kana-munakulho (oyakodon)
@@ -62,6 +62,6 @@ Sipuli, kana ja muna kypsyvät makeansuolaisessa dashi-liemessä ja tarjotaan ri
 ## Muistiinpanot
 
 - Sisältää kananmunaa, kalaa, soijaa, vehnää.
-- Ravintoarviota ei julkaista, koska kaikkien ainesosien ravintotietoa ei voitu vahvistaa.
+- Saatavilla olevat ravintoarvot ovat ainesosiin perustuvia arvioita annosta kohti.
 - GK-arviota ei voida laskea luotettavasti.
 - Kuva on tekoälyllä luotu havainnekuva. [Valmistuslähde](https://www.justonecookbook.com/oyakodon/)

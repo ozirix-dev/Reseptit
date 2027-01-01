@@ -34,10 +34,10 @@ ingredients:
   - amount: 1
     unit: "g"
     item: "flingsalt"
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 14.96
+carbs_total_per_serving_g: 17.57
+protein_per_serving_g: 2.55
+fat_per_serving_g: 5.82
 ---
 
 # Dadelbitar med jordnötssmör

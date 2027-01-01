@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "pina-colada-hedelmajaatelo",
   "source_path": "reseptit/jalkiruoat/pina-colada-hedelmajaatelo.md",
-  "source_sha256": "ee963f9ba30d58b92f5aeaae0d0b3b122aeb6381f94d020983f4cc0df81d3906",
+  "source_sha256": "79e43963e7f9711f8caa0d0c8914f6ef040ebd85c60271eb26d25ea53104f412",
   "decision": "approved",
   "reviewed_by": "Chat-7 – lähdevideon ja julkaisutiedoston kirjallinen toimituksellinen katselmointi",
   "reviewed_at": "2026-11-23",
@@ -37,7 +37,7 @@
     },
     "nutrition": {
       "status": "pass",
-      "notes": "Ainesmäärät sidottu dokumentoidusti THL Fineli R20:n banaani- ja ananastietueisiin sekä AFCD R3:n kookosmaito- ja limettitietueisiin. Vertailulaskelma noin 19,4 g käytettävissä olevaa hiilihydraattia per annos on kirjattu erilliseen evidenssitiedostoon; julkiset makrot pidätetään, koska tuotekohtaista kookosmaitoa ja julkaisulaskennan hyväksyntää ei ole sidottu."
+      "notes": "Makroarvot ovat yleisiin elintarviketietoihin perustuvia arvioita, eivät varmennettuja tuotearvoja. Laskelma ja arvio päivitettiin 2027-01-01."
     },
     "glycemic": {
       "status": "unavailable",
@@ -50,5 +50,15 @@
     "image_review": "AI-havainnekuva vastaa ananas-banaani-kookosjäätelön keltaista rakennetta; kuvaan lisätyt kookoshiutaleet ja hedelmäkoristeet on merkitty valinnaisiksi, eivät sisälly ravintolaskentaan.",
     "physical_cook_test": false,
     "source_limitations": "Videon tarkkoja kaikkia ainemääriä ei voitu vahvistaa. Resepti on toimituksellinen sovitus, ei videon sanatarkka transkriptio."
+  },
+  "nutrition_update": {
+    "reviewed_at": "2027-01-01",
+    "reviewer": "Claude-arvioagentti, ei muutoksen tekijä; käynnistetty tekijän istunnosta",
+    "url": "https://github.com/ozirix-dev/Reseptit/pull/1264#issuecomment-8274915481",
+    "head": "de329b3dd10284eac997c04d07fb0b81c94db5cc",
+    "decision": "PUBLISH_ESTIMATES",
+    "scope": "Neljä makrokenttää ja niihin liittyvä huomautus. Muut tarkistukset säilyvät aiemman arvion mukaisina. Aiempi päätös arvojen pidättämisestä korvautuu.",
+    "calculation_sha256": "bf4094e9ad0b0cc0d9efda297fd16165ff79183cf7eb9a63dc27d51dd5e5e42d",
+    "previous_source_sha256": "ee963f9ba30d58b92f5aeaae0d0b3b122aeb6381f94d020983f4cc0df81d3906"
   }
 }

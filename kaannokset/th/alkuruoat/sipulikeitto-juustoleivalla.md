@@ -21,7 +21,7 @@ image:
   height: 640
 carbs_net_per_serving_g: 27.75
 protein_per_serving_g: 12.65
-fat_per_serving_g: 14.51
+fat_per_serving_g: 14.5
 ingredients:
   - amount: 650
     unit: g
@@ -44,6 +44,8 @@ ingredients:
   - amount: 100
     unit: g
     item: "ชีสเอมเมนทัลไขมันประมาณ 27–30%"
+carbs_total_per_serving_g: 30.8
+
 ---
 
 # ซุปหัวหอมกับขนมปังอบชีส

@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "linssibolognese",
   "source_path": "reseptit/paaruoat/linssibolognese.md",
-  "source_sha256": "a0886a303af205459681049d937be53db29fbeb34538b7e68b30c27a6cf7f214",
+  "source_sha256": "8f7628ae3d99208bae3f51d72c4f0bfcb13c33d72fac92bd1232177218aca950",
   "decision": "approved",
   "reviewed_by": "Chat 2",
   "reviewed_at": "2026-11-26",
@@ -70,29 +70,29 @@
         "path": "reseptit/paaruoat/linssibolognese.md",
         "language": "fi",
         "slug": "linssibolognese",
-        "sha256": "a0886a303af205459681049d937be53db29fbeb34538b7e68b30c27a6cf7f214",
-        "semantic_sha256": "fd262a1d7e19ce72225315caf2671f2215f17eb497d51713b396b7beba7f2663"
+        "sha256": "8f7628ae3d99208bae3f51d72c4f0bfcb13c33d72fac92bd1232177218aca950",
+        "semantic_sha256": "42ce74bec2d799634cf76648cef6b1986534a61235e0091b8e4f4ee34819edc4"
       },
       {
         "path": "kaannokset/en/paaruoat/linssibolognese.md",
         "language": "en",
         "slug": "linssibolognese-en",
-        "sha256": "a1afe999f99af9f68dd7f5949e2c59a6123abdb98707a9325be9a67771dd5ff7",
-        "semantic_sha256": "dc44830be921286defad75d6aef40041b889958ebd9f8a61f79771dd1707bf88"
+        "sha256": "6e17fc7c6f591abc34aa5276c6551f5e7156642749c0421a1da538ba7423c904",
+        "semantic_sha256": "048d37d79f0f9867d9aea4079b0c746ae06bd284bee5d22592a7e4ecd71b0c73"
       },
       {
         "path": "kaannokset/sv/paaruoat/linssibolognese.md",
         "language": "sv",
         "slug": "linssibolognese-sv",
-        "sha256": "1f3e38e94ca7f725509845a2ba68af776886df6240c7f541888cd8b3de5d32bd",
-        "semantic_sha256": "c9003bc458b39ac05cb71564c3ca7348fe25528af951db5775a30f44ca843a91"
+        "sha256": "ab9670cb3683eefd0be0e77925a2d85dadb5c4e455dfe0175647311cab77e0c8",
+        "semantic_sha256": "773216d9273d9e027d3839b55d7f1fa855ee68e0344ea4da7f1be20039ec057e"
       },
       {
         "path": "kaannokset/th/paaruoat/linssibolognese.md",
         "language": "th",
         "slug": "linssibolognese-th",
-        "sha256": "19ea61eae57ae3de1a881fb99089965a1bda1e33580748a299c49102196e3a9a",
-        "semantic_sha256": "84211ea73a806dd371df9223172cf7f3472de81d30f63fa1e8d470fe3fe53703"
+        "sha256": "f7919590b846c8d31b8d5491f46bbe7150619efd34c24c333411733193868889",
+        "semantic_sha256": "2ba60762eab11f140f76702fa1510538f9d3a8453c5960f342701cde35ea5a11"
       }
     ]
   },
@@ -119,7 +119,7 @@
     },
     "nutrition": {
       "status": "pass",
-      "notes": "500g kuivien punaisten linssien ja 500g kuivan spagetin sopivat lähteet (linssikortissa polyolit null), juuresten/sipulien syötävät massat, 1l liemen ja pyreen koostumus."
+      "notes": "Makroarvot ovat yleisiin elintarviketietoihin perustuvia arvioita, eivät varmennettuja tuotearvoja. Laskelma ja arvio päivitettiin 2027-01-01."
     },
     "glycemic": {
       "status": "unavailable",
@@ -131,5 +131,15 @@
     "reviewed_at": "2026-11-26",
     "scope": "FI, EN, SV ja TH yhdessä. Täsmärevision katselmointi ja sisällöltään rajattu julkaisutilan muutos.",
     "findings": []
+  },
+  "nutrition_update": {
+    "reviewed_at": "2027-01-01",
+    "reviewer": "Claude-arvioagentti, ei muutoksen tekijä; käynnistetty tekijän istunnosta",
+    "url": "https://github.com/ozirix-dev/Reseptit/pull/1264#issuecomment-8274915481",
+    "head": "de329b3dd10284eac997c04d07fb0b81c94db5cc",
+    "decision": "PUBLISH_ESTIMATES",
+    "scope": "Neljä makrokenttää ja niihin liittyvä huomautus. Muut tarkistukset säilyvät aiemman arvion mukaisina. Aiempi päätös arvojen pidättämisestä korvautuu.",
+    "calculation_sha256": "7c94203b51863bd8795f3b5d260758fd59216af86c25c6564dcc22316553d7ee",
+    "previous_source_sha256": "a0886a303af205459681049d937be53db29fbeb34538b7e68b30c27a6cf7f214"
   }
 }

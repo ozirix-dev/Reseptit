@@ -18,10 +18,10 @@ image:
   alt: "Vaaleankeltaista ananas-banaanijäätelöä kulhossa, koristeena ananasta ja limeä"
   width: 1448
   height: 1086
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 19.38
+carbs_total_per_serving_g: 21.44
+protein_per_serving_g: 1.52
+fat_per_serving_g: 5.14
 ingredients:
   - amount: 240
     unit: g
@@ -56,6 +56,6 @@ Ananaksesta, banaanista, kookosmaidosta ja limetistä syntyy paksu, kermainen he
 - Neljän annoksen koko on raaka-ainemassasta laskettuna noin 164 g annosta kohti ennen hävikkiä.
 - Käytä nimenomaan kookosmaitoa, älä ohutta kookosjuomaa. Kookosmaidon ravintosisältö vaihtelee tuotteen mukaan.
 - Tarjoilukuvassa on ananasta, limeä ja kookoshiutaleita. Ne ovat valinnaisia koristeita eivätkä kuulu ilmoitettuihin ravinto- tai annosmääriin.
-- Tämä ei ole keto- eikä vähähiilihydraattinen jälkiruoka. Numeerinen GK on määrittämättä; puuttuvia ravintoarvoja ei tulkita nolliksi.
+- Tämä ei ole keto- eikä vähähiilihydraattinen jälkiruoka. Numeerinen GK on määrittämättä.
 - Alkuperäinen valmistusidea: [Smart Tipsin Facebook-video](https://www.facebook.com/reel/1703813614507191). Ainemäärät ja annosjako on vakioitu toimituksellisesti; kaikki grammamäärät eivät ole videosta varmistettuja. Reseptiä ei ole valmistettu Recipavon omassa koekeittiössä.
 - Kuva on tekoälyllä luotu havainnekuva, ei valokuva Recipavon koekeittiössä valmistetusta annoksesta.

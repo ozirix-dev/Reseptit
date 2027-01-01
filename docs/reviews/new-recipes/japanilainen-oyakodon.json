@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "japanilainen-oyakodon",
   "source_path": "reseptit/paaruoat/japanilainen-oyakodon.md",
-  "source_sha256": "f98bd2a41047b7b050004eeb7327dacecdb26c8335d46980597840cf52db8c9e",
+  "source_sha256": "12dd9dcacb8a9d5c4416b822a35e19a77d948d95aabc31b648cd0d6b7d0fd03a",
   "decision": "approved",
   "reviewed_by": "Chat-1",
   "reviewed_at": "2026-11-24",
@@ -37,7 +37,7 @@
     },
     "nutrition": {
       "status": "pass",
-      "notes": "Käyttövalmiin kalapohjaisen dashin koostumus riippuu valmisteesta. Soveltuvaa lähderiviä ei löytynyt."
+      "notes": "Makroarvot ovat yleisiin elintarviketietoihin perustuvia arvioita, eivät varmennettuja tuotearvoja. Laskelma ja arvio päivitettiin 2027-01-01."
     },
     "glycemic": {
       "status": "unavailable",
@@ -71,29 +71,29 @@
         "path": "reseptit/paaruoat/japanilainen-oyakodon.md",
         "language": "fi",
         "slug": "japanilainen-oyakodon",
-        "sha256": "f98bd2a41047b7b050004eeb7327dacecdb26c8335d46980597840cf52db8c9e",
-        "semantic_sha256": "a72184e8e76010155626b51fd65d2120ae7bb9f39c451210a8e37f0e825e56bd"
+        "sha256": "12dd9dcacb8a9d5c4416b822a35e19a77d948d95aabc31b648cd0d6b7d0fd03a",
+        "semantic_sha256": "205f150ce6a9a33baf50754dbf45cd9de9eade639923d4ad6e39045a52a923a8"
       },
       {
         "path": "kaannokset/en/paaruoat/japanilainen-oyakodon.md",
         "language": "en",
         "slug": "japanese-chicken-egg-rice-bowl-oyakodon",
-        "sha256": "8c2d3f8c412a2ab558b0a79e681cb038a231ec333fa052821c2616fbad6a6620",
-        "semantic_sha256": "44fff5f6e3da2572fbed3fac83fcd6e38380bab228aad035d0a66adca2d6e922"
+        "sha256": "c93c803d8c2e2829ed05f20dfaf97511b8f1638bd982f9c3b206794453fd2b8a",
+        "semantic_sha256": "30b0067223422750e7d1f666bb73ef7f598780a940140c398f57d182548f13d0"
       },
       {
         "path": "kaannokset/sv/paaruoat/japanilainen-oyakodon.md",
         "language": "sv",
         "slug": "japansk-oyakodon-med-kyckling",
-        "sha256": "5c4c7622a9dcfe0d701a8f69e104ed6ac8ba5cf56a6cbd163a8cabb72f8eba42",
-        "semantic_sha256": "f4195bc7591f267fa6c4f598fbdd1a0b2d7f5d06f3d2d10848f5be0472c5a9b5"
+        "sha256": "b7bfabc977065b86df6b45d6f9e5e7f0c7cd7960bfca8541a21759fe6e7a28d5",
+        "semantic_sha256": "4be7e2ab7376d7b39647a4055d8c0fad5547046f4fa63846994863b81b23396a"
       },
       {
         "path": "kaannokset/th/paaruoat/japanilainen-oyakodon.md",
         "language": "th",
         "slug": "khao-na-kai-khai-oyakodon",
-        "sha256": "554c8e90766c3de66e82da70b6992f43397e42eaa297c02e2b19c824a4e7c458",
-        "semantic_sha256": "224eca329d2dd94e9ae857a92ea248bff89e21171a5cdf700c29e18c1bb2f126"
+        "sha256": "9675363f0b7ffb4f5d18a1a9d620a75d2c21850a4ce063adcc3dc9d19f7328b5",
+        "semantic_sha256": "2a9b487ff5a2751f08b46995e8b1140a467cebb20f34a5c821792038e936e956"
       }
     ],
     "nutrition_sha256": "8f7710c29d88c29d0e6d02da105fb83e05207f9b56517d284415c6d360de599c",
@@ -101,5 +101,15 @@
     "transform": "Julkaisutilat, FI:n käännöstilat ja hyväksyntäevidenssi. Julkaistut reseptitiedostot ja laskelmat sidotaan yllä oleviin SHA-256-tiivisteisiin.",
     "review_reference": "https://github.com/ozirix-dev/Reseptit/pull/981#pullrequestreview-6040267788"
   },
-  "review_reference": "https://github.com/ozirix-dev/Reseptit/pull/981#pullrequestreview-6040267788"
+  "review_reference": "https://github.com/ozirix-dev/Reseptit/pull/981#pullrequestreview-6040267788",
+  "nutrition_update": {
+    "reviewed_at": "2027-01-01",
+    "reviewer": "Claude-arvioagentti, ei muutoksen tekijä; käynnistetty tekijän istunnosta",
+    "url": "https://github.com/ozirix-dev/Reseptit/pull/1264#issuecomment-8274915481",
+    "head": "de329b3dd10284eac997c04d07fb0b81c94db5cc",
+    "decision": "PUBLISH_ESTIMATES",
+    "scope": "Neljä makrokenttää ja niihin liittyvä huomautus. Muut tarkistukset säilyvät aiemman arvion mukaisina. Aiempi päätös arvojen pidättämisestä korvautuu.",
+    "calculation_sha256": "40651f1900ae1d0d386cfe0cad3db00feddf0836f76dc0d7f2d34cd1d4f18c30",
+    "previous_source_sha256": "f98bd2a41047b7b050004eeb7327dacecdb26c8335d46980597840cf52db8c9e"
+  }
 }

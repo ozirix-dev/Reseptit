@@ -52,6 +52,11 @@ ingredients:
   - amount: 0.8
     unit: "g"
     item: "malen kryddpeppar"
+carbs_net_per_serving_g: 37.32
+carbs_total_per_serving_g: 40.54
+protein_per_serving_g: 31.45
+fat_per_serving_g: 28.08
+
 ---
 
 # Traditionell finsk laxlåda med äggstanning
@@ -71,4 +76,4 @@ En traditionell finsk ugnsrätt.
 - Innehåller fisk, mjölk och ägg.
 - Valmistuksen vertailulähde / Reference: https://www.k-ruoka.fi/reseptit/lohi-perunalaatikko
 
-- Det gick inte att fastställa tillförlitliga näringsvärden per portion.
+- Tillgängliga näringsvärden per portion är uppskattningar utifrån ingredienserna.

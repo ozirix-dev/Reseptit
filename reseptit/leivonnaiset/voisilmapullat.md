@@ -52,10 +52,10 @@ ingredients:
   - amount: 1
     unit: "kpl"
     item: "kananmuna voiteluun"
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 34.39
+carbs_total_per_serving_g: 35.76
+protein_per_serving_g: 5.68
+fat_per_serving_g: 9.08
 translation_languages:
   - en
   - sv

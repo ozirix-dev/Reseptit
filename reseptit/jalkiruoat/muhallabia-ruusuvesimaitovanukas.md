@@ -9,10 +9,10 @@ servings: 8
 time_total_min: 135
 difficulty: "helppo"
 main_ingredient: ["maito"]
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 23.42
+carbs_total_per_serving_g: 23.61
+protein_per_serving_g: 4.04
+fat_per_serving_g: 5.45
 translation_languages: ["en","sv","th"]
 translation_status: {"en":"draft","sv":"draft","th":"draft"}
 image:
@@ -51,7 +51,7 @@ Hento ruusun tuoksu ja viileä, lusikoitava maitovanukas.
 
 ## Muistiinpanot
 
-- Ravintoarvoja ei näytetä, koska laskennan lähtötietoja ei ole vielä vahvistettu. Glykeemistä kuormaa (GK) ei ole määritetty.
+- Saatavilla olevat ravintoarvot ovat ainesosiin perustuvia arvioita annosta kohti. Glykeemistä kuormaa (GK) ei ole määritetty.
 - Sisältää maitoa ja pistaasipähkinää. Käytä elintarvikelaatuista ruusuvettä.
 - Vertailulähde: https://feelgoodfoodie.net/recipe/muhallabia/
 - Vertailulähde: https://www.themediterraneandish.com/mahalabia-milk-pudding/

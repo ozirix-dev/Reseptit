@@ -1,9 +1,10 @@
 {
   "recipeId": "marjapavlova",
   "sourceHash": "8e9531fa3f383e8c7c828d047bcde3cb5a7745c27f9832e5fc469d5abf82e3a5",
-  "calculatedAt": "2026-11-29",
+  "calculatedAt": "2027-01-01",
+  "batchId": "batch-33321",
   "servings": 6,
-  "scope": "Paikallinen FI-esikatselu, ravintoarvot pidätetty.",
+  "scope": "Raw-ingredient estimate for the recipe as published, divided into equal servings. Generic food rows represent unnamed products. Kitchen measures, cooking losses and serving yield were not weighed.",
   "reviewerStatus": "AUTOMATED ONLY",
   "carbohydrateOutput": "AVAILABLE_EXCLUDING_FIBRE",
   "ingredients": [
@@ -11,70 +12,403 @@
       "item": "pastöroitua marenkiin soveltuvaa nestemäistä valkuaista",
       "amount": 133,
       "unit": "ml",
-      "excludedReason": "Koko reseptin numeerinen laskenta on pidätetty."
+      "state": "RAW",
+      "matchEvidence": "Fineli 852 KANANMUNAN VALKUAINEN, 66 % KANANMUNAN MASSASTA.",
+      "gramsPerUnit": 1.03,
+      "conversionEvidence": "Estimated mass of this kitchen measure: 1 ml = 1.03 g. Estimated household measure, not weighed.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "fineli-852-release-20",
+        "name": "KANANMUNAN VALKUAINEN, 66 % KANANMUNAN MASSASTA",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/852",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "RAW",
+        "basis": "per100g-edible",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 0.4,
+          "FIBT": 0,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
+        "per100g": {
+          "carbohydrate": 0.4,
+          "fibre": 0,
+          "polyols": 0,
+          "protein": 10.79,
+          "fat": 0.03
+        }
+      }
     },
     {
       "item": "hienoa sokeria",
       "amount": 200,
       "unit": "g",
-      "excludedReason": "Koko reseptin numeerinen laskenta on pidätetty."
+      "state": "IND",
+      "matchEvidence": "Fineli 1 SOKERI. Sugar. Vanilla sugar is counted as sugar; its trace vanilla is ignored.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "fineli-1-release-20",
+        "name": "SOKERI",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/1",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "IND",
+        "basis": "per100g-edible",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 99.9,
+          "FIBT": 0,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
+        "per100g": {
+          "carbohydrate": 99.9,
+          "fibre": 0,
+          "polyols": 0,
+          "protein": 0,
+          "fat": 0
+        }
+      }
     },
     {
       "item": "sitruunamehua marenkiin",
       "amount": 15,
       "unit": "ml",
-      "excludedReason": "Koko reseptin numeerinen laskenta on pidätetty."
+      "state": "MASH",
+      "matchEvidence": "Fineli 11557 TÄYSMEHU, SITRUUNATÄYSMEHU, LAIMENTAMATON. Undiluted lemon juice.",
+      "gramsPerUnit": 1,
+      "conversionEvidence": "Fineli portion mass: 1 ml = 1 g. Estimated household measure, not weighed.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "fineli-11557-release-20",
+        "name": "TÄYSMEHU, SITRUUNATÄYSMEHU, LAIMENTAMATON",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/11557",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "MASH",
+        "basis": "per100g-edible",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 1.6,
+          "FIBT": 0.1,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
+        "per100g": {
+          "carbohydrate": 1.6,
+          "fibre": 0.1,
+          "polyols": 0,
+          "protein": 0.31,
+          "fat": 0
+        }
+      }
     },
     {
       "item": "maissitärkkelystä",
       "amount": 2,
       "unit": "tl",
-      "excludedReason": "Koko reseptin numeerinen laskenta on pidätetty."
+      "state": "IND",
+      "matchEvidence": "Fineli 27 JAUHO, MAISSITÄRKKELYS. Maize starch.",
+      "gramsPerUnit": 2.75,
+      "conversionEvidence": "Fineli portion mass: 1 tl = 2.75 g. Estimated household measure, not weighed.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "fineli-27-release-20",
+        "name": "JAUHO, MAISSITÄRKKELYS",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/27",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "IND",
+        "basis": "per100g-edible",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 86,
+          "FIBT": 0,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
+        "per100g": {
+          "carbohydrate": 86,
+          "fibre": 0,
+          "polyols": 0,
+          "protein": 0.35,
+          "fat": 0.6
+        }
+      }
     },
     {
       "item": "tuoreita mansikoita, puhdistettu paino",
       "amount": 400,
       "unit": "g",
-      "excludedReason": "Koko reseptin numeerinen laskenta on pidätetty."
+      "state": "as listed in AFCD: Strawberry, raw",
+      "matchEvidence": "AFCD Strawberry, raw. Raw strawberry; AFCD row used because Fineli 447 leaves polyols blank.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "afcd-F008952-release-3",
+        "name": "Strawberry, raw",
+        "sourceUrl": "https://www.foodstandards.gov.au/science-data/monitoringnutrition/afcd",
+        "retrievedAt": "2026-10-24",
+        "licence": "FSANZ AFCD Release 3; CC BY-SA 3.0 Australia; Australian data limitation applies",
+        "state": "as listed in AFCD: Strawberry, raw",
+        "basis": "per100g-as-sold",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "AFCD paired available carbohydrate with/without sugar alcohols",
+        "per100g": {
+          "carbohydrate": 5.6,
+          "fibre": 2.1,
+          "polyols": 0,
+          "protein": 0.7,
+          "fat": 0.2
+        }
+      }
     },
     {
       "item": "tuoreita vadelmia",
       "amount": 200,
       "unit": "g",
-      "excludedReason": "Koko reseptin numeerinen laskenta on pidätetty."
+      "state": "as listed in AFCD: Raspberry, raw",
+      "matchEvidence": "AFCD Raspberry, raw. Raw raspberry; AFCD row used because Fineli 448 leaves polyols blank.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "afcd-F007619-release-3",
+        "name": "Raspberry, raw",
+        "sourceUrl": "https://www.foodstandards.gov.au/science-data/monitoringnutrition/afcd",
+        "retrievedAt": "2026-10-24",
+        "licence": "FSANZ AFCD Release 3; CC BY-SA 3.0 Australia; Australian data limitation applies",
+        "state": "as listed in AFCD: Raspberry, raw",
+        "basis": "per100g-as-sold",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "AFCD paired available carbohydrate with/without sugar alcohols",
+        "per100g": {
+          "carbohydrate": 6.9,
+          "fibre": 4.8,
+          "polyols": 0.09999999999999964,
+          "protein": 1.1,
+          "fat": 0.3
+        }
+      }
     },
     {
       "item": "tomusokeria marjoille",
       "amount": 1,
       "unit": "rkl",
-      "excludedReason": "Koko reseptin numeerinen laskenta on pidätetty."
+      "state": "as listed in AFCD: Sugar, white, icing",
+      "matchEvidence": "AFCD Sugar, white, icing.",
+      "gramsPerUnit": 8,
+      "conversionEvidence": "Estimated mass of this kitchen measure: 1 rkl = 8 g. Estimated household measure, not weighed.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "afcd-F008980-release-3",
+        "name": "Sugar, white, icing",
+        "sourceUrl": "https://www.foodstandards.gov.au/science-data/monitoringnutrition/afcd",
+        "retrievedAt": "2026-10-24",
+        "licence": "FSANZ AFCD Release 3; CC BY-SA 3.0 Australia; Australian data limitation applies",
+        "state": "as listed in AFCD: Sugar, white, icing",
+        "basis": "per100g-as-sold",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "AFCD paired available carbohydrate with/without sugar alcohols",
+        "per100g": {
+          "carbohydrate": 100,
+          "fibre": 0,
+          "polyols": 0,
+          "protein": 0,
+          "fat": 0
+        }
+      }
     },
     {
       "item": "sitruunamehua marjoille",
       "amount": 5,
       "unit": "ml",
-      "excludedReason": "Koko reseptin numeerinen laskenta on pidätetty."
+      "state": "MASH",
+      "matchEvidence": "Fineli 11557 TÄYSMEHU, SITRUUNATÄYSMEHU, LAIMENTAMATON. Undiluted lemon juice.",
+      "gramsPerUnit": 1,
+      "conversionEvidence": "Fineli portion mass: 1 ml = 1 g. Estimated household measure, not weighed.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "fineli-11557-release-20",
+        "name": "TÄYSMEHU, SITRUUNATÄYSMEHU, LAIMENTAMATON",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/11557",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "MASH",
+        "basis": "per100g-edible",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 1.6,
+          "FIBT": 0.1,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
+        "per100g": {
+          "carbohydrate": 1.6,
+          "fibre": 0.1,
+          "polyols": 0,
+          "protein": 0.31,
+          "fat": 0
+        }
+      }
     },
     {
       "item": "rasvaista crème fraîchea",
       "amount": 300,
       "unit": "g",
-      "excludedReason": "Koko reseptin numeerinen laskenta on pidätetty."
+      "state": "IND",
+      "matchEvidence": "Fineli 628 CREME FRAICHE, RANSKANKERMA, RASVAA 28 %. 28 % crème fraîche.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "fineli-628-release-20",
+        "name": "CREME FRAICHE, RANSKANKERMA, RASVAA 28 %",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/628",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "IND",
+        "basis": "per100g-edible",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 3,
+          "FIBT": 0,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
+        "per100g": {
+          "carbohydrate": 3,
+          "fibre": 0,
+          "polyols": 0,
+          "protein": 2,
+          "fat": 28
+        }
+      }
     },
     {
       "item": "tomusokeria täytteeseen",
       "amount": 25,
       "unit": "g",
-      "excludedReason": "Koko reseptin numeerinen laskenta on pidätetty."
+      "state": "as listed in AFCD: Sugar, white, icing",
+      "matchEvidence": "AFCD Sugar, white, icing.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "afcd-F008980-release-3",
+        "name": "Sugar, white, icing",
+        "sourceUrl": "https://www.foodstandards.gov.au/science-data/monitoringnutrition/afcd",
+        "retrievedAt": "2026-10-24",
+        "licence": "FSANZ AFCD Release 3; CC BY-SA 3.0 Australia; Australian data limitation applies",
+        "state": "as listed in AFCD: Sugar, white, icing",
+        "basis": "per100g-as-sold",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "AFCD paired available carbohydrate with/without sugar alcohols",
+        "per100g": {
+          "carbohydrate": 100,
+          "fibre": 0,
+          "polyols": 0,
+          "protein": 0,
+          "fat": 0
+        }
+      }
     },
     {
       "item": "vaniljauutetta",
       "amount": 0.25,
       "unit": "tl",
-      "excludedReason": "Koko reseptin numeerinen laskenta on pidätetty."
+      "state": "as listed in AFCD: Vanilla bean extract",
+      "matchEvidence": "AFCD Vanilla bean extract.",
+      "gramsPerUnit": 4.2,
+      "conversionEvidence": "Estimated mass of this kitchen measure: 1 tl = 4.2 g. Estimated household measure, not weighed.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "afcd-F009350-release-3",
+        "name": "Vanilla bean extract",
+        "sourceUrl": "https://www.foodstandards.gov.au/science-data/monitoringnutrition/afcd",
+        "retrievedAt": "2026-10-24",
+        "licence": "FSANZ AFCD Release 3; CC BY-SA 3.0 Australia; Australian data limitation applies",
+        "state": "as listed in AFCD: Vanilla bean extract",
+        "basis": "per100g-as-sold",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "AFCD paired available carbohydrate with/without sugar alcohols",
+        "per100g": {
+          "carbohydrate": 12.6,
+          "fibre": 0,
+          "polyols": 0,
+          "protein": 0.1,
+          "fat": 0.1
+        }
+      }
     }
-  ],
-  "publicationStatus": "WITHHELD_SOURCE_INCOMPLETE",
-  "withholdingReason": "133 ml:n pastöroidun valkuaisen tarkka tuote ja massa, crème fraîchen rasvapitoisuus sekä marjoihin lisättävän tomusokerin ruokalusikallinen grammoina puuttuvat.",
-  "batchId": "batch-33319"
+  ]
 }

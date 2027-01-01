@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "naanleipa",
   "source_path": "reseptit/leivonnaiset/naanleipa.md",
-  "source_sha256": "6be158fc3833bd55cbb203a3c13d04cc2b34ca76efa29323c6174c7be97941fa",
+  "source_sha256": "a9433d6f5e57bb36a621886791f321899c875b64d67cce78512dda7ca86ea24e",
   "decision": "approved",
   "reviewed_by": "Kokki-Codex",
   "reviewed_at": "2026-11-25",
@@ -36,7 +36,7 @@
     },
     "nutrition": {
       "status": "pass",
-      "notes": "Leipäjauhon ja täysrasvaisen kreikkalaisen jogurtin koostumus sekä sivelygheen ja työpöytäjauhon syötäväksi jäävät osuudet ovat avoimia. Kaikki neljä arvoa jäävät määrittämättömiksi."
+      "notes": "Makroarvot ovat yleisiin elintarviketietoihin perustuvia arvioita, eivät varmennettuja tuotearvoja. Laskelma ja arvio päivitettiin 2027-01-01."
     },
     "glycemic": {
       "status": "unavailable",
@@ -106,31 +106,41 @@
         "path": "reseptit/leivonnaiset/naanleipa.md",
         "language": "fi",
         "slug": "naanleipa",
-        "sha256": "6be158fc3833bd55cbb203a3c13d04cc2b34ca76efa29323c6174c7be97941fa",
-        "semantic_sha256": "6838de8d3614c4ecefac7a39ac5ff2cb0db9a7fee5ae4d2be4186e3143429923"
+        "sha256": "a9433d6f5e57bb36a621886791f321899c875b64d67cce78512dda7ca86ea24e",
+        "semantic_sha256": "283038706cf2871a0f302b973ed5fc2f3b9b16ab853dabc3290e04a691da2e19"
       },
       {
         "path": "kaannokset/en/leivonnaiset/naanleipa.md",
         "language": "en",
         "slug": "naanleipa-en",
-        "sha256": "e9c85d8bb70af922f76e7b6cf0e1676546301c0f8ae648bb280b063a35651c6f",
-        "semantic_sha256": "0a268563ddf38e1b6da4a1b2ee3348e1d98ee61c3c0c179a5656fca12543751d"
+        "sha256": "f4155c8c1b7ff24676f362d64347e0925012a58a38bbce593ecd53013d93d2e6",
+        "semantic_sha256": "c9baec3eb53238ba0611e642a3eaf4147fd8c02ae0299f34e03da61bfc01460f"
       },
       {
         "path": "kaannokset/sv/leivonnaiset/naanleipa.md",
         "language": "sv",
         "slug": "naanleipa-sv",
-        "sha256": "3e9cbeabca02a7f74a14b038dd23b8a4127d0dcf3dc7d5d6666d8501a36e5c9a",
-        "semantic_sha256": "b9eb65e58f0c6171d9c938073498dc7537a5a1811f21571c6452c38c8b03f47f"
+        "sha256": "0131215d20e78bcdfc868f5086cb586b6379bccb605053f579d4f0bea51faefe",
+        "semantic_sha256": "3e0b283306100daed3d5c280c31f5f5510ccc71ceae7ae5ed2e83d3959c6e9f9"
       },
       {
         "path": "kaannokset/th/leivonnaiset/naanleipa.md",
         "language": "th",
         "slug": "naanleipa-th",
-        "sha256": "c11e2a3ccb64a44feecad7f2098f29b7f40e9b3725ca2ee6d20a2ab03e1ffa13",
-        "semantic_sha256": "40d1ffb70a7c8a933c738d4c1033802e4cddce8944d7faf8d7d4fab8d01d2b12"
+        "sha256": "241beba42e58d659a0d9438bedb06c76808483050fe5b87d420821aa602d08d1",
+        "semantic_sha256": "65847352aea0fd734e02103fd82016eb5e2d8438ab5ebbedd01c33b6240af631"
       }
     ],
     "final_independent_delta": "pending"
+  },
+  "nutrition_update": {
+    "reviewed_at": "2027-01-01",
+    "reviewer": "Claude-arvioagentti, ei muutoksen tekijä; käynnistetty tekijän istunnosta",
+    "url": "https://github.com/ozirix-dev/Reseptit/pull/1264#issuecomment-8274915481",
+    "head": "de329b3dd10284eac997c04d07fb0b81c94db5cc",
+    "decision": "PUBLISH_ESTIMATES",
+    "scope": "Neljä makrokenttää ja niihin liittyvä huomautus. Muut tarkistukset säilyvät aiemman arvion mukaisina. Aiempi päätös arvojen pidättämisestä korvautuu.",
+    "calculation_sha256": "7468664b524e90478d82343d50074766fdf3de53396fba41b1ba9d9ad3a31edf",
+    "previous_source_sha256": "6be158fc3833bd55cbb203a3c13d04cc2b34ca76efa29323c6174c7be97941fa"
   }
 }

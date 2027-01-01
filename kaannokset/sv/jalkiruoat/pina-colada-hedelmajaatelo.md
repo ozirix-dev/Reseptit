@@ -40,10 +40,10 @@ tags:
   - kookosmaito
   - vegaaninen
   - maidoton
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 19.38
+carbs_total_per_serving_g: 21.44
+protein_per_serving_g: 1.52
+fat_per_serving_g: 5.14
 image:
   src: jalkiruoat/pina-colada-hedelmajaatelo.webp
   alt: Ljusgul ananas- och bananglass i en skål, garnerad med ananas och lime.
@@ -70,6 +70,6 @@ Ananas och banan mixas med kokosmjölk och lime till en tjock, krämig fruktglas
 - Utifrån ingrediensernas vikt är varje portion cirka 164 g före eventuellt svinn.
 - Använd kokosmjölk, inte en tunn kokosdryck. Kokosmjölkens näringsinnehåll varierar mellan olika produkter.
 - Serveringsbilden visar ananas, lime och kokosflingor. Dessa är valfri garnering och ingår inte i de angivna näringsvärdena eller portionsmängderna.
-- Detta är inte en keto- eller lågkolhydratdessert. Ett numeriskt värde för glykemisk belastning har inte fastställts. Saknade näringsvärden får inte tolkas som noll.
+- Detta är inte en keto- eller lågkolhydratdessert. Ett numeriskt värde för glykemisk belastning har inte fastställts.
 - Ursprunglig tillagningsidé: [Smart Tips Facebook-video](https://www.facebook.com/reel/1703813614507191). Ingrediensmängderna och portionsindelningen har standardiserats redaktionellt. Alla grammängder har inte kunnat verifieras från videon. Receptet har inte tillagats i Recipavos eget provkök.
 - Bilden är en AI-genererad illustration, inte ett fotografi av en portion som tillagats i Recipavos provkök.

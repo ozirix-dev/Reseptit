@@ -44,6 +44,11 @@ ingredients:
   - amount: 5
     unit: g
     item: "เกลือ"
+carbs_net_per_serving_g: 25.83
+carbs_total_per_serving_g: 31.73
+protein_per_serving_g: 5.41
+fat_per_serving_g: 9.29
+
 ---
 
 # กะหล่ำปลีกับข้าวบาร์เลย์อบเห็ด
@@ -62,4 +67,4 @@ ingredients:
 - มีข้าวบาร์เลย์และนม
 - แหล่งอ้างอิงสำหรับเปรียบเทียบวิธีทำ: https://www.martat.fi/reseptit/kasviskaalilaatikko/
 
-- ยังระบุข้อมูลโภชนาการต่อหนึ่งที่อย่างน่าเชื่อถือไม่ได้
+- ข้อมูลโภชนาการที่แสดงเป็นค่าประมาณต่อหนึ่งที่จากส่วนผสม

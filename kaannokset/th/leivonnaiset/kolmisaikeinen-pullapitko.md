@@ -46,10 +46,10 @@ ingredients:
   - amount: 15
     unit: "กรัม"
     item: "น้ำตาลเกล็ดใหญ่สำหรับโรยหน้า"
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 15.8
+carbs_total_per_serving_g: 16.47
+protein_per_serving_g: 2.56
+fat_per_serving_g: 2.34
 ---
 
 # ขนมปังพูลลาถักเปียสามเส้น

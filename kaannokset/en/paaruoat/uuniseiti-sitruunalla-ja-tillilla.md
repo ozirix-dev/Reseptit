@@ -38,6 +38,11 @@ ingredients:
   - amount: 3
     unit: g
     item: "salt"
+carbs_net_per_serving_g: 0.1
+carbs_total_per_serving_g: 0.23
+protein_per_serving_g: 22.07
+fat_per_serving_g: 6.27
+
 ---
 
 # Baked Alaska Pollock with Lemon and Dill
@@ -55,4 +60,4 @@ Alaska pollock bakes quickly with lemon, dill and oil.
 - Contains fish. Thawing is outside the 35-minute preparation time.
 - Method reference: https://www.k-ruoka.fi/reseptit/pikamarinoitu-uuniseiti
 
-- Reliable nutrition values could not be determined for one serving.
+- Available nutrition values are ingredient-based estimates per serving.

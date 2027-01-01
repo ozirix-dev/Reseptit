@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "perinteinen-lohilaatikko",
   "source_path": "reseptit/paaruoat/perinteinen-lohilaatikko.md",
-  "source_sha256": "3710d726b0ff5eac306931ee96710fed5f3210e6415e3bd8edc777c88135edd8",
+  "source_sha256": "663a086ef9b993f259cc3224076e4f7a9752b509fd4bb6769a8d9fee636a1bc4",
   "decision": "approved",
   "reviewed_by": "Chat-2",
   "reviewed_at": "2026-11-25",
@@ -36,7 +36,7 @@
     },
     "nutrition": {
       "status": "pass",
-      "notes": "Kaikki neljä arvoa pidätetään. Lohen rasva vaihtelee, ja maustepippurin tarkka ravintotietue puuttuu."
+      "notes": "Makroarvot ovat yleisiin elintarviketietoihin perustuvia arvioita, eivät varmennettuja tuotearvoja. Laskelma ja arvio päivitettiin 2027-01-01."
     },
     "glycemic": {
       "status": "unavailable",
@@ -98,30 +98,40 @@
         "path": "kaannokset/en/paaruoat/perinteinen-lohilaatikko.md",
         "language": "en",
         "slug": "perinteinen-lohilaatikko-en",
-        "sha256": "5ad08287ec1da7dc590a8013c128f4b3fafb5a047456e9414137d19d0be24bad",
-        "semantic_sha256": "a6269ac42032b67dbbd850344e89758d3d8f2eee8dd492240b1c7c519b606127"
+        "sha256": "85764f5e54483f6183e0d7a9ab79307f511ce55cfd10d818995f2d3cdfe3c243",
+        "semantic_sha256": "a4d401bbb359563ce39e9a32026fe5db878383b57318592bdd98111c2b0d1d13"
       },
       {
         "path": "kaannokset/sv/paaruoat/perinteinen-lohilaatikko.md",
         "language": "sv",
         "slug": "perinteinen-lohilaatikko-sv",
-        "sha256": "e42cfc74cb4d05ad12fcefa073e22398a8771abf5ea2c4b1a55108ab24c8b8d0",
-        "semantic_sha256": "2cb03dd4b7767539a0d1679328010ee595bf1f2834899113eedbd2b880a1cb34"
+        "sha256": "fe4bfa919b59c12b7ac2486b157756447826101f20a62159a55d84fd209deba6",
+        "semantic_sha256": "7536918df9e3df2c751706d4d2a51dcf153c1d8ca3fd8df45dd5992d2a0cb34c"
       },
       {
         "path": "kaannokset/th/paaruoat/perinteinen-lohilaatikko.md",
         "language": "th",
         "slug": "perinteinen-lohilaatikko-th",
-        "sha256": "be148481bef2196fda7b5519dccbb690e2ac5d694276f9f6407a9d81d8879847",
-        "semantic_sha256": "a97ea82d96590ac25634bc6f08b311857f695ba13717efd4d15c63e542ba31ca"
+        "sha256": "dc79ec6259e369fc370906ff446ee4824486ffa7d249bc065ae1580c294e4db1",
+        "semantic_sha256": "ebed340125524581bfdf4599f6cd1dc1d7ab60e2f9db409d904ddaf266b24530"
       },
       {
         "path": "reseptit/paaruoat/perinteinen-lohilaatikko.md",
         "language": "fi",
         "slug": "perinteinen-lohilaatikko",
-        "sha256": "3710d726b0ff5eac306931ee96710fed5f3210e6415e3bd8edc777c88135edd8",
-        "semantic_sha256": "0883184a1b65952e1ea9f502fb9fe797bd169940d8cd09c3e38b814bd005e9d7"
+        "sha256": "663a086ef9b993f259cc3224076e4f7a9752b509fd4bb6769a8d9fee636a1bc4",
+        "semantic_sha256": "99b479ea2b86eb63a54c82d53c00b857e2d058f23d0a173806869ace246314cd"
       }
     ]
+  },
+  "nutrition_update": {
+    "reviewed_at": "2027-01-01",
+    "reviewer": "Claude-arvioagentti, ei muutoksen tekijä; käynnistetty tekijän istunnosta",
+    "url": "https://github.com/ozirix-dev/Reseptit/pull/1264#issuecomment-8274915481",
+    "head": "de329b3dd10284eac997c04d07fb0b81c94db5cc",
+    "decision": "PUBLISH_ESTIMATES",
+    "scope": "Neljä makrokenttää ja niihin liittyvä huomautus. Muut tarkistukset säilyvät aiemman arvion mukaisina. Aiempi päätös arvojen pidättämisestä korvautuu.",
+    "calculation_sha256": "3a9e56380e0b3c97e4e18dbabf1613b152f8dcfc54e400075ddf20a83fe41d03",
+    "previous_source_sha256": "3710d726b0ff5eac306931ee96710fed5f3210e6415e3bd8edc777c88135edd8"
   }
 }

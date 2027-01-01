@@ -31,10 +31,10 @@ ingredients:
   - amount: 1
     unit: "g"
     item: "hienoa suolaa"
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 10.3
+carbs_total_per_serving_g: 13.27
+protein_per_serving_g: 4.96
+fat_per_serving_g: 4.94
 translation_languages:
   - en
   - sv

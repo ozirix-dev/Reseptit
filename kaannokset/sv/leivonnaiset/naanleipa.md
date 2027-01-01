@@ -49,10 +49,10 @@ ingredients:
   - amount: 10
     unit: "g"
     item: "vetemjöl till utbakning (använd vid behov)"
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 26.82
+carbs_total_per_serving_g: 28.19
+protein_per_serving_g: 4.64
+fat_per_serving_g: 8.46
 ---
 
 # Naan i stekpanna

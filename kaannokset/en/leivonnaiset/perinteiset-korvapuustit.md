@@ -63,6 +63,11 @@ ingredients:
   - amount: 30
     unit: "g"
     item: "pearl sugar for topping"
+carbs_net_per_serving_g: 32.54
+carbs_total_per_serving_g: 34.07
+protein_per_serving_g: 4.99
+fat_per_serving_g: 7.41
+
 ---
 
 # Traditional Finnish Cinnamon Rolls
@@ -82,4 +87,4 @@ Cardamom-scented dough is rolled around a cinnamon filling, then topped with pea
 - Contains wheat, milk and egg.
 - Vertailulähde / Reference: https://www.martat.fi/reseptit/korvapuustit/
 
-- Reliable nutrition values could not be determined for one serving.
+- Available nutrition values are ingredient-based estimates per serving.

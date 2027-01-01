@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "sitruunaposset",
   "source_path": "reseptit/jalkiruoat/sitruunaposset.md",
-  "source_sha256": "665b7fb589a0a1f4cd088013ac8262bbe43d9e1bdf011b9ea72049f500280c79",
+  "source_sha256": "eb8e60f77a1ce6a8ac0b6d44979509b7aa9836bf8e02995d05fbe4dadf80fed0",
   "decision": "approved",
   "reviewed_by": "Kokki-Codex 1",
   "reviewed_at": "2026-11-29",
@@ -39,7 +39,7 @@
     },
     "nutrition": {
       "status": "pass",
-      "notes": "Kokki-Codex 1 hyväksyi täsmäehdokkaasta kaikkien neljän arvon pidätyksen, WITHHELD_SOURCE_INCOMPLETE-objektin, näkyvän FI-selosteen ja Recipe JSON-LD:n ilman nutrition-kenttää. Numeerisia ravintotietoja ei hyväksytty."
+      "notes": "Makroarvot ovat yleisiin elintarviketietoihin perustuvia arvioita, eivät varmennettuja tuotearvoja. Laskelma ja arvio päivitettiin 2027-01-01."
     },
     "glycemic": {
       "status": "unavailable",
@@ -62,5 +62,15 @@
     "fi_sha256": "665b7fb589a0a1f4cd088013ac8262bbe43d9e1bdf011b9ea72049f500280c79",
     "preview_page_sha256": "80628ca436e53f16fe5e6a5cee8706caa9a66e4b1cffea95fe00ef7be66edec3",
     "base": "d26215ab6f9e82fd7e22dcc93745f1f33eb079f0"
+  },
+  "nutrition_update": {
+    "reviewed_at": "2027-01-01",
+    "reviewer": "Claude-arvioagentti, ei muutoksen tekijä; käynnistetty tekijän istunnosta",
+    "url": "https://github.com/ozirix-dev/Reseptit/pull/1264#issuecomment-8274915481",
+    "head": "de329b3dd10284eac997c04d07fb0b81c94db5cc",
+    "decision": "PUBLISH_ESTIMATES",
+    "scope": "Neljä makrokenttää ja niihin liittyvä huomautus. Muut tarkistukset säilyvät aiemman arvion mukaisina. Aiempi päätös arvojen pidättämisestä korvautuu.",
+    "calculation_sha256": "9cb5402b351a4a770cda427a3e8db36ec4200dc6fc7e55eac01d4139c622366c",
+    "previous_source_sha256": "665b7fb589a0a1f4cd088013ac8262bbe43d9e1bdf011b9ea72049f500280c79"
   }
 }

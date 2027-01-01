@@ -1,192 +1,232 @@
 {
   "recipeId": "punajuuri-suklaakakku",
   "sourceHash": "2664644570e0223380dbc5d738f46e4820332df0cfdfac9c0db9ded5ae32c0d7",
-  "calculatedAt": "2026-11-15",
-  "batchId": "batch-574",
+  "calculatedAt": "2027-01-01",
+  "batchId": "batch-33323",
   "servings": 10,
-  "scope": "Recipe ingredient accounting using cited Fineli, AFCD or USDA reference composition. No measured cooked yield.",
+  "scope": "Raw-ingredient estimate for the recipe as published, divided into equal servings. Generic food rows represent unnamed products. Kitchen measures, cooking losses and serving yield were not weighed.",
   "reviewerStatus": "AUTOMATED ONLY",
-  "publicationStatus": "WITHHELD_SOURCE_INCOMPLETE",
-  "withholdingReason": "Hunajan ja leivinjauheen polyoleille ei ole lähdearvoa. Mantelijauhon lähde vastaa täysrasvaista jauhettua mantelia.",
   "carbohydrateOutput": "AVAILABLE_EXCLUDING_FIBRE",
   "ingredients": [
     {
+      "item": "keitettyä punajuurta",
       "amount": 300,
       "unit": "g",
-      "item": "keitettyä punajuurta",
+      "state": "BOIL",
+      "matchEvidence": "Fineli 30382 PUNAJUURI, KEITETTY, SUOLATON.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
       "record": {
-        "id": "fineli-30382",
+        "id": "fineli-30382-release-20",
         "name": "PUNAJUURI, KEITETTY, SUOLATON",
-        "sourceUrl": "https://fineli.fi/fineli/fi/elintarvikkeet/30382",
-        "retrievedAt": "2026-11-15",
-        "licence": "THL Fineli Release 20, CC BY 4.0",
-        "state": "boiled, drained beetroot without salt",
-        "basis": "per100g-prepared",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/30382",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "BOIL",
+        "basis": "per100g-edible",
         "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 8.163,
+          "FIBT": 2.551,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
         "per100g": {
           "carbohydrate": 8.163,
           "fibre": 2.551,
-          "polyols": 0.0,
+          "polyols": 0,
           "protein": 1.43,
           "fat": 0.102
-        },
-        "polyolsSourceVerified": true,
-        "polyolsEvidence": "Reported sugar alcohol value in pinned Fineli Release 20."
-      },
-      "state": "boiled, drained beetroot without salt",
-      "matchEvidence": "Generic cooked unsalted beetroot. The peel can be retained if tender.",
-      "edibleFraction": 1,
-      "edibleEvidence": "Charged mass represents the edible ingredient.",
-      "retainedFraction": 1,
-      "retentionEvidence": "Charged-mass estimate; uses full retention. No cooked yield or measured losses."
+        }
+      }
     },
     {
+      "item": "kananmunaa ilman kuorta",
       "amount": 200,
       "unit": "g",
-      "item": "kananmunaa ilman kuorta",
+      "state": "RAW",
+      "matchEvidence": "Fineli 858 KANANMUNA, KUORETON.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
       "record": {
-        "id": "fineli-858",
+        "id": "fineli-858-release-20",
         "name": "KANANMUNA, KUORETON",
-        "sourceUrl": "https://fineli.fi/fineli/fi/elintarvikkeet/858",
-        "retrievedAt": "2026-11-15",
-        "licence": "THL Fineli Release 20, CC BY 4.0",
-        "state": "raw whole egg without shell",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/858",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "RAW",
         "basis": "per100g-edible",
         "carbohydrateDefinition": "EU_AVAILABLE",
-        "per100g": {
-          "carbohydrate": 0.3,
-          "fibre": 0.0,
-          "polyols": 0.0,
-          "protein": 12.61,
-          "fat": 9.24
+        "componentValues": {
+          "CHO": 0.3,
+          "FIBT": 0,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
         },
         "polyolsSourceVerified": true,
-        "polyolsEvidence": "Reported sugar alcohol value in pinned Fineli Release 20."
-      },
-      "state": "raw whole egg without shell",
-      "matchEvidence": "Shell-free eggs are weighed.",
-      "edibleFraction": 1,
-      "edibleEvidence": "Charged mass represents the edible ingredient.",
-      "retainedFraction": 1,
-      "retentionEvidence": "Charged-mass estimate; uses full retention. No cooked yield or measured losses."
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
+        "per100g": {
+          "carbohydrate": 0.3,
+          "fibre": 0,
+          "polyols": 0,
+          "protein": 12.61,
+          "fat": 9.24
+        }
+      }
     },
     {
+      "item": "hienoa mantelijauhoa",
       "amount": 192,
       "unit": "g",
-      "item": "hienoa mantelijauhoa",
+      "state": "RAW",
+      "matchEvidence": "Fineli 379 MANTELI.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
       "record": {
-        "id": "fineli-379",
+        "id": "fineli-379-release-20",
         "name": "MANTELI",
-        "sourceUrl": "https://fineli.fi/fineli/fi/elintarvikkeet/379",
-        "retrievedAt": "2026-11-15",
-        "licence": "THL Fineli Release 20, CC BY 4.0",
-        "state": "finely ground whole almonds",
-        "basis": "per100g-as-sold",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/379",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "RAW",
+        "basis": "per100g-edible",
         "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 6.6,
+          "FIBT": 7.2,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
         "per100g": {
           "carbohydrate": 6.6,
           "fibre": 7.2,
-          "polyols": 0.0,
+          "polyols": 0,
           "protein": 24.06,
           "fat": 51.24
-        },
-        "polyolsSourceVerified": true,
-        "polyolsEvidence": "Reported sugar alcohol value in pinned Fineli Release 20."
-      },
-      "state": "finely ground whole almonds",
-      "matchEvidence": "Generic almonds are a proxy for full-fat, finely ground almond flour.",
-      "edibleFraction": 1,
-      "edibleEvidence": "Charged mass represents the edible ingredient.",
-      "retainedFraction": 1,
-      "retentionEvidence": "Charged-mass estimate; uses full retention. No cooked yield or measured losses."
+        }
+      }
     },
     {
+      "item": "makeuttamatonta kaakaojauhetta",
       "amount": 42,
       "unit": "g",
-      "item": "makeuttamatonta kaakaojauhetta",
+      "state": "IND",
+      "matchEvidence": "Fineli 20 KAAKAOJAUHE, EI LISÄTTYÄ SOKERIA. Unsweetened cocoa powder.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
       "record": {
-        "id": "fineli-20",
+        "id": "fineli-20-release-20",
         "name": "KAAKAOJAUHE, EI LISÄTTYÄ SOKERIA",
-        "sourceUrl": "https://fineli.fi/fineli/fi/elintarvikkeet/20",
-        "retrievedAt": "2026-11-15",
-        "licence": "THL Fineli Release 20, CC BY 4.0",
-        "state": "dry unsweetened cocoa powder",
-        "basis": "per100g-as-sold",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/20",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "IND",
+        "basis": "per100g-edible",
         "carbohydrateDefinition": "EU_AVAILABLE",
-        "per100g": {
-          "carbohydrate": 11.0,
-          "fibre": 30.4,
-          "polyols": 0.0,
-          "protein": 18.5,
-          "fat": 21.7
+        "componentValues": {
+          "CHO": 11,
+          "FIBT": 30.4,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
         },
         "polyolsSourceVerified": true,
-        "polyolsEvidence": "Reported sugar alcohol value in pinned Fineli Release 20."
-      },
-      "state": "dry unsweetened cocoa powder",
-      "matchEvidence": "Generic unsweetened cocoa powder.",
-      "edibleFraction": 1,
-      "edibleEvidence": "Charged mass represents the edible ingredient.",
-      "retainedFraction": 1,
-      "retentionEvidence": "Charged-mass estimate; uses full retention. No cooked yield or measured losses."
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
+        "per100g": {
+          "carbohydrate": 11,
+          "fibre": 30.4,
+          "polyols": 0,
+          "protein": 18.5,
+          "fat": 21.7
+        }
+      }
     },
     {
+      "item": "juoksevaa hunajaa",
       "amount": 168,
       "unit": "g",
-      "item": "juoksevaa hunajaa",
+      "state": "raw-fineli-4",
+      "matchEvidence": "HUNAJA + AFCD F004380 polyol reference: Fineli 4 leaves polyols blank. AFCD Release 3 F004380 (Honey) reports the same available carbohydrate with and without sugar alcohols, a difference of 0 g/100 g, and is used as the polyol reference for this food. Carbohydrate, fibre, protein and fat are Fineli 4 values.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
       "record": {
-        "id": "fineli-4",
-        "name": "HUNAJA",
-        "sourceUrl": "https://fineli.fi/fineli/fi/elintarvikkeet/4",
-        "retrievedAt": "2026-11-15",
-        "licence": "THL Fineli Release 20, CC BY 4.0",
-        "state": "honey as sold",
-        "basis": "per100g-as-sold",
+        "id": "fineli-4-with-afcd-F004380-polyol-2027-01-01",
+        "name": "HUNAJA + AFCD F004380 polyol reference",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/4",
+        "retrievedAt": "2027-01-01",
+        "licence": "THL, Fineli Release 20, CC BY 4.0; FSANZ AFCD Release 3, CC BY-SA 3.0 Australia, for the polyol reference",
+        "state": "raw-fineli-4",
+        "basis": "per100g-edible",
         "carbohydrateDefinition": "EU_AVAILABLE",
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli 4 leaves polyols blank. AFCD Release 3 F004380 (Honey) reports the same available carbohydrate with and without sugar alcohols, a difference of 0 g/100 g, and is used as the polyol reference for this food. Carbohydrate, fibre, protein and fat are Fineli 4 values.",
         "per100g": {
           "carbohydrate": 80.8,
-          "fibre": 0.0,
-          "polyols": null,
+          "fibre": 0,
+          "polyols": 0,
           "protein": 0.5,
-          "fat": 0.0
-        },
-        "polyolsSourceVerified": false
-      },
-      "state": "honey as sold",
-      "matchEvidence": "Generic honey used as a proxy for runny honey.",
-      "edibleFraction": 1,
-      "edibleEvidence": "Charged mass represents the edible ingredient.",
-      "retainedFraction": 1,
-      "retentionEvidence": "Charged-mass estimate; uses full retention. No cooked yield or measured losses."
+          "fat": 0
+        }
+      }
     },
     {
+      "item": "leivinjauhetta",
       "amount": 4,
       "unit": "g",
-      "item": "leivinjauhetta",
+      "state": "drie-fineli-74",
+      "matchEvidence": "LEIVINJAUHE + AFCD F000247 polyol reference: Fineli 74 leaves polyols blank. AFCD Release 3 F000247 (Baking powder, dry powder) reports the same available carbohydrate with and without sugar alcohols, a difference of 0 g/100 g, and is used as the polyol reference for this food. Carbohydrate, fibre, protein and fat are Fineli 74 values.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
       "record": {
-        "id": "fineli-74",
-        "name": "LEIVINJAUHE",
-        "sourceUrl": "https://fineli.fi/fineli/fi/elintarvikkeet/74",
-        "retrievedAt": "2026-11-15",
-        "licence": "THL Fineli Release 20, CC BY 4.0",
-        "state": "dry baking powder",
-        "basis": "per100g-as-sold",
+        "id": "fineli-74-with-afcd-F000247-polyol-2027-01-01",
+        "name": "LEIVINJAUHE + AFCD F000247 polyol reference",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/74",
+        "retrievedAt": "2027-01-01",
+        "licence": "THL, Fineli Release 20, CC BY 4.0; FSANZ AFCD Release 3, CC BY-SA 3.0 Australia, for the polyol reference",
+        "state": "drie-fineli-74",
+        "basis": "per100g-edible",
         "carbohydrateDefinition": "EU_AVAILABLE",
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli 74 leaves polyols blank. AFCD Release 3 F000247 (Baking powder, dry powder) reports the same available carbohydrate with and without sugar alcohols, a difference of 0 g/100 g, and is used as the polyol reference for this food. Carbohydrate, fibre, protein and fat are Fineli 74 values.",
         "per100g": {
           "carbohydrate": 37.8,
           "fibre": 0.5,
-          "polyols": null,
+          "polyols": 0,
           "protein": 5.2,
-          "fat": 0.0
-        },
-        "polyolsSourceVerified": false
-      },
-      "state": "dry baking powder",
-      "matchEvidence": "Generic baking powder; composition varies by brand.",
-      "edibleFraction": 1,
-      "edibleEvidence": "Charged mass represents the edible ingredient.",
-      "retainedFraction": 1,
-      "retentionEvidence": "Charged-mass estimate; uses full retention. No cooked yield or measured losses."
+          "fat": 0
+        }
+      }
     }
   ]
 }

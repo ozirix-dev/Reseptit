@@ -44,6 +44,11 @@ ingredients:
   - amount: 4
     unit: g
     item: "salt"
+carbs_net_per_serving_g: 20.87
+carbs_total_per_serving_g: 32.54
+protein_per_serving_g: 10.75
+fat_per_serving_g: 6.18
+
 ---
 
 # Tomatgryta med vita bönor
@@ -61,4 +66,4 @@ Konserverade bönor gör tomatgrytan snabb. Vitlök och oregano smaksätter sås
 - Väg bönorna efter sköljning och avrinning.
 - Jämförelsekälla för tillagningen: https://www.k-ruoka.fi/reseptit/helppo-papupata
 
-- Det gick inte att fastställa tillförlitliga näringsvärden per portion.
+- Tillgängliga näringsvärden per portion är uppskattningar utifrån ingredienserna.

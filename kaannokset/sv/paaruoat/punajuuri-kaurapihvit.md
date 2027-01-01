@@ -38,6 +38,11 @@ ingredients:
   - amount: 25
     unit: g
     item: "rapsolja till stekning"
+carbs_net_per_serving_g: 23.96
+carbs_total_per_serving_g: 29.48
+protein_per_serving_g: 8.09
+fat_per_serving_g: 11.07
+
 ---
 
 # Rödbetsbiffar med havre
@@ -55,4 +60,4 @@ Kokta rödbetor ger biffarna färg och havregrynen binder smeten. Receptet ger c
 - Innehåller havre och ägg.
 - Jämförelsekälla för tillagningen: https://www.martat.fi/reseptit/kauraiset-kasvispihvit/
 
-- Det gick inte att fastställa tillförlitliga näringsvärden per portion.
+- Tillgängliga näringsvärden per portion är uppskattningar utifrån ingredienserna.

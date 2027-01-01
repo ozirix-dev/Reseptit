@@ -29,6 +29,11 @@ ingredients:
   - amount: 4
     unit: g
     item: "เกลือ"
+carbs_net_per_serving_g: 28.17
+carbs_total_per_serving_g: 30.5
+protein_per_serving_g: 3.84
+fat_per_serving_g: 4.36
+
 ---
 
 # มันฝรั่งบดครีม
@@ -46,4 +51,4 @@ ingredients:
 - มีนม เทน้ำต้มมันฝรั่งทิ้ง ไม่รวมในหนึ่งที่
 - แหล่งอ้างอิงสำหรับเปรียบเทียบวิธีทำ: https://www.valio.fi/reseptit/perunamuusi-ruokakermalla/
 
-- ยังระบุข้อมูลโภชนาการต่อหนึ่งที่อย่างน่าเชื่อถือไม่ได้
+- ข้อมูลโภชนาการที่แสดงเป็นค่าประมาณต่อหนึ่งที่จากส่วนผสม

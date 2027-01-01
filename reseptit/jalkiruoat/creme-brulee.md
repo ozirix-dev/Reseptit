@@ -9,10 +9,10 @@ servings: 4
 time_total_min: 240
 difficulty: "keskitaso"
 main_ingredient: ["kerma"]
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 18.24
+carbs_total_per_serving_g: 18.24
+protein_per_serving_g: 5.49
+fat_per_serving_g: 37.56
 translation_languages: ["en","sv","th"]
 translation_status: {"en":"draft","sv":"draft","th":"draft"}
 image:
@@ -62,6 +62,6 @@ Vaniljainen kermavanukas ja ohut rapsahtava karamellipinta.
 
 - Kokonaisaika 240 min on arvio. Paisto ja jäähdytys voivat pidentää aikaa. Anna vanukkaiden olla jääkaapissa vähintään 3 tuntia.
 - Sisältää maitoa ja kananmunaa. Käytä vain keittiöpolttimeksi tarkoitettua välinettä valmistajan ohjeella.
-- Ravintoarvoja ei näytetä, koska laskennan lähtötietoja ei ole vielä vahvistettu. Glykeemistä kuormaa (GK) ei ole määritetty.
+- Saatavilla olevat ravintoarvot ovat ainesosiin perustuvia arvioita annosta kohti. Glykeemistä kuormaa (GK) ei ole määritetty.
 - Vertailulähde: https://www.valio.fi/reseptit/creme-brulee/
 - Vertailulähde: https://www.bbcgoodfood.com/recipes/cambridge-burnt-creams

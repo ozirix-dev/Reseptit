@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "pinaatti-ricottacannelloni",
   "source_path": "reseptit/paaruoat/pinaatti-ricottacannelloni.md",
-  "source_sha256": "c3a9a166feff6ed747e718f62d69eef57b4a78fd3957ab9b62020e54755abdfb",
+  "source_sha256": "fc4f79be0cd58a467d925d681eb83271ee5d2f70adbc4f0eb60b1002eb21a5b6",
   "decision": "approved",
   "reviewed_by": "Chat 2",
   "reviewed_at": "2026-11-26",
@@ -71,29 +71,29 @@
         "path": "reseptit/paaruoat/pinaatti-ricottacannelloni.md",
         "language": "fi",
         "slug": "pinaatti-ricottacannelloni",
-        "sha256": "c3a9a166feff6ed747e718f62d69eef57b4a78fd3957ab9b62020e54755abdfb",
-        "semantic_sha256": "ff6c001f77eaf1b81b248f89a88037b0faf0ad5b1b68d00763d35dbd9c5a0e6b"
+        "sha256": "fc4f79be0cd58a467d925d681eb83271ee5d2f70adbc4f0eb60b1002eb21a5b6",
+        "semantic_sha256": "fd8ef781ac8544e9496b8fd92f2a56676fd76889f1ef41d6088cf18ea491edf2"
       },
       {
         "path": "kaannokset/en/paaruoat/pinaatti-ricottacannelloni.md",
         "language": "en",
         "slug": "pinaatti-ricottacannelloni-en",
-        "sha256": "843f96215c565ce8d300d8729fc5539f31b93aff9f8680b25ad0fa0d9774a2b7",
-        "semantic_sha256": "78861feefd2fa928fa4564f0b3f07c1e68ccc320a630c1ccd42b0c6b1d2e4fe2"
+        "sha256": "200de490e906a5e119bb1821666c27f1f551ba4a4688da8c478ca72586aa0fa6",
+        "semantic_sha256": "74b0bdf6399ac946b3d6e25c7bd8742203b7a35fee5667eb561a3aa75475220b"
       },
       {
         "path": "kaannokset/sv/paaruoat/pinaatti-ricottacannelloni.md",
         "language": "sv",
         "slug": "pinaatti-ricottacannelloni-sv",
-        "sha256": "7a5ee6d6630f1a9b40334cce2f57daf269f173a6591c0b00a87598078ac139cc",
-        "semantic_sha256": "b1605084cab7175232cc2746b152fe70b712924ca8634602631e19c6a67df29e"
+        "sha256": "428698af7104c01174d4799a4c607493ffe0ded2000aa0703a2fcc80515d2e54",
+        "semantic_sha256": "3c82d1ebe0871156118059eedd55bdf058450c7405e734cc4ddadd7d51ee07fd"
       },
       {
         "path": "kaannokset/th/paaruoat/pinaatti-ricottacannelloni.md",
         "language": "th",
         "slug": "pinaatti-ricottacannelloni-th",
-        "sha256": "9d0aea706afe36ceb69ca9a1a1d8f19b466f7c9027ea9b177a1e945be518b1af",
-        "semantic_sha256": "3d2f2d33163b31534d9487437a59ff76afbdbbce7bca5978e125344e8cc7e924"
+        "sha256": "6880994875cd510095c36d24ed60d10b2b2c2584ebc1bdc34e043bf78a28581f",
+        "semantic_sha256": "4b9b147ece405280cb21b0c1f4020594219a85f2a8fa7116e06647af33fb86ba"
       }
     ]
   },
@@ -120,7 +120,7 @@
     },
     "nutrition": {
       "status": "pass",
-      "notes": "250g tuoreiden munalasagnelevyjen tuotekoostumus, ricotta/mascarpone/kova juusto, 500g pinaatin puristushävikki, passatan tilavuusmassa, iso muna."
+      "notes": "Makroarvot ovat yleisiin elintarviketietoihin perustuvia arvioita, eivät varmennettuja tuotearvoja. Laskelma ja arvio päivitettiin 2027-01-01."
     },
     "glycemic": {
       "status": "unavailable",
@@ -132,5 +132,15 @@
     "reviewed_at": "2026-11-26",
     "scope": "FI, EN, SV ja TH yhdessä. Täsmärevision katselmointi ja sisällöltään rajattu julkaisutilan muutos.",
     "findings": []
+  },
+  "nutrition_update": {
+    "reviewed_at": "2027-01-01",
+    "reviewer": "Claude-arvioagentti, ei muutoksen tekijä; käynnistetty tekijän istunnosta",
+    "url": "https://github.com/ozirix-dev/Reseptit/pull/1264#issuecomment-8274915481",
+    "head": "de329b3dd10284eac997c04d07fb0b81c94db5cc",
+    "decision": "PUBLISH_ESTIMATES",
+    "scope": "Neljä makrokenttää ja niihin liittyvä huomautus. Muut tarkistukset säilyvät aiemman arvion mukaisina. Aiempi päätös arvojen pidättämisestä korvautuu.",
+    "calculation_sha256": "20ff28972caedca0e82d992dec5bd5e394b9ae81cbc6e28e056412e28ddae57f",
+    "previous_source_sha256": "c3a9a166feff6ed747e718f62d69eef57b4a78fd3957ab9b62020e54755abdfb"
   }
 }

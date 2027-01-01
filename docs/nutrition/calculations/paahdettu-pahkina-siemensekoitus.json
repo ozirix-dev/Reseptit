@@ -1,118 +1,166 @@
 {
   "recipeId": "paahdettu-pahkina-siemensekoitus",
   "sourceHash": "c3dea1335905e8c0a2ab16a48e76bd7c2c87c2fe1593d681b4baf4e485d8a671",
-  "calculatedAt": "2026-11-25",
+  "calculatedAt": "2027-01-01",
+  "batchId": "batch-33322",
   "servings": 12,
-  "scope": "Kolmen perusainesosan osasumma. Öljyssä paahdettu maapähkinä yhtenä tuotetyyppinä ja täysi öljyretentio skenaariona. Mausteet ulkopuolella. Ei julkaistava annosarvio.",
+  "scope": "Raw-ingredient estimate for the recipe as published, divided into equal servings. Generic food rows represent unnamed products. Kitchen measures, cooking losses and serving yield were not weighed.",
   "reviewerStatus": "AUTOMATED ONLY",
   "carbohydrateOutput": "AVAILABLE_EXCLUDING_FIBRE",
   "ingredients": [
     {
+      "item": "paahdettuja suolaamattomia maapähkinöitä",
       "amount": 145,
       "unit": "g",
-      "item": "paahdettuja suolaamattomia maapähkinöitä",
-      "state": "Suolaamaton öljyssä paahdettu kuoreton maapähkinä, yksi mahdollinen paahdetun maapähkinän tyyppi",
-      "matchEvidence": "Suolaamaton öljyssä paahdettu kuoreton maapähkinä, yksi mahdollinen paahdetun maapähkinän tyyppi",
+      "state": "as listed in AFCD: Nut, peanut, without skin, roasted, with oil, unsalted",
+      "matchEvidence": "AFCD Nut, peanut, without skin, roasted, with oil, unsalted. Oil-roasted unsalted peanuts as a proxy for roasted unsalted peanuts.",
       "edibleFraction": 1,
-      "edibleEvidence": "Reseptissä käytetty syötävä raaka-aine.",
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
       "retainedFraction": 1,
-      "retentionEvidence": "Lähtömäärien vertailuskenaario; pellille jäävää öljyä ei mitattu.",
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
       "record": {
         "id": "afcd-F006110-release-3",
         "name": "Nut, peanut, without skin, roasted, with oil, unsalted",
-        "sourceUrl": "https://www.foodstandards.gov.au/science-data/food-nutrient-databases/afcd/data-files",
-        "licence": "FSANZ AFCD Release 3, CC BY-SA 3.0 Australia, Australian-data limitation applies",
+        "sourceUrl": "https://www.foodstandards.gov.au/science-data/monitoringnutrition/afcd",
+        "retrievedAt": "2026-10-24",
+        "licence": "FSANZ AFCD Release 3; CC BY-SA 3.0 Australia; Australian data limitation applies",
+        "state": "as listed in AFCD: Nut, peanut, without skin, roasted, with oil, unsalted",
         "basis": "per100g-as-sold",
-        "state": "Suolaamaton öljyssä paahdettu kuoreton maapähkinä, yksi mahdollinen paahdetun maapähkinän tyyppi",
-        "retrievedAt": "2026-11-25",
         "carbohydrateDefinition": "EU_AVAILABLE",
         "polyolsSourceVerified": true,
         "polyolsEvidence": "AFCD paired available carbohydrate with/without sugar alcohols",
         "per100g": {
           "carbohydrate": 14.1,
-          "polyols": 0,
           "fibre": 6.2,
-          "fat": 52.8,
-          "protein": 25.1
+          "polyols": 0,
+          "protein": 25.1,
+          "fat": 52.8
         }
       }
     },
     {
+      "item": "kuorittuja kurpitsansiemeniä",
       "amount": 125,
       "unit": "g",
-      "item": "kuorittuja kurpitsansiemeniä",
-      "state": "Kuorittu kurpitsansiemen ennen paahtoa",
-      "matchEvidence": "Kuorittu kurpitsansiemen ennen paahtoa",
+      "state": "as listed in AFCD: Seed, pumpkin, hulled & dried",
+      "matchEvidence": "AFCD Seed, pumpkin, hulled & dried.",
       "edibleFraction": 1,
-      "edibleEvidence": "Reseptissä käytetty syötävä raaka-aine.",
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
       "retainedFraction": 1,
-      "retentionEvidence": "Lähtömäärien vertailuskenaario; pellille jäävää öljyä ei mitattu.",
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
       "record": {
-        "id": "fineli-31211-release-20",
-        "name": "KURPITSANSIEMEN",
-        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/31211",
-        "licence": "THL Fineli Release 20, CC BY 4.0",
-        "basis": "per100g-edible",
-        "state": "Kuorittu kurpitsansiemen ennen paahtoa",
-        "retrievedAt": "2026-11-25",
+        "id": "afcd-F008212-release-3",
+        "name": "Seed, pumpkin, hulled & dried",
+        "sourceUrl": "https://www.foodstandards.gov.au/science-data/monitoringnutrition/afcd",
+        "retrievedAt": "2026-10-24",
+        "licence": "FSANZ AFCD Release 3; CC BY-SA 3.0 Australia; Australian data limitation applies",
+        "state": "as listed in AFCD: Seed, pumpkin, hulled & dried",
+        "basis": "per100g-as-sold",
         "carbohydrateDefinition": "EU_AVAILABLE",
         "polyolsSourceVerified": true,
-        "polyolsEvidence": "Fineli Release 20 SUGOH",
+        "polyolsEvidence": "AFCD paired available carbohydrate with/without sugar alcohols",
         "per100g": {
-          "carbohydrate": 2.88,
+          "carbohydrate": 2.1,
+          "fibre": 4.6,
           "polyols": 0,
-          "fibre": null,
-          "fat": 48,
-          "protein": 35.1
+          "protein": 30.2,
+          "fat": 45
         }
       }
     },
     {
+      "item": "rypsiöljyä",
       "amount": 30,
       "unit": "ml",
-      "item": "rypsiöljyä",
-      "state": "Rypsiöljy, skenaariossa koko mitattu määrä jää annoksiin",
-      "matchEvidence": "Rypsiöljy, skenaariossa koko mitattu määrä jää annoksiin",
-      "edibleFraction": 1,
-      "edibleEvidence": "Reseptissä käytetty syötävä raaka-aine.",
-      "retainedFraction": 1,
-      "retentionEvidence": "Lähtömäärien vertailuskenaario; pellille jäävää öljyä ei mitattu.",
+      "state": "IND",
+      "matchEvidence": "Fineli 541 RUOKAÖLJY KESKIARVO, 87 % RYPSI- 8 % AURINGONKUKKA- JA 5% OLIIVIÖLJY. Rapeseed-based cooking oil.",
       "gramsPerUnit": 0.9,
-      "conversionEvidence": "Fineli 535: 15 ml = 13.5 g (90 g/dl)",
+      "conversionEvidence": "Fineli portion mass: 1 ml = 0.9 g. Estimated household measure, not weighed.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed fat is counted as eaten. Fat left in the pan or dish is an unmeasured loss.",
       "record": {
-        "id": "fineli-535-release-20",
-        "name": "RYPSIÖLJY",
-        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/535",
-        "licence": "THL Fineli Release 20, CC BY 4.0",
+        "id": "fineli-541-release-20",
+        "name": "RUOKAÖLJY KESKIARVO, 87 % RYPSI- 8 % AURINGONKUKKA- JA 5% OLIIVIÖLJY",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/541",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "IND",
         "basis": "per100g-edible",
-        "state": "Rypsiöljy, skenaariossa koko mitattu määrä jää annoksiin",
-        "retrievedAt": "2026-11-25",
         "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 0,
+          "FIBT": 0,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
         "polyolsSourceVerified": true,
-        "polyolsEvidence": "Fineli Release 20 SUGOH",
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
         "per100g": {
           "carbohydrate": 0,
-          "polyols": 0,
           "fibre": 0,
-          "fat": 100,
-          "protein": 0
+          "polyols": 0,
+          "protein": 0,
+          "fat": 99.9
         }
       }
     },
     {
+      "item": "cayennepippuria",
       "amount": 0.5,
       "unit": "tl",
-      "item": "cayennepippuria",
-      "excludedReason": "Cayennen tarkka tuotetieto puuttuu, ei lasketa perusainesosien osasummaan."
+      "state": "as listed in AFCD: Chilli (chili), dried, ground",
+      "matchEvidence": "AFCD Chilli (chili), dried, ground.",
+      "gramsPerUnit": 2,
+      "conversionEvidence": "Estimated mass of this kitchen measure: 1 tl = 2 g. Estimated household measure, not weighed.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "afcd-F002893-release-3",
+        "name": "Chilli (chili), dried, ground",
+        "sourceUrl": "https://www.foodstandards.gov.au/science-data/monitoringnutrition/afcd",
+        "retrievedAt": "2026-10-24",
+        "licence": "FSANZ AFCD Release 3; CC BY-SA 3.0 Australia; Australian data limitation applies",
+        "state": "as listed in AFCD: Chilli (chili), dried, ground",
+        "basis": "per100g-as-sold",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "AFCD paired available carbohydrate with/without sugar alcohols",
+        "per100g": {
+          "carbohydrate": 12.9,
+          "fibre": 34.2,
+          "polyols": 0,
+          "protein": 12.3,
+          "fat": 14.3
+        }
+      }
     },
     {
+      "item": "hienoa suolaa",
       "amount": 5,
       "unit": "g",
-      "item": "hienoa suolaa",
-      "excludedReason": "Lisätty suola rajataan perusainesosien osasummasta."
+      "state": "excluded",
+      "matchEvidence": "Salt contains none of the four macronutrients.",
+      "edibleFraction": 1,
+      "edibleEvidence": "Ingredient basis is the documented edible amount",
+      "retainedFraction": 1,
+      "retentionEvidence": "All ingredient mass is included; no discarded cooking liquid or fat",
+      "excludedReason": "Salt",
+      "omissionImpactUpperBoundPerServing": {
+        "kcal": 0,
+        "netCarbohydrate": 0,
+        "totalCarbohydrate": 0,
+        "protein": 0,
+        "fat": 0
+      },
+      "omissionImpactEvidence": "Contains no carbohydrate, fibre, polyols, protein or fat."
     }
-  ],
-  "publicationStatus": "WITHHELD_SOURCE_INCOMPLETE",
-  "withholdingReason": "Saatavilla olevan hiilihydraatin, proteiinin ja rasvan laskentaskenaario on tehty öljyssä paahdetulle vertailupähkinälle. Tuotetyyppi, kurpitsansiemenen kuitu ja pellille jäävä öljyosuus estävät julkiset arvot.",
-  "batchId": "batch-33310"
+  ]
 }

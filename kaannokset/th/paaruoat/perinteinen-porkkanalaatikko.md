@@ -52,6 +52,11 @@ ingredients:
   - amount: 0.5
     unit: "g"
     item: "ลูกจันทน์เทศป่น"
+carbs_net_per_serving_g: 23.07
+carbs_total_per_serving_g: 26.43
+protein_per_serving_g: 4.11
+fat_per_serving_g: 5.81
+
 ---
 
 # แครอตอบกับข้าวแบบฟินแลนด์
@@ -70,4 +75,4 @@ ingredients:
 - มีนมและไข่
 - แหล่งข้อมูลเปรียบเทียบ (เป็นสูตรคนละรูปแบบ): https://www.martat.fi/reseptit/porkkanalaatikko/ ja / and https://www.k-ruoka.fi/reseptit/porkkanalaatikko-soseesta
 
-- ยังระบุข้อมูลโภชนาการต่อหนึ่งที่อย่างน่าเชื่อถือไม่ได้
+- ข้อมูลโภชนาการที่แสดงเป็นค่าประมาณต่อหนึ่งที่จากส่วนผสม

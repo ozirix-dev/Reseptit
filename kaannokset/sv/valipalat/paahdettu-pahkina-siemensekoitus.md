@@ -34,10 +34,10 @@ ingredients:
   - amount: 5
     unit: "g"
     item: "fint salt"
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 1.93
+carbs_total_per_serving_g: 3.19
+protein_per_serving_g: 6.19
+fat_per_serving_g: 13.33
 ---
 
 # Rostad jordnöts- och fröblandning

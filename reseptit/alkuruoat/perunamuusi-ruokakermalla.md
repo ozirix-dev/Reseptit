@@ -28,6 +28,11 @@ ingredients:
   - amount: 4
     unit: g
     item: "suolaa"
+carbs_net_per_serving_g: 28.17
+carbs_total_per_serving_g: 30.5
+protein_per_serving_g: 3.84
+fat_per_serving_g: 4.36
+
 ---
 
 # Kermainen perunamuusi
@@ -45,4 +50,4 @@ Kuohkea muusi syntyy jauhoisesta perunasta ja lämpimästä ruokakermasta. Muusi
 - Sisältää maitoa. Keitinvesi valutetaan pois eikä kuulu annokseen.
 - Valmistuksen vertailulähde: https://www.valio.fi/reseptit/perunamuusi-ruokakermalla/
 
-- Annoksen ravintoarvoja ei voitu määrittää luotettavasti.
+- Saatavilla olevat ravintoarvot ovat ainesosiin perustuvia arvioita annosta kohti.

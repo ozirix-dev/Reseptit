@@ -33,10 +33,10 @@ image:
   alt: "Thin cucumber slices and wakame in a glass bowl"
   width: 1536
   height: 1024
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 4.12
+carbs_total_per_serving_g: 5
+protein_per_serving_g: 0.52
+fat_per_serving_g: 0.08
 ---
 
 # Japanese cucumber and wakame salad (sunomono)
@@ -53,6 +53,6 @@ Thin cucumbers and wakame are dressed with sweet-sour rice vinegar.
 
 ## Notes
 
-- Nutrition values are withheld because a complete set of ingredient data could not be verified.
+- Available nutrition values are ingredient-based estimates per serving.
 - A reliable glycemic load estimate is not available.
 - The image is an AI-generated illustration. [Recipe source](https://www.justonecookbook.com/sunomono-with-cucumber-and-wakame/)

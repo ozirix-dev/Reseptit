@@ -42,10 +42,10 @@ image:
   alt: "Chicken, onion and set egg over rice"
   width: 1536
   height: 1024
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 67.18
+carbs_total_per_serving_g: 69.02
+protein_per_serving_g: 37.68
+fat_per_serving_g: 10.24
 ---
 
 # Japanese chicken and egg rice bowl (oyakodon)
@@ -63,6 +63,6 @@ Chicken, onion and egg cook in a sweet-savoury dashi broth and are served over r
 ## Notes
 
 - Contains egg, fish, soy, wheat.
-- Nutrition values are withheld because a complete set of ingredient data could not be verified.
+- Available nutrition values are ingredient-based estimates per serving.
 - A reliable glycemic load estimate is not available.
 - The image is an AI-generated illustration. [Recipe source](https://www.justonecookbook.com/oyakodon/)

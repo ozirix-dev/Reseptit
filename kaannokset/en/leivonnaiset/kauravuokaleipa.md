@@ -52,10 +52,10 @@ ingredients:
   - amount: 9
     unit: "g"
     item: "rolled oats for topping"
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 23.31
+carbs_total_per_serving_g: 24.78
+protein_per_serving_g: 4.29
+fat_per_serving_g: 2.99
 ---
 
 # Oatmeal loaf

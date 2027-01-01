@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "tomaatti-valkopapupata",
   "source_path": "reseptit/paaruoat/tomaatti-valkopapupata.md",
-  "source_sha256": "cfa6b7c8a2088bf7918e5124df48947fbdc02c4d336bc3be332b902b316bf143",
+  "source_sha256": "8c76151480b6fe34f0c2a5f1571c8d6790d1e5038954305f64cbd8d87d789dd1",
   "decision": "approved",
   "reviewed_by": "Chat-2",
   "reviewed_at": "2026-11-25",
@@ -36,7 +36,7 @@
     },
     "nutrition": {
       "status": "pass",
-      "notes": "Kaikki neljä arvoa pidätetään. Valutettujen tölkkipapujen tarkka koostumus puuttuu, samoin oreganon kuitu/polyolit."
+      "notes": "Makroarvot ovat yleisiin elintarviketietoihin perustuvia arvioita, eivät varmennettuja tuotearvoja. Laskelma ja arvio päivitettiin 2027-01-01."
     },
     "glycemic": {
       "status": "unavailable",
@@ -98,30 +98,40 @@
         "path": "kaannokset/en/paaruoat/tomaatti-valkopapupata.md",
         "language": "en",
         "slug": "tomaatti-valkopapupata-en",
-        "sha256": "2be295e7231527c00cb509baa9dfa7a4280da91ed10381f78a768b0274909995",
-        "semantic_sha256": "a718be321dbcbf3f399f505c81feab9bfd70a2c4c17b6d0dc09f40574f054e93"
+        "sha256": "49d83ef8446adf56dc26647410999dd565cf0d73d9c5e61551fa20cde395cb76",
+        "semantic_sha256": "672e4d61d4bf9a7a6819b11864092edf7f8ffa1f244f55d3ebf0e2a7601ca0cc"
       },
       {
         "path": "kaannokset/sv/paaruoat/tomaatti-valkopapupata.md",
         "language": "sv",
         "slug": "tomaatti-valkopapupata-sv",
-        "sha256": "7b02fc136b9806ddb222c0e5f023b23d0413c8d090c9b22314e45d41bd9d2c96",
-        "semantic_sha256": "0fa574d09497ed308e374c66f20f4121f3da716ab6d73aac50678faa8f0ce18c"
+        "sha256": "3e0081f94d929cb507c744f4bff0edf5776aeb32ae0ca7ddb114a046547a8847",
+        "semantic_sha256": "c149ff2f2a7a3a4a1d0f77079423bed9d2b293006e79e4c21a4fd41eb802bf17"
       },
       {
         "path": "kaannokset/th/paaruoat/tomaatti-valkopapupata.md",
         "language": "th",
         "slug": "tomaatti-valkopapupata-th",
-        "sha256": "eb84107acbe1c4c2644655aa1d662d41d731d96f721aaab4f9a09f6a24c32d7e",
-        "semantic_sha256": "d84293beb93854f1dd5482ba62db6f8771c66ddf95cca4b5d13affb2721dc5cf"
+        "sha256": "6a2846a15573e7dac3c149a88fac33d4d5977db2750900c5563bb1bea5ab66d9",
+        "semantic_sha256": "a00df701888497131bbf2ab641d25bd75e3894ad709171da4d5f86e3d99ddbb6"
       },
       {
         "path": "reseptit/paaruoat/tomaatti-valkopapupata.md",
         "language": "fi",
         "slug": "tomaatti-valkopapupata",
-        "sha256": "cfa6b7c8a2088bf7918e5124df48947fbdc02c4d336bc3be332b902b316bf143",
-        "semantic_sha256": "11d0b75ac4b2111d21844708d85fd9737b0db955afa6f5f63c95868c5078a1ea"
+        "sha256": "8c76151480b6fe34f0c2a5f1571c8d6790d1e5038954305f64cbd8d87d789dd1",
+        "semantic_sha256": "356a06cee07e521480cf741fa2b7cc24d215f61a49e2134d7dd528f32fed4466"
       }
     ]
+  },
+  "nutrition_update": {
+    "reviewed_at": "2027-01-01",
+    "reviewer": "Claude-arvioagentti, ei muutoksen tekijä; käynnistetty tekijän istunnosta",
+    "url": "https://github.com/ozirix-dev/Reseptit/pull/1264#issuecomment-8274915481",
+    "head": "de329b3dd10284eac997c04d07fb0b81c94db5cc",
+    "decision": "PUBLISH_ESTIMATES",
+    "scope": "Neljä makrokenttää ja niihin liittyvä huomautus. Muut tarkistukset säilyvät aiemman arvion mukaisina. Aiempi päätös arvojen pidättämisestä korvautuu.",
+    "calculation_sha256": "abe33ee1a0c2e5dfe8d08e07abe7f199cd19f242747f113b036d13f3d6f8b8ff",
+    "previous_source_sha256": "cfa6b7c8a2088bf7918e5124df48947fbdc02c4d336bc3be332b902b316bf143"
   }
 }

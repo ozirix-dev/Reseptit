@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "omena-kanelikaurapatukat",
   "source_path": "reseptit/valipalat/omena-kanelikaurapatukat.md",
-  "source_sha256": "0cc477381514c2e9d7770cb37bb060a27f978088cf5ff2239b2018c3224826f4",
+  "source_sha256": "e87285d10e36a0167d491c085d48b03923a3bf806415c19ac7198ca6b60acdec",
   "decision": "approved",
   "reviewed_by": "Kokki-Codex",
   "reviewed_at": "2026-11-25",
@@ -36,7 +36,7 @@
     },
     "nutrition": {
       "status": "pass",
-      "notes": "Kananmunien syötävä massa ja vaahterasiirapin lähderivi puuttuvat tämän punnitun sovituksen kanonisesta laskennasta. Kaikki neljä arvoa jäävät määrittämättömiksi."
+      "notes": "Makroarvot ovat yleisiin elintarviketietoihin perustuvia arvioita, eivät varmennettuja tuotearvoja. Laskelma ja arvio päivitettiin 2027-01-01."
     },
     "glycemic": {
       "status": "unavailable",
@@ -106,31 +106,41 @@
         "path": "reseptit/valipalat/omena-kanelikaurapatukat.md",
         "language": "fi",
         "slug": "omena-kanelikaurapatukat",
-        "sha256": "0cc477381514c2e9d7770cb37bb060a27f978088cf5ff2239b2018c3224826f4",
-        "semantic_sha256": "25b849a254ab179b37f12848e3e0346a9ec8d290997e8f44a843992c37aec49e"
+        "sha256": "e87285d10e36a0167d491c085d48b03923a3bf806415c19ac7198ca6b60acdec",
+        "semantic_sha256": "be686af347b803db16278dd9ecf4efd136b6562b6ffdb549cfa3f9c532246c45"
       },
       {
         "path": "kaannokset/en/valipalat/omena-kanelikaurapatukat.md",
         "language": "en",
         "slug": "omena-kanelikaurapatukat-en",
-        "sha256": "5ea4f144c90b49b572602bb897d6d0310f573f8c1fee494ef5dd7ad22ae73378",
-        "semantic_sha256": "b2ba80368462216a3bcfa872eb96d9b1cf77cad13e568a5c7962df6578db277d"
+        "sha256": "d6dbb5b47e60e4fe5bd0961c6046920bad6e5b37a0aa084ccc67e6b31b1cc30e",
+        "semantic_sha256": "e355738e9905a9da4103299d45113bc3500e912902e97d9bcd62c6f578282a27"
       },
       {
         "path": "kaannokset/sv/valipalat/omena-kanelikaurapatukat.md",
         "language": "sv",
         "slug": "omena-kanelikaurapatukat-sv",
-        "sha256": "417cfcda67f9116cfcd26b05754c6db1ecff263b8b5262336dd92f6c92c5ecc8",
-        "semantic_sha256": "54b886bab85630abc4624aaeab5b249fcd1264ebfc9d0862b97ec9e1e0034a33"
+        "sha256": "ac67bd7c6458eee982d376f3e61c3fe677f920401c4978a5eef20e8c4a8fd7f9",
+        "semantic_sha256": "260b42a2314300eb3e325ff400d36994bc8300592869c480f7329410d9c6e94f"
       },
       {
         "path": "kaannokset/th/valipalat/omena-kanelikaurapatukat.md",
         "language": "th",
         "slug": "omena-kanelikaurapatukat-th",
-        "sha256": "b79f0447649b01bbd22c59aa9d64c9ce3cb387bac130a554e5e8fe83cd99c99a",
-        "semantic_sha256": "00eab0c25da728a3ab0718bae82167d2f020adb825ff8e040a825f3660cb39b1"
+        "sha256": "7b2b729473ad2e36f5c4c2f29ccc3e8e76a2db5e10ecbd41a2d34b50d3d45e4a",
+        "semantic_sha256": "69d659fbb712c18f466075e61d693574c3bb6b5f2a94a5b9dc61a7ee28e457d5"
       }
     ],
     "final_independent_delta": "pending"
+  },
+  "nutrition_update": {
+    "reviewed_at": "2027-01-01",
+    "reviewer": "Claude-arvioagentti, ei muutoksen tekijä; käynnistetty tekijän istunnosta",
+    "url": "https://github.com/ozirix-dev/Reseptit/pull/1264#issuecomment-8274915481",
+    "head": "de329b3dd10284eac997c04d07fb0b81c94db5cc",
+    "decision": "PUBLISH_ESTIMATES",
+    "scope": "Neljä makrokenttää ja niihin liittyvä huomautus. Muut tarkistukset säilyvät aiemman arvion mukaisina. Aiempi päätös arvojen pidättämisestä korvautuu.",
+    "calculation_sha256": "24c5bc5f26ff4b0025dad0129bcec9fba320dbaa41a3be54c7f954ab0916a380",
+    "previous_source_sha256": "0cc477381514c2e9d7770cb37bb060a27f978088cf5ff2239b2018c3224826f4"
   }
 }

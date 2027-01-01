@@ -43,6 +43,11 @@ ingredients:
   - amount: 5
     unit: g
     item: "suolaa"
+carbs_net_per_serving_g: 25.83
+carbs_total_per_serving_g: 31.73
+protein_per_serving_g: 5.41
+fat_per_serving_g: 9.29
+
 ---
 
 # Kaali-ohrapaistos herkkusienillä
@@ -61,4 +66,4 @@ Herkkusienet ja ohrasuurimot tekevät pehmeäksi hautuneesta kaaliuuniruoasta ru
 - Sisältää ohraa ja maitoa.
 - Valmistuksen vertailulähde: https://www.martat.fi/reseptit/kasviskaalilaatikko/
 
-- Annoksen ravintoarvoja ei voitu määrittää luotettavasti.
+- Saatavilla olevat ravintoarvot ovat ainesosiin perustuvia arvioita annosta kohti.

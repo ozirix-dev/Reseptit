@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "paahdettu-pahkina-siemensekoitus",
   "source_path": "reseptit/valipalat/paahdettu-pahkina-siemensekoitus.md",
-  "source_sha256": "8b01d8757907e126e137c9deca6b3b6711c935f5f80e35111b54a01b865eb3b9",
+  "source_sha256": "0fdb8fed772a76daebe636c9f70fa0765237c05f15d3d2e744d92bbc9530ae7a",
   "decision": "approved",
   "reviewed_by": "Kokki-Codex",
   "reviewed_at": "2026-11-25",
@@ -36,7 +36,7 @@
     },
     "nutrition": {
       "status": "pass",
-      "notes": "Saatavilla olevan hiilihydraatin, proteiinin ja rasvan laskentaskenaario on tehty öljyssä paahdetulle vertailupähkinälle. Tuotetyyppi, kurpitsansiemenen kuitu ja pellille jäävä öljyosuus estävät julkiset arvot. Kaikki neljä arvoa jäävät määrittämättömiksi."
+      "notes": "Makroarvot ovat yleisiin elintarviketietoihin perustuvia arvioita, eivät varmennettuja tuotearvoja. Laskelma ja arvio päivitettiin 2027-01-01."
     },
     "glycemic": {
       "status": "unavailable",
@@ -106,31 +106,41 @@
         "path": "reseptit/valipalat/paahdettu-pahkina-siemensekoitus.md",
         "language": "fi",
         "slug": "paahdettu-pahkina-siemensekoitus",
-        "sha256": "8b01d8757907e126e137c9deca6b3b6711c935f5f80e35111b54a01b865eb3b9",
-        "semantic_sha256": "c0e9a20bfc15c3f95149de3836eefb834d79e4951fede192be2d22a31917cbcb"
+        "sha256": "0fdb8fed772a76daebe636c9f70fa0765237c05f15d3d2e744d92bbc9530ae7a",
+        "semantic_sha256": "2b8dd2c3c219ef1b13e0539010b24127f41dadbf60755e6a83da0c4e5081af28"
       },
       {
         "path": "kaannokset/en/valipalat/paahdettu-pahkina-siemensekoitus.md",
         "language": "en",
         "slug": "paahdettu-pahkina-siemensekoitus-en",
-        "sha256": "9153df8019dce6ee689e6c4baaf634d9e4df5929dc9f71bdf5c5164e4d05732c",
-        "semantic_sha256": "7626556e738c758868f439636e9898ffafb1ed57364c939c320a12169b96fed6"
+        "sha256": "9a63225fccd1f8920244bcbf2f8e3470d0715b9fd203a8211b8650eec18024e0",
+        "semantic_sha256": "73cbeca037a6906a9c3609364cbbf5f14cdafc1935a3a5ab88878d9bcfe3dcf3"
       },
       {
         "path": "kaannokset/sv/valipalat/paahdettu-pahkina-siemensekoitus.md",
         "language": "sv",
         "slug": "paahdettu-pahkina-siemensekoitus-sv",
-        "sha256": "ca06e2c52d9689a2713330913f6f553067bd496ea56c5b772e63744448f72d24",
-        "semantic_sha256": "810a8a89e398d45bf5d863b80433a8cb2debcfc2deffc797cdad2943ebe4623c"
+        "sha256": "7297bed32fc7706ed7b782f6991a323012c993e315e7832192d5f2aa4a75ed42",
+        "semantic_sha256": "5b132341ac2ef9c190cfc61dc18b55daee02f6b350588751874ed88e8565f1ec"
       },
       {
         "path": "kaannokset/th/valipalat/paahdettu-pahkina-siemensekoitus.md",
         "language": "th",
         "slug": "paahdettu-pahkina-siemensekoitus-th",
-        "sha256": "509f836c1a386c89bba05383ac0934d3b1454e9155ebbd28104d965eb8855d80",
-        "semantic_sha256": "bb08296fb24eb1934974a66dee9db20b8082ff0c4d8efb9bafb5a68e701517c5"
+        "sha256": "4a6910c25866c1b939c8b68f7b700a0e40a3ab2417724c5ac07aca58e4978c55",
+        "semantic_sha256": "450598145a8a01bb3bc80412d353bcc7077cd477a936bd786299dbd766bdb639"
       }
     ],
     "final_independent_delta": "pending"
+  },
+  "nutrition_update": {
+    "reviewed_at": "2027-01-01",
+    "reviewer": "Claude-arvioagentti, ei muutoksen tekijä; käynnistetty tekijän istunnosta",
+    "url": "https://github.com/ozirix-dev/Reseptit/pull/1264#issuecomment-8274915481",
+    "head": "de329b3dd10284eac997c04d07fb0b81c94db5cc",
+    "decision": "PUBLISH_ESTIMATES",
+    "scope": "Neljä makrokenttää ja niihin liittyvä huomautus. Muut tarkistukset säilyvät aiemman arvion mukaisina. Aiempi päätös arvojen pidättämisestä korvautuu.",
+    "calculation_sha256": "bd37cda2ea269a6d4093057e4373971411e465bd7ca1f89e62d8c030a5e3efb5",
+    "previous_source_sha256": "8b01d8757907e126e137c9deca6b3b6711c935f5f80e35111b54a01b865eb3b9"
   }
 }

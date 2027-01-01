@@ -13,10 +13,10 @@ time_total_min: 65
 difficulty: "easy"
 main_ingredient: ["linssi","herkkusieni"]
 cooking_method: ["uuni"]
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 20.16
+carbs_total_per_serving_g: 27.49
+protein_per_serving_g: 12.7
+fat_per_serving_g: 18.21
 image:
   src: paaruoat/linssi-sienipyorikat.webp
   alt: "Browned lentil and mushroom balls, one cut in half"

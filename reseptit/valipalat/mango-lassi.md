@@ -30,10 +30,10 @@ ingredients:
   - amount: 0.125
     unit: "tl"
     item: "jauhettua kardemummaa"
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 19.38
+carbs_total_per_serving_g: 21.03
+protein_per_serving_g: 3.05
+fat_per_serving_g: 3.33
 translation_languages:
   - en
   - sv

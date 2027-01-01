@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "avokado-banaanijaatelo",
   "source_path": "reseptit/jalkiruoat/avokado-banaanijaatelo.md",
-  "source_sha256": "c3543ec9e65126281183edf7dd02e95f8def515a8b2bef95b5c2344f5f91c0fb",
+  "source_sha256": "5dd048b8e3616178a646caf31ae607d18c944f83e8e550372275d9c77cb20f6a",
   "decision": "approved",
   "reviewed_by": "Codex – kirjallinen toimituksellinen katselmointi",
   "reviewed_at": "2026-11-15",
@@ -37,7 +37,7 @@
     },
     "nutrition": {
       "status": "pass",
-      "notes": "Punnitut ainesrivit sidottiin ravintolähteisiin ja annosmäärään. Julkiset ravintoarvot jätetään pois kokonaispolyolien lähdepuutteen vuoksi."
+      "notes": "Makroarvot ovat yleisiin elintarviketietoihin perustuvia arvioita, eivät varmennettuja tuotearvoja. Laskelma ja arvio päivitettiin 2027-01-01."
     },
     "glycemic": {
       "status": "unavailable",
@@ -50,5 +50,15 @@
     "image_sha256": "f9a71338be7a85ae2d7d013f6455cb7f8ed25250d1dcba818a6a0dbd7f4fa13a",
     "image_review": "Tekoälyllä tehty havainnekuva vastaa ohjeen muotoa ja tarjoiluehdotusta.",
     "physical_cook_test": false
+  },
+  "nutrition_update": {
+    "reviewed_at": "2027-01-01",
+    "reviewer": "Claude-arvioagentti, ei muutoksen tekijä; käynnistetty tekijän istunnosta",
+    "url": "https://github.com/ozirix-dev/Reseptit/pull/1264#issuecomment-8274915481",
+    "head": "de329b3dd10284eac997c04d07fb0b81c94db5cc",
+    "decision": "PUBLISH_ESTIMATES",
+    "scope": "Neljä makrokenttää ja niihin liittyvä huomautus. Muut tarkistukset säilyvät aiemman arvion mukaisina. Aiempi päätös arvojen pidättämisestä korvautuu.",
+    "calculation_sha256": "492f8b0577ec1184a6ccac462083c0b511553bb64dafe95216136531d8855326",
+    "previous_source_sha256": "c3543ec9e65126281183edf7dd02e95f8def515a8b2bef95b5c2344f5f91c0fb"
   }
 }

@@ -9,10 +9,10 @@ servings: 6
 time_total_min: 300
 difficulty: "keskitaso"
 main_ingredient: ["kananmuna"]
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 44.06
+carbs_total_per_serving_g: 44.06
+protein_per_serving_g: 7.03
+fat_per_serving_g: 7.4
 translation_languages: ["en","sv","th"]
 translation_status: {"en":"draft","sv":"draft","th":"draft"}
 image:
@@ -59,6 +59,6 @@ Kylmä munamaitovanukas kumotaan lautaselle meripihkanvärisen karamellikastikke
 ## Muistiinpanot
 
 - Sisältää maitoa ja kananmunaa. Varo kuuman karamellin ja vesihauteen aiheuttamia palovammoja. Älä kosketa karamellia ennen jäähtymistä.
-- Ravintoarvoja ei näytetä, koska laskennan lähtötietoja ei ole vielä vahvistettu. Glykeemistä kuormaa (GK) ei ole määritetty.
+- Saatavilla olevat ravintoarvot ovat ainesosiin perustuvia arvioita annosta kohti. Glykeemistä kuormaa (GK) ei ole määritetty.
 - Vertailulähde: https://www.bbcgoodfood.com/recipes/creme-caramel
 - Vertailulähde: https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures

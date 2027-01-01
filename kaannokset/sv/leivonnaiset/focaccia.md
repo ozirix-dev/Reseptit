@@ -46,10 +46,10 @@ ingredients:
   - amount: 2
     unit: "g"
     item: "färsk rosmarin"
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 32.43
+carbs_total_per_serving_g: 34.64
+protein_per_serving_g: 5.48
+fat_per_serving_g: 4.55
 ---
 
 # Rosmarinfocaccia

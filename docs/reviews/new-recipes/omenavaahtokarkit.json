@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "omenavaahtokarkit",
   "source_path": "reseptit/jalkiruoat/omenavaahtokarkit.md",
-  "source_sha256": "1875bea267397424f6c6b1cb891e3ee85a613f86860eb1932ac7f21d62333601",
+  "source_sha256": "67367b922bb52ff49453102d45ad198d5f5d5df7dda353efdaa5969c959db1e4",
   "decision": "approved",
   "reviewed_by": "Codex – kirjallinen toimituksellinen katselmointi",
   "reviewed_at": "2026-11-15",
@@ -37,7 +37,7 @@
     },
     "nutrition": {
       "status": "pass",
-      "notes": "Punnitut ainesrivit sidottiin ravintolähteisiin ja annosmäärään. Julkiset ravintoarvot jätetään pois kokonaispolyolien lähdepuutteen vuoksi."
+      "notes": "Makroarvot ovat yleisiin elintarviketietoihin perustuvia arvioita, eivät varmennettuja tuotearvoja. Laskelma ja arvio päivitettiin 2027-01-01."
     },
     "glycemic": {
       "status": "unavailable",
@@ -50,5 +50,15 @@
     "image_sha256": "9f0c20b93d8dc48378f689b4dfc0f2f7d7fa9dc3f59a87a0d6e7d69d678700d4",
     "image_review": "Tekoälyllä tehty havainnekuva vastaa ohjeen muotoa ja tarjoiluehdotusta.",
     "physical_cook_test": false
+  },
+  "nutrition_update": {
+    "reviewed_at": "2027-01-01",
+    "reviewer": "Claude-arvioagentti, ei muutoksen tekijä; käynnistetty tekijän istunnosta",
+    "url": "https://github.com/ozirix-dev/Reseptit/pull/1264#issuecomment-8274915481",
+    "head": "de329b3dd10284eac997c04d07fb0b81c94db5cc",
+    "decision": "PUBLISH_ESTIMATES",
+    "scope": "Neljä makrokenttää ja niihin liittyvä huomautus. Muut tarkistukset säilyvät aiemman arvion mukaisina. Aiempi päätös arvojen pidättämisestä korvautuu.",
+    "calculation_sha256": "790c610dfc9760f8c764c1ce6b9b0ab360003c9029bf47e690b4bb8965b71086",
+    "previous_source_sha256": "1875bea267397424f6c6b1cb891e3ee85a613f86860eb1932ac7f21d62333601"
   }
 }

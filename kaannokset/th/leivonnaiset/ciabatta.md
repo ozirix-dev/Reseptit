@@ -43,10 +43,10 @@ ingredients:
   - amount: 20
     unit: "g"
     item: "แป้งสาลีอเนกประสงค์สำหรับโรยโต๊ะ (ใช้เท่าที่จำเป็น)"
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 21.84
+carbs_total_per_serving_g: 22.93
+protein_per_serving_g: 3.5
+fat_per_serving_g: 0.47
 ---
 
 # ชาบัตตา

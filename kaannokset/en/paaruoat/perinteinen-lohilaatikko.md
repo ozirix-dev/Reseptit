@@ -52,6 +52,11 @@ ingredients:
   - amount: 0.8
     unit: "g"
     item: "ground allspice"
+carbs_net_per_serving_g: 37.32
+carbs_total_per_serving_g: 40.54
+protein_per_serving_g: 31.45
+fat_per_serving_g: 28.08
+
 ---
 
 # Traditional Finnish Salmon and Potato Bake
@@ -71,4 +76,4 @@ A traditional Finnish oven dish.
 - Contains fish, milk and eggs.
 - Valmistuksen vertailulähde / Reference: https://www.k-ruoka.fi/reseptit/lohi-perunalaatikko
 
-- Reliable nutrition values could not be determined for one serving.
+- Available nutrition values are ingredient-based estimates per serving.

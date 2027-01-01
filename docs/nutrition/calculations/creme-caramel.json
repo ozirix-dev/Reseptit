@@ -1,9 +1,10 @@
 {
   "recipeId": "creme-caramel",
   "sourceHash": "8a818ba74663f75963df5b6a7312854d819e0cb069763f3b2f167ed722317aae",
-  "calculatedAt": "2026-11-29",
+  "calculatedAt": "2027-01-01",
+  "batchId": "batch-33321",
   "servings": 6,
-  "scope": "Kuuden annoksen resepti. Kaikki julkaistavat ravintokentät on valmisteluvaiheessa pidätetty.",
+  "scope": "Raw-ingredient estimate for the recipe as published, divided into equal servings. Generic food rows represent unnamed products. Kitchen measures, cooking losses and serving yield were not weighed.",
   "reviewerStatus": "AUTOMATED ONLY",
   "carbohydrateOutput": "AVAILABLE_EXCLUDING_FIBRE",
   "ingredients": [
@@ -11,46 +12,247 @@
       "item": "sokeria karamelliin",
       "amount": 140,
       "unit": "g",
-      "excludedReason": "Koko annoksen laskentamallin viitemassat ja karamelliskenaario odottavat hyväksyntää."
+      "state": "IND",
+      "matchEvidence": "Fineli 1 SOKERI. Sugar. Vanilla sugar is counted as sugar; its trace vanilla is ignored.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "fineli-1-release-20",
+        "name": "SOKERI",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/1",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "IND",
+        "basis": "per100g-edible",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 99.9,
+          "FIBT": 0,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
+        "per100g": {
+          "carbohydrate": 99.9,
+          "fibre": 0,
+          "polyols": 0,
+          "protein": 0,
+          "fat": 0
+        }
+      }
     },
     {
       "item": "vettä",
       "amount": 45,
       "unit": "ml",
-      "excludedReason": "Koko annoksen laskentamallin viitemassat ja karamelliskenaario odottavat hyväksyntää."
+      "state": "excluded",
+      "matchEvidence": "Water contains none of the four macronutrients.",
+      "edibleFraction": 1,
+      "edibleEvidence": "Ingredient basis is the documented edible amount",
+      "retainedFraction": 1,
+      "retentionEvidence": "All ingredient mass is included; no discarded cooking liquid or fat",
+      "excludedReason": "Water",
+      "omissionImpactUpperBoundPerServing": {
+        "kcal": 0,
+        "netCarbohydrate": 0,
+        "totalCarbohydrate": 0,
+        "protein": 0,
+        "fat": 0
+      },
+      "omissionImpactEvidence": "Contains no carbohydrate, fibre, polyols, protein or fat."
     },
     {
       "item": "täysmaitoa",
       "amount": 500,
       "unit": "ml",
-      "excludedReason": "Koko annoksen laskentamallin viitemassat ja karamelliskenaario odottavat hyväksyntää."
+      "state": "IND",
+      "matchEvidence": "Fineli 689 MAITO, TÄYSMAITO, D-VITAMIINIA 1 UG.",
+      "gramsPerUnit": 1,
+      "conversionEvidence": "Fineli portion mass: 1 ml = 1 g. Estimated household measure, not weighed.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "fineli-689-release-20",
+        "name": "MAITO, TÄYSMAITO, D-VITAMIINIA 1 UG",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/689",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "IND",
+        "basis": "per100g-edible",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 4.8,
+          "FIBT": 0,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
+        "per100g": {
+          "carbohydrate": 4.8,
+          "fibre": 0,
+          "polyols": 0,
+          "protein": 3,
+          "fat": 3.5
+        }
+      }
     },
     {
       "item": "L-kokoista kananmunaa",
       "amount": 3,
       "unit": "kpl",
-      "excludedReason": "Koko annoksen laskentamallin viitemassat ja karamelliskenaario odottavat hyväksyntää."
+      "state": "RAW",
+      "matchEvidence": "Fineli 858 KANANMUNA, KUORETON.",
+      "gramsPerUnit": 55,
+      "conversionEvidence": "Estimated mass of this kitchen measure: 1 kpl = 55 g. Estimated household measure, not weighed.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "fineli-858-release-20",
+        "name": "KANANMUNA, KUORETON",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/858",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "RAW",
+        "basis": "per100g-edible",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 0.3,
+          "FIBT": 0,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
+        "per100g": {
+          "carbohydrate": 0.3,
+          "fibre": 0,
+          "polyols": 0,
+          "protein": 12.61,
+          "fat": 9.24
+        }
+      }
     },
     {
       "item": "L-kokoisen kananmunan keltuaista",
       "amount": 2,
       "unit": "kpl",
-      "excludedReason": "Koko annoksen laskentamallin viitemassat ja karamelliskenaario odottavat hyväksyntää."
+      "state": "RAW",
+      "matchEvidence": "Fineli 851 KANANMUNAN KELTUAINEN, 34 % KANANMUNAN MASSASTA.",
+      "gramsPerUnit": 20,
+      "conversionEvidence": "Estimated mass of this kitchen measure: 1 kpl = 20 g. Estimated household measure, not weighed.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "fineli-851-release-20",
+        "name": "KANANMUNAN KELTUAINEN, 34 % KANANMUNAN MASSASTA",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/851",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "RAW",
+        "basis": "per100g-edible",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 0.2,
+          "FIBT": 0,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
+        "per100g": {
+          "carbohydrate": 0.2,
+          "fibre": 0,
+          "polyols": 0,
+          "protein": 15.94,
+          "fat": 29.17
+        }
+      }
     },
     {
       "item": "sokeria vanukkaaseen",
       "amount": 100,
       "unit": "g",
-      "excludedReason": "Koko annoksen laskentamallin viitemassat ja karamelliskenaario odottavat hyväksyntää."
+      "state": "IND",
+      "matchEvidence": "Fineli 1 SOKERI. Sugar. Vanilla sugar is counted as sugar; its trace vanilla is ignored.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "fineli-1-release-20",
+        "name": "SOKERI",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/1",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "IND",
+        "basis": "per100g-edible",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 99.9,
+          "FIBT": 0,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
+        "per100g": {
+          "carbohydrate": 99.9,
+          "fibre": 0,
+          "polyols": 0,
+          "protein": 0,
+          "fat": 0
+        }
+      }
     },
     {
       "item": "vaniljauutetta",
       "amount": null,
       "unit": "",
-      "excludedReason": "Koko annoksen laskentamallin viitemassat ja karamelliskenaario odottavat hyväksyntää."
+      "state": "excluded",
+      "matchEvidence": "No complete composition row is used for 'vaniljauutetta' (small seasoning amount).",
+      "edibleFraction": 1,
+      "edibleEvidence": "Ingredient basis is the documented edible amount",
+      "retainedFraction": 1,
+      "retentionEvidence": "All ingredient mass is included; no discarded cooking liquid or fat",
+      "excludedReason": "Small seasoning amount without a complete composition row",
+      "omissionImpactUpperBoundPerServing": {
+        "kcal": 1.5003,
+        "netCarbohydrate": 0.1667,
+        "totalCarbohydrate": 0.1667,
+        "protein": 0.1667,
+        "fat": 0.1667
+      },
+      "omissionImpactEvidence": "Mass bound: 1 g in the whole recipe (assumed maximum, no amount given), 0.1667 g per serving. Each macronutrient is at most the full mass, and energy at most 9 kcal/g."
     }
-  ],
-  "publicationStatus": "WITHHELD_SOURCE_INCOMPLETE",
-  "withholdingReason": "Valmistuksen 500 ml täysmaito, EU L -munat ja enintään 1 g vanilja on lukittu. Lopullinen laskentapäätös viitemassoista, täysmaidon koostumuksesta ja koko karamelliannoksen oletuksesta puuttuu. Eräkohtaista saantoa ei ole mitattu.",
-  "batchId": "batch-33315"
+  ]
 }

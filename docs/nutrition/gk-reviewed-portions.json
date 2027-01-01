@@ -1999,10 +1999,10 @@
   "avokado-banaanijaatelo": {
     "recipeBindingSha256": "deea6ea585cd0be869e0c72a3e170b38c17e9259222c709d543a2a05438c5433",
     "preparationSha256": "0582c19012d7ba4128c3740a4aca81cc723ac8616a38bb9c2f9459696deb9994",
-    "nutritionSha256": "9325d67e254cc58c2c311a7822f00f1ee58699f197657fcf3619774b4f2cf41c",
+    "nutritionSha256": "492f8b0577ec1184a6ccac462083c0b511553bb64dafe95216136531d8855326",
     "reviewedAt": "2026-11-18",
     "source": "https://fineli.fi/fineli/fi/elintarvikkeet/11049",
-    "reasoning": "Divide every input in the published weighed, peeled-fruit recipe among three. Freezing and blending do not add carbohydrate or remove any listed portion. The figure is an ingredient estimate for 1/3 of the batch. Fineli #4 gives 80.8 g/100 g directly available CHO from the sum of sugars, with no independent aggregate-polyol number; no extra subtraction. Plain 2.5%-fat low-lactose yoghurt and pure lemon juice are generic reference foods; the recipe does not specify yoghurt brand/fat. The Reel cup and spoon values do not replace the published gram quantities.",
+    "reasoning": "Divide every input in the published weighed, peeled-fruit recipe among three. Freezing and blending do not add carbohydrate or remove any listed portion. The figure is an ingredient estimate for 1/3 of the batch. Fineli #4 gives 80.8 g/100 g directly available CHO from the sum of sugars, with no independent aggregate-polyol number; no extra subtraction. Plain 2.5%-fat low-lactose yoghurt and pure lemon juice are generic reference foods; the recipe does not specify yoghurt brand/fat. The Reel cup and spoon values do not replace the published gram quantities. Update 2027-01-01: a full macro calculation with polyol references now replaces the earlier carbohydrate-only projection. The available carbohydrate per serving is unchanged. GK is not derived from it.",
     "condition": {
       "fi": "Yksi annos on kolmasosa jäätelöerästä. Arvio perustuu ohjeen punnittuihin aineksiin, ja jogurtin ja hunajan koostumus voi vaihdella tuotteittain.",
       "en": "One serving is one third of the ice cream batch. The estimate uses the weighed recipe ingredients, and the yogurt and honey may vary by product.",
@@ -2021,15 +2021,13 @@
       "unit": "g",
       "availableCarbsGPer100g": 18.3
     },
-    "wholeCarbohydrateOnly": {
-      "localizedScopeSha256": {
-        "fi": "ddb892320a0d3e8371aa99b9fd9741793f554d8a75a47597a972dae04b69b55f",
-        "en": "9eed31918c23ebe3a4b5ffffdd9baf4a8d22667b1d8e5b257abf16e36a60c9ab",
-        "sv": "7ffbcdcec2bda0108c972171519dc9d29f134b7d9e6840f4475dc2fa87f88aa1",
-        "th": "63c57638da2883e20249f542bd1d40cc1277e6680f92df0285ce6a4590a19979"
-      }
-    },
-    "publicSource": "https://github.com/ozirix-dev/Reseptit/blob/0ea9dce64ea0ea95d5915726802035685568358b/docs/nutrition/calculations/avokado-banaanijaatelo.json"
+    "publicSource": "https://github.com/ozirix-dev/Reseptit/blob/0ea9dce64ea0ea95d5915726802035685568358b/docs/nutrition/calculations/avokado-banaanijaatelo.json",
+    "localizedScopeSha256": {
+      "fi": "ddb892320a0d3e8371aa99b9fd9741793f554d8a75a47597a972dae04b69b55f",
+      "en": "9eed31918c23ebe3a4b5ffffdd9baf4a8d22667b1d8e5b257abf16e36a60c9ab",
+      "sv": "7ffbcdcec2bda0108c972171519dc9d29f134b7d9e6840f4475dc2fa87f88aa1",
+      "th": "63c57638da2883e20249f542bd1d40cc1277e6680f92df0285ce6a4590a19979"
+    }
   },
   "parmesaani-lyttyperunat": {
     "recipeBindingSha256": "2204393a2c90141fb06bd63b64e8042842e86d4b303b0032f45740982b5d9d04",
@@ -2589,10 +2587,10 @@
   "bataatti-mustikkakakku": {
     "recipeBindingSha256": "78b0a5f7547537c5ab2be8c6d7d9c6af7dc06f416097822146180bb944b6d5d1",
     "preparationSha256": "af16320db768f72517bdf0237a0f594b73fa8af3f0fbf0336eb88371987a37ad",
-    "nutritionSha256": "11c05ade9b5fe0366cf5893b39b7c9cf382681798a938166a77ffb859b0c8bfe",
+    "nutritionSha256": "3414bc672be385759c43f17babce6e79c79d7e0f30f736acde863f109dd36ecc",
     "reviewedAt": "2026-11-18",
     "source": "https://fineli.fi/fineli/fi/elintarvikkeet/30600",
-    "reasoning": "The preparation pins the sweet potato to 440 g cooled peeled flesh after oven-baking. The explicit eight slices cover the entire cake. The readily available carbohydrate model uses Fineli baked sweet potato and unsweetened bilberry and AFCD pure maple syrup and cinnamon, together with other listed batter ingredients. No exact polyol value is inferred and no alternative point is attributed to boiled sweet potato.",
+    "reasoning": "The preparation pins the sweet potato to 440 g cooled peeled flesh after oven-baking. The explicit eight slices cover the entire cake. The readily available carbohydrate model uses Fineli baked sweet potato and unsweetened bilberry and AFCD pure maple syrup and cinnamon, together with other listed batter ingredients. No exact polyol value is inferred and no alternative point is attributed to boiled sweet potato. Update 2027-01-01: a full macro calculation with polyol references now replaces the earlier carbohydrate-only projection. The available carbohydrate per serving is unchanged. GK is not derived from it.",
     "condition": {
       "fi": "Leikkaa kakku kahdeksaan yhtä suureen palaan. Arvio perustuu uunissa kypsennettyyn bataattiin, joka punnitaan kuorittuna ja jäähtyneenä. Mukana ovat ohjeen vaahterasiirappi ja mustikat.",
       "en": "Cut the cake into eight equal slices. The estimate uses oven-baked sweet potato, weighed peeled and cooled, and includes the maple syrup and bilberries in the recipe.",
@@ -2613,13 +2611,11 @@
     },
     "piecesPerServing": 1,
     "publicSource": "https://github.com/ozirix-dev/Reseptit/blob/0ea9dce64ea0ea95d5915726802035685568358b/docs/nutrition/calculations/bataatti-mustikkakakku.json",
-    "wholeCarbohydrateOnly": {
-      "localizedScopeSha256": {
-        "en": "76e54637b36f469cf986e968f54a46164ce876579960fea4f28cf13c01b4fba1",
-        "fi": "e668aa15b904ee1cc955e782b87731acda58c614a13c9b822bd8dd6d6bab1968",
-        "sv": "6d953ee1f68578173c303e71dac6bb0619969f113179aa27af2eccc12edaaf21",
-        "th": "69168771a5c8a2e5804d9065d5e063fadd9688b90445a5910d92a93d9eb503a6"
-      }
+    "localizedScopeSha256": {
+      "en": "76e54637b36f469cf986e968f54a46164ce876579960fea4f28cf13c01b4fba1",
+      "fi": "e668aa15b904ee1cc955e782b87731acda58c614a13c9b822bd8dd6d6bab1968",
+      "sv": "6d953ee1f68578173c303e71dac6bb0619969f113179aa27af2eccc12edaaf21",
+      "th": "69168771a5c8a2e5804d9065d5e063fadd9688b90445a5910d92a93d9eb503a6"
     }
   },
   "papu-myskikurpitsapelti": {
@@ -3118,10 +3114,10 @@
   "mustaherukkavispipuuro": {
     "recipeBindingSha256": "013e8a90ed2bacaaeb6132b2bb19cb8afaa7f55a4a76fbcda6186e685332e95f",
     "preparationSha256": "9e667b27c92f4da090d3d4498ceb902a6a6935a0fa6e422cd88dd07da1ee37d6",
-    "nutritionSha256": "c585b98cca34196f22b428a6a77e4cc12ac7c80cd2b5c0bae2a9c5ef3529bd48",
+    "nutritionSha256": "3bfd2918648ba6706329d2db7658dc7e0fcd58423d7704bec5af01f2090fd7e8",
     "reviewedAt": "2026-11-18",
     "source": "https://github.com/ozirix-dev/Reseptit/blob/0ea9dce64ea0ea95d5915726802035685568358b/docs/nutrition/calculations/mustaherukkavispipuuro.json",
-    "reasoning": "One eighth of the entire cooked and whipped preparation including the whole unstrained blackcurrant puree. The base counts dark semolina, unsweetened blackcurrants and both sugars using Fineli food-specific weights and available-carbohydrate records. Reference berry composition is for fresh unsweetened berries. Fresh or unsweetened frozen berries supply roughly the same input scope; no milk or added serving sugar is listed. The Fineli #113 household conversion assigns 100 g/dL and 59.4 g/100 g available carbohydrate. The 2025 Lantmännen Cerealia food-service catalogue p. 14 separately gives 700 g/L for the named Myllyn Paras dark 5 kg product (supplier 142322, GTIN 6417700051258). The 140 g batch is a product-specific volume example. It does not replace the Fineli estimate for unspecified dark semolina. The product’s declared carbohydrate and the Fineli available-carbohydrate reference are distinct.",
+    "reasoning": "One eighth of the entire cooked and whipped preparation including the whole unstrained blackcurrant puree. The base counts dark semolina, unsweetened blackcurrants and both sugars using Fineli food-specific weights and available-carbohydrate records. Reference berry composition is for fresh unsweetened berries. Fresh or unsweetened frozen berries supply roughly the same input scope; no milk or added serving sugar is listed. The Fineli #113 household conversion assigns 100 g/dL and 59.4 g/100 g available carbohydrate. The 2025 Lantmännen Cerealia food-service catalogue p. 14 separately gives 700 g/L for the named Myllyn Paras dark 5 kg product (supplier 142322, GTIN 6417700051258). The 140 g batch is a product-specific volume example. It does not replace the Fineli estimate for unspecified dark semolina. The product’s declared carbohydrate and the Fineli available-carbohydrate reference are distinct. Update 2027-01-01: a full macro calculation with polyol references now replaces the earlier carbohydrate-only projection. The available carbohydrate per serving is unchanged. GK is not derived from it.",
     "condition": {
       "fi": "Jaa valmis puuro kahdeksaan yhtä suureen annokseen. Arvio sisältää tummat mannasuurimot, mustaherukat ja ohjeen sokerit. Laske erikseen tarjoiluun lisättävä maito tai sokeri.",
       "en": "Divide the finished pudding into eight equal portions. The estimate includes dark semolina, blackcurrants and the sugars in the recipe. Count any milk or sugar added at serving separately.",
@@ -3142,14 +3138,6 @@
       "source": "https://github.com/ozirix-dev/Reseptit/blob/0ea9dce64ea0ea95d5915726802035685568358b/docs/nutrition/calculations/mustaherukkavispipuuro.json"
     },
     "publicSource": "https://www.lantmannencerealia.fi/siteassets/3.-produkter/fi/produktkatalog/lmc_food-service_tuotekuvasto_2025_syksy.pdf#page=14",
-    "wholeCarbohydrateOnly": {
-      "localizedScopeSha256": {
-        "fi": "92fa9c42a4d369bcabe46c5bcf36ca29014600468c05683bd6d1b643d9a50ef9",
-        "sv": "a91427e5838e2982136ac924388947dbb4bd83175e2f8f0b31dac49d6b90f789",
-        "en": "b60241e18684b23218573c00f1561631d5e9501d6e67457b2393668d6810a74f",
-        "th": "b9db20a3d781f74c68dafde6dbcbb3e62b801f7aed36b44d55b6a457f2b45574"
-      }
-    },
     "carbohydrateScope": {
       "fi": "Annosarvio käyttää Finelin kotitalousmittaa. Sen mukaan alkuperäisen ohjeen 2 dl kuivia tummia mannasuurimoita painaa 200 g. Myllyn Parhaan tumman 5 kg:n tuotteen valmistajamitta antaa samalle tilavuudelle noin 140 g. Punnitse käyttämäsi suurimot kuivina ja tarkista pakkauksen hiilihydraatit.",
       "en": "The serving estimate uses Fineli’s household measure of 200 g for the original recipe’s 200 mL of dry dark semolina. The manufacturer lists about 140 g for the same volume of Myllyn Paras dark semolina from the 5 kg pack. Weigh your semolina dry and check the carbohydrate content on its label.",
@@ -3645,23 +3633,15 @@
   "suklaa-raejuustokakku": {
     "recipeBindingSha256": "abd5091795020c28da589d63ab67eba88346c93b61233dfb2867d0d0caf733b4",
     "preparationSha256": "c29269c39073197719155ba2b5de350d966e538d70f75c76570dd3843c07d15a",
-    "nutritionSha256": "a17c8b427b77fb6d68244d97464a6a18331e100f0f51fdb23560c722f7e40fc7",
+    "nutritionSha256": "c78fad4cb466a3b30919e1f6c3a35a8b9906e91326ea734acd7ab6d286c8161a",
     "reviewedAt": "2026-11-18",
     "source": "https://fineli.fi/fineli/fi/elintarvikkeet/4",
-    "reasoning": "Five weighed ingredients are blended and baked in a lined form, then divided into four. Scope is the original recipe's crustless cake, regardless of the dark base visible in the source Reel. The honey is 63 g for the batch and Fineli #4 reports directly available carbohydrate (80.8 g/100 g) without the aggregate polyol field. Cocoa and honey are practical adaptation quantities; the ingredient numbers are not video measurements. Fineli references generic plain dairy and unsweetened cocoa; formulation can change the result.",
+    "reasoning": "Five weighed ingredients are blended and baked in a lined form, then divided into four. Scope is the original recipe's crustless cake, regardless of the dark base visible in the source Reel. The honey is 63 g for the batch and Fineli #4 reports directly available carbohydrate (80.8 g/100 g) without the aggregate polyol field. Cocoa and honey are practical adaptation quantities; the ingredient numbers are not video measurements. Fineli references generic plain dairy and unsweetened cocoa; formulation can change the result. Update 2027-01-01: a full macro calculation with polyol references now replaces the earlier carbohydrate-only projection. The available carbohydrate per serving is unchanged. GK is not derived from it.",
     "condition": {
       "fi": "Yksi annos on neljäsosa ohjeen pohjattomasta kakusta. Arvio perustuu viiteen punnittuun ainekseen.",
       "en": "One serving is one quarter of the crustless cake in the recipe. The estimate uses its five weighed ingredients.",
       "sv": "En portion är en fjärdedel av kakan utan botten i receptet. Uppskattningen bygger på de fem vägda ingredienserna.",
       "th": "หนึ่งหน่วยบริโภคคือหนึ่งในสี่ของเค้กแบบไม่มีฐานตามสูตร ค่าประมาณอิงจากส่วนผสมที่ชั่งทั้งห้าอย่าง"
-    },
-    "wholeCarbohydrateOnly": {
-      "localizedScopeSha256": {
-        "fi": "fd5423cf3623cb9d89c624355ad44fe8ed4318d3cabf9e686c84ce72c70b5925",
-        "en": "686bef85961a684341483f932b1ece5d233322cf27ffca78c38c2cdad3723b05",
-        "sv": "b01e03cf75e8a2c64a20abc41e322cb89bb1cdff4012f046418c436af328e97e",
-        "th": "8b033a743b0f1f26780cfe50c526dd8fe9b3dd0a81b56e021e8c3a0546c95ad1"
-      }
     },
     "publicSource": "https://github.com/ozirix-dev/Reseptit/blob/0ea9dce64ea0ea95d5915726802035685568358b/docs/nutrition/calculations/suklaa-raejuustokakku.json",
     "ingredientPortion": {
@@ -3676,31 +3656,35 @@
       "unit": "g",
       "source": "https://fineli.fi/fineli/fi/elintarvikkeet/4",
       "availableCarbsGPer100g": 80.8
+    },
+    "localizedScopeSha256": {
+      "fi": "fd5423cf3623cb9d89c624355ad44fe8ed4318d3cabf9e686c84ce72c70b5925",
+      "en": "686bef85961a684341483f932b1ece5d233322cf27ffca78c38c2cdad3723b05",
+      "sv": "b01e03cf75e8a2c64a20abc41e322cb89bb1cdff4012f046418c436af328e97e",
+      "th": "8b033a743b0f1f26780cfe50c526dd8fe9b3dd0a81b56e021e8c3a0546c95ad1"
     }
   },
   "omenavaahtokarkit": {
     "recipeBindingSha256": "655183a0dc94e2932d9fef912fabc6ac75835a3abbb7bc3cf34db78510199e84",
     "preparationSha256": "f909aa1266488e29c48edef21680384e68e868976dd74eb5b9986e7fd317a30f",
-    "nutritionSha256": "b84c0249b1deec085d920f62873a39c735faf4da1f879640fb8ef25de69310a1",
+    "nutritionSha256": "790c610dfc9760f8c764c1ce6b9b0ab360003c9029bf47e690b4bb8965b71086",
     "reviewedAt": "2026-11-18",
     "source": "https://fineli.fi/fineli/fi/elintarvikkeet/11060",
-    "reasoning": "Weighed 300 g peeled cored apple is cooked in water and puréed with no draining. All purée is whipped and cut into 16 pieces. Fineli #11060 peeled apple CHOAVL 8.31 g/100 g gives 1.558125 g per 1/16. Fineli #25 plain gelatine and #922 water directly report zero available CHO. Leaf weight/retention and missing independently measured gelatine polyols do not affect that direct zero. Recipe scope is ordinary plain gelatine leaf, which a manufacturer also lists as one ingredient. Added carbohydrate in a substituted flavoured dessert mix is outside the recipe. Lecerf et al. 2025 (doi:10.1002/fsn3.70844) tested two commercial apple purées without added sugar in ten healthy adults. Their glucose-scale GI averages were 42 and 46, each with SEM 3. The comparison supports cooked apple purée as a useful analogue, but those products did not use this recipe’s gelatin, whipping or cold set. The current whole-carbohydrate-only review and its F25 boundary support portion carbohydrate, with qualitative GK held pending a separate applicable review.",
+    "reasoning": "Weighed 300 g peeled cored apple is cooked in water and puréed with no draining. All purée is whipped and cut into 16 pieces. Fineli #11060 peeled apple CHOAVL 8.31 g/100 g gives 1.558125 g per 1/16. Fineli #25 plain gelatine and #922 water directly report zero available CHO. Leaf weight/retention and missing independently measured gelatine polyols do not affect that direct zero. Recipe scope is ordinary plain gelatine leaf, which a manufacturer also lists as one ingredient. Added carbohydrate in a substituted flavoured dessert mix is outside the recipe. Lecerf et al. 2025 (doi:10.1002/fsn3.70844) tested two commercial apple purées without added sugar in ten healthy adults. Their glucose-scale GI averages were 42 and 46, each with SEM 3. The comparison supports cooked apple purée as a useful analogue, but those products did not use this recipe’s gelatin, whipping or cold set. The current whole-carbohydrate-only review and its F25 boundary support portion carbohydrate, with qualitative GK held pending a separate applicable review. Update 2027-01-01: a full macro calculation with polyol references now replaces the earlier carbohydrate-only projection. The available carbohydrate per serving is unchanged. GK is not derived from it.",
     "condition": {
       "fi": "Jaa erä 16 yhtä suureen palaan. Käytä tavallisia liivatelehtiä ja punnitse omenat kuorittuina ja ilman siemenkotaa.",
       "en": "Divide the batch into 16 equal pieces. Use plain gelatine leaves and weigh the apples after peeling and coring.",
       "sv": "Dela satsen i 16 lika stora bitar. Använd vanliga gelatinblad och väg äpplena efter skalning och urkärning.",
       "th": "แบ่งขนมเป็น 16 ชิ้นขนาดเท่ากัน ใช้เจลาตินแผ่นชนิดไม่ปรุงแต่ง และชั่งแอปเปิ้ลหลังปอกเปลือกและเอาแกนออก"
     },
-    "wholeCarbohydrateOnly": {
-      "localizedScopeSha256": {
-        "fi": "66265391827c262e36ebe1ac681943ef8039ba7d4b6170f7756b682f79a7b74a",
-        "en": "78577d3ca3b50eded9456e07047505dfa9bf9cd2e0e43b3950d4caa0fa6f78f9",
-        "sv": "f475d5a4ad15935dfd89cdd07915c5e5b45d37000cb01114250682ce36bccdc4",
-        "th": "83a1b8a1de443f8e6f55b5f7c78269f6e1f184cbf1e18348eddc64e077564a74"
-      }
-    },
     "publicSource": "https://github.com/ozirix-dev/Reseptit/blob/0ea9dce64ea0ea95d5915726802035685568358b/docs/nutrition/calculations/omenavaahtokarkit.json",
-    "piecesPerServing": 1
+    "piecesPerServing": 1,
+    "localizedScopeSha256": {
+      "fi": "66265391827c262e36ebe1ac681943ef8039ba7d4b6170f7756b682f79a7b74a",
+      "en": "78577d3ca3b50eded9456e07047505dfa9bf9cd2e0e43b3950d4caa0fa6f78f9",
+      "sv": "f475d5a4ad15935dfd89cdd07915c5e5b45d37000cb01114250682ce36bccdc4",
+      "th": "83a1b8a1de443f8e6f55b5f7c78269f6e1f184cbf1e18348eddc64e077564a74"
+    }
   },
   "avokado-perunasampylat": {
     "recipeBindingSha256": "4967492609e442ac342c84d5bc3e920ae1b43ebc63d98a90b5ffbe46e2b3895f",
@@ -3782,20 +3766,12 @@
       "sv": "En portion är en tiondel av kakan. Uppskattningen omfattar rödbetorna vägda efter kokning och den flytande honungen i smeten.",
       "th": "หนึ่งที่คือหนึ่งในสิบของเค้ก ค่าประมาณรวมบีตรูตที่ชั่งหลังต้ม และน้ำผึ้งเหลวที่ผสมในแป้งเค้ก"
     },
-    "reasoning": "Boiled beetroot is weighed at 300 g after boiling, before blending and baking. The model covers one tenth of the baked cake from all the batter. It uses Fineli ingredient rows, including source #4 as a reference for 168 g ordinary runny honey and full-fat almonds as the plain ground almond composition. The missing separate polyol values in honey and baking powder do not erase their Fineli available-carbohydrate values.",
+    "reasoning": "Boiled beetroot is weighed at 300 g after boiling, before blending and baking. The model covers one tenth of the baked cake from all the batter. It uses Fineli ingredient rows, including source #4 as a reference for 168 g ordinary runny honey and full-fat almonds as the plain ground almond composition. The missing separate polyol values in honey and baking powder do not erase their Fineli available-carbohydrate values. Update 2027-01-01: a full macro calculation with polyol references now replaces the earlier carbohydrate-only projection. The available carbohydrate per serving is unchanged. GK is not derived from it.",
     "recipeBindingSha256": "0955ecb72101f75458d00751ed7f799c0f6b7694a630909632b0e61cc5027433",
     "preparationSha256": "457f6de5bbf0781c9bb6ab348784a1018ff05176518ce2bc7f5a092493d8a113",
-    "nutritionSha256": "4522017bcd180a821b0e4778739994000747092a3273e9f5bb8da37b83a197c2",
+    "nutritionSha256": "4bfc20a5a1f899758f523144117b7e681e8d12c9d5ffb18e368ddf60315d018e",
     "reviewedAt": "2026-11-18",
     "publicSource": "https://github.com/ozirix-dev/Reseptit/blob/0ea9dce64ea0ea95d5915726802035685568358b/docs/nutrition/calculations/punajuuri-suklaakakku.json",
-    "wholeCarbohydrateOnly": {
-      "localizedScopeSha256": {
-        "en": "8d9fbc90d9850b9acc0afd15b8317255a9720ddaa27cfeda13d23303ecb5e896",
-        "sv": "317959f913d113c69d448ab1d4cd378cd0e31b3bbecf4ba95f700c099c2c30f9",
-        "fi": "a04505c211e12989bef4425064d8d0fb304f8ef602daea6c444bdb02a314019f",
-        "th": "fa500877e96ba3e564a73b43d85d2363280cd0e0602981a7b4d6ba8f1f0ea5a3"
-      }
-    },
     "ingredientPortion": {
       "index": 4,
       "ingredientSha256": "8bd02051a7cb5e0d96d79ab555e7d49870fb5ce6254b92f29b01d11c5f31ce0f",
@@ -3808,6 +3784,12 @@
       "unit": "g",
       "source": "https://fineli.fi/fineli/fi/elintarvikkeet/4",
       "availableCarbsGPer100g": 80.8
+    },
+    "localizedScopeSha256": {
+      "en": "8d9fbc90d9850b9acc0afd15b8317255a9720ddaa27cfeda13d23303ecb5e896",
+      "sv": "317959f913d113c69d448ab1d4cd378cd0e31b3bbecf4ba95f700c099c2c30f9",
+      "fi": "a04505c211e12989bef4425064d8d0fb304f8ef602daea6c444bdb02a314019f",
+      "th": "fa500877e96ba3e564a73b43d85d2363280cd0e0602981a7b4d6ba8f1f0ea5a3"
     }
   },
   "thai-jok-kanalla": {

@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "kaali-ohrapaistos-herkkusienilla",
   "source_path": "reseptit/paaruoat/kaali-ohrapaistos-herkkusienilla.md",
-  "source_sha256": "79bf99dc2505c876fb644efa4551b6db0001e4eac572ed02aa9e8f0d04c85f49",
+  "source_sha256": "9424e02135f32d0aa78bb113bb3a1c25388ebc67bcfa695469bb2a234a8c5da1",
   "decision": "approved",
   "reviewed_by": "Chat-2",
   "reviewed_at": "2026-11-25",
@@ -36,7 +36,7 @@
     },
     "nutrition": {
       "status": "pass",
-      "notes": "Kaikki neljä arvoa pidätetään. Ruokakermasta puuttuu kuitu-/polyolitietoa. Valutetusta ohrasta ja kaalista puuttuvat hävikkitiedot."
+      "notes": "Makroarvot ovat yleisiin elintarviketietoihin perustuvia arvioita, eivät varmennettuja tuotearvoja. Laskelma ja arvio päivitettiin 2027-01-01."
     },
     "glycemic": {
       "status": "unavailable",
@@ -98,30 +98,40 @@
         "path": "kaannokset/en/paaruoat/kaali-ohrapaistos-herkkusienilla.md",
         "language": "en",
         "slug": "kaali-ohrapaistos-herkkusienilla-en",
-        "sha256": "6203108bc10c94e4c812c6cbb8c366d0d23ddfac8be5c60f63e58d236e62c9d4",
-        "semantic_sha256": "a3e1de49e8995a67fe4961a708d5cd096d76c356bef0316d2582927c33b8652e"
+        "sha256": "36d400ec2c5b068185d9cdc31394602cec2ad9583d37ea30767b004f0905fdfa",
+        "semantic_sha256": "c08f0b8725561e241f6cb39bc5e129ec7ea86e7cba85b7d51f324a399dc907b6"
       },
       {
         "path": "kaannokset/sv/paaruoat/kaali-ohrapaistos-herkkusienilla.md",
         "language": "sv",
         "slug": "kaali-ohrapaistos-herkkusienilla-sv",
-        "sha256": "8ed446c0d835bfdff3d59c3fc500ab7bb8e80855e19636b3a1716b7c3b67f850",
-        "semantic_sha256": "2ac78f76994bba380dd57d076076d43ef6c4721219a0125b598d0ca01774678b"
+        "sha256": "096e1efa3038206be1de45173eb988fb18e46cf8e272870d34a6d631f9c03e50",
+        "semantic_sha256": "c35e91e9936c66d521cd243be84f6087ba736d9be3a6d00d1299e9c8f6805153"
       },
       {
         "path": "kaannokset/th/paaruoat/kaali-ohrapaistos-herkkusienilla.md",
         "language": "th",
         "slug": "kaali-ohrapaistos-herkkusienilla-th",
-        "sha256": "af982faf518070d4f6d9587df059f5616a961820b6037e15c8d4ee4cfeddbdd5",
-        "semantic_sha256": "10f3d89acc5210da6c34b5254502c8cb8f1d99a6c75fc0671be0ada5eb0dddfc"
+        "sha256": "8a5d65af4410050a21405a0e85fbf93698e07f196c5392692c39d444bb148be4",
+        "semantic_sha256": "2fca558ed1aabfe93656249be2cdd96695b3c63f8b3249d3b5d01d071e6e4195"
       },
       {
         "path": "reseptit/paaruoat/kaali-ohrapaistos-herkkusienilla.md",
         "language": "fi",
         "slug": "kaali-ohrapaistos-herkkusienilla",
-        "sha256": "79bf99dc2505c876fb644efa4551b6db0001e4eac572ed02aa9e8f0d04c85f49",
-        "semantic_sha256": "e8f539f80813dc45479c7bfec251a0f87b21197ea62e777383f83a2a02f78ddd"
+        "sha256": "9424e02135f32d0aa78bb113bb3a1c25388ebc67bcfa695469bb2a234a8c5da1",
+        "semantic_sha256": "f12456a722e6aae0411564e6710e2e102d218d4b26972344942dfe0c14491f48"
       }
     ]
+  },
+  "nutrition_update": {
+    "reviewed_at": "2027-01-01",
+    "reviewer": "Claude-arvioagentti, ei muutoksen tekijä; käynnistetty tekijän istunnosta",
+    "url": "https://github.com/ozirix-dev/Reseptit/pull/1264#issuecomment-8274915481",
+    "head": "de329b3dd10284eac997c04d07fb0b81c94db5cc",
+    "decision": "PUBLISH_ESTIMATES",
+    "scope": "Neljä makrokenttää ja niihin liittyvä huomautus. Muut tarkistukset säilyvät aiemman arvion mukaisina. Aiempi päätös arvojen pidättämisestä korvautuu.",
+    "calculation_sha256": "88e038e7f6adb08e01ad8c44e2ee9bb8b13496d2fb26a25ffcf145e6ad254522",
+    "previous_source_sha256": "79bf99dc2505c876fb644efa4551b6db0001e4eac572ed02aa9e8f0d04c85f49"
   }
 }

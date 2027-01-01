@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "mustikkapiirakka-vuokaan",
   "source_path": "reseptit/leivonnaiset/mustikkapiirakka-vuokaan.md",
-  "source_sha256": "f29ad5e4d90bc8cda2927b9e189bdf85c316a2c9c82b94488cdc8cda7c05e09d",
+  "source_sha256": "a361e01f11166c8165423bea4fc2c6856b7eeceef3b8a1122353e1f317d15e5e",
   "decision": "approved",
   "reviewed_by": "Kokki-Codex",
   "reviewed_at": "2026-11-25",
@@ -47,29 +47,29 @@
         "path": "reseptit/leivonnaiset/mustikkapiirakka-vuokaan.md",
         "language": "fi",
         "slug": "mustikkapiirakka-vuokaan",
-        "sha256": "f29ad5e4d90bc8cda2927b9e189bdf85c316a2c9c82b94488cdc8cda7c05e09d",
-        "semantic_sha256": "85f417fd71af33fbc19ade3fb786a6188811853880628209c7aa42a0252c345c"
+        "sha256": "a361e01f11166c8165423bea4fc2c6856b7eeceef3b8a1122353e1f317d15e5e",
+        "semantic_sha256": "c1962f0ff3253505106a3f52b6e49f319d9ee052b4cfc57883bf902129e88963"
       },
       {
         "path": "kaannokset/en/leivonnaiset/mustikkapiirakka-vuokaan.md",
         "language": "en",
         "slug": "mustikkapiirakka-vuokaan-en",
-        "sha256": "1af736871718a5eeabd042ae1fcc63ec71302ebcdd6cb9de60aef42d11492ac4",
-        "semantic_sha256": "456a87c687796bb23d58fc9e77211f9173dd491cca99c806e249d7117ae1a4ea"
+        "sha256": "c9527e9ad8f97b9b6f6553b484db79abb1ee378beff9f1a2d273dc737c3b1d86",
+        "semantic_sha256": "a80aef9463fbbe5aeb03c4394d6e39108e15295a255da07fb2e48ef88dc4ad9a"
       },
       {
         "path": "kaannokset/sv/leivonnaiset/mustikkapiirakka-vuokaan.md",
         "language": "sv",
         "slug": "mustikkapiirakka-vuokaan-sv",
-        "sha256": "912d860f53abda449fbc60e171edbe6f6c8ac80d2cee0307f9681124a94554d0",
-        "semantic_sha256": "f516e7e0cc15a7406c9b1e7ca980a72630f802aea0c41ffda846c09f3ed8caf0"
+        "sha256": "d0bc72fa81925d3bd54c4381df0888de49370106a078c5ebe4e15e29141bfbb4",
+        "semantic_sha256": "78a1cbdc55d24e26f03a1dd15faf00d0cc00e635fde38f3b6e33668af284da08"
       },
       {
         "path": "kaannokset/th/leivonnaiset/mustikkapiirakka-vuokaan.md",
         "language": "th",
         "slug": "mustikkapiirakka-vuokaan-th",
-        "sha256": "bba118eab908f0fe4d903b426feea3858e9f496b5d7fa68b3bc31d48f907e660",
-        "semantic_sha256": "4aad5b58d078d6a0dad206de0d49b5c676140f8d4d71f143439bc6b45a687369"
+        "sha256": "f47cab6dfb5df27a81a8fa6108599b5732699c283ee0b55de61b43506ee911e5",
+        "semantic_sha256": "57b048481adf23475a171fada3be449f0ac4fd680ec741e9b2ff881b47b17f37"
       }
     ],
     "final_independent_delta": "pending"
@@ -97,7 +97,7 @@
     },
     "nutrition": {
       "status": "pass",
-      "notes": "Juokseva voi-kasviöljyseos ja metsämarjojen täydellinen hiilihydraatti- ja polyolitieto vaativat täsmävertailun."
+      "notes": "Makroarvot ovat yleisiin elintarviketietoihin perustuvia arvioita, eivät varmennettuja tuotearvoja. Laskelma ja arvio päivitettiin 2027-01-01."
     },
     "glycemic": {
       "status": "unavailable",
@@ -109,5 +109,15 @@
     "reviewed_at": "2026-11-25",
     "scope": "FI, EN, SV ja TH. Aiempi Chat-2:n sisältökatselmointi ja ehdokkaan kielisidosten vertailu. Lopullinen riippumaton delta odottaa PR-katselmointia.",
     "findings": []
+  },
+  "nutrition_update": {
+    "reviewed_at": "2027-01-01",
+    "reviewer": "Claude-arvioagentti, ei muutoksen tekijä; käynnistetty tekijän istunnosta",
+    "url": "https://github.com/ozirix-dev/Reseptit/pull/1264#issuecomment-8274915481",
+    "head": "de329b3dd10284eac997c04d07fb0b81c94db5cc",
+    "decision": "PUBLISH_ESTIMATES",
+    "scope": "Neljä makrokenttää ja niihin liittyvä huomautus. Muut tarkistukset säilyvät aiemman arvion mukaisina. Aiempi päätös arvojen pidättämisestä korvautuu.",
+    "calculation_sha256": "a27f5c391cb10b6565a523ca260acfd2a8ac9ff1f60a435280b149f5c0e40d29",
+    "previous_source_sha256": "f29ad5e4d90bc8cda2927b9e189bdf85c316a2c9c82b94488cdc8cda7c05e09d"
   }
 }

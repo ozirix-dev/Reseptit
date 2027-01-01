@@ -44,6 +44,11 @@ ingredients:
   - amount: 5
     unit: g
     item: "salt"
+carbs_net_per_serving_g: 25.83
+carbs_total_per_serving_g: 31.73
+protein_per_serving_g: 5.41
+fat_per_serving_g: 9.29
+
 ---
 
 # Kål- och korngrynsgratäng med champinjoner
@@ -62,4 +67,4 @@ Champinjoner och korngryn gör den mjukbakade kålrätten matig.
 - Innehåller korn och mjölk.
 - Jämförelsekälla för tillagningen: https://www.martat.fi/reseptit/kasviskaalilaatikko/
 
-- Det gick inte att fastställa tillförlitliga näringsvärden per portion.
+- Tillgängliga näringsvärden per portion är uppskattningar utifrån ingredienserna.

@@ -33,10 +33,10 @@ image:
   alt: "Tunna gurkskivor och wakame i en glasskål"
   width: 1536
   height: 1024
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 4.12
+carbs_total_per_serving_g: 5
+protein_per_serving_g: 0.52
+fat_per_serving_g: 0.08
 ---
 
 # Japansk gurk- och wakamesallad (sunomono)
@@ -53,6 +53,6 @@ Tunn gurka och wakame smaksätts med sötsyrlig risvinäger.
 
 ## Anteckningar
 
-- Näringsvärden utelämnas eftersom näringsdata för alla ingredienser inte har kunnat verifieras.
+- Tillgängliga näringsvärden per portion är uppskattningar utifrån ingredienserna.
 - En tillförlitlig uppskattning av glykemisk belastning är inte tillgänglig.
 - Bilden är en AI-genererad illustration. [Receptkälla](https://www.justonecookbook.com/sunomono-with-cucumber-and-wakame/)

@@ -52,6 +52,11 @@ ingredients:
   - amount: 0.5
     unit: "g"
     item: "ground nutmeg"
+carbs_net_per_serving_g: 23.07
+carbs_total_per_serving_g: 26.43
+protein_per_serving_g: 4.11
+fat_per_serving_g: 5.81
+
 ---
 
 # Traditional Finnish Carrot and Rice Casserole
@@ -70,4 +75,4 @@ Carrot purée and milky rice porridge are baked together in this Finnish Christm
 - Contains milk and egg.
 - Comparison sources (different recipe versions): https://www.martat.fi/reseptit/porkkanalaatikko/ ja / and https://www.k-ruoka.fi/reseptit/porkkanalaatikko-soseesta
 
-- Reliable nutrition values could not be determined for one serving.
+- Available nutrition values are ingredient-based estimates per serving.

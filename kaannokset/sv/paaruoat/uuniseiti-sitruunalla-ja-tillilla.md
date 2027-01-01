@@ -38,6 +38,11 @@ ingredients:
   - amount: 3
     unit: g
     item: "salt"
+carbs_net_per_serving_g: 0.1
+carbs_total_per_serving_g: 0.23
+protein_per_serving_g: 22.07
+fat_per_serving_g: 6.27
+
 ---
 
 # Ugnsbakad alaska pollock med citron och dill
@@ -55,4 +60,4 @@ Alaska pollock bakas snabbt i ugnen med citron, dill och olja.
 - Innehåller fisk. Upptining ingår inte i tillagningstiden på 35 minuter.
 - Jämförelsekälla för tillagningen: https://www.k-ruoka.fi/reseptit/pikamarinoitu-uuniseiti
 
-- Det gick inte att fastställa tillförlitliga näringsvärden per portion.
+- Tillgängliga näringsvärden per portion är uppskattningar utifrån ingredienserna.

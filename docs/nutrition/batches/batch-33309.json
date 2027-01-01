@@ -4,36 +4,13 @@
   "scope": "Arkireseptierä. Katselmoidut annosarviot, kenttärajaukset ja pidätykset.",
   "recipes": [
     {
-      "recipeId": "perinteinen-jauhelihakeitto",
-      "partialNutrition": {
-        "evidenceSha256": "e91d1e628a9da017bb5be2608c3a344b53683caa7152c27315971ee5a9f1dd9a",
-        "fields": [
-          "carbs_net_per_serving_g",
-          "protein_per_serving_g",
-          "fat_per_serving_g"
-        ]
-      }
+      "recipeId": "perinteinen-jauhelihakeitto"
     },
     {
-      "recipeId": "perinteinen-rosolli",
-      "partialNutrition": {
-        "evidenceSha256": "f46565ac40e546556ab901ac6800181b5c26ed3b9baf5195c1baf9738e0f4d18",
-        "fields": [
-          "carbs_net_per_serving_g",
-          "protein_per_serving_g",
-          "fat_per_serving_g"
-        ]
-      }
+      "recipeId": "perinteinen-rosolli"
     },
     {
-      "recipeId": "paahdetut-juurekset-timjamilla",
-      "partialNutrition": {
-        "evidenceSha256": "9e705c22aa636f071f488633ac954957f106da750514882f7892e06f388b9db5",
-        "fields": [
-          "carbs_net_per_serving_g",
-          "protein_per_serving_g"
-        ]
-      }
+      "recipeId": "paahdetut-juurekset-timjamilla"
     },
     {
       "recipeId": "perunamuusi-ruokakermalla"
@@ -80,15 +57,7 @@
       }
     },
     {
-      "recipeId": "sipulikeitto-juustoleivalla",
-      "partialNutrition": {
-        "evidenceSha256": "7ca1957855dcb5d7c54595fb063b931ba6245b9a30e377286094b89393c8fa89",
-        "fields": [
-          "carbs_net_per_serving_g",
-          "protein_per_serving_g",
-          "fat_per_serving_g"
-        ]
-      }
+      "recipeId": "sipulikeitto-juustoleivalla"
     },
     {
       "recipeId": "kaali-ohrapaistos-herkkusienilla"

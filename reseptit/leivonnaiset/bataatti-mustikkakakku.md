@@ -43,6 +43,11 @@ ingredients:
     unit: g
     item: kotimaisia pakastemustikoita
     note: lisää jäisinä
+carbs_net_per_serving_g: 18.59
+carbs_total_per_serving_g: 20.7
+protein_per_serving_g: 5.04
+fat_per_serving_g: 3.08
+
 ---
 
 # Jauhoton bataatti-mustikkakakku

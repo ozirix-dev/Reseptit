@@ -43,6 +43,11 @@ ingredients:
   - amount: 4
     unit: g
     item: "suolaa"
+carbs_net_per_serving_g: 20.87
+carbs_total_per_serving_g: 32.54
+protein_per_serving_g: 10.75
+fat_per_serving_g: 6.18
+
 ---
 
 # Tomaattinen valkopapupata
@@ -60,4 +65,4 @@ Tölkkipavut tekevät tomaattipadasta nopean. Oregano ja valkosipuli maustavat k
 - Punnitse pavut vasta huuhtelun ja valutuksen jälkeen.
 - Valmistuksen vertailulähde: https://www.k-ruoka.fi/reseptit/helppo-papupata
 
-- Annoksen ravintoarvoja ei voitu määrittää luotettavasti.
+- Saatavilla olevat ravintoarvot ovat ainesosiin perustuvia arvioita annosta kohti.

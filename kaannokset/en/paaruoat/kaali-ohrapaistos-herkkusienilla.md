@@ -44,6 +44,11 @@ ingredients:
   - amount: 5
     unit: g
     item: "salt"
+carbs_net_per_serving_g: 25.83
+carbs_total_per_serving_g: 31.73
+protein_per_serving_g: 5.41
+fat_per_serving_g: 9.29
+
 ---
 
 # Cabbage and Barley Bake with Mushrooms
@@ -62,4 +67,4 @@ Button mushrooms and barley make this soft-baked cabbage dish substantial enough
 - Contains barley and milk.
 - Method reference: https://www.martat.fi/reseptit/kasviskaalilaatikko/
 
-- Reliable nutrition values could not be determined for one serving.
+- Available nutrition values are ingredient-based estimates per serving.

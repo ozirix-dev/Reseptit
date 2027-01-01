@@ -40,6 +40,11 @@ ingredients:
     unit: g
     item: leivinjauhetta
     note: noin 1 tl
+carbs_net_per_serving_g: 17.96
+carbs_total_per_serving_g: 21.39
+protein_per_serving_g: 8.45
+fat_per_serving_g: 12.63
+
 ---
 
 # Punajuuri-suklaakakku mantelijauhoilla

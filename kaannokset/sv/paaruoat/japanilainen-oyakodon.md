@@ -42,10 +42,10 @@ image:
   alt: "Kyckling, lök och stelnat ägg över ris"
   width: 1536
   height: 1024
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 67.18
+carbs_total_per_serving_g: 69.02
+protein_per_serving_g: 37.68
+fat_per_serving_g: 10.24
 ---
 
 # Japansk risskål med kyckling och ägg (oyakodon)
@@ -63,6 +63,6 @@ Kyckling, lök och ägg kokas i en sötsalt dashibuljong och serveras över ris.
 ## Anteckningar
 
 - Innehåller ägg, fisk, soja, vete.
-- Näringsvärden utelämnas eftersom näringsdata för alla ingredienser inte har kunnat verifieras.
+- Tillgängliga näringsvärden per portion är uppskattningar utifrån ingredienserna.
 - En tillförlitlig uppskattning av glykemisk belastning är inte tillgänglig.
 - Bilden är en AI-genererad illustration. [Receptkälla](https://www.justonecookbook.com/oyakodon/)

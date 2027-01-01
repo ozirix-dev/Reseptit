@@ -1,163 +1,202 @@
 {
   "recipeId": "suklaa-raejuustokakku",
   "sourceHash": "96134c88faa2cce21da1db452183b8c54d481600da04c95b6eaaa6b9c528ee70",
-  "calculatedAt": "2026-11-15",
-  "batchId": "batch-575",
+  "calculatedAt": "2027-01-01",
+  "batchId": "batch-33323",
   "servings": 4,
-  "scope": "Ingredient accounting for the written recipe against Fineli, AFCD, USDA and CNF reference data as applicable. No prepared yield measured.",
+  "scope": "Raw-ingredient estimate for the recipe as published, divided into equal servings. Generic food rows represent unnamed products. Kitchen measures, cooking losses and serving yield were not weighed.",
   "reviewerStatus": "AUTOMATED ONLY",
   "carbohydrateOutput": "AVAILABLE_EXCLUDING_FIBRE",
   "ingredients": [
     {
+      "item": "raejuustoa",
       "amount": 250,
       "unit": "g",
-      "item": "raejuustoa",
+      "state": "IND",
+      "matchEvidence": "Fineli 649 RAEJUUSTO, RASVAA 2-5 %.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
       "record": {
-        "id": "fineli-649",
+        "id": "fineli-649-release-20",
         "name": "RAEJUUSTO, RASVAA 2-5 %",
-        "sourceUrl": "https://fineli.fi/fineli/fi/elintarvikkeet/649",
-        "retrievedAt": "2026-11-15",
-        "licence": "THL Fineli Release 20, CC BY 4.0",
-        "state": "raejuusto, rasvaa 2-5 %",
-        "basis": "per100g-as-sold",
-        "carbohydrateDefinition": "EU_AVAILABLE",
-        "per100g": {
-          "carbohydrate": 2.5,
-          "fibre": 0.0,
-          "polyols": 0.0,
-          "protein": 15.81,
-          "fat": 2.0
-        },
-        "polyolsSourceVerified": true,
-        "polyolsEvidence": "Explicit sugar alcohol value in Fineli Release 20."
-      },
-      "state": "raejuusto, rasvaa 2-5 %",
-      "matchEvidence": "Ingredient 'raejuustoa' matched to reference RAEJUUSTO, RASVAA 2-5 %; brand or variety may differ.",
-      "edibleFraction": 1,
-      "retainedFraction": 1,
-      "edibleEvidence": "Edible charged input, excluding shells, pits and peels when directed.",
-      "retentionEvidence": "Accounts for full charged ingredient mass. No prepared yield or nutrient losses were measured."
-    },
-    {
-      "amount": 150,
-      "unit": "g",
-      "item": "maustamatonta kreikkalaista jogurttia",
-      "record": {
-        "id": "fineli-32201",
-        "name": "JOGURTTI, TURKKILAINEN/KREIKKALAINEN, RASVAA 10 %",
-        "sourceUrl": "https://fineli.fi/fineli/fi/elintarvikkeet/32201",
-        "retrievedAt": "2026-11-15",
-        "licence": "THL Fineli Release 20, CC BY 4.0",
-        "state": "jogurtti, turkkilainen/kreikkalainen, rasvaa 10 %",
-        "basis": "per100g-as-sold",
-        "carbohydrateDefinition": "EU_AVAILABLE",
-        "per100g": {
-          "carbohydrate": 4.298,
-          "fibre": 0.0,
-          "polyols": 0.0,
-          "protein": 3.98,
-          "fat": 10.047
-        },
-        "polyolsSourceVerified": true,
-        "polyolsEvidence": "Explicit sugar alcohol value in Fineli Release 20."
-      },
-      "state": "jogurtti, turkkilainen/kreikkalainen, rasvaa 10 %",
-      "matchEvidence": "Ingredient 'maustamatonta kreikkalaista jogurttia' matched to reference JOGURTTI, TURKKILAINEN/KREIKKALAINEN, RASVAA 10 %; brand or variety may differ.",
-      "edibleFraction": 1,
-      "retainedFraction": 1,
-      "edibleEvidence": "Edible charged input, excluding shells, pits and peels when directed.",
-      "retentionEvidence": "Accounts for full charged ingredient mass. No prepared yield or nutrient losses were measured."
-    },
-    {
-      "amount": 100,
-      "unit": "g",
-      "item": "kananmunaa",
-      "record": {
-        "id": "fineli-858",
-        "name": "KANANMUNA, KUORETON",
-        "sourceUrl": "https://fineli.fi/fineli/fi/elintarvikkeet/858",
-        "retrievedAt": "2026-11-15",
-        "licence": "THL Fineli Release 20, CC BY 4.0",
-        "state": "kananmuna, kuoreton",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/649",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "IND",
         "basis": "per100g-edible",
         "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 2.5,
+          "FIBT": 0,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
+        "per100g": {
+          "carbohydrate": 2.5,
+          "fibre": 0,
+          "polyols": 0,
+          "protein": 15.81,
+          "fat": 2
+        }
+      }
+    },
+    {
+      "item": "maustamatonta kreikkalaista jogurttia",
+      "amount": 150,
+      "unit": "g",
+      "state": "IND",
+      "matchEvidence": "Fineli 32201 JOGURTTI, TURKKILAINEN/KREIKKALAINEN, RASVAA 10 %. Plain 10 % fat Turkish/Greek yoghurt.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "fineli-32201-release-20",
+        "name": "JOGURTTI, TURKKILAINEN/KREIKKALAINEN, RASVAA 10 %",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/32201",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "IND",
+        "basis": "per100g-edible",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 4.298,
+          "FIBT": 0,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
+        "per100g": {
+          "carbohydrate": 4.298,
+          "fibre": 0,
+          "polyols": 0,
+          "protein": 3.98,
+          "fat": 10.047
+        }
+      }
+    },
+    {
+      "item": "kananmunaa",
+      "amount": 100,
+      "unit": "g",
+      "state": "RAW",
+      "matchEvidence": "Fineli 858 KANANMUNA, KUORETON.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "fineli-858-release-20",
+        "name": "KANANMUNA, KUORETON",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/858",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "RAW",
+        "basis": "per100g-edible",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 0.3,
+          "FIBT": 0,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
         "per100g": {
           "carbohydrate": 0.3,
-          "fibre": 0.0,
-          "polyols": 0.0,
+          "fibre": 0,
+          "polyols": 0,
           "protein": 12.61,
           "fat": 9.24
-        },
-        "polyolsSourceVerified": true,
-        "polyolsEvidence": "Explicit sugar alcohol value in Fineli Release 20."
-      },
-      "state": "kananmuna, kuoreton",
-      "matchEvidence": "Ingredient 'kananmunaa' matched to reference KANANMUNA, KUORETON; brand or variety may differ.",
-      "edibleFraction": 1,
-      "retainedFraction": 1,
-      "edibleEvidence": "Edible charged input, excluding shells, pits and peels when directed.",
-      "retentionEvidence": "Accounts for full charged ingredient mass. No prepared yield or nutrient losses were measured."
+        }
+      }
     },
     {
+      "item": "makeuttamatonta kaakaojauhetta",
       "amount": 16,
       "unit": "g",
-      "item": "makeuttamatonta kaakaojauhetta",
+      "state": "IND",
+      "matchEvidence": "Fineli 20 KAAKAOJAUHE, EI LISÄTTYÄ SOKERIA. Unsweetened cocoa powder.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
       "record": {
-        "id": "fineli-20",
+        "id": "fineli-20-release-20",
         "name": "KAAKAOJAUHE, EI LISÄTTYÄ SOKERIA",
-        "sourceUrl": "https://fineli.fi/fineli/fi/elintarvikkeet/20",
-        "retrievedAt": "2026-11-15",
-        "licence": "THL Fineli Release 20, CC BY 4.0",
-        "state": "kaakaojauhe, ei lisättyä sokeria",
-        "basis": "per100g-as-sold",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/20",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "IND",
+        "basis": "per100g-edible",
         "carbohydrateDefinition": "EU_AVAILABLE",
-        "per100g": {
-          "carbohydrate": 11.0,
-          "fibre": 30.4,
-          "polyols": 0.0,
-          "protein": 18.5,
-          "fat": 21.7
+        "componentValues": {
+          "CHO": 11,
+          "FIBT": 30.4,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
         },
         "polyolsSourceVerified": true,
-        "polyolsEvidence": "Explicit sugar alcohol value in Fineli Release 20."
-      },
-      "state": "kaakaojauhe, ei lisättyä sokeria",
-      "matchEvidence": "Ingredient 'makeuttamatonta kaakaojauhetta' matched to reference KAAKAOJAUHE, EI LISÄTTYÄ SOKERIA; brand or variety may differ.",
-      "edibleFraction": 1,
-      "retainedFraction": 1,
-      "edibleEvidence": "Edible charged input, excluding shells, pits and peels when directed.",
-      "retentionEvidence": "Accounts for full charged ingredient mass. No prepared yield or nutrient losses were measured."
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
+        "per100g": {
+          "carbohydrate": 11,
+          "fibre": 30.4,
+          "polyols": 0,
+          "protein": 18.5,
+          "fat": 21.7
+        }
+      }
     },
     {
+      "item": "juoksevaa hunajaa",
       "amount": 63,
       "unit": "g",
-      "item": "juoksevaa hunajaa",
+      "state": "raw-fineli-4",
+      "matchEvidence": "HUNAJA + AFCD F004380 polyol reference: Fineli 4 leaves polyols blank. AFCD Release 3 F004380 (Honey) reports the same available carbohydrate with and without sugar alcohols, a difference of 0 g/100 g, and is used as the polyol reference for this food. Carbohydrate, fibre, protein and fat are Fineli 4 values.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
       "record": {
-        "id": "fineli-4",
-        "name": "HUNAJA",
-        "sourceUrl": "https://fineli.fi/fineli/fi/elintarvikkeet/4",
-        "retrievedAt": "2026-11-15",
-        "licence": "THL Fineli Release 20, CC BY 4.0",
-        "state": "hunaja",
-        "basis": "per100g-as-sold",
+        "id": "fineli-4-with-afcd-F004380-polyol-2027-01-01",
+        "name": "HUNAJA + AFCD F004380 polyol reference",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/4",
+        "retrievedAt": "2027-01-01",
+        "licence": "THL, Fineli Release 20, CC BY 4.0; FSANZ AFCD Release 3, CC BY-SA 3.0 Australia, for the polyol reference",
+        "state": "raw-fineli-4",
+        "basis": "per100g-edible",
         "carbohydrateDefinition": "EU_AVAILABLE",
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli 4 leaves polyols blank. AFCD Release 3 F004380 (Honey) reports the same available carbohydrate with and without sugar alcohols, a difference of 0 g/100 g, and is used as the polyol reference for this food. Carbohydrate, fibre, protein and fat are Fineli 4 values.",
         "per100g": {
           "carbohydrate": 80.8,
-          "fibre": 0.0,
-          "polyols": null,
+          "fibre": 0,
+          "polyols": 0,
           "protein": 0.5,
-          "fat": 0.0
-        },
-        "polyolsSourceVerified": false
-      },
-      "state": "hunaja",
-      "matchEvidence": "Ingredient 'juoksevaa hunajaa' matched to reference HUNAJA; brand or variety may differ.",
-      "edibleFraction": 1,
-      "retainedFraction": 1,
-      "edibleEvidence": "Edible charged input, excluding shells, pits and peels when directed.",
-      "retentionEvidence": "Accounts for full charged ingredient mass. No prepared yield or nutrient losses were measured."
+          "fat": 0
+        }
+      }
     }
-  ],
-  "publicationStatus": "WITHHELD_SOURCE_INCOMPLETE",
-  "withholdingReason": "At least one matched source lacks an aggregate polyol value. The public macro fields remain empty."
+  ]
 }

@@ -50,6 +50,11 @@ ingredients:
 source_language: fi
 translation_of: punajuuri-suklaakakku
 source_recipe: reseptit/leivonnaiset/punajuuri-suklaakakku.md
+carbs_net_per_serving_g: 17.96
+carbs_total_per_serving_g: 21.39
+protein_per_serving_g: 8.45
+fat_per_serving_g: 12.63
+
 ---
 
 # Beetroot and chocolate cake with almond flour

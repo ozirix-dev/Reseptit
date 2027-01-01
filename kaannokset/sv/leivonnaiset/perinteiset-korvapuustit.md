@@ -63,6 +63,11 @@ ingredients:
   - amount: 30
     unit: "g"
     item: "pärlsocker till garnering"
+carbs_net_per_serving_g: 32.54
+carbs_total_per_serving_g: 34.07
+protein_per_serving_g: 4.99
+fat_per_serving_g: 7.41
+
 ---
 
 # Traditionella finska kanelbullar
@@ -82,4 +87,4 @@ Kardemummadoftande bulldeg rullas kring en kanelfyllning. Bullarna toppas med p�
 - Innehåller vete, mjölk och ägg.
 - Vertailulähde / Reference: https://www.martat.fi/reseptit/korvapuustit/
 
-- Det gick inte att fastställa tillförlitliga näringsvärden per portion.
+- Tillgängliga näringsvärden per portion är uppskattningar utifrån ingredienserna.

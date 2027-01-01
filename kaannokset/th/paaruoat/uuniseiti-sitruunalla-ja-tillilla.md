@@ -38,6 +38,11 @@ ingredients:
   - amount: 3
     unit: g
     item: "เกลือ"
+carbs_net_per_serving_g: 0.1
+carbs_total_per_serving_g: 0.23
+protein_per_serving_g: 22.07
+fat_per_serving_g: 6.27
+
 ---
 
 # ปลาอะแลสกาพอลล็อกอบเลมอนกับดิลล์
@@ -55,4 +60,4 @@ ingredients:
 - มีปลา เวลาเตรียม 35 นาทีไม่รวมเวลาละลายปลา
 - แหล่งอ้างอิงสำหรับเปรียบเทียบวิธีทำ: https://www.k-ruoka.fi/reseptit/pikamarinoitu-uuniseiti
 
-- ยังระบุข้อมูลโภชนาการต่อหนึ่งที่อย่างน่าเชื่อถือไม่ได้
+- ข้อมูลโภชนาการที่แสดงเป็นค่าประมาณต่อหนึ่งที่จากส่วนผสม

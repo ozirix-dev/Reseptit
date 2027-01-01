@@ -13,10 +13,10 @@ time_total_min: 35
 difficulty: "lätt"
 main_ingredient: ["munakoiso","miso"]
 cooking_method: ["uuni"]
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 14.5
+carbs_total_per_serving_g: 19.81
+protein_per_serving_g: 3.65
+fat_per_serving_g: 6.88
 image:
   src: alkuruoat/misomunakoiso.webp
   alt: "Tre glansiga misoglaserade auberginehalvor toppade med sesamfrön"

@@ -40,10 +40,10 @@ ingredients:
   - amount: 30
     unit: "กรัม"
     item: "แป้งไรย์สำหรับขึ้นรูป"
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 20.88
+carbs_total_per_serving_g: 25.66
+protein_per_serving_g: 3.36
+fat_per_serving_g: 0.68
 ---
 
 # ขนมปังไรย์ซาวร์โดทรงกลม

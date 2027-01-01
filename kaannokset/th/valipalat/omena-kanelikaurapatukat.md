@@ -43,10 +43,10 @@ ingredients:
   - amount: 180
     unit: "g"
     item: "แอปเปิลเอาแกนออก"
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 24.22
+carbs_total_per_serving_g: 27.58
+protein_per_serving_g: 4.33
+fat_per_serving_g: 3.32
 ---
 
 # ข้าวโอ๊ตบาร์แอปเปิลอบเชย

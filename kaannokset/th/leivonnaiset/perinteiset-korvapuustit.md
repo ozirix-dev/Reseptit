@@ -63,6 +63,11 @@ ingredients:
   - amount: 30
     unit: "g"
     item: "น้ำตาลเม็ดสำหรับโรยหน้า"
+carbs_net_per_serving_g: 32.54
+carbs_total_per_serving_g: 34.07
+protein_per_serving_g: 4.99
+fat_per_serving_g: 7.41
+
 ---
 
 # ขนมปังอบซินนามอนโรลแบบฟินแลนด์
@@ -82,4 +87,4 @@ ingredients:
 - มีข้าวสาลี นม และไข่
 - Vertailulähde / Reference: https://www.martat.fi/reseptit/korvapuustit/
 
-- ยังระบุข้อมูลโภชนาการต่อหนึ่งที่อย่างน่าเชื่อถือไม่ได้
+- ข้อมูลโภชนาการที่แสดงเป็นค่าประมาณต่อหนึ่งที่จากส่วนผสม

@@ -1,0 +1,85 @@
+{
+  "batchId": "batch-33321",
+  "calculatedAt": "2027-01-01",
+  "scope": "Puuttuvien makroarvojen täydennys, erä 1/3. Yhdistelmätietueet ja niiden perusteet ovat laskelmatiedostoissa.",
+  "recipes": [
+    {
+      "recipeId": "perunamuusi-ruokakermalla"
+    },
+    {
+      "recipeId": "pina-colada-hedelmajaatelo"
+    },
+    {
+      "recipeId": "inkivaarinen-punajuuri-suklaakakku"
+    },
+    {
+      "recipeId": "kaali-ohrapaistos-herkkusienilla"
+    },
+    {
+      "recipeId": "paahdetut-juurekset-timjamilla"
+    },
+    {
+      "recipeId": "perinteinen-rosolli"
+    },
+    {
+      "recipeId": "sipulikeitto-juustoleivalla"
+    },
+    {
+      "recipeId": "perinteinen-jauhelihakeitto"
+    },
+    {
+      "recipeId": "marjapavlova"
+    },
+    {
+      "recipeId": "creme-brulee"
+    },
+    {
+      "recipeId": "creme-caramel"
+    },
+    {
+      "recipeId": "sitruunaposset"
+    },
+    {
+      "recipeId": "muhallabia-ruusuvesimaitovanukas"
+    },
+    {
+      "recipeId": "focaccia"
+    },
+    {
+      "recipeId": "ciabatta"
+    },
+    {
+      "recipeId": "kauravuokaleipa"
+    },
+    {
+      "recipeId": "kolmisaikeinen-pullapitko"
+    },
+    {
+      "recipeId": "voisilmapullat"
+    },
+    {
+      "recipeId": "perinteiset-korvapuustit"
+    },
+    {
+      "recipeId": "laskiaispullat-vadelmahillolla"
+    },
+    {
+      "recipeId": "mustikkapiirakka-vuokaan"
+    },
+    {
+      "recipeId": "naanleipa"
+    },
+    {
+      "recipeId": "pitaleipa"
+    },
+    {
+      "recipeId": "scones"
+    },
+    {
+      "recipeId": "tattarigaletit"
+    },
+    {
+      "recipeId": "ruotsalaiset-kaurateeleivat"
+    }
+  ]
+}

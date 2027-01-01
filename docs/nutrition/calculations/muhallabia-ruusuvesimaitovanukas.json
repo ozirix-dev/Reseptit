@@ -1,9 +1,10 @@
 {
   "recipeId": "muhallabia-ruusuvesimaitovanukas",
   "sourceHash": "cc5d79e4460b05aff24d2b3409454bdca2d717476c7608a21f3f70ae599dee5c",
-  "calculatedAt": "2026-11-29",
+  "calculatedAt": "2027-01-01",
+  "batchId": "batch-33321",
   "servings": 8,
-  "scope": "Kahdeksan annoksen FI-ehdokas. Kaikki julkaistavat ravintokentät pidätetään.",
+  "scope": "Raw-ingredient estimate for the recipe as published, divided into equal servings. Generic food rows represent unnamed products. Kitchen measures, cooking losses and serving yield were not weighed.",
   "reviewerStatus": "AUTOMATED ONLY",
   "carbohydrateOutput": "AVAILABLE_EXCLUDING_FIBRE",
   "ingredients": [
@@ -11,34 +12,177 @@
       "item": "täysmaitoa",
       "amount": 960,
       "unit": "ml",
-      "excludedReason": "Valitun täysmaidon ravintolähde ja massaan perustuvan lähteen vaatima tiheys puuttuvat."
+      "state": "IND",
+      "matchEvidence": "Fineli 689 MAITO, TÄYSMAITO, D-VITAMIINIA 1 UG.",
+      "gramsPerUnit": 1,
+      "conversionEvidence": "Fineli portion mass: 1 ml = 1 g. Estimated household measure, not weighed.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "fineli-689-release-20",
+        "name": "MAITO, TÄYSMAITO, D-VITAMIINIA 1 UG",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/689",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "IND",
+        "basis": "per100g-edible",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 4.8,
+          "FIBT": 0,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
+        "per100g": {
+          "carbohydrate": 4.8,
+          "fibre": 0,
+          "polyols": 0,
+          "protein": 3,
+          "fat": 3.5
+        }
+      }
     },
     {
       "item": "sokeria",
       "amount": 120,
       "unit": "ml",
-      "excludedReason": "Hyväksytty tilavuus–massamuunnos puuttuu."
+      "state": "IND",
+      "matchEvidence": "Fineli 1 SOKERI. Sugar. Vanilla sugar is counted as sugar; its trace vanilla is ignored.",
+      "gramsPerUnit": 0.85,
+      "conversionEvidence": "Fineli portion mass: 1 ml = 0.85 g. Estimated household measure, not weighed.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "fineli-1-release-20",
+        "name": "SOKERI",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/1",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "IND",
+        "basis": "per100g-edible",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 99.9,
+          "FIBT": 0,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
+        "per100g": {
+          "carbohydrate": 99.9,
+          "fibre": 0,
+          "polyols": 0,
+          "protein": 0,
+          "fat": 0
+        }
+      }
     },
     {
       "item": "maissitärkkelystä",
       "amount": 80,
       "unit": "ml",
-      "excludedReason": "Hyväksytty tilavuus–massamuunnos puuttuu."
+      "state": "IND",
+      "matchEvidence": "Fineli 27 JAUHO, MAISSITÄRKKELYS. Maize starch.",
+      "gramsPerUnit": 0.55,
+      "conversionEvidence": "Fineli portion mass: 1 ml = 0.55 g. Estimated household measure, not weighed.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "fineli-27-release-20",
+        "name": "JAUHO, MAISSITÄRKKELYS",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/27",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "IND",
+        "basis": "per100g-edible",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 86,
+          "FIBT": 0,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
+        "per100g": {
+          "carbohydrate": 86,
+          "fibre": 0,
+          "polyols": 0,
+          "protein": 0.35,
+          "fat": 0.6
+        }
+      }
     },
     {
       "item": "elintarvikelaatuista ruusuvettä",
       "amount": 5,
       "unit": "ml",
-      "excludedReason": "Tuote ja mahdolliset lisäaineet sekä tarvittaessa tiheys ovat avoimia."
+      "state": "excluded",
+      "matchEvidence": "No complete composition row is used for 'elintarvikelaatuista ruusuvettä' (small seasoning amount).",
+      "edibleFraction": 1,
+      "edibleEvidence": "Ingredient basis is the documented edible amount",
+      "retainedFraction": 1,
+      "retentionEvidence": "All ingredient mass is included; no discarded cooking liquid or fat",
+      "excludedReason": "Small seasoning amount without a complete composition row",
+      "omissionImpactUpperBoundPerServing": {
+        "kcal": 5.625,
+        "netCarbohydrate": 0.625,
+        "totalCarbohydrate": 0.625,
+        "protein": 0.625,
+        "fat": 0.625
+      },
+      "omissionImpactEvidence": "Mass bound: 5 g in the whole recipe, 0.625 g per serving. Each macronutrient is at most the full mass, and energy at most 9 kcal/g."
     },
     {
       "item": "kuorittuja suolattomia pistaaseja",
       "amount": 20,
       "unit": "g",
-      "excludedReason": "Määrä on vahvistettu. Koko reseptin laskenta on edelleen pidätetty."
+      "state": "as listed in AFCD: Nut, pistachio, raw, unsalted",
+      "matchEvidence": "AFCD Nut, pistachio, raw, unsalted.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "afcd-F006113-release-3",
+        "name": "Nut, pistachio, raw, unsalted",
+        "sourceUrl": "https://www.foodstandards.gov.au/science-data/monitoringnutrition/afcd",
+        "retrievedAt": "2026-10-24",
+        "licence": "FSANZ AFCD Release 3; CC BY-SA 3.0 Australia; Australian data limitation applies",
+        "state": "as listed in AFCD: Nut, pistachio, raw, unsalted",
+        "basis": "per100g-as-sold",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "AFCD paired available carbohydrate with/without sugar alcohols",
+        "per100g": {
+          "carbohydrate": 7.8,
+          "fibre": 7.7,
+          "polyols": 0,
+          "protein": 17,
+          "fat": 48.6
+        }
+      }
     }
-  ],
-  "publicationStatus": "WITHHELD_SOURCE_INCOMPLETE",
-  "withholdingReason": "Kaikki neljä arvoa pidätetään. Sokerin ja maissitärkkelyksen tilavuus–massamuunnoksia ei ole hyväksytty. Täysmaidon ja elintarvikelaatuisen ruusuveden täsmätuote ja tarvittava tiheyspohja puuttuvat.",
-  "batchId": "batch-33318"
+  ]
 }

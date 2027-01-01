@@ -38,6 +38,11 @@ ingredients:
   - amount: 25
     unit: g
     item: "rapeseed oil for frying"
+carbs_net_per_serving_g: 23.96
+carbs_total_per_serving_g: 29.48
+protein_per_serving_g: 8.09
+fat_per_serving_g: 11.07
+
 ---
 
 # Beetroot and Oat Patties
@@ -55,4 +60,4 @@ Cooked beetroot gives the patties their deep colour and oats bind the mixture. M
 - Contains oats and egg.
 - Method reference: https://www.martat.fi/reseptit/kauraiset-kasvispihvit/
 
-- Reliable nutrition values could not be determined for one serving.
+- Available nutrition values are ingredient-based estimates per serving.

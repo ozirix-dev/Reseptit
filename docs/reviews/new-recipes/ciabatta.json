@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "ciabatta",
   "source_path": "reseptit/leivonnaiset/ciabatta.md",
-  "source_sha256": "b355cbba2275015abaf4396d65f3b96f784d3558e159a43285e6a9a066c5b180",
+  "source_sha256": "9c8ddc3ac59a6e0b7352149de7bf57044988d0a67f7be178c68f7d9d11736c68",
   "decision": "approved",
   "reviewed_by": "Kokki-Codex",
   "reviewed_at": "2026-11-25",
@@ -36,7 +36,7 @@
     },
     "nutrition": {
       "status": "pass",
-      "notes": "Vahvan leipäjauhon ja kuivahiivan koostumus sekä leipiin tarttuvan, enintään varatun 20 g:n jauhokerroksen määrä ovat avoimia. Kaikki neljä arvoa jäävät määrittämättömiksi."
+      "notes": "Makroarvot ovat yleisiin elintarviketietoihin perustuvia arvioita, eivät varmennettuja tuotearvoja. Laskelma ja arvio päivitettiin 2027-01-01."
     },
     "glycemic": {
       "status": "unavailable",
@@ -106,31 +106,41 @@
         "path": "reseptit/leivonnaiset/ciabatta.md",
         "language": "fi",
         "slug": "ciabatta",
-        "sha256": "b355cbba2275015abaf4396d65f3b96f784d3558e159a43285e6a9a066c5b180",
-        "semantic_sha256": "50f5eceac5615ba46410b6f13afe96e244705328252db6347d947a7691a377a1"
+        "sha256": "9c8ddc3ac59a6e0b7352149de7bf57044988d0a67f7be178c68f7d9d11736c68",
+        "semantic_sha256": "6f9dd1034a3014a4f691775aa29ff03ac07df46597070e554a80e8d1f61f4aad"
       },
       {
         "path": "kaannokset/en/leivonnaiset/ciabatta.md",
         "language": "en",
         "slug": "ciabatta-en",
-        "sha256": "235732a9d4dd9dd6bf380f14b69e1b0c591b3ffe637dd25a442efaeb648b5f9a",
-        "semantic_sha256": "8104e8a112f5f75e2b7f8d0cb431cadffcbff847fc595563668a27fdcbca4b02"
+        "sha256": "e556408b4f6a791ec9f52df8570cafb83b044940dc0096751d2801f64741e138",
+        "semantic_sha256": "c9c9c408d25d2e2fbece453e6f3693f7480e797a26e2202a5a2fd18e0cb2f4e9"
       },
       {
         "path": "kaannokset/sv/leivonnaiset/ciabatta.md",
         "language": "sv",
         "slug": "ciabatta-sv",
-        "sha256": "9f7114609af91085011008743bbbb8e51442f74e65a4d87bb102f090ea743287",
-        "semantic_sha256": "0e9a310ef55cfc1d9d3376cbbed1db9da151f937b9d67473482d17a699292049"
+        "sha256": "9ef2b2d584146faf5351aeffc7f0e7a600fe52a10ba875c7812b282e4448f131",
+        "semantic_sha256": "ec840a9d29473b22343401d01f3de511360595269b18b5476904698177557b9c"
       },
       {
         "path": "kaannokset/th/leivonnaiset/ciabatta.md",
         "language": "th",
         "slug": "ciabatta-th",
-        "sha256": "ced73bfab89e59a266826fe23d9c8e8fd8b78020780136e879a5c181dcc673e1",
-        "semantic_sha256": "77ed9216b59e3a04d78a8737208bb0b8f49e21f3c4bc3784c75bcd63d2e44b09"
+        "sha256": "c39b0d9d2562044c4240d47a995ab9653eefd548e40ab2106c7d4ee86c74ce7f",
+        "semantic_sha256": "d65e4d841c7ba9b5ce2438a9f08afa641b986be340cf51dad492521fbbd527ca"
       }
     ],
     "final_independent_delta": "pending"
+  },
+  "nutrition_update": {
+    "reviewed_at": "2027-01-01",
+    "reviewer": "Claude-arvioagentti, ei muutoksen tekijä; käynnistetty tekijän istunnosta",
+    "url": "https://github.com/ozirix-dev/Reseptit/pull/1264#issuecomment-8274915481",
+    "head": "de329b3dd10284eac997c04d07fb0b81c94db5cc",
+    "decision": "PUBLISH_ESTIMATES",
+    "scope": "Neljä makrokenttää ja niihin liittyvä huomautus. Muut tarkistukset säilyvät aiemman arvion mukaisina. Aiempi päätös arvojen pidättämisestä korvautuu.",
+    "calculation_sha256": "c12275a0b50105f5deea2d364aabb35a49e7ca4f6169b687ff7401f44482ef14",
+    "previous_source_sha256": "b355cbba2275015abaf4396d65f3b96f784d3558e159a43285e6a9a066c5b180"
   }
 }

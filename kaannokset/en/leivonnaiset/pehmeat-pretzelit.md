@@ -46,10 +46,10 @@ ingredients:
   - amount: 4
     unit: "g"
     item: "coarse salt for topping"
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 29.59
+carbs_total_per_serving_g: 32.51
+protein_per_serving_g: 5.27
+fat_per_serving_g: 0.86
 ---
 
 # Soft pretzels

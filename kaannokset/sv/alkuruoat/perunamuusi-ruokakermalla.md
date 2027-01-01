@@ -29,6 +29,11 @@ ingredients:
   - amount: 4
     unit: g
     item: "salt"
+carbs_net_per_serving_g: 28.17
+carbs_total_per_serving_g: 30.5
+protein_per_serving_g: 3.84
+fat_per_serving_g: 4.36
+
 ---
 
 # Krämigt potatismos
@@ -46,4 +51,4 @@ Mjuk, mjölig potatis och varm matlagningsgrädde ger ett luftigt mos. Servera t
 - Innehåller mjölk. Häll bort kokvattnet.
 - Jämförelsekälla för tillagningen: https://www.valio.fi/reseptit/perunamuusi-ruokakermalla/
 
-- Det gick inte att fastställa tillförlitliga näringsvärden per portion.
+- Tillgängliga näringsvärden per portion är uppskattningar utifrån ingredienserna.

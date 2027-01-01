@@ -68,6 +68,11 @@ translation_status:
   en: published
   sv: published
   th: published
+carbs_net_per_serving_g: 32.54
+carbs_total_per_serving_g: 34.07
+protein_per_serving_g: 4.99
+fat_per_serving_g: 7.41
+
 ---
 
 # Perinteiset korvapuustit
@@ -87,4 +92,4 @@ Kardemummalla maustettu pullataikina kääritään kanelitäytteen ympärille. K
 - Sisältää vehnää, maitoa ja kananmunaa.
 - Vertailulähde / Reference: https://www.martat.fi/reseptit/korvapuustit/
 
-- Annoksen ravintoarvoja ei voitu määrittää luotettavasti.
+- Saatavilla olevat ravintoarvot ovat ainesosiin perustuvia arvioita annosta kohti.

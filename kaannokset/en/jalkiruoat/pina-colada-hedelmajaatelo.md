@@ -40,10 +40,10 @@ tags:
   - kookosmaito
   - vegaaninen
   - maidoton
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 19.38
+carbs_total_per_serving_g: 21.44
+protein_per_serving_g: 1.52
+fat_per_serving_g: 5.14
 image:
   src: jalkiruoat/pina-colada-hedelmajaatelo.webp
   alt: Pale yellow pineapple and banana ice cream in a bowl, garnished with
@@ -71,6 +71,6 @@ Pineapple and banana are blended with coconut milk and lime to make a thick, cre
 - Based on the ingredient weight, each of the four servings is approximately 164 g before any losses.
 - Use coconut milk rather than a thin coconut drink. The nutritional composition of coconut milk varies between products.
 - The serving image includes pineapple, lime and coconut flakes. These are optional garnishes and are not included in the stated nutrition or serving quantities.
-- This is not a keto or low-carbohydrate dessert. A numerical glycemic load value has not been determined. Missing nutrition values must not be interpreted as zero.
+- This is not a keto or low-carbohydrate dessert. A numerical glycemic load value has not been determined.
 - Original preparation idea: [Smart Tips Facebook video](https://www.facebook.com/reel/1703813614507191). Ingredient quantities and serving sizes have been editorially standardized. Not all gram amounts have been verified from the video. This recipe has not been prepared in Recipavo's own test kitchen.
 - The image is an AI-generated illustration, not a photograph of a serving prepared in Recipavo's test kitchen.

@@ -52,6 +52,11 @@ ingredients:
   - amount: 0.5
     unit: "g"
     item: "mald muskotnöt"
+carbs_net_per_serving_g: 23.07
+carbs_total_per_serving_g: 26.43
+protein_per_serving_g: 4.11
+fat_per_serving_g: 5.81
+
 ---
 
 # Traditionell finsk morotslåda med ris
@@ -70,4 +75,4 @@ Morotspuré och risgrynsgröt gräddas tillsammans i den här finska julrätten,
 - Innehåller mjölk och ägg.
 - Jämförelsekällor (olika receptvarianter): https://www.martat.fi/reseptit/porkkanalaatikko/ ja / and https://www.k-ruoka.fi/reseptit/porkkanalaatikko-soseesta
 
-- Det gick inte att fastställa tillförlitliga näringsvärden per portion.
+- Tillgängliga näringsvärden per portion är uppskattningar utifrån ingredienserna.

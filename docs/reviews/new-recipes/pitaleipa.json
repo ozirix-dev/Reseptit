@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "pitaleipa",
   "source_path": "reseptit/leivonnaiset/pitaleipa.md",
-  "source_sha256": "7bc49bc5a832c7ed582b0c1de33a2b9789cfabc446ef760203c12338a57a9363",
+  "source_sha256": "1de72593feb7b4d6a5ef024a71586f08bf633d7decdfd0f412bafa7be3d6b12c",
   "decision": "approved",
   "reviewed_by": "Kokki-Codex",
   "reviewed_at": "2026-11-25",
@@ -36,7 +36,7 @@
     },
     "nutrition": {
       "status": "pass",
-      "notes": "Kuivahiivan lähderivi ja kaulinnassa paistettuihin leipiin päätyvä jauhokerros ovat avoimia. Kaikki neljä arvoa jäävät määrittämättömiksi."
+      "notes": "Makroarvot ovat yleisiin elintarviketietoihin perustuvia arvioita, eivät varmennettuja tuotearvoja. Laskelma ja arvio päivitettiin 2027-01-01."
     },
     "glycemic": {
       "status": "unavailable",
@@ -106,31 +106,41 @@
         "path": "reseptit/leivonnaiset/pitaleipa.md",
         "language": "fi",
         "slug": "pitaleipa",
-        "sha256": "7bc49bc5a832c7ed582b0c1de33a2b9789cfabc446ef760203c12338a57a9363",
-        "semantic_sha256": "3d130313d603c0d1c4892b9abca75b40e2d2b845ba7217694dd80b1649582b13"
+        "sha256": "1de72593feb7b4d6a5ef024a71586f08bf633d7decdfd0f412bafa7be3d6b12c",
+        "semantic_sha256": "fd40a60388ef8e0d462dbb36eef38aa7dc8b39bcea9fe2117dc6db98dcbdf4ff"
       },
       {
         "path": "kaannokset/en/leivonnaiset/pitaleipa.md",
         "language": "en",
         "slug": "pitaleipa-en",
-        "sha256": "9ea3b2d1831ea79ffa41fa20aaddb52a5c1ef41c706c6d0d1c5e616066cf1f89",
-        "semantic_sha256": "9b2b98ba85759467065be7ee1bab6dcd865d02b3c74c8079cf20d9f33d9a7f93"
+        "sha256": "1517a51b823d9e9e418b7a3e8611b21caa4afda684a0ccbc8e9aa15356e882c9",
+        "semantic_sha256": "8f812eeffd1b694460432226426953e1c382c52ec7a3cd2bb12f1ab40948f27e"
       },
       {
         "path": "kaannokset/sv/leivonnaiset/pitaleipa.md",
         "language": "sv",
         "slug": "pitaleipa-sv",
-        "sha256": "00483e63178672e1a24118d1b9ff7c37910057c6b3b014791402f1038a83f78e",
-        "semantic_sha256": "c6cd3fd3165f4ee62435ad10802260ef89838329a254de4407c3c97d407fd5d8"
+        "sha256": "23aee9d5eb587df8226c16695f9998dd20bfeb1d409bcaa98f95402ab9459988",
+        "semantic_sha256": "eab47711cddf1058780a8fcc5ffbf2946e4a69354d6777efaccc2937a8e7f0e3"
       },
       {
         "path": "kaannokset/th/leivonnaiset/pitaleipa.md",
         "language": "th",
         "slug": "pitaleipa-th",
-        "sha256": "afcf1593ab73ffa5290eadaca3c18d9500978e0a82b8b06d8c25d1d41acff5d3",
-        "semantic_sha256": "eb420cf7b4341f8a22db4e397bfc795577456ece2f38b303407e175d612329e3"
+        "sha256": "e0d74df1d321062dbee1f8e576fea5e2bd75cdde9db301cb9dd2535b07058e09",
+        "semantic_sha256": "cce37d4a12b9ad9b8d21388e3619a4a9909d615c81cbf6407de1bdaa41054cfb"
       }
     ],
     "final_independent_delta": "pending"
+  },
+  "nutrition_update": {
+    "reviewed_at": "2027-01-01",
+    "reviewer": "Claude-arvioagentti, ei muutoksen tekijä; käynnistetty tekijän istunnosta",
+    "url": "https://github.com/ozirix-dev/Reseptit/pull/1264#issuecomment-8274915481",
+    "head": "de329b3dd10284eac997c04d07fb0b81c94db5cc",
+    "decision": "PUBLISH_ESTIMATES",
+    "scope": "Neljä makrokenttää ja niihin liittyvä huomautus. Muut tarkistukset säilyvät aiemman arvion mukaisina. Aiempi päätös arvojen pidättämisestä korvautuu.",
+    "calculation_sha256": "6127a55688b80562793c5aa18b9147d25d00c584dfd1c932fe8dd90ae39eb237",
+    "previous_source_sha256": "7bc49bc5a832c7ed582b0c1de33a2b9789cfabc446ef760203c12338a57a9363"
   }
 }

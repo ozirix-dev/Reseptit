@@ -37,10 +37,10 @@ ingredients:
   - amount: 10
     unit: "ml"
     item: "rypsiöljyä paistamiseen"
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 8.4
+carbs_total_per_serving_g: 9.09
+protein_per_serving_g: 3.65
+fat_per_serving_g: 3.68
 translation_languages:
   - en
   - sv
