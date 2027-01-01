@@ -11,10 +11,10 @@ difficulty: "helppo"
 main_ingredient: ["porkkana","kaurajuoma","kananmuna"]
 cooking_method: ["pannulla paistaminen"]
 tags: []
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 51.03
+carbs_total_per_serving_g: 58.17
+protein_per_serving_g: 12.64
+fat_per_serving_g: 19.09
 image:
   src: "paaruoat/porkkanaletut.webp"
   alt: "Pino pieniä oransseja porkkanalettuja keraamisella lautasella"

@@ -51,6 +51,11 @@ ingredients:
     unit: dl
     item: kevytmaitoa
     note: 2 dl annosta kohti
+carbs_net_per_serving_g: 15.75
+carbs_total_per_serving_g: 16.16
+protein_per_serving_g: 6.42
+fat_per_serving_g: 3.11
+
 ---
 
 # Piparkakkulatte hunajalla

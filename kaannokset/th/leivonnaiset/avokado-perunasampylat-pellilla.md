@@ -52,6 +52,11 @@ image:
   alt: ขนมปังมันฝรั่งผสมอะโวคาโดโรยงาบนถาดอบ มีหนึ่งชิ้นผ่าให้เห็นด้านใน
   width: 1600
   height: 900
+carbs_net_per_serving_g: 7.01
+carbs_total_per_serving_g: 8.29
+protein_per_serving_g: 2.83
+fat_per_serving_g: 4.94
+
 ---
 
 # ขนมปังมันฝรั่งผสมอะโวคาโดอบบนถาด

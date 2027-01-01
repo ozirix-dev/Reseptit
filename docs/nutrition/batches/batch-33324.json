@@ -1,0 +1,40 @@
+{
+  "batchId": "batch-33324",
+  "calculatedAt": "2027-01-01",
+  "scope": "Puuttuvien makroarvojen täydennys, jatkoerä. Hiilihydraattitietueet ovat samat kuin aiemmin katselmoidussa annosarviossa, kun sellainen on. Yhdistelmätietueet ja niiden perusteet ovat laskelmatiedostoissa.",
+  "recipes": [
+    {
+      "recipeId": "uuniriisipuuro"
+    },
+    {
+      "recipeId": "porkkanaletut"
+    },
+    {
+      "recipeId": "papu-myskikurpitsapelti"
+    },
+    {
+      "recipeId": "avokado-perunasampylat"
+    },
+    {
+      "recipeId": "avokado-perunasampylat-pellilla"
+    },
+    {
+      "recipeId": "mustikka-jogurttijaatelo"
+    },
+    {
+      "recipeId": "parmesaani-lyttyperunat"
+    },
+    {
+      "recipeId": "piparkakkulatte-hunajalla"
+    },
+    {
+      "recipeId": "paahtopaistileipa-piparjuurikastikkeella"
+    },
+    {
+      "recipeId": "kookos-linssikeitto"
+    },
+    {
+      "recipeId": "banaani-maapahkinavoimuffinit"
+    }
+  ]
+}

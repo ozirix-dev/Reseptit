@@ -42,6 +42,11 @@ ingredients:
 source_language: fi
 translation_of: mustikka-jogurttijaatelo
 source_recipe: reseptit/jalkiruoat/mustikka-jogurttijaatelo.md
+carbs_net_per_serving_g: 15.01
+carbs_total_per_serving_g: 16.17
+protein_per_serving_g: 2.75
+fat_per_serving_g: 6.43
+
 ---
 
 # Fryst blåbärsyoghurt

@@ -14,10 +14,10 @@ main_ingredient:
 cooking_method:
 - uunissa paistaminen
 tags: []
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 44.15
+carbs_total_per_serving_g: 45.13
+protein_per_serving_g: 10.11
+fat_per_serving_g: 11.08
 image:
   src: aamupalat/uuniriisipuuro.webp
   alt: ข้าวต้มใส่นมสีอ่อนในภาชนะอบ มีผิวสีน้ำตาลทองเป็นหย่อม ๆ

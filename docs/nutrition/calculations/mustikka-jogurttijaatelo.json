@@ -1,131 +1,142 @@
 {
   "recipeId": "mustikka-jogurttijaatelo",
   "sourceHash": "05e49271273b02462e8f76d7541d357d44cf1e08a5cde3e2b166e194920a3076",
-  "calculatedAt": "2026-11-15",
-  "batchId": "batch-575",
+  "calculatedAt": "2027-01-01",
+  "batchId": "batch-33324",
   "servings": 4,
-  "scope": "Ingredient accounting for the written recipe against Fineli, AFCD, USDA and CNF reference data as applicable. No prepared yield measured.",
+  "scope": "Raw-ingredient estimate for the recipe as published, divided into equal servings. Generic food rows represent unnamed products. Kitchen measures, cooking losses and serving yield were not weighed.",
   "reviewerStatus": "AUTOMATED ONLY",
   "carbohydrateOutput": "AVAILABLE_EXCLUDING_FIBRE",
   "ingredients": [
     {
+      "item": "maustamatonta kreikkalaista jogurttia",
       "amount": 240,
       "unit": "g",
-      "item": "maustamatonta kreikkalaista jogurttia",
+      "state": "IND",
+      "matchEvidence": "Fineli 32201 JOGURTTI, TURKKILAINEN/KREIKKALAINEN, RASVAA 10 %. Plain 10 % fat Turkish/Greek yoghurt.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
       "record": {
-        "id": "fineli-32201",
+        "id": "fineli-32201-release-20",
         "name": "JOGURTTI, TURKKILAINEN/KREIKKALAINEN, RASVAA 10 %",
-        "sourceUrl": "https://fineli.fi/fineli/fi/elintarvikkeet/32201",
-        "retrievedAt": "2026-11-15",
-        "licence": "THL Fineli Release 20, CC BY 4.0",
-        "state": "jogurtti, turkkilainen/kreikkalainen, rasvaa 10 %",
-        "basis": "per100g-as-sold",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/32201",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "IND",
+        "basis": "per100g-edible",
         "carbohydrateDefinition": "EU_AVAILABLE",
-        "per100g": {
-          "carbohydrate": 4.298,
-          "fibre": 0.0,
-          "polyols": 0.0,
-          "protein": 3.98,
-          "fat": 10.047
+        "componentValues": {
+          "CHO": 4.298,
+          "FIBT": 0,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
         },
         "polyolsSourceVerified": true,
-        "polyolsEvidence": "Explicit sugar alcohol value in Fineli Release 20."
-      },
-      "state": "jogurtti, turkkilainen/kreikkalainen, rasvaa 10 %",
-      "matchEvidence": "Ingredient 'maustamatonta kreikkalaista jogurttia' matched to reference JOGURTTI, TURKKILAINEN/KREIKKALAINEN, RASVAA 10 %; brand or variety may differ.",
-      "edibleFraction": 1,
-      "retainedFraction": 1,
-      "edibleEvidence": "Edible charged input, excluding shells, pits and peels when directed.",
-      "retentionEvidence": "Accounts for full charged ingredient mass. No prepared yield or nutrient losses were measured."
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
+        "per100g": {
+          "carbohydrate": 4.298,
+          "fibre": 0,
+          "polyols": 0,
+          "protein": 3.98,
+          "fat": 10.047
+        }
+      }
     },
     {
+      "item": "kotimaisia pakastemustikoita",
       "amount": 150,
       "unit": "g",
-      "item": "kotimaisia pakastemustikoita",
+      "state": "raw-fineli-442",
+      "matchEvidence": "MUSTIKKA, METSÄMUSTIKKA + AFCD F001290 polyol reference: Fineli 442 leaves polyols blank. AFCD Release 3 F001290 (Blueberry, raw) reports the same available carbohydrate with and without sugar alcohols, a difference of 0 g/100 g, and is used as the polyol reference for this food. Carbohydrate, fibre, protein and fat are Fineli 442 values.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
       "record": {
-        "id": "fineli-442",
-        "name": "MUSTIKKA, METSÄMUSTIKKA",
-        "sourceUrl": "https://fineli.fi/fineli/fi/elintarvikkeet/442",
-        "retrievedAt": "2026-11-15",
-        "licence": "THL Fineli Release 20, CC BY 4.0",
-        "state": "mustikka, metsämustikka",
-        "basis": "per100g-prepared",
+        "id": "fineli-442-with-afcd-F001290-polyol-2027-01-01",
+        "name": "MUSTIKKA, METSÄMUSTIKKA + AFCD F001290 polyol reference",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/442",
+        "retrievedAt": "2027-01-01",
+        "licence": "THL, Fineli Release 20, CC BY 4.0; FSANZ AFCD Release 3, CC BY-SA 3.0 Australia, for the polyol reference",
+        "state": "raw-fineli-442",
+        "basis": "per100g-edible",
         "carbohydrateDefinition": "EU_AVAILABLE",
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli 442 leaves polyols blank. AFCD Release 3 F001290 (Blueberry, raw) reports the same available carbohydrate with and without sugar alcohols, a difference of 0 g/100 g, and is used as the polyol reference for this food. Carbohydrate, fibre, protein and fat are Fineli 442 values.",
         "per100g": {
           "carbohydrate": 10.182,
           "fibre": 3.1,
-          "polyols": null,
+          "polyols": 0,
           "protein": 0.821,
           "fat": 1.059
-        },
-        "polyolsSourceVerified": false
-      },
-      "state": "mustikka, metsämustikka",
-      "matchEvidence": "Ingredient 'kotimaisia pakastemustikoita' matched to reference MUSTIKKA, METSÄMUSTIKKA; brand or variety may differ.",
-      "edibleFraction": 1,
-      "retainedFraction": 1,
-      "edibleEvidence": "Edible charged input, excluding shells, pits and peels when directed.",
-      "retentionEvidence": "Accounts for full charged ingredient mass. No prepared yield or nutrient losses were measured."
+        }
+      }
     },
     {
+      "item": "juoksevaa hunajaa",
       "amount": 42,
       "unit": "g",
-      "item": "juoksevaa hunajaa",
+      "state": "raw-fineli-4",
+      "matchEvidence": "HUNAJA + AFCD F004380 polyol reference: Fineli 4 leaves polyols blank. AFCD Release 3 F004380 (Honey) reports the same available carbohydrate with and without sugar alcohols, a difference of 0 g/100 g, and is used as the polyol reference for this food. Carbohydrate, fibre, protein and fat are Fineli 4 values.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
       "record": {
-        "id": "fineli-4",
-        "name": "HUNAJA",
-        "sourceUrl": "https://fineli.fi/fineli/fi/elintarvikkeet/4",
-        "retrievedAt": "2026-11-15",
-        "licence": "THL Fineli Release 20, CC BY 4.0",
-        "state": "hunaja",
-        "basis": "per100g-as-sold",
+        "id": "fineli-4-with-afcd-F004380-polyol-2027-01-01",
+        "name": "HUNAJA + AFCD F004380 polyol reference",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/4",
+        "retrievedAt": "2027-01-01",
+        "licence": "THL, Fineli Release 20, CC BY 4.0; FSANZ AFCD Release 3, CC BY-SA 3.0 Australia, for the polyol reference",
+        "state": "raw-fineli-4",
+        "basis": "per100g-edible",
         "carbohydrateDefinition": "EU_AVAILABLE",
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli 4 leaves polyols blank. AFCD Release 3 F004380 (Honey) reports the same available carbohydrate with and without sugar alcohols, a difference of 0 g/100 g, and is used as the polyol reference for this food. Carbohydrate, fibre, protein and fat are Fineli 4 values.",
         "per100g": {
           "carbohydrate": 80.8,
-          "fibre": 0.0,
-          "polyols": null,
+          "fibre": 0,
+          "polyols": 0,
           "protein": 0.5,
-          "fat": 0.0
-        },
-        "polyolsSourceVerified": false
-      },
-      "state": "hunaja",
-      "matchEvidence": "Ingredient 'juoksevaa hunajaa' matched to reference HUNAJA; brand or variety may differ.",
-      "edibleFraction": 1,
-      "retainedFraction": 1,
-      "edibleEvidence": "Edible charged input, excluding shells, pits and peels when directed.",
-      "retentionEvidence": "Accounts for full charged ingredient mass. No prepared yield or nutrient losses were measured."
+          "fat": 0
+        }
+      }
     },
     {
+      "item": "vaniljauutetta",
       "amount": 4,
       "unit": "g",
-      "item": "vaniljauutetta",
-      "record": {
-        "id": "usda-173471",
-        "name": "Vanilla extract",
-        "sourceUrl": "https://fdc.nal.usda.gov/food-details/173471/nutrients",
-        "retrievedAt": "2026-11-15",
-        "licence": "USDA FoodData Central SR Legacy, public domain",
-        "state": "vanilla extract as sold",
-        "basis": "per100g-as-sold",
-        "carbohydrateDefinition": "US_TOTAL_INCLUDING_FIBRE",
-        "per100g": {
-          "carbohydrate": 12.65,
-          "fibre": 0,
-          "polyols": null,
-          "protein": 0.06,
-          "fat": 0.06
-        },
-        "polyolsSourceVerified": false
-      },
-      "state": "vanilla extract as sold",
-      "matchEvidence": "Ingredient 'vaniljauutetta' matched to reference Vanilla extract; brand or variety may differ.",
+      "state": "as listed in AFCD: Vanilla bean extract",
+      "matchEvidence": "AFCD Vanilla bean extract.",
       "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
       "retainedFraction": 1,
-      "edibleEvidence": "Edible charged input, excluding shells, pits and peels when directed.",
-      "retentionEvidence": "Accounts for full charged ingredient mass. No prepared yield or nutrient losses were measured."
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "afcd-F009350-release-3",
+        "name": "Vanilla bean extract",
+        "sourceUrl": "https://www.foodstandards.gov.au/science-data/monitoringnutrition/afcd",
+        "retrievedAt": "2026-10-24",
+        "licence": "FSANZ AFCD Release 3; CC BY-SA 3.0 Australia; Australian data limitation applies",
+        "state": "as listed in AFCD: Vanilla bean extract",
+        "basis": "per100g-as-sold",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "AFCD paired available carbohydrate with/without sugar alcohols",
+        "per100g": {
+          "carbohydrate": 12.6,
+          "fibre": 0,
+          "polyols": 0,
+          "protein": 0.1,
+          "fat": 0.1
+        }
+      }
     }
-  ],
-  "publicationStatus": "WITHHELD_SOURCE_INCOMPLETE",
-  "withholdingReason": "At least one matched source lacks an aggregate polyol value. The public macro fields remain empty."
+  ]
 }

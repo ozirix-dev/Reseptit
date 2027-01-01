@@ -19,3 +19,22 @@ Riippumaton arvio on [PR:ssä 1264](https://github.com/ozirix-dev/Reseptit/pull/
   muikkukukko: aiempi päätös olla julkaisematta arvoja on voimassa.
 - Palak chana: pinaatin paino on epäselvä.
 - Sienistroganoff: hapankerman rasvapitoisuus on epäselvä.
+
+## Jatkoerä 33324
+
+Yksitoista reseptiä lisää. Erä korvaa kymmenen reseptin aiemmat kirjaukset,
+joissa makroarvot jätettiin pois pääosin puuttuvan polyolitiedon vuoksi.
+Uuniriisipuurolla ei ollut erillistä kieltoa. Omistajan hyväksyntä
+kirjataan erän PR:ään ennen yhdistämistä.
+
+Porkkanalettujen paistomargariini lasketaan kokonaan syödyksi, joten
+rasva on yläarvio. Paistomargariinin osuus on enintään 3 g annosta
+kohti.
+
+Ilman arvoja jäivät:
+
+- Thaimaalainen mango sticky rice: aiemmin hyväksytty tuotekohtainen
+  rasva-arvio (12,94 g) poikkeaa yleistiedolla lasketusta, ja
+  kookosmaidon kuitu ja polyolit ovat avoinna.
+- Makea banaanimunakas: aiempi ohje kieltää arvioimasta, paljonko
+  paistoöljyä jää ruokaan.

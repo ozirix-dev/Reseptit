@@ -43,6 +43,11 @@ ingredients:
   - amount: 8
     unit: g
     item: seesaminsiemeniä
+carbs_net_per_serving_g: 7.01
+carbs_total_per_serving_g: 8.29
+protein_per_serving_g: 2.83
+fat_per_serving_g: 4.94
+
 ---
 
 # Avokado-perunasämpylät pellillä

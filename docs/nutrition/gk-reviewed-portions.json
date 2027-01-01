@@ -2032,10 +2032,10 @@
   "parmesaani-lyttyperunat": {
     "recipeBindingSha256": "2204393a2c90141fb06bd63b64e8042842e86d4b303b0032f45740982b5d9d04",
     "preparationSha256": "76727886d1676a43aae48400f830da66f60f3f443e3c19209b8ef0f5bdca1aea",
-    "nutritionSha256": "a54c392cb9680a8f85cd2a485a4878dd313b5ade74001e0e99cd0d586e8c0f70",
+    "nutritionSha256": "baf53a972e74ae45da7866093aefc01434736664fdc2253ce60b6cf287c3618b",
     "reviewedAt": "2026-11-18",
     "source": "https://fineli.fi/fineli/fi/elintarvikkeet/28955",
-    "reasoning": "Use one quarter of the original batch: 175 g cooled whole small potatoes weighed after boiling with skins, 10 g finely grated hard Parmesan, 0.5 g dry garlic powder, olive oil and salt. Fineli #28955 preserves the existing state-matched potato input; the separate #F002479 available carbohydrate and powder-specific #06.154 no longer depend on USDA total-by-difference. The estimate is ingredient-based from the amounts added before oven finishing. Scraps/coating losses and composition by potato cultivar/season are not represented.",
+    "reasoning": "Use one quarter of the original batch: 175 g cooled whole small potatoes weighed after boiling with skins, 10 g finely grated hard Parmesan, 0.5 g dry garlic powder, olive oil and salt. Fineli #28955 preserves the existing state-matched potato input; the separate #F002479 available carbohydrate and powder-specific #06.154 no longer depend on USDA total-by-difference. The estimate is ingredient-based from the amounts added before oven finishing. Scraps/coating losses and composition by potato cultivar/season are not represented. Update 2027-01-01: a full macro calculation with polyol references now replaces the earlier carbohydrate-only projection. The available carbohydrate per serving is unchanged. GK is not derived from it.",
     "condition": {
       "fi": "Arvio koskee neljäsosaa erästä. Perunat punnitaan keitettyinä ja kuorineen, ja laskenta sisältää ohjeen parmesaanin ja valkosipulijauheen.",
       "en": "The estimate is for one quarter of the batch. The potatoes are weighed boiled with their skins on, and the estimate includes the recipe’s Parmesan and garlic powder.",
@@ -2055,65 +2055,13 @@
       "availableCarbsGPer100g": 13.175,
       "source": "https://fineli.fi/fineli/fi/elintarvikkeet/28955"
     },
-    "wholeCarbohydrateOnly": {
-      "localizedScopeSha256": {
-        "fi": "c2a38c6fd67c74dc88b84340385b724faade90afd2f39b8b22e3f171a287931f",
-        "en": "20a40a21a1e574679a5f486fe01ff97e8dc67a0e9dba29a77a36e0c39df5fd7b",
-        "sv": "23d0d7fc7e9b3c651f513f684c5ae40b452cf4f42549976626072d0a7d0c81ec",
-        "th": "ad881fa2af0cee4e43c74bc10ed07b8c310494e7d845f4d62914c37a924347dd"
-      },
-      "compositionMatches": [
-        {
-          "index": 2,
-          "record": {
-            "id": "afcd-F002479-release-3",
-            "name": "Cheese, parmesan, fresh, regular fat",
-            "sourceUrl": "https://www.foodstandards.gov.au/science-data/food-nutrient-databases/afcd/search/food/F002479",
-            "retrievedAt": "2026-11-18",
-            "licence": "Food Standards Australia New Zealand, Australian Food Composition Database Release 3; CC BY-SA 3.0 Australia",
-            "basis": "per100g-as-sold",
-            "carbohydrateDefinition": "EU_AVAILABLE",
-            "polyolsSourceVerified": false,
-            "polyolsEvidence": "Direct available carbohydrate without sugar alcohols is 0 g; individual sugar alcohol cells are blank.",
-            "per100g": {
-              "carbohydrate": 0,
-              "fibre": 0,
-              "polyols": null,
-              "protein": 32,
-              "fat": 27
-            },
-            "state": "Hard regular-fat Parmesan as sold, grated at home"
-          },
-          "state": "Hard regular-fat Parmesan as sold, grated at home",
-          "matchEvidence": "AFCD Release 3 F002479 describes fresh regular-fat hard Parmesan, matching cheese weighed and grated for the recipe. Norway's Parmigiano Reggiano reports the same direct available carbohydrate rate. Generic cheese is a reference, no product-specific result."
-        },
-        {
-          "index": 3,
-          "record": {
-            "id": "matvaretabellen-06-154",
-            "name": "Garlic powder",
-            "sourceUrl": "https://www.matvaretabellen.no/en/garlic-powder/",
-            "retrievedAt": "2026-11-18",
-            "licence": "Matvaretabellen, Norwegian Food Safety Authority, CC BY 4.0",
-            "basis": "per100g-as-sold",
-            "carbohydrateDefinition": "EU_AVAILABLE",
-            "polyolsSourceVerified": false,
-            "polyolsEvidence": "The reported carbohydrate sums starch and sugar directly. No aggregate polyol quantity is reported.",
-            "per100g": {
-              "carbohydrate": 63.7,
-              "fibre": 9,
-              "polyols": null,
-              "protein": 16.6,
-              "fat": 0.7
-            },
-            "state": "Dried garlic powder as sold"
-          },
-          "state": "Dried garlic powder as sold",
-          "matchEvidence": "Norway Matvaretabellen #06.154 finely ground dried garlic matches the recipe's powder. The food reports 63.7 g available carbohydrate as 61.3 g starch + 2.4 g sugar. It excludes fibre and separate polyols by the CHO component method MI0181."
-        }
-      ]
-    },
-    "publicSource": "https://github.com/ozirix-dev/Reseptit/blob/655a7a12d5b1edc69e6c5344c1108684bcc29b60/docs/nutrition/gk-reviewed-portions.json#L1499"
+    "publicSource": "https://github.com/ozirix-dev/Reseptit/blob/655a7a12d5b1edc69e6c5344c1108684bcc29b60/docs/nutrition/gk-reviewed-portions.json#L1499",
+    "localizedScopeSha256": {
+      "fi": "c2a38c6fd67c74dc88b84340385b724faade90afd2f39b8b22e3f171a287931f",
+      "en": "20a40a21a1e574679a5f486fe01ff97e8dc67a0e9dba29a77a36e0c39df5fd7b",
+      "sv": "23d0d7fc7e9b3c651f513f684c5ae40b452cf4f42549976626072d0a7d0c81ec",
+      "th": "ad881fa2af0cee4e43c74bc10ed07b8c310494e7d845f4d62914c37a924347dd"
+    }
   },
   "karnivore-rapeat-kananreisipalat": {
     "reviewedAt": "2026-11-18",
@@ -2388,10 +2336,10 @@
   "paahtopaistileipa-piparjuurikastikkeella": {
     "recipeBindingSha256": "6114aa486402d4fc5eca2ab29091153abb66841515a66b17aa4df9277cca29b2",
     "preparationSha256": "a7e66bd1f248ef950a8ab3c63eb14274fb8235ba55b2c1179bf74337b9246385",
-    "nutritionSha256": "027334ce46357e10adf46a51a13cc9d2939c164f1c732f69b33bc2b07c5fa5d4",
+    "nutritionSha256": "0554cf0381e705fbd057545ffd8f4c8d01c0cd40c622c1ef87dee6ce3a116ce1",
     "reviewedAt": "2026-11-18",
     "source": "https://fineli.fi/fineli/fi/elintarvikkeet/31824",
-    "reasoning": "The recipe equips four weighed slices with 60 g beef each and divides the sauce and vegetables between them. All listed topping amounts are included, using drained weights for cucumber and capers. AFCD F002220 reports directly available carbohydrate without sugar alcohols for drained capers and resolves the last unknown available-carbohydrate input. Fineli #31824 is a specific reference rye loaf for the estimate and can differ from a chosen bread; #630 is approximately 40% fat smetana. The point uses the explicitly permitted 20 g horseradish option. At 12 g instead the estimate would be about 0.28 g lower per sandwich. The two endpoint recipes are preparation choices, and distribution and final yield were not measured.",
+    "reasoning": "The recipe equips four weighed slices with 60 g beef each and divides the sauce and vegetables between them. All listed topping amounts are included, using drained weights for cucumber and capers. AFCD F002220 reports directly available carbohydrate without sugar alcohols for drained capers and resolves the last unknown available-carbohydrate input. Fineli #31824 is a specific reference rye loaf for the estimate and can differ from a chosen bread; #630 is approximately 40% fat smetana. The point uses the explicitly permitted 20 g horseradish option. At 12 g instead the estimate would be about 0.28 g lower per sandwich. The two endpoint recipes are preparation choices, and distribution and final yield were not measured. Update 2027-01-01: a full macro calculation with polyol references now replaces the earlier carbohydrate-only projection. The available carbohydrate per serving is unchanged. GK is not derived from it.",
     "condition": {
       "fi": "Yhdessä reseptiannoksessa on noin 50 g ruisvuokaleipää, 60 g paistia ja neljännes kaikista täytteistä. Laskelmassa käytetään 20 g piparjuurta koko kastike-erään ja punnitaan suolakurkku ja kaprikset valutettuina. Ruisleivän koostumus perustuu Finelin tietoon Oululaisen Jälkiuunivuoasta. Jos kastike-erään käyttää 12 g piparjuurta, yhden leivän hiilihydraattimäärä on noin 0,3 g pienempi.",
       "en": "One recipe serving is a sandwich with about 50 g of rye loaf, 60 g of beef and a quarter of all toppings. It uses smetana (about 40% fat), 20 g of horseradish for the batch, and the drained weights of the pickles and capers. The rye bread reference is Fineli’s entry for Oululainen Jälkiuunivuoka. Using 12 g of horseradish in the batch reduces the carbohydrate estimate for one sandwich by about 0.3 g.",
@@ -2411,41 +2359,13 @@
       "availableCarbsGPer100g": 39.455
     },
     "publicSource": "https://fineli.fi/fineli/fi/elintarvikkeet/31824",
-    "wholeCarbohydrateOnly": {
-      "localizedScopeSha256": {
-        "fi": "5ee9cd4355b95e03e46b8508af7f1feb4300cc7b393e098ca28f69ace01894f0",
-        "en": "7d96f9894f9a5a7e6d170d480e71a27048d9717b0b7719332b6f78768ee64841",
-        "sv": "72361f90209080a4a33d7efd3acb4388805dd737e38f5d756f149a86a33ca9af",
-        "th": "1d1a3788a52fe48e4105276ca2b56b1f85ee3d12dc6d3fc52f3a81cf3553f1a7"
-      },
-      "compositionMatches": [
-        {
-          "index": 10,
-          "state": "drained bottled or canned pickled capers",
-          "matchEvidence": "FSANZ AFCD Release 3 F002220 matches this ingredient's physical form and reports 1.7 g available carbohydrate without sugar alcohols per 100 g (nutrient workbook row 1320). ",
-          "record": {
-            "id": "afcd-F002220-release-3",
-            "name": "Capers, pickled, canned, drained",
-            "sourceUrl": "https://www.foodstandards.gov.au/science-data/food-nutrient-databases/afcd/search/food/F002220",
-            "retrievedAt": "2026-11-18",
-            "licence": "FSANZ Australian Food Composition Database Release 3; CC BY-SA 3.0 Australia",
-            "state": "drained bottled or canned pickled capers",
-            "basis": "per100g-as-sold",
-            "carbohydrateDefinition": "EU_AVAILABLE",
-            "polyolsSourceVerified": false,
-            "polyolsEvidence": "The AFCD workbook directly reports available carbohydrate without sugar alcohols. An independent aggregate polyol value was not established.",
-            "per100g": {
-              "carbohydrate": 1.7,
-              "fibre": 3.2,
-              "polyols": null,
-              "protein": 2.4,
-              "fat": 0.9
-            }
-          }
-        }
-      ]
-    },
-    "carbohydrateComparisonRecipeId": "paahtopaistileivat-kauralesesampyloilla"
+    "carbohydrateComparisonRecipeId": "paahtopaistileivat-kauralesesampyloilla",
+    "localizedScopeSha256": {
+      "fi": "5ee9cd4355b95e03e46b8508af7f1feb4300cc7b393e098ca28f69ace01894f0",
+      "en": "7d96f9894f9a5a7e6d170d480e71a27048d9717b0b7719332b6f78768ee64841",
+      "sv": "72361f90209080a4a33d7efd3acb4388805dd737e38f5d756f149a86a33ca9af",
+      "th": "1d1a3788a52fe48e4105276ca2b56b1f85ee3d12dc6d3fc52f3a81cf3553f1a7"
+    }
   },
   "bataattiletut": {
     "recipeBindingSha256": "1860cc389cd69678a40cad406ca2b222a858570a5806dbe228942383731002ce",
@@ -2621,10 +2541,10 @@
   "papu-myskikurpitsapelti": {
     "recipeBindingSha256": "add521ba7609582a63cfee13f4307a894b522837e934005fb4cda6af202f2c87",
     "preparationSha256": "ff3af0f905081bb38f1ea43b3a7ba67e7b57b9f1ea32a3972b734f50874a460d",
-    "nutritionSha256": "67ea9742e0765682a9fc66283f14c89cc477d28636c003c286e1ca63494cf0a0",
+    "nutritionSha256": "8f85350aca97363c614a5b1aeb883d8b5963f03d0c41b82a27501c3d4c6a3ba7",
     "reviewedAt": "2026-11-18",
     "source": "https://www.foodstandards.gov.au/science-data/food-nutrient-databases/ausnut/data-files",
-    "reasoning": "All ten ingredient amounts are accounted for, including all dressing and weighed edible vegetables. AFCD's butternut record matches peeled raw weight; AUSNUT 2023 provides canned drained white haricot/cannellini and natural unflavoured soy yoghurt reference (3.8 g available carbohydrate per 100 g, 2.6 g added sugar). 230 g drained beans refer to weight after the recipe rinse. Norway's fresh lemon peel and USDA's teaspoon measure support an explicit 2 g of raw zest. Water loss during roasting and any minor rinsing losses were not measured. This uses ingredients as charged and preserves all macro and GK holds.",
+    "reasoning": "All ten ingredient amounts are accounted for, including all dressing and weighed edible vegetables. AFCD's butternut record matches peeled raw weight; AUSNUT 2023 provides canned drained white haricot/cannellini and natural unflavoured soy yoghurt reference (3.8 g available carbohydrate per 100 g, 2.6 g added sugar). 230 g drained beans refer to weight after the recipe rinse. Norway's fresh lemon peel and USDA's teaspoon measure support an explicit 2 g of raw zest. Water loss during roasting and any minor rinsing losses were not measured. This uses ingredients as charged. The earlier macro hold is superseded by the 2027-01-01 calculation; GK remains held. Update 2027-01-01: a full macro calculation with polyol references now replaces the earlier carbohydrate-only projection. The available carbohydrate per serving is unchanged. GK is not derived from it.",
     "condition": {
       "fi": "Reseptin yksi annos on neljäsosa pellillisestä ja kastikkeesta. Punnitse ruusukaalit kovien kantojen poiston jälkeen ja valkopavut huuhdeltuina ja valutettuina. Laskelmassa käytetään miedosti makeutettua maustamatonta soijajogurttia ja 2 g sitruunankuoriraastetta koko erään.",
       "en": "One recipe serving is one quarter of the tray and dressing. Weigh the Brussels sprouts after trimming the tough bases and the white beans after rinsing and draining. It uses lightly sweetened plain soy yoghurt and 2 g of lemon zest for the whole batch.",
@@ -2644,131 +2564,11 @@
       "availableCarbsGPer100g": 12.2
     },
     "publicSource": "https://www.foodstandards.gov.au/science-data/food-nutrient-databases/ausnut/data-files",
-    "wholeCarbohydrateOnly": {
-      "localizedScopeSha256": {
-        "fi": "937ad77eb72923a9013c1721b5f3b423ea4c065e10c6228499118c8a0c67e8e0",
-        "en": "5456c047b61ceef5c5d175338fb3fc96d7b41ee7bc0bc615c649ce3621bb7960",
-        "sv": "95c55432545168e04ac8b6bd87bcea49b85491646c3c8559ffe66fd47790ae94",
-        "th": "a9d30995c3cc36d38cc3716f9e49e403e0e834a69dc6ed8f5e50cbc0c4658a9c"
-      },
-      "compositionMatches": [
-        {
-          "index": 0,
-          "state": "Raw peeled and deseeded butternut squash before roasting",
-          "matchEvidence": "FSANZ AFCD F007535 raw peeled edible butternut, 6.9 g available without sugar alcohols per 100 g. Includes the written 700 g edible mass, with no use of a baked-weight composition against raw grams.",
-          "record": {
-            "id": "afcd-F007535-release-3",
-            "name": "Pumpkin, butternut, peeled, fresh, raw",
-            "sourceUrl": "https://www.foodstandards.gov.au/science-data/food-nutrient-databases/afcd/search/food/F007535",
-            "retrievedAt": "2026-11-18",
-            "licence": "FSANZ Australian Food Composition Database Release 3; CC BY-SA 3.0 Australia",
-            "state": "Raw peeled and deseeded butternut squash before roasting",
-            "basis": "per100g-as-sold",
-            "carbohydrateDefinition": "EU_AVAILABLE",
-            "polyolsSourceVerified": false,
-            "polyolsEvidence": "AFCD states available carbohydrate without sugar alcohols independently. No aggregate polyol value was established.",
-            "per100g": {
-              "carbohydrate": 6.9,
-              "fibre": 1.8,
-              "polyols": null,
-              "protein": 2.1,
-              "fat": 0.6
-            }
-          },
-          "edibleFraction": 1,
-          "retainedFraction": 1,
-          "edibleEvidence": "Weight represents the edible charged input in the explicitly stated preparation.",
-          "retentionEvidence": "All edible food added to the batter or soup is included as weighed. This ingredient-input scenario does not measure cooked yield or nutrient change."
-        },
-        {
-          "index": 1,
-          "edibleEvidence": "For the scoped recipe scenario, weigh 300 g edible Brussels sprouts once the hard bases have been trimmed off. Use the Finnish raw edible reference."
-        },
-        {
-          "index": 2,
-          "state": "Canned cooked white haricot or cannellini beans, drained",
-          "matchEvidence": "FSANZ AUSNUT 2023 Survey ID 25102004, public key F000423, row 3218. The matched record corresponds to cooked white haricot or cannellini canned in brine and drained. Count the weighed 230 g after rinsing and draining. The Italian CREA independent canned drained cannellini comparator is 12.5 g per 100 g, while the former generic Fineli boiled-food record is a broader preparation.",
-          "edibleEvidence": "Weight represents the edible charged input in the explicitly stated preparation.",
-          "retentionEvidence": "All edible food added to the batter or soup is included as weighed. This ingredient-input scenario does not measure cooked yield or nutrient change.",
-          "record": {
-            "id": "ausnut-2023-F000423",
-            "name": "Bean, haricot or cannellini, canned, drained",
-            "sourceUrl": "https://www.foodstandards.gov.au/science-data/food-nutrient-databases/ausnut/data-files",
-            "retrievedAt": "2026-11-18",
-            "licence": "FSANZ AUSNUT 2023 published direct nutrient profiles",
-            "state": "Canned cooked white haricot or cannellini beans, drained",
-            "basis": "per100g-prepared",
-            "carbohydrateDefinition": "EU_AVAILABLE",
-            "polyolsSourceVerified": false,
-            "polyolsEvidence": "Use the explicitly reported 'Available carbohydrate, without sugar alcohols (g)' on Food nutrient profiles row 3218. Same rounded with/without results do not independently establish aggregate polyols.",
-            "per100g": {
-              "carbohydrate": 12.2,
-              "fibre": 6.4,
-              "polyols": null,
-              "protein": 6.2,
-              "fat": 0.6
-            }
-          }
-        },
-        {
-          "index": 7,
-          "state": "Natural, unflavoured cultured soy yoghurt with slight sweetening",
-          "matchEvidence": "FSANZ AUSNUT 2023 Survey ID 20501005, public key F009879, row 2503, identifies the plain cultured soy yoghurt subtype without fruit or flavourings. The official reference reports 3.8 g available carbohydrate per 100 g (including 2.6 g added sugars). Recipe only requires unflavoured. The estimate explicitly scopes the lightly sweetened reference; other versions can differ.",
-          "record": {
-            "id": "ausnut-2023-F009879",
-            "name": "Yoghurt, soy based, natural",
-            "sourceUrl": "https://www.foodstandards.gov.au/science-data/food-nutrient-databases/ausnut/data-files",
-            "retrievedAt": "2026-11-18",
-            "licence": "FSANZ AUSNUT 2023 published direct nutrient profiles",
-            "state": "Natural, unflavoured cultured soy yoghurt with slight sweetening",
-            "basis": "per100g-as-sold",
-            "carbohydrateDefinition": "EU_AVAILABLE",
-            "polyolsSourceVerified": false,
-            "polyolsEvidence": "Use the explicitly reported 'Available carbohydrate, without sugar alcohols (g)' on Food nutrient profiles row 2503. Same rounded with/without results do not independently establish aggregate polyols.",
-            "per100g": {
-              "carbohydrate": 3.8,
-              "fibre": 0,
-              "polyols": null,
-              "protein": 5,
-              "fat": 4.2
-            }
-          },
-          "edibleFraction": 1,
-          "retainedFraction": 1,
-          "edibleEvidence": "Weight represents the edible charged input in the explicitly stated preparation.",
-          "retentionEvidence": "All edible food added to the batter or soup is included as weighed. This ingredient-input scenario does not measure cooked yield or nutrient change."
-        },
-        {
-          "index": 9,
-          "state": "Fresh raw lemon zest from an ordinary lemon",
-          "matchEvidence": "The serving uses raw grated zest from a washed lemon. Matvaretabellen lemon peel is a raw edible peel reference with 5.4 g available per 100 g, based on sugars and starch. USDA SR28 NDB 09156 household measure provides 2.0 g per teaspoon of raw lemon peel. Fine zest texture can give a different mass, so 2 g is explicitly scoped.",
-          "record": {
-            "id": "matvaretabellen-lemon-peel",
-            "name": "Lemon peel",
-            "sourceUrl": "https://www.matvaretabellen.no/en/lemon-peel/",
-            "retrievedAt": "2026-11-18",
-            "licence": "Matvaretabellen, Norwegian Food Safety Authority and University of Oslo published food profile",
-            "state": "Fresh raw lemon zest from an ordinary lemon",
-            "basis": "per100g-edible",
-            "carbohydrateDefinition": "EU_AVAILABLE",
-            "polyolsSourceVerified": false,
-            "polyolsEvidence": "Matvaretabellen source method MI0181 sums sugars and starch and reports 5.4 g available carbohydrate; aggregate polyols were not independently reported.",
-            "per100g": {
-              "carbohydrate": 5.4,
-              "fibre": 11,
-              "polyols": null,
-              "protein": 1.5,
-              "fat": 0.3
-            }
-          },
-          "edibleFraction": 1,
-          "retainedFraction": 1,
-          "edibleEvidence": "Weight represents the edible charged input in the explicitly stated preparation.",
-          "retentionEvidence": "All edible food added to the batter or soup is included as weighed. This ingredient-input scenario does not measure cooked yield or nutrient change.",
-          "gramsPerUnit": 2,
-          "conversionEvidence": "USDA Standard Reference Release 28, NDB 09156 raw lemon peel, measure 2 equals 2.0 g/teaspoon. https://www.ars.usda.gov/ARSUserFiles/80400535/Data/SR/SR28/reports/sr28fg09.pdf"
-        }
-      ]
+    "localizedScopeSha256": {
+      "fi": "937ad77eb72923a9013c1721b5f3b423ea4c065e10c6228499118c8a0c67e8e0",
+      "en": "5456c047b61ceef5c5d175338fb3fc96d7b41ee7bc0bc615c649ce3621bb7960",
+      "sv": "95c55432545168e04ac8b6bd87bcea49b85491646c3c8559ffe66fd47790ae94",
+      "th": "a9d30995c3cc36d38cc3716f9e49e403e0e834a69dc6ed8f5e50cbc0c4658a9c"
     }
   },
   "japanilainen-yaki-onigiri-misolla-punnittu-v2": {
@@ -3154,10 +2954,10 @@
   "kookos-linssikeitto": {
     "recipeBindingSha256": "87ff06579a41b2e193aaab49f2700fef0a632d51d26bf25001f96b8146e40f6b",
     "preparationSha256": "2ac3c228eca0cab0108e0a7ead1e96bf6f75a71d89442b2ddd13247d43d19755",
-    "nutritionSha256": "edc699a471a2ef8794f8daca64a1f610c423c815135f483c31c703b0153fb382",
+    "nutritionSha256": "5d3f263d61b91c9ecbf9a1a4756b531816fb776272112ae4833fc9123dc2dd42",
     "reviewedAt": "2026-11-18",
     "source": "https://fineli.fi/fineli/fi/elintarvikkeet/31219",
-    "reasoning": "Fineli accounts for the 160 g dry red lentils at 45.8 g directly available CHO per 100 g. AFCD F002991 accounts for 400 mL full-fat canned coconut milk, F009222 for 800 g peeled whole canned tomatoes retaining all juice, and F003337, F003327 and F004210 for the fully used curry, ground cumin and ground ginger. The whole pot is blended, and the serving is a quarter. The recipe is a brief rinse before soup cooking, without a soaking or draining after boiling step. Volumes and spice blends vary. Keep independent polyols and all four published macros withheld. No GK is established.",
+    "reasoning": "Fineli accounts for the 160 g dry red lentils at 45.8 g directly available CHO per 100 g. AFCD F002991 accounts for 400 mL full-fat canned coconut milk, F009222 for 800 g peeled whole canned tomatoes retaining all juice, and F003337, F003327 and F004210 for the fully used curry, ground cumin and ground ginger. The whole pot is blended, and the serving is a quarter. The recipe is a brief rinse before soup cooking, without a soaking or draining after boiling step. Volumes and spice blends vary. The earlier macro hold is superseded by the 2027-01-01 calculation; GK remains held. No GK is established. Update 2027-01-01: a full macro calculation with polyol references now replaces the earlier carbohydrate-only projection. The available carbohydrate per serving is unchanged. GK is not derived from it.",
     "condition": {
       "fi": "Reseptin yksi annos on neljäsosa keitosta. Linssit punnitaan kuivina ennen huuhtelua. Keittoon käytetään täysrasvaista säilykekookosmaitoa ja kuorittuja säilyketomaatteja mehuineen. Arvio käyttää 4 g curryjauhetta, 4 g juustokuminaa ja 1,8 g inkivääriä koko kattilaan.",
       "en": "One recipe serving is a quarter of the soup. The estimate uses the lentils' dry weight before rinsing, full-fat canned coconut milk and the peeled canned tomatoes with all their juice. It uses 4 g of curry powder, 4 g of ground cumin and 1.8 g of ground ginger for the whole pot.",
@@ -3177,174 +2977,20 @@
       "availableCarbsGPer100g": 45.8
     },
     "publicSource": "https://www.foodstandards.gov.au/science-data/food-nutrient-databases/afcd/data-files",
-    "wholeCarbohydrateOnly": {
-      "localizedScopeSha256": {
-        "fi": "ea08975c9d8356341971f6fe014cf69de55b54cc014db68f2cec8c1fb42b5526",
-        "en": "1d11ca1828edced4771094ca5fe2b5ce3eefe1d41629308f6f4544e85585f092",
-        "sv": "359811cb38a05f622a2878070141aa4d622feda3a8bc95708f8c00f7194be482",
-        "th": "699cb745c203cae18aa938020a821fe0b7b03a6e1da44def7bf99a679d1de2fe"
-      },
-      "compositionMatches": [
-        {
-          "index": 3,
-          "state": "Plain dry curry powder spice blend",
-          "matchEvidence": "FSANZ AFCD Release 3 F003337 dry curry powder reference contains 2.8 g available carbohydrate without sugar alcohols per 100 g. Blend varies with manufacturer.",
-          "record": {
-            "id": "afcd-F003337-release-3",
-            "name": "Curry powder",
-            "sourceUrl": "https://www.foodstandards.gov.au/science-data/food-nutrient-databases/afcd/search/food/F003337",
-            "retrievedAt": "2026-11-18",
-            "licence": "FSANZ Australian Food Composition Database Release 3; CC BY-SA 3.0 Australia",
-            "state": "Plain dry curry powder spice blend",
-            "basis": "per100g-as-sold",
-            "carbohydrateDefinition": "EU_AVAILABLE",
-            "polyolsSourceVerified": false,
-            "polyolsEvidence": "AFCD states available carbohydrate without sugar alcohols independently. No aggregate polyol value was established.",
-            "per100g": {
-              "carbohydrate": 2.8,
-              "fibre": 53.2,
-              "polyols": null,
-              "protein": 14.3,
-              "fat": 14
-            }
-          },
-          "edibleFraction": 1,
-          "retainedFraction": 1,
-          "edibleEvidence": "Weight represents the edible charged input in the explicitly stated preparation.",
-          "retentionEvidence": "All edible food added to the batter or soup is included as weighed. This ingredient-input scenario does not measure cooked yield or nutrient change.",
-          "gramsPerUnit": 2,
-          "conversionEvidence": "USDA SR 28 NDB 02015 has 2.0 g per teaspoon of curry powder. https://ods.od.nih.gov/pubs/usdandb/DHA-Food.pdf"
-        },
-        {
-          "index": 4,
-          "state": "Dried mature cumin seed, ground",
-          "matchEvidence": "FSANZ AFCD Release 3 F003327, dried ground cumin seed, gives 33.7 g available carbohydrate without sugar alcohols per 100 g.",
-          "record": {
-            "id": "afcd-F003327-release-3",
-            "name": "Cumin (cummin) seed, dried, ground",
-            "sourceUrl": "https://www.foodstandards.gov.au/science-data/food-nutrient-databases/afcd/search/food/F003327",
-            "retrievedAt": "2026-11-18",
-            "licence": "FSANZ Australian Food Composition Database Release 3; CC BY-SA 3.0 Australia",
-            "state": "Dried mature cumin seed, ground",
-            "basis": "per100g-as-sold",
-            "carbohydrateDefinition": "EU_AVAILABLE",
-            "polyolsSourceVerified": false,
-            "polyolsEvidence": "AFCD states available carbohydrate without sugar alcohols independently. No aggregate polyol value was established.",
-            "per100g": {
-              "carbohydrate": 33.7,
-              "fibre": 10.5,
-              "polyols": null,
-              "protein": 17.8,
-              "fat": 22.3
-            }
-          },
-          "edibleFraction": 1,
-          "retainedFraction": 1,
-          "edibleEvidence": "Weight represents the edible charged input in the explicitly stated preparation.",
-          "retentionEvidence": "All edible food added to the batter or soup is included as weighed. This ingredient-input scenario does not measure cooked yield or nutrient change.",
-          "gramsPerUnit": 2,
-          "conversionEvidence": "Ground cumin reference is 2 g per level teaspoon in Lamb Weston's weighed development recipe. Use an explicitly scoped 4 g input for two teaspoons. https://www.lambweston.com/en/recipes/chipotle-chili-con-carne-dip-with-loaded-potato-skins.pdf.html"
-        },
-        {
-          "index": 5,
-          "state": "Dried ground ginger",
-          "matchEvidence": "FSANZ AFCD Release 3 F004210 ground ginger contains 57.5 g available carbohydrate without sugar alcohols per 100 g.",
-          "edibleEvidence": "Weight represents the edible charged input in the explicitly stated preparation.",
-          "retentionEvidence": "All edible food added to the batter or soup is included as weighed. This ingredient-input scenario does not measure cooked yield or nutrient change.",
-          "record": {
-            "id": "afcd-F004210-release-3",
-            "name": "Ginger, dried, ground",
-            "sourceUrl": "https://www.foodstandards.gov.au/science-data/food-nutrient-databases/afcd/search/food/F004210",
-            "retrievedAt": "2026-11-18",
-            "licence": "FSANZ Australian Food Composition Database Release 3; CC BY-SA 3.0 Australia",
-            "state": "Dried ground ginger",
-            "basis": "per100g-as-sold",
-            "carbohydrateDefinition": "EU_AVAILABLE",
-            "polyolsSourceVerified": false,
-            "polyolsEvidence": "AFCD states available carbohydrate without sugar alcohols independently. No aggregate polyol value was established.",
-            "per100g": {
-              "carbohydrate": 57.5,
-              "fibre": 14.1,
-              "polyols": null,
-              "protein": 9,
-              "fat": 4.2
-            }
-          },
-          "gramsPerUnit": 1.8,
-          "conversionEvidence": "USDA SR 28 NDB 02021 reports 1.8 g per teaspoon ground ginger. https://ods.od.nih.gov/pubs/usdandb/DHA-Food.pdf"
-        },
-        {
-          "index": 6,
-          "retentionEvidence": "Counts the dry red lentil input before the specified brief rinse in a sieve. No separate soaking or cooking water is discarded; the whole soup is served. Any solids lost in the brief rinse were not measured."
-        },
-        {
-          "index": 7,
-          "state": "Stirred full-fat canned coconut milk",
-          "matchEvidence": "FSANZ AFCD F002991 regular-fat canned coconut milk uses the whole homogenized can contents. The weighed report is 1.7 g available carbohydrate per 100 g; separate volume row is 1.7 g per 100 mL at one decimal. The per-gram path uses the matching database specific gravity.",
-          "record": {
-            "id": "afcd-F002991-release-3",
-            "name": "Coconut, milk, canned, regular fat",
-            "sourceUrl": "https://www.foodstandards.gov.au/science-data/food-nutrient-databases/afcd/search/food/F002991",
-            "retrievedAt": "2026-11-18",
-            "licence": "FSANZ Australian Food Composition Database Release 3; CC BY-SA 3.0 Australia",
-            "state": "Stirred full-fat canned coconut milk",
-            "basis": "per100g-as-sold",
-            "carbohydrateDefinition": "EU_AVAILABLE",
-            "polyolsSourceVerified": false,
-            "polyolsEvidence": "AFCD states available carbohydrate without sugar alcohols independently. No aggregate polyol value was established.",
-            "per100g": {
-              "carbohydrate": 1.7,
-              "fibre": 0,
-              "polyols": null,
-              "protein": 1.4,
-              "fat": 15.4
-            }
-          },
-          "edibleFraction": 1,
-          "retainedFraction": 1,
-          "edibleEvidence": "Weight represents the edible charged input in the explicitly stated preparation.",
-          "retentionEvidence": "All edible food added to the batter or soup is included as weighed. This ingredient-input scenario does not measure cooked yield or nutrient change.",
-          "gramsPerUnit": 1.02,
-          "conversionEvidence": "FSANZ AFCD Release 3 F002991 Food Details Specific Gravity 1.02. The measured recipe volume 400 mL corresponds to about 408 g."
-        },
-        {
-          "index": 8,
-          "state": "Canned whole peeled tomatoes in tomato juice, undrained",
-          "matchEvidence": "FSANZ AFCD Release 3 F009222 matches whole peeled canned tomatoes with the liquid from the cans included. The unsalted comparator F010071 gives the same 3.0 g available carbohydrate without sugar alcohols per 100 g.",
-          "record": {
-            "id": "afcd-F009222-release-3",
-            "name": "Tomato, whole, canned in tomato juice, undrained",
-            "sourceUrl": "https://www.foodstandards.gov.au/science-data/food-nutrient-databases/afcd/search/food/F009222",
-            "retrievedAt": "2026-11-18",
-            "licence": "FSANZ Australian Food Composition Database Release 3; CC BY-SA 3.0 Australia",
-            "state": "Canned whole peeled tomatoes in tomato juice, undrained",
-            "basis": "per100g-as-sold",
-            "carbohydrateDefinition": "EU_AVAILABLE",
-            "polyolsSourceVerified": false,
-            "polyolsEvidence": "AFCD states available carbohydrate without sugar alcohols independently. No aggregate polyol value was established.",
-            "per100g": {
-              "carbohydrate": 3,
-              "fibre": 1,
-              "polyols": null,
-              "protein": 0.9,
-              "fat": 0
-            }
-          },
-          "edibleFraction": 1,
-          "retainedFraction": 1,
-          "edibleEvidence": "Weight represents the edible charged input in the explicitly stated preparation.",
-          "retentionEvidence": "All edible food added to the batter or soup is included as weighed. This ingredient-input scenario does not measure cooked yield or nutrient change."
-        }
-      ]
+    "localizedScopeSha256": {
+      "fi": "ea08975c9d8356341971f6fe014cf69de55b54cc014db68f2cec8c1fb42b5526",
+      "en": "1d11ca1828edced4771094ca5fe2b5ce3eefe1d41629308f6f4544e85585f092",
+      "sv": "359811cb38a05f622a2878070141aa4d622feda3a8bc95708f8c00f7194be482",
+      "th": "699cb745c203cae18aa938020a821fe0b7b03a6e1da44def7bf99a679d1de2fe"
     }
   },
   "uuniriisipuuro": {
     "recipeBindingSha256": "f7b68fc050cbc2ea2e3b6bb17ee75ddc7d44acb88cfcdfac24a4cca89ce9d523",
     "preparationSha256": "039c13a4d1174b7a0227b7de261ae29175055a617f8691cd3717220fa596bf2f",
-    "nutritionSha256": "0ef1a88e198d96edbd5ce02e3b90235006255db76bbdf4774540356c0f55ff92",
+    "nutritionSha256": "8d70ee66354e5317aa59e2e4454b1717b7aed31e6fe8b3c139e54908a7c1dc4c",
     "reviewedAt": "2026-11-18",
     "source": "https://fineli.fi/fineli/fi/elintarvikkeet/156",
-    "reasoning": "Estimate from the entire original's dry rice, whole milk, salt and butter divided into four. Fineli Release 20 #156 supplies 0.85 g/mL household dry rice (2 dl approximately 170 g) and 75.6 g/100 g direct CHOAVL despite unknown independent polyols. #689 supplies 100 g/dl whole milk and 4.8 g/100 g CHOAVL. Butter is applied to the dish, 10 g modeled at full charge contributes at most 0.02 g per serving; salt has zero CHO. Volumetric conversion is approximate. Martat's example fruit soup serving is outside the product recipe.",
+    "reasoning": "Estimate from the entire original's dry rice, whole milk, salt and butter divided into four. Fineli Release 20 #156 supplies 0.85 g/mL household dry rice (2 dl approximately 170 g) and 75.6 g/100 g direct CHOAVL despite unknown independent polyols. #689 supplies 100 g/dl whole milk and 4.8 g/100 g CHOAVL. Butter is applied to the dish, 10 g modeled at full charge contributes at most 0.02 g per serving; salt has zero CHO. Volumetric conversion is approximate. Martat's example fruit soup serving is outside the product recipe. Update 2027-01-01: a full macro calculation with polyol references now replaces the earlier carbohydrate-only projection. The available carbohydrate per serving is unchanged. GK is not derived from it.",
     "condition": {
       "fi": "Arvio koskee neljäsosaa puurosta ja käyttää Finelin kotitalousmittoja. Yhteen annokseen kuluu puoli desilitraa kuivaa puuroriisiä, noin 43 g.",
       "en": "The estimate is for a quarter of the porridge and uses Fineli household measures. Each serving uses 50 mL of dry pudding rice, about 43 g.",
@@ -3352,13 +2998,11 @@
       "th": "ค่าประมาณสำหรับหนึ่งในสี่ของข้าวต้มนมอิงจากปริมาณอ้างอิงของ Fineli หนึ่งหน่วยบริโภคใช้ข้าวสารสำหรับทำข้าวต้มนม 50 มล. หรือประมาณ 43 กรัม"
     },
     "publicSource": "https://github.com/ozirix-dev/Reseptit/blob/0ea9dce64ea0ea95d5915726802035685568358b/docs/nutrition/calculations/uuniriisipuuro.json",
-    "wholeCarbohydrateOnly": {
-      "localizedScopeSha256": {
-        "fi": "dd253df9cac46ec384d3cf7ce3e7a234426ff0007514769da59e554d094e09ae",
-        "en": "3ab33fd88f75fd3d2e85a3e55a2602de4f6b02de1e1c235d2b5aab4ec2f34ae8",
-        "sv": "010ea4875a82e2dabb7ecc6b38766c410af95c3ea53f2dff46f8cb21258a0073",
-        "th": "1d2bd3e22c8ee733a8444187be6c86fae7595984357eb58eace9641bf81c203c"
-      }
+    "localizedScopeSha256": {
+      "fi": "dd253df9cac46ec384d3cf7ce3e7a234426ff0007514769da59e554d094e09ae",
+      "en": "3ab33fd88f75fd3d2e85a3e55a2602de4f6b02de1e1c235d2b5aab4ec2f34ae8",
+      "sv": "010ea4875a82e2dabb7ecc6b38766c410af95c3ea53f2dff46f8cb21258a0073",
+      "th": "1d2bd3e22c8ee733a8444187be6c86fae7595984357eb58eace9641bf81c203c"
     }
   },
   "karnivore-smashburger": {
@@ -3689,50 +3333,46 @@
   "avokado-perunasampylat": {
     "recipeBindingSha256": "4967492609e442ac342c84d5bc3e920ae1b43ebc63d98a90b5ffbe46e2b3895f",
     "preparationSha256": "7ee3799f4e5474c24d52bb115a5c4409238ee6b11a09bb0920d2a054ef451a65",
-    "nutritionSha256": "9cd61cbb524b49e555f47bfebd78a1e87e4d9b3efe28de4195d7e58ef0f899df",
+    "nutritionSha256": "07a076460481e093744f589f59b3cc71a473c2f56c88525134c5e4d6042a194d",
     "reviewedAt": "2026-11-18",
     "source": "https://fineli.fi/fineli/fi/elintarvikkeet/11511",
-    "reasoning": "Original is six rolls baked in a lined muffin pan. Potato is weighed cooked, peeled, boiled without salt, drained and cooled. Fineli #11511 is heat-state matched generic boiled peeled unsalted potato, 15.5 g/100 g. Fineli #74 independently reports baking-powder starch/CHOAVL at 37.8 g/100 g; its separate polyols remain missing. Weighed listed ingredients cover the batch, including the brush-on yolk and sesame topping as added. Unmeasured adherence of the whole yolk and seeds affects available carbohydrate by up to 0.005667 and 0.015613 g per roll in the reference model. No final mass or retention given.",
+    "reasoning": "Original is six rolls baked in a lined muffin pan. Potato is weighed cooked, peeled, boiled without salt, drained and cooled. Fineli #11511 is heat-state matched generic boiled peeled unsalted potato, 15.5 g/100 g. Fineli #74 independently reports baking-powder starch/CHOAVL at 37.8 g/100 g; its separate polyols remain missing. Weighed listed ingredients cover the batch, including the brush-on yolk and sesame topping as added. Unmeasured adherence of the whole yolk and seeds affects available carbohydrate by up to 0.005667 and 0.015613 g per roll in the reference model. No final mass or retention given. Update 2027-01-01: a full macro calculation with polyol references now replaces the earlier carbohydrate-only projection. The available carbohydrate per serving is unchanged. GK is not derived from it.",
     "condition": {
       "fi": "Arvio koskee yhtä vuoassa paistettua sämpylää, kun jaat taikinan kuuteen. Mukana ovat reseptin keltuaisella sivelty pinta ja seesaminsiemenet.",
       "en": "The estimate is for one of six rolls baked in a muffin tin. It includes the listed egg-yolk glaze and sesame seeds.",
       "sv": "Uppskattningen gäller en av sex småfrallor gräddade i muffinsform. Den inkluderar äggulan till pensling och sesamfröna i receptet.",
       "th": "ค่าประมาณสำหรับขนมปังหนึ่งชิ้นจากทั้งหมดหกชิ้นที่อบในพิมพ์มัฟฟิน รวมไข่แดงที่ทาหน้าและงาตามสูตร"
     },
-    "wholeCarbohydrateOnly": {
-      "localizedScopeSha256": {
-        "fi": "e3408f520dccb5c9e8ec59c8891e65dedd0a609bf2b5f7374311fc5d5715858b",
-        "en": "a13302db6698ff02728bb52e59c2814ff8b5d2a352642a9ebe936e4adb347554",
-        "sv": "537b9aa9208245a3b87e442b678b3f802554bc9cd9ea71466c9e63c4a19534ee",
-        "th": "797206d737c4cbbc4147b8001314d5618f396c4c9c3d5eaa6afa75da0d3bce04"
-      }
-    },
     "publicSource": "https://github.com/ozirix-dev/Reseptit/blob/0ea9dce64ea0ea95d5915726802035685568358b/docs/nutrition/calculations/avokado-perunasampylat.json",
-    "carbohydrateComparisonRecipeId": "avokado-perunasampylat-pellilla"
+    "carbohydrateComparisonRecipeId": "avokado-perunasampylat-pellilla",
+    "localizedScopeSha256": {
+      "fi": "e3408f520dccb5c9e8ec59c8891e65dedd0a609bf2b5f7374311fc5d5715858b",
+      "en": "a13302db6698ff02728bb52e59c2814ff8b5d2a352642a9ebe936e4adb347554",
+      "sv": "537b9aa9208245a3b87e442b678b3f802554bc9cd9ea71466c9e63c4a19534ee",
+      "th": "797206d737c4cbbc4147b8001314d5618f396c4c9c3d5eaa6afa75da0d3bce04"
+    }
   },
   "avokado-perunasampylat-pellilla": {
     "recipeBindingSha256": "35af177f2e3dac9b6112b7fe7ce04d5ef2d90bdc9c57050e74f7987b8380c259",
     "preparationSha256": "db69752db0d27b8ba58be740eba014a8ff3927b8ec42ee14f4692859c355053b",
-    "nutritionSha256": "ff238485a2e02957fa2bf8559e6fab418adb040543d4238499234e49fc9a65d7",
+    "nutritionSha256": "981c379200ad6917e04f2543722289e58335e99fae4e0b1116838c6f2ff4e87f",
     "reviewedAt": "2026-11-18",
     "source": "https://fineli.fi/fineli/fi/elintarvikkeet/11511",
-    "reasoning": "Original is six rolls distributed from one batter. 250 g peeled, unsalted boiled, drained and cooled floury potato plus 90 g avocado pulp, 20 g yoghurt, 4 g baking powder, 2 g fine salt, 8 g sesame and one edible egg. The recipe gives 55 g shell-free egg as approximate; Fineli #858 Release 20 supplies 55 g for a medium egg and direct available carbohydrate of 0.3 g/100 g. Fineli #74 directly reports baking-powder starch/CHOAVL despite unknown aggregate polyol field. All written ingredients are used and 8 g sesame is applied across all six; finished weight is unspecified.",
+    "reasoning": "Original is six rolls distributed from one batter. 250 g peeled, unsalted boiled, drained and cooled floury potato plus 90 g avocado pulp, 20 g yoghurt, 4 g baking powder, 2 g fine salt, 8 g sesame and one edible egg. The recipe gives 55 g shell-free egg as approximate; Fineli #858 Release 20 supplies 55 g for a medium egg and direct available carbohydrate of 0.3 g/100 g. Fineli #74 directly reports baking-powder starch/CHOAVL despite unknown aggregate polyol field. All written ingredients are used and 8 g sesame is applied across all six; finished weight is unspecified. Update 2027-01-01: a full macro calculation with polyol references now replaces the earlier carbohydrate-only projection. The available carbohydrate per serving is unchanged. GK is not derived from it.",
     "condition": {
       "fi": "Arvio koskee yhtä peltisämpylää, kun jaat taikinan kuuteen. Laskelmassa yksi kuoreton kananmuna painaa noin 55 g. Mukana ovat päälle ripoteltavat seesaminsiemenet.",
       "en": "The estimate applies to one tray-baked roll when the dough is divided into six. The calculation uses about 55 g for one egg without the shell and includes the sesame topping.",
       "sv": "Uppskattningen gäller en plåtgräddad fralla när degen delas i sex delar. I beräkningen väger ett ägg utan skal cirka 55 g. Sesamfröna ovanpå ingår.",
       "th": "ค่าประมาณนี้ใช้กับขนมปังอบถาดหนึ่งชิ้นเมื่อแบ่งแป้งเป็นหกส่วน การคำนวณใช้ไข่ไม่รวมเปลือกประมาณ 55 กรัมและรวมงาที่โรยหน้า"
     },
-    "wholeCarbohydrateOnly": {
-      "localizedScopeSha256": {
-        "fi": "e15ca6d0b0bdc344d3b05ab4b49cbbc92d903f755be04633c6448c664f7c6b2d",
-        "en": "7bd0ec6300e80206fa629a36cc13d6476072f18ca7d0c6f29e49b433fb80dd5b",
-        "sv": "bffbc82050ab90ec073c9d03ae191e785515b0df18c8c20c69ecdc32d032e507",
-        "th": "93dd8ec4e5ed0624cd9f31c9373c33f74a0003cd5b73b9b1138feab38f8a2661"
-      }
-    },
     "publicSource": "https://github.com/ozirix-dev/Reseptit/blob/0ea9dce64ea0ea95d5915726802035685568358b/docs/nutrition/calculations/avokado-perunasampylat-pellilla.json",
-    "carbohydrateComparisonRecipeId": "avokado-perunasampylat"
+    "carbohydrateComparisonRecipeId": "avokado-perunasampylat",
+    "localizedScopeSha256": {
+      "fi": "e15ca6d0b0bdc344d3b05ab4b49cbbc92d903f755be04633c6448c664f7c6b2d",
+      "en": "7bd0ec6300e80206fa629a36cc13d6476072f18ca7d0c6f29e49b433fb80dd5b",
+      "sv": "bffbc82050ab90ec073c9d03ae191e785515b0df18c8c20c69ecdc32d032e507",
+      "th": "93dd8ec4e5ed0624cd9f31c9373c33f74a0003cd5b73b9b1138feab38f8a2661"
+    }
   },
   "kaurakeksit": {
     "piecesPerServing": 1,
@@ -4474,50 +4114,16 @@
   "mustikka-jogurttijaatelo": {
     "recipeBindingSha256": "059b4f0bd622c9a227ca6089cc7ae5874aabb775ba373519cb241dcb21c13125",
     "preparationSha256": "a4d6f28ba6d55b9abc07293bb36774f3c472b65c251916be0e089de3e2033494",
-    "nutritionSha256": "ad41c689ebf3068ec143e81451cf4a0fd4232db02ceb63003ffac1a572592524",
+    "nutritionSha256": "a54b8ab7ac7aa42cee83fa5f788d2982f81ba899c0835ec9a99ecfb30e4785eb",
     "reviewedAt": "2026-11-18",
     "source": "https://www.foodstandards.gov.au/science-data/food-nutrient-databases/afcd/search/food/F009350",
     "publicSource": "https://www.foodstandards.gov.au/science-data/food-nutrient-databases/afcd/search/food/F009350",
-    "reasoning": "The four weighed ingredients are blended and frozen with all solids and juices retained, then counted as one of four original portions. Use Finland's Fineli #442 wild bilberry as a whole-unsweetened Finnish reference; the recipe blends the berries while frozen without discarding any liquid. Comparable varieties/country sources range around the value and the prepared dessert is not assayed. AFCD F009350 formally reports available CHO without sugar alcohols for an alcohol-based extract, regardless of unavailable separate polyols. Recipe is explicitly scoped to ordinary runny honey and 10%-fat plain Greek yoghurt for the input estimate. Macro endpoints and GK remain held.",
+    "reasoning": "The four weighed ingredients are blended and frozen with all solids and juices retained, then counted as one of four original portions. Use Finland's Fineli #442 wild bilberry as a whole-unsweetened Finnish reference; the recipe blends the berries while frozen without discarding any liquid. Comparable varieties/country sources range around the value and the prepared dessert is not assayed. AFCD F009350 formally reports available CHO without sugar alcohols for an alcohol-based extract, regardless of unavailable separate polyols. Recipe is explicitly scoped to ordinary runny honey and 10%-fat plain Greek yoghurt for the input estimate. The earlier macro hold is superseded by the 2027-01-01 calculation; GK remains held. Update 2027-01-01: a full macro calculation with polyol references now replaces the earlier carbohydrate-only projection. The available carbohydrate per serving is unchanged. GK is not derived from it.",
     "condition": {
       "fi": "Arvio koskee neljäsosaa jäätelöerästä. Laskenta käyttää 10-prosenttista maustamatonta kreikkalaista jogurttia, kotimaisia sokeroimattomia pakastemetsämustikoita, tavallista hunajaa ja alkoholipohjaista vaniljauutetta. Vaniljauutteen koostumustieto on Australian elintarviketietokannasta.",
       "en": "The estimate is for one quarter of the batch. It uses plain 10%-fat Greek yogurt, unsweetened frozen Finnish bilberries, ordinary honey and an alcohol-based vanilla extract. The vanilla extract data come from the Australian Food Composition Database.",
       "sv": "Uppskattningen gäller en fjärdedel av satsen och bygger på naturell grekisk yoghurt med 10 % fett, osötade frysta finska skogsblåbär, vanlig honung och alkoholbaserat vaniljextrakt. Uppgiften om vaniljextrakt kommer från Australiens livsmedelsdatabas.",
       "th": "ค่าประมาณสำหรับหนึ่งในสี่ของไอศกรีมที่ทำได้ คำนวณจากโยเกิร์ตกรีกรสธรรมชาติไขมัน 10% บิลเบอร์รีป่าแช่แข็งจากฟินแลนด์ชนิดไม่เติมน้ำตาล น้ำผึ้งธรรมดา และสารสกัดวานิลลาที่ใช้แอลกอฮอล์ ข้อมูลของสารสกัดวานิลลามาจากฐานข้อมูลองค์ประกอบอาหารของออสเตรเลีย"
-    },
-    "wholeCarbohydrateOnly": {
-      "localizedScopeSha256": {
-        "fi": "48b749207f57af66ea7c84483d48ea5cdebddcd8501e018318ea0ffeeae94b57",
-        "en": "38d2dfafb3c3aa90c7b0beb7845b61bb1d606449c06480e6206a63b51aa3c327",
-        "sv": "b5ba0031672de1601d896e47310957bab8132f3a3ed1457ff1c0e392bba2a3ae",
-        "th": "76172c883a4d060a53d0356995d96213593fd729f586e891033e195b2af948dc"
-      },
-      "compositionMatches": [
-        {
-          "index": 3,
-          "record": {
-            "id": "afcd-F009350-release-3",
-            "name": "Vanilla bean extract",
-            "sourceUrl": "https://www.foodstandards.gov.au/science-data/food-nutrient-databases/afcd/search/food/F009350",
-            "retrievedAt": "2026-11-18",
-            "licence": "Food Standards Australia New Zealand, Australian Food Composition Database Release 3; CC BY-SA 3.0 Australia",
-            "basis": "per100g-as-sold",
-            "carbohydrateDefinition": "EU_AVAILABLE",
-            "polyolsSourceVerified": false,
-            "polyolsEvidence": "Direct available carbohydrate without sugar alcohols from AFCD Release 3. Separate mannitol, sorbitol and glycerol cells are empty, so the aggregate is unverified.",
-            "per100g": {
-              "carbohydrate": 12.6,
-              "fibre": 0,
-              "polyols": null,
-              "protein": 0.1,
-              "fat": 0.1
-            },
-            "state": "Plain alcohol-based vanilla bean extract as sold"
-          },
-          "state": "Plain alcohol-based vanilla bean extract as sold",
-          "matchEvidence": "AFCD Release 3 F009350 identifies a vanilla bean extract in alcohol and reports carbohydrate directly without sugar alcohols. Recipe uses 4 g vanilla extract; alcohol-free, glycerine-based, imitation extracts and vanilla sugar are outside this estimate."
-        }
-      ]
     },
     "ingredientPortion": {
       "index": 2,
@@ -4531,15 +4137,21 @@
       "unit": "g",
       "source": "https://fineli.fi/fineli/fi/elintarvikkeet/4",
       "availableCarbsGPer100g": 80.8
+    },
+    "localizedScopeSha256": {
+      "fi": "48b749207f57af66ea7c84483d48ea5cdebddcd8501e018318ea0ffeeae94b57",
+      "en": "38d2dfafb3c3aa90c7b0beb7845b61bb1d606449c06480e6206a63b51aa3c327",
+      "sv": "b5ba0031672de1601d896e47310957bab8132f3a3ed1457ff1c0e392bba2a3ae",
+      "th": "76172c883a4d060a53d0356995d96213593fd729f586e891033e195b2af948dc"
     }
   },
   "porkkanaletut": {
     "recipeBindingSha256": "8e9edf20ddeef3193d517ceb109dcf948c6cb9616f86483a36c53713d53163aa",
     "preparationSha256": "d1fd0ae6c1ddb2f5036141102f3fc7991dda722ecaa05b5b7b6692dc60d8fc8b",
-    "nutritionSha256": "aa6657109a51b114f9d8aeb1de0d8845884f5722ce14fcf5ff996c6a40317136",
+    "nutritionSha256": "87a1ac8164e4e667e32981c85a5f411637fe86657fd6762c1e2ffbad5432bbe7",
     "reviewedAt": "2026-11-18",
     "source": "https://www.foodstandards.gov.au/science-data/food-nutrient-databases/afcd/search/food/F002275",
-    "reasoning": "500 g refers to the ready carrot purée without liquid or another ingredient. FSANZ AFCD F002275 and the Norwegian Food Composition Table both report 5.1 g available carbohydrate per 100 g for boiled drained carrot. Use Fineli's ingredient-specific volume conversions. Both the batter and the pan use the exact zero-available-carbohydrate Sunnuntai liquid rapeseed margarine referenced in Fineli #32431. The frying-fat omission has verified zero available and total carbohydrate, with maximum 3 g fat per serving. The original approval holds and packaged-purée example do not qualify this scenario for macros or GK.",
+    "reasoning": "500 g refers to the ready carrot purée without liquid or another ingredient. FSANZ AFCD F002275 and the Norwegian Food Composition Table both report 5.1 g available carbohydrate per 100 g for boiled drained carrot. Use Fineli's ingredient-specific volume conversions. Both the batter and the pan use the exact zero-available-carbohydrate Sunnuntai liquid rapeseed margarine referenced in Fineli #32431. The frying margarine has verified zero available and total carbohydrate and contributes at most 3 g fat per serving. The packaged-purée example is not used for macros. All frying margarine is counted as eaten, so fat is an upper estimate. The earlier macro hold is superseded by the 2027-01-01 calculation; GK remains held. Update 2027-01-01: a full macro calculation with polyol references now replaces the earlier carbohydrate-only projection. The available carbohydrate per serving is unchanged. GK is not derived from it.",
     "condition": {
       "fi": "Reseptin yksi annos on neljäsosa letuista. Koko annoksen arvio käyttää erään 500 g kotitekoista sosetta kuorituista, keitetyistä ja valutetuista porkkanoista ilman lisättyä nestettä. Taikinaan ja paistamiseen käytetään Sunnuntain juoksevaa rypsiöljyvalmistetta. Apetitin pakastesoseen luku koskee pelkkää sosetta. Noudata sen pakkauksen kuumennusohjetta.",
       "en": "One recipe serving is a quarter of the pancakes. The whole-serving estimate uses 500 g of homemade purée per batch made from peeled, boiled and drained carrots with no added liquid, and Sunnuntai liquid rapeseed margarine in the batter and for frying. The Apetit figure refers to its frozen purée alone. Follow its pack heating instructions.",
@@ -4560,55 +4172,11 @@
       "declaredCarbsGPer100g": 5.7
     },
     "publicSource": "https://www.matvaretabellen.no/en/carrot-cooked/",
-    "wholeCarbohydrateOnly": {
-      "localizedScopeSha256": {
-        "fi": "f7398d8017ecf8bf4a603be46b803b052df2c87c2a6b0b937d512f5d87e9c265",
-        "en": "0d6214c5bc97841d41237299baf101ef2197e3cc543b43967f8d8a68419fef83",
-        "sv": "2bff07482057a20229f7856d4f7ad2d378f1f629a728bea1c6d1686bbe78910d",
-        "th": "a27afe9f1e94ca812be5d0183e33d70fcd932a663879bb6424431df8ade96913"
-      },
-      "compositionMatches": [
-        {
-          "index": 0,
-          "state": "Homemade plain purée of cooked peeled drained mature carrots, with no added liquid",
-          "matchEvidence": "The 500 g is the completed carrot purée made by blending or mashing only peeled, boiled and drained mature carrots. AFCD F002275 explicitly gives 5.1 g available carbohydrate without sugar alcohols per 100 g. Matvaretabellen estimates the same value for boiled drained carrot. This does not cover a prepared purée with added liquid, oil or other ingredients, or the former separately labeled frozen product.",
-          "record": {
-            "id": "afcd-F002275-release-3",
-            "name": "Carrot, mature, peeled, fresh, boiled, drained",
-            "sourceUrl": "https://www.foodstandards.gov.au/science-data/food-nutrient-databases/afcd/search/food/F002275",
-            "retrievedAt": "2026-11-18",
-            "licence": "FSANZ Australian Food Composition Database Release 3; CC BY-SA 3.0 Australia",
-            "state": "Homemade plain purée of cooked peeled drained mature carrots, with no added liquid",
-            "basis": "per100g-prepared",
-            "carbohydrateDefinition": "EU_AVAILABLE",
-            "polyolsSourceVerified": false,
-            "polyolsEvidence": "AFCD states available carbohydrate without sugar alcohols independently. No aggregate polyol value was established.",
-            "per100g": {
-              "carbohydrate": 5.1,
-              "fibre": 3.3,
-              "polyols": null,
-              "protein": 1.1,
-              "fat": 0.3
-            }
-          },
-          "edibleFraction": 1,
-          "retainedFraction": 1,
-          "edibleEvidence": "Weight represents the edible charged input in the explicitly stated preparation.",
-          "retentionEvidence": "All edible food added to the batter or soup is included as weighed. This ingredient-input scenario does not measure cooked yield or nutrient change."
-        },
-        {
-          "index": 7,
-          "excludedReason": "The portion of the pan's liquid margarine retained by the pancakes was not measured.",
-          "omissionImpactEvidence": "Under the explicitly stated Sunnuntai liquid rapeseed margarine scope, Fineli Release 20 #32431 reports zero available carbohydrate, fibre and sugar alcohols. Manufacturer Bunge Sunnuntai liquid rapeseed oil product page confirms 0 g carbohydrate, 0 g fibre, 0 g protein and 80 g fat per 100 g (500 mL pack EAN 6438207011781). The absolute upper bound is that all 15 g used for frying is retained across four servings. This only bounds the possible fat and energy.",
-          "omissionImpactUpperBoundPerServing": {
-            "kcal": 27,
-            "netCarbohydrate": 0,
-            "totalCarbohydrate": 0,
-            "protein": 0,
-            "fat": 3
-          }
-        }
-      ]
+    "localizedScopeSha256": {
+      "fi": "f7398d8017ecf8bf4a603be46b803b052df2c87c2a6b0b937d512f5d87e9c265",
+      "en": "0d6214c5bc97841d41237299baf101ef2197e3cc543b43967f8d8a68419fef83",
+      "sv": "2bff07482057a20229f7856d4f7ad2d378f1f629a728bea1c6d1686bbe78910d",
+      "th": "a27afe9f1e94ca812be5d0183e33d70fcd932a663879bb6424431df8ade96913"
     }
   },
   "marjakiisseli-vaniljakastikkeella": {
@@ -4686,98 +4254,22 @@
   "piparkakkulatte-hunajalla": {
     "recipeBindingSha256": "4608f5ab405dbdf4672e17db3d3e62a20c82839020d0bdab2ac5400132bfe472",
     "preparationSha256": "3a6b20a6295bb27cdb72ad994ec04f58dcf34f193196692b759b9070ec4e1ac1",
-    "nutritionSha256": "4362e2a8ff92fd567eaf2029b3f3449d43c36918a16a88d8e00799479c0a0761",
+    "nutritionSha256": "8de74b81606c95bfced45e34ec99402bae3431f1c0fc87b6c502be63bd607984",
     "source": "https://www.foodstandards.gov.au/science-data/food-nutrient-databases/afcd/data-files",
     "publicSource": "https://www.foodstandards.gov.au/science-data/food-nutrient-databases/afcd/data-files",
     "reviewedAt": "2026-11-18",
-    "reasoning": "All seven ingredients are retained as charged and the recipe divides the coffee foam into four equal portions, each with 2 dl plain 1.5% milk. AFCD F003060, F004210 and F002970 directly report available carbohydrate without sugar alcohols for the three previously incomplete ingredients. A teaspoon of honey is estimated at 7 g from King Arthur Baking's 21 g per tablespoon. The FAO reports milk density around 1.031 g/mL. USDA food-specific volume references support instant coffee and ground ginger; the ground cinnamon approximation of 2.5 g differs from USDA 2.6 g by about 0.003 g carbohydrate per cup. This remains an ingredient input estimate. Aggregate polyols and macro/GK publication holds stay as recorded.",
+    "reasoning": "All seven ingredients are retained as charged and the recipe divides the coffee foam into four equal portions, each with 2 dl plain 1.5% milk. AFCD F003060, F004210 and F002970 directly report available carbohydrate without sugar alcohols for the three previously incomplete ingredients. A teaspoon of honey is estimated at 7 g from King Arthur Baking's 21 g per tablespoon. The FAO reports milk density around 1.031 g/mL. USDA food-specific volume references support instant coffee and ground ginger; the ground cinnamon approximation of 2.5 g differs from USDA 2.6 g by about 0.003 g carbohydrate per cup. This remains an ingredient input estimate. The earlier macro hold is superseded by the 2027-01-01 calculation; GK remains held. Update 2027-01-01: a full macro calculation with polyol references now replaces the earlier carbohydrate-only projection. The available carbohydrate per serving is unchanged. GK is not derived from it.",
     "condition": {
       "fi": "Yhteen mukilliseen tulee ohjeen mukaan 2 dl 1,5-prosenttista maitoa ja neljännes ohjeen hunajaisesta kahvivaahdosta. Teelusikoiden painot ovat arvioita.",
       "en": "One recipe serving is a mug with 200 ml of milk with 1.5% fat and one quarter of the honey coffee foam. Teaspoon weights are approximate.",
       "sv": "En portion enligt receptet är en kopp med 2 dl mjölk med 1,5 procent fett och en fjärdedel av kaffeskummet med honung. Teskedsvikterna är ungefärliga.",
       "th": "หนึ่งแก้วตามสูตรใช้นมไขมัน 1.5% ปริมาณ 200 มิลลิลิตรและโฟมกาแฟผสมน้ำผึ้งหนึ่งในสี่ของที่ทำได้ น้ำหนักของส่วนผสมที่ตวงด้วยช้อนชาเป็นค่าโดยประมาณ"
     },
-    "wholeCarbohydrateOnly": {
-      "localizedScopeSha256": {
-        "fi": "ac2f3b1d6df0dc9c235f75653faaa457921ab07577d5a5076fadb7f66032b2a1",
-        "en": "088a965ed20ddc93fe04ad183f45b0b0f1a0eca5216dccd04c859b305c9f6884",
-        "sv": "5b5ded7a28f098b67ed11b874cecb97db59ca0c37c5ce6b45d3fa7326637bb64",
-        "th": "2fb91a8243eaabaecd4604982012b0fa13bf90690342d529a82d03e9753b17b2"
-      },
-      "compositionMatches": [
-        {
-          "index": 0,
-          "state": "regular unsweetened dry instant coffee powder or granules",
-          "matchEvidence": "FSANZ AFCD Release 3 F003060 matches this ingredient's physical form and reports 3.6 g available carbohydrate without sugar alcohols per 100 g (nutrient workbook row 74). Eight composite samples in 2014; FSANZ cautions about the low proximate total. Only 1 g per cup contributes 0.036 g to this estimate.",
-          "record": {
-            "id": "afcd-F003060-release-3",
-            "name": "Coffee, instant, dry powder or granules",
-            "sourceUrl": "https://www.foodstandards.gov.au/science-data/food-nutrient-databases/afcd/search/food/F003060",
-            "retrievedAt": "2026-11-18",
-            "licence": "FSANZ Australian Food Composition Database Release 3; CC BY-SA 3.0 Australia",
-            "state": "regular unsweetened dry instant coffee powder or granules",
-            "basis": "per100g-as-sold",
-            "carbohydrateDefinition": "EU_AVAILABLE",
-            "polyolsSourceVerified": false,
-            "polyolsEvidence": "The AFCD workbook directly reports available carbohydrate without sugar alcohols. An independent aggregate polyol value was not established.",
-            "per100g": {
-              "carbohydrate": 3.6,
-              "fibre": 20.6,
-              "polyols": null,
-              "protein": 18,
-              "fat": 0.3
-            }
-          }
-        },
-        {
-          "index": 4,
-          "state": "dry ground ginger",
-          "matchEvidence": "FSANZ AFCD Release 3 F004210 matches this ingredient's physical form and reports 57.5 g available carbohydrate without sugar alcohols per 100 g (nutrient workbook row 12). ",
-          "record": {
-            "id": "afcd-F004210-release-3",
-            "name": "Ginger, dried, ground",
-            "sourceUrl": "https://www.foodstandards.gov.au/science-data/food-nutrient-databases/afcd/search/food/F004210",
-            "retrievedAt": "2026-11-18",
-            "licence": "FSANZ Australian Food Composition Database Release 3; CC BY-SA 3.0 Australia",
-            "state": "dry ground ginger",
-            "basis": "per100g-as-sold",
-            "carbohydrateDefinition": "EU_AVAILABLE",
-            "polyolsSourceVerified": false,
-            "polyolsEvidence": "The AFCD workbook directly reports available carbohydrate without sugar alcohols. An independent aggregate polyol value was not established.",
-            "per100g": {
-              "carbohydrate": 57.5,
-              "fibre": 14.1,
-              "polyols": null,
-              "protein": 9,
-              "fat": 4.2
-            }
-          }
-        },
-        {
-          "index": 5,
-          "state": "dry ground cloves",
-          "matchEvidence": "FSANZ AFCD Release 3 F002970 matches this ingredient's physical form and reports 31.6 g available carbohydrate without sugar alcohols per 100 g (nutrient workbook row 7). ",
-          "record": {
-            "id": "afcd-F002970-release-3",
-            "name": "Cloves, dried, ground",
-            "sourceUrl": "https://www.foodstandards.gov.au/science-data/food-nutrient-databases/afcd/search/food/F002970",
-            "retrievedAt": "2026-11-18",
-            "licence": "FSANZ Australian Food Composition Database Release 3; CC BY-SA 3.0 Australia",
-            "state": "dry ground cloves",
-            "basis": "per100g-as-sold",
-            "carbohydrateDefinition": "EU_AVAILABLE",
-            "polyolsSourceVerified": false,
-            "polyolsEvidence": "The AFCD workbook directly reports available carbohydrate without sugar alcohols. An independent aggregate polyol value was not established.",
-            "per100g": {
-              "carbohydrate": 31.6,
-              "fibre": 33.9,
-              "polyols": null,
-              "protein": 6,
-              "fat": 13
-            }
-          }
-        }
-      ]
+    "localizedScopeSha256": {
+      "fi": "ac2f3b1d6df0dc9c235f75653faaa457921ab07577d5a5076fadb7f66032b2a1",
+      "en": "088a965ed20ddc93fe04ad183f45b0b0f1a0eca5216dccd04c859b305c9f6884",
+      "sv": "5b5ded7a28f098b67ed11b874cecb97db59ca0c37c5ce6b45d3fa7326637bb64",
+      "th": "2fb91a8243eaabaecd4604982012b0fa13bf90690342d529a82d03e9753b17b2"
     }
   },
   "kantonilainen-hoyrytetty-kala": {
