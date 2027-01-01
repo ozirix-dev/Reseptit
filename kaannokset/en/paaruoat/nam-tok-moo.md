@@ -10,10 +10,10 @@ time_total_min: 165
 difficulty: "medium"
 main_ingredient: ["porsaan lapa"]
 cooking_method: ["grillaus"]
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 8.9
+carbs_total_per_serving_g: 10.86
+protein_per_serving_g: 32.05
+fat_per_serving_g: 21.73
 source_language: "fi"
 source_recipe: "reseptit/paaruoat/nam-tok-moo.md"
 translation_of: "nam-tok-moo"
@@ -53,4 +53,4 @@ Grilled pork is tossed with lime, herbs and toasted rice.
 
 - Contains fish and molluscs, possibly soy and wheat. Steak thickness is a home-kitchen adaptation. Extra sticky rice is not included.
 - Recipe source: Suwanee Lennon, <https://www.simplysuwanee.com/moo-namtok/>
-- Recipe adapted from the cited source. Nutrition and GL undetermined; no Recipavo kitchen trial.
+- Recipe adapted from the cited source. Available nutrition values are ingredient-based estimates per serving. GL undetermined; no Recipavo kitchen trial.

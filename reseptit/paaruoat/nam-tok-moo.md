@@ -10,10 +10,10 @@ time_total_min: 165
 difficulty: "keskitaso"
 main_ingredient: ["porsaan lapa"]
 cooking_method: ["grillaus"]
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 8.9
+carbs_total_per_serving_g: 10.86
+protein_per_serving_g: 32.05
+fat_per_serving_g: 21.73
 translation_languages: ["en","sv","th"]
 translation_status: {"en":"published","sv":"published","th":"published"}
 image:
@@ -52,4 +52,4 @@ Grillattu porsas maustetaan limetillä, yrteillä ja paahdetulla riisillä.
 
 - Sisältää kalaa ja nilviäisiä, mahdollisesti soijaa ja vehnää. Lihan leikkauspaksuus on kotikeittiösovitus. Tahmariisi lisukkeena ei sisälly annokseen.
 - Vertailulähde: Suwanee Lennon, <https://www.simplysuwanee.com/moo-namtok/>
-- Lähteisiin perustuva resepti. Ravintoarvot ja GK määrittämättä; Recipavon omaa valmistustestiä ei ole tehty.
+- Lähteisiin perustuva resepti. Saatavilla olevat ravintoarvot ovat ainesosiin perustuvia arvioita annosta kohti. GK määrittämättä; Recipavon omaa valmistustestiä ei ole tehty.

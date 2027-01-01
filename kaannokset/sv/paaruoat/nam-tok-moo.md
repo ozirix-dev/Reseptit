@@ -10,10 +10,10 @@ time_total_min: 165
 difficulty: "medel"
 main_ingredient: ["porsaan lapa"]
 cooking_method: ["grillaus"]
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 8.9
+carbs_total_per_serving_g: 10.86
+protein_per_serving_g: 32.05
+fat_per_serving_g: 21.73
 source_language: "fi"
 source_recipe: "reseptit/paaruoat/nam-tok-moo.md"
 translation_of: "nam-tok-moo"
@@ -53,4 +53,4 @@ Grillat fläsk blandas med lime, örter och rostat ris.
 
 - Innehåller fisk och blötdjur, eventuellt soja och vete. Skivtjockleken är en köksanpassning. Extra klibbris ingår inte.
 - Receptkälla: Suwanee Lennon, <https://www.simplysuwanee.com/moo-namtok/>
-- Recept baserat på den angivna källan. Näringsvärden och GL ej fastställda; inget eget kökstest av Recipavo.
+- Recept baserat på den angivna källan. Tillgängliga näringsvärden per portion är uppskattningar utifrån ingredienserna. GL ej fastställd; inget eget kökstest av Recipavo.

@@ -163,3 +163,24 @@ Lukuihin vaikuttavat valinnat:
 
 Kirsikkaclafoutis jäi ilman arvoja. Vuoasta ravisteltavan sokerin määrä on
 auki, ja kirsikat sisältävät sorbitolia.
+
+## Erä 33328
+
+Neljä reseptiä lisää: moo hong, kai palo, nam tok moo ja tofu
+appelsiini-inkiväärikastikkeessa. Erä korvaa aiemmat kirjaukset, joissa
+arvot puuttuivat tuotteiden, massojen tai hävikin vuoksi.
+
+Lukuihin vaikuttavat valinnat:
+
+- Porsaan kylki on AFCD:n raa'an, nahattoman kyljen riviltä (26,2 g
+  rasvaa/100 g). Padassa sulava rasva lasketaan syödyksi. Jos sitä kuoritaan
+  pois, rasvaa on vähemmän.
+- Nam tok moon marinadi lasketaan kokonaan, vaikka ylimäärä pyyhitään pois.
+  Osterikastikkeen osuus on enintään noin 1,9 g nettohiilihydraattia annosta
+  kohti. Grillaushävikkiä ei vähennetä.
+- Kai palon makea tumma soijakastike lasketaan kecap maniksen
+  pakkaustiedoista, paistettu tofu tavallisena kiinteänä tofuna ja
+  viisimauste kanelina. Paistetussa tofussa on enemmän rasvaa.
+- Tofureseptissä kaikki maissitärkkelys ja kastike lasketaan syödyiksi.
+  Agavesiirappi on Matvaretabellenin riviltä 09.179.
+- Tähtianis ja kanelitanko poistetaan, joten niitä ei lasketa.

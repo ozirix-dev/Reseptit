@@ -10,10 +10,10 @@ time_total_min: 210
 difficulty: "keskitaso"
 main_ingredient: ["porsaan kylki"]
 cooking_method: ["haudutus"]
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 11.07
+carbs_total_per_serving_g: 11.75
+protein_per_serving_g: 32.62
+fat_per_serving_g: 44.66
 translation_languages: ["en","sv","th"]
 translation_status: {"en":"published","sv":"published","th":"published"}
 image:
@@ -49,4 +49,4 @@ Porsaan kylki haudutetaan tähtianiksen, kanelin ja soijakastikkeiden maustamass
 
 - Sisältää soijaa; tarkista mahdollinen vehnä. Riisi on erillinen lisuke. Valmistukseen ei lisätä erikseen paistoöljyä; käytä miedolla lämmöllä kattilaa, jossa sokeri ei pala.
 - Vertailulähde: Praew, <https://hungryinthailand.com/moo-hong/>
-- Lähteisiin perustuva resepti. Ravintoarvot ja GK määrittämättä; Recipavon omaa valmistustestiä ei ole tehty.
+- Lähteisiin perustuva resepti. Saatavilla olevat ravintoarvot ovat ainesosiin perustuvia arvioita annosta kohti. GK määrittämättä; Recipavon omaa valmistustestiä ei ole tehty.

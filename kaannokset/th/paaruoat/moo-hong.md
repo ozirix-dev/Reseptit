@@ -10,10 +10,10 @@ time_total_min: 210
 difficulty: "ปานกลาง"
 main_ingredient: ["porsaan kylki"]
 cooking_method: ["haudutus"]
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 11.07
+carbs_total_per_serving_g: 11.75
+protein_per_serving_g: 32.62
+fat_per_serving_g: 44.66
 source_language: "fi"
 source_recipe: "reseptit/paaruoat/moo-hong.md"
 translation_of: "moo-hong"
@@ -50,4 +50,4 @@ ingredients:
 
 - มีถั่วเหลือง ตรวจฉลากเรื่องข้าวสาลี ข้าวเป็นเครื่องเคียงแยก ไม่เติมน้ำมันทอด ใช้หม้อก้นหนาไฟอ่อนเพื่อไม่ให้น้ำตาลไหม้
 - แหล่งสูตร: Praew, <https://hungryinthailand.com/moo-hong/>
-- สูตรอาหารที่ปรับจากแหล่งอ้างอิง ยังไม่ระบุคุณค่าทางโภชนาการและ GL และ Recipavo ยังไม่ได้ทดลองทำเอง
+- สูตรอาหารที่ปรับจากแหล่งอ้างอิง ข้อมูลโภชนาการที่แสดงเป็นค่าประมาณต่อหนึ่งที่จากส่วนผสม ยังไม่ระบุ GL และ Recipavo ยังไม่ได้ทดลองทำเอง

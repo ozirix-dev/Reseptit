@@ -13,10 +13,10 @@ time_total_min: 35
 difficulty: "ง่าย"
 main_ingredient: ["tofu","appelsiini","inkivaari"]
 cooking_method: ["paistaminen"]
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 27.61
+carbs_total_per_serving_g: 33.82
+protein_per_serving_g: 15.2
+fat_per_serving_g: 14.85
 image:
   src: paaruoat/tofu-appelsiini-inkivaarikastikkeessa.webp
   alt: "เต้าหู้หั่นเต๋าผัดจนเหลืองกับพริกหวานแดงหั่นเส้นและผักสีเขียว"

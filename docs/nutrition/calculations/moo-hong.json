@@ -1,80 +1,334 @@
 {
   "recipeId": "moo-hong",
   "sourceHash": "634ea59b3191bad8e12a4f79434b4e05cc833557172ad05a6e649bbe8b58cac7",
-  "calculatedAt": "2026-11-26",
+  "calculatedAt": "2027-01-01",
+  "batchId": "batch-33328",
   "servings": 4,
-  "scope": "Yksi reseptissä määritelty annos. Katselmointiin ehdotetaan kaikkien julkisten ravintoarvojen pidätystä.",
+  "scope": "Raw-ingredient estimate for the recipe as published, divided into equal servings. Generic food rows represent unnamed products. Kitchen measures, cooking losses and serving yield were not weighed.",
   "reviewerStatus": "AUTOMATED ONLY",
   "carbohydrateOutput": "AVAILABLE_EXCLUDING_FIBRE",
   "ingredients": [
     {
+      "item": "valkosipulinkynttä",
       "amount": 4,
       "unit": "kpl",
-      "item": "valkosipulinkynttä",
-      "excludedReason": "Ravintoarvion koko annosta koskeva määrällinen lähdenäyttö puuttuu."
+      "state": "as listed in AFCD: Garlic, peeled, fresh, raw",
+      "matchEvidence": "AFCD Garlic, peeled, fresh, raw.",
+      "gramsPerUnit": 3,
+      "conversionEvidence": "Estimated mass of this kitchen measure: 1 kpl = 3 g. Estimated household measure, not weighed.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "afcd-F004193-release-3",
+        "name": "Garlic, peeled, fresh, raw",
+        "sourceUrl": "https://www.foodstandards.gov.au/science-data/monitoringnutrition/afcd",
+        "retrievedAt": "2026-10-24",
+        "licence": "FSANZ AFCD Release 3; CC BY-SA 3.0 Australia; Australian data limitation applies",
+        "state": "as listed in AFCD: Garlic, peeled, fresh, raw",
+        "basis": "per100g-as-sold",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "AFCD paired available carbohydrate with/without sugar alcohols",
+        "per100g": {
+          "carbohydrate": 10.2,
+          "fibre": 16.9,
+          "polyols": 0,
+          "protein": 6.1,
+          "fat": 2.8
+        }
+      }
     },
     {
+      "item": "kokonaisia mustapippureita",
       "amount": 1,
       "unit": "tl",
-      "item": "kokonaisia mustapippureita",
-      "excludedReason": "Ravintoarvion koko annosta koskeva määrällinen lähdenäyttö puuttuu."
+      "state": "as listed in AFCD: Pepper, black, ground",
+      "matchEvidence": "AFCD Pepper, black, ground. Ground black pepper; also a proxy for white pepper.",
+      "gramsPerUnit": 2,
+      "conversionEvidence": "Estimated mass of this kitchen measure: 1 tl = 2 g. Estimated household measure, not weighed.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "afcd-F006618-release-3",
+        "name": "Pepper, black, ground",
+        "sourceUrl": "https://www.foodstandards.gov.au/science-data/monitoringnutrition/afcd",
+        "retrievedAt": "2026-10-24",
+        "licence": "FSANZ AFCD Release 3; CC BY-SA 3.0 Australia; Australian data limitation applies",
+        "state": "as listed in AFCD: Pepper, black, ground",
+        "basis": "per100g-as-sold",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "AFCD paired available carbohydrate with/without sugar alcohols",
+        "per100g": {
+          "carbohydrate": 38.6,
+          "fibre": 25.3,
+          "polyols": 0,
+          "protein": 10.4,
+          "fat": 3.3
+        }
+      }
     },
     {
-      "amount": 3,
-      "unit": "kpl",
       "item": "korianterinjuurta",
-      "excludedReason": "Ravintoarvion koko annosta koskeva määrällinen lähdenäyttö puuttuu."
-    },
-    {
       "amount": 3,
       "unit": "kpl",
-      "item": "tähtianista",
-      "excludedReason": "Ravintoarvion koko annosta koskeva määrällinen lähdenäyttö puuttuu."
+      "state": "as listed in AFCD: Coriander, fresh, raw",
+      "matchEvidence": "AFCD Coriander, fresh, raw. Fresh coriander leaf; also a proxy for coriander root, 2 g each.",
+      "gramsPerUnit": 2,
+      "conversionEvidence": "Mass set for this recipe: 1 kpl = 2 g. Estimated household measure, not weighed.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "afcd-F003192-release-3",
+        "name": "Coriander, fresh, raw",
+        "sourceUrl": "https://www.foodstandards.gov.au/science-data/monitoringnutrition/afcd",
+        "retrievedAt": "2026-10-24",
+        "licence": "FSANZ AFCD Release 3; CC BY-SA 3.0 Australia; Australian data limitation applies",
+        "state": "as listed in AFCD: Coriander, fresh, raw",
+        "basis": "per100g-as-sold",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "AFCD paired available carbohydrate with/without sugar alcohols",
+        "per100g": {
+          "carbohydrate": 1.9,
+          "fibre": 3.2,
+          "polyols": 0,
+          "protein": 3.1,
+          "fat": 0.6
+        }
+      }
     },
     {
+      "item": "tähtianista",
+      "amount": 3,
+      "unit": "kpl",
+      "state": "excluded",
+      "matchEvidence": "No complete composition row is used for 'tähtianista' (removed before serving).",
+      "edibleFraction": 1,
+      "edibleEvidence": "Ingredient basis is the documented edible amount",
+      "retainedFraction": 1,
+      "retentionEvidence": "All ingredient mass is included; no discarded cooking liquid or fat",
+      "excludedReason": "Removed before serving without a complete composition row",
+      "omissionImpactUpperBoundPerServing": {
+        "kcal": 1.35,
+        "netCarbohydrate": 0.15,
+        "totalCarbohydrate": 0.15,
+        "protein": 0.15,
+        "fat": 0.15
+      },
+      "omissionImpactEvidence": "The whole spice is removed before serving. At most an estimated 0.6 g of dissolved solids stays in the dish, 0.15 g per serving. Each macronutrient is at most that mass, and energy at most 9 kcal/g."
+    },
+    {
+      "item": "kanelitanko",
       "amount": 1,
       "unit": "kpl",
-      "item": "kanelitanko",
-      "excludedReason": "Ravintoarvion koko annosta koskeva määrällinen lähdenäyttö puuttuu."
+      "state": "excluded",
+      "matchEvidence": "No complete composition row is used for 'kanelitanko' (removed before serving).",
+      "edibleFraction": 1,
+      "edibleEvidence": "Ingredient basis is the documented edible amount",
+      "retainedFraction": 1,
+      "retentionEvidence": "All ingredient mass is included; no discarded cooking liquid or fat",
+      "excludedReason": "Removed before serving without a complete composition row",
+      "omissionImpactUpperBoundPerServing": {
+        "kcal": 0.9,
+        "netCarbohydrate": 0.1,
+        "totalCarbohydrate": 0.1,
+        "protein": 0.1,
+        "fat": 0.1
+      },
+      "omissionImpactEvidence": "The whole spice is removed before serving. At most an estimated 0.4 g of dissolved solids stays in the dish, 0.1 g per serving. Each macronutrient is at most that mass, and energy at most 9 kcal/g."
     },
     {
+      "item": "luutonta porsaan kylkeä",
       "amount": 680,
       "unit": "g",
-      "item": "luutonta porsaan kylkeä",
-      "excludedReason": "Ravintoarvion koko annosta koskeva määrällinen lähdenäyttö puuttuu."
+      "state": "as listed in AFCD: Pork, belly, rind removed, raw",
+      "matchEvidence": "AFCD Pork, belly, rind removed, raw. Raw pork belly without rind, 26.2 g fat/100 g. All rendered fat is counted as eaten with the sauce.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "afcd-F006862-release-3",
+        "name": "Pork, belly, rind removed, raw",
+        "sourceUrl": "https://www.foodstandards.gov.au/science-data/monitoringnutrition/afcd",
+        "retrievedAt": "2026-10-24",
+        "licence": "FSANZ AFCD Release 3; CC BY-SA 3.0 Australia; Australian data limitation applies",
+        "state": "as listed in AFCD: Pork, belly, rind removed, raw",
+        "basis": "per100g-as-sold",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "AFCD paired available carbohydrate with/without sugar alcohols",
+        "per100g": {
+          "carbohydrate": 0,
+          "fibre": 0,
+          "polyols": 0,
+          "protein": 18.6,
+          "fat": 26.2
+        }
+      }
     },
     {
+      "item": "tummaa soijakastiketta (ei makeaa)",
       "amount": 15,
       "unit": "ml",
-      "item": "tummaa soijakastiketta (ei makeaa)",
-      "excludedReason": "Ravintoarvion koko annosta koskeva määrällinen lähdenäyttö puuttuu."
+      "state": "IND",
+      "matchEvidence": "Fineli 31 MAUSTEKASTIKE, SOIJAKASTIKE. Generic soy sauce, also for the light, dark unsweetened and reduced-salt types.",
+      "gramsPerUnit": 1.2,
+      "conversionEvidence": "Estimated mass of this kitchen measure: 1 ml = 1.2 g. Estimated household measure, not weighed.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "fineli-31-release-20",
+        "name": "MAUSTEKASTIKE, SOIJAKASTIKE",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/31",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "IND",
+        "basis": "per100g-edible",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 9.5,
+          "FIBT": 0,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
+        "per100g": {
+          "carbohydrate": 9.5,
+          "fibre": 0,
+          "polyols": 0,
+          "protein": 5.17,
+          "fat": 0.08
+        }
+      }
     },
     {
+      "item": "vaaleaa soijakastiketta",
       "amount": 30,
       "unit": "ml",
-      "item": "vaaleaa soijakastiketta",
-      "excludedReason": "Ravintoarvion koko annosta koskeva määrällinen lähdenäyttö puuttuu."
+      "state": "IND",
+      "matchEvidence": "Fineli 31 MAUSTEKASTIKE, SOIJAKASTIKE. Generic soy sauce, also for the light, dark unsweetened and reduced-salt types.",
+      "gramsPerUnit": 1.2,
+      "conversionEvidence": "Estimated mass of this kitchen measure: 1 ml = 1.2 g. Estimated household measure, not weighed.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "fineli-31-release-20",
+        "name": "MAUSTEKASTIKE, SOIJAKASTIKE",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/31",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "IND",
+        "basis": "per100g-edible",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 9.5,
+          "FIBT": 0,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
+        "per100g": {
+          "carbohydrate": 9.5,
+          "fibre": 0,
+          "polyols": 0,
+          "protein": 5.17,
+          "fat": 0.08
+        }
+      }
     },
     {
+      "item": "hienonnettua palmusokeria",
       "amount": 45,
       "unit": "ml",
-      "item": "hienonnettua palmusokeria",
-      "excludedReason": "Ravintoarvion koko annosta koskeva määrällinen lähdenäyttö puuttuu."
+      "state": "as listed in AFCD: Sugar, brown",
+      "matchEvidence": "AFCD Sugar, brown. Brown sugar as a proxy for chopped palm sugar, 0.85 g/ml.",
+      "gramsPerUnit": 0.85,
+      "conversionEvidence": "Mass set for this recipe: 1 ml = 0.85 g. Estimated household measure, not weighed.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "afcd-F008969-release-3",
+        "name": "Sugar, brown",
+        "sourceUrl": "https://www.foodstandards.gov.au/science-data/monitoringnutrition/afcd",
+        "retrievedAt": "2026-10-24",
+        "licence": "FSANZ AFCD Release 3; CC BY-SA 3.0 Australia; Australian data limitation applies",
+        "state": "as listed in AFCD: Sugar, brown",
+        "basis": "per100g-as-sold",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "AFCD paired available carbohydrate with/without sugar alcohols",
+        "per100g": {
+          "carbohydrate": 96.8,
+          "fibre": 0,
+          "polyols": 0,
+          "protein": 0.2,
+          "fat": 0
+        }
+      }
     },
     {
+      "item": "suolaa",
       "amount": 1,
       "unit": "tl",
-      "item": "suolaa",
-      "excludedReason": "Ravintoarvion koko annosta koskeva määrällinen lähdenäyttö puuttuu."
+      "state": "excluded",
+      "matchEvidence": "Salt contains none of the four macronutrients.",
+      "edibleFraction": 1,
+      "edibleEvidence": "Ingredient basis is the documented edible amount",
+      "retainedFraction": 1,
+      "retentionEvidence": "All ingredient mass is included; no discarded cooking liquid or fat",
+      "excludedReason": "Salt",
+      "omissionImpactUpperBoundPerServing": {
+        "kcal": 0,
+        "netCarbohydrate": 0,
+        "totalCarbohydrate": 0,
+        "protein": 0,
+        "fat": 0
+      },
+      "omissionImpactEvidence": "Contains no carbohydrate, fibre, polyols, protein or fat."
     },
     {
+      "item": "vettä",
       "amount": 1020,
       "unit": "ml",
-      "item": "vettä",
-      "excludedReason": "Ravintoarvion koko annosta koskeva määrällinen lähdenäyttö puuttuu."
+      "state": "excluded",
+      "matchEvidence": "Water contains none of the four macronutrients.",
+      "edibleFraction": 1,
+      "edibleEvidence": "Ingredient basis is the documented edible amount",
+      "retainedFraction": 1,
+      "retentionEvidence": "All ingredient mass is included; no discarded cooking liquid or fat",
+      "excludedReason": "Water",
+      "omissionImpactUpperBoundPerServing": {
+        "kcal": 0,
+        "netCarbohydrate": 0,
+        "totalCarbohydrate": 0,
+        "protein": 0,
+        "fat": 0
+      },
+      "omissionImpactEvidence": "Contains no carbohydrate, fibre, polyols, protein or fat."
     }
-  ],
-  "publicationStatus": "WITHHELD_SOURCE_INCOMPLETE",
-  "withholdingReason": "Porsaan kyljen rasvakoostumus ja haudutuksessa syöty kastike/rasva, palmusokerin massa ja soijat.",
-  "batchId": "batch-33313"
+  ]
 }

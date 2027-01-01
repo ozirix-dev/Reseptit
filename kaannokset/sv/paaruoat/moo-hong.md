@@ -10,10 +10,10 @@ time_total_min: 210
 difficulty: "medel"
 main_ingredient: ["porsaan kylki"]
 cooking_method: ["haudutus"]
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 11.07
+carbs_total_per_serving_g: 11.75
+protein_per_serving_g: 32.62
+fat_per_serving_g: 44.66
 source_language: "fi"
 source_recipe: "reseptit/paaruoat/moo-hong.md"
 translation_of: "moo-hong"
@@ -50,4 +50,4 @@ Fläsksida sjuds med stjärnanis, kanel och två sorters soja.
 
 - Innehåller soja; kontrollera vete. Ris serveras separat. Ingen extra stekolja; använd tjockbottnad gryta på svag värme så sockret inte bränns.
 - Receptkälla: Praew, <https://hungryinthailand.com/moo-hong/>
-- Recept baserat på den angivna källan. Näringsvärden och GL ej fastställda; inget eget kökstest av Recipavo.
+- Recept baserat på den angivna källan. Tillgängliga näringsvärden per portion är uppskattningar utifrån ingredienserna. GL ej fastställd; inget eget kökstest av Recipavo.
