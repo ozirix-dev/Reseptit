@@ -34,10 +34,10 @@ ingredients:
   - amount: 22.5
     unit: "ml"
     item: "sitruunamehua"
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 1.31
+carbs_total_per_serving_g: 1.4
+protein_per_serving_g: 11.39
+fat_per_serving_g: 10.08
 translation_languages:
   - en
   - sv

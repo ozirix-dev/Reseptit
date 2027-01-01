@@ -1,0 +1,404 @@
+{
+  "recipeId": "cornwallilaistyyliset-naudanlihapiiraat",
+  "sourceHash": "d2c649ef85c38c1100ad54e1f664029ac9efac91dcd384db71058549342575d8",
+  "calculatedAt": "2027-01-01",
+  "batchId": "batch-33325",
+  "servings": 6,
+  "scope": "Raw-ingredient estimate for the recipe as published, divided into equal servings. Generic food rows represent unnamed products. Kitchen measures, cooking losses and serving yield were not weighed.",
+  "reviewerStatus": "AUTOMATED ONLY",
+  "carbohydrateOutput": "AVAILABLE_EXCLUDING_FIBRE",
+  "ingredients": [
+    {
+      "item": "vahvaa leipävehnäjauhoa",
+      "amount": 500,
+      "unit": "g",
+      "state": "RAW",
+      "matchEvidence": "Fineli 110 JAUHO, VEHNÄJAUHO, PUOLIKARKEA. Plain wheat flour; strong bread flour is represented by the same generic row.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "fineli-110-release-20",
+        "name": "JAUHO, VEHNÄJAUHO, PUOLIKARKEA",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/110",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "RAW",
+        "basis": "per100g-edible",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 73.998,
+          "FIBT": 3.5,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
+        "per100g": {
+          "carbohydrate": 73.998,
+          "fibre": 3.5,
+          "polyols": 0,
+          "protein": 11.6,
+          "fat": 1.56
+        }
+      }
+    },
+    {
+      "item": "sianihraa",
+      "amount": 120,
+      "unit": "g",
+      "state": "RAW",
+      "matchEvidence": "Fineli 550 PAISTINRASVA, LAARDI. Lard.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "fineli-550-release-20",
+        "name": "PAISTINRASVA, LAARDI",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/550",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "RAW",
+        "basis": "per100g-edible",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 0,
+          "FIBT": 0,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
+        "per100g": {
+          "carbohydrate": 0,
+          "fibre": 0,
+          "polyols": 0,
+          "protein": 1.22,
+          "fat": 96.5
+        }
+      }
+    },
+    {
+      "item": "suolatonta voita",
+      "amount": 125,
+      "unit": "g",
+      "state": "IND",
+      "matchEvidence": "Fineli 576 VOI, SUOLATON. Unsalted butter.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed fat is counted as eaten. Fat left in the pan or dish is an unmeasured loss.",
+      "record": {
+        "id": "fineli-576-release-20",
+        "name": "VOI, SUOLATON",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/576",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "IND",
+        "basis": "per100g-edible",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 0.8,
+          "FIBT": 0,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
+        "per100g": {
+          "carbohydrate": 0.8,
+          "fibre": 0,
+          "polyols": 0,
+          "protein": 1.19,
+          "fat": 81.3
+        }
+      }
+    },
+    {
+      "item": "suolaa taikinaan",
+      "amount": 1,
+      "unit": "tl",
+      "state": "excluded",
+      "matchEvidence": "Salt contains none of the four macronutrients.",
+      "edibleFraction": 1,
+      "edibleEvidence": "Ingredient basis is the documented edible amount",
+      "retainedFraction": 1,
+      "retentionEvidence": "All ingredient mass is included; no discarded cooking liquid or fat",
+      "excludedReason": "Salt",
+      "omissionImpactUpperBoundPerServing": {
+        "kcal": 0,
+        "netCarbohydrate": 0,
+        "totalCarbohydrate": 0,
+        "protein": 0,
+        "fat": 0
+      },
+      "omissionImpactEvidence": "Contains no carbohydrate, fibre, polyols, protein or fat."
+    },
+    {
+      "item": "kylmää vettä",
+      "amount": 175,
+      "unit": "ml",
+      "state": "excluded",
+      "matchEvidence": "Water contains none of the four macronutrients.",
+      "edibleFraction": 1,
+      "edibleEvidence": "Ingredient basis is the documented edible amount",
+      "retainedFraction": 1,
+      "retentionEvidence": "All ingredient mass is included; no discarded cooking liquid or fat",
+      "excludedReason": "Water",
+      "omissionImpactUpperBoundPerServing": {
+        "kcal": 0,
+        "netCarbohydrate": 0,
+        "totalCarbohydrate": 0,
+        "protein": 0,
+        "fat": 0
+      },
+      "omissionImpactEvidence": "Contains no carbohydrate, fibre, polyols, protein or fat."
+    },
+    {
+      "item": "raakaa naudan pallealihaa (skirt steak)",
+      "amount": 400,
+      "unit": "g",
+      "state": "as listed in AFCD: Beef, casserole meat, boneless, chuck, untrimmed, raw",
+      "matchEvidence": "AFCD Beef, casserole meat, boneless, chuck, untrimmed, raw. Untrimmed raw chuck, 10.4 % fat, as a proxy for skirt steak, which has no row in either database.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "afcd-F000527-release-3",
+        "name": "Beef, casserole meat, boneless, chuck, untrimmed, raw",
+        "sourceUrl": "https://www.foodstandards.gov.au/science-data/monitoringnutrition/afcd",
+        "retrievedAt": "2026-10-24",
+        "licence": "FSANZ AFCD Release 3; CC BY-SA 3.0 Australia; Australian data limitation applies",
+        "state": "as listed in AFCD: Beef, casserole meat, boneless, chuck, untrimmed, raw",
+        "basis": "per100g-as-sold",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "AFCD paired available carbohydrate with/without sugar alcohols",
+        "per100g": {
+          "carbohydrate": 0,
+          "fibre": 0,
+          "polyols": 0,
+          "protein": 21.7,
+          "fat": 10.4
+        }
+      }
+    },
+    {
+      "item": "kiinteää perunaa, kuorittuna",
+      "amount": 300,
+      "unit": "g",
+      "state": "RAW",
+      "matchEvidence": "Fineli 205 PERUNA, VANHA, KUORITTU.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "fineli-205-release-20",
+        "name": "PERUNA, VANHA, KUORITTU",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/205",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "RAW",
+        "basis": "per100g-edible",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 15.5,
+          "FIBT": 1.4,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
+        "per100g": {
+          "carbohydrate": 15.5,
+          "fibre": 1.4,
+          "polyols": 0,
+          "protein": 1.88,
+          "fat": 0.114
+        }
+      }
+    },
+    {
+      "item": "keltaista lanttua, kuorittuna",
+      "amount": 150,
+      "unit": "g",
+      "state": "RAW",
+      "matchEvidence": "Fineli 303 LANTTU.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "fineli-303-release-20",
+        "name": "LANTTU",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/303",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "RAW",
+        "basis": "per100g-edible",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 5.88,
+          "FIBT": 1.8,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
+        "per100g": {
+          "carbohydrate": 5.88,
+          "fibre": 1.8,
+          "polyols": 0,
+          "protein": 1.1,
+          "fat": 0.1
+        }
+      }
+    },
+    {
+      "item": "keltaista sipulia, kuorittuna",
+      "amount": 150,
+      "unit": "g",
+      "state": "RAW",
+      "matchEvidence": "Fineli 335 SIPULI, KELTASIPULI.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "fineli-335-release-20",
+        "name": "SIPULI, KELTASIPULI",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/335",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "RAW",
+        "basis": "per100g-edible",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 4.8,
+          "FIBT": 1.2,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
+        "per100g": {
+          "carbohydrate": 4.8,
+          "fibre": 1.2,
+          "polyols": 0,
+          "protein": 1.25,
+          "fat": 0.1
+        }
+      }
+    },
+    {
+      "item": "suolaa täytteeseen",
+      "amount": null,
+      "unit": "",
+      "state": "excluded",
+      "matchEvidence": "Salt contains none of the four macronutrients.",
+      "edibleFraction": 1,
+      "edibleEvidence": "Ingredient basis is the documented edible amount",
+      "retainedFraction": 1,
+      "retentionEvidence": "All ingredient mass is included; no discarded cooking liquid or fat",
+      "excludedReason": "Salt",
+      "omissionImpactUpperBoundPerServing": {
+        "kcal": 0,
+        "netCarbohydrate": 0,
+        "totalCarbohydrate": 0,
+        "protein": 0,
+        "fat": 0
+      },
+      "omissionImpactEvidence": "Contains no carbohydrate, fibre, polyols, protein or fat."
+    },
+    {
+      "item": "rouhittua mustapippuria",
+      "amount": null,
+      "unit": "",
+      "state": "excluded",
+      "matchEvidence": "No complete composition row is used for 'rouhittua mustapippuria' (small seasoning amount).",
+      "edibleFraction": 1,
+      "edibleEvidence": "Ingredient basis is the documented edible amount",
+      "retainedFraction": 1,
+      "retentionEvidence": "All ingredient mass is included; no discarded cooking liquid or fat",
+      "excludedReason": "Small seasoning amount without a complete composition row",
+      "omissionImpactUpperBoundPerServing": {
+        "kcal": 1.5003,
+        "netCarbohydrate": 0.1667,
+        "totalCarbohydrate": 0.1667,
+        "protein": 0.1667,
+        "fat": 0.1667
+      },
+      "omissionImpactEvidence": "Mass bound: 1 g in the whole recipe (assumed maximum, no amount given), 0.1667 g per serving. Each macronutrient is at most the full mass, and energy at most 9 kcal/g."
+    },
+    {
+      "item": "kananmuna voiteluun",
+      "amount": 1,
+      "unit": "kpl",
+      "state": "RAW",
+      "matchEvidence": "Fineli 858 KANANMUNA, KUORETON.",
+      "gramsPerUnit": 55,
+      "conversionEvidence": "Estimated mass of this kitchen measure: 1 kpl = 55 g. Estimated household measure, not weighed.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "fineli-858-release-20",
+        "name": "KANANMUNA, KUORETON",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/858",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "RAW",
+        "basis": "per100g-edible",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 0.3,
+          "FIBT": 0,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
+        "per100g": {
+          "carbohydrate": 0.3,
+          "fibre": 0,
+          "polyols": 0,
+          "protein": 12.61,
+          "fat": 9.24
+        }
+      }
+    }
+  ]
+}

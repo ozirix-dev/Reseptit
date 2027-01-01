@@ -10,10 +10,10 @@ time_total_min: 25
 difficulty: "medel"
 main_ingredient: ["taskurapu","jasmiiniriisi"]
 cooking_method: ["paistaminen"]
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 29.07
+carbs_total_per_serving_g: 30.95
+protein_per_serving_g: 18.28
+fat_per_serving_g: 10.07
 source_language: "fi"
 source_recipe: "reseptit/paaruoat/khao-pad-pu.md"
 translation_of: "khao-pad-pu"
@@ -52,4 +52,4 @@ Kokt jasminris, ägg och riktigt krabbkött steks snabbt i wok.
 
 - Innehåller kräftdjur, ägg, fisk och soja; kontrollera såser för vete och krabba för sulfiter. Använd inte surimi. Värm förkokt ris bara en gång; spara inte uppvärmt ris som nya rester.
 - Receptkälla: Suwanee Lennon, <https://www.simplysuwanee.com/crab-fried-rice/>
-- Recept baserat på den angivna källan. Näringsvärden och GL ej fastställda; inget eget kökstest av Recipavo.
+- Recept baserat på den angivna källan. Tillgängliga näringsvärden per portion är uppskattningar utifrån ingredienserna. GL ej fastställd; inget eget kökstest av Recipavo.

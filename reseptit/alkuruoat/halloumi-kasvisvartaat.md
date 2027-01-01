@@ -12,10 +12,10 @@ time_total_min: 35
 difficulty: "helppo"
 main_ingredient: ["halloumi","kesakurpitsa"]
 cooking_method: ["grillaus"]
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 3.88
+carbs_total_per_serving_g: 6.28
+protein_per_serving_g: 5.05
+fat_per_serving_g: 9.77
 image:
   src: alkuruoat/halloumi-kasvisvartaat.webp
   alt: "Vartaissa ruskistunutta halloumia, kesäkurpitsaa, keltaista paprikaa ja kirsikkatomaatteja"

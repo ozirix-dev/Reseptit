@@ -49,6 +49,9 @@ ingredients:
   - amount: 8
     unit: "g"
     item: "tuoretta ruohosipulia"
+carbs_net_per_serving_g: 4.41
+carbs_total_per_serving_g: 4.82
+
 ---
 
 # Kylmä piparjuurikastike paahtopaistille
@@ -65,7 +68,7 @@ Raikas piparjuurikastike paahtopaistille, savukalalle ja rosollille.
 ## Muistiinpanot
 
 - Tarkista allergeenit pakkausmerkinnöistä.
-- Kuva on tekoälyllä luotu havainnekuva. Ilmoitetut proteiini- ja rasvamäärät ovat annosarvioita. Hiilihydraattimäärät jäävät määrittämättä. Glykeemistä kuormaa (GK) ei ole voitu määrittää.
+- Kuva on tekoälyllä luotu havainnekuva. Saatavilla olevat ravintoarvot ovat ainesosiin perustuvia arvioita annosta kohti. Glykeemistä kuormaa (GK) ei ole voitu määrittää.
 - Vertailulähde (resepti laadittu itsenäisesti): https://www.valio.fi/reseptit/piparjuurikastike/
 - Toinen Valion vertailuohje käyttää kylmässä crème fraîche -kastikkeessa tuoretta raastettua piparjuurta. Aiempi ohje käytti valmista piparjuuritahnaa. Maustaminen on tässä itsenäisesti sovitettu. https://www.valio.fi/reseptit/graavattu-piparjuurilohi/
 - Sisältää **maitoa** (crème fraîche). Käytä ainoastaan ruokakäyttöön tarkoitettua, puhdistettua piparjuurta; pidä valmis kastike kylmässä.

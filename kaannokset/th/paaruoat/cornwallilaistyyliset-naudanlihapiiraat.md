@@ -55,10 +55,10 @@ image:
   alt: "พายอบรูปครึ่งวงกลมสีทองสองชิ้น ชิ้นหนึ่งผ่าให้เห็นไส้เนื้อวัว มันฝรั่ง และรูตาบากา"
   width: 1536
   height: 1024
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 72.28
+carbs_total_per_serving_g: 76.65
+protein_per_serving_g: 27.31
+fat_per_serving_g: 45.42
 ---
 
 # พายเนื้อสไตล์คอร์นวอลล์
@@ -78,6 +78,6 @@ fat_per_serving_g: null
 
 ## หมายเหตุ
 
-สารก่อภูมิแพ้ ได้แก่ ข้าวสาลี (กลูเตน) นม และไข่ เวลารวมเป็นค่าโดยประมาณและรวมเวลาพักแป้ง ยังไม่มีค่าที่กำหนดสำหรับสารอาหารและค่าภาระน้ำตาล ภาพเป็นภาพประกอบ
+สารก่อภูมิแพ้ ได้แก่ ข้าวสาลี (กลูเตน) นม และไข่ เวลารวมเป็นค่าโดยประมาณและรวมเวลาพักแป้ง ข้อมูลโภชนาการที่แสดงเป็นค่าประมาณต่อหนึ่งที่จากส่วนผสม ยังไม่ได้กำหนดค่าภาระน้ำตาล ภาพเป็นภาพประกอบ
 
 ดัดแปลงจาก [สูตรของ Cornish Pasty Association](https://cornishpastyassociation.co.uk/about-the-pasty/make-your-own-genuine-cornish-pasty/) คำแนะนำเรื่องอุณหภูมิและการทำให้เย็นอ้างอิง [Food Standards Scotland](https://www.foodstandards.gov.scot/consumer-advice/food-safety/food-safety-in-the-kitchen/cooking)

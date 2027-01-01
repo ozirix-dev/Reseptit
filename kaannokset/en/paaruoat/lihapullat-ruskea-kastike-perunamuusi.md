@@ -63,6 +63,11 @@ ingredients:
   - amount: 1
     unit: "g"
     item: "black pepper"
+carbs_net_per_serving_g: 49.37
+carbs_total_per_serving_g: 53.27
+protein_per_serving_g: 32.57
+fat_per_serving_g: 44.98
+
 ---
 
 # Finnish Meatballs with Brown Gravy and Mashed Potatoes
@@ -82,4 +87,4 @@ This is a traditional Finnish home-cooking recipe.
 - Contains milk, egg and wheat. Check the labels of the breadcrumbs and any stock you use.
 - https://www.martat.fi/reseptit/lihapullat-haudutetut-valkosipuliperunat-ja-ruskea-kastike/
 
-- Reliable nutrition values could not be determined for one serving.
+- Available nutrition values are ingredient-based estimates per serving.

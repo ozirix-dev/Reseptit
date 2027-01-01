@@ -1,0 +1,49 @@
+{
+  "batchId": "batch-33325",
+  "calculatedAt": "2027-01-01",
+  "scope": "Puuttuvien makroarvojen täydennys, kolmas erä. Yhdistelmätietueet ja niiden perusteet ovat laskelmatiedostoissa.",
+  "recipes": [
+    {
+      "recipeId": "kalapiirakka-perunakuorrutteella"
+    },
+    {
+      "recipeId": "kylma-piparjuurikastike"
+    },
+    {
+      "recipeId": "kermainen-pippurikastike"
+    },
+    {
+      "recipeId": "perinteinen-ruskea-kastike"
+    },
+    {
+      "recipeId": "lamminsavukirjolohitahna"
+    },
+    {
+      "recipeId": "pissaladiere-sipulipiirakka"
+    },
+    {
+      "recipeId": "halloumi-kasvisvartaat"
+    },
+    {
+      "recipeId": "khao-pad-pu"
+    },
+    {
+      "recipeId": "mustikkakukko"
+    },
+    {
+      "recipeId": "mustikkarahka"
+    },
+    {
+      "recipeId": "cornwallilaistyyliset-naudanlihapiiraat"
+    },
+    {
+      "recipeId": "kylmasavulohilettukakku"
+    },
+    {
+      "recipeId": "kvinoa-taytteiset-paprikat"
+    },
+    {
+      "recipeId": "lihapullat-ruskea-kastike-perunamuusi"
+    }
+  ]
+}

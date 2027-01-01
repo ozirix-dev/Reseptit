@@ -63,6 +63,11 @@ ingredients:
   - amount: 1
     unit: "g"
     item: "พริกไทยดำ"
+carbs_net_per_serving_g: 49.37
+carbs_total_per_serving_g: 53.27
+protein_per_serving_g: 32.57
+fat_per_serving_g: 44.98
+
 ---
 
 # มีตบอลฟินแลนด์พร้อมซอสสีน้ำตาลและมันบด
@@ -82,4 +87,4 @@ ingredients:
 - มีนม ไข่ และข้าวสาลี ตรวจฉลากเกล็ดขนมปังและน้ำซุปถ้าใช้
 - https://www.martat.fi/reseptit/lihapullat-haudutetut-valkosipuliperunat-ja-ruskea-kastike/
 
-- ยังระบุข้อมูลโภชนาการต่อหนึ่งที่อย่างน่าเชื่อถือไม่ได้
+- ข้อมูลโภชนาการที่แสดงเป็นค่าประมาณต่อหนึ่งที่จากส่วนผสม

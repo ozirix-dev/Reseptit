@@ -49,6 +49,9 @@ ingredients:
   - amount: 8
     unit: "g"
     item: "Maille Dijon Original -sinappia, sisältää sulfiitteja (EAN 8711200375684)"
+carbs_net_per_serving_g: 3.07
+carbs_total_per_serving_g: 4.01
+
 ---
 
 # Kermainen pippurikastike pihville
@@ -64,7 +67,7 @@ Täyteläinen pippurikastike pihveille, porsaanfileelle ja perunalisukkeille.
 
 ## Muistiinpanot
 
-- Kuva on tekoälyllä luotu havainnekuva. Ilmoitetut proteiini- ja rasvamäärät ovat annosarvioita. Hiilihydraattimäärät jäävät määrittämättä. Glykeemistä kuormaa (GK) ei ole voitu määrittää.
+- Kuva on tekoälyllä luotu havainnekuva. Saatavilla olevat ravintoarvot ovat ainesosiin perustuvia arvioita annosta kohti. Glykeemistä kuormaa (GK) ei ole voitu määrittää.
 - Valmistuksen vertailulähde: https://www.k-ruoka.fi/reseptit/naudan-pihvi-ja-pippurikastike
 
 - Vertailulähde myös: Valion sipulia, lientä, kermaa ja sinappia sisältävä pippurikastike. Recipavon versio ei sisällä konjakkia eikä Valion pippurijuustokermaa. https://www.valio.fi/reseptit/konjakki-pippurikastike-pihveille/

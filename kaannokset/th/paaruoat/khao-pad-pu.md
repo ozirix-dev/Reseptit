@@ -10,10 +10,10 @@ time_total_min: 25
 difficulty: "ปานกลาง"
 main_ingredient: ["taskurapu","jasmiiniriisi"]
 cooking_method: ["paistaminen"]
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 29.07
+carbs_total_per_serving_g: 30.95
+protein_per_serving_g: 18.28
+fat_per_serving_g: 10.07
 source_language: "fi"
 source_recipe: "reseptit/paaruoat/khao-pad-pu.md"
 translation_of: "khao-pad-pu"
@@ -52,4 +52,4 @@ ingredients:
 
 - มีสัตว์น้ำเปลือกแข็ง ไข่ ปลาและถั่วเหลือง ตรวจซอสเรื่องข้าวสาลีและปูเรื่องซัลไฟต์ ไม่ใช้ปูอัด อุ่นข้าวที่หุงไว้เพียงครั้งเดียว ไม่เก็บข้าวที่อุ่นซ้ำเป็นของเหลือใหม่
 - แหล่งสูตร: Suwanee Lennon, <https://www.simplysuwanee.com/crab-fried-rice/>
-- สูตรอาหารที่ปรับจากแหล่งอ้างอิง ยังไม่ระบุคุณค่าทางโภชนาการและ GL และ Recipavo ยังไม่ได้ทดลองทำเอง
+- สูตรอาหารที่ปรับจากแหล่งอ้างอิง ข้อมูลโภชนาการที่แสดงเป็นค่าประมาณต่อหนึ่งที่จากส่วนผสม ยังไม่ระบุ GL และ Recipavo ยังไม่ได้ทดลองทำเอง

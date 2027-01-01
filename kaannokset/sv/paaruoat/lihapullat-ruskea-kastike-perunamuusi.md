@@ -63,6 +63,11 @@ ingredients:
   - amount: 1
     unit: "g"
     item: "svartpeppar"
+carbs_net_per_serving_g: 49.37
+carbs_total_per_serving_g: 53.27
+protein_per_serving_g: 32.57
+fat_per_serving_g: 44.98
+
 ---
 
 # Köttbullar med brunsås och potatismos
@@ -82,4 +87,4 @@ Detta är ett traditionellt recept ur det finska hemmaköket.
 - Innehåller mjölk, ägg och vete. Kontrollera märkningen på ströbröd och eventuell buljong.
 - https://www.martat.fi/reseptit/lihapullat-haudutetut-valkosipuliperunat-ja-ruskea-kastike/
 
-- Det gick inte att fastställa tillförlitliga näringsvärden per portion.
+- Tillgängliga näringsvärden per portion är uppskattningar utifrån ingredienserna.

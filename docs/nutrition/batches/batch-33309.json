@@ -46,15 +46,7 @@
       "recipeId": "munavoi-karjalanpiirakoille"
     },
     {
-      "recipeId": "mustikkarahka",
-      "partialNutrition": {
-        "evidenceSha256": "f8e147dbe8a49e7c4929479c2bdf420e895afd8e99cede5e6b9439e1d4ea9f57",
-        "fields": [
-          "carbs_net_per_serving_g",
-          "protein_per_serving_g",
-          "fat_per_serving_g"
-        ]
-      }
+      "recipeId": "mustikkarahka"
     },
     {
       "recipeId": "sipulikeitto-juustoleivalla"

@@ -41,6 +41,9 @@ ingredients:
   - amount: 1
     unit: "g"
     item: "black pepper"
+carbs_net_per_serving_g: 7.42
+carbs_total_per_serving_g: 8.54
+
 ---
 
 # Traditional Finnish Brown Gravy
@@ -57,7 +60,7 @@ Toasted flour, butter and beef stock make a rich gravy for meatballs and mashed 
 ## Notes
 
 - Check packaging for allergens.
-- The illustration was generated with AI. Protein and fat are estimates per serving. Carbohydrate values are unavailable. Glycaemic load could not be determined.
+- The illustration was generated with AI. Available nutrition values are ingredient-based estimates per serving. Glycaemic load could not be determined.
 - Preparation reference (independently adapted): https://www.k-ruoka.fi/reseptit/ruskea-kastike
 - Contains **milk, wheat and soy**. Soy sauce may also contain wheat, and stock may contain celery. Check the products used.
 - Serve the gravy hot immediately. If preparing ahead, cool promptly in a shallow container, refrigerate below +6°C and reheat thoroughly until hot. Check stock and soy-sauce labels for celery, wheat and soy.

@@ -68,6 +68,11 @@ ingredients:
   - amount: 1
     unit: "g"
     item: "mustapippuria"
+carbs_net_per_serving_g: 49.37
+carbs_total_per_serving_g: 53.27
+protein_per_serving_g: 32.57
+fat_per_serving_g: 44.98
+
 ---
 
 # Lihapullat, ruskea kastike ja perunamuusi
@@ -87,4 +92,4 @@ Lihapullat, ruskea kastike ja perunamuusi on osa suomalaista perinneruokaa.
 - Sisältää maitoa, kananmunaa ja vehnää. Tarkista korppujauhon ja mahdollisen liemen tuoteselosteet.
 - https://www.martat.fi/reseptit/lihapullat-haudutetut-valkosipuliperunat-ja-ruskea-kastike/
 
-- Annoksen ravintoarvoja ei voitu määrittää luotettavasti.
+- Saatavilla olevat ravintoarvot ovat ainesosiin perustuvia arvioita annosta kohti.

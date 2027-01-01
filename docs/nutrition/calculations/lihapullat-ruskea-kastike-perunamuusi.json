@@ -1,9 +1,10 @@
 {
   "recipeId": "lihapullat-ruskea-kastike-perunamuusi",
   "sourceHash": "9b2e27f2b5ce67e9f561ea2fad64120f7886a834b1e1973244fd766cdeb7ebf0",
-  "calculatedAt": "2026-11-25",
+  "calculatedAt": "2027-01-01",
+  "batchId": "batch-33325",
   "servings": 4,
-  "scope": "Yksi annos reseptin 4 annoksesta. Vain listatut ainekset; erikseen ehdotetut lisukkeet jäävät ulkopuolelle. Maitotyyppi ja kastikkeen vesi-/liemivaihtoehto ovat avoimia. Paistossa erottuvaa rasvaa ei punnittu.",
+  "scope": "Raw-ingredient estimate for the recipe as published, divided into equal servings. Generic food rows represent unnamed products. Kitchen measures, cooking losses and serving yield were not weighed.",
   "reviewerStatus": "AUTOMATED ONLY",
   "carbohydrateOutput": "AVAILABLE_EXCLUDING_FIBRE",
   "ingredients": [
@@ -11,326 +12,467 @@
       "item": "sika-nautajauhelihaa lihapulliin",
       "amount": 500,
       "unit": "g",
-      "state": "sika-nautajauhelihaa lihapulliin",
-      "matchEvidence": "Vertaile ainesosaan nimettyä Fineli Release 20 -tietuetta.",
+      "state": "RAW",
+      "matchEvidence": "Fineli 711 JAUHELIHA, SIKA-NAUTA. Raw pork and beef mince, generic.",
       "edibleFraction": 1,
-      "edibleEvidence": "Luettelon punnittu käyttömäärä tai syötävän kappaleen annosviite.",
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
       "retainedFraction": 1,
-      "retentionEvidence": "Alustava reseptin ainemääräpohjainen skenaario: tämä rivi lasketaan kokonaisuudessaan mukaan. Muun osuuden varmennus tarkastetaan ennen hyväksyntää.",
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
       "record": {
         "id": "fineli-711-release-20",
         "name": "JAUHELIHA, SIKA-NAUTA",
-        "sourceUrl": "https://fineli.fi/fineli/fi/elintarvikkeet/711",
-        "licence": "THL Fineli Release 20, CC BY 4.0",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/711",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "RAW",
         "basis": "per100g-edible",
         "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 0,
+          "FIBT": 0,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
         "polyolsSourceVerified": true,
-        "polyolsEvidence": "Fineli Release 20, SUGOH.",
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
         "per100g": {
           "carbohydrate": 0,
           "fibre": 0,
           "polyols": 0,
           "protein": 17.6,
           "fat": 21.962
-        },
-        "state": "sika-nautajauhelihaa lihapulliin",
-        "retrievedAt": "2026-11-25"
+        }
       }
     },
     {
       "item": "sipulia hienonnettuna",
       "amount": 60,
       "unit": "g",
-      "state": "sipulia hienonnettuna",
-      "matchEvidence": "Vertaile ainesosaan nimettyä Fineli Release 20 -tietuetta.",
+      "state": "RAW",
+      "matchEvidence": "Fineli 335 SIPULI, KELTASIPULI.",
       "edibleFraction": 1,
-      "edibleEvidence": "Luettelon punnittu käyttömäärä tai syötävän kappaleen annosviite.",
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
       "retainedFraction": 1,
-      "retentionEvidence": "Alustava reseptin ainemääräpohjainen skenaario: tämä rivi lasketaan kokonaisuudessaan mukaan. Muun osuuden varmennus tarkastetaan ennen hyväksyntää.",
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
       "record": {
         "id": "fineli-335-release-20",
         "name": "SIPULI, KELTASIPULI",
-        "sourceUrl": "https://fineli.fi/fineli/fi/elintarvikkeet/335",
-        "licence": "THL Fineli Release 20, CC BY 4.0",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/335",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "RAW",
         "basis": "per100g-edible",
         "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 4.8,
+          "FIBT": 1.2,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
         "polyolsSourceVerified": true,
-        "polyolsEvidence": "Fineli Release 20, SUGOH.",
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
         "per100g": {
           "carbohydrate": 4.8,
           "fibre": 1.2,
           "polyols": 0,
           "protein": 1.25,
           "fat": 0.1
-        },
-        "state": "sipulia hienonnettuna",
-        "retrievedAt": "2026-11-25"
+        }
       }
     },
     {
       "item": "korppujauhoja",
       "amount": 50,
       "unit": "g",
-      "state": "korppujauhoja",
-      "matchEvidence": "Vertaile ainesosaan nimettyä Fineli Release 20 -tietuetta.",
+      "state": "as listed in AFCD: Breadcrumbs, white",
+      "matchEvidence": "AFCD Breadcrumbs, white. Dried white breadcrumbs.",
       "edibleFraction": 1,
-      "edibleEvidence": "Luettelon punnittu käyttömäärä tai syötävän kappaleen annosviite.",
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
       "retainedFraction": 1,
-      "retentionEvidence": "Alustava reseptin ainemääräpohjainen skenaario: tämä rivi lasketaan kokonaisuudessaan mukaan. Muun osuuden varmennus tarkastetaan ennen hyväksyntää.",
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
       "record": {
-        "id": "fineli-126-release-20",
-        "name": "JAUHO, KORPPUJAUHO",
-        "sourceUrl": "https://fineli.fi/fineli/fi/elintarvikkeet/126",
-        "licence": "THL Fineli Release 20, CC BY 4.0",
-        "basis": "per100g-edible",
+        "id": "afcd-F001683-release-3",
+        "name": "Breadcrumbs, white",
+        "sourceUrl": "https://www.foodstandards.gov.au/science-data/monitoringnutrition/afcd",
+        "retrievedAt": "2026-10-24",
+        "licence": "FSANZ AFCD Release 3; CC BY-SA 3.0 Australia; Australian data limitation applies",
+        "state": "as listed in AFCD: Breadcrumbs, white",
+        "basis": "per100g-as-sold",
         "carbohydrateDefinition": "EU_AVAILABLE",
         "polyolsSourceVerified": true,
-        "polyolsEvidence": "Fineli Release 20, SUGOH.",
+        "polyolsEvidence": "AFCD paired available carbohydrate with/without sugar alcohols",
         "per100g": {
-          "carbohydrate": 73.621,
-          "fibre": 3.482,
+          "carbohydrate": 68.5,
+          "fibre": 4.7,
           "polyols": 0,
-          "protein": 11.54,
-          "fat": 1.552
-        },
-        "state": "korppujauhoja",
-        "retrievedAt": "2026-11-25"
+          "protein": 14,
+          "fat": 4.1
+        }
       }
     },
     {
       "item": "maitoa lihapulliin",
       "amount": 120,
       "unit": "ml",
-      "state": "maitoa lihapulliin",
-      "excludedReason": "Maitotyyppiä ei määritelty."
+      "state": "IND",
+      "matchEvidence": "Fineli 33466 MAITO, KESKIARVO, D-VITAMIINIA 1 UG. Average drinking milk, because the recipe does not fix the fat content.",
+      "gramsPerUnit": 1,
+      "conversionEvidence": "Fineli portion mass: 1 ml = 1 g. Estimated household measure, not weighed.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "fineli-33466-release-20",
+        "name": "MAITO, KESKIARVO, D-VITAMIINIA 1 UG",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/33466",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "IND",
+        "basis": "per100g-edible",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 4.833,
+          "FIBT": 0,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
+        "per100g": {
+          "carbohydrate": 4.833,
+          "fibre": 0,
+          "polyols": 0,
+          "protein": 3.02,
+          "fat": 1.7
+        }
+      }
     },
     {
       "item": "kananmuna",
       "amount": 1,
       "unit": "kpl",
-      "state": "kananmuna",
+      "state": "RAW",
+      "matchEvidence": "Fineli 858 KANANMUNA, KUORETON.",
       "gramsPerUnit": 55,
-      "conversionEvidence": "Fineli 858, keskikokoinen syötävä kappale 55 g.",
-      "matchEvidence": "Vertaile ainesosaan nimettyä Fineli Release 20 -tietuetta.",
+      "conversionEvidence": "Estimated mass of this kitchen measure: 1 kpl = 55 g. Estimated household measure, not weighed.",
       "edibleFraction": 1,
-      "edibleEvidence": "Luettelon punnittu käyttömäärä tai syötävän kappaleen annosviite.",
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
       "retainedFraction": 1,
-      "retentionEvidence": "Alustava reseptin ainemääräpohjainen skenaario: tämä rivi lasketaan kokonaisuudessaan mukaan. Muun osuuden varmennus tarkastetaan ennen hyväksyntää.",
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
       "record": {
         "id": "fineli-858-release-20",
         "name": "KANANMUNA, KUORETON",
-        "sourceUrl": "https://fineli.fi/fineli/fi/elintarvikkeet/858",
-        "licence": "THL Fineli Release 20, CC BY 4.0",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/858",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "RAW",
         "basis": "per100g-edible",
         "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 0.3,
+          "FIBT": 0,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
         "polyolsSourceVerified": true,
-        "polyolsEvidence": "Fineli Release 20, SUGOH.",
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
         "per100g": {
           "carbohydrate": 0.3,
           "fibre": 0,
           "polyols": 0,
           "protein": 12.61,
           "fat": 9.24
-        },
-        "state": "kananmuna",
-        "retrievedAt": "2026-11-25"
+        }
       }
     },
     {
       "item": "jauhoisia perunoita muusiin",
       "amount": 800,
       "unit": "g",
-      "state": "jauhoisia perunoita muusiin",
-      "matchEvidence": "Vertaile ainesosaan nimettyä Fineli Release 20 -tietuetta.",
+      "state": "RAW",
+      "matchEvidence": "Fineli 205 PERUNA, VANHA, KUORITTU.",
       "edibleFraction": 1,
-      "edibleEvidence": "Luettelon punnittu käyttömäärä tai syötävän kappaleen annosviite.",
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
       "retainedFraction": 1,
-      "retentionEvidence": "Alustava reseptin ainemääräpohjainen skenaario: tämä rivi lasketaan kokonaisuudessaan mukaan. Muun osuuden varmennus tarkastetaan ennen hyväksyntää.",
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
       "record": {
         "id": "fineli-205-release-20",
         "name": "PERUNA, VANHA, KUORITTU",
-        "sourceUrl": "https://fineli.fi/fineli/fi/elintarvikkeet/205",
-        "licence": "THL Fineli Release 20, CC BY 4.0",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/205",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "RAW",
         "basis": "per100g-edible",
         "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 15.5,
+          "FIBT": 1.4,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
         "polyolsSourceVerified": true,
-        "polyolsEvidence": "Fineli Release 20, SUGOH.",
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
         "per100g": {
           "carbohydrate": 15.5,
           "fibre": 1.4,
           "polyols": 0,
           "protein": 1.88,
           "fat": 0.114
-        },
-        "state": "jauhoisia perunoita muusiin",
-        "retrievedAt": "2026-11-25"
+        }
       }
     },
     {
       "item": "maitoa muusiin",
       "amount": 150,
       "unit": "ml",
-      "state": "maitoa muusiin",
-      "excludedReason": "Maitotyyppiä ei määritelty."
+      "state": "IND",
+      "matchEvidence": "Fineli 33466 MAITO, KESKIARVO, D-VITAMIINIA 1 UG. Average drinking milk, because the recipe does not fix the fat content.",
+      "gramsPerUnit": 1,
+      "conversionEvidence": "Fineli portion mass: 1 ml = 1 g. Estimated household measure, not weighed.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "fineli-33466-release-20",
+        "name": "MAITO, KESKIARVO, D-VITAMIINIA 1 UG",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/33466",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "IND",
+        "basis": "per100g-edible",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 4.833,
+          "FIBT": 0,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
+        "per100g": {
+          "carbohydrate": 4.833,
+          "fibre": 0,
+          "polyols": 0,
+          "protein": 3.02,
+          "fat": 1.7
+        }
+      }
     },
     {
       "item": "voita muusiin",
       "amount": 40,
       "unit": "g",
-      "state": "voita muusiin",
-      "matchEvidence": "Vertaile ainesosaan nimettyä Fineli Release 20 -tietuetta.",
+      "state": "IND",
+      "matchEvidence": "Fineli 500 VOI.",
       "edibleFraction": 1,
-      "edibleEvidence": "Luettelon punnittu käyttömäärä tai syötävän kappaleen annosviite.",
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
       "retainedFraction": 1,
-      "retentionEvidence": "Alustava reseptin ainemääräpohjainen skenaario: tämä rivi lasketaan kokonaisuudessaan mukaan. Muun osuuden varmennus tarkastetaan ennen hyväksyntää.",
+      "retentionEvidence": "All listed fat is counted as eaten. Fat left in the pan or dish is an unmeasured loss.",
       "record": {
         "id": "fineli-500-release-20",
         "name": "VOI",
-        "sourceUrl": "https://fineli.fi/fineli/fi/elintarvikkeet/500",
-        "licence": "THL Fineli Release 20, CC BY 4.0",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/500",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "IND",
         "basis": "per100g-edible",
         "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 0.8,
+          "FIBT": 0,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
         "polyolsSourceVerified": true,
-        "polyolsEvidence": "Fineli Release 20, SUGOH.",
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
         "per100g": {
           "carbohydrate": 0.8,
           "fibre": 0,
           "polyols": 0,
           "protein": 1.19,
           "fat": 81.3
-        },
-        "state": "voita muusiin",
-        "retrievedAt": "2026-11-25"
+        }
       }
     },
     {
       "item": "voita kastikkeeseen",
       "amount": 30,
       "unit": "g",
-      "state": "voita kastikkeeseen",
-      "matchEvidence": "Vertaile ainesosaan nimettyä Fineli Release 20 -tietuetta.",
+      "state": "IND",
+      "matchEvidence": "Fineli 500 VOI.",
       "edibleFraction": 1,
-      "edibleEvidence": "Luettelon punnittu käyttömäärä tai syötävän kappaleen annosviite.",
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
       "retainedFraction": 1,
-      "retentionEvidence": "Alustava reseptin ainemääräpohjainen skenaario: tämä rivi lasketaan kokonaisuudessaan mukaan. Muun osuuden varmennus tarkastetaan ennen hyväksyntää.",
+      "retentionEvidence": "All listed fat is counted as eaten. Fat left in the pan or dish is an unmeasured loss.",
       "record": {
         "id": "fineli-500-release-20",
         "name": "VOI",
-        "sourceUrl": "https://fineli.fi/fineli/fi/elintarvikkeet/500",
-        "licence": "THL Fineli Release 20, CC BY 4.0",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/500",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "IND",
         "basis": "per100g-edible",
         "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 0.8,
+          "FIBT": 0,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
         "polyolsSourceVerified": true,
-        "polyolsEvidence": "Fineli Release 20, SUGOH.",
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
         "per100g": {
           "carbohydrate": 0.8,
           "fibre": 0,
           "polyols": 0,
           "protein": 1.19,
           "fat": 81.3
-        },
-        "state": "voita kastikkeeseen",
-        "retrievedAt": "2026-11-25"
+        }
       }
     },
     {
       "item": "vehnäjauhoja kastikkeeseen",
       "amount": 30,
       "unit": "g",
-      "state": "vehnäjauhoja kastikkeeseen",
-      "matchEvidence": "Vertaile ainesosaan nimettyä Fineli Release 20 -tietuetta.",
+      "state": "RAW",
+      "matchEvidence": "Fineli 110 JAUHO, VEHNÄJAUHO, PUOLIKARKEA. Plain wheat flour; strong bread flour is represented by the same generic row.",
       "edibleFraction": 1,
-      "edibleEvidence": "Luettelon punnittu käyttömäärä tai syötävän kappaleen annosviite.",
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
       "retainedFraction": 1,
-      "retentionEvidence": "Alustava reseptin ainemääräpohjainen skenaario: tämä rivi lasketaan kokonaisuudessaan mukaan. Muun osuuden varmennus tarkastetaan ennen hyväksyntää.",
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
       "record": {
         "id": "fineli-110-release-20",
         "name": "JAUHO, VEHNÄJAUHO, PUOLIKARKEA",
-        "sourceUrl": "https://fineli.fi/fineli/fi/elintarvikkeet/110",
-        "licence": "THL Fineli Release 20, CC BY 4.0",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/110",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "RAW",
         "basis": "per100g-edible",
         "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 73.998,
+          "FIBT": 3.5,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
         "polyolsSourceVerified": true,
-        "polyolsEvidence": "Fineli Release 20, SUGOH.",
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
         "per100g": {
           "carbohydrate": 73.998,
           "fibre": 3.5,
           "polyols": 0,
           "protein": 11.6,
           "fat": 1.56
-        },
-        "state": "vehnäjauhoja kastikkeeseen",
-        "retrievedAt": "2026-11-25"
+        }
       }
     },
     {
       "item": "vettä tai vähäsuolaista lihalientä",
       "amount": 450,
       "unit": "ml",
-      "state": "vettä tai vähäsuolaista lihalientä",
-      "excludedReason": "Vesi ja lihaliemi eivät ole sama ravintosyöte."
+      "state": "excluded",
+      "matchEvidence": "The recipe allows water or low-salt meat stock. The estimate is for water, which contains none of the four macronutrients.",
+      "edibleFraction": 1,
+      "edibleEvidence": "Ingredient basis is the documented edible amount",
+      "retainedFraction": 1,
+      "retentionEvidence": "All ingredient mass is included; no discarded cooking liquid or fat",
+      "excludedReason": "Water option of a water-or-stock line",
+      "omissionImpactUpperBoundPerServing": {
+        "kcal": 0,
+        "netCarbohydrate": 0,
+        "totalCarbohydrate": 0,
+        "protein": 0,
+        "fat": 0
+      },
+      "omissionImpactEvidence": "Water contains no carbohydrate, fibre, polyols, protein or fat. Using stock instead would add a little protein and is outside the estimate."
     },
     {
       "item": "suolaa yhteensä",
       "amount": 7,
       "unit": "g",
-      "state": "suolaa yhteensä",
-      "matchEvidence": "Vertaile ainesosaan nimettyä Fineli Release 20 -tietuetta.",
+      "state": "excluded",
+      "matchEvidence": "Salt contains none of the four macronutrients.",
       "edibleFraction": 1,
-      "edibleEvidence": "Luettelon punnittu käyttömäärä tai syötävän kappaleen annosviite.",
+      "edibleEvidence": "Ingredient basis is the documented edible amount",
       "retainedFraction": 1,
-      "retentionEvidence": "Alustava reseptin ainemääräpohjainen skenaario: tämä rivi lasketaan kokonaisuudessaan mukaan. Muun osuuden varmennus tarkastetaan ennen hyväksyntää.",
-      "record": {
-        "id": "fineli-79-release-20",
-        "name": "RUOKASUOLA, JODIOIMATON, VUORISUOLA",
-        "sourceUrl": "https://fineli.fi/fineli/fi/elintarvikkeet/79",
-        "licence": "THL Fineli Release 20, CC BY 4.0",
-        "basis": "per100g-edible",
-        "carbohydrateDefinition": "EU_AVAILABLE",
-        "polyolsSourceVerified": true,
-        "polyolsEvidence": "Fineli Release 20, SUGOH.",
-        "per100g": {
-          "carbohydrate": 0,
-          "fibre": 0,
-          "polyols": 0,
-          "protein": 0,
-          "fat": 0
-        },
-        "state": "suolaa yhteensä",
-        "retrievedAt": "2026-11-25"
-      }
+      "retentionEvidence": "All ingredient mass is included; no discarded cooking liquid or fat",
+      "excludedReason": "Salt",
+      "omissionImpactUpperBoundPerServing": {
+        "kcal": 0,
+        "netCarbohydrate": 0,
+        "totalCarbohydrate": 0,
+        "protein": 0,
+        "fat": 0
+      },
+      "omissionImpactEvidence": "Contains no carbohydrate, fibre, polyols, protein or fat."
     },
     {
       "item": "mustapippuria",
       "amount": 1,
       "unit": "g",
-      "state": "mustapippuria",
-      "matchEvidence": "Vertaile ainesosaan nimettyä Fineli Release 20 -tietuetta.",
+      "state": "as listed in AFCD: Pepper, black, ground",
+      "matchEvidence": "AFCD Pepper, black, ground.",
       "edibleFraction": 1,
-      "edibleEvidence": "Luettelon punnittu käyttömäärä tai syötävän kappaleen annosviite.",
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
       "retainedFraction": 1,
-      "retentionEvidence": "Alustava reseptin ainemääräpohjainen skenaario: tämä rivi lasketaan kokonaisuudessaan mukaan. Muun osuuden varmennus tarkastetaan ennen hyväksyntää.",
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
       "record": {
-        "id": "fineli-11177-release-20",
-        "name": "MUSTAPIPPURI",
-        "sourceUrl": "https://fineli.fi/fineli/fi/elintarvikkeet/11177",
-        "licence": "THL Fineli Release 20, CC BY 4.0",
-        "basis": "per100g-edible",
+        "id": "afcd-F006618-release-3",
+        "name": "Pepper, black, ground",
+        "sourceUrl": "https://www.foodstandards.gov.au/science-data/monitoringnutrition/afcd",
+        "retrievedAt": "2026-10-24",
+        "licence": "FSANZ AFCD Release 3; CC BY-SA 3.0 Australia; Australian data limitation applies",
+        "state": "as listed in AFCD: Pepper, black, ground",
+        "basis": "per100g-as-sold",
         "carbohydrateDefinition": "EU_AVAILABLE",
-        "polyolsSourceVerified": false,
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "AFCD paired available carbohydrate with/without sugar alcohols",
         "per100g": {
-          "carbohydrate": 38.31,
-          "fibre": null,
-          "polyols": null,
-          "protein": 10.9,
+          "carbohydrate": 38.6,
+          "fibre": 25.3,
+          "polyols": 0,
+          "protein": 10.4,
           "fat": 3.3
-        },
-        "state": "mustapippuria",
-        "retrievedAt": "2026-11-25"
+        }
       }
     }
-  ],
-  "batchId": "batch-33309",
-  "publicationStatus": "WITHHELD_SOURCE_INCOMPLETE",
-  "withholdingReason": "Maitotyyppi ja kastikkeen vesi-/liemivaihtoehto ovat avoimia. Paistossa erottuvaa rasvaa ei punnittu."
+  ]
 }

@@ -46,6 +46,9 @@ ingredients:
   - amount: 1
     unit: "g"
     item: "mustapippuria"
+carbs_net_per_serving_g: 7.42
+carbs_total_per_serving_g: 8.54
+
 ---
 
 # Perinteinen ruskea kastike
@@ -62,7 +65,7 @@ Voissa ruskistettu vehnäjauho ja lihaliemi tekevät täyteläisen kastikkeen li
 ## Muistiinpanot
 
 - Tarkista allergeenit pakkausmerkinnöistä.
-- Kuva on tekoälyllä luotu havainnekuva. Ilmoitetut proteiini- ja rasvamäärät ovat annosarvioita. Hiilihydraattimäärät jäävät määrittämättä. Glykeemistä kuormaa (GK) ei ole voitu määrittää.
+- Kuva on tekoälyllä luotu havainnekuva. Saatavilla olevat ravintoarvot ovat ainesosiin perustuvia arvioita annosta kohti. Glykeemistä kuormaa (GK) ei ole voitu määrittää.
 - Vertailulähde (resepti laadittu itsenäisesti): https://www.k-ruoka.fi/reseptit/ruskea-kastike
 - Sisältää **maitoa, vehnää ja soijaa**. Soijakastike voi sisältää myös vehnää; lihaliemi voi sisältää esimerkiksi selleriä. Tarkista valittujen tuotteiden etiketit.
 - Tarjoa kastike kuumana heti. Jos valmistat sen etukäteen, jäähdytä nopeasti matalassa astiassa, säilytä jääkaapissa alle +6 °C ja kuumenna ennen tarjoilua uudelleen kauttaaltaan kuumaksi. Tarkista lihaliemen ja soijakastikkeen pakkausmerkinnät myös sellerin, vehnän ja soijan varalta.

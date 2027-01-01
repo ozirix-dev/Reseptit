@@ -44,6 +44,9 @@ ingredients:
   - amount: 8
     unit: "g"
     item: "Maille Dijon Original senap med sulfiter (EAN 8711200375684)"
+carbs_net_per_serving_g: 3.07
+carbs_total_per_serving_g: 4.01
+
 ---
 
 # Krämig pepparsås till biff
@@ -59,7 +62,7 @@ En fyllig pepparsås till biff, fläskfilé och potatistillbehör.
 
 ## Anteckningar
 
-- Illustrationen är AI-genererad. Protein och fett är uppskattade värden per portion. Kolhydratvärden saknas. Den glykemiska belastningen kunde inte fastställas.
+- Illustrationen är AI-genererad. Tillgängliga näringsvärden per portion är uppskattningar utifrån ingredienserna. Den glykemiska belastningen kunde inte fastställas.
 - Preparation reference: https://www.k-ruoka.fi/reseptit/naudan-pihvi-ja-pippurikastike
 
 - Dekorationer på bilden ingår inte i receptmängderna.

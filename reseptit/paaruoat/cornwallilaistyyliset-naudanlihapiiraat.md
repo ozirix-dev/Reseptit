@@ -54,10 +54,10 @@ image:
   alt: "Kaksi kullanruskeaa puolikuun muotoista piirasta, joista toisen leikkauspinnassa näkyy naudanlihaa, perunaa ja lanttua"
   width: 1536
   height: 1024
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 72.28
+carbs_total_per_serving_g: 76.65
+protein_per_serving_g: 27.31
+fat_per_serving_g: 45.42
 ---
 
 # Cornwallilaistyyliset naudanlihapiiraat
@@ -77,6 +77,6 @@ Näissä uunipiiraissa naudanliha, peruna, lanttu ja sipuli kypsyvät yhdessä t
 
 ## Muistiinpanot
 
-Allergeenit ovat vehnä (gluteeni), maito ja kananmuna. Kokonaisaika on arvio, johon sisältyy taikinan lepo. Ravintoarvoja ja GK:ta ei ole määritetty. Kuva on havainnekuva.
+Allergeenit ovat vehnä (gluteeni), maito ja kananmuna. Kokonaisaika on arvio, johon sisältyy taikinan lepo. Saatavilla olevat ravintoarvot ovat ainesosiin perustuvia arvioita annosta kohti. GK:ta ei ole määritetty. Kuva on havainnekuva.
 
 Sovellettu [Cornish Pasty Associationin ohjeesta](https://cornishpastyassociation.co.uk/about-the-pasty/make-your-own-genuine-cornish-pasty/). Kypsyys- ja jäähdytysohje perustuu [Food Standards Scotlandin kotikeittiöohjeeseen](https://www.foodstandards.gov.scot/consumer-advice/food-safety/food-safety-in-the-kitchen/cooking).

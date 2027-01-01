@@ -1,75 +1,372 @@
 {
   "recipeId": "kvinoa-taytteiset-paprikat",
   "sourceHash": "322cd2507ca831f4ca3fca7c94817b332771f498f85521146ca4b68265fa3198",
-  "calculatedAt": "2026-11-26",
+  "calculatedAt": "2027-01-01",
+  "batchId": "batch-33325",
   "servings": 4,
-  "scope": "Yksi reseptin määrittelemä annos. Ravintoarvot pidätetään puuttuvan lähdenäytön vuoksi.",
+  "scope": "Raw-ingredient estimate for the recipe as published, divided into equal servings. Generic food rows represent unnamed products. Kitchen measures, cooking losses and serving yield were not weighed.",
   "reviewerStatus": "AUTOMATED ONLY",
   "carbohydrateOutput": "AVAILABLE_EXCLUDING_FIBRE",
   "ingredients": [
     {
+      "item": "kuivaa kvinoaa",
       "amount": 2.4,
       "unit": "dl",
-      "item": "kuivaa kvinoaa",
-      "excludedReason": "Koko annoksen laskennan lähdenäyttö on keskeneräinen."
+      "state": "as listed in AFCD: Quinoa, uncooked",
+      "matchEvidence": "AFCD Quinoa, uncooked. Uncooked quinoa.",
+      "gramsPerUnit": 90,
+      "conversionEvidence": "Mass set for this recipe: 1 dl = 90 g. Estimated household measure, not weighed.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "afcd-F007598-release-3",
+        "name": "Quinoa, uncooked",
+        "sourceUrl": "https://www.foodstandards.gov.au/science-data/monitoringnutrition/afcd",
+        "retrievedAt": "2026-10-24",
+        "licence": "FSANZ AFCD Release 3; CC BY-SA 3.0 Australia; Australian data limitation applies",
+        "state": "as listed in AFCD: Quinoa, uncooked",
+        "basis": "per100g-as-sold",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "AFCD paired available carbohydrate with/without sugar alcohols",
+        "per100g": {
+          "carbohydrate": 58.6,
+          "fibre": 12,
+          "polyols": 0,
+          "protein": 12.9,
+          "fat": 6.5
+        }
+      }
     },
     {
+      "item": "kasvislientä",
       "amount": 450,
       "unit": "ml",
-      "item": "kasvislientä",
-      "excludedReason": "Koko annoksen laskennan lähdenäyttö on keskeneräinen."
+      "state": "BOIL",
+      "matchEvidence": "Fineli 29026 KASVISLIEMI, LAIMENNETTU. Diluted vegetable stock, generic.",
+      "gramsPerUnit": 1,
+      "conversionEvidence": "Fineli portion mass: 1 ml = 1 g. Estimated household measure, not weighed.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "fineli-29026-release-20",
+        "name": "KASVISLIEMI, LAIMENNETTU",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/29026",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "BOIL",
+        "basis": "per100g-edible",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 0.411,
+          "FIBT": 0.055,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
+        "per100g": {
+          "carbohydrate": 0.411,
+          "fibre": 0.055,
+          "polyols": 0,
+          "protein": 0.29,
+          "fat": 0.716
+        }
+      }
     },
     {
+      "item": "isoa paprikaa",
       "amount": 4,
       "unit": "kpl",
-      "item": "isoa paprikaa",
-      "excludedReason": "Koko annoksen laskennan lähdenäyttö on keskeneräinen."
+      "state": "RAW",
+      "matchEvidence": "Fineli 386 PAPRIKA, PUNAINEN. Sweet pepper; the red pepper row represents the other colours.",
+      "gramsPerUnit": 170,
+      "conversionEvidence": "Estimated mass of this kitchen measure: 1 kpl = 170 g. Estimated household measure, not weighed.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "fineli-386-release-20",
+        "name": "PAPRIKA, PUNAINEN",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/386",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "RAW",
+        "basis": "per100g-edible",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 4.5,
+          "FIBT": 1.9,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
+        "per100g": {
+          "carbohydrate": 4.5,
+          "fibre": 1.9,
+          "polyols": 0,
+          "protein": 0.94,
+          "fat": 0.3
+        }
+      }
     },
     {
+      "item": "rypsiöljyä",
       "amount": 15,
       "unit": "ml",
-      "item": "rypsiöljyä",
-      "excludedReason": "Koko annoksen laskennan lähdenäyttö on keskeneräinen."
+      "state": "IND",
+      "matchEvidence": "Fineli 541 RUOKAÖLJY KESKIARVO, 87 % RYPSI- 8 % AURINGONKUKKA- JA 5% OLIIVIÖLJY. Rapeseed-based cooking oil.",
+      "gramsPerUnit": 0.9,
+      "conversionEvidence": "Fineli portion mass: 1 ml = 0.9 g. Estimated household measure, not weighed.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed fat is counted as eaten. Fat left in the pan or dish is an unmeasured loss.",
+      "record": {
+        "id": "fineli-541-release-20",
+        "name": "RUOKAÖLJY KESKIARVO, 87 % RYPSI- 8 % AURINGONKUKKA- JA 5% OLIIVIÖLJY",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/541",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "IND",
+        "basis": "per100g-edible",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 0,
+          "FIBT": 0,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
+        "per100g": {
+          "carbohydrate": 0,
+          "fibre": 0,
+          "polyols": 0,
+          "protein": 0,
+          "fat": 99.9
+        }
+      }
     },
     {
+      "item": "tomaattisalsaa",
       "amount": 120,
       "unit": "ml",
-      "item": "tomaattisalsaa",
-      "excludedReason": "Koko annoksen laskennan lähdenäyttö on keskeneräinen."
+      "state": "MIX",
+      "matchEvidence": "Fineli 33207 TOMAATTISALSA, TEOLLINEN. Commercial tomato salsa.",
+      "gramsPerUnit": 1,
+      "conversionEvidence": "Fineli portion mass: 1 ml = 1 g. Estimated household measure, not weighed.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "fineli-33207-release-20",
+        "name": "TOMAATTISALSA, TEOLLINEN",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/33207",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "MIX",
+        "basis": "per100g-edible",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 6.482,
+          "FIBT": 0.651,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
+        "per100g": {
+          "carbohydrate": 6.482,
+          "fibre": 0.651,
+          "polyols": 0,
+          "protein": 1.19,
+          "fat": 0.258
+        }
+      }
     },
     {
+      "item": "jauhettua juustokuminaa",
       "amount": 2,
       "unit": "tl",
-      "item": "jauhettua juustokuminaa",
-      "excludedReason": "Koko annoksen laskennan lähdenäyttö on keskeneräinen."
+      "state": "as listed in AFCD: Cumin (cummin) seed, dried, ground",
+      "matchEvidence": "AFCD Cumin (cummin) seed, dried, ground.",
+      "gramsPerUnit": 2,
+      "conversionEvidence": "Estimated mass of this kitchen measure: 1 tl = 2 g. Estimated household measure, not weighed.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "afcd-F003327-release-3",
+        "name": "Cumin (cummin) seed, dried, ground",
+        "sourceUrl": "https://www.foodstandards.gov.au/science-data/monitoringnutrition/afcd",
+        "retrievedAt": "2026-10-24",
+        "licence": "FSANZ AFCD Release 3; CC BY-SA 3.0 Australia; Australian data limitation applies",
+        "state": "as listed in AFCD: Cumin (cummin) seed, dried, ground",
+        "basis": "per100g-as-sold",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "AFCD paired available carbohydrate with/without sugar alcohols",
+        "per100g": {
+          "carbohydrate": 33.7,
+          "fibre": 10.5,
+          "polyols": 0,
+          "protein": 17.8,
+          "fat": 22.3
+        }
+      }
     },
     {
-      "amount": 1.5,
-      "unit": "tl",
       "item": "mietoa chilimausteseosta",
-      "excludedReason": "Koko annoksen laskennan lähdenäyttö on keskeneräinen."
-    },
-    {
       "amount": 1.5,
       "unit": "tl",
-      "item": "valkosipulijauhetta",
-      "excludedReason": "Koko annoksen laskennan lähdenäyttö on keskeneräinen."
+      "state": "as listed in AFCD: Chilli (chili), dried, ground",
+      "matchEvidence": "AFCD Chilli (chili), dried, ground. Ground chilli as a proxy for the mild chilli seasoning mix.",
+      "gramsPerUnit": 2,
+      "conversionEvidence": "Mass set for this recipe: 1 tl = 2 g. Estimated household measure, not weighed.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "afcd-F002893-release-3",
+        "name": "Chilli (chili), dried, ground",
+        "sourceUrl": "https://www.foodstandards.gov.au/science-data/monitoringnutrition/afcd",
+        "retrievedAt": "2026-10-24",
+        "licence": "FSANZ AFCD Release 3; CC BY-SA 3.0 Australia; Australian data limitation applies",
+        "state": "as listed in AFCD: Chilli (chili), dried, ground",
+        "basis": "per100g-as-sold",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "AFCD paired available carbohydrate with/without sugar alcohols",
+        "per100g": {
+          "carbohydrate": 12.9,
+          "fibre": 34.2,
+          "polyols": 0,
+          "protein": 12.3,
+          "fat": 14.3
+        }
+      }
     },
     {
+      "item": "valkosipulijauhetta",
+      "amount": 1.5,
+      "unit": "tl",
+      "state": "dried-garlic-powder-as-sold",
+      "matchEvidence": "Garlic powder (Matvaretabellen 06.154) + AFCD F004193 polyol reference: Matvaretabellen 06.154 sums starch and sugars directly and reports no aggregate polyols. AFCD Release 3 F004193 (Garlic, peeled, fresh, raw) reports the same available carbohydrate with and without sugar alcohols and is used as the polyol reference for the same plant.",
+      "gramsPerUnit": 3.1,
+      "conversionEvidence": "Mass set for this recipe: 1 tl = 3.1 g. Estimated household measure, not weighed.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "matvaretabellen-06-154-with-afcd-F004193-polyol-2027-01-01",
+        "name": "Garlic powder (Matvaretabellen 06.154) + AFCD F004193 polyol reference",
+        "sourceUrl": "https://www.matvaretabellen.no/en/garlic-powder/",
+        "retrievedAt": "2026-11-18",
+        "licence": "Matvaretabellen, Norwegian Food Safety Authority, CC BY 4.0; FSANZ AFCD Release 3, CC BY-SA 3.0 Australia, for the polyol reference",
+        "state": "dried-garlic-powder-as-sold",
+        "basis": "per100g-as-sold",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Matvaretabellen 06.154 sums starch and sugars directly and reports no aggregate polyols. AFCD Release 3 F004193 (Garlic, peeled, fresh, raw) reports the same available carbohydrate with and without sugar alcohols and is used as the polyol reference for the same plant.",
+        "per100g": {
+          "carbohydrate": 63.7,
+          "fibre": 9,
+          "polyols": 0,
+          "protein": 16.6,
+          "fat": 0.7
+        }
+      }
+    },
+    {
+      "item": "400 g:n tölkki kypsiä mustapapuja",
       "amount": 1,
       "unit": "kpl",
-      "item": "400 g:n tölkki kypsiä mustapapuja",
-      "excludedReason": "Koko annoksen laskennan lähdenäyttö on keskeneräinen."
+      "state": "cann-fineli-35638",
+      "matchEvidence": "PAPU, MUSTA, MUSTAPAPU, SUOLALIEMESSÄ, SÄILYKE + AFCD F000448 polyol reference: Fineli 35638 leaves fibre and polyols blank. AFCD Release 3 F000448 (Bean, red kidney, canned, drained) reports the same available carbohydrate with and without sugar alcohols, a difference of 0 g/100 g, and is used as the fibre and polyol reference because neither database has canned black beans with these values. Fibre 6.5 g/100 g also comes from F000448. Carbohydrate, protein and fat are Fineli 35638 values.",
+      "gramsPerUnit": 240,
+      "conversionEvidence": "Mass set for this recipe: 1 kpl = 240 g. Estimated household measure, not weighed.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "fineli-35638-with-afcd-F000448-fibre-polyol-2027-01-01",
+        "name": "PAPU, MUSTA, MUSTAPAPU, SUOLALIEMESSÄ, SÄILYKE + AFCD F000448 polyol reference",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/35638",
+        "retrievedAt": "2027-01-01",
+        "licence": "THL, Fineli Release 20, CC BY 4.0; FSANZ AFCD Release 3, CC BY-SA 3.0 Australia, for the polyol reference",
+        "state": "cann-fineli-35638",
+        "basis": "per100g-edible",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli 35638 leaves fibre and polyols blank. AFCD Release 3 F000448 (Bean, red kidney, canned, drained) reports the same available carbohydrate with and without sugar alcohols, a difference of 0 g/100 g, and is used as the fibre and polyol reference because neither database has canned black beans with these values. Fibre 6.5 g/100 g also comes from F000448. Carbohydrate, protein and fat are Fineli 35638 values.",
+        "per100g": {
+          "carbohydrate": 9.65,
+          "fibre": 6.5,
+          "polyols": 0,
+          "protein": 6.03,
+          "fat": 0.29
+        }
+      }
     },
     {
+      "item": "säilykemaissia valutettuna",
       "amount": 2.4,
       "unit": "dl",
-      "item": "säilykemaissia valutettuna",
-      "excludedReason": "Koko annoksen laskennan lähdenäyttö on keskeneräinen."
+      "state": "as listed in AFCD: Corn, kernels, canned in brine, drained",
+      "matchEvidence": "AFCD Corn, kernels, canned in brine, drained. Canned sweetcorn, drained.",
+      "gramsPerUnit": 70,
+      "conversionEvidence": "Mass set for this recipe: 1 dl = 70 g. Estimated household measure, not weighed.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "afcd-F003220-release-3",
+        "name": "Corn, kernels, canned in brine, drained",
+        "sourceUrl": "https://www.foodstandards.gov.au/science-data/monitoringnutrition/afcd",
+        "retrievedAt": "2026-10-24",
+        "licence": "FSANZ AFCD Release 3; CC BY-SA 3.0 Australia; Australian data limitation applies",
+        "state": "as listed in AFCD: Corn, kernels, canned in brine, drained",
+        "basis": "per100g-as-sold",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "AFCD paired available carbohydrate with/without sugar alcohols",
+        "per100g": {
+          "carbohydrate": 16.8,
+          "fibre": 2.7,
+          "polyols": 0,
+          "protein": 2.9,
+          "fat": 1
+        }
+      }
     }
-  ],
-  "publicationStatus": "WITHHELD_SOURCE_INCOMPLETE",
-  "withholdingReason": "2.4dl kuivan kvinoan massa, 4 ison paprikan syötävä massa, mustapaputölkin valutettu massa, 2.4dl valutetun maissin massa ja 120ml salsan tuote."
-,
-  "batchId": "batch-33312"
+  ]
 }

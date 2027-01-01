@@ -10,10 +10,10 @@ time_total_min: 25
 difficulty: "medium"
 main_ingredient: ["taskurapu","jasmiiniriisi"]
 cooking_method: ["paistaminen"]
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 29.07
+carbs_total_per_serving_g: 30.95
+protein_per_serving_g: 18.28
+fat_per_serving_g: 10.07
 source_language: "fi"
 source_recipe: "reseptit/paaruoat/khao-pad-pu.md"
 translation_of: "khao-pad-pu"
@@ -52,4 +52,4 @@ Cooked jasmine rice, egg and real crab meat come together in a hot wok.
 
 - Contains crustaceans, egg, fish and soy; check sauces for wheat and crab for sulphites. Do not use surimi. Reheat precooked rice only once; do not keep reheated rice as new leftovers.
 - Recipe source: Suwanee Lennon, <https://www.simplysuwanee.com/crab-fried-rice/>
-- Recipe adapted from the cited source. Nutrition and GL undetermined; no Recipavo kitchen trial.
+- Recipe adapted from the cited source. Available nutrition values are ingredient-based estimates per serving. GL undetermined; no Recipavo kitchen trial.

@@ -32,6 +32,8 @@ ingredients:
   - amount: 24
     unit: g
     item: "น้ำตาล"
+carbs_total_per_serving_g: 15.92
+
 ---
 
 # ควาร์กบิลเบอร์รีแบบฟินแลนด์

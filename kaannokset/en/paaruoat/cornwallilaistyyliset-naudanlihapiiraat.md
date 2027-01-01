@@ -55,10 +55,10 @@ image:
   alt: "Two golden half-moon pasties, one cut open to show beef, potato and swede"
   width: 1536
   height: 1024
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 72.28
+carbs_total_per_serving_g: 76.65
+protein_per_serving_g: 27.31
+fat_per_serving_g: 45.42
 ---
 
 # Cornwall-style beef pasties
@@ -78,6 +78,6 @@ Beef, potato, swede and onion cook together inside these baked pasties. Chill th
 
 ## Notes
 
-Allergens are wheat (gluten), milk and egg. The estimated total time includes the pastry rest. Nutrition values and glycaemic load are undetermined. The image is illustrative.
+Allergens are wheat (gluten), milk and egg. The estimated total time includes the pastry rest. Available nutrition values are ingredient-based estimates per serving. Glycaemic load is undetermined. The image is illustrative.
 
 Adapted from the [Cornish Pasty Association recipe](https://cornishpastyassociation.co.uk/about-the-pasty/make-your-own-genuine-cornish-pasty/). The cooking temperature and cooling advice are based on [Food Standards Scotland's guidance](https://www.foodstandards.gov.scot/consumer-advice/food-safety/food-safety-in-the-kitchen/cooking).

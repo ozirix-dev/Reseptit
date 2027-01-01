@@ -13,10 +13,10 @@ time_total_min: 95
 difficulty: "easy"
 main_ingredient: ["paprika","kvinoa","mustapapu"]
 cooking_method: ["uuni"]
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 55.72
+carbs_total_per_serving_g: 71.19
+protein_per_serving_g: 14.55
+fat_per_serving_g: 9.21
 image:
   src: paaruoat/kvinoa-taytteiset-paprikat.webp
   alt: "Red and yellow pepper halves filled with quinoa in a baking dish"

@@ -55,10 +55,10 @@ image:
   alt: "Två gyllenbruna halvmåneformade piroger, varav en är delad så att nötkött, potatis och kålrot syns"
   width: 1536
   height: 1024
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 72.28
+carbs_total_per_serving_g: 76.65
+protein_per_serving_g: 27.31
+fat_per_serving_g: 45.42
 ---
 
 # Cornwallinspirerade nötköttspiroger
@@ -78,6 +78,6 @@ I de här ugnsbakade pirogerna tillagas nötkött, potatis, kålrot och lök til
 
 ## Anteckningar
 
-Allergener är vete (gluten), mjölk och ägg. Den uppskattade tiden omfattar degens vila. Näringsvärden och glykemisk belastning är inte fastställda. Bilden är illustrativ.
+Allergener är vete (gluten), mjölk och ägg. Den uppskattade tiden omfattar degens vila. Tillgängliga näringsvärden per portion är uppskattningar utifrån ingredienserna. Glykemisk belastning är inte fastställd. Bilden är illustrativ.
 
 Bearbetat från [Cornish Pasty Associations recept](https://cornishpastyassociation.co.uk/about-the-pasty/make-your-own-genuine-cornish-pasty/). Råden om temperatur och nedkylning bygger på [Food Standards Scotland](https://www.foodstandards.gov.scot/consumer-advice/food-safety/food-safety-in-the-kitchen/cooking).

@@ -10,10 +10,10 @@ time_total_min: 25
 difficulty: "keskitaso"
 main_ingredient: ["taskurapu","jasmiiniriisi"]
 cooking_method: ["paistaminen"]
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 29.07
+carbs_total_per_serving_g: 30.95
+protein_per_serving_g: 18.28
+fat_per_serving_g: 10.07
 translation_languages: ["en","sv","th"]
 translation_status: {"en":"published","sv":"published","th":"published"}
 image:
@@ -51,4 +51,4 @@ Kypsä jasmiiniriisi, muna ja aito taskuravunliha paistetaan nopeasti wokissa.
 
 - Sisältää äyriäisiä, kananmunaa, kalaa ja soijaa; tarkista kastikkeiden vehnä ja ravun mahdolliset sulfiitit. Älä käytä surimia. Etukäteen kypsennetty riisi kuumennetaan vain kerran; älä jäähdytä uudelleen lämmitettyä riisiä uudeksi tähteeksi.
 - Vertailulähde: Suwanee Lennon, <https://www.simplysuwanee.com/crab-fried-rice/>
-- Lähteisiin perustuva resepti. Ravintoarvot ja GK määrittämättä; Recipavon omaa valmistustestiä ei ole tehty.
+- Lähteisiin perustuva resepti. Saatavilla olevat ravintoarvot ovat ainesosiin perustuvia arvioita annosta kohti. GK määrittämättä; Recipavon omaa valmistustestiä ei ole tehty.
