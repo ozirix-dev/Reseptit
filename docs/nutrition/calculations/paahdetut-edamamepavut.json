@@ -13,28 +13,28 @@
       "amount": 300,
       "unit": "g",
       "state": "shelled-frozen-edamame",
-      "matchEvidence": "Yutaka Shelled Frozen Young Soybeans 500 g + Fineli 3710 polyol reference: The ingredient is soybeans 100 %. The label does not state polyols; Fineli 3710 (boiled soybean) reports 0 and is used as the reference. Another shelled frozen product (M&S) lists 6.5 g carbohydrate, 4.3 g fibre, 11.7 g protein and 5.9 g fat per 100 g. This is a generic reference, not a product measurement.",
+      "matchEvidence": "M&S Frozen Shelled Edamame Beans + Fineli 3710 polyol reference: The label does not state polyols; Fineli 3710 (boiled soybean) reports 0 and is used as the reference. A published table value for boiled frozen edamame has the same carbohydrate, 6.5 g/100 g. Yutaka shelled frozen edamame is lower, with 2.6 g carbohydrate, 4.9 g fibre, 12 g protein and 5.7 g fat per 100 g. This is a generic reference, not a product measurement.",
       "edibleFraction": 1,
       "edibleEvidence": "The listed amount is taken as the edible amount.",
       "retainedFraction": 1,
       "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
       "record": {
-        "id": "yutaka-shelled-frozen-edamame-2027-01-01",
-        "name": "Yutaka Shelled Frozen Young Soybeans 500 g + Fineli 3710 polyol reference",
-        "sourceUrl": "https://sainsburys.co.uk/groceries/product/yutaka-shelled-edamame-soybeans-500g",
-        "retrievedAt": "2027-01-01",
+        "id": "ms-frozen-shelled-edamame-2027-01-01",
+        "name": "M&S Frozen Shelled Edamame Beans + Fineli 3710 polyol reference",
+        "sourceUrl": "https://www.marksandspencer.com/food/frozen-shelled-edamame-beans/p/fdp61220383",
+        "retrievedAt": "2026-12-31",
         "licence": "Retailer-published product label facts; product reference only, not an open-database licence",
         "state": "shelled-frozen-edamame",
         "basis": "per100g-as-sold",
         "carbohydrateDefinition": "EU_TOTAL_INCLUDING_POLYOLS",
         "polyolsSourceVerified": true,
-        "polyolsEvidence": "The ingredient is soybeans 100 %. The label does not state polyols; Fineli 3710 (boiled soybean) reports 0 and is used as the reference. Another shelled frozen product (M&S) lists 6.5 g carbohydrate, 4.3 g fibre, 11.7 g protein and 5.9 g fat per 100 g. This is a generic reference, not a product measurement.",
+        "polyolsEvidence": "The label does not state polyols; Fineli 3710 (boiled soybean) reports 0 and is used as the reference. A published table value for boiled frozen edamame has the same carbohydrate, 6.5 g/100 g. Yutaka shelled frozen edamame is lower, with 2.6 g carbohydrate, 4.9 g fibre, 12 g protein and 5.7 g fat per 100 g. This is a generic reference, not a product measurement.",
         "per100g": {
-          "carbohydrate": 2.6,
-          "fibre": 4.9,
+          "carbohydrate": 6.5,
+          "fibre": 4.3,
           "polyols": 0,
-          "protein": 12,
-          "fat": 5.7
+          "protein": 11.7,
+          "fat": 5.9
         }
       }
     },

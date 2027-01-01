@@ -13,7 +13,7 @@
       "amount": 350,
       "unit": "g",
       "state": "as listed in AFCD: Pea, green, whole, dried",
-      "matchEvidence": "AFCD Pea, green, whole, dried. Dried whole green pea. The soaking water is discarded; the small loss into it is not measured and not deducted.",
+      "matchEvidence": "AFCD Pea, green, whole, dried. Dried whole green pea. Fineli 371 lists 27.2 g available carbohydrate against 40.9 g here, a difference of 8 g per serving. The AFCD row is used because the Fineli 371 macronutrients and fibre add up to only about 59 g/100 g, which is too little for a dried pea. The soaking water is discarded; the small loss into it is not measured and not deducted.",
       "edibleFraction": 1,
       "edibleEvidence": "The listed amount is taken as the edible amount.",
       "retainedFraction": 1,

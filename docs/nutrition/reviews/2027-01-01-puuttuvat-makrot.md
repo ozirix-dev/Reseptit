@@ -138,16 +138,24 @@ Lukuihin vaikuttavat valinnat:
   pakaste-edamame, rapea paahdettu salottisipuli ja täysmaidosta tehty
   vaniljajogurtti. Resepti ei nimeä tuotetta, joten oma tuote voi poiketa.
   Pakkauksesta puuttuva kuitu tai polyolit ovat Finelin vertailuriviltä.
-- Edamamen hiilihydraatti vaihtelee tuotteittain 2,6–6,5 g/100 g. Korkeampi
-  arvo lisäisi annokseen noin 2,9 g nettohiilihydraattia.
+- Edamamen hiilihydraatti on tuotteesta riippuen 2,6–6,5 g/100 g. Laskelma
+  käyttää arvoa 6,5 g. Vähähiilihydraattisella tuotteella annoksessa on noin
+  2,9 g vähemmän nettohiilihydraattia.
+- Salottirouheen pakkaus ei kerro kuitua. Ilmoitetun hiilihydraatin
+  oletetaan sisältävän sen. Vaikutus on enintään 0,41 g annosta kohti.
 - Kecap maniksen pakkaustiedot ovat 100 millilitraa kohti. Muunnos grammoiksi
   käyttää arvioitua tiheyttä 1,33 g/ml, joka ei vaikuta tulokseen.
 - Gado-gadon maapähkinävoi on 1,07 g/ml ja currytahna Mae Ployn punainen
   tahna.
-- Popcornissa kaikki jyvät ja öljy lasketaan syödyiksi, joten arvot ovat
-  yläarvioita.
+- Popcornissa kaikki jyvät ja öljy lasketaan syödyiksi, joten niiden
+  määrät ovat ylärajoja.
 - Myskikurpitsan kokonaispainosta 80 % lasketaan syötäväksi. Koko
   liemimäärä lasketaan mukaan, vaikka sitä voi jäädä yli.
+- Hernekeiton herne on AFCD:n riviltä (40,9 g nettohiilihydraattia/100 g).
+  Finelin rivillä 371 arvo on 27,2 g, jolla annoksessa olisi noin 8 g
+  vähemmän. Finelin riviä ei käytetä, koska sen ravintoaineiden summa, noin
+  59 g/100 g, on kuivalle herneelle liian pieni. Khao pad pu jäi pois, koska
+  siinä kumpikaan rivi ei ollut selvästi virheellinen.
 - Hernekeiton liotusveteen liukenevaa osaa ei vähennetä.
 - Saaristolaisleivän mallas on 50 g/dl. Sively, voitelurasva ja korppujauhot
   lasketaan kokonaan syödyiksi.

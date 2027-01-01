@@ -10,8 +10,8 @@ time_total_min: 55
 difficulty: "medium"
 main_ingredient: ["broileri","riisinuudelit","kookosmaito"]
 cooking_method: ["keitto"]
-carbs_net_per_serving_g: 49.34
-carbs_total_per_serving_g: 53.97
+carbs_net_per_serving_g: 48.93
+carbs_total_per_serving_g: 53.56
 protein_per_serving_g: 26.15
 fat_per_serving_g: 28.42
 source_language: "fi"

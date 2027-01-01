@@ -79,7 +79,7 @@
       "amount": 15,
       "unit": "ml",
       "state": "sweet-soy-sauce",
-      "matchEvidence": "Conimex Bango Kecap Manis, label per 100 ml converted to 100 g: The label table is per 100 ml: carbohydrate 101 g, protein 1.5 g and fat under 0.5 g. It is divided by an estimated density of 1.33 g/ml, and the same density converts the recipe volume, so it cancels out. Two other Indonesian sweet soy sauces list 91 and 108 g per 100 ml. The ingredients are sugar, water, salt and soya bean, with no polyol ingredient. Fibre and polyols are not stated; Fineli 31 (soy sauce) reports 0 for both and is used as the reference. This is a generic reference, not a product measurement.",
+      "matchEvidence": "Conimex Bango Kecap Manis, label per 100 ml converted to 100 g: The label table is per 100 ml, which its 62 kcal per 15 ml portion confirms: carbohydrate 101 g, protein 1.5 g and fat under 0.5 g. It is divided by an estimated density of 1.33 g/ml, and the same density converts the recipe volume, so it cancels out. Two other Indonesian sweet soy sauces list 91 and 108 g per 100 ml. The ingredients are sugar, water, salt and soya bean, with no polyol ingredient. Fibre and polyols are not stated; Fineli 31 (soy sauce) reports 0 for both and is used as the reference. This is a generic reference, not a product measurement.",
       "gramsPerUnit": 1.33,
       "conversionEvidence": "Mass set for this recipe: 1 ml = 1.33 g. Estimated household measure, not weighed.",
       "edibleFraction": 1,
@@ -96,7 +96,7 @@
         "basis": "per100g-as-sold",
         "carbohydrateDefinition": "EU_TOTAL_INCLUDING_POLYOLS",
         "polyolsSourceVerified": true,
-        "polyolsEvidence": "The label table is per 100 ml: carbohydrate 101 g, protein 1.5 g and fat under 0.5 g. It is divided by an estimated density of 1.33 g/ml, and the same density converts the recipe volume, so it cancels out. Two other Indonesian sweet soy sauces list 91 and 108 g per 100 ml. The ingredients are sugar, water, salt and soya bean, with no polyol ingredient. Fibre and polyols are not stated; Fineli 31 (soy sauce) reports 0 for both and is used as the reference. This is a generic reference, not a product measurement.",
+        "polyolsEvidence": "The label table is per 100 ml, which its 62 kcal per 15 ml portion confirms: carbohydrate 101 g, protein 1.5 g and fat under 0.5 g. It is divided by an estimated density of 1.33 g/ml, and the same density converts the recipe volume, so it cancels out. Two other Indonesian sweet soy sauces list 91 and 108 g per 100 ml. The ingredients are sugar, water, salt and soya bean, with no polyol ingredient. Fibre and polyols are not stated; Fineli 31 (soy sauce) reports 0 for both and is used as the reference. This is a generic reference, not a product measurement.",
         "per100g": {
           "carbohydrate": 75.9,
           "fibre": 0,
