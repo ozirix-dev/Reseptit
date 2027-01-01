@@ -20,7 +20,7 @@ tags:
   - "grilla"
 image:
   src: paaruoat/paneer-tikka.webp
-  alt: Paneer tikka spett med rostad paneerost och färgglada paprika
+  alt: Paneer tikka-spett med rostad paneerost och färgglada paprika
   width: 1280
   height: 853
 ingredients:

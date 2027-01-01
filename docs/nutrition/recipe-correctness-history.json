@@ -4078,7 +4078,7 @@
     ]
   },
   "kaannokset/sv/alkuruoat/medu-vada.md": {
-    "currentSha256": "3e6159d5c3d3ec41e18fb6f384da4d4598db10eee43810a19fcfc47e7b1e01af",
+    "currentSha256": "d6cec5cbfd6833a54b3536697c53b9c9ad8a33da30d5cf63dd0d64f5e62c463b",
     "historicalSha256": "0fb2d040d51c48ef7c258ebba4c1b3214af5f3fef5f36d3c2659d06b44c4a83d",
     "inverseEdits": [
       [
@@ -4107,14 +4107,14 @@
         "En luftig smet gjord på urad dal-linser steks till ringar och serveras med sambarsoppa eller chutney.\n"
       ],
       [
-        33,
-        1,
-        "    note: skalas och delas\n"
+        32,
+        2,
+        "    item: urad dal linser\n    note: skalas och delas\n"
       ]
     ]
   },
   "kaannokset/sv/alkuruoat/paneer-tikka.md": {
-    "currentSha256": "a1d6c24cf89f3000b88f602ee0eb7890da0ab9537295353a487b55e32c0ef8ce",
+    "currentSha256": "0e0ea7a4601828fc17d34b1355d63d73b831795db5da6218a8a7012d5f6bbd6b",
     "historicalSha256": "4425d4d885913ccef6b838a4642b4ca89ebbf4fb56f89442a2058e18bfcfbf79",
     "inverseEdits": [
       [
@@ -4138,6 +4138,11 @@
         "# Paneer tikka – grillad ost och grönsaksspett\n"
       ],
       [
+        22,
+        1,
+        "  alt: Paneer tikka spett med rostad paneerost och färgglada paprika\n"
+      ],
+      [
         1,
         1,
         "title: Paneer tikka – grillad ost och grönsaksspett\n"
@@ -4156,7 +4161,7 @@
     ]
   },
   "kaannokset/sv/jalkiruoat/tangyuan.md": {
-    "currentSha256": "8d49667f96007a79595506b2d1ac29664663fe48d3964d2753e4f9aff68e1c4e",
+    "currentSha256": "d0a54d45267133b79bcd8784a18cad1b9d8b0e99f9e5433b65d915186871688a",
     "historicalSha256": "22d55b4df220a96b3205d34d11e961152ae7f5a0f094979ad9506ffb55258979",
     "inverseEdits": [
       [
@@ -4175,9 +4180,29 @@
         "1. Mal sesamfrön fint och blanda med socker och mjukt smör. Kyl fyllningen för att stelna.\n"
       ],
       [
+        58,
+        1,
+        "# Tangyuan risbollar med sesamfyllning\n"
+      ],
+      [
         44,
         1,
         "    note: ner i soppan\n"
+      ],
+      [
+        40,
+        1,
+        "    note: mjuk\n"
+      ],
+      [
+        19,
+        1,
+        "  alt: Tangyuan risbollar i söt ingefärabuljong, sesamfyllningen syns i den delade\n"
+      ],
+      [
+        1,
+        1,
+        "title: Tangyuan risbollar med sesamfyllning\n"
       ]
     ]
   },
@@ -4280,9 +4305,19 @@
     ]
   },
   "kaannokset/th/alkuruoat/hummus.md": {
-    "currentSha256": "b5decbc56ad3a2cadefab09bbefb7c58e4dad65fa964873447b674658e51aec3",
+    "currentSha256": "1feeb155cf2466b10ef9003c1c177d03e149b64fd18540045d5502b0d9a6f0da",
     "historicalSha256": "a7b49869c8d6231fa7139976a24c7788230b57c4ecdd3aeac20299a63574148c",
     "inverseEdits": [
+      [
+        68,
+        1,
+        "ฮัมมูสเนื้อเรียบทำจากถั่วชิกพี ทาฮินี เลมอน และกระเทียม เสิร์ฟเป็นขนมปังหรือผักจิ้ม\n"
+      ],
+      [
+        64,
+        1,
+        "ฮัมมูสเนื้อเรียบทำจากถั่วชิกพี ทาฮินี เลมอน และกระเทียม เสิร์ฟเป็นขนมปังหรือผักจิ้ม\n"
+      ],
       [
         42,
         1,

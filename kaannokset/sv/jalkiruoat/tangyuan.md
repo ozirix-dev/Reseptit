@@ -1,5 +1,5 @@
 ---
-title: Tangyuan risbollar med sesamfyllning
+title: Tangyuan-risbollar med sesamfyllning
 recipe_id: tangyuan
 url_slug: tangyuan
 category: jalkiruoka
@@ -17,7 +17,7 @@ tags:
   - rismjöl
 image:
   src: paaruoat/tangyuan.webp
-  alt: Tangyuan risbollar i söt ingefärabuljong, sesamfyllningen syns i den delade
+  alt: Tangyuan-risbollar i söt ingefärabuljong, sesamfyllningen syns i den delade
     bollen
   width: 1279
   height: 853
@@ -38,7 +38,7 @@ ingredients:
   - amount: 40
     unit: g
     item: smör
-    note: mjuk
+    note: mjukt
   - amount: 1
     unit: l
     item: vatten
@@ -56,7 +56,7 @@ source_recipe: reseptit/jalkiruoat/tangyuan.md
 translation_of: tangyuan
 ---
 
-# Tangyuan risbollar med sesamfyllning
+# Tangyuan-risbollar med sesamfyllning
 
 Mjuka risdegsbollar fylls med söt sesampasta och serveras i en varm ingefärsbuljong.
 

@@ -29,7 +29,7 @@ const cases = [
   {
     "locale": "sv",
     "path": "kaannokset/sv/jalkiruoat/tangyuan.md",
-    "blob": "fc4c5cc2e813a749da91633d4d6546508373e29d",
+    "blob": "278fe3053fb2ed685751afaeb9c401bebe3e3b70",
     "before": "Koka risbollarna i omgångar i en separat kastrull med sjudande vatten i 5–6 minuter tills de flyter upp. Lägg dem i skålar och häll över den söta ingefärslagen.",
     "methodPhrase": "Det är extra kokvatten, skilt från vattnet som enligt ingredienslistan används till ingefärslagen.",
     "notePhrase": "I grundsatsen på fyra portioner används den angivna litern vatten och 60 g socker till ingefärslagen"

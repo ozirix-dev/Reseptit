@@ -59,7 +59,7 @@ export const reviewedDietFilters: Readonly<Record<string, ReviewedDietSource>> =
       fi: "cd792d70d50753a5f8f93eeca030ec3743cfb209",
       en: "cdf5c01a82e3b2e0180fe655c817af1f26c76433",
       sv: "686130ec4ff5929859022fc302e4b6c00c003654",
-      th: "e23a83d92208403bfb67eaaa56eea7794b161833",
+      th: "da1abc6704dc4530bc272689c45719b3e2c17c82",
     },
   },
   caponata: {
@@ -100,7 +100,7 @@ export const reviewedDietFilters: Readonly<Record<string, ReviewedDietSource>> =
   },
   "medu-vada": {
     tags: ["vegetarian","vegan","pescatarian"],
-    sourceBlobShas: { fi: "9dbe56bc2ca4389cdd1924796e2e65c550018a42", en: "ae71ae2dcca513006efad6d183585786fe43d0bb", sv: "db147872a1814fa0637faf89afdaa3acc55e0546", th: "d343e434d76415dcdf5ae4d6975aff7a70b3f399" },
+    sourceBlobShas: { fi: "9dbe56bc2ca4389cdd1924796e2e65c550018a42", en: "ae71ae2dcca513006efad6d183585786fe43d0bb", sv: "59e5ea0aa2e0af55a4f53a882ebfd000306b2775", th: "d343e434d76415dcdf5ae4d6975aff7a70b3f399" },
   },
   "tabbouleh": {
     tags: ["vegetarian","vegan","pescatarian"],
@@ -136,7 +136,7 @@ export const reviewedDietFilters: Readonly<Record<string, ReviewedDietSource>> =
   },
   "paneer-tikka": {
     tags: ["vegetarian","pescatarian"],
-    sourceBlobShas: { fi: "3ea73d0d275bc53355bdd705fc3a076ccd8099b0", en: "0db3e9fb6e9ba258cb0ec46b38add63175483aef", sv: "0b2141e27846e335603db2f9df3956a00abd19f1", th: "45086a5249b67df6401c8f3653319fd1fdab9401" },
+    sourceBlobShas: { fi: "3ea73d0d275bc53355bdd705fc3a076ccd8099b0", en: "0db3e9fb6e9ba258cb0ec46b38add63175483aef", sv: "512a903cc6279225363211b65f439ac6d8cd609d", th: "45086a5249b67df6401c8f3653319fd1fdab9401" },
   },
   // #895: only Thai garlic piece -> clove; no ingredient or dietary scope change.
   "gazpacho": {

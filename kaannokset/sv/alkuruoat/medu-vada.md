@@ -30,7 +30,7 @@ image:
 ingredients:
   - amount: 250
     unit: g
-    item: urad dal linser
+    item: urad dal-linser
     note: skalade och delade
   - amount: 1
     unit: st

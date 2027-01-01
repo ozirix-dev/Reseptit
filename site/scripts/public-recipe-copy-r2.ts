@@ -31,6 +31,7 @@ const reviewedCopy: Readonly<Record<string, ReviewedRecipeCopy>> = {
     notes: [["- konjaknudlar ersätter", "- Konjaknudlar ersätter"]],
   },
   "pad-see-ew-vhh-konjac/sv": {
+    description: "Den salta och söta thaiwoken får sin smak från sojasås, ägg och grönsaker stekta i en het panna. Konjaknudlar ersätter de traditionella breda risnudlarna.",
     ingredientItem: [["en vitlöksklyfta", "vitlöksklyftor"]],
     ingredientNote: [["finhackad", "finhackade"]],
   },
