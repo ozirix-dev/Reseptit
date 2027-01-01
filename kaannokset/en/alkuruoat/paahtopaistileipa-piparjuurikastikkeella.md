@@ -22,7 +22,7 @@ tags:
 - voileipa
 image:
   src: alkuruoat/paahtopaistileipa-piparjuurikastikkeella.webp
-  alt: Two open rye breads with roast beef, horseradish sauce and pickles
+  alt: Two open-faced rye bread sandwiches with roast beef, horseradish sauce and pickled cucumber
   width: 1600
   height: 900
 ingredients:
@@ -32,18 +32,18 @@ ingredients:
   note: 4 × 60 g in thin slices
 - amount: 200
   unit: g
-  item: rye bread
+  item: rye loaf bread
   note: 4 slices, about 50 g/slice
 - amount: 80
   unit: g
-  item: sour cream
+  item: smetana (cultured sour cream)
 - amount: 40
   unit: g
   item: mayonnaise
 - amount: 20
   unit: g
   item: grated fresh horseradish
-  note: start tasting with 12 grams, increase up to 20 grams
+  note: start with 12 g, taste and add up to 20 g in total
 - amount: 10
   unit: g
   item: Dijon mustard
@@ -55,8 +55,8 @@ ingredients:
   item: arugula
 - amount: 80
   unit: g
-  item: pickle
-  note: thinly sliced, drain
+  item: pickled cucumber
+  note: thinly sliced, drained
 - amount: 40
   unit: g
   item: red onion
@@ -77,19 +77,19 @@ source_recipe: reseptit/alkuruoat/paahtopaistileipa-piparjuurikastikkeella.md
 
 ## Description
 
-Cold roast beef slices, horseradish sour cream sauce and arugula are assembled into open rye breads. Pickles, capers and onion bring acidity and crunch.
+Top slices of rye bread with cold roast beef, horseradish sour cream sauce and arugula. Pickled cucumber, capers and onion add tang and crunch.
 
 ## Instructions
 
-1. Cut [mature, chilled roast beef](https://ozirix-dev.github.io/Reseptit/naudan-paahtopaisti-uunissa/) into thin slices and weigh 240 g. Place four slices of rye bread on plates. You can toast the bases lightly. Let them cool before filling.
-2. Mix sour cream, mayonnaise, Dijon mustard and lemon juice. First grate 12 g of horseradish. Taste and add more grated if desired up to a maximum of 20 grams. Season with black pepper.
-3. Rinse and dry the arugula. Thinly slice the pickled cucumber and red onion. Drain the pickles and capers.
-4. Spread the sauce on the bottoms and add arugula. Fold 60 g of roast beef onto each piece of bread. Finish with pickles, onions and capers. Offer now.
+1. Slice [cooked, chilled roast beef](https://ozirix-dev.github.io/Reseptit/naudan-paahtopaisti-uunissa/) thinly and weigh out 240 g. Place four slices of rye bread on plates. You can toast the bases lightly. Let them cool before adding the toppings.
+2. Mix the sour cream, mayonnaise, Dijon mustard and lemon juice. Grate in 12 g of horseradish to start with. Taste and add more grated horseradish if you like, up to 20 g in total. Season with black pepper.
+3. Rinse and dry the arugula. Thinly slice the pickled cucumber and red onion. Drain the pickled cucumber and capers.
+4. Spread the sauce on the bases and add the arugula. Arrange 60 g of roast beef in loose folds on each one. Finish with the pickled cucumber, onion and capers. Serve immediately.
 
 ## Notes
 
-- Contains rye (gluten), milk, egg and mustard. Check the packaging labels of bread and ready-made products.
-- The total time refers to the assembly of ready-made soles and mature, cold meat. Store the roast and sauce in the refrigerator until ready to assemble.
-- Try the same fillings [with an oat bran roll](https://ozirix-dev.github.io/Reseptit/paahtopaistileivat-kauralesesampyloilla/).
-- Roast beef and horseradish medley are based on a traditional combination. [Valio's comparison guide](https://www.valio.fi/reseptit/paahtopaisti-ja-piparjuurismetana/) · [Roast beef from Uotila as a cold cut](https://www.uotilat.fi/reseptit/paahtopaisti-leikkeleeksi)
-- The image is a perception image made with artificial intelligence.
+- Contains rye (gluten), milk, egg and mustard. Check the labels on the bread and other ready-made products.
+- The total time covers assembly using ready-made bases and cooked, cold meat. Keep the roast beef and sauce in the fridge until you assemble the sandwiches.
+- Try the same toppings [on an oat bran roll](https://ozirix-dev.github.io/Reseptit/paahtopaistileivat-kauralesesampyloilla/).
+- Roast beef with horseradish sour cream is a traditional combination. [Valio's comparison recipe](https://www.valio.fi/reseptit/paahtopaisti-ja-piparjuurismetana/) · [Uotila's roast beef for cold cuts](https://www.uotilat.fi/reseptit/paahtopaisti-leikkeleeksi)
+- AI-generated illustration.
