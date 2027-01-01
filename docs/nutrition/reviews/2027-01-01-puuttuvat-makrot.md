@@ -15,6 +15,9 @@ Riippumaton arvio on [PR:ssä 1264](https://github.com/ozirix-dev/Reseptit/pull/
 
 ## Ilman arvoja jäivät
 
+Lista kuvaa ensimmäisen erän tilannetta. Osa resepteistä sai arvot myöhemmin,
+ks. erä 33326.
+
 - Kesäkeitto, kinkkukiusaus, liha-perunasoselaatikko ja savolainen
   muikkukukko: aiempi päätös olla julkaisematta arvoja on voimassa.
 - Palak chana: pinaatin paino on epäselvä.
@@ -60,7 +63,7 @@ Lukuihin vaikuttavat valinnat:
 - Mustapapujen kuitu ja polyolit ovat säilykekidneypavun riviltä.
 - Kaikki listattu öljy lasketaan syödyksi, joten rasva on yläarvio.
 
-Arvion perusteella ilman uusia arvoja jäivät:
+Arvion perusteella ilman uusia arvoja jäivät (osa sai arvot erässä 33326):
 
 - Cornwallilaistyyliset naudanlihapiiraat: aiempi päätös pidättää arvot,
   koska pallealihan rasvaa ja taikinan hukkaa ei tunneta.
@@ -73,6 +76,41 @@ Arvion perusteella ilman uusia arvoja jäivät:
 - Khao pad pu: kypsän riisin hiilihydraatti vaihtelee tietokannoittain, ja
   nettoarvo olisi 29 tai 46 g annosta kohti.
 
+## Erä 33326
+
+Neljätoista reseptiä lisää. Omistaja antoi 1.1.2027 toteuttajan tehdä päätökset
+itse, joten tämä erä korvaa aiemmat kirjaukset, joissa arvoja jätettiin pois.
+Riippumattomasta arviosta, CI:stä ja muista turvarajoista ei poiketa.
+
+Kolmen reseptin ainesosariviä täsmennettiin neljällä kielellä. Määrät ja ohjeet
+eivät muutu:
+
+- Kylmäsavulohilettukakku ja lämminsavukirjolohitahna: maustamaton tuorejuusto
+  sisältää rasvaa noin 25 %.
+- Sienistroganoff: hapankerma sisältää rasvaa noin 18 %.
+
+Uuniperunoiden huomautus kertoo lisäksi, että arvio koskee kuorineen syötyä
+perunaa. Ilman kuorta hiilihydraattia on noin 6 g vähemmän annosta kohti.
+
+Muut valinnat:
+
+- Kesäkeitto, kinkkukiusaus ja liha-perunasoselaatikko oli pidätetty, koska
+  ainesosien koostumustiedot puuttuivat. Nyt jokaisella rivillä on tietokannan
+  rivi. Pakasteperunasuikaleet on laskettu kuorittuna perunana.
+- Kylmän piparjuurikastikkeen kuitu ja polyolit ovat Finelin 15–18 %:n crème
+  fraîchen riviltä. Muut luvut ovat 12 %:n tuotteen pakkauksesta. Polyolioletus
+  voi muuttaa nettohiilihydraattia enintään noin 0,8 g annosta kohti.
+- Vaniljakastikkeen 8 g vaniljasokeria on laskettu sokerina. Sitä on 1,3 g
+  annosta kohti.
+- Sienistroganoffin sienet on laskettu herkkusieninä, koska osterivinokkaiden
+  osuutta ei ole annettu. Jos puolet on osterivinokkaita, nettohiilihydraattia
+  on noin 1,4 g enemmän annosta kohti.
+- Kappaleina tai tilavuutena annetut kasvikset on muunnettu grammoiksi
+  arviomassoilla: puolikas valkokaali 600 g, puolikas kukkakaali 300 g,
+  minipaprika 25 g ja 11 dl pinaattia 220 g.
+- Kaikki listattu öljy ja jauhelihan rasva lasketaan syödyksi, joten rasva on
+  yläarvio.
+
 ## Polyolioletus
 
 Kun AFCD ilmoittaa saman hiilihydraatin polyolien kanssa ja ilman, laskelma
@@ -81,5 +119,6 @@ ei pidä tätä todisteena nollasta. Oletus koskee 61 reseptiä 68:sta ja vain
 kokonaishiilihydraatteja. Omistaja päätti 1.1.2027 käyttää oletusta samoin
 kuin aiemmissa laskelmissa. Virheen suuruutta ei tiedetä.
 
-Sama oletus koskee myös erää 33325. Aiempi päätös koski vain
-PR:iä 1264 ja 1265, joten tämän erän yhdistäminen tarvitsee omistajan hyväksynnän.
+Sama oletus koskee myös eriä 33325 ja 33326. Omistajan aiempi päätös koski PR:iä
+1264 ja 1265. Omistaja antoi 1.1.2027 toteuttajan päättää jatkosta, ja toteuttaja
+päätti käyttää samaa oletusta.

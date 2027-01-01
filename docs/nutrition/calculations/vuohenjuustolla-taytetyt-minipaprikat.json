@@ -1,62 +1,292 @@
 {
   "recipeId": "vuohenjuustolla-taytetyt-minipaprikat",
   "sourceHash": "e89ab26b3307af09338f33b02d98d48bd904df320fa807804253c15f7677d5cb",
-  "calculatedAt": "2026-11-25",
+  "calculatedAt": "2027-01-01",
+  "batchId": "batch-33326",
   "servings": 5,
-  "scope": "Yksi reseptin määrittelemä annos. Ravintoarvio pidätetään puuttuvan lähdenäytön vuoksi.",
+  "scope": "Raw-ingredient estimate for the recipe as published, divided into equal servings. Generic food rows represent unnamed products. Kitchen measures, cooking losses and serving yield were not weighed.",
   "reviewerStatus": "AUTOMATED ONLY",
   "carbohydrateOutput": "AVAILABLE_EXCLUDING_FIBRE",
   "ingredients": [
     {
+      "item": "makeaa minipaprikaa",
       "amount": 10,
       "unit": "kpl",
-      "item": "makeaa minipaprikaa",
-      "excludedReason": "Koko annoksen laskennan lähdenäyttö on keskeneräinen."
+      "state": "RAW",
+      "matchEvidence": "Fineli 386 PAPRIKA, PUNAINEN. Sweet pepper; mini peppers are estimated at 25 g of edible flesh each.",
+      "gramsPerUnit": 25,
+      "conversionEvidence": "Mass set for this recipe: 1 kpl = 25 g. Estimated household measure, not weighed.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "fineli-386-release-20",
+        "name": "PAPRIKA, PUNAINEN",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/386",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "RAW",
+        "basis": "per100g-edible",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 4.5,
+          "FIBT": 1.9,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
+        "per100g": {
+          "carbohydrate": 4.5,
+          "fibre": 1.9,
+          "polyols": 0,
+          "protein": 0.94,
+          "fat": 0.3
+        }
+      }
     },
     {
+      "item": "oliiviöljyä",
       "amount": 1,
       "unit": "tl",
-      "item": "oliiviöljyä",
-      "excludedReason": "Koko annoksen laskennan lähdenäyttö on keskeneräinen."
+      "state": "IND",
+      "matchEvidence": "Fineli 536 OLIIVIÖLJY.",
+      "gramsPerUnit": 4.5,
+      "conversionEvidence": "Fineli portion mass: 1 tl = 4.5 g. Estimated household measure, not weighed.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed fat is counted as eaten. Fat left in the pan or dish is an unmeasured loss.",
+      "record": {
+        "id": "fineli-536-release-20",
+        "name": "OLIIVIÖLJY",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/536",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "IND",
+        "basis": "per100g-edible",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 0,
+          "FIBT": 0,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
+        "per100g": {
+          "carbohydrate": 0,
+          "fibre": 0,
+          "polyols": 0,
+          "protein": 0,
+          "fat": 100
+        }
+      }
     },
     {
-      "amount": 0.25,
-      "unit": "tl",
       "item": "hienoa suolaa",
-      "excludedReason": "Koko annoksen laskennan lähdenäyttö on keskeneräinen."
-    },
-    {
       "amount": 0.25,
       "unit": "tl",
-      "item": "jauhettua mustapippuria",
-      "excludedReason": "Koko annoksen laskennan lähdenäyttö on keskeneräinen."
+      "state": "excluded",
+      "matchEvidence": "Salt contains none of the four macronutrients.",
+      "edibleFraction": 1,
+      "edibleEvidence": "Ingredient basis is the documented edible amount",
+      "retainedFraction": 1,
+      "retentionEvidence": "All ingredient mass is included; no discarded cooking liquid or fat",
+      "excludedReason": "Salt",
+      "omissionImpactUpperBoundPerServing": {
+        "kcal": 0,
+        "netCarbohydrate": 0,
+        "totalCarbohydrate": 0,
+        "protein": 0,
+        "fat": 0
+      },
+      "omissionImpactEvidence": "Contains no carbohydrate, fibre, polyols, protein or fat."
     },
     {
+      "item": "jauhettua mustapippuria",
+      "amount": 0.25,
+      "unit": "tl",
+      "state": "as listed in AFCD: Pepper, black, ground",
+      "matchEvidence": "AFCD Pepper, black, ground.",
+      "gramsPerUnit": 2,
+      "conversionEvidence": "Estimated mass of this kitchen measure: 1 tl = 2 g. Estimated household measure, not weighed.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "afcd-F006618-release-3",
+        "name": "Pepper, black, ground",
+        "sourceUrl": "https://www.foodstandards.gov.au/science-data/monitoringnutrition/afcd",
+        "retrievedAt": "2026-10-24",
+        "licence": "FSANZ AFCD Release 3; CC BY-SA 3.0 Australia; Australian data limitation applies",
+        "state": "as listed in AFCD: Pepper, black, ground",
+        "basis": "per100g-as-sold",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "AFCD paired available carbohydrate with/without sugar alcohols",
+        "per100g": {
+          "carbohydrate": 38.6,
+          "fibre": 25.3,
+          "polyols": 0,
+          "protein": 10.4,
+          "fat": 3.3
+        }
+      }
+    },
+    {
+      "item": "tuoretta pehmeää vuohenjuustoa pastöroidusta maidosta, ilman home- tai kittipintaa",
       "amount": 115,
       "unit": "g",
-      "item": "tuoretta pehmeää vuohenjuustoa pastöroidusta maidosta, ilman home- tai kittipintaa",
-      "excludedReason": "Koko annoksen laskennan lähdenäyttö on keskeneräinen."
+      "state": "as listed in AFCD: Cheese, goat, soft",
+      "matchEvidence": "AFCD Cheese, goat, soft.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "afcd-F002463-release-3",
+        "name": "Cheese, goat, soft",
+        "sourceUrl": "https://www.foodstandards.gov.au/science-data/monitoringnutrition/afcd",
+        "retrievedAt": "2026-10-24",
+        "licence": "FSANZ AFCD Release 3; CC BY-SA 3.0 Australia; Australian data limitation applies",
+        "state": "as listed in AFCD: Cheese, goat, soft",
+        "basis": "per100g-as-sold",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "AFCD paired available carbohydrate with/without sugar alcohols",
+        "per100g": {
+          "carbohydrate": 0.9,
+          "fibre": 0,
+          "polyols": 0,
+          "protein": 21.2,
+          "fat": 21.7
+        }
+      }
     },
     {
+      "item": "ruohosipulituorejuustoa",
       "amount": 25,
       "unit": "g",
-      "item": "ruohosipulituorejuustoa",
-      "excludedReason": "Koko annoksen laskennan lähdenäyttö on keskeneräinen."
+      "state": "IND",
+      "matchEvidence": "Fineli 682 TUOREJUUSTO, RASVAA 30 %, MAUSTETTU, CREME BONJOUR/CANTADOU. Flavoured cream cheese, 30 % fat, as a proxy for chive cream cheese.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "fineli-682-release-20",
+        "name": "TUOREJUUSTO, RASVAA 30 %, MAUSTETTU, CREME BONJOUR/CANTADOU",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/682",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "IND",
+        "basis": "per100g-edible",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 4.192,
+          "FIBT": 0.043,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
+        "per100g": {
+          "carbohydrate": 4.192,
+          "fibre": 0.043,
+          "polyols": 0,
+          "protein": 3.5,
+          "fat": 30
+        }
+      }
     },
     {
+      "item": "hienonnettua persiljaa",
       "amount": 1.5,
       "unit": "tl",
-      "item": "hienonnettua persiljaa",
-      "excludedReason": "Koko annoksen laskennan lähdenäyttö on keskeneräinen."
+      "state": "RAW",
+      "matchEvidence": "Fineli 333 PERSILJA.",
+      "gramsPerUnit": 0.7,
+      "conversionEvidence": "Mass set for this recipe: 1 tl = 0.7 g. Estimated household measure, not weighed.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "fineli-333-release-20",
+        "name": "PERSILJA",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/333",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "RAW",
+        "basis": "per100g-edible",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 1.1,
+          "FIBT": 2.9,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
+        "per100g": {
+          "carbohydrate": 1.1,
+          "fibre": 2.9,
+          "polyols": 0,
+          "protein": 1.38,
+          "fat": 0.2
+        }
+      }
     },
     {
+      "item": "hienoksi raastettua sitruunankuorta",
       "amount": 0.5,
       "unit": "tl",
-      "item": "hienoksi raastettua sitruunankuorta",
-      "excludedReason": "Koko annoksen laskennan lähdenäyttö on keskeneräinen."
+      "state": "as listed in AFCD: Lemon peel, raw",
+      "matchEvidence": "AFCD Lemon peel, raw. Only the grated zest is used; juice and pith are not added.",
+      "gramsPerUnit": 2,
+      "conversionEvidence": "Estimated mass of this kitchen measure: 1 tl = 2 g. Estimated household measure, not weighed.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "afcd-F005172-release-3",
+        "name": "Lemon peel, raw",
+        "sourceUrl": "https://www.foodstandards.gov.au/science-data/monitoringnutrition/afcd",
+        "retrievedAt": "2026-10-24",
+        "licence": "FSANZ AFCD Release 3; CC BY-SA 3.0 Australia; Australian data limitation applies",
+        "state": "as listed in AFCD: Lemon peel, raw",
+        "basis": "per100g-as-sold",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "AFCD paired available carbohydrate with/without sugar alcohols",
+        "per100g": {
+          "carbohydrate": 0,
+          "fibre": 10.6,
+          "polyols": 0,
+          "protein": 1.5,
+          "fat": 0.3
+        }
+      }
     }
-  ],
-  "publicationStatus": "WITHHELD_SOURCE_INCOMPLETE",
-  "withholdingReason": "Tarvitaan minipaprikoiden syötävä paino ja ruohosipulituorejuuston tarkka koostumus.",
-  "batchId": "batch-33311"
+  ]
 }

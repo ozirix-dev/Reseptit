@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "paahdettu-kaali-tahinikastikkeella",
   "source_path": "reseptit/alkuruoat/paahdettu-kaali-tahinikastikkeella.md",
-  "source_sha256": "49cc330eb9701aa2664f0a10519731ccb5e19c5b497852480a687d3fe3d74d81",
+  "source_sha256": "305616151ea32c4724a85610bb8094fa566d2b409313ca55837d3177a98a0964",
   "decision": "approved",
   "reviewed_by": "Chat 2",
   "reviewed_at": "2026-11-26",
@@ -71,29 +71,29 @@
         "path": "reseptit/alkuruoat/paahdettu-kaali-tahinikastikkeella.md",
         "language": "fi",
         "slug": "paahdettu-kaali-tahinikastikkeella",
-        "sha256": "49cc330eb9701aa2664f0a10519731ccb5e19c5b497852480a687d3fe3d74d81",
-        "semantic_sha256": "2e81d6417d0e0d73f697a7461b1b0dbc43bd344c23c5521b528bd56c6a21269f"
+        "sha256": "305616151ea32c4724a85610bb8094fa566d2b409313ca55837d3177a98a0964",
+        "semantic_sha256": "ee2f007deaf7255a171bb834dcfdd15520741ddba9c2d2c923ad540edf618f2d"
       },
       {
         "path": "kaannokset/en/alkuruoat/paahdettu-kaali-tahinikastikkeella.md",
         "language": "en",
         "slug": "paahdettu-kaali-tahinikastikkeella-en",
-        "sha256": "87d65c8c79c5b6fbc32c00a971f7e5748f832fb986673317c5881a85fbb00e12",
-        "semantic_sha256": "9c3eed088a41b42ebd29f0f93756a46913fce2c5ce946af3d568e204647c51b7"
+        "sha256": "b4985da35d376d75fc468b55496908143ca4a75d57d8016e1bce7543f1a7507c",
+        "semantic_sha256": "fda78df6e54b295f7afe2380bd25bbf565970d2670aabcf62bf05c853269ca82"
       },
       {
         "path": "kaannokset/sv/alkuruoat/paahdettu-kaali-tahinikastikkeella.md",
         "language": "sv",
         "slug": "paahdettu-kaali-tahinikastikkeella-sv",
-        "sha256": "5fcf585b575deb623c7ebfcec603c27cfd1201f8a2196f40deeb167a9322b580",
-        "semantic_sha256": "4786f11787cc56678c59dc37345a99281c8a151e8f032f5e24617aae565b66d4"
+        "sha256": "34db1f89e41ca2dc24df5deb803ae1facaa6cc0daa337f4d071552488f6a07d6",
+        "semantic_sha256": "44c73fe3852536030f9ec51cbfafc7c7f8e61b536d5c690409220487c5d4dc9a"
       },
       {
         "path": "kaannokset/th/alkuruoat/paahdettu-kaali-tahinikastikkeella.md",
         "language": "th",
         "slug": "paahdettu-kaali-tahinikastikkeella-th",
-        "sha256": "69612a18fba22cb91301a2c7568df357280d954c1733adcc5ce22b755c37ab58",
-        "semantic_sha256": "ac09b12327f57a9507c633c329eef105b88e8d3449da65c46d01bbd6b650e607"
+        "sha256": "a17ae66992da7252caa48d81264a845196b43be6eee91d198bb2690f803b2148",
+        "semantic_sha256": "85a2920dbde288a2012bce5821f5a3d9261122e2c0b9396b22ac0693bfeeb1ab"
       }
     ]
   },
@@ -120,7 +120,7 @@
     },
     "nutrition": {
       "status": "pass",
-      "notes": "Uudessa luonnoksessa on tarkka 40 g seesamitahnaa neljälle annokselle. Koko annoksen arviosta puuttuvat valkokaalilohkojen todellinen syötävä massa, käytetyn tahinin tuote ja koostumus sekä paistoöljyn tarjoiltu osuus."
+      "notes": "Makroarvot ovat yleisiin elintarviketietoihin perustuvia arvioita, eivät varmennettuja tuotearvoja. Laskelma ja arvio päivitettiin 2027-01-01."
     },
     "glycemic": {
       "status": "unavailable",
@@ -150,5 +150,15 @@
       }
     ],
     "nutritionCalculationSha256": "97cf07269bc5d3a569410a3855951d6f57abe01559775c24462f583ce8fe0bb3"
+  },
+  "nutrition_update": {
+    "reviewed_at": "2027-01-01",
+    "reviewer": "Claude-arvioagentti, ei muutoksen tekijä; käynnistetty tekijän istunnosta",
+    "url": "https://github.com/ozirix-dev/Reseptit/pull/1268#issuecomment-8278489819",
+    "head": "b7098a1810f9e508fae19d1dda82808173f0693b",
+    "decision": "PUBLISH_ESTIMATES",
+    "scope": "Neljä makrokenttää ja niihin liittyvä huomautus. Muut tarkistukset säilyvät aiemman arvion mukaisina. Aiempi päätös arvojen pidättämisestä korvautuu.",
+    "calculation_sha256": "57d6d4a7bca42a626a1b474fcef927d64b23e6d23a95183b16a091669b08cf52",
+    "previous_source_sha256": "49cc330eb9701aa2664f0a10519731ccb5e19c5b497852480a687d3fe3d74d81"
   }
 }

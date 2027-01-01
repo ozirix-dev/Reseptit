@@ -52,6 +52,11 @@ ingredients:
   - amount: 1
     unit: "g"
     item: "rouhittua mustapippuria"
+carbs_net_per_serving_g: 29.74
+carbs_total_per_serving_g: 33.17
+protein_per_serving_g: 12.37
+fat_per_serving_g: 12.62
+
 ---
 
 # Kinkkukiusaus
@@ -71,4 +76,4 @@ Mehevä suomalainen kinkkukiusaus valmistuu perunasuikaleista, kypsästä savuki
 - Sisältää maitoa. Kinkun koostumus ja mahdolliset muut allergeenit on tarkistettava pakkausmerkinnöistä. Älä merkitse ruokaa gluteenittomaksi ilman erillistä tarkastusta.
 - Valmis ruoka jäähdytetään nopeasti matalissa astioissa ja säilytetään jääkaapissa alle +6 °C:ssa.
 - Lähdevertailu: [K-Ruoka / kinkkukiusaus](https://www.k-ruoka.fi/reseptit/kinkkukiusaus). Tässä on itsenäisesti kirjoitettu ja määriltään muokattu Recipavo-versio, ei lähdesivun kopio.
-- Kuva on tekoälyllä luotu havainnekuva. Resepti on toimituksellisesti laadittu; omaa fyysistä koekeittiötestiä ei ole tehty. Numeeriset ravintoarvot jätetään pois puuttuvan hyväksytyn laskennan vuoksi ja GK on määrittämätön.
+- Kuva on tekoälyllä luotu havainnekuva. Resepti on toimituksellisesti laadittu; omaa fyysistä koekeittiötestiä ei ole tehty. Saatavilla olevat ravintoarvot ovat ainesosiin perustuvia arvioita annosta kohti. GK on määrittämätön.

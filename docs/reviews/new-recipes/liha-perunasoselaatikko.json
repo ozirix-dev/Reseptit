@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "liha-perunasoselaatikko",
   "source_path": "reseptit/paaruoat/liha-perunasoselaatikko.md",
-  "source_sha256": "a615e6450cb0266e98d0439ea2723307ae6a23d213ee4f3cc8520578bd99f7fd",
+  "source_sha256": "0d89003c30362acc93c83019b072d6c5da2c427c6b8fc75ef7d1aca5a5d5d4c4",
   "decision": "approved",
   "reviewed_by": "Chat 3 – käyttäjän 23.11.2026 poikkeuksellisen autonomisen FI-julkaisutoimeksiannon nykyversion lähde-/turvallisuuskatselmointi; Chat-1:n vanhemman version rajattu arvio #854",
   "reviewed_at": "2026-11-23",
@@ -13,7 +13,7 @@
       "https://www.valio.fi/reseptit/liha-perunasoselaatikko/"
     ]
   },
-  "nutrition_evidence": "docs/nutrition/reviews/chat1-five-homefood-withheld-2026-11-22.md",
+  "nutrition_evidence": "docs/nutrition/calculations/liha-perunasoselaatikko.json",
   "checks": {
     "duplicates": {
       "status": "pass",
@@ -37,7 +37,7 @@
     },
     "nutrition": {
       "status": "pass",
-      "notes": "Numeeriset ravintoarvot ja GK jätetään tarkoituksella julkaisematta. Mainiin yhdistetty riippumaton #855 dokumentoi WITHHOLD-ratkaisun aiemmalle FI-versiolle (HEAD b128e8e6e4abce1ce30d637208c980ac3b94a2a0), mutta nykyinen FI-lähde SHA256 c2bc22e3f1fe53ae292b7f24fad20def5f247b22494f5f4c98f4c68d84da1922 on sen jälkeen täsmentänyt naudan jauhelihan 17 % ja kevytmaidon 1,5 % rasvaksi. Vaikka määrät ovat ennallaan ja ulos jätetyt numerokentät edelleen puuttuvat, #855:n vanhan version hyväksyntää ei saa automaattisesti tulkita nykyversion muodolliseksi ravintohyväksynnäksi. Riippumaton nykyversion WITHHOLD-kuittaus puuttuu, siksi nutrition:pending; ei nollatäyttöä eikä ehdokkaan osasummia julkisiin kenttiin. 23.11.2026 FI-ensin-julkaisun rajattu PASS: vain numeeristen makrojen, energian ja GK-luvun tietoinen poisjättö. Naudan jauhelihan 17 % ja 1,5 % maito eivät periytä muiden tuotteiden ravintoarvoja; vanhan SHA:n #855 on perusteltu käytäntö eikä nyky-SHA:n numeroinen laskenta. Kaikki numeeriset kentät puuttuvat edelleen."
+      "notes": "Makroarvot ovat yleisiin elintarviketietoihin perustuvia arvioita, eivät varmennettuja tuotearvoja. Laskelma ja arvio päivitettiin 2027-01-01."
     },
     "glycemic": {
       "status": "unavailable",
@@ -80,5 +80,15 @@
       "image": "SHA-locked Git-tracked AI illustration PR #852",
       "translations": "EN/SV/TH draft"
     }
+  },
+  "nutrition_update": {
+    "reviewed_at": "2027-01-01",
+    "reviewer": "Claude-arvioagentti, ei muutoksen tekijä; käynnistetty tekijän istunnosta",
+    "url": "https://github.com/ozirix-dev/Reseptit/pull/1268#issuecomment-8278489819",
+    "head": "b7098a1810f9e508fae19d1dda82808173f0693b",
+    "decision": "PUBLISH_ESTIMATES",
+    "scope": "Neljä makrokenttää ja niihin liittyvä huomautus. Muut tarkistukset säilyvät aiemman arvion mukaisina. Aiempi päätös arvojen pidättämisestä korvautuu.",
+    "calculation_sha256": "816dc43c83d65e50f4bcd71545a84446f40d9e62201d40659cba1d31ec747d0c",
+    "previous_source_sha256": "a615e6450cb0266e98d0439ea2723307ae6a23d213ee4f3cc8520578bd99f7fd"
   }
 }

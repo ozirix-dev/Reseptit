@@ -61,7 +61,7 @@ ingredients:
     note: paistinpannun voiteluun tarvittaessa
   - amount: 230
     unit: g
-    item: maustamatonta tuorejuustoa
+    item: maustamatonta tuorejuustoa, rasvaa noin 25 %
     note: täytteeseen; valittu toimituksellinen pohja
   - amount: 150
     unit: g
@@ -83,6 +83,11 @@ ingredients:
     unit: g
     item: punaista kalanmätiä
     note: valitse esimerkiksi kirjolohenmätiä; 100 g toimituksellinen vertailumäärä, videon kalalaji ei selviä
+carbs_net_per_serving_g: 13.67
+carbs_total_per_serving_g: 14.94
+protein_per_serving_g: 16.29
+fat_per_serving_g: 22.89
+
 ---
 
 # Kylmäsavulohilettukakku kurkulla ja mädillä
@@ -150,9 +155,8 @@ Määrät on sovitettu kahdeksalle annokselle; alkuperäinen video ei kerro niit
   varmistetut letut, kurkku-tillitäytteen, lohiviipaleet ja oranssin
   mätikoristelun. Lähdekuva on GitHubissa ja sen SHA-256 on erikseen
   varmennettu; 396 kuvan yksityinen R2-lähdepaketti säilyy muuttumattomana.
-- **Ravintoarvot ja GK:** Reseptiversiolle ei ole tehty
-  toistettavaa ravintolaskentaa, joten numeerisia ravintoarvoja
-  ei julkaista. GK: ei määritetty. Tämä ei ole keto- eikä
+- **Ravintoarvot ja GK:** Saatavilla olevat ravintoarvot ovat
+  ainesosiin perustuvia arvioita annosta kohti. GK: ei määritetty. Tämä ei ole keto- eikä
   gluteeniton resepti.
 - **Allergeenit:** kala, maito, kananmuna ja vehnä (gluteeni).
 - **Kalan ja mädin turvallisuus:** Kylmäsavulohi ja etenkin

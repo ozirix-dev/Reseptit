@@ -50,6 +50,9 @@ ingredients:
   - amount: 0.3
     unit: "g"
     item: "suolaa"
+carbs_net_per_serving_g: 15.01
+carbs_total_per_serving_g: 15.01
+
 ---
 
 # Perinteinen vaniljakastike piirakalle
@@ -65,7 +68,7 @@ Maidosta, keltuaisesta ja vaniljasta valmistettu kastike mustikkapiirakalle ja o
 
 ## Muistiinpanot
 
-- Kuva on tekoälyllä luotu havainnekuva. Ilmoitetut proteiini- ja rasvamäärät ovat annosarvioita. Hiilihydraattimäärät jäävät määrittämättä. Glykeemistä kuormaa (GK) ei ole voitu määrittää.
+- Kuva on tekoälyllä luotu havainnekuva. Saatavilla olevat ravintoarvot ovat ainesosiin perustuvia arvioita annosta kohti. Glykeemistä kuormaa (GK) ei ole voitu määrittää.
 - Valmistuksen vertailulähde: https://www.martat.fi/reseptit/vaniljakastike/
 
 - Lisävertailu: K-Ruoan keksikorien vaniljakastike sisältää maissitärkkelystä ja keltuaisia. Marttojen ohje käyttää sen sijaan perunajauhoa. Tässä reseptissä määrä- ja menetelmämuutokset ovat omia sovituksia. https://www.k-ruoka.fi/reseptit/keksikorit

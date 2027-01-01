@@ -13,10 +13,10 @@ time_total_min: 30
 difficulty: "ง่าย"
 main_ingredient: ["herkkusieni","hapankerma"]
 cooking_method: ["haudutus"]
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 7.13
+carbs_total_per_serving_g: 13.49
+protein_per_serving_g: 5.4
+fat_per_serving_g: 10.67
 image:
   src: paaruoat/sienistroganoff.webp
   alt: "เห็ดหั่นแว่นในซอสครีมข้น"
@@ -46,7 +46,7 @@ ingredients:
     item: "ซอสวูสเตอร์สูตรมังสวิรัติ"
   - amount: 45
     unit: "ml"
-    item: "ซาวร์ครีม"
+    item: "ซาวร์ครีม ไขมันประมาณ 18%"
   - amount: 50
     unit: "ml"
     item: "พาร์สลีย์สดสับ"

@@ -10,10 +10,10 @@ time_total_min: 35
 difficulty: "medel"
 main_ingredient: ["tofu","porsaan jauheliha","kiinankaali"]
 cooking_method: ["keittaminen"]
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 1.65
+carbs_total_per_serving_g: 2.9
+protein_per_serving_g: 13.3
+fat_per_serving_g: 11.49
 source_language: "fi"
 source_recipe: "reseptit/paaruoat/gaeng-jued-tofu-porsas.md"
 translation_of: "gaeng-jued-tofu-porsas"
@@ -52,4 +52,4 @@ Mild klar soppa med fläskfärs, fast tofu och kinakål.
 
 - Innehåller fisk och soja; kontrollera buljong och soja för vete/selleri. Kinakål, färsvikt och olja är redaktionella anpassningar; inte vegetarisk.
 - Receptkälla: Rachel, <https://rachelcooksthai.com/pork-and-tofu-soup/>
-- Recept baserat på den angivna källan. Näringsvärden och GL ej fastställda; inget eget kökstest av Recipavo.
+- Recept baserat på den angivna källan. Tillgängliga näringsvärden per portion är uppskattningar utifrån ingredienserna. GL ej fastställd; inget eget kökstest av Recipavo.

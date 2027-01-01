@@ -10,10 +10,10 @@ time_total_min: 35
 difficulty: "ปานกลาง"
 main_ingredient: ["tofu","porsaan jauheliha","kiinankaali"]
 cooking_method: ["keittaminen"]
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 1.65
+carbs_total_per_serving_g: 2.9
+protein_per_serving_g: 13.3
+fat_per_serving_g: 11.49
 source_language: "fi"
 source_recipe: "reseptit/paaruoat/gaeng-jued-tofu-porsas.md"
 translation_of: "gaeng-jued-tofu-porsas"
@@ -52,4 +52,4 @@ ingredients:
 
 - มีปลาและถั่วเหลือง ตรวจน้ำซุปและซีอิ๊วเรื่องข้าวสาลีหรือขึ้นฉ่าย ผักกาดขาว น้ำหนักหมูและน้ำมันเป็นการปรับสูตร ไม่ใช่มังสวิรัติ
 - แหล่งสูตร: Rachel, <https://rachelcooksthai.com/pork-and-tofu-soup/>
-- สูตรอาหารที่ปรับจากแหล่งอ้างอิง ยังไม่ระบุคุณค่าทางโภชนาการและ GL และ Recipavo ยังไม่ได้ทดลองทำเอง
+- สูตรอาหารที่ปรับจากแหล่งอ้างอิง ข้อมูลโภชนาการที่แสดงเป็นค่าประมาณต่อหนึ่งที่จากส่วนผสม ยังไม่ระบุ GL และ Recipavo ยังไม่ได้ทดลองทำเอง

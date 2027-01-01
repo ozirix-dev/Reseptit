@@ -41,6 +41,11 @@ ingredients:
   - amount: 2
     unit: g
     item: "salt"
+carbs_net_per_serving_g: 43.61
+carbs_total_per_serving_g: 48.06
+protein_per_serving_g: 18.06
+fat_per_serving_g: 2.03
+
 ---
 
 # Baked Potatoes with Cottage Cheese and Peas
@@ -59,4 +64,4 @@ Spoon cottage cheese with cooked peas, dill and red onion into fluffy baked pota
 - The filling contains milk. One serving is one potato and one quarter of the filling.
 - Method reference: https://www.martat.fi/reseptit/uuniperunat-ja-jarvikalatayte/
 
-- Reliable nutrition values could not be determined for one serving.
+- Available nutrition values are ingredient-based estimates per serving. The estimate assumes that the potato is eaten with its skin.

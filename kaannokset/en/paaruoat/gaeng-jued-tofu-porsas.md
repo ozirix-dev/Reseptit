@@ -10,10 +10,10 @@ time_total_min: 35
 difficulty: "medium"
 main_ingredient: ["tofu","porsaan jauheliha","kiinankaali"]
 cooking_method: ["keittaminen"]
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 1.65
+carbs_total_per_serving_g: 2.9
+protein_per_serving_g: 13.3
+fat_per_serving_g: 11.49
 source_language: "fi"
 source_recipe: "reseptit/paaruoat/gaeng-jued-tofu-porsas.md"
 translation_of: "gaeng-jued-tofu-porsas"
@@ -52,4 +52,4 @@ A mild clear soup with ground pork, firm tofu and napa cabbage.
 
 - Contains fish and soy; check stock and soy sauce for wheat/celery. Napa cabbage, pork gram weight and oil are editorial adaptations; not vegetarian.
 - Recipe source: Rachel, <https://rachelcooksthai.com/pork-and-tofu-soup/>
-- Recipe adapted from the cited source. Nutrition and GL undetermined; no Recipavo kitchen trial.
+- Recipe adapted from the cited source. Available nutrition values are ingredient-based estimates per serving. GL undetermined; no Recipavo kitchen trial.

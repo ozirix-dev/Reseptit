@@ -44,6 +44,9 @@ ingredients:
   - amount: 8
     unit: "g"
     item: "färsk gräslök"
+carbs_net_per_serving_g: 4.41
+carbs_total_per_serving_g: 4.82
+
 ---
 
 # Kall finsk pepparrotssås
@@ -60,7 +63,7 @@ En frisk pepparrotssås till rostbiff, rökt fisk och rödbetssallad.
 ## Anteckningar
 
 - Kontrollera allergener på förpackningarna.
-- Illustrationen är AI-genererad. Protein och fett är uppskattade värden per portion. Kolhydratvärden saknas. Den glykemiska belastningen kunde inte fastställas.
+- Illustrationen är AI-genererad. Tillgängliga näringsvärden per portion är uppskattningar utifrån ingredienserna. Den glykemiska belastningen kunde inte fastställas.
 - Preparation reference (independently adapted): https://www.valio.fi/reseptit/piparjuurikastike/
 - En annan Valio-källa använder färskriven pepparrot i kall crème fraîche-sås medan den första använder pepparrotspasta. Kryddningen här är en egen anpassning. https://www.valio.fi/reseptit/graavattu-piparjuurilohi/
 - Innehåller **mjölk** (crème fraîche). Använd rengjord pepparrot avsedd som livsmedel och förvara såsen kall.

@@ -1,0 +1,49 @@
+{
+  "batchId": "batch-33326",
+  "calculatedAt": "2027-01-01",
+  "scope": "Puuttuvien makroarvojen täydennys, neljäs erä. Yhdistelmätietueet ja niiden perusteet ovat laskelmatiedostoissa.",
+  "recipes": [
+    {
+      "recipeId": "kylmasavulohilettukakku"
+    },
+    {
+      "recipeId": "lamminsavukirjolohitahna"
+    },
+    {
+      "recipeId": "kylma-piparjuurikastike"
+    },
+    {
+      "recipeId": "perinteinen-vaniljakastike"
+    },
+    {
+      "recipeId": "kesakeitto"
+    },
+    {
+      "recipeId": "kinkkukiusaus"
+    },
+    {
+      "recipeId": "liha-perunasoselaatikko"
+    },
+    {
+      "recipeId": "sienistroganoff"
+    },
+    {
+      "recipeId": "kukkakaali-mantelipihvit"
+    },
+    {
+      "recipeId": "paahdettu-kaali-tahinikastikkeella"
+    },
+    {
+      "recipeId": "palak-chana-pinaattikikherneet"
+    },
+    {
+      "recipeId": "vuohenjuustolla-taytetyt-minipaprikat"
+    },
+    {
+      "recipeId": "uuniperunat-raejuusto-hernetaytteella"
+    },
+    {
+      "recipeId": "gaeng-jued-tofu-porsas"
+    }
+  ]
+}

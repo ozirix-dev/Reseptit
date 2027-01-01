@@ -45,6 +45,9 @@ ingredients:
   - amount: 0.3
     unit: "g"
     item: "salt"
+carbs_net_per_serving_g: 15.01
+carbs_total_per_serving_g: 15.01
+
 ---
 
 # Traditionell finsk vaniljsås
@@ -60,7 +63,7 @@ En slät vaniljsås av mjölk och äggula till blåbärspaj eller äppelsmulpaj.
 
 ## Anteckningar
 
-- Illustrationen är AI-genererad. Protein och fett är uppskattade värden per portion. Kolhydratvärden saknas. Den glykemiska belastningen kunde inte fastställas.
+- Illustrationen är AI-genererad. Tillgängliga näringsvärden per portion är uppskattningar utifrån ingredienserna. Den glykemiska belastningen kunde inte fastställas.
 - Preparation reference: https://www.martat.fi/reseptit/vaniljakastike/
 
 - Ytterligare jämförelse: vaniljsåsen till K-Ruoas kexkorgar använder majsstärkelse och äggulor, medan Marttas recept använder potatismjöl. Mängder och tillagning här är en egen anpassning. https://www.k-ruoka.fi/reseptit/keksikorit

@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "kinkkukiusaus",
   "source_path": "reseptit/paaruoat/kinkkukiusaus.md",
-  "source_sha256": "d699373f08baa13d21c6ef58d8cb127fe34353bb427cab28c92866599717283c",
+  "source_sha256": "5160c8370b40abaf5d3f82b52d2e2b600ed757d3cc6da1034735695b907225db",
   "decision": "approved",
   "reviewed_by": "Chat 3 – käyttäjän 23.11.2026 antaman itsenäisen FI-julkaisutoimeksiannon mukainen toimituksellinen katselmointi; Chat-1:n rajattu vanhemman version katselmointi #854",
   "reviewed_at": "2026-11-23",
@@ -12,7 +12,7 @@
       "https://www.k-ruoka.fi/reseptit/kinkkukiusaus"
     ]
   },
-  "nutrition_evidence": "docs/nutrition/reviews/chat1-five-homefood-withheld-2026-11-22.md",
+  "nutrition_evidence": "docs/nutrition/calculations/kinkkukiusaus.json",
   "checks": {
     "duplicates": {
       "status": "pass",
@@ -36,7 +36,7 @@
     },
     "nutrition": {
       "status": "pass",
-      "notes": "Numeeriset ravinto- ja GK-arvot jätetään tarkoituksella pois; Chat-1:n päähaaraan yhdistetty #855 dokumentoi tätä koskevan riippumattoman WITHHOLD-ratkaisun. Se on sidottu PR #785:n vanhempaan HEADiin ea1009a1b3c6ad0dbd855461cede192109b76c45. Nykyinen reseptilähde sha256 6c7bb9ac4b4e788a36bae0b107f164ad2d9f9e73d8246fd829acd8733120699c muuttaa vain vuoan kapasiteetin (noin 2,5 l -> vähintään 3 l) ja tähteiden jäähdytys-/säilytysohjeen, ei raaka-ainemääriä tai tuotteita. Nykyversioon sidottu riippumaton kuittaus edellytetään ennen nutrition:pass-merkintää; lähdeproxyjen osasummat eivät ole julkaistavia ravintoarvoja. FI-julkaisun 23.11.2026 rajattu PASS: numeeriset makro-, energia- ja GK-arvot jätetään pois, koska hyväksyttyä koko reseptin laskentaa ei ole. Käyttäjän nimenomainen Chat-3:n autonomisen PR-purun toimeksianto; tämä ei tarkoita ravintolaskennan hyväksyntää. Raaka-ainemäärät eivät ole muuttuneet #855:n näyttörajauksesta, ja #855:n rajaus säilyy."
+      "notes": "Makroarvot ovat yleisiin elintarviketietoihin perustuvia arvioita, eivät varmennettuja tuotearvoja. Laskelma ja arvio päivitettiin 2027-01-01."
     },
     "glycemic": {
       "status": "unavailable",
@@ -76,5 +76,15 @@
       "nutrition": "Withheld due to unapproved calculation",
       "glycemic": "Unspecified"
     }
+  },
+  "nutrition_update": {
+    "reviewed_at": "2027-01-01",
+    "reviewer": "Claude-arvioagentti, ei muutoksen tekijä; käynnistetty tekijän istunnosta",
+    "url": "https://github.com/ozirix-dev/Reseptit/pull/1268#issuecomment-8278489819",
+    "head": "b7098a1810f9e508fae19d1dda82808173f0693b",
+    "decision": "PUBLISH_ESTIMATES",
+    "scope": "Neljä makrokenttää ja niihin liittyvä huomautus. Muut tarkistukset säilyvät aiemman arvion mukaisina. Aiempi päätös arvojen pidättämisestä korvautuu.",
+    "calculation_sha256": "4c1480c046553b79476246f07103db9f88869ec9cd12a80d63fda45bddac9a4c",
+    "previous_source_sha256": "d699373f08baa13d21c6ef58d8cb127fe34353bb427cab28c92866599717283c"
   }
 }

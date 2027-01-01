@@ -43,10 +43,10 @@ ingredients:
   - amount: 0.5
     unit: "tsk"
     item: "finrivet citronskal"
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 2.71
+carbs_total_per_serving_g: 3.71
+protein_per_serving_g: 5.54
+fat_per_serving_g: 7.55
 ---
 
 # Minipaprikor fyllda med getost

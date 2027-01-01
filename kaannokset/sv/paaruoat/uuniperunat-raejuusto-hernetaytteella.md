@@ -41,6 +41,11 @@ ingredients:
   - amount: 2
     unit: g
     item: "salt"
+carbs_net_per_serving_g: 43.61
+carbs_total_per_serving_g: 48.06
+protein_per_serving_g: 18.06
+fat_per_serving_g: 2.03
+
 ---
 
 # Bakad potatis med keso och ärter
@@ -59,4 +64,4 @@ Fyll mjuk bakad potatis med keso, kokta ärter, dill och rödlök. Förvara fyll
 - Fyllningen innehåller mjölk. En portion är en potatis och en fjärdedel av fyllningen.
 - Jämförelsekälla för tillagningen: https://www.martat.fi/reseptit/uuniperunat-ja-jarvikalatayte/
 
-- Det gick inte att fastställa tillförlitliga näringsvärden per portion.
+- Tillgängliga näringsvärden per portion är uppskattningar utifrån ingredienserna. Uppskattningen gäller potatis som äts med skalet.

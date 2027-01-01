@@ -40,6 +40,11 @@ ingredients:
   - amount: 2
     unit: g
     item: "suolaa"
+carbs_net_per_serving_g: 43.61
+carbs_total_per_serving_g: 48.06
+protein_per_serving_g: 18.06
+fat_per_serving_g: 2.03
+
 ---
 
 # Uuniperunat raejuusto-hernetäytteellä
@@ -58,4 +63,4 @@ Pehmeän uuniperunan täytteeksi lusikoidaan raejuustoa, kypsiä herneitä, till
 - Täyte sisältää maitoa. Yksi annos on yksi peruna ja neljännes täytteestä.
 - Valmistuksen vertailulähde: https://www.martat.fi/reseptit/uuniperunat-ja-jarvikalatayte/
 
-- Annoksen ravintoarvoja ei voitu määrittää luotettavasti.
+- Saatavilla olevat ravintoarvot ovat ainesosiin perustuvia arvioita annosta kohti. Arvio on laskettu kuorineen syödylle perunalle.

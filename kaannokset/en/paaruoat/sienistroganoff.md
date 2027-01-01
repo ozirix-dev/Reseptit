@@ -13,10 +13,10 @@ time_total_min: 30
 difficulty: "easy"
 main_ingredient: ["herkkusieni","hapankerma"]
 cooking_method: ["haudutus"]
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 7.13
+carbs_total_per_serving_g: 13.49
+protein_per_serving_g: 5.4
+fat_per_serving_g: 10.67
 image:
   src: paaruoat/sienistroganoff.webp
   alt: "Sliced mushrooms in a creamy sauce"
@@ -46,7 +46,7 @@ ingredients:
     item: "vegetarian Worcestershire sauce"
   - amount: 45
     unit: "ml"
-    item: "soured cream"
+    item: "soured cream, about 18% fat"
   - amount: 50
     unit: "ml"
     item: "chopped fresh parsley"

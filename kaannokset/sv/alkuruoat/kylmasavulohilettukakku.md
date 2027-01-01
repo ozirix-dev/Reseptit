@@ -62,7 +62,7 @@ ingredients:
     note: Till smörjning av stekpannan vid behov
   - amount: 230
     unit: g
-    item: naturell färskost
+    item: naturell färskost, cirka 25 % fett
     note: "Till fyllningen; redaktionellt vald bas"
   - amount: 150
     unit: g
@@ -84,6 +84,11 @@ ingredients:
     unit: g
     item: röd fiskrom
     note: "Välj exempelvis regnbågsrom; 100 g är en redaktionell jämförelsemängd. Fiskarten framgår inte av videon"
+carbs_net_per_serving_g: 13.67
+carbs_total_per_serving_g: 14.94
+protein_per_serving_g: 16.29
+fat_per_serving_g: 22.89
+
 ---
 
 # Pannkakstårta med kallrökt lax, gurka och fiskrom
@@ -104,6 +109,6 @@ Denna matiga pannkakstårta för festbordet byggs upp av tunna gräddade pannkak
 - **Redaktionell anpassning, inte ett ordagrant videorecept:** Grundmängderna för pannkakssmeten och tiden för stelning i kylskåp bygger på [Patient.infos pannkakstårta](https://patient.info/recipes/high-protein-recipes/smoked-salmon-crpe-torte). [Yhteishyväs pannkakstårta med rökt lax](https://yhteishyva.fi/reseptit/savulohi-lettukakku/2rs9jtHfzNUnexz7u9F2wk) är avsedd för åtta portioner och innehåller 250 g rökt regnbågslax, 150 g crème fraîche med 28 % fett och 100 g regnbågsrom. Fisken i det jämförelsereceptet är inte den skivade kallrökta lax som används i denna anpassning. [Freespiritfoods recept med rökt lax, gurka och fiskrom](https://freespiritfood.net/2020/12/27/smoked-salmon-with-crepes-cucumber-and-herbed-creme-fraiche-and-caviar/) stöder kombinationen av gurka, dill, krämig fyllning, rökt lax och fiskrom. Mängderna färskost, gurka och dill samt anpassningen av crème fraîche och kallrökt lax till denna lagerstruktur är Kokki-3:s redaktionella uppskattningar av proportionerna, inte mängder hämtade från videorna.
 - **Redaktionell anpassning:** Recipavo har varken tillagat eller smakat denna receptversion. Kokki-3 granskade proportionerna för åtta portioner redaktionellt den 21 november 2026, men de ursprungliga mängderna och fyllningens exakta sammansättning i Facebook-videon är okända. De publicerade mängderna tillhör en självständig, källbaserad anpassning.
 - **Illustration:** Bilden är en AI-genererad illustration, inte en stillbild från videon eller ett fotografi av en tillagad tårta. Den visar pannkakorna, gurk- och dillfyllningen, laxskivorna och den orange romgarnering som verifierats i videon. Källbilden finns i GitHub och dess SHA-256 har verifierats separat. Det privata R2-källpaketet med 396 bilder förblir oförändrat.
-- **Näringsvärden och glykemisk belastning:** Ingen reproducerbar näringsberäkning har gjorts för denna receptversion, och därför publiceras inga numeriska näringsvärden. Glykemisk belastning: inte fastställd. Detta recept är varken keto eller glutenfritt.
+- **Näringsvärden och glykemisk belastning:** Tillgängliga näringsvärden per portion är uppskattningar utifrån ingredienserna. Glykemisk belastning: inte fastställd. Detta recept är varken keto eller glutenfritt.
 - **Allergener:** Fisk, mjölk, ägg och vete (gluten).
 - **Säkerhet för fisk och fiskrom:** Kallrökt lax och i synnerhet opastöriserad fiskrom är risklivsmedel med avseende på listeria. Gravida, äldre personer och personer med nedsatt immunförsvar bör inte äta dessa produkter som de är utan upphettning. Förvara helst produkterna vid 0–3 °C, följ sista förbrukningsdagen och använd innehållet i öppnade förpackningar så snart som möjligt. Frysning avdödar inte listeria. Den kalla tårtan är inte lämplig för riskgrupperna i denna form. [Finländska Livsmedelsverket: Listeria](https://www.ruokavirasto.fi/elintarvikkeet/ohjeita-kuluttajille/ruokamyrkytykset/ruokamyrkytyksia-aiheuttavia-bakteereja/listeria/) och [förvaringsanvisningar för fisk](https://www.ruokavirasto.fi/elintarvikkeet/ohjeita-kuluttajille/kasittely-ja-sailyttaminen/hygienia-kotikeittiossa/kala/mikrobiologiset-vaarat-ja-muut-riskit/).

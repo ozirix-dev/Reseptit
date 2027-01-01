@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "kylmasavulohilettukakku",
   "source_path": "reseptit/alkuruoat/kylmasavulohilettukakku.md",
-  "source_sha256": "f9735711367201970cc58c8395149b52ec1f97a2990648a68b4220898e72e032",
+  "source_sha256": "12443341e80bb7252dda642a437810df008c5568fcb6560845f0096a87dd8903",
   "decision": "approved",
   "reviewed_by": "ChatGPT Chat 4 (videohavainnot) ja Kokki-3 (toimituksellinen määräarvio)",
   "reviewed_at": "2026-11-21",
@@ -15,7 +15,7 @@
       "https://freespiritfood.net/2020/12/27/smoked-salmon-with-crepes-cucumber-and-herbed-creme-fraiche-and-caviar/"
     ]
   },
-  "nutrition_evidence": "docs/nutrition/reviews/kylmasavulohilettukakku.md",
+  "nutrition_evidence": "docs/nutrition/calculations/kylmasavulohilettukakku.json",
   "checks": {
     "duplicates": {
       "status": "pass",
@@ -39,7 +39,7 @@
     },
     "nutrition": {
       "status": "pass",
-      "notes": "Numeroarvot pidätetty dokumentoidusti tämän päivitetyn 13-rivisen, 150 g ranskankermaa ja 250 g kylmäsavulohta sisältävän sovituksen osalta: raaka-aineiden Fineli/AFCD-vastaavuuksia ja laskennan JSON-evidenssiä ei vielä ole. Puuttuvat arvot eivät ole nollia."
+      "notes": "Makroarvot ovat yleisiin elintarviketietoihin perustuvia arvioita, eivät varmennettuja tuotearvoja. Laskelma ja arvio päivitettiin 2027-01-01."
     },
     "glycemic": {
       "status": "unavailable",
@@ -82,5 +82,15 @@
     "delta": "Työvaiheessa 4 savulohiviipale täsmennettiin ainesluetteloa vastaavaksi kylmäsavulohiviipaleeksi. Alkuperäinen katselmus, turvallisuusohje ja ravinto/GK-pidätys säilyvät.",
     "independent_delta_review": "Misc RH261-MISC-KIELIPORTIT-KOLME, PASS 4/4",
     "reference": "https://github.com/ozirix-dev/ReportHub/blob/3ea8281e850f088fda9a62b54d604cf1d0cfa059/reports/active/2026-11-29-recipavo-tuotannon-reseptimaara.md#kolmannen-kielier%C3%A4n-lukukatselmus-ja-reseptijonon-uudet-p%C3%A4%C3%A4t%C3%B6kset"
+  },
+  "nutrition_update": {
+    "reviewed_at": "2027-01-01",
+    "reviewer": "Claude-arvioagentti, ei muutoksen tekijä; käynnistetty tekijän istunnosta",
+    "url": "https://github.com/ozirix-dev/Reseptit/pull/1268#issuecomment-8278489819",
+    "head": "b7098a1810f9e508fae19d1dda82808173f0693b",
+    "decision": "PUBLISH_ESTIMATES",
+    "scope": "Neljä makrokenttää ja niihin liittyvä huomautus. Muut tarkistukset säilyvät aiemman arvion mukaisina. Aiempi päätös arvojen pidättämisestä korvautuu.",
+    "calculation_sha256": "771878b8b58944e53e1dead984bc7e63d956f33a33cf8d2fc8b51be14a9bc23e",
+    "previous_source_sha256": "f9735711367201970cc58c8395149b52ec1f97a2990648a68b4220898e72e032"
   }
 }

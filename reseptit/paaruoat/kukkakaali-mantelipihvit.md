@@ -12,10 +12,10 @@ time_total_min: 35
 difficulty: "helppo"
 main_ingredient: ["kukkakaali","manteli"]
 cooking_method: ["paistaminen"]
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 10.36
+carbs_total_per_serving_g: 13.82
+protein_per_serving_g: 9.53
+fat_per_serving_g: 17.28
 image:
   src: paaruoat/kukkakaali-mantelipihvit.webp
   alt: "Kullanruskeita kukkakaalipihvejä, joista yksi on halkaistu"

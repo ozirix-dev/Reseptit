@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "kylma-piparjuurikastike",
   "source_path": "reseptit/alkuruoat/kylma-piparjuurikastike.md",
-  "source_sha256": "f0a40277eca8531459f0a313807039044b3c86267334a9703ac7bc43b4196002",
+  "source_sha256": "33a55752106b517321bac81acb3ac9fe81d9753727852695177f7eca408d20f1",
   "decision": "approved",
   "reviewed_by": "Chat-2",
   "reviewed_at": "2026-11-25",
@@ -37,7 +37,7 @@
     },
     "nutrition": {
       "status": "pass",
-      "notes": "Kanoninen laskenta tarkistettu. 12-prosenttisen crème fraîchen merkinnästä puuttuvat kuitu ja polyolit. Proteiini ja rasva kattavat kaikki ainekset. Chat-2 varmisti tämän ravintopäätöksen katselmoidulle versiolle."
+      "notes": "Makroarvot ovat yleisiin elintarviketietoihin perustuvia arvioita, eivät varmennettuja tuotearvoja. Laskelma ja arvio päivitettiin 2027-01-01."
     },
     "glycemic": {
       "status": "unavailable",
@@ -86,29 +86,29 @@
         "path": "reseptit/alkuruoat/kylma-piparjuurikastike.md",
         "language": "fi",
         "slug": "kylma-piparjuurikastike",
-        "sha256": "f0a40277eca8531459f0a313807039044b3c86267334a9703ac7bc43b4196002",
-        "semantic_sha256": "b4fa04ef5a1b8eec6a51073527c095024962574a936b528561315f4c3e6cdda9"
+        "sha256": "33a55752106b517321bac81acb3ac9fe81d9753727852695177f7eca408d20f1",
+        "semantic_sha256": "1c3e9a08f8b6656696436274b7e6db7ff4837c9af751b3ce178eff8ac702b5f6"
       },
       {
         "path": "kaannokset/en/alkuruoat/kylma-piparjuurikastike.md",
         "language": "en",
         "slug": "kylma-piparjuurikastike-en",
-        "sha256": "e93cfda9016d7ff85d37fe1ed34150522cdad639e597f413fd8f78ea426cd95b",
-        "semantic_sha256": "aeb875f7219bc1af06ef70f14901a3d706ecce2f83a45943a7ae753b5594bd4e"
+        "sha256": "2571b928a20b3c0129f428ff1f6a721a974c260e1199b3bce82613ec437a1a6b",
+        "semantic_sha256": "01463d20609007ef6e5b35f18cc88fea6bda8d5cb8d863e0cd60ecce41569438"
       },
       {
         "path": "kaannokset/sv/alkuruoat/kylma-piparjuurikastike.md",
         "language": "sv",
         "slug": "kylma-piparjuurikastike-sv",
-        "sha256": "ad7d1be7e09236a64464ff90a11677fea62332ad4ee2dc0ea4a0957a6dfcd1be",
-        "semantic_sha256": "ec90c3c7cca57433311d8ff4a2f4a0685278fc0b40a73e09ab39dbbe5d526de5"
+        "sha256": "7a1e559704041cd409f9013587b2262f6492aabbc628e2d362acb770820ee203",
+        "semantic_sha256": "2dc7a818fe55cdce40c851ff487136977a845feceb236dc0b70b701e9079451e"
       },
       {
         "path": "kaannokset/th/alkuruoat/kylma-piparjuurikastike.md",
         "language": "th",
         "slug": "kylma-piparjuurikastike-th",
-        "sha256": "c4abf97d1b3ad84c275ac2f9a510de114d5bf4cb101e7ed6f514773d6032e8b1",
-        "semantic_sha256": "554cda2db80553a97eb96b2e6f6b2315b6da2e1e38f2e5f2c29ea4c45d3b33fc"
+        "sha256": "cce0b90985543f2af2c8131bb1f422c80fcbd31da1eaf63f7c4a6199efcf991b",
+        "semantic_sha256": "03bd42e57bb664d1cfc94a543f999ee59fa18076634d33e909e728463ffe555b"
       }
     ],
     "nutrition_sha256": "755f66ef34901d24f419f9ad0c55f24f633e2f6b86a91909ad592edbadc423e4",
@@ -121,5 +121,15 @@
     "reviewed_head": "a4fe57938bd3189032a0b7109fc25016391e5fc2",
     "reference": "https://github.com/ozirix-dev/Reseptit/pull/993#issuecomment-7154350144",
     "decision": "pass"
+  },
+  "nutrition_update": {
+    "reviewed_at": "2027-01-01",
+    "reviewer": "Claude-arvioagentti, ei muutoksen tekijä; käynnistetty tekijän istunnosta",
+    "url": "https://github.com/ozirix-dev/Reseptit/pull/1268#issuecomment-8278489819",
+    "head": "b7098a1810f9e508fae19d1dda82808173f0693b",
+    "decision": "PUBLISH_ESTIMATES",
+    "scope": "Neljä makrokenttää ja niihin liittyvä huomautus. Muut tarkistukset säilyvät aiemman arvion mukaisina. Aiempi päätös arvojen pidättämisestä korvautuu.",
+    "calculation_sha256": "0474457dd1a5b09cfd9da89b6fae08e3f84bed6fcd83880c83e57f88b9382e33",
+    "previous_source_sha256": "f0a40277eca8531459f0a313807039044b3c86267334a9703ac7bc43b4196002"
   }
 }

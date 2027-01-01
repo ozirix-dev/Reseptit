@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "kesakeitto",
   "source_path": "reseptit/paaruoat/kesakeitto.md",
-  "source_sha256": "5722d8fc2c3097f7bd96ec5a7a816f2df87d016e0920883661668691c144254e",
+  "source_sha256": "732d940d360c9d18776a267f3b217f9043c24c28f411d03755fa72c984f42814",
   "decision": "approved",
   "reviewed_by": "Chat-1 – FI-julkaisupäätös 23.11.2026; riippumaton Chat-6:n nykyversion sisällöllinen katselmointi",
   "reviewed_at": "2026-11-23",
@@ -12,7 +12,7 @@
       "https://www.martat.fi/reseptit/kesakeitto/"
     ]
   },
-  "nutrition_evidence": "docs/nutrition/reviews/chat1-five-homefood-withheld-2026-11-22.md",
+  "nutrition_evidence": "docs/nutrition/calculations/kesakeitto.json",
   "checks": {
     "duplicates": {
       "status": "pass",
@@ -36,7 +36,7 @@
     },
     "nutrition": {
       "status": "pass",
-      "notes": "PASS koskee VAIN numeeristen ravintoarvojen tietoista poisjättöä nykyisen FI-SHA:n a43a0dfe31b1e9b2f567b601be66e0b818b40c0731e8a372062b2ba333fb25af julkaisuehdokkaasta, ei laskettuja arvoja eikä koko reseptin julkaisupäätöstä. Riippumaton Chat-6:n SHA-sidottu lähde-, valmistus- ja ravintonäytön rajauskatselmointi 22.11.2026: https://github.com/ozirix-dev/Reseptit/pull/787#issuecomment-7080300417 (poisjättö PASS). Chat-1:n aiempi #855 osoittaa valitun menettelyn ja vanhan version tuotekohtaiset puutteet: docs/nutrition/reviews/chat1-five-homefood-withheld-2026-11-22.md. Nykyversiossa 400 g 1,5 % maitoa on täsmennetty, mutta kevätsipulin täydet koostumustiedot ja perunan/herneiden lähde- ja saantoerot puuttuvat edelleen; reseptin 4 makrokenttää ja energia ovat kokonaan poissa. Null/puuttuva ei ole nolla. Numeeristen makrojen julkaiseminen edelleen HOLD. Tämä tarkistus ei muodosta decision:approved-hyväksyntää. 23.11.2026 FI-julkaisuversiossa kaikki numeeriset ravintokentät ja energia pysyvät poissa. Julkaisun uutta SHA-256:ta 5722d8fc2c3097f7bd96ec5a7a816f2df87d016e0920883661668691c144254e ei pidä tulkita uudeksi laskentahyväksynnäksi: 22.11.2026 Chat-6:n riippumaton arvio koski täysin samoja 11 punnittua ainesriviä ja annosmäärää."
+      "notes": "Makroarvot ovat yleisiin elintarviketietoihin perustuvia arvioita, eivät varmennettuja tuotearvoja. Laskelma ja arvio päivitettiin 2027-01-01."
     },
     "glycemic": {
       "status": "unavailable",
@@ -95,5 +95,15 @@
       "glycemic": "unavailable",
       "image": "SHA-locked AI illustration"
     }
+  },
+  "nutrition_update": {
+    "reviewed_at": "2027-01-01",
+    "reviewer": "Claude-arvioagentti, ei muutoksen tekijä; käynnistetty tekijän istunnosta",
+    "url": "https://github.com/ozirix-dev/Reseptit/pull/1268#issuecomment-8278489819",
+    "head": "b7098a1810f9e508fae19d1dda82808173f0693b",
+    "decision": "PUBLISH_ESTIMATES",
+    "scope": "Neljä makrokenttää ja niihin liittyvä huomautus. Muut tarkistukset säilyvät aiemman arvion mukaisina. Aiempi päätös arvojen pidättämisestä korvautuu.",
+    "calculation_sha256": "07444cbb2b71207b4363fd5b3982cee35b2c0e3d8047ccf26ff6fb52551f3178",
+    "previous_source_sha256": "5722d8fc2c3097f7bd96ec5a7a816f2df87d016e0920883661668691c144254e"
   }
 }

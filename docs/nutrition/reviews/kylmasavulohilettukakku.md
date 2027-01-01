@@ -12,6 +12,11 @@ Päiväys 21.11.2026. Tarkastaja: ChatGPT Chat 4 (tekoälyn lähde- ja videohava
 
 ## Ravintolaskennan tila
 
+**Päivitys 1.1.2027:** alla oleva pidätys on korvattu. Tuorejuuston rasvapitoisuus on
+täsmennetty noin 25 prosenttiin, ja arvot on laskettu uudesta ainesosaluettelosta.
+Laskelma: `docs/nutrition/calculations/kylmasavulohilettukakku.json`. GK on yhä
+määrittämättä. Alla on aiempi kirjaus historiana.
+
 **WITHHELD_SOURCE_INCOMPLETE.** Kaikki neljä numeerista makrokenttää jätetään tyhjiksi. Ei laskettua hiilihydraattien netto-/kokonaismäärää, proteiinia eikä rasvaa.
 
 Aikaisempi 14 ainesrivin malli ei vastaa käyttäjän videota. Uudessa 13 rivin sovituksessa on mm. 100 g mätikoriste, 150 g ranskankermaa, 150 g kurkkua ja 250 g lohiviipaleita. Tarkkaa koostumusta tai raaka-aineiden vastaavuuksia (Fineli/AFCD) ei ole vielä todennettu. Aikaisemmasta reseptistä ei saa kierrättää ravintoarviota. Määrät, tuotekohtaiset rasva- ja hiilihydraattiarvot, kuitu ja mahdolliset yksikkömuunnokset on sidottava uuteen reseptiversioon ennen numeerista laskentaa.
