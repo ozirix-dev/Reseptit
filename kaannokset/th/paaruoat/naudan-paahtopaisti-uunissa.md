@@ -19,7 +19,7 @@ tags:
 - uuniruoka
 image:
   src: paaruoat/naudan-paahtopaisti-uunissa.webp
-  alt: เนื้อย่างสไลด์ ไธม์ และกระเทียมบนจานสีอ่อน
+  alt: เนื้ออบหั่นเป็นแผ่น ไธม์ และกระเทียมบนจานสีอ่อน
   width: 1600
   height: 900
 ingredients:

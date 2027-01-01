@@ -37,7 +37,7 @@ ingredients:
   note: in thin slices, 60 g per half roll
 - amount: 80
   unit: g
-  item: sour cream
+  item: smetana (cultured sour cream)
 - amount: 40
   unit: g
   item: mayonnaise

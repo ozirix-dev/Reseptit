@@ -32,7 +32,7 @@ ingredients:
   note: 4 × 60 g i tunna skivor
 - amount: 200
   unit: g
-  item: rågbröd
+  item: rågformbröd
   note: 4 skivor, ca 50 g/skiva
 - amount: 80
   unit: g

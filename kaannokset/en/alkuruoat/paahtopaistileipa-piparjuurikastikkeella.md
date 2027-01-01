@@ -32,11 +32,11 @@ ingredients:
   note: 4 × 60 g in thin slices
 - amount: 200
   unit: g
-  item: rye bread
+  item: rye loaf bread
   note: 4 slices, about 50 g/slice
 - amount: 80
   unit: g
-  item: sour cream
+  item: smetana (cultured sour cream)
 - amount: 40
   unit: g
   item: mayonnaise
