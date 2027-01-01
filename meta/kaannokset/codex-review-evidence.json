@@ -8635,7 +8635,7 @@
   },
   "sichuan-hot-pot:sv": {
     "source_hash": "67f811c58c74d08d84c5819eb9f778c656dc520479beaa85cddd4817605c31d0",
-    "translation_hash": "388a08b889329890751ac0858c34a158ec7cbd230264de013a4d7aa6de1b6c47",
+    "translation_hash": "30f65484d534e9cc6bea9ee55647fa63e7601eeb06fb5a5ac25ad19d199906e4",
     "reviewed_at": "2027-01-01",
     "reference": "https://github.com/ozirix-dev/Reseptit/pull/1258#issuecomment-8270698962",
     "outcome": "pass",
