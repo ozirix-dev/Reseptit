@@ -17,7 +17,7 @@
       "edibleFraction": 1,
       "edibleEvidence": "The listed amount is taken as the edible amount.",
       "retainedFraction": 1,
-      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a raw-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
       "record": {
         "id": "fineli-300-release-20",
         "name": "PORKKANA",
@@ -53,14 +53,14 @@
       "amount": 120,
       "unit": "g",
       "state": "raw-fineli-156",
-      "matchEvidence": "RIISI PUUROUTUVA + F007682 polyol reference: Fineli 156 leaves polyols blank. AFCD Release 3 F007682 (Rice, white, uncooked) reports the same available carbohydrate with and without sugar alcohols, a difference of 0 g/100 g, and is used as the polyol reference for this food. Carbohydrate, fibre, protein and fat are Fineli 156 values.",
+      "matchEvidence": "RIISI PUUROUTUVA + AFCD F007682 polyol reference: Fineli 156 leaves polyols blank. AFCD Release 3 F007682 (Rice, white, uncooked) reports the same available carbohydrate with and without sugar alcohols, a difference of 0 g/100 g, and is used as the polyol reference for this food. Carbohydrate, fibre, protein and fat are Fineli 156 values.",
       "edibleFraction": 1,
       "edibleEvidence": "The listed amount is taken as the edible amount.",
       "retainedFraction": 1,
-      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a raw-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
       "record": {
         "id": "fineli-156-with-afcd-F007682-polyol-2027-01-01",
-        "name": "RIISI PUUROUTUVA + F007682 polyol reference",
+        "name": "RIISI PUUROUTUVA + AFCD F007682 polyol reference",
         "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/156",
         "retrievedAt": "2027-01-01",
         "licence": "THL, Fineli Release 20, CC BY 4.0; FSANZ AFCD Release 3, CC BY-SA 3.0 Australia, for the polyol reference",
@@ -109,7 +109,7 @@
       "edibleFraction": 1,
       "edibleEvidence": "The listed amount is taken as the edible amount.",
       "retainedFraction": 1,
-      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a raw-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
       "record": {
         "id": "fineli-689-release-20",
         "name": "MAITO, TÄYSMAITO, D-VITAMIINIA 1 UG",
@@ -151,7 +151,7 @@
       "edibleFraction": 1,
       "edibleEvidence": "The listed amount is taken as the edible amount.",
       "retainedFraction": 1,
-      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a raw-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
       "record": {
         "id": "fineli-858-release-20",
         "name": "KANANMUNA, KUORETON",
@@ -191,7 +191,7 @@
       "edibleFraction": 1,
       "edibleEvidence": "The listed amount is taken as the edible amount.",
       "retainedFraction": 1,
-      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a raw-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
       "record": {
         "id": "fineli-3-release-20",
         "name": "SIIRAPPI",
@@ -291,7 +291,7 @@
       "edibleFraction": 1,
       "edibleEvidence": "The listed amount is taken as the edible amount.",
       "retainedFraction": 1,
-      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a raw-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
       "record": {
         "id": "afcd-F006118-release-3",
         "name": "Nutmeg, dried, ground",

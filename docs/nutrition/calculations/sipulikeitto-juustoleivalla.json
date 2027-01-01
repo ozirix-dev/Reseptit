@@ -17,7 +17,7 @@
       "edibleFraction": 1,
       "edibleEvidence": "The listed amount is taken as the edible amount.",
       "retainedFraction": 1,
-      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a raw-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
       "record": {
         "id": "fineli-335-release-20",
         "name": "SIPULI, KELTASIPULI",
@@ -97,7 +97,7 @@
       "edibleFraction": 1,
       "edibleEvidence": "The listed amount is taken as the edible amount.",
       "retainedFraction": 1,
-      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a raw-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
       "record": {
         "id": "fineli-29026-release-20",
         "name": "KASVISLIEMI, LAIMENNETTU",
@@ -137,7 +137,7 @@
       "edibleFraction": 1,
       "edibleEvidence": "The listed amount is taken as the edible amount.",
       "retainedFraction": 1,
-      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a raw-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
       "record": {
         "id": "fineli-110-release-20",
         "name": "JAUHO, VEHNÄJAUHO, PUOLIKARKEA",
@@ -177,7 +177,7 @@
       "edibleFraction": 1,
       "edibleEvidence": "The listed amount is taken as the edible amount.",
       "retainedFraction": 1,
-      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a raw-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
       "record": {
         "id": "afcd-F006618-release-3",
         "name": "Pepper, black, ground",
@@ -207,7 +207,7 @@
       "edibleFraction": 1,
       "edibleEvidence": "The listed amount is taken as the edible amount.",
       "retainedFraction": 1,
-      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a raw-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
       "record": {
         "id": "fineli-1309-release-20",
         "name": "VAALEA LEIPÄ, PATONKI/RANSKANLEIPÄ, VESI, VEHNÄJAUHO, TEOLLINEN",
@@ -247,7 +247,7 @@
       "edibleFraction": 1,
       "edibleEvidence": "The listed amount is taken as the edible amount.",
       "retainedFraction": 1,
-      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a raw-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
       "record": {
         "id": "fineli-642-release-20",
         "name": "JUUSTO, EMMENTALJUUSTO, RASVAA 27-30 %, PUNALEIMA",

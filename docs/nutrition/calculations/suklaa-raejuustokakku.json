@@ -17,7 +17,7 @@
       "edibleFraction": 1,
       "edibleEvidence": "The listed amount is taken as the edible amount.",
       "retainedFraction": 1,
-      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a raw-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
       "record": {
         "id": "fineli-649-release-20",
         "name": "RAEJUUSTO, RASVAA 2-5 %",
@@ -57,7 +57,7 @@
       "edibleFraction": 1,
       "edibleEvidence": "The listed amount is taken as the edible amount.",
       "retainedFraction": 1,
-      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a raw-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
       "record": {
         "id": "fineli-32201-release-20",
         "name": "JOGURTTI, TURKKILAINEN/KREIKKALAINEN, RASVAA 10 %",
@@ -97,7 +97,7 @@
       "edibleFraction": 1,
       "edibleEvidence": "The listed amount is taken as the edible amount.",
       "retainedFraction": 1,
-      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a raw-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
       "record": {
         "id": "fineli-858-release-20",
         "name": "KANANMUNA, KUORETON",
@@ -137,7 +137,7 @@
       "edibleFraction": 1,
       "edibleEvidence": "The listed amount is taken as the edible amount.",
       "retainedFraction": 1,
-      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a raw-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
       "record": {
         "id": "fineli-20-release-20",
         "name": "KAAKAOJAUHE, EI LISÄTTYÄ SOKERIA",
@@ -173,14 +173,14 @@
       "amount": 63,
       "unit": "g",
       "state": "raw-fineli-4",
-      "matchEvidence": "HUNAJA + F004380 polyol reference: Fineli 4 leaves polyols blank. AFCD Release 3 F004380 (Honey) reports the same available carbohydrate with and without sugar alcohols, a difference of 0 g/100 g, and is used as the polyol reference for this food. Carbohydrate, fibre, protein and fat are Fineli 4 values.",
+      "matchEvidence": "HUNAJA + AFCD F004380 polyol reference: Fineli 4 leaves polyols blank. AFCD Release 3 F004380 (Honey) reports the same available carbohydrate with and without sugar alcohols, a difference of 0 g/100 g, and is used as the polyol reference for this food. Carbohydrate, fibre, protein and fat are Fineli 4 values.",
       "edibleFraction": 1,
       "edibleEvidence": "The listed amount is taken as the edible amount.",
       "retainedFraction": 1,
-      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a raw-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
       "record": {
         "id": "fineli-4-with-afcd-F004380-polyol-2027-01-01",
-        "name": "HUNAJA + F004380 polyol reference",
+        "name": "HUNAJA + AFCD F004380 polyol reference",
         "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/4",
         "retrievedAt": "2027-01-01",
         "licence": "THL, Fineli Release 20, CC BY 4.0; FSANZ AFCD Release 3, CC BY-SA 3.0 Australia, for the polyol reference",

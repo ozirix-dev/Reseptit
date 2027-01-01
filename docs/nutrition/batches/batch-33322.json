@@ -4,6 +4,12 @@
   "scope": "Puuttuvien makroarvojen täydennys, erä 2/3. Yhdistelmätietueet ja niiden perusteet ovat laskelmatiedostoissa.",
   "recipes": [
     {
+      "recipeId": "ruislimppu-hapanjuurella"
+    },
+    {
+      "recipeId": "pehmeat-pretzelit"
+    },
+    {
       "recipeId": "hernepestopasta"
     },
     {
@@ -71,18 +77,6 @@
     },
     {
       "recipeId": "japanilainen-sunomono"
-    },
-    {
-      "recipeId": "kesakeitto"
-    },
-    {
-      "recipeId": "kinkkukiusaus"
-    },
-    {
-      "recipeId": "liha-perunasoselaatikko"
-    },
-    {
-      "recipeId": "savolainen-muikkukukko"
     }
   ]
 }

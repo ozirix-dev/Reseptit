@@ -47,11 +47,6 @@ ingredients:
   - amount: 1
     unit: "g"
     item: "black pepper"
-carbs_net_per_serving_g: 28.91
-carbs_total_per_serving_g: 31.53
-protein_per_serving_g: 19.03
-fat_per_serving_g: 18.97
-
 ---
 
 # Finnish Beef and Mashed Potato Bake
@@ -69,5 +64,5 @@ An everyday Finnish bake of buttery mashed potatoes layered with fully cooked be
 ## Notes
 
 - Contains milk. Cook the beef thoroughly; cool leftovers promptly in shallow containers and refrigerate below +6°C.
-- The image is an AI-generated illustration. Recipavo has not tested the recipe in its own kitchen. Available nutrition values are ingredient-based estimates per serving. Glycemic load has not been determined, and no gluten-free claim has been approved.
+- The image is an AI-generated illustration. Recipavo has not tested the recipe in its own kitchen, and there is no approved nutrition calculation for the whole recipe. Numerical nutrition values are omitted, glycemic load has not been determined, and no gluten-free claim has been approved.
 - Original adaptation based on: [K-Ruoka](https://www.k-ruoka.fi/reseptit/liha-perunasoselaatikko) · [Valio](https://www.valio.fi/reseptit/liha-perunasoselaatikko/)

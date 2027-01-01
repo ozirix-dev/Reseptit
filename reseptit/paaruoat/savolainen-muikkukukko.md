@@ -48,10 +48,10 @@ image:
   alt: "Auki leikattu muikkukukko, jossa näkyy tumma ruiskuori ja kerroksittainen kalatäyte"
   width: 1536
   height: 1024
-carbs_net_per_serving_g: 38.54
-carbs_total_per_serving_g: 45.3
-protein_per_serving_g: 25.98
-fat_per_serving_g: 22.13
+carbs_net_per_serving_g: null
+carbs_total_per_serving_g: null
+protein_per_serving_g: null
+fat_per_serving_g: null
 ---
 
 # Savolainen muikkukukko
@@ -76,4 +76,4 @@ Pitkä haudutus kypsentää pienet muikut ja siankyljen paksun ruiskuoren sisäl
 
 Ohje on sovellettu [Opetushallituksen harjoitusohjeesta](https://www.oph.fi/sites/default/files/documents/kalasta-on-moneksi.pdf). Kypsennysraja ja tähteiden käsittely perustuvat Ruokaviraston [lihaohjeeseen](https://www.ruokavirasto.fi/elintarvikkeet/ohjeita-kuluttajille/kasittely-ja-sailyttaminen/hygienia-kotikeittiossa/liha/) ja [säilytysohjeeseen](https://www.ruokavirasto.fi/elintarvikkeet/ohjeita-kuluttajille/kasittely-ja-sailyttaminen/lampotila/tietoa-elintarvikkeiden-sailytysajoista/).
 
-Saatavilla olevat ravintoarvot ovat ainesosiin perustuvia arvioita annosta kohti. **GK ei ole määritetty.** Kuva on reseptiä varten tehty kuvitus.
+Ravintoarvoja ei ole määritetty. **GK ei ole määritetty.** Kuva on reseptiä varten tehty kuvitus.

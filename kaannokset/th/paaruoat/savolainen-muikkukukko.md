@@ -49,10 +49,10 @@ image:
   alt: "พายปลาเวนเดซหั่นเป็นชิ้น เผยเปลือกแป้งไรย์สีเข้มและปลาตัวเล็กเรียงเป็นชั้น"
   width: 1536
   height: 1024
-carbs_net_per_serving_g: 38.54
-carbs_total_per_serving_g: 45.3
-protein_per_serving_g: 25.98
-fat_per_serving_g: 22.13
+carbs_net_per_serving_g: null
+carbs_total_per_serving_g: null
+protein_per_serving_g: null
+fat_per_serving_g: null
 ---
 
 # พายปลาเวนเดซแบบซาโว (มุยกุกุกโกะ)
@@ -77,4 +77,4 @@ fat_per_serving_g: 22.13
 
 [แบบฝึกหัดการทำอาหารของสำนักงานการศึกษาแห่งชาติฟินแลนด์](https://www.oph.fi/sites/default/files/documents/kalasta-on-moneksi.pdf) · [คำแนะนำของสำนักงานอาหารฟินแลนด์เรื่องการปรุงเนื้อ](https://www.ruokavirasto.fi/elintarvikkeet/ohjeita-kuluttajille/kasittely-ja-sailyttaminen/hygienia-kotikeittiossa/liha/) · [การเก็บรักษาอาหาร](https://www.ruokavirasto.fi/elintarvikkeet/ohjeita-kuluttajille/kasittely-ja-sailyttaminen/lampotila/tietoa-elintarvikkeiden-sailytysajoista/)
 
-ข้อมูลโภชนาการที่แสดงเป็นค่าประมาณต่อหนึ่งที่จากส่วนผสม ยังไม่ได้กำหนดค่าภาระน้ำตาล ภาพเป็นภาพประกอบที่จัดทำขึ้นสำหรับสูตรนี้
+ยังไม่ได้กำหนดค่าทางโภชนาการและค่าภาระน้ำตาล ภาพเป็นภาพประกอบที่จัดทำขึ้นสำหรับสูตรนี้

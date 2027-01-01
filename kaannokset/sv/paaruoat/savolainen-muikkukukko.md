@@ -49,10 +49,10 @@ image:
   alt: "Skivad siklöjekukko med mörk rågskorpa och flera lager små fiskar"
   width: 1536
   height: 1024
-carbs_net_per_serving_g: 38.54
-carbs_total_per_serving_g: 45.3
-protein_per_serving_g: 25.98
-fat_per_serving_g: 22.13
+carbs_net_per_serving_g: null
+carbs_total_per_serving_g: null
+protein_per_serving_g: null
+fat_per_serving_g: null
 ---
 
 # Savolaxisk siklöjekukko
@@ -77,4 +77,4 @@ Små siklöjor och sidfläsk tillagas långsamt inuti ett tjockt rågskal. Skär
 
 [Utbildningsstyrelsens övningsrecept](https://www.oph.fi/sites/default/files/documents/kalasta-on-moneksi.pdf) · [Livsmedelsverkets råd om tillagning av kött](https://www.ruokavirasto.fi/elintarvikkeet/ohjeita-kuluttajille/kasittely-ja-sailyttaminen/hygienia-kotikeittiossa/liha/) · [förvaring av mat](https://www.ruokavirasto.fi/elintarvikkeet/ohjeita-kuluttajille/kasittely-ja-sailyttaminen/lampotila/tietoa-elintarvikkeiden-sailytysajoista/)
 
-Tillgängliga näringsvärden per portion är uppskattningar utifrån ingredienserna. Glykemisk belastning har inte fastställts. Bilden är en illustration som har tagits fram för receptet.
+Näringsvärden och glykemisk belastning har inte fastställts. Bilden är en illustration som har tagits fram för receptet.

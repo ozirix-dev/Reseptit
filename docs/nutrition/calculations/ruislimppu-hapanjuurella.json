@@ -2,7 +2,7 @@
   "recipeId": "ruislimppu-hapanjuurella",
   "sourceHash": "b914e08807f2bca50b6ddc57de41fab51d5db3e5f79a96c931a5f18a95d246da",
   "calculatedAt": "2027-01-01",
-  "batchId": "batch-33321",
+  "batchId": "batch-33322",
   "servings": 32,
   "scope": "Raw-ingredient estimate for the recipe as published, divided into equal servings. Generic food rows represent unnamed products. Kitchen measures, cooking losses and serving yield were not weighed.",
   "reviewerStatus": "AUTOMATED ONLY",
@@ -17,7 +17,7 @@
       "edibleFraction": 0.5,
       "edibleEvidence": "Starter counted as half whole-grain rye flour and half water, a 100 % hydration assumption.",
       "retainedFraction": 1,
-      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a raw-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
       "record": {
         "id": "fineli-100-release-20",
         "name": "JAUHO, RUISJAUHO, TÄYSJYVÄJAUHO",
@@ -77,7 +77,7 @@
       "edibleFraction": 1,
       "edibleEvidence": "The listed amount is taken as the edible amount.",
       "retainedFraction": 1,
-      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a raw-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
       "record": {
         "id": "fineli-100-release-20",
         "name": "JAUHO, RUISJAUHO, TÄYSJYVÄJAUHO",
@@ -157,7 +157,7 @@
       "edibleFraction": 1,
       "edibleEvidence": "The listed amount is taken as the edible amount.",
       "retainedFraction": 1,
-      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a raw-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
       "record": {
         "id": "fineli-100-release-20",
         "name": "JAUHO, RUISJAUHO, TÄYSJYVÄJAUHO",

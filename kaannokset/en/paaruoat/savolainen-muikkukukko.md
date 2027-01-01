@@ -49,10 +49,10 @@ image:
   alt: "A sliced vendace pie with a dark rye crust and layers of small fish"
   width: 1536
   height: 1024
-carbs_net_per_serving_g: 38.54
-carbs_total_per_serving_g: 45.3
-protein_per_serving_g: 25.98
-fat_per_serving_g: 22.13
+carbs_net_per_serving_g: null
+carbs_total_per_serving_g: null
+protein_per_serving_g: null
+fat_per_serving_g: null
 ---
 
 # Savonian vendace pie (muikkukukko)
@@ -77,4 +77,4 @@ Small vendace and pork belly cook slowly inside a thick rye crust. Slice the pie
 
 [Finnish National Agency for Education’s teaching recipe](https://www.oph.fi/sites/default/files/documents/kalasta-on-moneksi.pdf) · [Finnish Food Authority’s guidance on cooking meat](https://www.ruokavirasto.fi/elintarvikkeet/ohjeita-kuluttajille/kasittely-ja-sailyttaminen/hygienia-kotikeittiossa/liha/) · [storing food safely](https://www.ruokavirasto.fi/elintarvikkeet/ohjeita-kuluttajille/kasittely-ja-sailyttaminen/lampotila/tietoa-elintarvikkeiden-sailytysajoista/)
 
-Available nutrition values are ingredient-based estimates per serving. Glycemic load has not been determined. The image is an illustration made for this recipe.
+Nutrition values and glycemic load have not been determined. The image is an illustration made for this recipe.
