@@ -36,7 +36,7 @@ tags:
 - "frukosträtt"
 image:
   src: aamupalat/indonesialainen-nasi-uduk-aamiaisella.webp
-  alt: "Serverad Indonesisk nasi uduk med ägg och gurka"
+  alt: "Indonesisk nasi uduk med ägg och gurka"
   width: 1536
   height: 1024
 carbs_net_per_serving_g: 39.57

@@ -48,7 +48,7 @@ tags:
 - "egg dish"
 image:
   src: aamupalat/uunimunat-pinaatilla.webp
-  alt: "Photo of Baked eggs with spinach – weighed version served for breakfast"
+  alt: "Baked eggs with spinach"
   width: 1536
   height: 1024
 source_language: fi

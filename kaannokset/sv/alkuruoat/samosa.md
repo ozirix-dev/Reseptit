@@ -1,5 +1,5 @@
 ---
-title: Samosas med potatis och ärtfyllning
+title: Samosas med potatis- och ärtfyllning
 recipe_id: samosa
 url_slug: samosa
 category: alkuruoka
@@ -24,7 +24,7 @@ tags:
   - "vegetariskt"
 image:
   src: paaruoat/samosa.webp
-  alt: Trekantiga krispiga samosas med potatis-ärtfyllning och mintchutney
+  alt: Trekantiga krispiga samosas med potatis- och ärtfyllning och mintchutney
   width: 1280
   height: 853
 ingredients:
@@ -70,7 +70,7 @@ source_recipe: reseptit/alkuruoat/samosa.md
 translation_of: samosa
 ---
 
-# Samosas med potatis och ärtfyllning
+# Samosas med potatis- och ärtfyllning
 
 Krispiga trekantiga bakverk är fyllda med potatis och ärtor kryddade med spiskummin, chili och koriander.
 
@@ -81,12 +81,12 @@ Krispiga trekantiga bakverk är fyllda med potatis och ärtor kryddade med spisk
 ## Tillagning
 
 1. Blanda mjöl och salt. Nyp in oljan som hör till degen. Tillsätt vatten och knåda till en fast deg. Täck och låt vila i 30 minuter.
-2. Koka potatisen tills den är kokt och tärna den. Hetta upp en skvätt olja i en panna och rosta spiskumminen.
-3. Tillsätt potatis, ärtor, garam masala och chilipulver. Stek i några minuter. Rör ner koriander och svalna.
+2. Koka potatisen tills den är mjuk och tärna den. Hetta upp en skvätt olja i en panna och rosta spiskumminen.
+3. Tillsätt potatis, ärtor, garam masala och chilipulver. Stek i några minuter. Rör ner koriandern och låt fyllningen svalna.
 4. Dela degen i 8 delar och kavla varje del till en tunn oval. Dela varje oval på mitten, vik varje halva till en strut och förslut skarven med vatten.
-5. Fyll kottarna med potatisblandningen och stäng kanterna försiktigt.
-6. Stek samosorna i 170-gradig olja i omgångar i 6-8 minuter tills de är krispiga och gyllenbruna. Låt rinna av med hushållspapper.
+5. Fyll strutarna med potatisblandningen och förslut kanterna noggrant.
+6. Fritera samosorna i omgångar i 170 °C varm olja i 6–8 minuter tills de är krispiga och gyllenbruna. Låt rinna av på hushållspapper.
 
 ## Anteckningar
 
-- Se till att fyllningen har svalnat innan du fyller på degen.
+- Se till att fyllningen har svalnat innan du fyller degen.

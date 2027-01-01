@@ -60,7 +60,7 @@ ingredients:
   - amount: 10
     unit: g
     item: fresh coriander
-    note: shredded
+    note: chopped
   - amount: 0.5
     unit: tsp
     item: salt

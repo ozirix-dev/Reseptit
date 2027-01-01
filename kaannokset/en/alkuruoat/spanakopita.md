@@ -30,11 +30,11 @@ ingredients:
   - amount: 4
     unit: piece
     item: spring onions
-    note: shredded
+    note: finely sliced
   - amount: 250
     unit: g
     item: feta cheese
-    note: crushed
+    note: crumbled
   - amount: 2
     unit: piece
     item: egg
@@ -42,14 +42,14 @@ ingredients:
   - amount: 15
     unit: g
     item: fresh dill
-    note: shredded
+    note: chopped
   - amount: 160
     unit: g
     item: filo pastry
   - amount: 100
     unit: ml
     item: olive oil
-    note: For greasing filo
+    note: for brushing the filo
   - amount: 0.5
     unit: tsp
     item: black pepper
@@ -65,11 +65,11 @@ fat_per_serving_g: 26.75
 
 # Spanakopita – Greek spinach and feta pie
 
-Spinach, feta, dill and spring onion are hidden inside the crispy phyllo layers. The pie is suitable as a main course or served in pieces.
+Spinach, feta, dill and spring onion are hidden inside the crispy filo layers. The pie is suitable as a main course or served in pieces.
 
 ## Description
 
-Spinach, feta, dill and spring onion are hidden inside the crispy phyllo layers. The pie is suitable as a main course or served in pieces.
+Spinach, feta, dill and spring onion are hidden inside the crispy filo layers. The pie is suitable as a main course or served in pieces.
 
 ## Preparation
 

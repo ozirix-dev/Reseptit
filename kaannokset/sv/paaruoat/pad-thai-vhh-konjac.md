@@ -43,7 +43,7 @@ ingredients:
     note: "tärnad"
   - amount: 150
     unit: g
-    item: mung böngroddar
+    item: mungbönsgroddar
   - amount: 30
     unit: g
     item: tamarindpasta
@@ -59,7 +59,7 @@ ingredients:
   - amount: 30
     unit: g
     item: osaltade jordnötter
-    note: krossad
+    note: krossade
   - amount: 27
     unit: g
     item: neutral olja
@@ -78,7 +78,7 @@ translation_of: pad-thai-vhh-konjac
 
 # Lågkolhydratversion av pad thai med räkor och konjaknudlar
 
-En tamarind, salt och lätt söt variant av pad thai. konjaknudlar ersätter risnudlar; räkor, tofu och ägg gör rätten mättande.
+En salt och lätt söt pad thai-variant med smak av tamarind. Konjaknudlar ersätter risnudlar; räkor, tofu och ägg gör rätten mättande.
 
 ## Beskrivning
 
@@ -86,7 +86,7 @@ Skölj nudlarna väl och stek dem torra innan du lägger dem i woken. På så s�
 
 ## Tillagning
 
-1. Skölj nudlarna med kallt vatten och torrstek i het panna i 3–4 minuter. Flytta åt sidan.
+1. Skölj nudlarna med kallt vatten och torrstek i en het panna i 3–4 minuter. Flytta åt sidan.
 2. Blanda tamarindpasta, fisksås, limejuice och erytritol.
 3. Hetta upp hälften av oljan i en wok. Stek tofun tills den är gyllene och ställ åt sidan.
 4. Tillsätt räkorna och stek tills de nästan är genomstekta. Flytta dem åt sidan, tillsätt resten av oljan och fräs äggen.
@@ -96,5 +96,5 @@ Skölj nudlarna väl och stek dem torra innan du lägger dem i woken. På så s�
 
 ## Anteckningar
 
-- konjaknudlar ersätter risnudlar. Kolhydraterna i tamarindpasta varierar; kontrollera förpackningens etikett.
+- Konjaknudlar ersätter risnudlar. Kolhydraterna i tamarindpasta varierar; kontrollera förpackningens etikett.
 - Näringsvärdena är vägledande.

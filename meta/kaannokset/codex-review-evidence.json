@@ -57,11 +57,18 @@
   },
   "bibimbap:sv": {
     "source_hash": "c4100317c030d79fe6748af3852ef35f8ce5e1075cc77453a4db14612027859a",
-    "translation_hash": "2d358948c4c3d365ddd1e7039c201f60b11bd3e1340797fbf190eb6fce474577",
-    "reviewed_at": "2026-11-05",
-    "reference": "V2 / ensimmäinen 30 käännöksen erä / lähde d9e4fdc3",
+    "translation_hash": "49d6e498cca211ad4b9bd14271b79f8d3c131d598bfedcaf55f64105bc067e13",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
     "outcome": "pass",
-    "findings": []
+    "findings": [
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: valmistusvaiheet."
+      }
+    ],
+    "correction_pr": 1261
   },
   "bibimbap:th": {
     "source_hash": "c4100317c030d79fe6748af3852ef35f8ce5e1075cc77453a4db14612027859a",
@@ -73,21 +80,33 @@
   },
   "bouillabaisse:en": {
     "source_hash": "c90950cd70562bad0787a7ccf30c7e75c798bbeb171dc84e11380e658e8071c1",
-    "translation_hash": "14189aee935808b56a4fd534484a774ae7d292162071b2b3b6d70cc256693656",
-    "reviewed_at": "2026-11-04",
-    "reference": "https://github.com/ozirix-dev/Reseptit/pull/262",
-    "correction_pr": 262,
+    "translation_hash": "2c4658e8689d1481d3732a1a6e82d8c108c472fbaa044f5a216962a283aaed6b",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
+    "correction_pr": 1261,
     "outcome": "pass",
-    "findings": []
+    "findings": [
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: otsikko."
+      }
+    ]
   },
   "bouillabaisse:sv": {
     "source_hash": "c90950cd70562bad0787a7ccf30c7e75c798bbeb171dc84e11380e658e8071c1",
-    "translation_hash": "194400771d75fe1fcedb337d04d8b888aa171ec7dd6c5ee0de1a86b26a7e3cdb",
-    "reviewed_at": "2026-11-04",
-    "reference": "https://github.com/ozirix-dev/Reseptit/pull/262",
-    "correction_pr": 262,
+    "translation_hash": "0b442f44d43f90b8dd98389f2c252388fb7d59f191670677d7d95ac1dbc94c33",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
+    "correction_pr": 1261,
     "outcome": "pass",
-    "findings": []
+    "findings": [
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: otsikko, kuvateksti."
+      }
+    ]
   },
   "bouillabaisse:th": {
     "source_hash": "c90950cd70562bad0787a7ccf30c7e75c798bbeb171dc84e11380e658e8071c1",
@@ -255,9 +274,9 @@
   },
   "doner-kebab:sv": {
     "source_hash": "39a40f23281bd75526d364d63f970f8a41d88a885fe6de448cf13edb3afadc82",
-    "translation_hash": "2a22fe718e464187d58356334db03015a5446331f329bd233537673d9b9a7df9",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-seuraavat-60-kielikatselmointi.md. Ruotsin otsikko kertoo naudan jauhelihasta. Jauhelihalevy paistetaan läpikypsäksi, ja koko paistoliemi sekä kaalisalaatti jaetaan neljään nimettyyn pitaleipään.",
+    "translation_hash": "96304fe6cad090f7fcb195b8a43bd59380df8d2485c0eb10d537dfa596810e53",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
     "outcome": "pass",
     "findings": [
       {
@@ -269,8 +288,14 @@
         "severity": "P2",
         "status": "fixed",
         "summary": "Ruotsin otsikko kertoo naudan jauhelihasta. Jauhelihalevy paistetaan läpikypsäksi, ja koko paistoliemi sekä kaalisalaatti jaetaan neljään nimettyyn pitaleipään."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: kuvaus, valmistusvaiheet."
       }
-    ]
+    ],
+    "correction_pr": 1261
   },
   "doner-kebab:th": {
     "source_hash": "39a40f23281bd75526d364d63f970f8a41d88a885fe6de448cf13edb3afadc82",
@@ -718,19 +743,33 @@
   },
   "indonesialainen-nasi-uduk-aamiaisella:en": {
     "source_hash": "167279de8f1998e2f0fb2aa3f9c86530c92f81d2a04181f5e4337785a7c21c1b",
-    "translation_hash": "be3aef6510064492da9dc1078509a568d455a52e66d9df5ab28e545dd8738997",
-    "reviewed_at": "2026-11-10",
-    "reference": "docs/reviews/2026-11-10-c20-9-final-meaning-review.md | AI FI->EN/SV/TH review against SHA-locked public FI editorial overlay PR #383; C20 original source SHA; no independent human review",
+    "translation_hash": "20dec28c24b28148995f8752a23fe302171c429dde21aac615180067d7f77e5f",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
     "outcome": "pass",
-    "findings": []
+    "findings": [
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: kuvateksti."
+      }
+    ],
+    "correction_pr": 1261
   },
   "indonesialainen-nasi-uduk-aamiaisella:sv": {
     "source_hash": "167279de8f1998e2f0fb2aa3f9c86530c92f81d2a04181f5e4337785a7c21c1b",
-    "translation_hash": "a051dcd7e50ee7e7308d383ab8471590ba44d172bc577cb63a8093de2d1d4580",
-    "reviewed_at": "2026-11-10",
-    "reference": "docs/reviews/2026-11-10-c20-9-final-meaning-review.md | AI FI->EN/SV/TH review against SHA-locked public FI editorial overlay PR #383; C20 original source SHA; no independent human review",
+    "translation_hash": "1d9a1908de74ee822b2c9029c05d36c40924e3e07055b20f3e8e3f2a5d08d138",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
     "outcome": "pass",
-    "findings": []
+    "findings": [
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: kuvateksti."
+      }
+    ],
+    "correction_pr": 1261
   },
   "indonesialainen-nasi-uduk-aamiaisella:th": {
     "source_hash": "167279de8f1998e2f0fb2aa3f9c86530c92f81d2a04181f5e4337785a7c21c1b",
@@ -742,25 +781,38 @@
   },
   "indonesialainen-pisang-goreng-aamiaiseksi:en": {
     "source_hash": "b30ed589c88cdd2108c6e9c34a6cf0329620b9a46f900ff2277356d1789a8316",
-    "translation_hash": "102f7bae68d757463a4c745e36b43d17b2817a60b74443e5f22a1bf11787f3d6",
-    "reviewed_at": "2026-11-10",
-    "reference": "docs/reviews/2026-11-10-pisang-goreng-c20-sv-pan-fried-release.md | C20 draft PR380 source SHA pinned and CI42749726980; Swedish title revised and semantic SHA computed against original verified hash; AI meaning review only",
+    "translation_hash": "b5c1f1ec568a43170acdda413be1c491216d8a9ff123e80f520d0848e3e296e9",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
     "outcome": "pass",
-    "findings": []
+    "findings": [
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: kuvateksti."
+      }
+    ],
+    "correction_pr": 1261
   },
   "indonesialainen-pisang-goreng-aamiaiseksi:sv": {
     "source_hash": "b30ed589c88cdd2108c6e9c34a6cf0329620b9a46f900ff2277356d1789a8316",
-    "translation_hash": "6fcda21fb9307147302801e5a4e3b83682073b4a854346b44337f3cbe5622629",
-    "reviewed_at": "2026-11-10",
-    "reference": "docs/reviews/2026-11-10-pisang-goreng-c20-sv-pan-fried-release.md | C20 draft PR380 source SHA pinned and CI42749726980; Swedish title revised and semantic SHA computed against original verified hash; AI meaning review only",
+    "translation_hash": "12f760f45e55e4832f359c326223948a1db0777551ade383fc581b78a406aad4",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "Swedish friterade bananer incorrectly suggested deep-frying; corrected title, image alt, H1 to pannstekta bananer for listed 1 tbsp pan oil."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: kuvateksti."
       }
-    ]
+    ],
+    "correction_pr": 1261
   },
   "indonesialainen-pisang-goreng-aamiaiseksi:th": {
     "source_hash": "b30ed589c88cdd2108c6e9c34a6cf0329620b9a46f900ff2277356d1789a8316",
@@ -1020,19 +1072,33 @@
   },
   "kai-jiew-vhh:en": {
     "source_hash": "970b73bff87961d91704e46eafebeb1e698b2bb99e5a2006d8fc789065a8db43",
-    "translation_hash": "614404f416a653bb4c50d6f821c11d847e84d50631d68ed7fd6944ce5fc5f1ff",
-    "reviewed_at": "2026-11-04",
-    "reference": "V2 riskierä 2, main 358bbadf9e8f28db254bcfc3bd68c4bdcc8f6e5c",
+    "translation_hash": "7ebd5775f26904bd8c670291fcd8b4e9600d5616954df43a715108fb08e54a99",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
     "outcome": "pass",
-    "findings": []
+    "findings": [
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: kuvaus."
+      }
+    ],
+    "correction_pr": 1261
   },
   "kai-jiew-vhh:sv": {
     "source_hash": "970b73bff87961d91704e46eafebeb1e698b2bb99e5a2006d8fc789065a8db43",
-    "translation_hash": "73d7d06d109a5db83ed90b1852c69c5c78fe11f233ad0894d5bee4bfdc20388c",
-    "reviewed_at": "2026-11-04",
-    "reference": "V2 riskierä 2, main 358bbadf9e8f28db254bcfc3bd68c4bdcc8f6e5c",
+    "translation_hash": "190796a04f34b53acf67d5c4d6ae0ec210a96bf2b310a11202911a41848b660b",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
     "outcome": "pass",
-    "findings": []
+    "findings": [
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: otsikko, kuvateksti, ainesosien nimet, kuvaus."
+      }
+    ],
+    "correction_pr": 1261
   },
   "kai-jiew-vhh:th": {
     "source_hash": "970b73bff87961d91704e46eafebeb1e698b2bb99e5a2006d8fc789065a8db43",
@@ -1266,12 +1332,18 @@
   },
   "kantonilainen-hoyrytetty-kala:th": {
     "source_hash": "9f54cd0806e85b61881710bc0440e489bcee2b406f531a121ff805cb92b31029",
-    "translation_hash": "b77edc1b0f524c19a700add5f64b94ce15ee419eb8f021b9fd0b594ac0b9c43d",
-    "reviewed_at": "2026-11-15",
-    "reference": "docs/reviews/2026-11-15-recipe-correctness-audit-fixes.md | Independent Codex source comparison by recipe and locale",
-    "correction_pr": 656,
+    "translation_hash": "e2049fdc4806e62b3cf6f2ca041629eb7e56f36c144919f6da56df48aef7c930",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
+    "correction_pr": 1261,
     "outcome": "pass",
-    "findings": []
+    "findings": [
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: ainesosien nimet, muistiinpanot."
+      }
+    ]
   },
   "karibia-callaloo-munakas:en": {
     "source_hash": "1e12e948bf760add41bc6363e88b62cec186aa299d6e12d73ef29528afaa0328",
@@ -1302,19 +1374,33 @@
   },
   "karibia-jamaikalainen-munakokkeli:en": {
     "source_hash": "017ae0854b094abf98062aa69e0a552c25dba2340502ef4d81103fde8311052b",
-    "translation_hash": "4bcddff0e1dc48f8c14e0139b0fe5970b9f2cafa58450e9c98eff741a8ff7487",
-    "reviewed_at": "2026-11-10",
-    "reference": "docs/reviews/2026-11-10-c15-45-meaning-release.md | source main b86a2b01ea47; C20 Draft #380 exact HEAD CI #42749726980; ChatGPT FI/EN/SV/TH meaning comparison, no independent human review",
+    "translation_hash": "f4b95d2f6cc3ac91e20dfe343ff03d8f6ac50ee4e0362b5fa53352c7a34932db",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
     "outcome": "pass",
-    "findings": []
+    "findings": [
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: kuvateksti."
+      }
+    ],
+    "correction_pr": 1261
   },
   "karibia-jamaikalainen-munakokkeli:sv": {
     "source_hash": "017ae0854b094abf98062aa69e0a552c25dba2340502ef4d81103fde8311052b",
-    "translation_hash": "0ea643c381d1e19bd79fcd1c75ac5894729115aaf8be7ada12d7a49667ee3dcd",
-    "reviewed_at": "2026-11-10",
-    "reference": "docs/reviews/2026-11-10-c15-45-meaning-release.md | source main b86a2b01ea47; C20 Draft #380 exact HEAD CI #42749726980; ChatGPT FI/EN/SV/TH meaning comparison, no independent human review",
+    "translation_hash": "ae861fbb73b3c7124c7d4aca3d005770f8ae0511be1e333f056d5d179cb6e5ff",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
     "outcome": "pass",
-    "findings": []
+    "findings": [
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: kuvateksti."
+      }
+    ],
+    "correction_pr": 1261
   },
   "karibia-jamaikalainen-munakokkeli:th": {
     "source_hash": "017ae0854b094abf98062aa69e0a552c25dba2340502ef4d81103fde8311052b",
@@ -1326,19 +1412,33 @@
   },
   "karibia-maissipuuro-kookoksella:en": {
     "source_hash": "bcb46f5df65d192b6062f5184451753eaee5c1b6c0e409e0976b610c6ee44ac5",
-    "translation_hash": "114890b6249879876e004b00fb866ddf5f3afd02648a6cf15730f8b952558557",
-    "reviewed_at": "2026-11-10",
-    "reference": "docs/reviews/2026-11-10-c15-45-meaning-release.md | source main b86a2b01ea47; C20 Draft #380 exact HEAD CI #42749726980; ChatGPT FI/EN/SV/TH meaning comparison, no independent human review",
+    "translation_hash": "595df41055952da22e96014fe1151571cd65aefc68feb14b3292feac0d851cdb",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
     "outcome": "pass",
-    "findings": []
+    "findings": [
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: kuvateksti."
+      }
+    ],
+    "correction_pr": 1261
   },
   "karibia-maissipuuro-kookoksella:sv": {
     "source_hash": "bcb46f5df65d192b6062f5184451753eaee5c1b6c0e409e0976b610c6ee44ac5",
-    "translation_hash": "deadbaa988aa793597ce7704237d99aeb2001de6783edab745f087d821df2e99",
-    "reviewed_at": "2026-11-10",
-    "reference": "docs/reviews/2026-11-10-c15-45-meaning-release.md | source main b86a2b01ea47; C20 Draft #380 exact HEAD CI #42749726980; ChatGPT FI/EN/SV/TH meaning comparison, no independent human review",
+    "translation_hash": "0007e755b96f60e1953ab090ea05f5a4fd73f6094205fcafcbd0e9437d5a6f2f",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
     "outcome": "pass",
-    "findings": []
+    "findings": [
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: kuvateksti."
+      }
+    ],
+    "correction_pr": 1261
   },
   "karibia-maissipuuro-kookoksella:th": {
     "source_hash": "bcb46f5df65d192b6062f5184451753eaee5c1b6c0e409e0976b610c6ee44ac5",
@@ -1899,19 +1999,33 @@
   },
   "kiinalainen-kevatsipulipannukakku:en": {
     "source_hash": "32bcff73d2154e752086e005d03722f2747b5bdefc7f414b6efd0ca41b7e15a9",
-    "translation_hash": "74df5e8d77866919cf08c2ce2e1f915ba5f7293291fc1d30879407faced6f6dd",
-    "reviewed_at": "2026-11-10",
-    "reference": "docs/reviews/2026-11-10-c20-9-final-meaning-review.md | AI FI->EN/SV/TH review against SHA-locked public FI editorial overlay PR #383; C20 original source SHA; no independent human review",
+    "translation_hash": "bd6b1a352056b328dae86bb7a96e1fa3ae2043ae8ac9ca279c575958aec97a06",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
     "outcome": "pass",
-    "findings": []
+    "findings": [
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: kuvateksti."
+      }
+    ],
+    "correction_pr": 1261
   },
   "kiinalainen-kevatsipulipannukakku:sv": {
     "source_hash": "32bcff73d2154e752086e005d03722f2747b5bdefc7f414b6efd0ca41b7e15a9",
-    "translation_hash": "06d1b538f227a470c3f293a31c661ca695bfc7c25d5f362ba401cfacbe941248",
-    "reviewed_at": "2026-11-10",
-    "reference": "docs/reviews/2026-11-10-c20-9-final-meaning-review.md | AI FI->EN/SV/TH review against SHA-locked public FI editorial overlay PR #383; C20 original source SHA; no independent human review",
+    "translation_hash": "e47e43def8795b7ef68022b6ecf6c4154b24e1f4c70cc70c00b1cf632a772157",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
     "outcome": "pass",
-    "findings": []
+    "findings": [
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: kuvateksti."
+      }
+    ],
+    "correction_pr": 1261
   },
   "kiinalainen-kevatsipulipannukakku:th": {
     "source_hash": "32bcff73d2154e752086e005d03722f2747b5bdefc7f414b6efd0ca41b7e15a9",
@@ -1971,19 +2085,33 @@
   },
   "kiinalainen-tomaattimunakas-riisilla:en": {
     "source_hash": "8001aed85705cf661d126ba67ffad7f91b9f562ff16e0777e2d0dc4e1d142eea",
-    "translation_hash": "6a33762cd13a5ac455c5851c540d74209d873a800ed9cf44d7f5df6bc7a18788",
-    "reviewed_at": "2026-11-10",
-    "reference": "docs/reviews/2026-11-10-c15-45-meaning-release.md | source main b86a2b01ea47; C20 Draft #380 exact HEAD CI #42749726980; ChatGPT FI/EN/SV/TH meaning comparison, no independent human review",
+    "translation_hash": "c8388caf1afd51298f61211b22b3a4fba6cc9e644c1da460fa3ed68089b5d40a",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
     "outcome": "pass",
-    "findings": []
+    "findings": [
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: kuvateksti."
+      }
+    ],
+    "correction_pr": 1261
   },
   "kiinalainen-tomaattimunakas-riisilla:sv": {
     "source_hash": "8001aed85705cf661d126ba67ffad7f91b9f562ff16e0777e2d0dc4e1d142eea",
-    "translation_hash": "c05b82effd7cd6f4bc00293af737bf938bc22abbd59c91545e092a19083a81a4",
-    "reviewed_at": "2026-11-10",
-    "reference": "docs/reviews/2026-11-10-c15-45-meaning-release.md | source main b86a2b01ea47; C20 Draft #380 exact HEAD CI #42749726980; ChatGPT FI/EN/SV/TH meaning comparison, no independent human review",
+    "translation_hash": "6c2a3056077f03a4cc4e295c4bfeb861aae053b0f96cd381bcd22891952027cc",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
     "outcome": "pass",
-    "findings": []
+    "findings": [
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: kuvateksti."
+      }
+    ],
+    "correction_pr": 1261
   },
   "kiinalainen-tomaattimunakas-riisilla:th": {
     "source_hash": "8001aed85705cf661d126ba67ffad7f91b9f562ff16e0777e2d0dc4e1d142eea",
@@ -2064,19 +2192,33 @@
   },
   "korealainen-gyeran-mari-kasviksilla:en": {
     "source_hash": "f13602d71cdd17e4b0169683f7b0cd2db46d91c4edd19bbb53f0c6a9adc61c76",
-    "translation_hash": "c64374c2c7b6c91291b317c13e5cac008e9219f319003caeda1b962ce237cdc1",
-    "reviewed_at": "2026-11-10",
-    "reference": "docs/reviews/2026-11-10-c15-45-meaning-release.md | source main b86a2b01ea47; C20 Draft #380 exact HEAD CI #42749726980; ChatGPT FI/EN/SV/TH meaning comparison, no independent human review",
+    "translation_hash": "1fe3befeb5b99c0ecd7ce6445b8608f4cb94416cf03480eeaa4338c613da9182",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
     "outcome": "pass",
-    "findings": []
+    "findings": [
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: kuvateksti."
+      }
+    ],
+    "correction_pr": 1261
   },
   "korealainen-gyeran-mari-kasviksilla:sv": {
     "source_hash": "f13602d71cdd17e4b0169683f7b0cd2db46d91c4edd19bbb53f0c6a9adc61c76",
-    "translation_hash": "17668a7e97a3c7c2641833b06699b1119a66aa17448305597a48085cb04ac350",
-    "reviewed_at": "2026-11-10",
-    "reference": "docs/reviews/2026-11-10-c15-45-meaning-release.md | source main b86a2b01ea47; C20 Draft #380 exact HEAD CI #42749726980; ChatGPT FI/EN/SV/TH meaning comparison, no independent human review",
+    "translation_hash": "69ee7e4533358d1a959668f7a1dccbdb1e12c6d4100aec0e26bfc507c6772e9f",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
     "outcome": "pass",
-    "findings": []
+    "findings": [
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: kuvateksti."
+      }
+    ],
+    "correction_pr": 1261
   },
   "korealainen-gyeran-mari-kasviksilla:th": {
     "source_hash": "f13602d71cdd17e4b0169683f7b0cd2db46d91c4edd19bbb53f0c6a9adc61c76",
@@ -2208,19 +2350,33 @@
   },
   "lahi-ita-kikherne-shakshuka:en": {
     "source_hash": "a36fd39057593416bdc58cda74895a865693a9b0521dfe1cd0086466a7e0b27d",
-    "translation_hash": "cf5dcadbd8ed99d4ea8d324327e275e9afd0d364e1e053171ca09b1a624ffd00",
-    "reviewed_at": "2026-11-10",
-    "reference": "docs/reviews/2026-11-10-c15-45-meaning-release.md | source main b86a2b01ea47; C20 Draft #380 exact HEAD CI #42749726980; ChatGPT FI/EN/SV/TH meaning comparison, no independent human review",
+    "translation_hash": "1e576dbc6cf481bb7003bc02a237f68c9f72933d215e9f658e7cdf2a904b691b",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
     "outcome": "pass",
-    "findings": []
+    "findings": [
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: kuvateksti."
+      }
+    ],
+    "correction_pr": 1261
   },
   "lahi-ita-kikherne-shakshuka:sv": {
     "source_hash": "a36fd39057593416bdc58cda74895a865693a9b0521dfe1cd0086466a7e0b27d",
-    "translation_hash": "d71ee0e9aabec6f1f83e0da855a915abf1c9f7a7c69a5b823bddeef90d3ed5ed",
-    "reviewed_at": "2026-11-10",
-    "reference": "docs/reviews/2026-11-10-c15-45-meaning-release.md | source main b86a2b01ea47; C20 Draft #380 exact HEAD CI #42749726980; ChatGPT FI/EN/SV/TH meaning comparison, no independent human review",
+    "translation_hash": "b385b102105e2f55bb066dacf8901884ee6cdbcc36ae15702db6c12bd1f46b36",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
     "outcome": "pass",
-    "findings": []
+    "findings": [
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: kuvateksti."
+      }
+    ],
+    "correction_pr": 1261
   },
   "lahi-ita-kikherne-shakshuka:th": {
     "source_hash": "a36fd39057593416bdc58cda74895a865693a9b0521dfe1cd0086466a7e0b27d",
@@ -2478,19 +2634,33 @@
   },
   "malesialainen-nasi-lemak-aamiaisella:en": {
     "source_hash": "08711fa6b8b139a3b7bd6555bb388af5f20ff2214b92aef15563ee0d76ec01f0",
-    "translation_hash": "11ab37af772605067eed36c35f79814c7c31c517667cb9ae213df2830232ae20",
-    "reviewed_at": "2026-11-10",
-    "reference": "docs/reviews/2026-11-10-c20-9-final-meaning-review.md | AI FI->EN/SV/TH review against SHA-locked public FI editorial overlay PR #383; C20 original source SHA; no independent human review",
+    "translation_hash": "b2191f4d6b154e6b4fa1f77cd2d70cc92088aa2bbc3b8de33a1b61eaff421fd8",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
     "outcome": "pass",
-    "findings": []
+    "findings": [
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: kuvateksti."
+      }
+    ],
+    "correction_pr": 1261
   },
   "malesialainen-nasi-lemak-aamiaisella:sv": {
     "source_hash": "08711fa6b8b139a3b7bd6555bb388af5f20ff2214b92aef15563ee0d76ec01f0",
-    "translation_hash": "c030b5bd300aa686dce4717f9db569791b0fb3f47cb995850877cc2d24a805a4",
-    "reviewed_at": "2026-11-10",
-    "reference": "docs/reviews/2026-11-10-c20-9-final-meaning-review.md | AI FI->EN/SV/TH review against SHA-locked public FI editorial overlay PR #383; C20 original source SHA; no independent human review",
+    "translation_hash": "9170b2abba3ee5caddc3ad0045b077de70a93e90c0f0ea90c5a263fe81771976",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
     "outcome": "pass",
-    "findings": []
+    "findings": [
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: kuvateksti."
+      }
+    ],
+    "correction_pr": 1261
   },
   "malesialainen-nasi-lemak-aamiaisella:th": {
     "source_hash": "08711fa6b8b139a3b7bd6555bb388af5f20ff2214b92aef15563ee0d76ec01f0",
@@ -2673,19 +2843,33 @@
   },
   "meksikolainen-atole-maissipuuro:en": {
     "source_hash": "60e0042ee7f157ab0d9183c8c094b7dbcfc6f95f05515d45f9072772c00f5c86",
-    "translation_hash": "6ed0d1b1547ea889e56a703835a47b95d8ecda3c014daeb9ab77985e091b0602",
-    "reviewed_at": "2026-11-10",
-    "reference": "docs/reviews/2026-11-10-c15-45-meaning-release.md | source main b86a2b01ea47; C20 Draft #380 exact HEAD CI #42749726980; ChatGPT FI/EN/SV/TH meaning comparison, no independent human review",
+    "translation_hash": "349b48413ba2512f1411ff1075d32004a0503d827452cac5f6968a7ac4c429ea",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
     "outcome": "pass",
-    "findings": []
+    "findings": [
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: kuvateksti."
+      }
+    ],
+    "correction_pr": 1261
   },
   "meksikolainen-atole-maissipuuro:sv": {
     "source_hash": "60e0042ee7f157ab0d9183c8c094b7dbcfc6f95f05515d45f9072772c00f5c86",
-    "translation_hash": "c72bbc475896e34660d148ac9d58dbd72c67639aaabfa87ac3906f635e64cfcd",
-    "reviewed_at": "2026-11-10",
-    "reference": "docs/reviews/2026-11-10-c15-45-meaning-release.md | source main b86a2b01ea47; C20 Draft #380 exact HEAD CI #42749726980; ChatGPT FI/EN/SV/TH meaning comparison, no independent human review",
+    "translation_hash": "a60b2415ff87d1bfaa30756fcc998f030b8799d2b05a3ba290276ecd1e7bc40d",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
     "outcome": "pass",
-    "findings": []
+    "findings": [
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: kuvateksti."
+      }
+    ],
+    "correction_pr": 1261
   },
   "meksikolainen-atole-maissipuuro:th": {
     "source_hash": "60e0042ee7f157ab0d9183c8c094b7dbcfc6f95f05515d45f9072772c00f5c86",
@@ -2748,19 +2932,33 @@
   },
   "meksikolainen-munakokkeli-pico-de-gallolla:en": {
     "source_hash": "37dfdb4b42c3cbdd2b003cd84539df4954520e7f0cf5ce5818517ae04b6c5fde",
-    "translation_hash": "38663ce2297db9442c879a92a222ed184c244b86602c84296c5e7dd05d2e3f2e",
-    "reviewed_at": "2026-11-10",
-    "reference": "docs/reviews/2026-11-10-c15-45-meaning-release.md | source main b86a2b01ea47; C20 Draft #380 exact HEAD CI #42749726980; ChatGPT FI/EN/SV/TH meaning comparison, no independent human review",
+    "translation_hash": "41f00d96d5672675312f35c79c17f0bb546c08afe6041313bea3d85ffcdc7537",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
     "outcome": "pass",
-    "findings": []
+    "findings": [
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: kuvateksti."
+      }
+    ],
+    "correction_pr": 1261
   },
   "meksikolainen-munakokkeli-pico-de-gallolla:sv": {
     "source_hash": "37dfdb4b42c3cbdd2b003cd84539df4954520e7f0cf5ce5818517ae04b6c5fde",
-    "translation_hash": "e47d146a2ec381fe0e4e90bc599c6d0796e5b1d5fc29b93786c793972203b3dc",
-    "reviewed_at": "2026-11-10",
-    "reference": "docs/reviews/2026-11-10-c15-45-meaning-release.md | source main b86a2b01ea47; C20 Draft #380 exact HEAD CI #42749726980; ChatGPT FI/EN/SV/TH meaning comparison, no independent human review",
+    "translation_hash": "5690fcb497ce8c05a693ad7a51a214f66b13b62f142b41c71c26986b95c782a9",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
     "outcome": "pass",
-    "findings": []
+    "findings": [
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: kuvateksti."
+      }
+    ],
+    "correction_pr": 1261
   },
   "meksikolainen-munakokkeli-pico-de-gallolla:th": {
     "source_hash": "37dfdb4b42c3cbdd2b003cd84539df4954520e7f0cf5ce5818517ae04b6c5fde",
@@ -2927,19 +3125,33 @@
   },
   "munakokkeli:en": {
     "source_hash": "95910fd7337b8a7d9542287c41c4dd51ef8f3107f9fd6a0dfee77a56b0a97199",
-    "translation_hash": "59b37633c0b77e69e4984bc32228cc014dd6ca5623a6037b2050d98a06d4d631",
-    "reviewed_at": "2026-11-10",
-    "reference": "docs/reviews/2026-11-10-c15-45-meaning-release.md | source main b86a2b01ea47; C20 Draft #380 exact HEAD CI #42749726980; ChatGPT FI/EN/SV/TH meaning comparison, no independent human review",
+    "translation_hash": "fd1d82e00db08faaa62dea7e090812fd4f1d18b5195cfe865d2cee3616b781d4",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
     "outcome": "pass",
-    "findings": []
+    "findings": [
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: kuvateksti."
+      }
+    ],
+    "correction_pr": 1261
   },
   "munakokkeli:sv": {
     "source_hash": "95910fd7337b8a7d9542287c41c4dd51ef8f3107f9fd6a0dfee77a56b0a97199",
-    "translation_hash": "f18ab700c87088cab8cc5471451fef800cfc395833874903051f440bf65ae935",
-    "reviewed_at": "2026-11-10",
-    "reference": "docs/reviews/2026-11-10-c15-45-meaning-release.md | source main b86a2b01ea47; C20 Draft #380 exact HEAD CI #42749726980; ChatGPT FI/EN/SV/TH meaning comparison, no independent human review",
+    "translation_hash": "d3fed59b7b05de5433aa4d6a58dafd2750d757f0add9d9091be6b9c2dbd60c36",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
     "outcome": "pass",
-    "findings": []
+    "findings": [
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: kuvateksti."
+      }
+    ],
+    "correction_pr": 1261
   },
   "munakokkeli:th": {
     "source_hash": "95910fd7337b8a7d9542287c41c4dd51ef8f3107f9fd6a0dfee77a56b0a97199",
@@ -3130,19 +3342,33 @@
   },
   "paprikauunimunakkaat:en": {
     "source_hash": "7dc18a03b93a547804605999ede9c8915d7c6a45977b7fbb1239113db225c653",
-    "translation_hash": "e3b393d10a4478c38fdbd658e741f5360f3d4ddff0e60b2c9ab90ef16f46251d",
-    "reviewed_at": "2026-11-10",
-    "reference": "docs/reviews/2026-11-10-c15-45-meaning-release.md | source main b86a2b01ea47; C20 Draft #380 exact HEAD CI #42749726980; ChatGPT FI/EN/SV/TH meaning comparison, no independent human review",
+    "translation_hash": "8b2806a71c9ceba7c62d4d6ca27e6c7ba29eba995c7db2e701adce49eabae318",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
     "outcome": "pass",
-    "findings": []
+    "findings": [
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: kuvateksti."
+      }
+    ],
+    "correction_pr": 1261
   },
   "paprikauunimunakkaat:sv": {
     "source_hash": "7dc18a03b93a547804605999ede9c8915d7c6a45977b7fbb1239113db225c653",
-    "translation_hash": "50163fdf6df20645247412470e290d34f29719433149e0f441e1b77a3bbbcfd4",
-    "reviewed_at": "2026-11-10",
-    "reference": "docs/reviews/2026-11-10-c15-45-meaning-release.md | source main b86a2b01ea47; C20 Draft #380 exact HEAD CI #42749726980; ChatGPT FI/EN/SV/TH meaning comparison, no independent human review",
+    "translation_hash": "b720af184f159143ba9366378349234e8a23d4069fa754757a9c04b96509ed38",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
     "outcome": "pass",
-    "findings": []
+    "findings": [
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: kuvateksti."
+      }
+    ],
+    "correction_pr": 1261
   },
   "paprikauunimunakkaat:th": {
     "source_hash": "7dc18a03b93a547804605999ede9c8915d7c6a45977b7fbb1239113db225c653",
@@ -3223,19 +3449,33 @@
   },
   "pohjoisafrikkalainen-harcha-juustolla:en": {
     "source_hash": "af5ea51362214803ae778d12a8357849b60e6934af7d5069d9169f583e7ec568",
-    "translation_hash": "3abde1928260387d3bbb61094c23bd060ffa035f42321e0325e78c5744190669",
-    "reviewed_at": "2026-11-10",
-    "reference": "docs/reviews/2026-11-10-c15-45-meaning-release.md | source main b86a2b01ea47; C20 Draft #380 exact HEAD CI #42749726980; ChatGPT FI/EN/SV/TH meaning comparison, no independent human review",
+    "translation_hash": "c0c232f25318332573633e167a0b368803bfff6c70c05db1e07f754febb4c450",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
     "outcome": "pass",
-    "findings": []
+    "findings": [
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: kuvateksti."
+      }
+    ],
+    "correction_pr": 1261
   },
   "pohjoisafrikkalainen-harcha-juustolla:sv": {
     "source_hash": "af5ea51362214803ae778d12a8357849b60e6934af7d5069d9169f583e7ec568",
-    "translation_hash": "bef1d56cc8459a2e392270380d6e3ebc1366a557ae3fcb27e7745cba3831a954",
-    "reviewed_at": "2026-11-10",
-    "reference": "docs/reviews/2026-11-10-c15-45-meaning-release.md | source main b86a2b01ea47; C20 Draft #380 exact HEAD CI #42749726980; ChatGPT FI/EN/SV/TH meaning comparison, no independent human review",
+    "translation_hash": "3dd9d808c59002da46f4ec6b5a8b8fd2d4a496a86e5d80b5bed45b4bc9002e80",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
     "outcome": "pass",
-    "findings": []
+    "findings": [
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: kuvateksti."
+      }
+    ],
+    "correction_pr": 1261
   },
   "pohjoisafrikkalainen-harcha-juustolla:th": {
     "source_hash": "af5ea51362214803ae778d12a8357849b60e6934af7d5069d9169f583e7ec568",
@@ -3805,19 +4045,33 @@
   },
   "thai-khao-tom-katkaravuilla:en": {
     "source_hash": "f4b140ef5029b66dd123ef7f3d2aab34121564b4710b1ec4e00ea04c73a78c6f",
-    "translation_hash": "b8f03b48b9737007ad36ca7446514b5de3bfa93378883fbd7231c39110726fa5",
-    "reviewed_at": "2026-11-10",
-    "reference": "docs/reviews/2026-11-10-c15-45-meaning-release.md | source main b86a2b01ea47; C20 Draft #380 exact HEAD CI #42749726980; ChatGPT FI/EN/SV/TH meaning comparison, no independent human review",
+    "translation_hash": "4f51370014dfce74904eac4b4abc71e216ae4017d96d7a9a0312eb5e4da461da",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
     "outcome": "pass",
-    "findings": []
+    "findings": [
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: kuvateksti."
+      }
+    ],
+    "correction_pr": 1261
   },
   "thai-khao-tom-katkaravuilla:sv": {
     "source_hash": "f4b140ef5029b66dd123ef7f3d2aab34121564b4710b1ec4e00ea04c73a78c6f",
-    "translation_hash": "d16b8ec0c1f535b96a34a3cabc42d240379dd5bdefdb20e3b6baa5e4e439c212",
-    "reviewed_at": "2026-11-10",
-    "reference": "docs/reviews/2026-11-10-c15-45-meaning-release.md | source main b86a2b01ea47; C20 Draft #380 exact HEAD CI #42749726980; ChatGPT FI/EN/SV/TH meaning comparison, no independent human review",
+    "translation_hash": "a00a1301dd4f4b478fd08bf3c5280e82b20d15c980896bd38bc0363aacce96a0",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
     "outcome": "pass",
-    "findings": []
+    "findings": [
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: kuvateksti."
+      }
+    ],
+    "correction_pr": 1261
   },
   "thai-khao-tom-katkaravuilla:th": {
     "source_hash": "f4b140ef5029b66dd123ef7f3d2aab34121564b4710b1ec4e00ea04c73a78c6f",
@@ -3871,19 +4125,33 @@
   },
   "thai-papaijajogurtti:en": {
     "source_hash": "b66ed5635c656afe8622398996b5efbfadb8d61bd7bee7e8a5955ea7b191b450",
-    "translation_hash": "1178a4802b4ab393a865fe1e367f23409b2cb519a1c64ace083c0ab682a2ab18",
-    "reviewed_at": "2026-11-10",
-    "reference": "docs/reviews/2026-11-10-c15-45-meaning-release.md | source main b86a2b01ea47; C20 Draft #380 exact HEAD CI #42749726980; ChatGPT FI/EN/SV/TH meaning comparison, no independent human review",
+    "translation_hash": "69680f964fb4fccf03413a0d479ed3e94b047527b35d7da89155c4975f25b12e",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
     "outcome": "pass",
-    "findings": []
+    "findings": [
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: kuvateksti."
+      }
+    ],
+    "correction_pr": 1261
   },
   "thai-papaijajogurtti:sv": {
     "source_hash": "b66ed5635c656afe8622398996b5efbfadb8d61bd7bee7e8a5955ea7b191b450",
-    "translation_hash": "0179e7dc29c67fcc4523099d30c002b02bd2bc0385632374f31fd6b0580fc973",
-    "reviewed_at": "2026-11-10",
-    "reference": "docs/reviews/2026-11-10-c15-45-meaning-release.md | source main b86a2b01ea47; C20 Draft #380 exact HEAD CI #42749726980; ChatGPT FI/EN/SV/TH meaning comparison, no independent human review",
+    "translation_hash": "6535f6b80795cd1425f7371621caecaa77288eb0027bd7cb8f44d97b0bd10753",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
     "outcome": "pass",
-    "findings": []
+    "findings": [
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: kuvateksti."
+      }
+    ],
+    "correction_pr": 1261
   },
   "thai-papaijajogurtti:th": {
     "source_hash": "b66ed5635c656afe8622398996b5efbfadb8d61bd7bee7e8a5955ea7b191b450",
@@ -4184,19 +4452,33 @@
   },
   "uunimunat-pinaatilla:en": {
     "source_hash": "06727e6b5a69f47f547c84536115fe19e46e54b199ce00547c483a7f4e7121c0",
-    "translation_hash": "2990edbf7306fd9767208097ae9577312cd7286ec5a23c5cd4dc8c30493cd4bd",
-    "reviewed_at": "2026-11-10",
-    "reference": "docs/reviews/2026-11-10-c15-45-meaning-release.md | source main b86a2b01ea47; C20 Draft #380 exact HEAD CI #42749726980; ChatGPT FI/EN/SV/TH meaning comparison, no independent human review",
+    "translation_hash": "0002678ad9902da026f1e56a2cb97a6567361a42403002802df601c9565e4e8b",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
     "outcome": "pass",
-    "findings": []
+    "findings": [
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: kuvateksti."
+      }
+    ],
+    "correction_pr": 1261
   },
   "uunimunat-pinaatilla:sv": {
     "source_hash": "06727e6b5a69f47f547c84536115fe19e46e54b199ce00547c483a7f4e7121c0",
-    "translation_hash": "2ae714691da5f8674e7739ec063f043fd1107e313a0a6f73c50e9cabdf27d540",
-    "reviewed_at": "2026-11-10",
-    "reference": "docs/reviews/2026-11-10-c15-45-meaning-release.md | source main b86a2b01ea47; C20 Draft #380 exact HEAD CI #42749726980; ChatGPT FI/EN/SV/TH meaning comparison, no independent human review",
+    "translation_hash": "5c8dd321b1e76f76ae930b284d79352d426d71d1684e72dee62e83176d5dd31f",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
     "outcome": "pass",
-    "findings": []
+    "findings": [
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: kuvateksti."
+      }
+    ],
+    "correction_pr": 1261
   },
   "uunimunat-pinaatilla:th": {
     "source_hash": "06727e6b5a69f47f547c84536115fe19e46e54b199ce00547c483a7f4e7121c0",
@@ -4280,27 +4562,48 @@
   },
   "valimerellinen-tahinipuuro:en": {
     "source_hash": "67c0331f00c2074b9c88e0af9824a4f5a26ab7c959a7d4fbd4ee6d3c631e68a0",
-    "translation_hash": "9dc124854fb102e24cd938848a1f0cf9bd21f1c49f9472dbd952e094b751f657",
-    "reviewed_at": "2026-11-10",
-    "reference": "docs/reviews/2026-11-10-c15-45-meaning-release.md | source main b86a2b01ea47; C20 Draft #380 exact HEAD CI #42749726980; ChatGPT FI/EN/SV/TH meaning comparison, no independent human review",
+    "translation_hash": "71eb10ffb1b0b1765fba55be688ff4075565192583caa4b40a9a7df0dce7d078",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
     "outcome": "pass",
-    "findings": []
+    "findings": [
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: kuvateksti."
+      }
+    ],
+    "correction_pr": 1261
   },
   "valimerellinen-tahinipuuro:sv": {
     "source_hash": "67c0331f00c2074b9c88e0af9824a4f5a26ab7c959a7d4fbd4ee6d3c631e68a0",
-    "translation_hash": "64ef10d9e53d7cd4d6c24bdef5f0d1407df62ca2885e89367ebcd1ce1546a3a4",
-    "reviewed_at": "2026-11-10",
-    "reference": "docs/reviews/2026-11-10-c15-45-meaning-release.md | source main b86a2b01ea47; C20 Draft #380 exact HEAD CI #42749726980; ChatGPT FI/EN/SV/TH meaning comparison, no independent human review",
+    "translation_hash": "7b386092f4a7243c5abe286f5c0f9467d963df969e2e006a383b6bd040d6ecfe",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
     "outcome": "pass",
-    "findings": []
+    "findings": [
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: kuvateksti."
+      }
+    ],
+    "correction_pr": 1261
   },
   "valimerellinen-tahinipuuro:th": {
     "source_hash": "67c0331f00c2074b9c88e0af9824a4f5a26ab7c959a7d4fbd4ee6d3c631e68a0",
-    "translation_hash": "032b175c210d5cb814a969276932fbaf56036e0ad2f4eb250d490b1f533b5d59",
-    "reviewed_at": "2026-11-10",
-    "reference": "docs/reviews/2026-11-10-c15-45-meaning-release.md | source main b86a2b01ea47; C20 Draft #380 exact HEAD CI #42749726980; ChatGPT FI/EN/SV/TH meaning comparison, no independent human review",
+    "translation_hash": "6efa27b7b16fe3beba598fdd0d30850eb3f524f6cdc9dba4e38adbc2474e0954",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
     "outcome": "pass",
-    "findings": []
+    "findings": [
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: kuvateksti."
+      }
+    ],
+    "correction_pr": 1261
   },
   "valimerellinen-tortilla-espanola-aamupalaksi:en": {
     "source_hash": "e3ee2c5c019ddaf069d97b4eaa78b71145d9c640f8efd50fea0a3b06ddc4797f",
@@ -4342,17 +4645,23 @@
   },
   "vhh-brita-kakku:sv": {
     "source_hash": "f806f35cff641a8041938835acec0af3258ebbb0c3f07d2406834e30670067d7",
-    "translation_hash": "ecd7a81d644e00ca15a70e8edb5b3d2846f25b45f050fc6469cc649cc7ec8805",
-    "reviewed_at": "2026-11-10",
-    "reference": "docs/reviews/2026-11-10-a8-24-final-meaning-release.md | FI original main a90df8fa7698 + #361 SHA-pinned public FI overlay; ChatGPT AI FI-EN-SV-TH semantic comparison, no independent human review",
+    "translation_hash": "c073c1ca564ad044a8b78d9e9057ed2387f01f93b6bf61731f7278ced4a3bd7a",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "open",
         "summary": "GK/GK80-sealed original FI instructions are preserved byte-for-byte; translations follow verified SHA-pinned public FI presentation from PR #361, not the uncorrected historical source text."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: kuvateksti."
       }
-    ]
+    ],
+    "correction_pr": 1261
   },
   "vhh-brita-kakku:th": {
     "source_hash": "f806f35cff641a8041938835acec0af3258ebbb0c3f07d2406834e30670067d7",
@@ -4526,19 +4835,33 @@
   },
   "vietnamilainen-banh-mi-munalla:en": {
     "source_hash": "e59a1b31ba8782ba7f5310895f02e5a284cfbaa0874a014d2d56184fab3ce7bf",
-    "translation_hash": "6838442f9c918ba7e2056cd06568907c166623a5b5b2099e5930a9b55fc214dc",
-    "reviewed_at": "2026-11-10",
-    "reference": "docs/reviews/2026-11-10-c15-45-meaning-release.md | source main b86a2b01ea47; C20 Draft #380 exact HEAD CI #42749726980; ChatGPT FI/EN/SV/TH meaning comparison, no independent human review",
+    "translation_hash": "68d80bcbc88d242b5f8f4670acfa35a5d587a5a34e86ba332f4242cc7f261f7c",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
     "outcome": "pass",
-    "findings": []
+    "findings": [
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: kuvateksti."
+      }
+    ],
+    "correction_pr": 1261
   },
   "vietnamilainen-banh-mi-munalla:sv": {
     "source_hash": "e59a1b31ba8782ba7f5310895f02e5a284cfbaa0874a014d2d56184fab3ce7bf",
-    "translation_hash": "fbab0d4277b1767d1600e606b6b9448528615e368131e033d11300fd5b9f0b71",
-    "reviewed_at": "2026-11-10",
-    "reference": "docs/reviews/2026-11-10-c15-45-meaning-release.md | source main b86a2b01ea47; C20 Draft #380 exact HEAD CI #42749726980; ChatGPT FI/EN/SV/TH meaning comparison, no independent human review",
+    "translation_hash": "4b95e90e0edaf50463e76c9e255d54bf80b8d0ce34f69bfa5971be4cc0d4d029",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
     "outcome": "pass",
-    "findings": []
+    "findings": [
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: kuvateksti."
+      }
+    ],
+    "correction_pr": 1261
   },
   "vietnamilainen-banh-mi-munalla:th": {
     "source_hash": "e59a1b31ba8782ba7f5310895f02e5a284cfbaa0874a014d2d56184fab3ce7bf",
@@ -5880,45 +6203,63 @@
   },
   "aloo-paratha:en": {
     "source_hash": "eceec647e149633be1a47fb8a6f0f856879ea30d9e16ecc95587a4585f8f73f0",
-    "translation_hash": "315822dc43d8378eb2ffa2bf3adb203fb60f1a89ddcf7f5ec31ddd7756e3eada",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-40-kielikatselmointi.md. Kaksi taikinalevyä per leipä, 12 levyä ja 6 täytettä. Thain vehnäjauho sekä EN/SV/TH-litteäksi kauliminen.",
+    "translation_hash": "8d9aa035bd70fa60bf7105e4b326323a356d5887db2d69ef3c3bbdba1682e813",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "Kaksi taikinalevyä per leipä, 12 levyä ja 6 täytettä. Thain vehnäjauho sekä EN/SV/TH-litteäksi kauliminen."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: valmistusvaiheet."
       }
-    ]
+    ],
+    "correction_pr": 1261
   },
   "aloo-paratha:sv": {
     "source_hash": "eceec647e149633be1a47fb8a6f0f856879ea30d9e16ecc95587a4585f8f73f0",
-    "translation_hash": "1392be5b4630d0fcf850ee598d805b394242cb492b19979055ed80ff0807e2a9",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-40-kielikatselmointi.md. Kaksi taikinalevyä per leipä, 12 levyä ja 6 täytettä. Thain vehnäjauho sekä EN/SV/TH-litteäksi kauliminen.",
+    "translation_hash": "a6cb71ee6cecc14384b0f5c0b938a3ff112c8ab5b356dad06bf7396720f33aa4",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "Kaksi taikinalevyä per leipä, 12 levyä ja 6 täytettä. Thain vehnäjauho sekä EN/SV/TH-litteäksi kauliminen."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: kuvateksti, valmistusvaiheet."
       }
-    ]
+    ],
+    "correction_pr": 1261
   },
   "aloo-paratha:th": {
     "source_hash": "eceec647e149633be1a47fb8a6f0f856879ea30d9e16ecc95587a4585f8f73f0",
-    "translation_hash": "dc2153e45c0f246686bd3ebd534ab86a62b8112d308a67ccea8459e7e17b6b11",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-40-kielikatselmointi.md. Kaksi taikinalevyä per leipä, 12 levyä ja 6 täytettä. Thain vehnäjauho sekä EN/SV/TH-litteäksi kauliminen.",
+    "translation_hash": "ca3956cddf89ae81314b6f452eec47a83ba9a629257652f5146405905c4c6cc8",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "Kaksi taikinalevyä per leipä, 12 levyä ja 6 täytettä. Thain vehnäjauho sekä EN/SV/TH-litteäksi kauliminen."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: valmistusvaiheet."
       }
-    ]
+    ],
+    "correction_pr": 1261
   },
   "amritsari-kala:en": {
     "source_hash": "220d32cf7f6dd1a306f4a5d741cea7a063e3f4c26a845b1f4d75c68ff97e7f41",
@@ -6192,9 +6533,9 @@
   },
   "dan-dan-nuudelit:en": {
     "source_hash": "8608f3a685b16f5a6d65c8f9db403db09cb8e6f8ba01196987a9ae42fa37638e",
-    "translation_hash": "443c0d194099455e84024ce8c2ec7da55b6c9253d854a254ae9b9160746efc32",
+    "translation_hash": "691b72e5d08e9ac843b6bff0ee18cabbefa1da7c316d1c99cc5cd14742be9855",
     "reviewed_at": "2027-01-01",
-    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1260#issuecomment-8271095469",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
     "outcome": "pass",
     "findings": [
       {
@@ -6206,9 +6547,14 @@
         "severity": "P2",
         "status": "fixed",
         "summary": "1.1.2027. Korjattiin konekäännösvirheitä: ainesosien nimet, muistiinpanot."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: ainesosien esikäsittelyt."
       }
     ],
-    "correction_pr": 1260
+    "correction_pr": 1261
   },
   "dan-dan-nuudelit:sv": {
     "source_hash": "8608f3a685b16f5a6d65c8f9db403db09cb8e6f8ba01196987a9ae42fa37638e",
@@ -6252,73 +6598,103 @@
   },
   "gulab-jamun:en": {
     "source_hash": "e33b221893372529a765b3a9055ac67d9c13629acae89b0c377b917eca464344",
-    "translation_hash": "6386c2dcc0321a23b79a8a6209893b039e911c442d7eae006373cc253b53cf89",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-40-kielikatselmointi.md. Maitojauho, vehnä ja pistaasi. Matala paistolämpö, 6–8 minuuttia paistoa ja 30 minuutin siirappikylpy.",
+    "translation_hash": "fbe304a2af366c5bb561db832a3d69ea5e380d6e66538b92a061440ea0d5f93d",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "Maitojauho, vehnä ja pistaasi. Matala paistolämpö, 6–8 minuuttia paistoa ja 30 minuutin siirappikylpy."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: kuvateksti, ainesosien esikäsittelyt, muistiinpanot."
       }
-    ]
+    ],
+    "correction_pr": 1261
   },
   "gulab-jamun:sv": {
     "source_hash": "e33b221893372529a765b3a9055ac67d9c13629acae89b0c377b917eca464344",
-    "translation_hash": "73bebc15a6da753097baf066cbb3a77463d83a05e7c43216f9a5e6e33e9102b7",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-40-kielikatselmointi.md. Maitojauho, vehnä ja pistaasi. Matala paistolämpö, 6–8 minuuttia paistoa ja 30 minuutin siirappikylpy.",
+    "translation_hash": "cabd7c467fcb6a443750f373cdfcb658418a9aae35b7d3f0b07921266a4b9a96",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "Maitojauho, vehnä ja pistaasi. Matala paistolämpö, 6–8 minuuttia paistoa ja 30 minuutin siirappikylpy."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: kuvateksti, ainesosien esikäsittelyt, kuvaus, valmistusvaiheet."
       }
-    ]
+    ],
+    "correction_pr": 1261
   },
   "gulab-jamun:th": {
     "source_hash": "e33b221893372529a765b3a9055ac67d9c13629acae89b0c377b917eca464344",
-    "translation_hash": "39d4bb3583cd742c489bbd60470bf02443def1782154210988274525cb321a5d",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-40-kielikatselmointi.md. Maitojauho, vehnä ja pistaasi. Matala paistolämpö, 6–8 minuuttia paistoa ja 30 minuutin siirappikylpy.",
+    "translation_hash": "f331733a5a110ec35798f3ca0abb2cf4f8388405998cc1f9dc54b6598d6c8619",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "Maitojauho, vehnä ja pistaasi. Matala paistolämpö, 6–8 minuuttia paistoa ja 30 minuutin siirappikylpy."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: ainesosien esikäsittelyt, valmistusvaiheet, muistiinpanot."
       }
-    ]
+    ],
+    "correction_pr": 1261
   },
   "hapanimela-porsas:en": {
     "source_hash": "f51bcf08511733af1c43b1869a566c466c83ca0e8a7ac682c0d501ae49dbd853",
-    "translation_hash": "f7cc1ca649c7e1cf22ac559853696e672b6c49c103af7cecde79e8c22c6d754a",
-    "reviewed_at": "2026-11-28",
-    "reference": "docs/reviews/2026-11-13-reseptit-40-kielikatselmointi.md. Tuore punainen paprika, valutettu ananas, porsaan kypsyys ja kastikkeessa kääntely. Riisi on listattu. | 2026-11-28: riippumaton tekstideltan katselmointi, https://github.com/ozirix-dev/Reseptit/issues/327#issuecomment-7232356064",
+    "translation_hash": "875db8bd5ff24a43d2d59eff88faa48ac950f5643ebdb3d94c333b0a2b71d232",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "Tuore punainen paprika, valutettu ananas, porsaan kypsyys ja kastikkeessa kääntely. Riisi on listattu."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: kuvateksti, ainesosien nimet, ainesosien esikäsittelyt, kuvaus, valmistusvaiheet."
       }
-    ]
+    ],
+    "correction_pr": 1261
   },
   "hapanimela-porsas:sv": {
     "source_hash": "f51bcf08511733af1c43b1869a566c466c83ca0e8a7ac682c0d501ae49dbd853",
-    "translation_hash": "2cd6a67ca4e151200f8a99ba3f6af3ca895314764fad88de119c1704298b3ab4",
-    "reviewed_at": "2026-11-28",
-    "reference": "docs/reviews/2026-11-13-reseptit-40-kielikatselmointi.md. Tuore punainen paprika, valutettu ananas, porsaan kypsyys ja kastikkeessa kääntely. Riisi on listattu. | 2026-11-28: riippumaton tekstideltan katselmointi, https://github.com/ozirix-dev/Reseptit/issues/327#issuecomment-7232356064",
+    "translation_hash": "67d945dce1146debbc5a55d80c08d0fa8bde8010609b17dc557ae44c38e60d40",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "Tuore punainen paprika, valutettu ananas, porsaan kypsyys ja kastikkeessa kääntely. Riisi on listattu."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: kuvateksti, ainesosien esikäsittelyt, kuvaus."
       }
-    ]
+    ],
+    "correction_pr": 1261
   },
   "hapanimela-porsas:th": {
     "source_hash": "f51bcf08511733af1c43b1869a566c466c83ca0e8a7ac682c0d501ae49dbd853",
@@ -6547,24 +6923,29 @@
   },
   "kana-tagine-sitruunalla:en": {
     "source_hash": "3d91cb6ec49ade0779c7cb8b1e248efa1d45533622802f8e04d4e0327366b32d",
-    "translation_hash": "1f255d3e3a5f9be1a7b718cbc1aa605052cc394bb119129e602428a23182d13a",
+    "translation_hash": "9aeb06b0063d10f4f053747d08ea806d2774f2e68dd14495ccc8576818d33a1b",
     "reviewed_at": "2027-01-01",
-    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1260#issuecomment-8271095469",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "1.1.2027. Korjattiin konekäännösvirheitä: ainesosien nimet."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: ainesosien esikäsittelyt."
       }
     ],
-    "correction_pr": 1260
+    "correction_pr": 1261
   },
   "kana-tagine-sitruunalla:sv": {
     "source_hash": "3d91cb6ec49ade0779c7cb8b1e248efa1d45533622802f8e04d4e0327366b32d",
-    "translation_hash": "78c42ea799f076535b9137eb5302e1b0a82d2d17d15a6bbb91c09c94fbd31dfa",
+    "translation_hash": "6713f8ee4dd174fa471227fa77d962f75b49d76f84857484e4aa26f792e12c27",
     "reviewed_at": "2027-01-01",
-    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1258#issuecomment-8270698962",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
     "outcome": "pass",
     "findings": [
       {
@@ -6576,9 +6957,14 @@
         "severity": "P2",
         "status": "fixed",
         "summary": "1.1.2027. Korjattiin konekäännösvirheitä: ainesosien nimet, kuvaus."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: ainesosien esikäsittelyt."
       }
     ],
-    "correction_pr": 1258
+    "correction_pr": 1261
   },
   "kana-tagine-sitruunalla:th": {
     "source_hash": "3d91cb6ec49ade0779c7cb8b1e248efa1d45533622802f8e04d4e0327366b32d",
@@ -7035,17 +7421,23 @@
   },
   "keto-pinaattiletut:sv": {
     "source_hash": "a64d0b189d35b14e64ebf97baee81993c6a28212528f50571eb1f9b1cec55020",
-    "translation_hash": "9f94cbe175fcedb910e0284f55b3e6fac26cfa9498453c4f115ac8c520c4a45d",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-seuraavat-40-kielikatselmointi.md. Ruotsin ja thain tarjoiluohje sallii letut sellaisenaan tai suolaisella täytteellä. Molempien puolien 2–3 minuutin paisto säilyy.",
+    "translation_hash": "f9fdc003d27623bd975be32cd47d8e7e23339e81be0a9a4995aa5943ba38e7d1",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "Ruotsin ja thain tarjoiluohje sallii letut sellaisenaan tai suolaisella täytteellä. Molempien puolien 2–3 minuutin paisto säilyy."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: kuvateksti."
       }
-    ]
+    ],
+    "correction_pr": 1261
   },
   "keto-pinaattiletut:th": {
     "source_hash": "a64d0b189d35b14e64ebf97baee81993c6a28212528f50571eb1f9b1cec55020",
@@ -7189,46 +7581,63 @@
   },
   "kung-pao-kana:en": {
     "source_hash": "ad22d3b575c9caef5046f06e8a04a4e419f5dc397ff674ff0738412c8a541b2a",
-    "translation_hash": "498d7f109ba20d5058a311a92c6a11f43044585b4b6b96965ad2306ddec4b22d",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-seuraavat-40-kielikatselmointi.md. Englannin ja ruotsin ohjeet edellyttävät broilerin kypsentämistä kauttaaltaan. Paahdetut maapähkinät lisätään lopussa ja luettelon riisi tarjoillaan kypsänä.",
+    "translation_hash": "ad493c94070b1389efbceaa155430747601518ee4e8f174ca567d18ad12588a6",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "Englannin ja ruotsin ohjeet edellyttävät broilerin kypsentämistä kauttaaltaan. Paahdetut maapähkinät lisätään lopussa ja luettelon riisi tarjoillaan kypsänä."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: ainesosien esikäsittelyt, kuvaus, valmistusvaiheet."
       }
-    ]
+    ],
+    "correction_pr": 1261
   },
   "kung-pao-kana:sv": {
     "source_hash": "ad22d3b575c9caef5046f06e8a04a4e419f5dc397ff674ff0738412c8a541b2a",
-    "translation_hash": "738574dd53159ff7d3ecc6525c8b4f68607a85a92ae1a68dffb8f9e6d275f45c",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-seuraavat-40-kielikatselmointi.md. Englannin ja ruotsin ohjeet edellyttävät broilerin kypsentämistä kauttaaltaan. Paahdetut maapähkinät lisätään lopussa ja luettelon riisi tarjoillaan kypsänä.",
+    "translation_hash": "16f6b5a5b90d37fc7ebf9729d9940b1efceae088c80f735ceaf36d5f9985c9a6",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "Englannin ja ruotsin ohjeet edellyttävät broilerin kypsentämistä kauttaaltaan. Paahdetut maapähkinät lisätään lopussa ja luettelon riisi tarjoillaan kypsänä."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: kuvateksti, ainesosien esikäsittelyt, kuvaus, valmistusvaiheet."
       }
-    ]
+    ],
+    "correction_pr": 1261
   },
   "kung-pao-kana:th": {
     "source_hash": "ad22d3b575c9caef5046f06e8a04a4e419f5dc397ff674ff0738412c8a541b2a",
-    "translation_hash": "1f139240d44207b24ea4fe13107a6ac700c6416aec2485bca5cf0acfe3bbe57c",
+    "translation_hash": "75b32932dd0b344b75e7006915395fcea0f773d087625b509d7a7720f6541e7f",
     "reviewed_at": "2027-01-01",
-    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1258#issuecomment-8270698962",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "1.1.2027. Korjattiin konekäännösvirheitä: ainesosien nimet, ainesosien esikäsittelyt."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: ainesosien esikäsittelyt, kuvaus, valmistusvaiheet."
       }
     ],
-    "correction_pr": 1258
+    "correction_pr": 1261
   },
   "lahi-ita-menemen-sumakilla:en": {
     "source_hash": "8478e32db03e539bc3b573376b2ed3992f0adaaf2a77bfa9baf8398398b5c00f",
@@ -7256,23 +7665,29 @@
   },
   "lanzhou-naudanliha-nuudelikeitto:en": {
     "source_hash": "410cda09e005436da6a28b90c89bdadf11776d2b0ec497b22f75e39e8ea1a4ed",
-    "translation_hash": "8bffc6f7c2d2f9b4a3d3e5ea48210e962a95654b020c3a4d54f13098b462432c",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-seuraavat-40-kielikatselmointi.md. Käännöksissä täsmennetään ensimmäisen keitinveden pois kaataminen ja kannellinen haudutus kahdessa litrassa uutta vettä. Alkuperäisversion makrot puuttuvat.",
+    "translation_hash": "b0cf418c3b3b1680993b56da4e8d825ff87a13b354ba96b6305e269a6e0fc779",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "Käännöksissä täsmennetään ensimmäisen keitinveden pois kaataminen ja kannellinen haudutus kahdessa litrassa uutta vettä. Alkuperäisversion makrot puuttuvat."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: ainesosien esikäsittelyt."
       }
-    ]
+    ],
+    "correction_pr": 1261
   },
   "lanzhou-naudanliha-nuudelikeitto:sv": {
     "source_hash": "410cda09e005436da6a28b90c89bdadf11776d2b0ec497b22f75e39e8ea1a4ed",
-    "translation_hash": "83398a58859ccdece5056639a99309e2fb24b8b549556526294067947b84c0a2",
+    "translation_hash": "94986275ac5d5d1ddb909e31c8ffb18a6e6156eed34f1619d4e666e02fd8d0b3",
     "reviewed_at": "2027-01-01",
-    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1258#issuecomment-8270698962",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
     "outcome": "pass",
     "findings": [
       {
@@ -7284,9 +7699,14 @@
         "severity": "P2",
         "status": "fixed",
         "summary": "1.1.2027. Korjattiin konekäännösvirheitä: valmistusvaiheet, muistiinpanot."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: ainesosien esikäsittelyt."
       }
     ],
-    "correction_pr": 1258
+    "correction_pr": 1261
   },
   "lanzhou-naudanliha-nuudelikeitto:th": {
     "source_hash": "410cda09e005436da6a28b90c89bdadf11776d2b0ec497b22f75e39e8ea1a4ed",
@@ -7457,9 +7877,9 @@
   },
   "mala-xiang-guo:en": {
     "source_hash": "dd8e94128fda43bf5700c7b4851c38f609ca57f0467274ac226564f3e0c6571e",
-    "translation_hash": "64431725d9f57442fec4efa2b3508ecf936c7f1c02482225b276c2dca8050fcf",
+    "translation_hash": "03f13b1635fbc329ebabdcb18780165352020fddab668d1a4816101d7835a741",
     "reviewed_at": "2027-01-01",
-    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1260#issuecomment-8271095469",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
     "outcome": "pass",
     "findings": [
       {
@@ -7471,9 +7891,14 @@
         "severity": "P2",
         "status": "fixed",
         "summary": "1.1.2027. Korjattiin konekäännösvirheitä: kuvateksti, ainesosien nimet."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: ainesosien esikäsittelyt."
       }
     ],
-    "correction_pr": 1260
+    "correction_pr": 1261
   },
   "mala-xiang-guo:sv": {
     "source_hash": "dd8e94128fda43bf5700c7b4851c38f609ca57f0467274ac226564f3e0c6571e",
@@ -7559,25 +7984,38 @@
   },
   "masala-dosa:en": {
     "source_hash": "a3ec3ca7c431dae8c1e9a92b7f21d3fe8e6556c333d7efef0fa6ba172ae4b2ce",
-    "translation_hash": "3672dc272b0005df00d3df21d5fcecec071cb6571713f17287904eb6d67b5dbc",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-seuraavat-40-kielikatselmointi.md. Käännökset säilyttävät erillisen jauhatuksen, asteittaisen veden lisäyksen ja taikinan 8–12 tunnin fermentoinnin. Alkuperäisversion makrot puuttuvat.",
+    "translation_hash": "fb0eb02bb6c70c08090dd0a97272894eaca92d04a03dd56b0662e7b8511b18c2",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
     "outcome": "pass",
-    "findings": []
+    "findings": [
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: otsikko, valmistusvaiheet."
+      }
+    ],
+    "correction_pr": 1261
   },
   "masala-dosa:sv": {
     "source_hash": "a3ec3ca7c431dae8c1e9a92b7f21d3fe8e6556c333d7efef0fa6ba172ae4b2ce",
-    "translation_hash": "1986688aefdd2bfd58e0fbb06228d8f47ab5073dc7708c06778e96251fd10c50",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-seuraavat-40-kielikatselmointi.md. Käännökset säilyttävät erillisen jauhatuksen, asteittaisen veden lisäyksen ja taikinan 8–12 tunnin fermentoinnin. Alkuperäisversion makrot puuttuvat.",
+    "translation_hash": "98bf48390b568bc98cee7767ebc4c918def41798b31cb4c9de137a13a101be2e",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "Käännökset säilyttävät erillisen jauhatuksen, asteittaisen veden lisäyksen ja taikinan 8–12 tunnin fermentoinnin. Alkuperäisversion makrot puuttuvat."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: otsikko, ainesosien nimet, ainesosien esikäsittelyt, valmistusvaiheet."
       }
-    ]
+    ],
+    "correction_pr": 1261
   },
   "masala-dosa:th": {
     "source_hash": "a3ec3ca7c431dae8c1e9a92b7f21d3fe8e6556c333d7efef0fa6ba172ae4b2ce",
@@ -7839,45 +8277,63 @@
   },
   "nakkikeitto-kukkakaalilla:en": {
     "source_hash": "715ea72ee6199298abf1bef6f49e5770ecfe6ef853fbd77e865b9a6543cc1dbc",
-    "translation_hash": "81ed71173fc526f7929d3404e43363f21c96fafbbbe1f8918e2b677c2c911162",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-seuraavat-40-kielikatselmointi.md. Käännökset erottavat purjon kevätsipulista ja säilyttävät kukkakaalin kypsyyden sekä kypsien nakkien 3–4 minuutin kuumennuksen.",
+    "translation_hash": "c78da6e5ff49b46e1c4e9fcbd5aaaf27f89ea154803a90a22f96198cc0b76d47",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "Käännökset erottavat purjon kevätsipulista ja säilyttävät kukkakaalin kypsyyden sekä kypsien nakkien 3–4 minuutin kuumennuksen."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: kuvaus, valmistusvaiheet."
       }
-    ]
+    ],
+    "correction_pr": 1261
   },
   "nakkikeitto-kukkakaalilla:sv": {
     "source_hash": "715ea72ee6199298abf1bef6f49e5770ecfe6ef853fbd77e865b9a6543cc1dbc",
-    "translation_hash": "78cdef8290df2c55a1634c8b11641f433a0e6a8e20fb20ff883835b431cfd77d",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-seuraavat-40-kielikatselmointi.md. Käännökset erottavat purjon kevätsipulista ja säilyttävät kukkakaalin kypsyyden sekä kypsien nakkien 3–4 minuutin kuumennuksen.",
+    "translation_hash": "ec69b03c290463f90a1afda1be010d08393cbeaf51cb2183a7fa7c7e7367f2e7",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "Käännökset erottavat purjon kevätsipulista ja säilyttävät kukkakaalin kypsyyden sekä kypsien nakkien 3–4 minuutin kuumennuksen."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: kuvaus, valmistusvaiheet."
       }
-    ]
+    ],
+    "correction_pr": 1261
   },
   "nakkikeitto-kukkakaalilla:th": {
     "source_hash": "715ea72ee6199298abf1bef6f49e5770ecfe6ef853fbd77e865b9a6543cc1dbc",
-    "translation_hash": "4544cbd64db8762a382800108206a0d4dabf15cf5a68b48c1045c19bed725130",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-seuraavat-40-kielikatselmointi.md. Käännökset erottavat purjon kevätsipulista ja säilyttävät kukkakaalin kypsyyden sekä kypsien nakkien 3–4 minuutin kuumennuksen.",
+    "translation_hash": "0ffaaa736fca81f392a315c9577f302d748f4838fb76b3804598a4d9e7c740db",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "Käännökset erottavat purjon kevätsipulista ja säilyttävät kukkakaalin kypsyyden sekä kypsien nakkien 3–4 minuutin kuumennuksen."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: kuvateksti, kuvaus, valmistusvaiheet, muistiinpanot."
       }
-    ]
+    ],
+    "correction_pr": 1261
   },
   "pad-kee-mao-vhh-konjac:en": {
     "source_hash": "1be151002f9d8c6778427a1cacbd0d2ea9cb3cb44add0edf8445d985885570d6",
@@ -7983,9 +8439,9 @@
   },
   "pad-thai-vhh-konjac:en": {
     "source_hash": "a33fb06792a348f0a9cc31c96c60bb42161cca3c85049addce7bc6d789026588",
-    "translation_hash": "a24331072a49e540ba6cc0b492188f7ccb0efb86145e488adf3f4387178cb4c4",
+    "translation_hash": "4126bffd9386adcc7acbf0299c9341b57c1c0c25652e9552eff2067fda7b1989",
     "reviewed_at": "2027-01-01",
-    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1260#issuecomment-8271095469",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
     "outcome": "pass",
     "findings": [
       {
@@ -7997,23 +8453,34 @@
         "severity": "P2",
         "status": "fixed",
         "summary": "1.1.2027. Korjattiin konekäännösvirheitä: kuvaus, muistiinpanot."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: kuvaus."
       }
     ],
-    "correction_pr": 1260
+    "correction_pr": 1261
   },
   "pad-thai-vhh-konjac:sv": {
     "source_hash": "a33fb06792a348f0a9cc31c96c60bb42161cca3c85049addce7bc6d789026588",
-    "translation_hash": "90f4ed1caff3bc1826a235d94ef2d2a3532b4da8552b0ad5665676c5d79dd801",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-seuraavat-40-kielikatselmointi.md. Kaikki neljä ohjetta edellyttävät sekä katkarapujen kypsymistä että itujen kuumentamista kauttaaltaan. Luetteloimaton kevätsipuli poistettiin tarjoiluvaiheesta.",
+    "translation_hash": "0e02b6d520cda15687e96f19cb293641f8935e11d3aa34b05d731ec80418c8ef",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "Kaikki neljä ohjetta edellyttävät sekä katkarapujen kypsymistä että itujen kuumentamista kauttaaltaan. Luetteloimaton kevätsipuli poistettiin tarjoiluvaiheesta."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: ainesosien nimet, ainesosien esikäsittelyt, kuvaus, valmistusvaiheet, muistiinpanot."
       }
-    ]
+    ],
+    "correction_pr": 1261
   },
   "pad-thai-vhh-konjac:th": {
     "source_hash": "a33fb06792a348f0a9cc31c96c60bb42161cca3c85049addce7bc6d789026588",
@@ -8031,45 +8498,63 @@
   },
   "paella-valenciana:en": {
     "source_hash": "2451861af4ca07d80473cefd7bfa8659500f28b844b9bf4961bff5e4c3e63264",
-    "translation_hash": "a4047eed04e3706810f51ccab599e9ca2fdf999a3dc73703b6dfae8d3c5a23e8",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-seuraavat-40-kielikatselmointi.md. Jänis poistettiin FI-kuvauksesta ja ohjeesta kanalle lasketun ainesluettelon perusteella. Nelikielinen ohje edellyttää broilerin kypsyyden varmistamista ennen vetäytymistä.",
+    "translation_hash": "772017a2fc877259eee57f29551a9d708fb7b2dd483be54e1f40f38c535f92bb",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "Jänis poistettiin FI-kuvauksesta ja ohjeesta kanalle lasketun ainesluettelon perusteella. Nelikielinen ohje edellyttää broilerin kypsyyden varmistamista ennen vetäytymistä."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: ainesosien esikäsittelyt."
       }
-    ]
+    ],
+    "correction_pr": 1261
   },
   "paella-valenciana:sv": {
     "source_hash": "2451861af4ca07d80473cefd7bfa8659500f28b844b9bf4961bff5e4c3e63264",
-    "translation_hash": "348e4510fce569d9125d4f5ddb0a21f838bfa2240944b052a3020c90cbb96a47",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-seuraavat-40-kielikatselmointi.md. Jänis poistettiin FI-kuvauksesta ja ohjeesta kanalle lasketun ainesluettelon perusteella. Nelikielinen ohje edellyttää broilerin kypsyyden varmistamista ennen vetäytymistä.",
+    "translation_hash": "ae68d5f3cc3e7e6b39a5ca05040e8ce21b5342c760b8978e036fd2d32bda4614",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "Jänis poistettiin FI-kuvauksesta ja ohjeesta kanalle lasketun ainesluettelon perusteella. Nelikielinen ohje edellyttää broilerin kypsyyden varmistamista ennen vetäytymistä."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: ainesosien esikäsittelyt."
       }
-    ]
+    ],
+    "correction_pr": 1261
   },
   "paella-valenciana:th": {
     "source_hash": "2451861af4ca07d80473cefd7bfa8659500f28b844b9bf4961bff5e4c3e63264",
-    "translation_hash": "d73be56921fbc6b99de94ae3a19e6cd063e3570d271b4b660d096b4331767ca4",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-seuraavat-40-kielikatselmointi.md. Jänis poistettiin FI-kuvauksesta ja ohjeesta kanalle lasketun ainesluettelon perusteella. Nelikielinen ohje edellyttää broilerin kypsyyden varmistamista ennen vetäytymistä.",
+    "translation_hash": "b82462b8598f3133e7f448aebbef4c438786786b6a9c779e4f046085ac5c828f",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "Jänis poistettiin FI-kuvauksesta ja ohjeesta kanalle lasketun ainesluettelon perusteella. Nelikielinen ohje edellyttää broilerin kypsyyden varmistamista ennen vetäytymistä."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: ainesosien esikäsittelyt."
       }
-    ]
+    ],
+    "correction_pr": 1261
   },
   "paistettu-maksa-pekonilla:en": {
     "source_hash": "7a75612863531fd54bec3ecaaceadd5761914e7074ce30c4d8a54217f9553c50",
@@ -8243,45 +8728,63 @@
   },
   "pani-puri:en": {
     "source_hash": "c0dcee6c5fe306ca42cd57b15a3fe16fd8bc37f230cc92673a8af76b3bd6dd5f",
-    "translation_hash": "8fbb55f9c2688f19c3acb6ca3e6154292819e27a7f613f65af8bd359b0cb85b0",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-seuraavat-40-kielikatselmointi.md. Suolan virheellinen kalaliemiviittaus poistettiin ja annettu määrä jaetaan täytteeseen ja yrttiveteen. Friteerausöljyn määrä ja ravintoarviossa käytetty imeytymä erotettiin.",
+    "translation_hash": "4c256fb4356f90e62716ee56cce4195afd68220ee724ee67c97a6da23e67d943",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "Suolan virheellinen kalaliemiviittaus poistettiin ja annettu määrä jaetaan täytteeseen ja yrttiveteen. Friteerausöljyn määrä ja ravintoarviossa käytetty imeytymä erotettiin."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: kuvateksti, valmistusvaiheet."
       }
-    ]
+    ],
+    "correction_pr": 1261
   },
   "pani-puri:sv": {
     "source_hash": "c0dcee6c5fe306ca42cd57b15a3fe16fd8bc37f230cc92673a8af76b3bd6dd5f",
-    "translation_hash": "c931808fdd920c7c230426e9e2f5594045201e18176bfac14fe849ef78cf9e14",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-seuraavat-40-kielikatselmointi.md. Suolan virheellinen kalaliemiviittaus poistettiin ja annettu määrä jaetaan täytteeseen ja yrttiveteen. Friteerausöljyn määrä ja ravintoarviossa käytetty imeytymä erotettiin.",
+    "translation_hash": "84e81abb3fd90a70e0e161f6f0f0ede6f34f6aa7ac612f8a07e576de85f5b44a",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "Suolan virheellinen kalaliemiviittaus poistettiin ja annettu määrä jaetaan täytteeseen ja yrttiveteen. Friteerausöljyn määrä ja ravintoarviossa käytetty imeytymä erotettiin."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: kuvateksti, kuvaus, valmistusvaiheet."
       }
-    ]
+    ],
+    "correction_pr": 1261
   },
   "pani-puri:th": {
     "source_hash": "c0dcee6c5fe306ca42cd57b15a3fe16fd8bc37f230cc92673a8af76b3bd6dd5f",
-    "translation_hash": "0f9462040b3667f5f131aa34662ebc86ce465e2a40db20191b14376d88f4f305",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-seuraavat-40-kielikatselmointi.md. Suolan virheellinen kalaliemiviittaus poistettiin ja annettu määrä jaetaan täytteeseen ja yrttiveteen. Friteerausöljyn määrä ja ravintoarviossa käytetty imeytymä erotettiin.",
+    "translation_hash": "c323e0290028d1e695ad540face0efcd68ad17663f59bb65b45b24a8d5adc615",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "Suolan virheellinen kalaliemiviittaus poistettiin ja annettu määrä jaetaan täytteeseen ja yrttiveteen. Friteerausöljyn määrä ja ravintoarviossa käytetty imeytymä erotettiin."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: kuvateksti, ainesosien esikäsittelyt, kuvaus, valmistusvaiheet."
       }
-    ]
+    ],
+    "correction_pr": 1261
   },
   "paprikainen-vhh-gulassi:en": {
     "source_hash": "7d9214c960b10a56a8801c53030fb86383a949892ebaf1ceb3580935a55346ba",
@@ -8380,17 +8883,23 @@
   },
   "pasta-alla-norma:sv": {
     "source_hash": "209ca3061176ba7d5ca2115c4baeb716c3988745c9bc34fbca890ef59b5966fd",
-    "translation_hash": "9c61b7f83938b7c52f3c9e613da0b3e5004e8e73b02a91d93690b1a7328627b0",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-seuraavat-60-kielikatselmointi.md. Nimetyt pasta ja pecorino, 11 minuutin keitto ja 100 ml:n talteen otettava keitinvesi vastaavat kaikilla kielillä. Makrot puuttuvat.",
+    "translation_hash": "f7972efd64fc320a6b7f5352206250030a0c10badca0ce186256fcd21b474b32",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "17.11.2026, julkisen esittelyn vertailu FI-ohjeeseen. Esittely alkaa pennepastasta, munakoisosta ja tomaattikastikkeesta, joiden kanssa käytetään basilikaa ja pecorinoa. Nimetyn pennetuotteen 11 minuutin keitto, rajaukset muille versioille sekä juuston puuttuva polyolitieto ovat edelleen mukana. Näyttötekstit: site/scripts/public-recipe-copy-r2.ts."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: kuvaus."
       }
-    ]
+    ],
+    "correction_pr": 1261
   },
   "pasta-alla-norma:th": {
     "source_hash": "209ca3061176ba7d5ca2115c4baeb716c3988745c9bc34fbca890ef59b5966fd",
@@ -8408,34 +8917,53 @@
   },
   "pav-bhaji:en": {
     "source_hash": "f80f741104a71066c6c1b1c9c01346a1aa05916bf0605278a5f0aaa7eb461659",
-    "translation_hash": "487a0a5b65e78d11e9feb32bdaf5f7c52c1d3d9254a8b61e0acfa3b50094159b",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-seuraavat-60-kielikatselmointi.md. Kasvikset keitetään, sose ohennetaan keitinvedellä ja punnittu voi jaetaan kasvissoseen ja sämpylöiden kesken.",
+    "translation_hash": "9f588b88eff4b2ce8d4d5a003b37166ff5addb63e32b1f5438642d2a85ec8f39",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
     "outcome": "pass",
-    "findings": []
+    "findings": [
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: otsikko, kuvateksti, ainesosien esikäsittelyt, ainesosien nimet, kuvaus, valmistusvaiheet."
+      }
+    ],
+    "correction_pr": 1261
   },
   "pav-bhaji:sv": {
     "source_hash": "f80f741104a71066c6c1b1c9c01346a1aa05916bf0605278a5f0aaa7eb461659",
-    "translation_hash": "99c65718d91c4c947e616cd09e37917014b95100e4e54d0ac8ba0a3120b3b53c",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-seuraavat-60-kielikatselmointi.md. Kasvikset keitetään, sose ohennetaan keitinvedellä ja punnittu voi jaetaan kasvissoseen ja sämpylöiden kesken.",
+    "translation_hash": "106471da4083e26f6a1de4b7d370151649f9c57fda427bf38e6d85c24d0d41ce",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
     "outcome": "pass",
-    "findings": []
+    "findings": [
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: otsikko, kuvateksti, ainesosien esikäsittelyt, ainesosien nimet, kuvaus, valmistusvaiheet."
+      }
+    ],
+    "correction_pr": 1261
   },
   "pav-bhaji:th": {
     "source_hash": "f80f741104a71066c6c1b1c9c01346a1aa05916bf0605278a5f0aaa7eb461659",
-    "translation_hash": "c0f397a6196afcb10b7e555b4aaeca4637c0af62f9d7d7621090fdd104437bcc",
+    "translation_hash": "8b6f9ba21ec9fc44fcba502a7642859d0b3df0f77223418667f2b55449ead300",
     "reviewed_at": "2027-01-01",
-    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1258#issuecomment-8270698962",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "1.1.2027. Korjattiin konekäännösvirheitä: ainesosien nimet, ainesosien esikäsittelyt."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: ainesosien esikäsittelyt, ainesosien nimet, kuvaus, valmistusvaiheet."
       }
     ],
-    "correction_pr": 1258
+    "correction_pr": 1261
   },
   "pekingin-ankka:en": {
     "source_hash": "de3ff5454550072ef7230250b24a5166e1954a85502b08474da9a67ae1497e1c",
@@ -8744,11 +9272,18 @@
   },
   "rogan-josh:sv": {
     "source_hash": "7d3820b58a8c10de1dddb0cf546ebea3406e0b19f952f2aee8d7bdfa5cef33f1",
-    "translation_hash": "4eb59e45005a4b8b1c1d2a3d280a96491d4ff2704f1425222ad0a30e5074be8f",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-seuraavat-60-kielikatselmointi.md. Jogurtti lisätään miedolla lämmöllä ja kokonaiset kaneli sekä kardemummakodat poistetaan. Alkuperäisen makrot puuttuvat.",
+    "translation_hash": "067905d26f3a1844f213eb71e8cc7914c2092c2dc4c84d2b0238bee5bdd50795",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
     "outcome": "pass",
-    "findings": []
+    "findings": [
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: otsikko, kuvateksti, valmistusvaiheet."
+      }
+    ],
+    "correction_pr": 1261
   },
   "rogan-josh:th": {
     "source_hash": "7d3820b58a8c10de1dddb0cf546ebea3406e0b19f952f2aee8d7bdfa5cef33f1",
@@ -8833,31 +9368,43 @@
   },
   "samosa:en": {
     "source_hash": "d4c50a32cbae66926b312fe2338325adf9193efa1144c8ab11ee50ce6304f451",
-    "translation_hash": "986e101366f81cd7bb26b01f705726b4212d997e7deac605949f849d12bb14c3",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-seuraavat-60-kielikatselmointi.md. Ohjeet erottavat taikinaöljyn ja friteerausöljyn sekä näyttävät, miten kahdeksasta soikiosta syntyy 16 kartiota.",
+    "translation_hash": "0e1849135e20ddd8f052fe7dc01ab2cdc9e981590ee425595513d4d08854904f",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "Ohjeet erottavat taikinaöljyn ja friteerausöljyn sekä näyttävät, miten kahdeksasta soikiosta syntyy 16 kartiota."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: valmistusvaiheet."
       }
-    ]
+    ],
+    "correction_pr": 1261
   },
   "samosa:sv": {
     "source_hash": "d4c50a32cbae66926b312fe2338325adf9193efa1144c8ab11ee50ce6304f451",
-    "translation_hash": "3956aba10d29903f8e76fbfefea0ace453db950a52ca950e46bae796ce301ed6",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-seuraavat-60-kielikatselmointi.md. Ohjeet erottavat taikinaöljyn ja friteerausöljyn sekä näyttävät, miten kahdeksasta soikiosta syntyy 16 kartiota.",
+    "translation_hash": "412f091d904f530291abe2f009d127bc5f36da33ed251eb989e9a96924080a9c",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "Ohjeet erottavat taikinaöljyn ja friteerausöljyn sekä näyttävät, miten kahdeksasta soikiosta syntyy 16 kartiota."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: otsikko, kuvateksti, valmistusvaiheet, muistiinpanot."
       }
-    ]
+    ],
+    "correction_pr": 1261
   },
   "samosa:th": {
     "source_hash": "d4c50a32cbae66926b312fe2338325adf9193efa1144c8ab11ee50ce6304f451",
@@ -9063,9 +9610,9 @@
   },
   "spanakopita:en": {
     "source_hash": "cb5e5b32e22ff435df61be40bf82dbf44547fa9d1ed5731ba35562bdd4d5dcb5",
-    "translation_hash": "bc24d2197b9a9b1a50f51d18c0074ea0602d77af7d00ea230cb65c8849d5c0d6",
+    "translation_hash": "8442e8cfca7d4004962e05448b0f4fd6a947116f961ec6062801d3b98eb8be07",
     "reviewed_at": "2027-01-01",
-    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1260#issuecomment-8271095469",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
     "outcome": "pass",
     "findings": [
       {
@@ -9077,15 +9624,20 @@
         "severity": "P2",
         "status": "fixed",
         "summary": "1.1.2027. Korjattiin konekäännösvirheitä: valmistusvaiheet."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: ainesosien esikäsittelyt, kuvaus."
       }
     ],
-    "correction_pr": 1260
+    "correction_pr": 1261
   },
   "spanakopita:sv": {
     "source_hash": "cb5e5b32e22ff435df61be40bf82dbf44547fa9d1ed5731ba35562bdd4d5dcb5",
-    "translation_hash": "38344b0cc1c8a8a3beaa2d046833bb607be5d61cb04cd08afd37f2de17d8e589",
+    "translation_hash": "f437739db16b013d0c870cdbdee2c364e8e419352d920c1c3e7d10651609f496",
     "reviewed_at": "2027-01-01",
-    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1260#issuecomment-8271095469",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
     "outcome": "pass",
     "findings": [
       {
@@ -9097,9 +9649,14 @@
         "severity": "P2",
         "status": "fixed",
         "summary": "1.1.2027. Korjattiin konekäännösvirheitä: valmistusvaiheet."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: kuvateksti, ainesosien esikäsittelyt, kuvaus."
       }
     ],
-    "correction_pr": 1260
+    "correction_pr": 1261
   },
   "spanakopita:th": {
     "source_hash": "cb5e5b32e22ff435df61be40bf82dbf44547fa9d1ed5731ba35562bdd4d5dcb5",
@@ -9335,9 +9892,9 @@
   },
   "tom-yum-goong-vhh:en": {
     "source_hash": "3fda152cc4078487eb8081fd652936f292e41319bf54f476b9b7153869cd5d79",
-    "translation_hash": "a57236f6df4a9738c715339bcb13913bff8130c4609e8227cde38446cd181567",
+    "translation_hash": "592629efd16615e711a8994dc0a9f25a9c4c00ee8e8d95d954fb205acdafed3a",
     "reviewed_at": "2027-01-01",
-    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1260#issuecomment-8271095469",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
     "outcome": "pass",
     "findings": [
       {
@@ -9349,23 +9906,34 @@
         "severity": "P2",
         "status": "fixed",
         "summary": "1.1.2027. Korjattiin konekäännösvirheitä: ainesosien esikäsittelyt, muistiinpanot."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: kuvaus."
       }
     ],
-    "correction_pr": 1260
+    "correction_pr": 1261
   },
   "tom-yum-goong-vhh:sv": {
     "source_hash": "3fda152cc4078487eb8081fd652936f292e41319bf54f476b9b7153869cd5d79",
-    "translation_hash": "ef7a80eab853767dcd9900535b8b2b6f1661e987d478f3f9c56ddf4b25c28a4f",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-seuraavat-60-kielikatselmointi.md. Katkarapujen ohjeessa kypsyys arvioidaan myös lihan läpikuultamattomuudesta. Sitruunaruoho ja limetinlehdet poistetaan ennen tarjoilua.",
+    "translation_hash": "a8d1a67472e25dec45f6a8f033481921b061f96c63968e1ca58b802ef3a70c41",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "Katkarapujen ohjeessa kypsyys arvioidaan myös lihan läpikuultamattomuudesta. Sitruunaruoho ja limetinlehdet poistetaan ennen tarjoilua."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: kuvateksti, ainesosien nimet, ainesosien esikäsittelyt, kuvaus."
       }
-    ]
+    ],
+    "correction_pr": 1261
   },
   "tom-yum-goong-vhh:th": {
     "source_hash": "3fda152cc4078487eb8081fd652936f292e41319bf54f476b9b7153869cd5d79",
@@ -9449,9 +10017,9 @@
   },
   "tunisialainen-ojja:en": {
     "source_hash": "39adb9d47a9b7e016133e8cfaceeea4092d9c6083b47b0fc86583dd7dc086799",
-    "translation_hash": "58473aa898b14fcbe14f2b0207399d9d321b659e5f90bebe1cd9929dc5b75be1",
+    "translation_hash": "599a16dc5bb2adea565e3b0a6e37f64a899cc22d064070a5de1f75748971abea",
     "reviewed_at": "2027-01-01",
-    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1260#issuecomment-8271095469",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
     "outcome": "pass",
     "findings": [
       {
@@ -9463,15 +10031,20 @@
         "severity": "P2",
         "status": "fixed",
         "summary": "1.1.2027. Korjattiin konekäännösvirheitä: yksiköt, ainesosien nimet, valmistusvaiheet, muistiinpanot."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: ainesosien esikäsittelyt."
       }
     ],
-    "correction_pr": 1260
+    "correction_pr": 1261
   },
   "tunisialainen-ojja:sv": {
     "source_hash": "39adb9d47a9b7e016133e8cfaceeea4092d9c6083b47b0fc86583dd7dc086799",
-    "translation_hash": "fbea7afe45ec679c4ccf9c79281b77ba812afcd4a286bd8b5c7a56ea8f4a717c",
+    "translation_hash": "650e508ce6b8cea2b01af7af07d34b54c06a17f560f0b798ab154227e8e4e483",
     "reviewed_at": "2027-01-01",
-    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1258#issuecomment-8270698962",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
     "outcome": "pass",
     "findings": [
       {
@@ -9483,9 +10056,14 @@
         "severity": "P2",
         "status": "fixed",
         "summary": "1.1.2027. Korjattiin konekäännösvirheitä: kuvateksti, yksiköt, ainesosien nimet, ainesosien esikäsittelyt, kuvaus, valmistusvaiheet, muistiinpanot."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: ainesosien esikäsittelyt."
       }
     ],
-    "correction_pr": 1258
+    "correction_pr": 1261
   },
   "tunisialainen-ojja:th": {
     "source_hash": "39adb9d47a9b7e016133e8cfaceeea4092d9c6083b47b0fc86583dd7dc086799",
@@ -9524,11 +10102,18 @@
   },
   "uuniporsas-kermakastikkeessa-vhh:sv": {
     "source_hash": "82a39f94b698b79bb1a9e91c7e107f09b83ed18ea626e18910e261b752f874f4",
-    "translation_hash": "b10e7d9532f6f0f604325aad3b906d0023be157b01727db72e1bae5ac13ab981",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-seuraavat-60-kielikatselmointi.md. Ohjeissa koko paistoliemi, sipuli ja jauhetut mausteet jäävät kastikkeeseen, ja voi lisätään pois liedeltä.",
+    "translation_hash": "3367caae9f00e070806266af1ae7c242d3a1f0840ae037786cf128342daca817",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
     "outcome": "pass",
-    "findings": []
+    "findings": [
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: ainesosien nimet."
+      }
+    ],
+    "correction_pr": 1261
   },
   "uuniporsas-kermakastikkeessa-vhh:th": {
     "source_hash": "82a39f94b698b79bb1a9e91c7e107f09b83ed18ea626e18910e261b752f874f4",
@@ -9850,18 +10435,23 @@
   },
   "vhh-lohikeitto-kukkakaalilla:sv": {
     "source_hash": "f5e654db357742ccdd121f800c964f78a6e83a52ba784e3ef9e3f0396f9edae2",
-    "translation_hash": "d7e11301be084b8727a68182ca2f6e9041cc642239006c33f2def645abb74611",
+    "translation_hash": "8eaede74f11d022b53a30b2dad5ec64e37b35cbcdbae000023f944f3c01c3ed7",
     "reviewed_at": "2027-01-01",
-    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1258#issuecomment-8270698962",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "1.1.2027. Korjattiin konekäännösvirheitä: otsikko, kuvaus, valmistusvaiheet."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: valmistusvaiheet."
       }
     ],
-    "correction_pr": 1258
+    "correction_pr": 1261
   },
   "vhh-lohikeitto-kukkakaalilla:th": {
     "source_hash": "f5e654db357742ccdd121f800c964f78a6e83a52ba784e3ef9e3f0396f9edae2",
@@ -9975,10 +10565,10 @@
   },
   "xiaolongbao:en": {
     "source_hash": "9ab12e6ef3fcfd404ea5d61ba1763d979de8fba92b7caca5782a49b26178eb37",
-    "translation_hash": "c6cb3ecc0ceeb210b21db553ef00ea1a27457c9f1de0f1197f4dacd2a85db6fa",
-    "reviewed_at": "2026-11-15",
-    "reference": "docs/reviews/2026-11-15-recipe-correctness-audit-fixes.md | Independent Codex source comparison by recipe and locale",
-    "correction_pr": 656,
+    "translation_hash": "7420e5589cbcd986138db523f195ec6d551b641747caeee0e4029c573c80897c",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
+    "correction_pr": 1261,
     "outcome": "pass",
     "findings": [
       {
@@ -9990,15 +10580,20 @@
         "severity": "P2",
         "status": "fixed",
         "summary": "Powder blooms in cold stock, dissolves in hot stock and sets fully before filling. Timing includes setting or starts from prepared jelly."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: ainesosien nimet, ainesosien esikäsittelyt."
       }
     ]
   },
   "xiaolongbao:sv": {
     "source_hash": "9ab12e6ef3fcfd404ea5d61ba1763d979de8fba92b7caca5782a49b26178eb37",
-    "translation_hash": "141de13dcf8c8f89fc9d52a5721778fb2419c8a8ba5acfce1faa12329db5e213",
-    "reviewed_at": "2026-11-15",
-    "reference": "docs/reviews/2026-11-15-recipe-correctness-audit-fixes.md | Independent Codex source comparison by recipe and locale",
-    "correction_pr": 656,
+    "translation_hash": "39aab78052dbb0c2bcf36273202a0938f8d54d61a5b2742451be8d63ab12ff17",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
+    "correction_pr": 1261,
     "outcome": "pass",
     "findings": [
       {
@@ -10010,15 +10605,20 @@
         "severity": "P2",
         "status": "fixed",
         "summary": "Powder blooms in cold stock, dissolves in hot stock and sets fully before filling. Timing includes setting or starts from prepared jelly."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: ainesosien nimet, ainesosien esikäsittelyt."
       }
     ]
   },
   "xiaolongbao:th": {
     "source_hash": "9ab12e6ef3fcfd404ea5d61ba1763d979de8fba92b7caca5782a49b26178eb37",
-    "translation_hash": "e0ff7910958aebd149865322ffb3fcb3e746df3b31627395b34aa7dfd2351e8d",
-    "reviewed_at": "2026-11-15",
-    "reference": "docs/reviews/2026-11-15-recipe-correctness-audit-fixes.md | Independent Codex source comparison by recipe and locale",
-    "correction_pr": 656,
+    "translation_hash": "199326da0cf75584d534bc99589a40e579348e34e2a38ff65cbb9a812d749931",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
+    "correction_pr": 1261,
     "outcome": "pass",
     "findings": [
       {
@@ -10030,6 +10630,11 @@
         "severity": "P2",
         "status": "fixed",
         "summary": "Powder blooms in cold stock, dissolves in hot stock and sets fully before filling. Timing includes setting or starts from prepared jelly."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: ainesosien nimet, ainesosien esikäsittelyt."
       }
     ]
   },
@@ -10079,31 +10684,43 @@
   },
   "tunisialainen-brik:en": {
     "source_hash": "0b95bac1c157496f40b20f56751270719613975fa819305be3f167d78801701a",
-    "translation_hash": "31c113d1ecf0a0262bd694f9b48f261978ff223b93ada00e14e1855430c1aa50",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-brik-hold-korjaus.md",
+    "translation_hash": "3e0b88fa7fad295f543ec8fdcea251e77f5068733db8e1594dce5ff27f5f438b",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
     "outcome": "pass",
     "findings": [
       {
         "severity": "P1",
         "status": "fixed",
         "summary": "Eggs are hard-boiled before filling. Pastry frying, cold storage, allergens and the four-serving yield were compared with FI."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: ainesosien esikäsittelyt."
       }
-    ]
+    ],
+    "correction_pr": 1261
   },
   "tunisialainen-brik:sv": {
     "source_hash": "0b95bac1c157496f40b20f56751270719613975fa819305be3f167d78801701a",
-    "translation_hash": "6873f791445baf6ead4f37db8578211f1a4980ff2084b207c18c2b45f86e1e82",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-brik-hold-korjaus.md",
+    "translation_hash": "6a5e1782fff5820281a572226ecd83dbf09a3e756af4513f943e95a9608418e5",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
     "outcome": "pass",
     "findings": [
       {
         "severity": "P1",
         "status": "fixed",
         "summary": "Eggs are hard-boiled before filling. Pastry frying, cold storage, allergens and the four-serving yield were compared with FI."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: ainesosien esikäsittelyt."
       }
-    ]
+    ],
+    "correction_pr": 1261
   },
   "tunisialainen-brik:th": {
     "source_hash": "0b95bac1c157496f40b20f56751270719613975fa819305be3f167d78801701a",
@@ -10136,31 +10753,41 @@
   },
   "baozi:en": {
     "source_hash": "b4501fc2a4506572f51fc75c2ad149e3c634fd73553f249b8292a6897b47a989",
-    "translation_hash": "ad3961669da9a928190c043b7bcaa016876dcf20bd69fc15b65ddc8c54f3db52",
-    "reviewed_at": "2026-11-15",
-    "reference": "docs/reviews/2026-11-15-recipe-correctness-audit-fixes.md | Independent Codex source comparison by recipe and locale",
-    "correction_pr": 656,
+    "translation_hash": "99690c8317ad340e5ad42594f452bcbfc9a18d9ec8c0709f86e6ce44d04d8efd",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
+    "correction_pr": 1261,
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "Porsasjauheliha yksilöity. Täytteen kypsyys tarkistetaan keskeltä vähintään 70 °C:ssa ja höyrytystä jatketaan tarvittaessa."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: ainesosien esikäsittelyt, kuvaus, valmistusvaiheet, muistiinpanot."
       }
     ]
   },
   "baozi:sv": {
     "source_hash": "b4501fc2a4506572f51fc75c2ad149e3c634fd73553f249b8292a6897b47a989",
-    "translation_hash": "c9ce7cb6a34b6369648faed8e8ba0ce07a367a70e31777c97fcfab7ed03edb15",
-    "reviewed_at": "2026-11-15",
-    "reference": "docs/reviews/2026-11-15-recipe-correctness-audit-fixes.md | Independent Codex source comparison by recipe and locale",
-    "correction_pr": 656,
+    "translation_hash": "6592ea62e1046431d7d67a8462d9c7d6cb2bc036763c2fdc5b08ce709de4bbef",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
+    "correction_pr": 1261,
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "Porsasjauheliha yksilöity. Täytteen kypsyys tarkistetaan keskeltä vähintään 70 °C:ssa ja höyrytystä jatketaan tarvittaessa."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: otsikko, kuvateksti, ainesosien nimet, ainesosien esikäsittelyt, kuvaus, valmistusvaiheet, muistiinpanot."
       }
     ]
   },
@@ -10252,10 +10879,10 @@
   },
   "chow-mein:en": {
     "source_hash": "9bcc7c672f15e46f7976a09150cb66affd61c5f9792dce41f06f277cc6a7a7b3",
-    "translation_hash": "13941f5ca0bfa9ea7ce36d66a794965001f661a2d434dfeb6ca36861ae6e4cfc",
+    "translation_hash": "f28d73e1fdccecc9806e8cc4e9038974d7e1947fa06fb6a20a9c6893d6451136",
     "reviewed_at": "2027-01-01",
-    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1260#issuecomment-8271095469",
-    "correction_pr": 1260,
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
+    "correction_pr": 1261,
     "outcome": "pass",
     "findings": [
       {
@@ -10267,6 +10894,11 @@
         "severity": "P2",
         "status": "fixed",
         "summary": "1.1.2027. Korjattiin konekäännösvirheitä: ainesosien nimet."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: ainesosien esikäsittelyt."
       }
     ]
   },
@@ -10357,10 +10989,10 @@
   },
   "dim-sum:en": {
     "source_hash": "8e64400f786a46f50e255cf16829cce0cca6e19c6bf8be62bedf4b1d27e0bc9b",
-    "translation_hash": "81c53b2c3809cf5856f4d4d877b66466c08835cea80a94bcde07022b68b6b8e7",
+    "translation_hash": "b283111b38315124176425094dc7d22a3defa0d92da25ef3192a9dce7ed749e1",
     "reviewed_at": "2027-01-01",
-    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1260#issuecomment-8271095469",
-    "correction_pr": 1260,
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
+    "correction_pr": 1261,
     "outcome": "pass",
     "findings": [
       {
@@ -10372,15 +11004,20 @@
         "severity": "P2",
         "status": "fixed",
         "summary": "1.1.2027. Korjattiin konekäännösvirheitä: otsikko, ainesosien nimet, kuvaus, valmistusvaiheet, muistiinpanot."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: ainesosien esikäsittelyt."
       }
     ]
   },
   "dim-sum:sv": {
     "source_hash": "8e64400f786a46f50e255cf16829cce0cca6e19c6bf8be62bedf4b1d27e0bc9b",
-    "translation_hash": "ac96558340fedb7c93e1a299201c6e28fb39fcdaf88eac4d289172a3f71fc78f",
+    "translation_hash": "4a5fc0f6f8f2c845407248c7acb64d03a1212436a89444bad58d1e1532b44bd8",
     "reviewed_at": "2027-01-01",
-    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1258#issuecomment-8270698962",
-    "correction_pr": 1258,
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
+    "correction_pr": 1261,
     "outcome": "pass",
     "findings": [
       {
@@ -10392,6 +11029,11 @@
         "severity": "P2",
         "status": "fixed",
         "summary": "1.1.2027. Korjattiin konekäännösvirheitä: otsikko, ainesosien nimet, kuvaus, muistiinpanot."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: ainesosien esikäsittelyt."
       }
     ]
   },
@@ -10454,9 +11096,9 @@
   },
   "jiaozi:th": {
     "source_hash": "c816d34dd9a98ae4f6c833088350b124d050a9906e64c0323c86666ba22d9da3",
-    "translation_hash": "eb5bf27da13353f7c1395a0937b45fbb9ff98302af41b53054e639783f42e76c",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-jiaozi-hold-korjaus.md",
+    "translation_hash": "64bc373fc3ed02282119161c349f49774ddbb0ca12dc2a1fe6f4706e74a71751",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
     "outcome": "pass",
     "findings": [
       {
@@ -10468,14 +11110,20 @@
         "severity": "P2",
         "status": "fixed",
         "summary": "17.11.2026, toinen julkisen tekstin vertailu FI-ohjeeseen. Kohdekieliset esittelyt ilmaisevat jo noin 40 nyyttiä ja noin 10 per annos. FI:n puuttuva yksikkö on täydennetty. Näyttötekstit: site/scripts/public-recipe-copy-r2.ts."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: ainesosien nimet, ainesosien esikäsittelyt, otsikko, valmistusvaiheet."
       }
-    ]
+    ],
+    "correction_pr": 1261
   },
   "jiaozi:en": {
     "source_hash": "c816d34dd9a98ae4f6c833088350b124d050a9906e64c0323c86666ba22d9da3",
-    "translation_hash": "ae5dcff5392b556c9de5088c8d3dcbab04593874d0dbf640703a5916bae20ea6",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-jiaozi-hold-korjaus.md",
+    "translation_hash": "f24e9b25625691cf2a924c0659b871e7a8cefe291eaf96797e82383e88c38da8",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
     "outcome": "pass",
     "findings": [
       {
@@ -10487,14 +11135,20 @@
         "severity": "P2",
         "status": "fixed",
         "summary": "17.11.2026, toinen julkisen tekstin vertailu FI-ohjeeseen. Kohdekieliset esittelyt ilmaisevat jo noin 40 nyyttiä ja noin 10 per annos. FI:n puuttuva yksikkö on täydennetty. Näyttötekstit: site/scripts/public-recipe-copy-r2.ts."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: ainesosien nimet, ainesosien esikäsittelyt."
       }
-    ]
+    ],
+    "correction_pr": 1261
   },
   "jiaozi:sv": {
     "source_hash": "c816d34dd9a98ae4f6c833088350b124d050a9906e64c0323c86666ba22d9da3",
-    "translation_hash": "d4c2f637d2474e2182ca736ee4637e36d11f4edc51b6a2b185a21cc8a1a9eb93",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-jiaozi-hold-korjaus.md",
+    "translation_hash": "530ab57cd677299bdba92eeef0d5449cddd1763e4e42669c268201e979f54de5",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
     "outcome": "pass",
     "findings": [
       {
@@ -10506,8 +11160,14 @@
         "severity": "P2",
         "status": "fixed",
         "summary": "17.11.2026, toinen julkisen tekstin vertailu FI-ohjeeseen. Kohdekieliset esittelyt ilmaisevat jo noin 40 nyyttiä ja noin 10 per annos. FI:n puuttuva yksikkö on täydennetty. Näyttötekstit: site/scripts/public-recipe-copy-r2.ts."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: otsikko, ainesosien nimet, ainesosien esikäsittelyt."
       }
-    ]
+    ],
+    "correction_pr": 1261
   },
   "mustaherukkavispipuuro:en": {
     "source_hash": "f9c87f0d3e502a409363e363a64dd803f33e80cf89fe99a834e45f1ae0fe92c3",
@@ -16522,11 +17182,18 @@
   },
   "tattarigaletit:sv": {
     "source_hash": "6f7fcc7d9d53cd6c7f1bdcc438e05d6f6412654d2d9ee4e006fd66237c0982d2",
-    "translation_hash": "d21a9e0c5fbf1658c2c2837339c2f9f93356a7014e95c60fe9c9ab2a6e074236",
-    "reviewed_at": "2026-11-25",
-    "reference": "docs/reviews/new-recipes/tattarigaletit.json",
+    "translation_hash": "89b994c80ef4b3ba1dfe29edc4c91665ce49576c837f2c8ab75c2c0378809385",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
     "outcome": "pass",
-    "findings": []
+    "findings": [
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: otsikko, kuvateksti."
+      }
+    ],
+    "correction_pr": 1261
   },
   "tattarigaletit:th": {
     "source_hash": "6f7fcc7d9d53cd6c7f1bdcc438e05d6f6412654d2d9ee4e006fd66237c0982d2",

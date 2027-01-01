@@ -39,7 +39,7 @@ tags:
   - "ägg"
 image:
   src: aamupalat/karibia-jamaikalainen-munakokkeli.webp
-  alt: "Serverad Jamaicansk äggröra med tomat och timjan"
+  alt: "Jamaicansk äggröra med tomat och timjan"
   width: 1536
   height: 1024
 carbs_net_per_serving_g: 2.35

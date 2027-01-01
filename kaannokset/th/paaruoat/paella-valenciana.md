@@ -33,6 +33,7 @@ ingredients:
   - amount: 150
     unit: กรัม
     item: ถั่วแขก
+    note: หั่นเป็นท่อน
   - amount: 150
     unit: กรัม
     item: มะเขือเทศบด
@@ -54,6 +55,7 @@ ingredients:
   - amount: 1
     unit: ชิ้น
     item: โรสแมรี่
+    note: ไม่ใส่ก็ได้
 source_language: fi
 source_recipe: reseptit/paaruoat/paella-valenciana.md
 translation_of: paella-valenciana

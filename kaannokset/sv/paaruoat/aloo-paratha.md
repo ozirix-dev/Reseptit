@@ -23,7 +23,7 @@ tags:
   - "vegetariskt"
 image:
   src: paaruoat/aloo-paratha.webp
-  alt: Aloo paratha - gyllene potatisfyllt bröd med yoghurt och ett picklat tillbehör
+  alt: Aloo paratha – gyllene potatisfyllt bröd med yoghurt och ett picklat tillbehör
   width: 1280
   height: 853
 ingredients:
@@ -72,10 +72,10 @@ Mjukt vetebröd döljer en potatisfyllning kryddad med spiskummin och chili. Ste
 
 ## Tillagning
 
-1. Blanda mjöl, salt och vatten. Knåda ihop till en mjuk deg och täck i 20 minuter.
-2. Koka potatisen tills den är kokt. Skala och mosa. Blanda i spiskummin, chili, garam masala och koriander.
+1. Blanda mjöl, salt och vatten. Knåda till en mjuk deg, täck över och låt vila i 20 minuter.
+2. Koka potatisen mjuk. Skala och mosa. Blanda i spiskummin, chili, garam masala och koriander.
 3. Dela degen i 12 bitar och fyllningen i 6 portioner. Kavla ut degbitarna till små rundlar.
-4. Lägg fyllningen i mitten av en cirkel, täck med den andra degen och nyp ihop kanterna. Kavla försiktigt ut till ett tunt tunnbröd.
+4. Lägg fyllningen i mitten av en rundel, täck med en annan rundel och nyp ihop kanterna. Kavla försiktigt ut till ett tunt bröd.
 5. Stek i het panna på båda sidor. Tillsätt lite ghee i pannan och stek tills gyllenbruna fläckar syns på ytan.
 6. Servera med yoghurt, inlagd mango eller raita.
 

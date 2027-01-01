@@ -60,7 +60,7 @@ ingredients:
   - amount: 10
     unit: g
     item: färsk koriander
-    note: strimlad
+    note: hackad
   - amount: 0.5
     unit: tsk
     item: salt

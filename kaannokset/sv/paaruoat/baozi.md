@@ -1,5 +1,5 @@
 ---
-title: Baozi ångade bullar med fläskfyllning
+title: Baozi – ångade bullar med fläskfyllning
 recipe_id: baozi
 url_slug: baozi
 category: paaruoka
@@ -19,7 +19,7 @@ tags:
   - vete
 image:
   src: paaruoat/baozi.webp
-  alt: Baozi ångade bullar, varav en är delad och fyllningen syns
+  alt: Ångade baozi-bullar, varav en är delad och fyllningen syns
   width: 1279
   height: 853
 ingredients:
@@ -37,7 +37,7 @@ ingredients:
     item: socker
   - amount: 300
     unit: g
-    item: malet fläsk
+    item: fläskfärs
   - amount: 150
     unit: g
     item: kinakål
@@ -45,7 +45,7 @@ ingredients:
   - amount: 2
     unit: st
     item: vårlök
-    note: strimlad
+    note: finskuren
   - amount: 2
     unit: msk
     item: sojasås
@@ -68,22 +68,22 @@ fat_per_serving_g: 14.54
 
 ---
 
-# Baozi ångade bullar med fläskfyllning
+# Baozi – ångade bullar med fläskfyllning
 
-Mjuka rullar gjorda av jästdeg är fyllda med saftigt fläsk, kål och vårlök.
+Mjuka bullar av jäsdeg är fyllda med saftig fläskfärs, kål och vårlök.
 
 ## Beskrivning
 
-Mjuka rullar gjorda av jästdeg är fyllda med saftigt fläsk, kål och vårlök.
+Mjuka bullar av jäsdeg är fyllda med saftig fläskfärs, kål och vårlök.
 
 ## Tillagning
 
 1. Blanda varmt vatten, jäst och socker. Låt stå i 5 minuter. Tillsätt mjölet och knåda till en elastisk deg. Täck över och låt jäsa i 45 minuter.
 2. Krama ur vätskan från kålen. Blanda kål, fläskfärs, vårlök, sojasås, sesamolja, ingefära och majsstärkelse.
 3. Dela degen i 12 delar och rulla till bollar. Kavla ut varje boll till en rundel så att mitten blir något tjockare.
-4. Lägg fyllningen i mitten och vik kanterna till en bulle. Lägg på en fyrkant med bakplåtspapper.
+4. Lägg fyllningen i mitten och vik ihop kanterna till en bulle. Lägg varje bulle på en fyrkantig bit bakplåtspapper.
 5. Låt jäsa i 15 minuter och ånga i omgångar i 12–15 minuter. Kontrollera att fläskfyllningen når minst 70 °C i mitten. Fortsätt ånga vid behov. Stäng av värmen och vänta 3 minuter innan du öppnar locket.
 
 ## Anteckningar
 
-- Fyll inte ångkokaren för full, eftersom rullarna växer när de tillagas.
+- Fyll inte ångkokaren för full, eftersom bullarna växer när de tillagas.

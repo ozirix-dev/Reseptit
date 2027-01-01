@@ -39,7 +39,7 @@ tags:
   - "eggs"
 image:
   src: aamupalat/korealainen-gyeran-mari-kasviksilla.webp
-  alt: "Photo of Korean vegetable egg roll (gyeran-mari) served for breakfast"
+  alt: "Korean vegetable egg roll (gyeran-mari)"
   width: 1536
   height: 1024
 carbs_net_per_serving_g: 2.11

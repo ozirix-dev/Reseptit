@@ -24,7 +24,7 @@ tags:
   - "vegetarian"
 image:
   src: paaruoat/pani-puri.webp
-  alt: Pani Puri crispy filled dough balls with spicy herbal water
+  alt: Pani puri, crispy filled dough balls with spicy herb water
   width: 1280
   height: 853
 ingredients:
@@ -92,9 +92,9 @@ Crispy puri shells are filled with potato and chickpeas, and finished with tangy
 1. Mix semolina, wheat flour and water into a firm dough. Cover and let rest for 20 minutes.
 2. Roll the dough into a very thin disc and cut into small circles.
 3. Heat the deep-frying oil to 180 °C. Fry the discs in batches, pressing gently with a slotted spoon to help them puff. Drain and cool.
-4. Boil the potatoes until cooked and dice them. Mix the potato and chickpeas with salt and a pinch of cumin.
+4. Boil the potatoes until tender and dice them. Mix the potato and chickpeas with salt and a pinch of cumin.
 5. Purée mint, coriander, tamarind, lime juice, cumin, chili and 4 dl cold water. Season with salt.
-6. Make a small opening in the top of the puri, fill with potatoes and chickpeas and serve with herbal water.
+6. Make a small opening in the top of the puri, fill with potatoes and chickpeas and serve with the herb water.
 
 ## Notes
 

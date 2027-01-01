@@ -1,5 +1,5 @@
 ---
-title: Pav bhaji – Mumbai's spicy vegetable puree
+title: Pav bhaji – Mumbai's spicy vegetable mash
 recipe_id: pav-bhaji
 url_slug: pav-bhaji
 category: paaruoka
@@ -21,22 +21,25 @@ tags:
   - street food
 image:
   src: paaruoat/pav-bhaji.webp
-  alt: Pav bhaji vegetable puree with butter toasted rolls, onion and lime
+  alt: Pav bhaji vegetable mash with butter-toasted rolls, onion and lime
   width: 1280
   height: 853
 ingredients:
   - amount: 400
     unit: g
     item: potatoes
+    note: peeled and diced
   - amount: 200
     unit: g
     item: cauliflower
+    note: cut into pieces
   - amount: 150
     unit: g
     item: peas
   - amount: 1
     unit: piece
     item: carrot
+    note: diced
   - amount: 2
     unit: tbsp
     item: oil
@@ -46,9 +49,11 @@ ingredients:
   - amount: 1
     unit: piece
     item: onion
+    note: finely chopped
   - amount: 2
     unit: piece
     item: garlic cloves
+    note: crushed
   - amount: 400
     unit: g
     item: crushed tomatoes
@@ -60,7 +65,7 @@ ingredients:
     item: ground coriander
   - amount: 2
     unit: g
-    item: paprika
+    item: smoked paprika
   - amount: 2
     unit: g
     item: turmeric
@@ -89,17 +94,17 @@ fat_per_serving_g: 19.24
 
 # Pav bhaji – Mumbai spiced vegetable mash
 
-A spiced mash of potatoes, cauliflower and peas is served with soft wheat rolls.
+A Mumbai street-food classic: a spicy vegetable curry mashed until soft and served with butter-toasted rolls.
 
 ## Description
 
-A spiced mash of potatoes, cauliflower and peas is served with soft wheat rolls.
+A Mumbai street-food classic: a spicy vegetable curry mashed until soft and served with butter-toasted rolls.
 
 ## Preparation
 
 1. Boil potatoes, cauliflower, peas and carrot until tender. Drain and reserve the cooking water.
 
-2. Sauté onion in oil. Add garlic and the measured cumin, coriander, paprika, turmeric and chili; fry briefly.
+2. Sauté onion in oil. Add garlic and the cumin, coriander, smoked paprika, turmeric and chili. Fry for one minute.
 
 3. Add tomatoes and salt. Simmer for 10 minutes.
 
@@ -107,7 +112,7 @@ A spiced mash of potatoes, cauliflower and peas is served with soft wheat rolls.
 
 5. Simmer for 10–15 minutes, stirring occasionally. Mix in half the butter and coriander.
 
-6. Toast the soft rolls with the remaining butter and serve with the vegetable mash.
+6. Split the rolls and toast them in the pan with the remaining butter and serve with the vegetable mash.
 
 ## Notes
 

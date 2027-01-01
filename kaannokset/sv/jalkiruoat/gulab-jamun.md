@@ -24,7 +24,7 @@ tags:
   - söt
 image:
   src: paaruoat/gulab-jamun.webp
-  alt: Gulab Jamun gyllene söta bollar glittrande i sirap med pistagenötter
+  alt: Gulab jamun, gyllene söta bollar som glänser i sockerlag, med pistagenötter
   width: 1280
   height: 853
 ingredients:
@@ -48,15 +48,15 @@ ingredients:
   - amount: 250
     unit: g
     item: socker
-    note: ner i sirapen
+    note: till sockerlagen
   - amount: 2.5
     unit: dl
     item: vatten
-    note: ner i sirapen
+    note: till sockerlagen
   - amount: 4
     unit: st
     item: kardemummakapslar
-    note: lätt krossad
+    note: lätt krossade
   - amount: 1
     unit: tsk
     item: rosenvatten
@@ -76,11 +76,11 @@ translation_of: gulab-jamun
 
 # Gulab jamun – söta bollar i kardemummalag
 
-De mjuka bollarna av mjölkpulverdeg steks långsamt tills de är gyllenbruna och blötläggs i en sirap smaksatt med rosenvatten och kardemumma.
+De mjuka bollarna av mjölkpulverdeg friteras långsamt tills de är gyllenbruna och får sedan dra i en sockerlag smaksatt med rosenvatten och kardemumma.
 
 ## Beskrivning
 
-De mjuka bollarna av mjölkpulverdeg steks långsamt tills de är gyllenbruna och blötläggs i en sirap smaksatt med rosenvatten och kardemumma.
+De mjuka bollarna av mjölkpulverdeg friteras långsamt tills de är gyllenbruna och får sedan dra i en sockerlag smaksatt med rosenvatten och kardemumma.
 
 ## Tillagning
 
@@ -89,7 +89,7 @@ De mjuka bollarna av mjölkpulverdeg steks långsamt tills de är gyllenbruna oc
 3. Tillsätt mjölken lite i taget och blanda till en mjuk deg. Knåda inte länge.
 4. Forma degen till små släta bollar utan sprickor.
 5. Värm oljan försiktigt. Fritera bollarna långsamt i 6–8 minuter och vänd dem under tiden tills de är gyllenbruna runt om.
-6. Lyft upp bollarna en stund på hushållspapper och överför dem till den varma sirapen i minst 30 minuter.
+6. Lyft upp bollarna en stund på hushållspapper och lägg dem sedan i den varma sockerlagen i minst 30 minuter.
 7. Servera varm eller i rumstemperatur, garnerad med pistagenötter.
 
 ## Anteckningar

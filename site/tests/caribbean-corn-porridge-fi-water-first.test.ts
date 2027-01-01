@@ -14,8 +14,8 @@ const expectedFI = "Maissijauho kypsennetään ensin vedessä puuroksi. " +
   "Kookosmaito, kaneli ja vaniljauute lisätään kypsän puuron joukkoon.";
 const sources = {
   fi: ["reseptit/aamupalat/karibia-maissipuuro-kookoksella.md", "333d09f877aeb75e74fdc7661691de20ab972954"],
-  en: ["kaannokset/en/aamupalat/karibia-maissipuuro-kookoksella.md", "dbeb5cc13dfa107d45692e22d8d5b0c05bb087df"],
-  sv: ["kaannokset/sv/aamupalat/karibia-maissipuuro-kookoksella.md", "d08e8609799fda8cfb2fe3068877a5da533fa8e3"],
+  en: ["kaannokset/en/aamupalat/karibia-maissipuuro-kookoksella.md", "968eb667e6de8fa679f3cf5ce7fc440304b950aa"],
+  sv: ["kaannokset/sv/aamupalat/karibia-maissipuuro-kookoksella.md", "6793e5017e5330091d39d6452e62c84cf2b51c39"],
   th: ["kaannokset/th/aamupalat/karibia-maissipuuro-kookoksella.md", "7f2f67973cf3912dba0e53c932e47001f9ffc285"],
 } as const;
 

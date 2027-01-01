@@ -39,7 +39,7 @@ tags:
 - "gröt"
 image:
   src: aamupalat/karibia-maissipuuro-kookoksella.webp
-  alt: "Serverad Karibisk majsgröt med kokos"
+  alt: "Karibisk majsgröt med kokos"
   width: 1536
   height: 1024
 carbs_net_per_serving_g: 44.16

@@ -39,7 +39,7 @@ tags:
 - "breakfast dish"
 image:
   src: aamupalat/malesialainen-nasi-lemak-aamiaisella.webp
-  alt: "Photo of Simplified Malaysian nasi lemak breakfast served for breakfast"
+  alt: "Simplified Malaysian nasi lemak"
   width: 1536
   height: 1024
 carbs_net_per_serving_g: 39.78

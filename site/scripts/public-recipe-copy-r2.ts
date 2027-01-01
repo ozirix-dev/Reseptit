@@ -622,6 +622,12 @@ const reviewedCopy: Readonly<Record<string, ReviewedRecipeCopy>> = {
     "method": [["Bake at 175 degrees until", "Bake at 175 °C until"]],
     "nutritionBasis": "Use the exact ingredient compositions and edible weights listed. Keep all liquid, fat and spices in the dish. The salt quantity is unchanged from the original recipe."
   },
+  "hyderabadi-kanabiryani/sv": {
+    "title": "Hyderabadi kycklingbiryani",
+    "description": "Kryddig kycklingbiryani tillagas i lager av kryddad kyckling och doftande basmatiris. Ångkokning håller riset löst och köttet saftigt.",
+    "method": [["Låt krydda i 20 minuter.", "Låt marinera i 20 minuter."]],
+    "ingredientNote": [["till saffranet", "för att blötlägga saffranet"]]
+  },
   "vhh-kaalilaatikko/sv": {
     "useSeoDescription": true,
     "method": [["Grädda i 175 grader tills", "Grädda i 175 °C tills"]],

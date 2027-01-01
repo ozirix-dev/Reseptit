@@ -42,7 +42,7 @@ tags:
 - "egg dish"
 image:
   src: aamupalat/munakokkeli.webp
-  alt: "Photo of Creamy scrambled eggs – weighed version served for breakfast"
+  alt: "Creamy scrambled eggs"
   width: 1536
   height: 1024
 source_language: fi

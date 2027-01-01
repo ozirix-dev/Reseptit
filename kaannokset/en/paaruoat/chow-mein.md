@@ -36,7 +36,7 @@ ingredients:
   - amount: 2
     unit: piece
     item: garlic cloves
-    note: shredded
+    note: chopped
   - amount: 200
     unit: g
     item: white cabbage

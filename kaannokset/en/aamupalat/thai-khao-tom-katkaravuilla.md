@@ -39,7 +39,7 @@ tags:
 - "breakfast dish"
 image:
   src: aamupalat/thai-khao-tom-katkaravuilla.webp
-  alt: "Photo of Thai khao tom rice soup with shrimp served for breakfast"
+  alt: "Thai khao tom rice soup with shrimp"
   width: 1536
   height: 1024
 carbs_net_per_serving_g: 41.2

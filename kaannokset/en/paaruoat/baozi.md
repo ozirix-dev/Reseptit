@@ -45,7 +45,7 @@ ingredients:
   - amount: 2
     unit: piece
     item: spring onions
-    note: shredded
+    note: finely sliced
   - amount: 2
     unit: tbsp
     item: soy sauce
@@ -70,20 +70,20 @@ fat_per_serving_g: 14.54
 
 # Baozi steamed buns with pork filling
 
-Soft rolls made of yeast dough are filled with juicy pork, cabbage and spring onions.
+Soft buns made of yeast dough are filled with juicy pork, cabbage and spring onions.
 
 ## Description
 
-Soft rolls made of yeast dough are filled with juicy pork, cabbage and spring onions.
+Soft buns made of yeast dough are filled with juicy pork, cabbage and spring onions.
 
 ## Preparation
 
 1. Mix warm water, yeast and sugar. Let stand for 5 minutes. Add the flour and knead into an elastic dough. Cover and let rise for 45 minutes.
 2. Squeeze the liquid from the cabbage. Mix the cabbage, ground pork, spring onion, soy sauce, sesame oil, ginger and cornstarch.
 3. Divide the dough into 12 parts and roll into balls. Roll each into a disk so that the center is slightly thicker.
-4. Put the filling in the middle and fold the edges to form a bun. Place on a square of baking paper.
+4. Put the filling in the middle and gather the edges together to form a bun. Place each bun on a square of baking paper.
 5. Let the buns rise for 15 minutes and steam in batches for 12–15 minutes. Check that the centre of the pork filling reaches at least 70 °C. Steam longer if needed. Turn off the heat and wait 3 minutes before opening the lid.
 
 ## Notes
 
-- Do not fill the steamer too full, as the rolls will grow as they cook.
+- Do not fill the steamer too full, as the buns will grow as they cook.

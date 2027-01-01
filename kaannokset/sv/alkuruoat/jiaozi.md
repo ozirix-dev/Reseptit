@@ -1,5 +1,5 @@
 ---
-title: Jiaozi dumplings med fläsk- och kålfyllning
+title: Jiaozi – dumplings med fläsk- och kålfyllning
 recipe_id: jiaozi
 url_slug: jiaozi
 category: alkuruoka
@@ -26,19 +26,21 @@ image:
 ingredients:
   - amount: 300
     unit: g
-    item: vetemjöl
+    item: vetemjöl till degen
   - amount: 170
     unit: ml
-    item: vatten
+    item: vatten till degen
   - amount: 300
     unit: g
-    item: malet fläsk
+    item: fläskfärs
   - amount: 200
     unit: g
     item: kinakål
+    note: finhackad
   - amount: 2
     unit: st
     item: vårlök
+    note: finskuren
   - amount: 1
     unit: msk
     item: sojasås
@@ -54,11 +56,11 @@ ingredients:
   - amount: 3
     unit: msk
     item: sojasås
-    note: för servering
+    note: till servering
   - amount: 1
     unit: msk
     item: risvinäger
-    note: för servering
+    note: till servering
 source_language: fi
 source_recipe: reseptit/alkuruoat/jiaozi.md
 translation_of: jiaozi

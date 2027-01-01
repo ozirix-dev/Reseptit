@@ -43,7 +43,7 @@ tags:
 - "breakfast dish"
 image:
   src: aamupalat/lahi-ita-kikherne-shakshuka.webp
-  alt: "Photo of Chickpea shakshuka with eggs and parsley served for breakfast"
+  alt: "Chickpea shakshuka with eggs and parsley"
   width: 1536
   height: 1024
 source_language: fi

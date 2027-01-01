@@ -25,7 +25,7 @@ const cases = [
   {
     "locale": "sv",
     "path": "kaannokset/sv/paaruoat/bibimbap.md",
-    "blob": "a4b664f8057b890c140788e6324888c6bdd4a540",
+    "blob": "281a29035ea2fbb0ff10fc26cebf5e0ca7b7b784",
     "before": "Förväll spenat och böngroddar snabbt i kokande vatten, låt rinna av och smaksätt med lite sesamolja.",
     "after": "Förväll spenaten snabbt i kokande vatten. Koka böngroddarna separat i kokande vatten tills de är ordentligt genomhetta; en snabb doppning räcker inte. Låt båda rinna av och smaksätt med lite sesamolja."
   },

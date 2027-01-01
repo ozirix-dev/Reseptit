@@ -26,21 +26,26 @@ ingredients:
   - amount: 600
     unit: g
     item: boneless chicken thigh fillets
+    note: diced
   - amount: 1
     unit: tbsp
     item: soy sauce
+    note: for the marinade
   - amount: 1
     unit: tbsp
     item: cornstarch
+    note: for the marinade
   - amount: 2
     unit: tbsp
     item: neutral oil
   - amount: 8
     unit: piece
     item: dried red chilies
+    note: seeds removed if you like
   - amount: 2
     unit: piece
     item: garlic cloves
+    note: chopped
   - amount: 1
     unit: tbsp
     item: grated ginger
@@ -50,9 +55,11 @@ ingredients:
   - amount: 4
     unit: piece
     item: spring onions
+    note: cut into pieces
   - amount: 2
     unit: tbsp
     item: soy sauce
+    note: for the sauce
   - amount: 1
     unit: tbsp
     item: rice vinegar
@@ -76,21 +83,21 @@ fat_per_serving_g: 25.14
 
 # Kung pao chicken with peanuts
 
-Stir-fried chicken, peanuts and chilies are served with cooked white rice.
+A quick stir-fry known from Sichuan, where tender chicken and roasted peanuts meet a sweet and salty chili sauce.
 
 ## Description
 
-Stir-fried chicken, peanuts and chilies are served with cooked white rice.
+A quick stir-fry known from Sichuan, where tender chicken and roasted peanuts meet a sweet and salty chili sauce.
 
 ## Preparation
 
-1. Mix the chicken with one tablespoon of soy sauce and cornstarch. Leave to season for 10 minutes.
+1. Mix the chicken with one tablespoon of soy sauce and cornstarch. Leave to marinate for 10 minutes.
 
 2. Mix soy sauce, rice vinegar, sugar and water for the sauce.
 
 3. Heat a wok, add the oil and fry the chicken in batches until cooked through. Set aside.
 
-4. Fry chilies, garlic and ginger briefly. Return chicken, add sauce and stir until glossy.
+4. Fry the chilies, garlic and ginger for about 30 seconds. Return the chicken to the wok, add the sauce and stir until glossy.
 
 5. Stir in peanuts and spring onion. Serve with the cooked rice.
 

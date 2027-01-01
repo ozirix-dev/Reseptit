@@ -74,11 +74,11 @@ fat_per_serving_g: 31.09
 ---
 # Hemlagad dönerkebab på nötfärs
 
-Fyra bröd väger totalt 240 g. Kålsalladen på 200 g består av 180 g kål,10 g vinäger och 10 g olivolja. All steksky och allt stekfett ingår i portionerna.
+Fyra bröd väger totalt 240 g. Kålsalladen på 200 g består av 180 g kål, 10 g vinäger och 10 g olivolja. All steksky och allt stekfett ingår i portionerna.
 
 ## Tillagning
 
-1. Värm ugnen till 220°C. Blanda färs, yoghurt, riven lök, vitlök, torkade kryddor och salt.
+1. Värm ugnen till 220 °C. Blanda färs, yoghurt, riven lök, vitlök, torkade kryddor och salt.
 2. Bred tunt på bakplåtspapper och kavla jämnt genom ett andra ark. Ta bort det översta arket.
 3. Grädda 12–15 minuter tills färsen är helt genomstekt och skär i tunna skivor.
 4. Bryn skivorna i omgångar i het panna. Ta med all steksky och allt fett till serveringen.

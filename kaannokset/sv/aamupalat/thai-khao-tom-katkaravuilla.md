@@ -39,7 +39,7 @@ tags:
 - "frukosträtt"
 image:
   src: aamupalat/thai-khao-tom-katkaravuilla.webp
-  alt: "Serverad Thailändsk khao tom-rissoppa med räkor"
+  alt: "Thailändsk khao tom-rissoppa med räkor"
   width: 1536
   height: 1024
 carbs_net_per_serving_g: 41.2

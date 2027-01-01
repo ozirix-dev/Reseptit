@@ -12,8 +12,8 @@ const root = path.resolve(import.meta.dirname, "../..");
 const id = "indonesialainen-pisang-goreng-aamiaiseksi";
 const pinned = {
   fi: ["reseptit/aamupalat/indonesialainen-pisang-goreng-aamiaiseksi.md", "8e1fd4aa993e01969e6e11dadf6b318e974307ee"],
-  en: ["kaannokset/en/aamupalat/indonesialainen-pisang-goreng-aamiaiseksi.md", "2ee81c5d730d3e101690f056e128ec9245d47692"],
-  sv: ["kaannokset/sv/aamupalat/indonesialainen-pisang-goreng-aamiaiseksi.md", "b992b92fc70880d59ccc7c8885500ab99ae579a4"],
+  en: ["kaannokset/en/aamupalat/indonesialainen-pisang-goreng-aamiaiseksi.md", "b717bdff1ffc8c2e7bb6377ffc55f28addf6f0cd"],
+  sv: ["kaannokset/sv/aamupalat/indonesialainen-pisang-goreng-aamiaiseksi.md", "ce51b3a070763a219b927467e72bd5db4ce89838"],
   th: ["kaannokset/th/aamupalat/indonesialainen-pisang-goreng-aamiaiseksi.md", "8b2a919ce14908558a5a29f3a3ecc77ffe00e8b1"],
 } as const;
 function blob(raw: string): string {

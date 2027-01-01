@@ -42,7 +42,7 @@ tags:
 - "egg dish"
 image:
   src: aamupalat/paprikauunimunakkaat.webp
-  alt: "Photo of Baked bell pepper omelets – weighed version served for breakfast"
+  alt: "Baked bell pepper omelets"
   width: 1536
   height: 1024
 source_language: fi

@@ -75,8 +75,8 @@ export const reviewedDietFilters: Readonly<Record<string, ReviewedDietSource>> =
     tags: ["vegetarian", "pescatarian"],
     sourceBlobShas: {
       fi: "9aebef80445adac268f797a7df4d5473cf361d14",
-      en: "6b6b2d509a222a9d2b0096092ce47dd97a7dd5d1",
-      sv: "5c6eeaaa612c3c4b0389d4182a9f9f338ee4dcf9",
+      en: "00bd14563e00a6998888b79e4ddfda3ff222c845",
+      sv: "f78b28f44301336c08b74213d61324a73bfad388",
       th: "30d4f51369e89f28e98e58f9581c1a853d8ce0b4",
     },
   },
@@ -84,8 +84,8 @@ export const reviewedDietFilters: Readonly<Record<string, ReviewedDietSource>> =
     tags: ["pescatarian"],
     sourceBlobShas: {
       fi: "5ba7b2fd832ac56b46e35e4c6098a746a37a9087",
-      en: "664407e786425cf6348bc6afc0d03ecd07fb6654",
-      sv: "05d1a733f7a308ec3be3d88b8dd22ae6b833dc1b",
+      en: "ab2c80c5025d73f1d640dd9aa3b95f1b3843ef16",
+      sv: "7c0899ac736747fb88034312cd1310f946b39614",
       th: "1477cb4f48bc18baa2e45c1cb16492150f672aa7",
     },
   },

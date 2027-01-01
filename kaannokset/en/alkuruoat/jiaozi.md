@@ -26,19 +26,21 @@ image:
 ingredients:
   - amount: 300
     unit: g
-    item: wheat flour
+    item: wheat flour for the dough
   - amount: 170
     unit: ml
-    item: water
+    item: water for the dough
   - amount: 300
     unit: g
     item: ground pork
   - amount: 200
     unit: g
     item: Chinese cabbage
+    note: finely chopped
   - amount: 2
     unit: piece
     item: spring onions
+    note: finely sliced
   - amount: 1
     unit: tbsp
     item: soy sauce

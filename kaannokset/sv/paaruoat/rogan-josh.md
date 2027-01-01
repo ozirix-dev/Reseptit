@@ -1,5 +1,5 @@
 ---
-title: Kashmir Rogan Josh
+title: Rogan josh från Kashmir
 recipe_id: rogan-josh
 url_slug: rogan-josh
 category: paaruoka
@@ -20,7 +20,7 @@ tags:
 - curry
 image:
   src: paaruoat/rogan-josh.webp
-  alt: Rogan Josh lammcurry i en djupröd kryddad sås
+  alt: Rogan josh – lammcurry i en djupröd kryddad sås
   width: 1280
   height: 853
 ingredients:
@@ -75,12 +75,12 @@ protein_per_serving_g: null
 fat_per_serving_g: null
 ---
 
-# Kashmir Rogan Josh
+# Rogan josh från Kashmir
 
 ## Tillagning
 
 1. Skär 800 g lammbog, 55 g lök, 6 g vitlök och 15 g ingefära. Bryn kött och lök i hela 27 g olivolja.
-2. Tillsätt vitlök, ingefära, 4 g malen spiskummin, 2 g malda korianderfrön, 4 g paprikapulver, 1 g chilipulver, en hel kanelstång som väger 2 g och fyra hela kardemummakapslar som tillsammans väger 1,6 g. Sänk värmen så att yoghurten inte skär sig. Tillsätt gradvis 200 g naturell yoghurt med 2,5% fett och 400 g vatten.
+2. Tillsätt vitlök, ingefära, 4 g malen spiskummin, 2 g malda korianderfrön, 4 g paprikapulver, 1 g chilipulver, en hel kanelstång som väger 2 g och fyra hela kardemummakapslar som tillsammans väger 1,6 g. Sänk värmen så att yoghurten inte skär sig. Tillsätt gradvis 200 g naturell yoghurt med 2,5 % fett och 400 g vatten.
 3. Sjud under lock i 1,5 timmar tills köttet är mört. Ta bort kanelstång och kardemummakapslar före servering. Salta och dela allt kött, sås och fett i fyra portioner. Inget ris eller bröd.
 
 ## Anteckningar

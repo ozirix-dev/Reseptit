@@ -39,7 +39,7 @@ tags:
 - "porridge"
 image:
   src: aamupalat/karibia-maissipuuro-kookoksella.webp
-  alt: "Photo of Caribbean coconut cornmeal porridge served for breakfast"
+  alt: "Caribbean coconut cornmeal porridge"
   width: 1536
   height: 1024
 carbs_net_per_serving_g: 44.16

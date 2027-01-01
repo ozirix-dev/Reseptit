@@ -19,28 +19,33 @@ tags:
   - jordnöt
 image:
   src: paaruoat/kung-pao-kana.webp
-  alt: Kung pao kyckling med rostade jordnötter, chili och vårlök
+  alt: Kung pao-kyckling med rostade jordnötter, chili och vårlök
   width: 1279
   height: 853
 ingredients:
   - amount: 600
     unit: g
     item: kycklinglårfilé
+    note: tärnad
   - amount: 1
     unit: msk
     item: sojasås
+    note: till marinaden
   - amount: 1
     unit: msk
     item: majsstärkelse
+    note: till marinaden
   - amount: 2
     unit: msk
     item: neutral olja
   - amount: 8
     unit: st
     item: torkad röd chili
+    note: urkärnad om du vill
   - amount: 2
     unit: st
     item: vitlöksklyftor
+    note: hackade
   - amount: 1
     unit: msk
     item: riven ingefära
@@ -50,9 +55,11 @@ ingredients:
   - amount: 4
     unit: st
     item: vårlök
+    note: i bitar
   - amount: 2
     unit: msk
     item: sojasås
+    note: till såsen
   - amount: 1
     unit: msk
     item: risvinäger
@@ -76,11 +83,11 @@ fat_per_serving_g: 25.14
 
 # Kung pao-kyckling med jordnötter
 
-Wokad kyckling, jordnötter och chili serveras med kokt vitt ris.
+En snabb wok, känd från Sichuan, där mör kyckling och rostade jordnötter möter en sötsalt chilisås.
 
 ## Description
 
-Wokad kyckling, jordnötter och chili serveras med kokt vitt ris.
+En snabb wok, känd från Sichuan, där mör kyckling och rostade jordnötter möter en sötsalt chilisås.
 
 ## Preparation
 
@@ -90,7 +97,7 @@ Wokad kyckling, jordnötter och chili serveras med kokt vitt ris.
 
 3. Hetta upp en wok, tillsätt oljan och stek kycklingen i omgångar tills den är genomstekt. Lägg åt sidan.
 
-4. Stek chili, vitlök och ingefära hastigt. Lägg tillbaka kycklingen, tillsätt såsen och rör tills den blir glansig.
+4. Stek chili, vitlök och ingefära i cirka 30 sekunder. Lägg tillbaka kycklingen, tillsätt såsen och rör tills den blir glansig.
 
 5. Vänd ner jordnötter och vårlök. Servera med riset.
 

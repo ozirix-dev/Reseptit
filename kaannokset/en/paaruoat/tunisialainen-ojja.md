@@ -35,7 +35,7 @@ ingredients:
   - amount: 2
     unit: pcs
     item: garlic cloves
-    note: shredded
+    note: chopped
   - amount: 400
     unit: g
     item: crushed tomatoes
@@ -57,7 +57,7 @@ ingredients:
   - amount: 15
     unit: g
     item: fresh parsley
-    note: shredded
+    note: chopped
   - amount: 160
     unit: g
     item: country bread

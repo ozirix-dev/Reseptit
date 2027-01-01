@@ -1,5 +1,5 @@
 ---
-title: Marseille bouillabaisse fish soup
+title: Bouillabaisse – fish soup from Marseille
 recipe_id: bouillabaisse
 url_slug: bouillabaisse
 category: paaruoka
@@ -81,7 +81,7 @@ fat_per_serving_g: 11.4
 
 ---
 
-# Marseille bouillabaisse fish soup
+# Bouillabaisse – fish soup from Marseille
 
 Provençal fish soup is flavored with tomato, fennel and saffron. Serve with toasted bread and rouille sauce.
 

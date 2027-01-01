@@ -23,10 +23,10 @@ image:
 ingredients:
   - amount: 300
     unit: g
-    item: wheat flour
+    item: wheat flour for the dough
   - amount: 170
     unit: ml
-    item: water
+    item: water for the dough
   - amount: 300
     unit: g
     item: ground pork
@@ -35,10 +35,11 @@ ingredients:
     item: stock
   - amount: 5
     unit: g
-    item: gelatin powder
+    item: gelatin powder for the stock jelly
   - amount: 2
     unit: piece
     item: spring onions
+    note: finely sliced
   - amount: 1
     unit: tbsp
     item: soy sauce
@@ -58,6 +59,7 @@ ingredients:
   - amount: 1
     unit: tbsp
     item: ginger
+    note: cut into thin strips, for serving
 source_language: fi
 source_recipe: reseptit/alkuruoat/xiaolongbao.md
 translation_of: xiaolongbao

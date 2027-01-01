@@ -36,7 +36,7 @@ tags:
 - "frukosträtt"
 image:
   src: aamupalat/thai-papaijajogurtti.webp
-  alt: "Serverad Papayayoghurt med färsk kokos"
+  alt: "Papayayoghurt med färsk kokos"
   width: 1536
   height: 1024
 carbs_net_per_serving_g: 12.14

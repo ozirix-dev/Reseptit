@@ -1,5 +1,5 @@
 ---
-title: "Bovetegalette"
+title: "Bovetegaletter"
 recipe_id: tattarigaletit
 url_slug: tattarigaletit-sv
 category: leivonnainen
@@ -15,7 +15,7 @@ main_ingredient: ["tattarijauho"]
 cooking_method: ["pannu"]
 image:
   src: leivonnaiset/tattarigaletit.webp
-  alt: "Trave tunna vikta bovetegalette (AI-illustration)"
+  alt: "Trave tunna vikta bovetegaletter (AI-illustration)"
   width: 960
   height: 640
 ingredients:
@@ -46,7 +46,7 @@ protein_per_serving_g: null
 fat_per_serving_g: null
 ---
 
-# Bovetegalette
+# Bovetegaletter
 
 Bovetemjöl ger tunna crêpes med en nötig smak som passar till matiga fyllningar.
 

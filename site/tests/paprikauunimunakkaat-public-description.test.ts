@@ -14,8 +14,8 @@ const slug = "paprikauunimunakkaat";
 
 const sources = {
   fi: ["reseptit/aamupalat/paprikauunimunakkaat.md", "a45b88711aa47d639407fa45d6c04720f4102250", /Sekoita .*3 g ruohosipulia/],
-  en: ["kaannokset/en/aamupalat/paprikauunimunakkaat.md", "915236914cd5db1876653201f6c75e35d643c3ed", /Mix .*3 g of chives/],
-  sv: ["kaannokset/sv/aamupalat/paprikauunimunakkaat.md", "2a904854829016e7d2985624d8d802641067fcc2", /Blanda .*3 g gräslök/],
+  en: ["kaannokset/en/aamupalat/paprikauunimunakkaat.md", "e4474211e00fbbf6563efbdf21cad747fd5f917d", /Mix .*3 g of chives/],
+  sv: ["kaannokset/sv/aamupalat/paprikauunimunakkaat.md", "263401cca9c74fac91d3ca5e9a459283b2c04adc", /Blanda .*3 g gräslök/],
   th: ["kaannokset/th/aamupalat/paprikauunimunakkaat.md", "f9ae87421f66ecb2c88813b5ff44d1c46415d2d6", /ผสม.*กุยช่ายฝรั่ง 3 กรัม/],
 } as const;
 

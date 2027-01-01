@@ -23,22 +23,23 @@ image:
 ingredients:
   - amount: 300
     unit: g
-    item: vetemjöl
+    item: vetemjöl till degen
   - amount: 170
     unit: ml
-    item: vatten
+    item: vatten till degen
   - amount: 300
     unit: g
-    item: malet fläsk
+    item: fläskfärs
   - amount: 145
     unit: g
     item: buljong
   - amount: 5
     unit: g
-    item: gelatinpulver
+    item: gelatinpulver till buljonggelén
   - amount: 2
     unit: st
     item: vårlök
+    note: finskuren
   - amount: 1
     unit: msk
     item: sojasås
@@ -54,10 +55,11 @@ ingredients:
   - amount: 2
     unit: msk
     item: svart risvinäger
-    note: för servering
+    note: till servering
   - amount: 1
     unit: msk
     item: ingefära
+    note: i tunna strimlor, till servering
 source_language: fi
 source_recipe: reseptit/alkuruoat/xiaolongbao.md
 translation_of: xiaolongbao

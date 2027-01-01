@@ -24,7 +24,7 @@ tags:
   - "vegetariskt"
 image:
   src: paaruoat/pani-puri.webp
-  alt: Pani Puri krispiga fyllda degbollar med kryddigt örtvatten
+  alt: Pani puri, krispiga fyllda degbollar, med kryddigt örtvatten
   width: 1280
   height: 853
 ingredients:
@@ -81,19 +81,19 @@ translation_of: pani-puri
 
 # Pani puri – krispiga fyllda indiska streetfoodbröd
 
-Krispiga puriskal är fyllda med potatis och kikärter och avslutas med syrligt mynta-tamarindvatten.
+Krispiga puriskal är fyllda med potatis och kikärter och avslutas med syrligt mynta- och tamarindvatten.
 
 ## Beskrivning
 
-Krispiga puriskal är fyllda med potatis och kikärter och avslutas med syrligt mynta-tamarindvatten.
+Krispiga puriskal är fyllda med potatis och kikärter och avslutas med syrligt mynta- och tamarindvatten.
 
 ## Tillagning
 
 1. Blanda mannagryn, vetemjöl och vatten till en fast deg. Täck över och låt vila i 20 minuter.
 2. Rulla degen till en mycket tunn skiva och skär i små cirklar.
 3. Värm friteringsoljan till 180 °C. Fritera rundlarna i omgångar och tryck lätt med en hålslev så att de blåser upp sig. Låt rinna av och svalna.
-4. Koka potatisen tills den är kokt och tärna den. Blanda potatisen och kikärtorna med salt och en nypa spiskummin.
-5. Puré mynta, koriander, tamarind, limejuice, spiskummin, chili och 4 dl kallt vatten. Krydda med salt.
+4. Koka potatisen tills den är mjuk och tärna den. Blanda potatisen och kikärtorna med salt och en nypa spiskummin.
+5. Mixa mynta, koriander, tamarind, limejuice, spiskummin, chili och 4 dl kallt vatten slätt. Smaka av med salt.
 6. Gör en liten öppning i toppen av purin, fyll med potatis och kikärter och servera med örtvatten.
 
 ## Anteckningar

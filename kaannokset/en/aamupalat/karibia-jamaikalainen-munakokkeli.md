@@ -39,7 +39,7 @@ tags:
   - "eggs"
 image:
   src: aamupalat/karibia-jamaikalainen-munakokkeli.webp
-  alt: "Photo of Jamaican-style scrambled eggs with tomato and thyme served for breakfast"
+  alt: "Jamaican-style scrambled eggs with tomato and thyme"
   width: 1536
   height: 1024
 carbs_net_per_serving_g: 2.35

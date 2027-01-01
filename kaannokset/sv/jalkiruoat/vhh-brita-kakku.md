@@ -24,7 +24,7 @@ difficulty: "Medelsvår"
 tags: ["efterrätt", "tårta", "sommar"]
 image:
   src: jalkiruoat/vhh-brita-kakku.webp
-  alt: "Bit Britatårta med mandelbotten, maräng, grädde och jordgubbar"
+  alt: "En bit Britatårta med mandelbotten, maräng, grädde och jordgubbar"
   width: 1536
   height: 1024
 carbs_net_per_serving_g: 2.72

@@ -36,7 +36,7 @@ tags:
 - "breakfast dish"
 image:
   src: aamupalat/indonesialainen-nasi-uduk-aamiaisella.webp
-  alt: "Photo of Indonesian nasi uduk with egg and cucumber served for breakfast"
+  alt: "Indonesian nasi uduk with egg and cucumber"
   width: 1536
   height: 1024
 carbs_net_per_serving_g: 39.57

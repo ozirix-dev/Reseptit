@@ -34,7 +34,7 @@ const fixtures = [
   },
   {
     id: "paella-valenciana", dir: "paaruoat", servings: 4,
-    blobs: ["0a998549059a486ea26c37226ba54fdfcc813e7e", "21727a307da43d0a25abaa4b86aa0dae1b0fbf9a", "7c7479e86e1e06cdfa71dbdb1a0e6ec3f214e7b1", "1aa34dbb6bed5064dfe82c64db6abd8304159939"],
+    blobs: ["0a998549059a486ea26c37226ba54fdfcc813e7e", "ba05f3dce7f45743b0263b182a8662e7358cc80f", "02fec667474d39dd599ef16f948d3a4b54bd6d38", "fad80e55190c03c9de2dcdc70c25882487d83799"],
     macros: { carbsNetG: 59.13, carbsTotalG: 61.1, proteinG: 40.13, fatG: 16.69 },
     note: null,
   },

@@ -46,7 +46,7 @@ ingredients:
   - amount: 1
     unit: piece
     item: spring onions
-    note: shredded
+    note: finely sliced
   - amount: 8
     unit: piece
     item: ready-made bao buns

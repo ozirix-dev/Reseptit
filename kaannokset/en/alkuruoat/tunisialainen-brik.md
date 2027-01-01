@@ -41,7 +41,7 @@ ingredients:
   - amount: 15
     unit: g
     item: fresh parsley
-    note: shredded
+    note: chopped
   - amount: 1
     unit: tbsp
     item: lemon juice

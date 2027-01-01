@@ -14,8 +14,8 @@ const expectedFI = "Hieno maissijauho kypsennetään ensin vedessä puuroksi. " 
   "Maito, kaneli ja vaniljauute lisätään valmiin puuron joukkoon.";
 const sources = {
   fi: ["reseptit/aamupalat/meksikolainen-atole-maissipuuro.md", "2b590527bb2bde67da5ff60f1326f499043ebb54"],
-  en: ["kaannokset/en/aamupalat/meksikolainen-atole-maissipuuro.md", "0f1ed9dab9c1514bd0498e606311b0113650aa2e"],
-  sv: ["kaannokset/sv/aamupalat/meksikolainen-atole-maissipuuro.md", "b3820ebf9b547293e9c361de697b7a6a93170e56"],
+  en: ["kaannokset/en/aamupalat/meksikolainen-atole-maissipuuro.md", "f477fb3897338d25061bc5ed213acddb2e327779"],
+  sv: ["kaannokset/sv/aamupalat/meksikolainen-atole-maissipuuro.md", "a73855692bd17c7f45678f0a6c5a09700e502763"],
   th: ["kaannokset/th/aamupalat/meksikolainen-atole-maissipuuro.md", "50262a5eab9558cfd218e8a191af692e27a5581d"],
 } as const;
 

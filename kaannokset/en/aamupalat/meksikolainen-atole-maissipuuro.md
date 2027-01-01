@@ -39,7 +39,7 @@ tags:
 - "porridge"
 image:
   src: aamupalat/meksikolainen-atole-maissipuuro.webp
-  alt: "Photo of Mexican atole-style corn porridge served for breakfast"
+  alt: "Mexican atole-style corn porridge"
   width: 1536
   height: 1024
 carbs_net_per_serving_g: 47.4
