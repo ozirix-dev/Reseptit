@@ -24,8 +24,8 @@ Riippumaton arvio on [PR:ssä 1264](https://github.com/ozirix-dev/Reseptit/pull/
 
 Yksitoista reseptiä lisää. Erä korvaa kymmenen reseptin aiemmat kirjaukset,
 joissa makroarvot jätettiin pois pääosin puuttuvan polyolitiedon vuoksi.
-Uuniriisipuurolla ei ollut erillistä kieltoa. Omistajan hyväksyntä
-kirjataan erän PR:ään ennen yhdistämistä.
+Uuniriisipuurolla ei ollut erillistä kieltoa. Omistaja
+hyväksyi yhdistämisen 1.1.2027.
 
 Porkkanalettujen paistomargariini lasketaan kokonaan syödyksi, joten
 rasva on yläarvio. Paistomargariinin osuus on enintään 3 g annosta
@@ -38,3 +38,11 @@ Ilman arvoja jäivät:
   kookosmaidon kuitu ja polyolit ovat avoinna.
 - Makea banaanimunakas: aiempi ohje kieltää arvioimasta, paljonko
   paistoöljyä jää ruokaan.
+
+## Polyolioletus
+
+Kun AFCD ilmoittaa saman hiilihydraatin polyolien kanssa ja ilman, laskelma
+käyttää polyoleille arvoa 0. [Lähdeselvitys](../../research/afcd-polyol-01/README.md)
+ei pidä tätä todisteena nollasta. Oletus koskee 61 reseptiä 68:sta ja vain
+kokonaishiilihydraatteja. Omistaja päätti 1.1.2027 käyttää oletusta samoin
+kuin aiemmissa laskelmissa. Virheen suuruutta ei tiedetä.
