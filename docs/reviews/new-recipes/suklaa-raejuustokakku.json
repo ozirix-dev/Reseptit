@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "suklaa-raejuustokakku",
   "source_path": "reseptit/jalkiruoat/suklaa-raejuustokakku.md",
-  "source_sha256": "fe771d2fe5bb9374f247871483f9b3d20cf36dea7ad4cfaea59b33e2d827e188",
+  "source_sha256": "bec8244c83947c3bb709449639db95fba11904efb52792642a1143d8b1d7ffce",
   "decision": "approved",
   "reviewed_by": "Codex – kirjallinen toimituksellinen katselmointi",
   "reviewed_at": "2026-11-15",
@@ -39,7 +39,7 @@
     },
     "nutrition": {
       "status": "pass",
-      "notes": "Punnitut ainesrivit sidottiin ravintolähteisiin ja annosmäärään. Julkiset ravintoarvot jätetään pois kokonaispolyolien lähdepuutteen vuoksi."
+      "notes": "Makroarvot ovat yleisiin elintarviketietoihin perustuvia arvioita, eivät varmennettuja tuotearvoja. Laskelma ja arvio päivitettiin 2027-01-01."
     },
     "glycemic": {
       "status": "unavailable",
@@ -54,5 +54,15 @@
     "image_sha256": "288dad9afa2a892ffe88a5fc3fe6fe145310f53cc8ee4d6a6055b223430e8047",
     "image_review": "Tekoälyllä tehty havainnekuva vastaa ohjeen muotoa ja tarjoiluehdotusta.",
     "physical_cook_test": false
+  },
+  "nutrition_update": {
+    "reviewed_at": "2027-01-01",
+    "reviewer": "Claude-arvioagentti, ei muutoksen tekijä; käynnistetty tekijän istunnosta",
+    "url": "https://github.com/ozirix-dev/Reseptit/pull/1264#issuecomment-8274915481",
+    "head": "de329b3dd10284eac997c04d07fb0b81c94db5cc",
+    "decision": "PUBLISH_ESTIMATES",
+    "scope": "Neljä makrokenttää ja niihin liittyvä huomautus. Muut tarkistukset säilyvät aiemman arvion mukaisina. Aiempi päätös arvojen pidättämisestä korvautuu.",
+    "calculation_sha256": "c78fad4cb466a3b30919e1f6c3a35a8b9906e91326ea734acd7ab6d286c8161a",
+    "previous_source_sha256": "fe771d2fe5bb9374f247871483f9b3d20cf36dea7ad4cfaea59b33e2d827e188"
   }
 }

@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "taateli-maapahkinavoipalat",
   "source_path": "reseptit/valipalat/taateli-maapahkinavoipalat.md",
-  "source_sha256": "e1e604b660da4f0d2c837de0389ef1beba8885da3a400cc097169fc778cbeaab",
+  "source_sha256": "37f587b81a06e620732aa930184f72a524b919dfd805971a119aa5acc92fd1c1",
   "decision": "approved",
   "reviewed_by": "Kokki-Codex",
   "reviewed_at": "2026-11-25",
@@ -36,7 +36,7 @@
     },
     "nutrition": {
       "status": "pass",
-      "notes": "Kivettömien taatelien ja käytetyn suklaan tuotekoostumukset ja yhtenevät hiilihydraattiperusteet puuttuvat. Kaikki neljä arvoa jäävät määrittämättömiksi."
+      "notes": "Makroarvot ovat yleisiin elintarviketietoihin perustuvia arvioita, eivät varmennettuja tuotearvoja. Laskelma ja arvio päivitettiin 2027-01-01."
     },
     "glycemic": {
       "status": "unavailable",
@@ -106,31 +106,41 @@
         "path": "reseptit/valipalat/taateli-maapahkinavoipalat.md",
         "language": "fi",
         "slug": "taateli-maapahkinavoipalat",
-        "sha256": "e1e604b660da4f0d2c837de0389ef1beba8885da3a400cc097169fc778cbeaab",
-        "semantic_sha256": "e1caf4d4bf3ef6e4abf3786319d66ce194967d0d0dddffe3384f1db2102a59bd"
+        "sha256": "37f587b81a06e620732aa930184f72a524b919dfd805971a119aa5acc92fd1c1",
+        "semantic_sha256": "f92b3785f546b1fb2584d2d63f6830bcfc5dc27e1d594a7d3332435bd6b6252e"
       },
       {
         "path": "kaannokset/en/valipalat/taateli-maapahkinavoipalat.md",
         "language": "en",
         "slug": "taateli-maapahkinavoipalat-en",
-        "sha256": "46e0df30a7bc292be1ae2b93c5059b4af73c3d905c53517c27aecfe354f2442b",
-        "semantic_sha256": "31a7a3dd1d4de2d3825b16eeb637a94a2e192a93393d04db0fc45a80bee9ec21"
+        "sha256": "63e836327b85634aa02ca1cf85d35e2316422c8e94b456401d105fcfdff8dce7",
+        "semantic_sha256": "2447b9efd7063222c1afba9d4072f7adf033980bf1ae512e311cf648fffcba28"
       },
       {
         "path": "kaannokset/sv/valipalat/taateli-maapahkinavoipalat.md",
         "language": "sv",
         "slug": "taateli-maapahkinavoipalat-sv",
-        "sha256": "14fd2500684eee5af0db2dd8226595c9c66daa9a1172f204377e15f47ae8bc62",
-        "semantic_sha256": "213436a78bc3a6841943516e7aa69bdb2f3a69486240d1c4312956ed90961281"
+        "sha256": "457087f9de7ab0364c00c83437c23fce8c04bcc27cdf8962217e4a258433964a",
+        "semantic_sha256": "0d9c7d1a765d0063c7045d43dde55509375cf1d23b63fd466b178ab98e98674c"
       },
       {
         "path": "kaannokset/th/valipalat/taateli-maapahkinavoipalat.md",
         "language": "th",
         "slug": "taateli-maapahkinavoipalat-th",
-        "sha256": "634f556c4c65f15876d5c238ec5ad80249507a439313dc65008eadb6740a7fd9",
-        "semantic_sha256": "eb649b842002a12e40cbbe9a00b3af006580e718df5641c605a6206089f7ecf8"
+        "sha256": "d3d519d00730079d29e9384d59b3faa1a967c468f563a322ff6d4d77554758bc",
+        "semantic_sha256": "7c0021846eea5107d2770af4ef75bdca9345287e2dabff4dff1de147d4cc4ca3"
       }
     ],
     "final_independent_delta": "pending"
+  },
+  "nutrition_update": {
+    "reviewed_at": "2027-01-01",
+    "reviewer": "Claude-arvioagentti, ei muutoksen tekijä; käynnistetty tekijän istunnosta",
+    "url": "https://github.com/ozirix-dev/Reseptit/pull/1264#issuecomment-8274915481",
+    "head": "de329b3dd10284eac997c04d07fb0b81c94db5cc",
+    "decision": "PUBLISH_ESTIMATES",
+    "scope": "Neljä makrokenttää ja niihin liittyvä huomautus. Muut tarkistukset säilyvät aiemman arvion mukaisina. Aiempi päätös arvojen pidättämisestä korvautuu.",
+    "calculation_sha256": "d943f91d1af499335c5e77a09b2675dddaa6c1097306158821ecb50e10b6e598",
+    "previous_source_sha256": "e1e604b660da4f0d2c837de0389ef1beba8885da3a400cc097169fc778cbeaab"
   }
 }

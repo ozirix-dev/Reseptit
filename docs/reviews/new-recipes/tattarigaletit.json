@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "tattarigaletit",
   "source_path": "reseptit/leivonnaiset/tattarigaletit.md",
-  "source_sha256": "4ac727ce181f7557778f4b0ebeeb9c8e4a491f86d0dddcdc6fab54997932d37c",
+  "source_sha256": "ed4bc9b2a59429fb3bd9398292bc6b15af44e1775f2d96c7e4a0c3c3d3cf4c56",
   "decision": "approved",
   "reviewed_by": "Kokki-Codex",
   "reviewed_at": "2026-11-25",
@@ -47,29 +47,29 @@
         "path": "reseptit/leivonnaiset/tattarigaletit.md",
         "language": "fi",
         "slug": "tattarigaletit",
-        "sha256": "4ac727ce181f7557778f4b0ebeeb9c8e4a491f86d0dddcdc6fab54997932d37c",
-        "semantic_sha256": "6f7fcc7d9d53cd6c7f1bdcc438e05d6f6412654d2d9ee4e006fd66237c0982d2"
+        "sha256": "ed4bc9b2a59429fb3bd9398292bc6b15af44e1775f2d96c7e4a0c3c3d3cf4c56",
+        "semantic_sha256": "6b43667db3131ad41acb23d8271816b9d99ea59782ffeffbae10367adbdccdfc"
       },
       {
         "path": "kaannokset/en/leivonnaiset/tattarigaletit.md",
         "language": "en",
         "slug": "tattarigaletit-en",
-        "sha256": "53f8c268104bfb5137735d2f0916e54a274bbc46c70070ae871d07805759b03d",
-        "semantic_sha256": "21f71d6ff840232bff892e7378d7d5acf3205619b0935be13d44b07efb1bcf92"
+        "sha256": "0fe859059c256386c1315926c95c24a3bf5d5fb8200b8776163cedadbc86e934",
+        "semantic_sha256": "6e8c1c79d290980a38644f1ff4e9273a1e5d5b18bc971df0e961431f034c56b1"
       },
       {
         "path": "kaannokset/sv/leivonnaiset/tattarigaletit.md",
         "language": "sv",
         "slug": "tattarigaletit-sv",
-        "sha256": "0a031f4985d58f19edd6ef32e0ce171ed27273b9a334b6b621cbaccb2b68831e",
-        "semantic_sha256": "d21a9e0c5fbf1658c2c2837339c2f9f93356a7014e95c60fe9c9ab2a6e074236"
+        "sha256": "70da4c36f1530f78f3cf26d61c5c063de8892a1861ecc44cc27c47b70572aa6e",
+        "semantic_sha256": "97a5c33d49a4ddbcf9cb24b783f78e1c5ccdcc2434c2802746a90bb6b72b1efd"
       },
       {
         "path": "kaannokset/th/leivonnaiset/tattarigaletit.md",
         "language": "th",
         "slug": "tattarigaletit-th",
-        "sha256": "d4d4bd9ea5fe85bf6a5afc58c8158f045135ae28ddc9005fd278406d4606ac8e",
-        "semantic_sha256": "9b78193461a77c4d0c8d6941aa9127b2d2c94e5330e86abba9d853aab485f360"
+        "sha256": "aff96ddfcadb0272f14ef335a6601a04d2ef069468fc9b1422f7b1006adaf7bd",
+        "semantic_sha256": "47f2e3110ad57cc73d495be1e27d2fb59ffeea06cef43e1a53f95222e7ade01c"
       }
     ],
     "final_independent_delta": "pending"
@@ -97,7 +97,7 @@
     },
     "nutrition": {
       "status": "pass",
-      "notes": "Finelin tattarituotteen 161 polyolit ovat tyhjät. Paistorasvan toteutunut määrä avoin."
+      "notes": "Makroarvot ovat yleisiin elintarviketietoihin perustuvia arvioita, eivät varmennettuja tuotearvoja. Laskelma ja arvio päivitettiin 2027-01-01."
     },
     "glycemic": {
       "status": "unavailable",
@@ -109,5 +109,15 @@
     "reviewed_at": "2026-11-25",
     "scope": "FI, EN, SV ja TH. Aiempi Chat-2:n sisältökatselmointi ja ehdokkaan kielisidosten vertailu. Lopullinen riippumaton delta odottaa PR-katselmointia.",
     "findings": []
+  },
+  "nutrition_update": {
+    "reviewed_at": "2027-01-01",
+    "reviewer": "Claude-arvioagentti, ei muutoksen tekijä; käynnistetty tekijän istunnosta",
+    "url": "https://github.com/ozirix-dev/Reseptit/pull/1264#issuecomment-8274915481",
+    "head": "de329b3dd10284eac997c04d07fb0b81c94db5cc",
+    "decision": "PUBLISH_ESTIMATES",
+    "scope": "Neljä makrokenttää ja niihin liittyvä huomautus. Muut tarkistukset säilyvät aiemman arvion mukaisina. Aiempi päätös arvojen pidättämisestä korvautuu.",
+    "calculation_sha256": "18e0d2a592b782cacfd404dab87f0bc69d8cad93fb42422ad9a3b4417b71dd8d",
+    "previous_source_sha256": "4ac727ce181f7557778f4b0ebeeb9c8e4a491f86d0dddcdc6fab54997932d37c"
   }
 }

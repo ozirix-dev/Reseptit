@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "bataatti-mustikkakakku",
   "source_path": "reseptit/leivonnaiset/bataatti-mustikkakakku.md",
-  "source_sha256": "60a130ef36932ac58e85bd9d41056fd2095a3aadeef6f3a80456757dc10ff70e",
+  "source_sha256": "27edc034df338895e8b3d6f6ae8c9d8f447b85aa13a807501d2e955c5bf44e26",
   "decision": "approved",
   "reviewed_by": "Codex – kirjallinen toimituksellinen katselmointi",
   "reviewed_at": "2026-11-15",
@@ -38,7 +38,7 @@
     },
     "nutrition": {
       "status": "pass",
-      "notes": "Kuuden ainesrivin Fineli- ja AFCD-lähteet sidottiin määriin ja annosmäärään. Puuttuvien polyolitietojen takia julkisia makroarvoja tai ruokavalioluokitusta ei anneta."
+      "notes": "Makroarvot ovat yleisiin elintarviketietoihin perustuvia arvioita, eivät varmennettuja tuotearvoja. Laskelma ja arvio päivitettiin 2027-01-01."
     },
     "glycemic": {
       "status": "unavailable",
@@ -54,5 +54,15 @@
     "image_sha256": "b7824d018bd77cf9c280b32bd05abf7cdab3be41ea4214d300561944a961de8d",
     "image_review": "ImageGen-havainnekuva näyttää matalan, oranssinruskean kakun ja mustikoita leikkauspinnassa.",
     "physical_cook_test": false
+  },
+  "nutrition_update": {
+    "reviewed_at": "2027-01-01",
+    "reviewer": "Claude-arvioagentti, ei muutoksen tekijä; käynnistetty tekijän istunnosta",
+    "url": "https://github.com/ozirix-dev/Reseptit/pull/1264#issuecomment-8274915481",
+    "head": "de329b3dd10284eac997c04d07fb0b81c94db5cc",
+    "decision": "PUBLISH_ESTIMATES",
+    "scope": "Neljä makrokenttää ja niihin liittyvä huomautus. Muut tarkistukset säilyvät aiemman arvion mukaisina. Aiempi päätös arvojen pidättämisestä korvautuu.",
+    "calculation_sha256": "3414bc672be385759c43f17babce6e79c79d7e0f30f736acde863f109dd36ecc",
+    "previous_source_sha256": "60a130ef36932ac58e85bd9d41056fd2095a3aadeef6f3a80456757dc10ff70e"
   }
 }

@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "japanilainen-sunomono",
   "source_path": "reseptit/alkuruoat/japanilainen-sunomono.md",
-  "source_sha256": "a8b6550e53c3930dec562d572d8f5bf4f61483182882e3edd4e0dad279d4cd04",
+  "source_sha256": "8de225a69068c9feaa786492555da162ebdda8405b3c188cab76c3fb07588dbd",
   "decision": "approved",
   "reviewed_by": "Chat-1",
   "reviewed_at": "2026-11-24",
@@ -36,7 +36,7 @@
     },
     "nutrition": {
       "status": "pass",
-      "notes": "Kuivatulle wakamelle ei löytynyt täydellistä, valmistusmuodon mukaista makroriviä."
+      "notes": "Makroarvot ovat yleisiin elintarviketietoihin perustuvia arvioita, eivät varmennettuja tuotearvoja. Laskelma ja arvio päivitettiin 2027-01-01."
     },
     "glycemic": {
       "status": "unavailable",
@@ -70,29 +70,29 @@
         "path": "reseptit/alkuruoat/japanilainen-sunomono.md",
         "language": "fi",
         "slug": "japanilainen-sunomono",
-        "sha256": "a8b6550e53c3930dec562d572d8f5bf4f61483182882e3edd4e0dad279d4cd04",
-        "semantic_sha256": "bc6d89bea9afa27a5eab5a09d81db56a0dd05ac929f8ff9d5a50dc5b61eecc66"
+        "sha256": "8de225a69068c9feaa786492555da162ebdda8405b3c188cab76c3fb07588dbd",
+        "semantic_sha256": "364f661e49c97b766c244e5e9b4d85a7154e15487bbae1dab191be21325b5eda"
       },
       {
         "path": "kaannokset/en/alkuruoat/japanilainen-sunomono.md",
         "language": "en",
         "slug": "japanese-cucumber-wakame-sunomono",
-        "sha256": "73123116f91b570b7dba8345eb1c195bd48f47f2adab86659d67c5a80584550e",
-        "semantic_sha256": "0123dc75e94a2e1810aba0cba06ea0dab4a16108cf8da127cc3dee3d6b1c969b"
+        "sha256": "60ab3f4f86f93177d15a711386ccd2f94be553e42be5aab77d181e53052391c1",
+        "semantic_sha256": "b3a4775a279ac57331c07e30b6fe5ac1af440d474cc0ad8faeedc43a563c8e9b"
       },
       {
         "path": "kaannokset/sv/alkuruoat/japanilainen-sunomono.md",
         "language": "sv",
         "slug": "japansk-gurk-wakamesallad-sunomono",
-        "sha256": "b57be6ddce3971ed4a62ce4f3248f0eebe5f3d6488d2bb5ef5262859bd0bbf67",
-        "semantic_sha256": "027ba96a28852663ba3cfe78ede039816ab3a780c5060e60261a3c55d258ee45"
+        "sha256": "ac34a182b777b23b3896c5aa1e561fdee574c447aa9150a36610a9223d4d989d",
+        "semantic_sha256": "c28434a4dda6b65799f95649e8f05da03c469b03c330289b64f6ee81e7a7b232"
       },
       {
         "path": "kaannokset/th/alkuruoat/japanilainen-sunomono.md",
         "language": "th",
         "slug": "salat-taengkwa-wakame-sunomono",
-        "sha256": "27d57614d206e28012dd54df14440d4af0db52b146d298d19a733f9a730650fe",
-        "semantic_sha256": "0d3d07d7e9efe1d5e16f9770e113a98ecff7db1548d83ffa3f846fb74c3986eb"
+        "sha256": "c5925edfcfabed01aebfd46bcfaa09e1349f6362f5f9d40a26bf9de303ac2ab1",
+        "semantic_sha256": "a9193aaa75678e995d44943888987a9550475596ba8ed2d61b910e437bd89779"
       }
     ],
     "nutrition_sha256": "ab3919dc19dad8715f88f0499c60b40d758f77d1fd4ae2208f376ac56e2dee14",
@@ -100,5 +100,15 @@
     "transform": "Julkaisutilat, FI:n käännöstilat ja hyväksyntäevidenssi. Julkaistut reseptitiedostot ja laskelmat sidotaan yllä oleviin SHA-256-tiivisteisiin.",
     "review_reference": "https://github.com/ozirix-dev/Reseptit/pull/981#pullrequestreview-6040267788"
   },
-  "review_reference": "https://github.com/ozirix-dev/Reseptit/pull/981#pullrequestreview-6040267788"
+  "review_reference": "https://github.com/ozirix-dev/Reseptit/pull/981#pullrequestreview-6040267788",
+  "nutrition_update": {
+    "reviewed_at": "2027-01-01",
+    "reviewer": "Claude-arvioagentti, ei muutoksen tekijä; käynnistetty tekijän istunnosta",
+    "url": "https://github.com/ozirix-dev/Reseptit/pull/1264#issuecomment-8274915481",
+    "head": "de329b3dd10284eac997c04d07fb0b81c94db5cc",
+    "decision": "PUBLISH_ESTIMATES",
+    "scope": "Neljä makrokenttää ja niihin liittyvä huomautus. Muut tarkistukset säilyvät aiemman arvion mukaisina. Aiempi päätös arvojen pidättämisestä korvautuu.",
+    "calculation_sha256": "dec60aa76cc7426701c4ce2c7167a7d007f550372ebc4a10020da7fa483f8152",
+    "previous_source_sha256": "a8b6550e53c3930dec562d572d8f5bf4f61483182882e3edd4e0dad279d4cd04"
+  }
 }

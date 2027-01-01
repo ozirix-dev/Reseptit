@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "perunamuusi-ruokakermalla",
   "source_path": "reseptit/alkuruoat/perunamuusi-ruokakermalla.md",
-  "source_sha256": "0a20d878a3a3d7f7ad75bb28cde32b22477cc86e6df4e877f215597e474aa16c",
+  "source_sha256": "a3c4ce6eb255fc8a852b3ea284c07a4d4026fd67952c76064813b92001bcf0d1",
   "decision": "approved",
   "reviewed_by": "Chat-2",
   "reviewed_at": "2026-11-25",
@@ -36,7 +36,7 @@
     },
     "nutrition": {
       "status": "pass",
-      "notes": "Kaikki neljä arvoa pidätetään. Ruokakerman EU-tuotetieto ei erittele kuitua ja polyoleja. Raakapainosta tehty arvio ei määrällistä keitinveden hävikkiä."
+      "notes": "Makroarvot ovat yleisiin elintarviketietoihin perustuvia arvioita, eivät varmennettuja tuotearvoja. Laskelma ja arvio päivitettiin 2027-01-01."
     },
     "glycemic": {
       "status": "unavailable",
@@ -98,30 +98,40 @@
         "path": "kaannokset/en/alkuruoat/perunamuusi-ruokakermalla.md",
         "language": "en",
         "slug": "perunamuusi-ruokakermalla-en",
-        "sha256": "581a664be85c86eb3f7d1063d60c62472cf5037d6fc81a3c44631181c47c1df8",
-        "semantic_sha256": "a25fd9b508453d64b08fc5833187a1b50816117211a7ad1a2e7cddedea05496b"
+        "sha256": "278aa4d320c11adbc42ded27ca099b830970d567b6928d2256d2ad1c458d5709",
+        "semantic_sha256": "db35fdbdb947a3000b86fdc3818ca7a89c1d74858b6c15774fa08fc862409465"
       },
       {
         "path": "kaannokset/sv/alkuruoat/perunamuusi-ruokakermalla.md",
         "language": "sv",
         "slug": "perunamuusi-ruokakermalla-sv",
-        "sha256": "dff673210d5969fe239529ece0da4023ecd66715dfaa9022a0a6ffd56e2462ed",
-        "semantic_sha256": "b6d029a6f663f70de290a094fd6a66f3d5096256c4ff3750fbdb7ab4eeca8bb3"
+        "sha256": "9b55c72016a7e9453793b8f5d6b24016448d0044c6b6d2f79ffa75d196bfc97f",
+        "semantic_sha256": "c19ae585f9bb6d850ab867cda8327f97338cddb8ff37cebe0e08d4b6734436e9"
       },
       {
         "path": "kaannokset/th/alkuruoat/perunamuusi-ruokakermalla.md",
         "language": "th",
         "slug": "perunamuusi-ruokakermalla-th",
-        "sha256": "b02cc7630fa15f7bbcae4d2ee1ae85c52aa59d749c7eb85b3b4d49ddc5af4638",
-        "semantic_sha256": "e0a10d1682bbdd23797c00d6190e0e4f80acfce82a74541eb8d1509f88b39e60"
+        "sha256": "2d3900256e8cd6873d37f7e08169baefa4dd79fdebdf8245e691ebce48f3558f",
+        "semantic_sha256": "930978f4c6e97904f85dea5f37bcc20270b20321639e500ce2e6b65143101b1a"
       },
       {
         "path": "reseptit/alkuruoat/perunamuusi-ruokakermalla.md",
         "language": "fi",
         "slug": "perunamuusi-ruokakermalla",
-        "sha256": "0a20d878a3a3d7f7ad75bb28cde32b22477cc86e6df4e877f215597e474aa16c",
-        "semantic_sha256": "1d86c787e096bd6791cd266763247ef6ab3221464e52bd24c614b6c45e03029c"
+        "sha256": "a3c4ce6eb255fc8a852b3ea284c07a4d4026fd67952c76064813b92001bcf0d1",
+        "semantic_sha256": "7581fa44100a67eb3f5b9c94cf051be919cfc892a8f62eecba1568bbe5457d74"
       }
     ]
+  },
+  "nutrition_update": {
+    "reviewed_at": "2027-01-01",
+    "reviewer": "Claude-arvioagentti, ei muutoksen tekijä; käynnistetty tekijän istunnosta",
+    "url": "https://github.com/ozirix-dev/Reseptit/pull/1264#issuecomment-8274915481",
+    "head": "de329b3dd10284eac997c04d07fb0b81c94db5cc",
+    "decision": "PUBLISH_ESTIMATES",
+    "scope": "Neljä makrokenttää ja niihin liittyvä huomautus. Muut tarkistukset säilyvät aiemman arvion mukaisina. Aiempi päätös arvojen pidättämisestä korvautuu.",
+    "calculation_sha256": "68dc705c628c635922c5f1f55c57fa1fe974f1edfd79db2a6c79871c7562543f",
+    "previous_source_sha256": "0a20d878a3a3d7f7ad75bb28cde32b22477cc86e6df4e877f215597e474aa16c"
   }
 }

@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "kasvispaimenpiiras-linsseilla",
   "source_path": "reseptit/paaruoat/kasvispaimenpiiras-linsseilla.md",
-  "source_sha256": "28d51f6f440925462c63cf4c5b797464366dca7773e6f9b2a015d25d1b09c690",
+  "source_sha256": "a7c781979a9abcb060bb6bc19c217f5f5c128099dd3f8a715cc8c50825026639",
   "decision": "approved",
   "reviewed_by": "Chat 2",
   "reviewed_at": "2026-11-26",
@@ -71,29 +71,29 @@
         "path": "reseptit/paaruoat/kasvispaimenpiiras-linsseilla.md",
         "language": "fi",
         "slug": "kasvispaimenpiiras-linsseilla",
-        "sha256": "28d51f6f440925462c63cf4c5b797464366dca7773e6f9b2a015d25d1b09c690",
-        "semantic_sha256": "d776f0faa151ed844243e00738155d562c34d2693eff68c2b4305bbd787ff6cb"
+        "sha256": "a7c781979a9abcb060bb6bc19c217f5f5c128099dd3f8a715cc8c50825026639",
+        "semantic_sha256": "eb09b90e61d5a9547b0b0e55de672dd80401574455f2554dbb1edaf5798ae679"
       },
       {
         "path": "kaannokset/en/paaruoat/kasvispaimenpiiras-linsseilla.md",
         "language": "en",
         "slug": "kasvispaimenpiiras-linsseilla-en",
-        "sha256": "fc63fcda5a2adf32706bf0b6cd746177a04f7c1dac79dbf1fb54ae867845ed1b",
-        "semantic_sha256": "677f8ad6febe5bcc96a1d341d2770c22ea63bef31b136176e394835298416ed9"
+        "sha256": "321ecee0c0e63a29a2d9cb3f3d595543c485fbfb38e8b1f06e8b59b698afdf2b",
+        "semantic_sha256": "28a2af6062665b9c6a782990917b3a403f1d02941bd497f66afd483a2fc2eb71"
       },
       {
         "path": "kaannokset/sv/paaruoat/kasvispaimenpiiras-linsseilla.md",
         "language": "sv",
         "slug": "kasvispaimenpiiras-linsseilla-sv",
-        "sha256": "fd3e90501410863debba3f96871c5c3ad6fe9621bb99b64b7e09b5f9e1acbd8e",
-        "semantic_sha256": "05544d1f32cfc205eb39ed1676b0efd1cbc94a2cbfb2c43b657da70ca7170f51"
+        "sha256": "479e174e0c767e6474d89e8c77c9df7b035af2bcda885e28d8511e0b898b6d9f",
+        "semantic_sha256": "0db792cbd95f07cf2a2e643924191cdb043685be1f8619be24fc83090dff8d87"
       },
       {
         "path": "kaannokset/th/paaruoat/kasvispaimenpiiras-linsseilla.md",
         "language": "th",
         "slug": "kasvispaimenpiiras-linsseilla-th",
-        "sha256": "b4ed0480d0fbd75ba3e1ac399b093b5b29d3d3d4410757c1b6ea7c45aa0eb3a9",
-        "semantic_sha256": "6835571a814d2bbd7f86a03ffdf7019cf2a1975e6ee7ef2b5c7e79818359669d"
+        "sha256": "74d37feebbd0ca18bf8dd0c26c5961b15d231f94e6760e0d1f3f0d3bcc1ade6e",
+        "semantic_sha256": "b07e90b9cbb81bdf137668bb608794f2285121b0463b59d5b3084720d0d2106f"
       }
     ]
   },
@@ -120,7 +120,7 @@
     },
     "nutrition": {
       "status": "pass",
-      "notes": "2.4dl kuivien ranskalaisten linssien ja 2.4dl pakasteherneiden massat, sipuli/porkkana/selleri, perunan kuorinta- ja valutusrajaus sekä kasvis-Worcestershiren koostumus."
+      "notes": "Makroarvot ovat yleisiin elintarviketietoihin perustuvia arvioita, eivät varmennettuja tuotearvoja. Laskelma ja arvio päivitettiin 2027-01-01."
     },
     "glycemic": {
       "status": "unavailable",
@@ -132,5 +132,15 @@
     "reviewed_at": "2026-11-26",
     "scope": "FI, EN, SV ja TH yhdessä. Täsmärevision katselmointi ja sisällöltään rajattu julkaisutilan muutos.",
     "findings": []
+  },
+  "nutrition_update": {
+    "reviewed_at": "2027-01-01",
+    "reviewer": "Claude-arvioagentti, ei muutoksen tekijä; käynnistetty tekijän istunnosta",
+    "url": "https://github.com/ozirix-dev/Reseptit/pull/1264#issuecomment-8274915481",
+    "head": "de329b3dd10284eac997c04d07fb0b81c94db5cc",
+    "decision": "PUBLISH_ESTIMATES",
+    "scope": "Neljä makrokenttää ja niihin liittyvä huomautus. Muut tarkistukset säilyvät aiemman arvion mukaisina. Aiempi päätös arvojen pidättämisestä korvautuu.",
+    "calculation_sha256": "5d620871d765522d090dc84d9c0994a6a3e1ba0b7ee7fb03ed34ac356d889499",
+    "previous_source_sha256": "28d51f6f440925462c63cf4c5b797464366dca7773e6f9b2a015d25d1b09c690"
   }
 }

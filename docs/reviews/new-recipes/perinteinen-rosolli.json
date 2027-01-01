@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "perinteinen-rosolli",
   "source_path": "reseptit/alkuruoat/perinteinen-rosolli.md",
-  "source_sha256": "cd17913c5ec965317bfc6549e56a053f4e4bbd7b04e0e73765664e6654f307b9",
+  "source_sha256": "43434e5f2b81c9badae67246b75ef9b8a57085338e520895e39de6c168190b9f",
   "decision": "approved",
   "reviewed_by": "Chat-2",
   "reviewed_at": "2026-11-25",
@@ -36,7 +36,7 @@
     },
     "nutrition": {
       "status": "pass",
-      "notes": "Julkaistaan vain sidotut kentät. Valkopippurin kuitu ja polyolit puuttuvat. Annos sisältää kastikkeen. Maustekurkku on sokerisuolattu yleisviite."
+      "notes": "Makroarvot ovat yleisiin elintarviketietoihin perustuvia arvioita, eivät varmennettuja tuotearvoja. Laskelma ja arvio päivitettiin 2027-01-01."
     },
     "glycemic": {
       "status": "unavailable",
@@ -98,30 +98,40 @@
         "path": "kaannokset/en/alkuruoat/perinteinen-rosolli.md",
         "language": "en",
         "slug": "perinteinen-rosolli-en",
-        "sha256": "a3c100fef96a10a49d1e654e23053815e97a8ba317be5b5ca0e9383d878ca71b",
-        "semantic_sha256": "a886791631cf646818210bd28f30fcfc1a0f732714c898d8c1d7a4d161edbbb5"
+        "sha256": "0006a06a7f63a80e452d4611f4e8c4fd07723c9f14dd144895bd8bbc84661366",
+        "semantic_sha256": "9108ff36ebbcca3ffa1b795f94c72d38fa4e1274972eaf88d2f4904c130d98c8"
       },
       {
         "path": "kaannokset/sv/alkuruoat/perinteinen-rosolli.md",
         "language": "sv",
         "slug": "perinteinen-rosolli-sv",
-        "sha256": "7c99408db1264d914bff715a16f4ea6275312b466dafa6a5f234dd64f87c8017",
-        "semantic_sha256": "15a7da7357864f4aaefd6173b559322885b40a2568ff29a8cb93ae7d291ecc32"
+        "sha256": "033e16d39978256c503d3ad7eea1d7946d08768e766e2ee2f72ad6ff1c2aafbd",
+        "semantic_sha256": "a3d33dedb96d6da483c7923bb7d163eecc9eb9d9cc99addf3707da17a63749d2"
       },
       {
         "path": "kaannokset/th/alkuruoat/perinteinen-rosolli.md",
         "language": "th",
         "slug": "perinteinen-rosolli-th",
-        "sha256": "d8b864f5cb1b692c86c3867e8f3f50b804ff531f7831d7361f713f77fbe7493d",
-        "semantic_sha256": "d36aafecccaebf78fdf0d79738839a6c3c08eace04f0aec9c669ed959980fe0f"
+        "sha256": "f541289514c791770b8e179d9a416e62612949eb9d4d214d401f029a712c89e2",
+        "semantic_sha256": "bf1015f7817b36e28e7edb3aa0ae4e6c7d81b43038c28b6ab6cd366309ffafe8"
       },
       {
         "path": "reseptit/alkuruoat/perinteinen-rosolli.md",
         "language": "fi",
         "slug": "perinteinen-rosolli",
-        "sha256": "cd17913c5ec965317bfc6549e56a053f4e4bbd7b04e0e73765664e6654f307b9",
-        "semantic_sha256": "87afb4375d47786310d1ceea858e3a229aa1154c0a9651388e4665b560f82310"
+        "sha256": "43434e5f2b81c9badae67246b75ef9b8a57085338e520895e39de6c168190b9f",
+        "semantic_sha256": "fa2296762386fc3d4ec95fecfd7c913b186463e5cc7305e737c8fcafb88bd55e"
       }
     ]
+  },
+  "nutrition_update": {
+    "reviewed_at": "2027-01-01",
+    "reviewer": "Claude-arvioagentti, ei muutoksen tekijä; käynnistetty tekijän istunnosta",
+    "url": "https://github.com/ozirix-dev/Reseptit/pull/1264#issuecomment-8274915481",
+    "head": "de329b3dd10284eac997c04d07fb0b81c94db5cc",
+    "decision": "PUBLISH_ESTIMATES",
+    "scope": "Neljä makrokenttää ja niihin liittyvä huomautus. Muut tarkistukset säilyvät aiemman arvion mukaisina. Aiempi päätös arvojen pidättämisestä korvautuu.",
+    "calculation_sha256": "a0c8dd07256eb9b9e82fddea497398e682cabd9ca02cf42226c47d6f1ecf9da4",
+    "previous_source_sha256": "cd17913c5ec965317bfc6549e56a053f4e4bbd7b04e0e73765664e6654f307b9"
   }
 }

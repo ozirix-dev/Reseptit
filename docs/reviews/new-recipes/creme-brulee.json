@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "creme-brulee",
   "source_path": "reseptit/jalkiruoat/creme-brulee.md",
-  "source_sha256": "8c484867744b94375051c8983b4ba2a8e9c5d7d2f54ac05c3a52aece4329bd69",
+  "source_sha256": "f70873482830cf9261868d1f81d5d7dfe898b7c9c7f515ebd133c9e54aa5f22e",
   "decision": "approved",
   "reviewed_by": "Misc",
   "reviewed_at": "2026-11-29",
@@ -42,7 +42,7 @@
     },
     "nutrition": {
       "status": "pass",
-      "notes": "Misc hyväksyi näkyvän pidätyksen. Neljä ravintokenttää ovat null ja Recipe JSON-LD ei sisällä ravintoarvoja. Kuohukerman ja kevytmaidon tuotetiedot, sokerin ja vaniljan massasidonnat sekä neljän keltuaisen syötävä massa eivät ole lopullisesti varmennettuja. Vesihaude jää syötävien ainesosien ulkopuolelle.",
+      "notes": "Makroarvot ovat yleisiin elintarviketietoihin perustuvia arvioita, eivät varmennettuja tuotearvoja. Laskelma ja arvio päivitettiin 2027-01-01.",
       "reference": "https://github.com/ozirix-dev/ReportHub/blob/342ab867974fe373dffcb654ab23a878477fb22c/reports/active/2026-11-29-recipavo-tuotannon-reseptimaara.md#L520"
     },
     "glycemic": {
@@ -74,5 +74,15 @@
     "receipt_id": "C2-J03-FI-ONLY-966B7ACD",
     "candidate_tree": "966b7acd8d683dcf87d27f5f10d894778d12555b",
     "scope": "FI-only. Four null values and EN/SV/TH Drafts."
+  },
+  "nutrition_update": {
+    "reviewed_at": "2027-01-01",
+    "reviewer": "Claude-arvioagentti, ei muutoksen tekijä; käynnistetty tekijän istunnosta",
+    "url": "https://github.com/ozirix-dev/Reseptit/pull/1264#issuecomment-8274915481",
+    "head": "de329b3dd10284eac997c04d07fb0b81c94db5cc",
+    "decision": "PUBLISH_ESTIMATES",
+    "scope": "Neljä makrokenttää ja niihin liittyvä huomautus. Muut tarkistukset säilyvät aiemman arvion mukaisina. Aiempi päätös arvojen pidättämisestä korvautuu.",
+    "calculation_sha256": "6829aedc74ceb836d4d2a1d3f3458192bb60e7fc8188e0e822b64f66e0d025b1",
+    "previous_source_sha256": "8c484867744b94375051c8983b4ba2a8e9c5d7d2f54ac05c3a52aece4329bd69"
   }
 }

@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "misomunakoiso",
   "source_path": "reseptit/alkuruoat/misomunakoiso.md",
-  "source_sha256": "c8c22af4af1c645c3c292a4c10227ebe53b8e64efa42d96b9e74f07c7e417d0b",
+  "source_sha256": "a9886c51d538571e5d3bcea0f13a2fe232378dd62b27b9d701fa8a7a3bf37840",
   "decision": "approved",
   "reviewed_by": "Chat 2",
   "reviewed_at": "2026-11-26",
@@ -70,29 +70,29 @@
         "path": "reseptit/alkuruoat/misomunakoiso.md",
         "language": "fi",
         "slug": "misomunakoiso",
-        "sha256": "c8c22af4af1c645c3c292a4c10227ebe53b8e64efa42d96b9e74f07c7e417d0b",
-        "semantic_sha256": "8ed8ecf6ca0d9e2b17b7cbe8702221778ab522c82406df22fbda9ebe8b455640"
+        "sha256": "a9886c51d538571e5d3bcea0f13a2fe232378dd62b27b9d701fa8a7a3bf37840",
+        "semantic_sha256": "b50377785014da5f30e167ebb04054c6af5c06c14a8a974826c06ef234101e6f"
       },
       {
         "path": "kaannokset/en/alkuruoat/misomunakoiso.md",
         "language": "en",
         "slug": "misomunakoiso-en",
-        "sha256": "d3cdf7bc10849de9bd1ea44c15b4d2d55c4cf3ac010e9e5938094a20f38b150e",
-        "semantic_sha256": "9dd8f9482e9259d790598bd1549dc672553e2ecf9669431c0a4360c2d01ab917"
+        "sha256": "cb313d2f16597308e70c86d387ee1c01e320615904d81c779a1a994cc1b3ee66",
+        "semantic_sha256": "fd7f6d82b006919288c2bcd5f19501603830d0c69e7395fd453bf1e61a1767e7"
       },
       {
         "path": "kaannokset/sv/alkuruoat/misomunakoiso.md",
         "language": "sv",
         "slug": "misomunakoiso-sv",
-        "sha256": "1888b866d0a8fcd7e5c568352939f97084f235e1edd4678886153f1bb22f4894",
-        "semantic_sha256": "b862ef91bde6b8e2229a627731a527684c36af054bb26b89b2205564df7cdff1"
+        "sha256": "e9367731b2c600b4daead8ac7e1e8b2efa6becb977f641cbc976a74ccb8cf9eb",
+        "semantic_sha256": "7873ae155b8be4ed0a4f079300ab8862c62be9bb39f19e0e3fed5f52e2851c56"
       },
       {
         "path": "kaannokset/th/alkuruoat/misomunakoiso.md",
         "language": "th",
         "slug": "misomunakoiso-th",
-        "sha256": "669dd21b3ed9a0a14d32623990fc7f25ea9b5b1570d8ddcf4144c7399d3ac21a",
-        "semantic_sha256": "faa1d49936def5d17cb77e08f69e90f4c163f73a8c97490fa21ae1c7d00a29e0"
+        "sha256": "fb53f66b06007d82d1fc3048d5725d4192fb8774221c6588ced12bfad8170ca5",
+        "semantic_sha256": "c431cea2fec7a8aa379ab31fbeb4a343abd9665907d2f150a90f84117226a466"
       }
     ]
   },
@@ -119,7 +119,7 @@
     },
     "nutrition": {
       "status": "pass",
-      "notes": "520g japanilaisen munakoison syötävä massa, vaalean mison 3rkl koostumus ja massamuunnos, 15ml mirinin tuote ja sokeripitoisuus; kuorrutteen retentio."
+      "notes": "Makroarvot ovat yleisiin elintarviketietoihin perustuvia arvioita, eivät varmennettuja tuotearvoja. Laskelma ja arvio päivitettiin 2027-01-01."
     },
     "glycemic": {
       "status": "unavailable",
@@ -131,5 +131,15 @@
     "reviewed_at": "2026-11-26",
     "scope": "FI, EN, SV ja TH yhdessä. Täsmärevision katselmointi ja sisällöltään rajattu julkaisutilan muutos.",
     "findings": []
+  },
+  "nutrition_update": {
+    "reviewed_at": "2027-01-01",
+    "reviewer": "Claude-arvioagentti, ei muutoksen tekijä; käynnistetty tekijän istunnosta",
+    "url": "https://github.com/ozirix-dev/Reseptit/pull/1264#issuecomment-8274915481",
+    "head": "de329b3dd10284eac997c04d07fb0b81c94db5cc",
+    "decision": "PUBLISH_ESTIMATES",
+    "scope": "Neljä makrokenttää ja niihin liittyvä huomautus. Muut tarkistukset säilyvät aiemman arvion mukaisina. Aiempi päätös arvojen pidättämisestä korvautuu.",
+    "calculation_sha256": "7086d05b3fdb15658a724afafed5caac9d354c5e708baca64fd55c8a21598c34",
+    "previous_source_sha256": "c8c22af4af1c645c3c292a4c10227ebe53b8e64efa42d96b9e74f07c7e417d0b"
   }
 }

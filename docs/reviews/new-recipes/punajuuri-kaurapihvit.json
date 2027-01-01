@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "punajuuri-kaurapihvit",
   "source_path": "reseptit/paaruoat/punajuuri-kaurapihvit.md",
-  "source_sha256": "5d6a359477b30c15abd2fad16cbda706ebc8bfe5850fcf73d14efa0606df7d66",
+  "source_sha256": "c9d9ac08ad5735d805d33487f41b63e928128fff1d787378f2ee5e704d6ebfe5",
   "decision": "approved",
   "reviewed_by": "Chat-2",
   "reviewed_at": "2026-11-25",
@@ -36,7 +36,7 @@
     },
     "nutrition": {
       "status": "pass",
-      "notes": "Kaikki neljä arvoa pidätetään. Paistorasvan toteutunut määrä ja kaurahiutaleiden polyolit puuttuvat."
+      "notes": "Makroarvot ovat yleisiin elintarviketietoihin perustuvia arvioita, eivät varmennettuja tuotearvoja. Laskelma ja arvio päivitettiin 2027-01-01."
     },
     "glycemic": {
       "status": "unavailable",
@@ -98,30 +98,40 @@
         "path": "kaannokset/en/paaruoat/punajuuri-kaurapihvit.md",
         "language": "en",
         "slug": "punajuuri-kaurapihvit-en",
-        "sha256": "7d180e8dd08fe33d23397fcd25355596b06bad1653cb9c44e3b468b11f6e8479",
-        "semantic_sha256": "d4e9b481f54581f789bf2b2b7436eb583dd2b71d7a1d43bb168a5222e464c2a2"
+        "sha256": "ec440a80347149ecc151471784ee35c1749f1f1b4a3554d0fc9122f09fd197da",
+        "semantic_sha256": "47298c24a928c1e3953c71c746ce35ec01063001d1d567ab96a307a06ac6ddc4"
       },
       {
         "path": "kaannokset/sv/paaruoat/punajuuri-kaurapihvit.md",
         "language": "sv",
         "slug": "punajuuri-kaurapihvit-sv",
-        "sha256": "76698c2858b4697e55b14d8d9e0bd3da4f54a188348cd13ade894ef99d9ecfcb",
-        "semantic_sha256": "5cc18c85d66f051f8f9f856ee92c5b09f6e3227bcfd1016ea3df6c6cbc168a47"
+        "sha256": "bdb10bd873be5f9ee70613ed85489628dfb5c6beab8560fd4498a9db144f2bbf",
+        "semantic_sha256": "d9461db20e51ca367e6d783a3240da982629ac649f1268bca7d7f00d2022c88d"
       },
       {
         "path": "kaannokset/th/paaruoat/punajuuri-kaurapihvit.md",
         "language": "th",
         "slug": "punajuuri-kaurapihvit-th",
-        "sha256": "2a1403da878c492bd8884cb6a68db153d8883a35dd701b297841dbc155dbafcc",
-        "semantic_sha256": "bc853129b4f199461e34519e1ffabea9cd6c3c2f1522d817d75c6f53ac330b7f"
+        "sha256": "95e8822d53ef6c3decedf891ad173e0059c4bbc2d025a23f69c1befea5ba4329",
+        "semantic_sha256": "2012f8bb3f0de0a16ddaac2529c155be47314d98e1fd7e82ef871b698e8d7aec"
       },
       {
         "path": "reseptit/paaruoat/punajuuri-kaurapihvit.md",
         "language": "fi",
         "slug": "punajuuri-kaurapihvit",
-        "sha256": "5d6a359477b30c15abd2fad16cbda706ebc8bfe5850fcf73d14efa0606df7d66",
-        "semantic_sha256": "849667e538fefe86d243c0e4e5c5f0305117d0e3c32fd7ff143fd34bd4ee7143"
+        "sha256": "c9d9ac08ad5735d805d33487f41b63e928128fff1d787378f2ee5e704d6ebfe5",
+        "semantic_sha256": "fda9611b53232bd66c2b0bd96c2605b6e1f404078fcafbfe41148435d9af3d33"
       }
     ]
+  },
+  "nutrition_update": {
+    "reviewed_at": "2027-01-01",
+    "reviewer": "Claude-arvioagentti, ei muutoksen tekijä; käynnistetty tekijän istunnosta",
+    "url": "https://github.com/ozirix-dev/Reseptit/pull/1264#issuecomment-8274915481",
+    "head": "de329b3dd10284eac997c04d07fb0b81c94db5cc",
+    "decision": "PUBLISH_ESTIMATES",
+    "scope": "Neljä makrokenttää ja niihin liittyvä huomautus. Muut tarkistukset säilyvät aiemman arvion mukaisina. Aiempi päätös arvojen pidättämisestä korvautuu.",
+    "calculation_sha256": "551d1e675c52a952a0fb5339b90c810c8b79a63002162874ef48f736da8efcbb",
+    "previous_source_sha256": "5d6a359477b30c15abd2fad16cbda706ebc8bfe5850fcf73d14efa0606df7d66"
   }
 }

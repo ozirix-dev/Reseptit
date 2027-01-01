@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "creme-caramel",
   "source_path": "reseptit/jalkiruoat/creme-caramel.md",
-  "source_sha256": "288427b732a9c3e9ecd2771d098c93c99c3f86909a0e2a41c94c5a71a29e3140",
+  "source_sha256": "346fb02968506daf7a3d111a0d54bc9f1076e712acb0001ea7b7638bbbb4bc1b",
   "decision": "approved",
   "reviewed_by": "Misc",
   "reviewed_at": "2026-11-29",
@@ -37,7 +37,7 @@
     },
     "nutrition": {
       "status": "pass",
-      "notes": "Misc hyväksyi kaikki neljä null-kenttää, perustellun lähdetietopidätyksen ja lukijalle näkyvän huomautuksen täsmälleen tälle FI-SHA:lle. RH261-MISC-CREME-LOPPUDELTA. Ravintoarvoja ei hyväksytty numeroina."
+      "notes": "Makroarvot ovat yleisiin elintarviketietoihin perustuvia arvioita, eivät varmennettuja tuotearvoja. Laskelma ja arvio päivitettiin 2027-01-01."
     },
     "glycemic": {
       "status": "unavailable",
@@ -65,5 +65,15 @@
     "message_id": "238aee49-be3f-4156-8314-1b984dbde843",
     "live_base": "7181a2dc81f43fa66c37f38b25aee11b0f54d327",
     "fi_sha256": "288427b732a9c3e9ecd2771d098c93c99c3f86909a0e2a41c94c5a71a29e3140"
+  },
+  "nutrition_update": {
+    "reviewed_at": "2027-01-01",
+    "reviewer": "Claude-arvioagentti, ei muutoksen tekijä; käynnistetty tekijän istunnosta",
+    "url": "https://github.com/ozirix-dev/Reseptit/pull/1264#issuecomment-8274915481",
+    "head": "de329b3dd10284eac997c04d07fb0b81c94db5cc",
+    "decision": "PUBLISH_ESTIMATES",
+    "scope": "Neljä makrokenttää ja niihin liittyvä huomautus. Muut tarkistukset säilyvät aiemman arvion mukaisina. Aiempi päätös arvojen pidättämisestä korvautuu.",
+    "calculation_sha256": "da1c5b8ca7278beb282ee44f0970c8209d5b40c1a30c75ccbe38f97d0dab2768",
+    "previous_source_sha256": "288427b732a9c3e9ecd2771d098c93c99c3f86909a0e2a41c94c5a71a29e3140"
   }
 }

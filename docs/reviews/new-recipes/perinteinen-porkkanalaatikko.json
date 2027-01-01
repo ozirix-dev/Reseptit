@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "perinteinen-porkkanalaatikko",
   "source_path": "reseptit/paaruoat/perinteinen-porkkanalaatikko.md",
-  "source_sha256": "e809435d742c78ed655967d5311768a4aaf0fbce5c29dadd81d454d4225027de",
+  "source_sha256": "dee8de354c62b1d6f97275427cad3a036e0649cf46474179dc047cd140d1be4f",
   "decision": "approved",
   "reviewed_by": "Chat-2",
   "reviewed_at": "2026-11-25",
@@ -37,7 +37,7 @@
     },
     "nutrition": {
       "status": "pass",
-      "notes": "Kaikki neljä arvoa pidätetään. Puuroriisin polyolit ja muskottipähkinän lähdetietue puuttuvat. Keitetyn porkkanan valumahävikkiä ei määrällistetty."
+      "notes": "Makroarvot ovat yleisiin elintarviketietoihin perustuvia arvioita, eivät varmennettuja tuotearvoja. Laskelma ja arvio päivitettiin 2027-01-01."
     },
     "glycemic": {
       "status": "unavailable",
@@ -99,30 +99,40 @@
         "path": "kaannokset/en/paaruoat/perinteinen-porkkanalaatikko.md",
         "language": "en",
         "slug": "perinteinen-porkkanalaatikko-en",
-        "sha256": "84c90ea94462b43a53435a31ec0cac1f5a9b9b03cbd30d62ece6434bab08d1e4",
-        "semantic_sha256": "7e4e3553c94eb0843aa40d2e2616bde44c6b8ddc48d715c84ec2e70a83f2b0f6"
+        "sha256": "af53310711f7ef2e6904de72a8bc1da8554366180abde51d3df43bc7f752df5b",
+        "semantic_sha256": "5e6b77accff4b610c939af85f29b71be8373f55250f397231610e00106f99538"
       },
       {
         "path": "kaannokset/sv/paaruoat/perinteinen-porkkanalaatikko.md",
         "language": "sv",
         "slug": "perinteinen-porkkanalaatikko-sv",
-        "sha256": "90172f42c0944ff32eddbbc8af5c88126843fc42fa4f82ea5b848ac8ce1dd599",
-        "semantic_sha256": "5923ac156b997e1a4f8046e17afc514c17dcadfe61156c5122131c36cff09c26"
+        "sha256": "f09f9081050adf59b67684af13b92f54e42f7e6808fa35b036ecd84e494bdae8",
+        "semantic_sha256": "a35c3c2e7c9ccb949e97b5b32dfaefd2210e1329272714e3b5e05002f1bd6d63"
       },
       {
         "path": "kaannokset/th/paaruoat/perinteinen-porkkanalaatikko.md",
         "language": "th",
         "slug": "perinteinen-porkkanalaatikko-th",
-        "sha256": "3015076e95b268802ae3b75cdb7928a7c30d513700a13807889a44c3775c912b",
-        "semantic_sha256": "b93edd6726b5aebbe3c584e831225a96abcfcb05eb613e8eff1ef8c6b7878f33"
+        "sha256": "49c0b53174108c0bd44dcdd3b8edca63bdfe24ae1403f0e6a52841a3cfb8f793",
+        "semantic_sha256": "2880640716abdd882657ee15dd7a8aa2e5c113410c4d8495172a57bee3a01541"
       },
       {
         "path": "reseptit/paaruoat/perinteinen-porkkanalaatikko.md",
         "language": "fi",
         "slug": "perinteinen-porkkanalaatikko",
-        "sha256": "e809435d742c78ed655967d5311768a4aaf0fbce5c29dadd81d454d4225027de",
-        "semantic_sha256": "c032a5766f9c33440749dec30963ce3f241819fc2f905529990bb5948d05b09c"
+        "sha256": "dee8de354c62b1d6f97275427cad3a036e0649cf46474179dc047cd140d1be4f",
+        "semantic_sha256": "ba3e812a0293e2d8c70c0523b35ed39e62589aea166fac244246da7ed5fef384"
       }
     ]
+  },
+  "nutrition_update": {
+    "reviewed_at": "2027-01-01",
+    "reviewer": "Claude-arvioagentti, ei muutoksen tekijä; käynnistetty tekijän istunnosta",
+    "url": "https://github.com/ozirix-dev/Reseptit/pull/1264#issuecomment-8274915481",
+    "head": "de329b3dd10284eac997c04d07fb0b81c94db5cc",
+    "decision": "PUBLISH_ESTIMATES",
+    "scope": "Neljä makrokenttää ja niihin liittyvä huomautus. Muut tarkistukset säilyvät aiemman arvion mukaisina. Aiempi päätös arvojen pidättämisestä korvautuu.",
+    "calculation_sha256": "ad6575ee74c54d3cfb695f2241ae96a8e9909558955deda0b91a8d8482e5c00d",
+    "previous_source_sha256": "e809435d742c78ed655967d5311768a4aaf0fbce5c29dadd81d454d4225027de"
   }
 }

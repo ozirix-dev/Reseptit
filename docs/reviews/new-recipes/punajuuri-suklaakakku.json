@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "punajuuri-suklaakakku",
   "source_path": "reseptit/leivonnaiset/punajuuri-suklaakakku.md",
-  "source_sha256": "c8a3d02f8db6ffe9aee9984c3bd6ece8112a0cff57294eadd7ea2e30e1ee2edc",
+  "source_sha256": "7759df83a41e43f9cb96a22d875b1929bf2289db60a64aa20c7b634797003cdc",
   "decision": "approved",
   "reviewed_by": "Codex – kirjallinen toimituksellinen katselmointi",
   "reviewed_at": "2026-11-15",
@@ -37,7 +37,7 @@
     },
     "nutrition": {
       "status": "pass",
-      "notes": "Hunajan ja leivinjauheen polyoleille ei ole lähdearvoa. Mantelijauhon lähde vastaa täysrasvaista jauhettua mantelia. Ainesrivit sidottiin määrien ja annoskoon mukaan, julkisia makroja ei anneta."
+      "notes": "Makroarvot ovat yleisiin elintarviketietoihin perustuvia arvioita, eivät varmennettuja tuotearvoja. Laskelma ja arvio päivitettiin 2027-01-01."
     },
     "glycemic": {
       "status": "unavailable",
@@ -52,5 +52,15 @@
     "image_sha256": "f20302fa8cf312bd2d1c7ba75de9aec8873e74e7fe76ed48c0623c2cbfd7f4a5",
     "image_review": "Näyttökaappauksen pohjalta tehty havainnekuvitus vastaa reseptin tarjoilua.",
     "physical_cook_test": false
+  },
+  "nutrition_update": {
+    "reviewed_at": "2027-01-01",
+    "reviewer": "Claude-arvioagentti, ei muutoksen tekijä; käynnistetty tekijän istunnosta",
+    "url": "https://github.com/ozirix-dev/Reseptit/pull/1264#issuecomment-8274915481",
+    "head": "de329b3dd10284eac997c04d07fb0b81c94db5cc",
+    "decision": "PUBLISH_ESTIMATES",
+    "scope": "Neljä makrokenttää ja niihin liittyvä huomautus. Muut tarkistukset säilyvät aiemman arvion mukaisina. Aiempi päätös arvojen pidättämisestä korvautuu.",
+    "calculation_sha256": "4bfc20a5a1f899758f523144117b7e681e8d12c9d5ffb18e368ddf60315d018e",
+    "previous_source_sha256": "c8a3d02f8db6ffe9aee9984c3bd6ece8112a0cff57294eadd7ea2e30e1ee2edc"
   }
 }

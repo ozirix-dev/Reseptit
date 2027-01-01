@@ -19,7 +19,7 @@
       "retainedFraction": 1,
       "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
       "record": {
-        "id": "fineli-161-with-fineli-F32081-polyol-2027-01-01",
+        "id": "fineli-161-with-fineli-32081-polyol-2027-01-01",
         "name": "JAUHO, TATTARISUURIMO TAI -JAUHO + Fineli 32081 polyol reference",
         "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/161",
         "retrievedAt": "2027-01-01",

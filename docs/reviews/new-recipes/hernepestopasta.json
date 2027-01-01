@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "hernepestopasta",
   "source_path": "reseptit/paaruoat/hernepestopasta.md",
-  "source_sha256": "dd03c7512992bbd605175abe4359135fd8cb04726dc6a0d9c58b8bcf6426213d",
+  "source_sha256": "84dee66a70adb3f500642dbd9533003709c79550116905b0312217de4eb66bf2",
   "decision": "approved",
   "reviewed_by": "Chat 2",
   "reviewed_at": "2026-11-26",
@@ -71,29 +71,29 @@
         "path": "reseptit/paaruoat/hernepestopasta.md",
         "language": "fi",
         "slug": "hernepestopasta",
-        "sha256": "dd03c7512992bbd605175abe4359135fd8cb04726dc6a0d9c58b8bcf6426213d",
-        "semantic_sha256": "27939d9d15e3469803b07fbe0632a1df986da5abf0119432e02c68c06b752336"
+        "sha256": "84dee66a70adb3f500642dbd9533003709c79550116905b0312217de4eb66bf2",
+        "semantic_sha256": "91d43fb4baddf95a1c38dcdba1042a55b3e3f29bfb5841c1d1d5ff3043b019e4"
       },
       {
         "path": "kaannokset/en/paaruoat/hernepestopasta.md",
         "language": "en",
         "slug": "hernepestopasta-en",
-        "sha256": "148f6cde485d9430cdc2534be1b97633bb4b62e9d141c37c2e8e04bec9c8024f",
-        "semantic_sha256": "50b708f92b76ed6e362889aaef0075d4847ce024a5c3fad7447b0ec000c3cdd6"
+        "sha256": "0eefe1876b108901b5fbd24589be6f4559a1ee66eb3745d78e75ec62c69f1cf5",
+        "semantic_sha256": "34f0f330601b3ddfa9da77847c199ec560ddeeab4abf7a5aa851d7dc6d2e9446"
       },
       {
         "path": "kaannokset/sv/paaruoat/hernepestopasta.md",
         "language": "sv",
         "slug": "hernepestopasta-sv",
-        "sha256": "21000372fe95998fd8f1769021b55eefe48d4c3e8cb9bb49a0161b67a0b54c99",
-        "semantic_sha256": "cc89be0c71e5c4c0bb8aec81fda440fb61951f718dd3b78daf89c354edeb1c33"
+        "sha256": "4f16ead5422a31994e4774d568eb2385dbacd6e77e150be98a9a04044a1ef07c",
+        "semantic_sha256": "25c81d11e79e6bfbd785fa5dbd7cfd4cb8bdc03d85b35e8835f7ddd39391d533"
       },
       {
         "path": "kaannokset/th/paaruoat/hernepestopasta.md",
         "language": "th",
         "slug": "hernepestopasta-th",
-        "sha256": "c46b8ad211774812de38f1eb40bdd4333e54e3e1fab38d3b6048de7ffc3cd770",
-        "semantic_sha256": "00d0124dc29d0d17b1eb8c389ddc4ccb0f09eb97f1d5a14161d2b85028f789d4"
+        "sha256": "631c19d2a73c92300ff9c9eea748490f6d2c43361c8b331a6a042c3e65245659",
+        "semantic_sha256": "9fed732c3968a933b10f2943c70f5d7b2c46ce3fb78beef7cd82477f3c05aafd"
       }
     ]
   },
@@ -120,7 +120,7 @@
     },
     "nutrition": {
       "status": "pass",
-      "notes": "1dl cashew'n ja basilikan massat, ranskankerman rasvapitoisuus, sipulien syötävät massat, pasta-/öljylähde."
+      "notes": "Makroarvot ovat yleisiin elintarviketietoihin perustuvia arvioita, eivät varmennettuja tuotearvoja. Laskelma ja arvio päivitettiin 2027-01-01."
     },
     "glycemic": {
       "status": "unavailable",
@@ -132,5 +132,15 @@
     "reviewed_at": "2026-11-26",
     "scope": "FI, EN, SV ja TH yhdessä. Täsmärevision katselmointi ja sisällöltään rajattu julkaisutilan muutos.",
     "findings": []
+  },
+  "nutrition_update": {
+    "reviewed_at": "2027-01-01",
+    "reviewer": "Claude-arvioagentti, ei muutoksen tekijä; käynnistetty tekijän istunnosta",
+    "url": "https://github.com/ozirix-dev/Reseptit/pull/1264#issuecomment-8274915481",
+    "head": "de329b3dd10284eac997c04d07fb0b81c94db5cc",
+    "decision": "PUBLISH_ESTIMATES",
+    "scope": "Neljä makrokenttää ja niihin liittyvä huomautus. Muut tarkistukset säilyvät aiemman arvion mukaisina. Aiempi päätös arvojen pidättämisestä korvautuu.",
+    "calculation_sha256": "e7ea8314a0c6b288ffaa78e0490780c0e64268eeb341762afd922d66ebc1bf01",
+    "previous_source_sha256": "dd03c7512992bbd605175abe4359135fd8cb04726dc6a0d9c58b8bcf6426213d"
   }
 }

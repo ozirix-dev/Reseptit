@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "kolmisaikeinen-pullapitko",
   "source_path": "reseptit/leivonnaiset/kolmisaikeinen-pullapitko.md",
-  "source_sha256": "a9327ba8be8b4a3ad5cb6c335b87ef23a85776886bc2ed637457b1dc8f4d7d23",
+  "source_sha256": "43267b2de281405edd7dc1cd58f1180baedb7cd7d7726f91aee1ed193bb05dac",
   "decision": "approved",
   "reviewed_by": "Kokki-Codex",
   "reviewed_at": "2026-11-25",
@@ -47,29 +47,29 @@
         "path": "reseptit/leivonnaiset/kolmisaikeinen-pullapitko.md",
         "language": "fi",
         "slug": "kolmisaikeinen-pullapitko",
-        "sha256": "a9327ba8be8b4a3ad5cb6c335b87ef23a85776886bc2ed637457b1dc8f4d7d23",
-        "semantic_sha256": "a28026259b3bc39b750ac00de59b326f27cf6bf43881250c1472e0aa7cf513fd"
+        "sha256": "43267b2de281405edd7dc1cd58f1180baedb7cd7d7726f91aee1ed193bb05dac",
+        "semantic_sha256": "62220650716f373e88a7b0ba40bb4aa04241ac19af758f9c43bb766a9d4d9dbb"
       },
       {
         "path": "kaannokset/en/leivonnaiset/kolmisaikeinen-pullapitko.md",
         "language": "en",
         "slug": "kolmisaikeinen-pullapitko-en",
-        "sha256": "38a56afbaabdb9dcd0ce156504ea1882d4152cad39722d65776299f892bfb898",
-        "semantic_sha256": "e41ee619f084fcd2c0cdb7a447f66b0512beb1f23a5dafc02250d6ee6d5e4c3c"
+        "sha256": "73a8c2035cd26f46dd70ce124dd2a9ab93ce235a373a0d23899e0c643cbd0e33",
+        "semantic_sha256": "71a6699359266b6c72b4f6686b8cc43f4c6879b42a39747b71cf98ae59cd34d6"
       },
       {
         "path": "kaannokset/sv/leivonnaiset/kolmisaikeinen-pullapitko.md",
         "language": "sv",
         "slug": "kolmisaikeinen-pullapitko-sv",
-        "sha256": "155bb9e4418f68dac668cc2d68ba9d336094616f02a07a393500279c2e95efe5",
-        "semantic_sha256": "e835b4acd4cb6c7dbd20fb7571316089d7378a866983e58ec2984d589cc2e804"
+        "sha256": "f0872d882ff2da748f677b7c0c79c3f901edb9b02977fcba71b5bd82c37b58b1",
+        "semantic_sha256": "9989662c42f08f01c46b987174dcd1f09b4d57ec3732f04113b56bf1af9839b2"
       },
       {
         "path": "kaannokset/th/leivonnaiset/kolmisaikeinen-pullapitko.md",
         "language": "th",
         "slug": "kolmisaikeinen-pullapitko-th",
-        "sha256": "2ae770a4d92df2538ab593f7a8c5fd6317514d1ff66ef88443c7b65286564900",
-        "semantic_sha256": "72dbd80fc29d59f8a4165d1da839acf5ec1f5f152eece0e62e0fa631342f5daa"
+        "sha256": "214f6bddb5d9d968f4deb767be9e56607abe86faf2ac02ce9fed9e25ef2fc4c7",
+        "semantic_sha256": "982e80e15fdef2793b88bc1cba8a65191c96b546bfaa4676429f3b66cb8118d0"
       }
     ],
     "final_independent_delta": "pending"
@@ -97,7 +97,7 @@
     },
     "nutrition": {
       "status": "pass",
-      "notes": "Jauhotuksen ja munavoitelun annosrajaus ratkaistava."
+      "notes": "Makroarvot ovat yleisiin elintarviketietoihin perustuvia arvioita, eivät varmennettuja tuotearvoja. Laskelma ja arvio päivitettiin 2027-01-01."
     },
     "glycemic": {
       "status": "unavailable",
@@ -109,5 +109,15 @@
     "reviewed_at": "2026-11-25",
     "scope": "FI, EN, SV ja TH. Aiempi Chat-2:n sisältökatselmointi ja ehdokkaan kielisidosten vertailu. Lopullinen riippumaton delta odottaa PR-katselmointia.",
     "findings": []
+  },
+  "nutrition_update": {
+    "reviewed_at": "2027-01-01",
+    "reviewer": "Claude-arvioagentti, ei muutoksen tekijä; käynnistetty tekijän istunnosta",
+    "url": "https://github.com/ozirix-dev/Reseptit/pull/1264#issuecomment-8274915481",
+    "head": "de329b3dd10284eac997c04d07fb0b81c94db5cc",
+    "decision": "PUBLISH_ESTIMATES",
+    "scope": "Neljä makrokenttää ja niihin liittyvä huomautus. Muut tarkistukset säilyvät aiemman arvion mukaisina. Aiempi päätös arvojen pidättämisestä korvautuu.",
+    "calculation_sha256": "08ae1dc973ccdd3f846bd1493ba680943f46e866c6a1436276c397a8f175c567",
+    "previous_source_sha256": "a9327ba8be8b4a3ad5cb6c335b87ef23a85776886bc2ed637457b1dc8f4d7d23"
   }
 }

@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "scones",
   "source_path": "reseptit/leivonnaiset/scones.md",
-  "source_sha256": "3369fc04e37ab8a4c697a9d70332aeb9e00e7e65b6a1f835c4aef2f6657c7943",
+  "source_sha256": "a5982fdfcba0b7dc8e5fbb853b6cc7f1a547d9981367b29c637805a43af87215",
   "decision": "approved",
   "reviewed_by": "Kokki-Codex",
   "reviewed_at": "2026-11-25",
@@ -36,7 +36,7 @@
     },
     "nutrition": {
       "status": "pass",
-      "notes": "Piimän koostumus sekä skonssien pinnalle tai pellille jäävän jauhon ja voiteluvoin osuudet ovat avoimia. Kaikki neljä arvoa jäävät määrittämättömiksi."
+      "notes": "Makroarvot ovat yleisiin elintarviketietoihin perustuvia arvioita, eivät varmennettuja tuotearvoja. Laskelma ja arvio päivitettiin 2027-01-01."
     },
     "glycemic": {
       "status": "unavailable",
@@ -106,31 +106,41 @@
         "path": "reseptit/leivonnaiset/scones.md",
         "language": "fi",
         "slug": "scones",
-        "sha256": "3369fc04e37ab8a4c697a9d70332aeb9e00e7e65b6a1f835c4aef2f6657c7943",
-        "semantic_sha256": "435f4f71a386be7965df738980bb4012ba5938ff6194738173d52d795583e70a"
+        "sha256": "a5982fdfcba0b7dc8e5fbb853b6cc7f1a547d9981367b29c637805a43af87215",
+        "semantic_sha256": "53404aca2db913e54daecf593413df087862a624ccc85c107a979104be7fb098"
       },
       {
         "path": "kaannokset/en/leivonnaiset/scones.md",
         "language": "en",
         "slug": "scones-en",
-        "sha256": "b09439337f525bf9c393390c42b51235231382f329e14bd7326664de4d138bac",
-        "semantic_sha256": "e398a7894f5cef9e79abd6dac0a0b7f356536eef2fc4983cc835145577b77346"
+        "sha256": "8a7b78f27b6d5dbb9e9be4c4818945c5dbf4d199543f12924ecf0244da8a3114",
+        "semantic_sha256": "d5b9753c58844382f69aa7accce4ac6972e86157ad863b74fac06bb488a1b91b"
       },
       {
         "path": "kaannokset/sv/leivonnaiset/scones.md",
         "language": "sv",
         "slug": "scones-sv",
-        "sha256": "2e496a6fbceb1d2d2a929747e6fa907cceaf6839e8772f0c98cc1fe23a79fa0c",
-        "semantic_sha256": "748a559fe31fdc9a8fe86731721a1226afe3da682db4edd580940d39b9cdf36c"
+        "sha256": "5f179d8485edf428f240b201a8f5b8a3f59b8bd4559e9a5a3d1efe0fd5c50296",
+        "semantic_sha256": "af569957ae117d3d6b0433d4df369cca59ab72684e729ca826bdd6fb6d327163"
       },
       {
         "path": "kaannokset/th/leivonnaiset/scones.md",
         "language": "th",
         "slug": "scones-th",
-        "sha256": "fb5cb2e281ecd1e061cc3ffb42a92e1c9636226d75c6f169e49ed2c508985e1e",
-        "semantic_sha256": "0f1b05daa84b73742a0bcc9843b2356e2abcb47f8b055a25ccecf797c7b11f1f"
+        "sha256": "35a9b79370edaaea8f620a2054a6e59ecd73399f51467a245c921bceedd77ef6",
+        "semantic_sha256": "8b5449eb72bb57af0ec57a5f56b52febb12688fb512e73dd09c2e5664548a55a"
       }
     ],
     "final_independent_delta": "pending"
+  },
+  "nutrition_update": {
+    "reviewed_at": "2027-01-01",
+    "reviewer": "Claude-arvioagentti, ei muutoksen tekijä; käynnistetty tekijän istunnosta",
+    "url": "https://github.com/ozirix-dev/Reseptit/pull/1264#issuecomment-8274915481",
+    "head": "de329b3dd10284eac997c04d07fb0b81c94db5cc",
+    "decision": "PUBLISH_ESTIMATES",
+    "scope": "Neljä makrokenttää ja niihin liittyvä huomautus. Muut tarkistukset säilyvät aiemman arvion mukaisina. Aiempi päätös arvojen pidättämisestä korvautuu.",
+    "calculation_sha256": "851d470894bc74d28e43191845f100c3efb1f11b027f8c45f707888f68b75488",
+    "previous_source_sha256": "3369fc04e37ab8a4c697a9d70332aeb9e00e7e65b6a1f835c4aef2f6657c7943"
   }
 }

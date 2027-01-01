@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "kauravuokaleipa",
   "source_path": "reseptit/leivonnaiset/kauravuokaleipa.md",
-  "source_sha256": "4c19c50cd68a6c0d2e03aef485877984f0a8b5da2bf4e00fae7be24e587e7f22",
+  "source_sha256": "b27e35f68652cbb65553ed271fa5329b2f22bb81305fa91cf38c500da8b27e04",
   "decision": "approved",
   "reviewed_by": "Kokki-Codex",
   "reviewed_at": "2026-11-25",
@@ -36,7 +36,7 @@
     },
     "nutrition": {
       "status": "pass",
-      "notes": "Käytetyn vahvan vehnäjauhon koostumus ja leivän pintaan jäävän valkuaissivelyn massa ovat avoimia. Kaikki neljä arvoa jäävät määrittämättömiksi."
+      "notes": "Makroarvot ovat yleisiin elintarviketietoihin perustuvia arvioita, eivät varmennettuja tuotearvoja. Laskelma ja arvio päivitettiin 2027-01-01."
     },
     "glycemic": {
       "status": "unavailable",
@@ -106,31 +106,41 @@
         "path": "reseptit/leivonnaiset/kauravuokaleipa.md",
         "language": "fi",
         "slug": "kauravuokaleipa",
-        "sha256": "4c19c50cd68a6c0d2e03aef485877984f0a8b5da2bf4e00fae7be24e587e7f22",
-        "semantic_sha256": "22ec01977f841040447986cafb2663039626378962d2acb8275a99cfc6fa4324"
+        "sha256": "b27e35f68652cbb65553ed271fa5329b2f22bb81305fa91cf38c500da8b27e04",
+        "semantic_sha256": "a404c96f8971a270c8a5e80de9e3419a6055b72a28fbd17d0725df283932d28d"
       },
       {
         "path": "kaannokset/en/leivonnaiset/kauravuokaleipa.md",
         "language": "en",
         "slug": "kauravuokaleipa-en",
-        "sha256": "2468c38afe3b596448121a4f4da0b4aebff2eada87c0fe2f5eee0e557eaf3c14",
-        "semantic_sha256": "ef2464737beced2d3909d31c69e6175d9f2d1595908308f6150c19eb35db2349"
+        "sha256": "70fbe96a7ee7d1b6a33b64d0d541b1b26adaf4d31eaa9c06dbfe94f986776ebb",
+        "semantic_sha256": "32ad7919c3f1f93605343918372972828a57a2293701d06b2ba27ed39e02c964"
       },
       {
         "path": "kaannokset/sv/leivonnaiset/kauravuokaleipa.md",
         "language": "sv",
         "slug": "kauravuokaleipa-sv",
-        "sha256": "ea48e60fa69561deea9eb57e5c5105bf41e904585d31258b88e44a50253b6c97",
-        "semantic_sha256": "d4eb6b5147916d27330cddfb4446e4f405db42a368c303eab8c13da2e60dc03b"
+        "sha256": "faf9233203589c3e670f97cafc95907819a503036386bebbaaeec8f8d700e789",
+        "semantic_sha256": "573ed5ba7f14b5592065e9d31151fc954af6fd2c81482bf52d5464337d9ee041"
       },
       {
         "path": "kaannokset/th/leivonnaiset/kauravuokaleipa.md",
         "language": "th",
         "slug": "kauravuokaleipa-th",
-        "sha256": "8d12fa26e594f1eff1dd288056ab5b62959e2a163aa7f2f134aebd7dac92adb6",
-        "semantic_sha256": "45429fd2b910f9a212168980ab50bd320b743b6f59b41a93e3892146c91a983b"
+        "sha256": "724da03a566448b0c0f9a7f79d45a47d0de31cacc7b452f2518e367b5e001295",
+        "semantic_sha256": "5ef6ba3713de331d495c1ffe6bb6c30158eb21b75d55511023751b46584a5f80"
       }
     ],
     "final_independent_delta": "pending"
+  },
+  "nutrition_update": {
+    "reviewed_at": "2027-01-01",
+    "reviewer": "Claude-arvioagentti, ei muutoksen tekijä; käynnistetty tekijän istunnosta",
+    "url": "https://github.com/ozirix-dev/Reseptit/pull/1264#issuecomment-8274915481",
+    "head": "de329b3dd10284eac997c04d07fb0b81c94db5cc",
+    "decision": "PUBLISH_ESTIMATES",
+    "scope": "Neljä makrokenttää ja niihin liittyvä huomautus. Muut tarkistukset säilyvät aiemman arvion mukaisina. Aiempi päätös arvojen pidättämisestä korvautuu.",
+    "calculation_sha256": "a4fd262fbddc9067c32e118723cf4525d06a35d36f4913517932914a5dba54f0",
+    "previous_source_sha256": "4c19c50cd68a6c0d2e03aef485877984f0a8b5da2bf4e00fae7be24e587e7f22"
   }
 }

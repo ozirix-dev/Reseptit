@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "sitruunainen-valkopapulevite",
   "source_path": "reseptit/valipalat/sitruunainen-valkopapulevite.md",
-  "source_sha256": "35ab8950107125370990a06aa34f8a14e97871e7f71e4b44cc8ad57d32f8cd00",
+  "source_sha256": "a966c4f86ac47fda8955364f557bedd9b5aee22ffd56e44279a586ebdb9c8018",
   "decision": "approved",
   "reviewed_by": "Kokki-Codex",
   "reviewed_at": "2026-11-25",
@@ -36,7 +36,7 @@
     },
     "nutrition": {
       "status": "pass",
-      "notes": "Valutetun vertailupavun ravintoilmoitus on saatavilla. Huuhtelun, valkosipulinkynnen syötävän massan ja sitruunankuoren vaikutuksia ei ole varmennettu. Kaikki neljä arvoa jäävät määrittämättömiksi."
+      "notes": "Makroarvot ovat yleisiin elintarviketietoihin perustuvia arvioita, eivät varmennettuja tuotearvoja. Laskelma ja arvio päivitettiin 2027-01-01."
     },
     "glycemic": {
       "status": "unavailable",
@@ -106,31 +106,41 @@
         "path": "reseptit/valipalat/sitruunainen-valkopapulevite.md",
         "language": "fi",
         "slug": "sitruunainen-valkopapulevite",
-        "sha256": "35ab8950107125370990a06aa34f8a14e97871e7f71e4b44cc8ad57d32f8cd00",
-        "semantic_sha256": "517a2157f4d989331ccdc085041c5c01ddca778e625be97d04370211bf808935"
+        "sha256": "a966c4f86ac47fda8955364f557bedd9b5aee22ffd56e44279a586ebdb9c8018",
+        "semantic_sha256": "e1f4deae87976814bde3818808e13f897aeee3fe77f3ef011e7bb0546e0237d9"
       },
       {
         "path": "kaannokset/en/valipalat/sitruunainen-valkopapulevite.md",
         "language": "en",
         "slug": "sitruunainen-valkopapulevite-en",
-        "sha256": "47909c76bd7593629ac6320b3f487cc19dca465961ad1f42a26844c9f4757dbb",
-        "semantic_sha256": "6ce484bb0c3ca388a40bb397eb8a49784f21db8210d06e11281bce63d354437b"
+        "sha256": "f55427fafa8c5b1234ae5adf93082671e24fe31c49cf5a2544f81f76387e96e2",
+        "semantic_sha256": "fffe3cd3a81bfd3df5241516a2e8fbf908db2d0ed6a524dfd39e0678f7296188"
       },
       {
         "path": "kaannokset/sv/valipalat/sitruunainen-valkopapulevite.md",
         "language": "sv",
         "slug": "sitruunainen-valkopapulevite-sv",
-        "sha256": "185cf3ccaf9ea38bb1b66fbbd1c5f3b02242dff1a072ec3e2325f66f5ba8b660",
-        "semantic_sha256": "a07a682f791bd1c504be5334305009c3bb151f67851af00610a77ada81311e5d"
+        "sha256": "682e86bf715af8a3d97a7a7f0d54717c40d10ab553d8cc72776c3ff088659d67",
+        "semantic_sha256": "420c20ac23cf06c8c44e8b258ea0e6fba1374e13e8bb01e030ebec5530c80de8"
       },
       {
         "path": "kaannokset/th/valipalat/sitruunainen-valkopapulevite.md",
         "language": "th",
         "slug": "sitruunainen-valkopapulevite-th",
-        "sha256": "5ea1edb9a2d4b2e90fabf636ec5f4e251d81f77aecb415b59786be2491be728b",
-        "semantic_sha256": "08d178ff19294ed45460a57e34cadba8248b25f30c90c4fd8c58bdd54131d8d1"
+        "sha256": "bcdba01c1ab22e5c78d6806aa95d0551b312e6d27ff8f646c9c6f2e1c2207ae4",
+        "semantic_sha256": "6e91e98f3428b8cf710303157f29383a823e7b29e09f1a8e6d442b589ec9b61e"
       }
     ],
     "final_independent_delta": "pending"
+  },
+  "nutrition_update": {
+    "reviewed_at": "2027-01-01",
+    "reviewer": "Claude-arvioagentti, ei muutoksen tekijä; käynnistetty tekijän istunnosta",
+    "url": "https://github.com/ozirix-dev/Reseptit/pull/1264#issuecomment-8274915481",
+    "head": "de329b3dd10284eac997c04d07fb0b81c94db5cc",
+    "decision": "PUBLISH_ESTIMATES",
+    "scope": "Neljä makrokenttää ja niihin liittyvä huomautus. Muut tarkistukset säilyvät aiemman arvion mukaisina. Aiempi päätös arvojen pidättämisestä korvautuu.",
+    "calculation_sha256": "b8a4662af5c374428d315546ccdb214c5b9c03346a874296a8a4b61b0e660654",
+    "previous_source_sha256": "35ab8950107125370990a06aa34f8a14e97871e7f71e4b44cc8ad57d32f8cd00"
   }
 }

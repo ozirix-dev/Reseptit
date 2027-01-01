@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "pehmeat-pretzelit",
   "source_path": "reseptit/leivonnaiset/pehmeat-pretzelit.md",
-  "source_sha256": "16811d02fdda989c6f20c58abc0d6b8b379e8e8bd909e7d70b02ee5d6063b552",
+  "source_sha256": "f6d19b9e609d7aa6a4b3b78a63ee7053b92add9a258d6bdf43a7579c8eecfb01",
   "decision": "approved",
   "reviewed_by": "Kokki-Codex",
   "reviewed_at": "2026-11-25",
@@ -47,29 +47,29 @@
         "path": "reseptit/leivonnaiset/pehmeat-pretzelit.md",
         "language": "fi",
         "slug": "pehmeat-pretzelit",
-        "sha256": "16811d02fdda989c6f20c58abc0d6b8b379e8e8bd909e7d70b02ee5d6063b552",
-        "semantic_sha256": "6d5e6b213e4583c05268095fe9f53f10e1e00874eea0e966c81bebd6e97bf733"
+        "sha256": "f6d19b9e609d7aa6a4b3b78a63ee7053b92add9a258d6bdf43a7579c8eecfb01",
+        "semantic_sha256": "3830c7a9d4b4c233c0c99465000729182b515eaca5640ea1f2503f1a6c91d891"
       },
       {
         "path": "kaannokset/en/leivonnaiset/pehmeat-pretzelit.md",
         "language": "en",
         "slug": "pehmeat-pretzelit-en",
-        "sha256": "cc159529f2fcb36ac72735af5a93631797578da624f98d80772c4715ecb75d22",
-        "semantic_sha256": "d8f847807745466bee6ce03cf4e0d559c2917c7eed0b9df67d7946f6bf6be3d3"
+        "sha256": "6fccbccb5cfabec324aae039b5e519e59fc7eec134daada7bf80f19c83a2fe66",
+        "semantic_sha256": "92dfbed6e5f45625ad1283b690a1dcf849eb95705779cd67aa57af2d06cddee9"
       },
       {
         "path": "kaannokset/sv/leivonnaiset/pehmeat-pretzelit.md",
         "language": "sv",
         "slug": "pehmeat-pretzelit-sv",
-        "sha256": "0d81f42d3ed91547fee349cc98bd49cd94d5cafa590de98e2dccfa368fd033c8",
-        "semantic_sha256": "2a204860a0f4d7a187f64010c21f3d4cb230e513ad1a47f1419eec662183db7a"
+        "sha256": "44f423296f49a0199406cd68432dd44d91bfa6e05c1df02f93fdf0a727800888",
+        "semantic_sha256": "954b80e863b09526f0f4ee1be366f9d36de4219adc945381e4d1ffd3627986bd"
       },
       {
         "path": "kaannokset/th/leivonnaiset/pehmeat-pretzelit.md",
         "language": "th",
         "slug": "pehmeat-pretzelit-th",
-        "sha256": "29492d3d62933900c772af962963803e92709b602933f8755ccec958c9b3d4de",
-        "semantic_sha256": "0a1e2588736a14bb3a471c1b1d07e61f747828f261075226af2c8aa3a42ee83d"
+        "sha256": "abf25a6f8de7f1f364c2fdc27dfe6894ba3d85b9ad453db85a0c3a06210274ff",
+        "semantic_sha256": "305943ea8c738343b57bb8f18b7d6a58925ee32866794e6d5824eb6996704f99"
       }
     ],
     "final_independent_delta": "pending"
@@ -97,7 +97,7 @@
     },
     "nutrition": {
       "status": "pass",
-      "notes": "Vaaleiden täysjyväjauhojen sekä vahvojen vehnäjauhojen lähderivit ja kylvystä tarttuva määrä vaativat täsmennyksen."
+      "notes": "Makroarvot ovat yleisiin elintarviketietoihin perustuvia arvioita, eivät varmennettuja tuotearvoja. Laskelma ja arvio päivitettiin 2027-01-01."
     },
     "glycemic": {
       "status": "unavailable",
@@ -109,5 +109,15 @@
     "reviewed_at": "2026-11-25",
     "scope": "FI, EN, SV ja TH. Aiempi Chat-2:n sisältökatselmointi ja ehdokkaan kielisidosten vertailu. Lopullinen riippumaton delta odottaa PR-katselmointia.",
     "findings": []
+  },
+  "nutrition_update": {
+    "reviewed_at": "2027-01-01",
+    "reviewer": "Claude-arvioagentti, ei muutoksen tekijä; käynnistetty tekijän istunnosta",
+    "url": "https://github.com/ozirix-dev/Reseptit/pull/1264#issuecomment-8274915481",
+    "head": "de329b3dd10284eac997c04d07fb0b81c94db5cc",
+    "decision": "PUBLISH_ESTIMATES",
+    "scope": "Neljä makrokenttää ja niihin liittyvä huomautus. Muut tarkistukset säilyvät aiemman arvion mukaisina. Aiempi päätös arvojen pidättämisestä korvautuu.",
+    "calculation_sha256": "77d3af3df993d80e68b6446283e5b69f3536e86abf61b19120908976889e2774",
+    "previous_source_sha256": "16811d02fdda989c6f20c58abc0d6b8b379e8e8bd909e7d70b02ee5d6063b552"
   }
 }

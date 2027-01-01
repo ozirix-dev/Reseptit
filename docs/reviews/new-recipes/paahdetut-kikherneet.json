@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "paahdetut-kikherneet",
   "source_path": "reseptit/valipalat/paahdetut-kikherneet.md",
-  "source_sha256": "62c0a2e1a934a4b4d36b65215679d7725012d396620edd0e25431c322456fbc4",
+  "source_sha256": "71c8ad25bc5bcb432ff7f598260d1bfb30aeaaf1ab13d60447ef50ef020f0a8a",
   "decision": "approved",
   "reviewed_by": "Kokki-Codex",
   "reviewed_at": "2026-11-25",
@@ -36,7 +36,7 @@
     },
     "nutrition": {
       "status": "pass",
-      "notes": "Tuotteen ravintoilmoituksen valutuspohjaa ei ole vahvistettu. Huuhtelun ja pellille jäävän öljyn vaikutusta ei ole sidottu annokseen. Kaikki neljä arvoa jäävät määrittämättömiksi."
+      "notes": "Makroarvot ovat yleisiin elintarviketietoihin perustuvia arvioita, eivät varmennettuja tuotearvoja. Laskelma ja arvio päivitettiin 2027-01-01."
     },
     "glycemic": {
       "status": "unavailable",
@@ -106,31 +106,41 @@
         "path": "reseptit/valipalat/paahdetut-kikherneet.md",
         "language": "fi",
         "slug": "paahdetut-kikherneet",
-        "sha256": "62c0a2e1a934a4b4d36b65215679d7725012d396620edd0e25431c322456fbc4",
-        "semantic_sha256": "1607cd4fa376941150bdcd2eec8aeb7fa183bf7a708efdd5d6422557e872c1b6"
+        "sha256": "71c8ad25bc5bcb432ff7f598260d1bfb30aeaaf1ab13d60447ef50ef020f0a8a",
+        "semantic_sha256": "bcfc6ad2ff8181b2a681c1d3b324ad87f3fd6e2facf58dc4a20a8ec82d8a87be"
       },
       {
         "path": "kaannokset/en/valipalat/paahdetut-kikherneet.md",
         "language": "en",
         "slug": "paahdetut-kikherneet-en",
-        "sha256": "d486763f42cdcbd6c95b86a00af428d79b9ee49eb4afce7605c191ffe1c5c8de",
-        "semantic_sha256": "4d73f6e99d5abc871035f986bdf1e3ca9cf42a6bf28a8150e4c2e03043dadeee"
+        "sha256": "e0aa2b73d70de157bcdceb42a28fe14e228b66b3173dd027db6100138fc7a387",
+        "semantic_sha256": "c533a56b42d82d502ddd6d4f090b385d1e606498ac7725483e0d7958df10b5bd"
       },
       {
         "path": "kaannokset/sv/valipalat/paahdetut-kikherneet.md",
         "language": "sv",
         "slug": "paahdetut-kikherneet-sv",
-        "sha256": "6e2869603c1988baf7db21d1f50f660c2c45c83f4411834ccb31cc3a8ea53a5b",
-        "semantic_sha256": "b6141c3a5fba8d2a7f0346448d378c3502b130122a370d533fa52d5c9af7179e"
+        "sha256": "c27c8acbd4486c56c0d95599de4d77978b8e416e36fc35ac10edb4508b1c0626",
+        "semantic_sha256": "ff2f52fc1f1d09e07415d2b482d093143dd60b434d3df9ff49a1c5e27436d67f"
       },
       {
         "path": "kaannokset/th/valipalat/paahdetut-kikherneet.md",
         "language": "th",
         "slug": "paahdetut-kikherneet-th",
-        "sha256": "7cf82b7cb17def6fa4b49685ccd574fb1f61f6a5265abfcc987b2e1626d5c7e1",
-        "semantic_sha256": "dbfc3709b4f5de6b3cd260826645497a48309a15fdd515c9070fc6b4c6787fa9"
+        "sha256": "51e53ab70632670ecfb230d631af90fc4c290845a23dcf47017d9448b2122bfe",
+        "semantic_sha256": "3b32ed0f736fc7ddba4ad07b5000bfc583c332a3f5fba2da382bd5c382614b73"
       }
     ],
     "final_independent_delta": "pending"
+  },
+  "nutrition_update": {
+    "reviewed_at": "2027-01-01",
+    "reviewer": "Claude-arvioagentti, ei muutoksen tekijä; käynnistetty tekijän istunnosta",
+    "url": "https://github.com/ozirix-dev/Reseptit/pull/1264#issuecomment-8274915481",
+    "head": "de329b3dd10284eac997c04d07fb0b81c94db5cc",
+    "decision": "PUBLISH_ESTIMATES",
+    "scope": "Neljä makrokenttää ja niihin liittyvä huomautus. Muut tarkistukset säilyvät aiemman arvion mukaisina. Aiempi päätös arvojen pidättämisestä korvautuu.",
+    "calculation_sha256": "dd2ba0d75f6c567bb41e7ee395d11fdec10c5309837c00be9b60452b0b6c8fd5",
+    "previous_source_sha256": "62c0a2e1a934a4b4d36b65215679d7725012d396620edd0e25431c322456fbc4"
   }
 }

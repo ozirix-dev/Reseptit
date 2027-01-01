@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "inkivaarinen-punajuuri-suklaakakku",
   "source_path": "reseptit/leivonnaiset/inkivaarinen-punajuuri-suklaakakku.md",
-  "source_sha256": "0da55b1bb1c092ac38da0b297c8ed671a9758e7f711b18a6373a340e093c28e2",
+  "source_sha256": "b3907f9e70b656c6d1a698af67c3adf27eea35d021f51cff27533745b6211cca",
   "decision": "approved",
   "reviewed_by": "ChatGPT · riippumaton FI-katselmoija fi_review · 6cbe8ed2ce04e426be9a6de7aef084f8ec9416c3",
   "reviewed_at": "2026-12-31",
@@ -38,7 +38,7 @@
     },
     "nutrition": {
       "status": "pass",
-      "notes": "Laskenta tarkistettu #1244:ssä. Samat aineet ja annokset, polyolitiedot puutteelliset. Julkaisu ilman makroja."
+      "notes": "Makroarvot ovat yleisiin elintarviketietoihin perustuvia arvioita, eivät varmennettuja tuotearvoja. Laskelma ja arvio päivitettiin 2027-01-01."
     },
     "glycemic": {
       "status": "unavailable",
@@ -53,5 +53,15 @@
     "image_sha256": "9ce3e8ac73d8832f0bc28a8be092269c0cf963ef01e7ff88997000aac230081f",
     "image_review": "Tekijän tarkistama tekoälykuvitus näyttää pyöreän tumman kakun ja palan vaalealla vadilla. Kuvitus on merkitty reseptiin.",
     "physical_cook_test": false
+  },
+  "nutrition_update": {
+    "reviewed_at": "2027-01-01",
+    "reviewer": "Claude-arvioagentti, ei muutoksen tekijä; käynnistetty tekijän istunnosta",
+    "url": "https://github.com/ozirix-dev/Reseptit/pull/1264#issuecomment-8274915481",
+    "head": "de329b3dd10284eac997c04d07fb0b81c94db5cc",
+    "decision": "PUBLISH_ESTIMATES",
+    "scope": "Neljä makrokenttää ja niihin liittyvä huomautus. Muut tarkistukset säilyvät aiemman arvion mukaisina. Aiempi päätös arvojen pidättämisestä korvautuu.",
+    "calculation_sha256": "c388924252be6a694d371bdeed323d3e9431c69dff203d0edf9e47bffb10cec1",
+    "previous_source_sha256": "0da55b1bb1c092ac38da0b297c8ed671a9758e7f711b18a6373a340e093c28e2"
   }
 }

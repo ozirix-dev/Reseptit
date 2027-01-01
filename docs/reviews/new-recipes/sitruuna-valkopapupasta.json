@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "sitruuna-valkopapupasta",
   "source_path": "reseptit/paaruoat/sitruuna-valkopapupasta.md",
-  "source_sha256": "0bd413642ca94e4f7986b95649ecad8f90f03159d417afa2bc068c361c1b8a79",
+  "source_sha256": "99bc57d0f1adc34fbf302250f7a11dd44cdc8a2084ab3778fc3887f38b6d39c2",
   "decision": "approved",
   "reviewed_by": "Chat 2",
   "reviewed_at": "2026-11-26",
@@ -71,29 +71,29 @@
         "path": "reseptit/paaruoat/sitruuna-valkopapupasta.md",
         "language": "fi",
         "slug": "sitruuna-valkopapupasta",
-        "sha256": "0bd413642ca94e4f7986b95649ecad8f90f03159d417afa2bc068c361c1b8a79",
-        "semantic_sha256": "ff98992f9213182b93388b01cbcad26caef3883009e25b8b91c38a8567c2e773"
+        "sha256": "99bc57d0f1adc34fbf302250f7a11dd44cdc8a2084ab3778fc3887f38b6d39c2",
+        "semantic_sha256": "2bc9e7a6ee6bd222e9ffe6d80433d8ce117b5df324d6ac4cfd6157493b26da02"
       },
       {
         "path": "kaannokset/en/paaruoat/sitruuna-valkopapupasta.md",
         "language": "en",
         "slug": "sitruuna-valkopapupasta-en",
-        "sha256": "7ac6235bc633a78cff7e7b363c5d2a526b8cf915fd65587389c21e3842307519",
-        "semantic_sha256": "1e0b4c18d74daecd5a8f2ff2df7ccd6a927eeb5145a735ae83dabe434222a236"
+        "sha256": "5b0d25a33beea0057addabc6f30da1f27e6ad5bae3671e1edd9b54c78a28b1b4",
+        "semantic_sha256": "287b9f7061d8ee5666de4771555547da5177397071fc459808794c9e3c7560cf"
       },
       {
         "path": "kaannokset/sv/paaruoat/sitruuna-valkopapupasta.md",
         "language": "sv",
         "slug": "sitruuna-valkopapupasta-sv",
-        "sha256": "1c8859657e1b96ffa3d9eb3556af274c12c38dfd1246c5d6b804080e15ebde19",
-        "semantic_sha256": "845617785bb0e002c6a43ce277df403dc8b4004487d812addf42ff3ca49d7f18"
+        "sha256": "40204d89aab53941f45f1cd6c98331ed676ffdcc1da1bc2d6aa64b72aee73165",
+        "semantic_sha256": "e4fa1b980d0d3fb9a040945cff9a2a46e1e6e5449ecc7d0fce3732055cc3fa73"
       },
       {
         "path": "kaannokset/th/paaruoat/sitruuna-valkopapupasta.md",
         "language": "th",
         "slug": "sitruuna-valkopapupasta-th",
-        "sha256": "327f47ec8da9db82c618a4b50d7970f81838b7e204af47d62b74f036b47f5929",
-        "semantic_sha256": "7d657ad493d109c87302b240c03671dc57b8534a7d90da0bbb6f529e218285df"
+        "sha256": "148535fda7e7fa6bffe7f27ece8545697f42ced8b766df419c26491454aa6486",
+        "semantic_sha256": "8bb5c69850fa7708299adcef15a45f00edb7cf2351216068cefdf3044a0f71c5"
       }
     ]
   },
@@ -120,7 +120,7 @@
     },
     "nutrition": {
       "status": "pass",
-      "notes": "400g cannellinitölkin valutettu massa, 400g kuivan spagetin tuote, sitruunamehun/kuoren saanto ja liemen koostumus."
+      "notes": "Makroarvot ovat yleisiin elintarviketietoihin perustuvia arvioita, eivät varmennettuja tuotearvoja. Laskelma ja arvio päivitettiin 2027-01-01."
     },
     "glycemic": {
       "status": "unavailable",
@@ -132,5 +132,15 @@
     "reviewed_at": "2026-11-26",
     "scope": "FI, EN, SV ja TH yhdessä. Täsmärevision katselmointi ja sisällöltään rajattu julkaisutilan muutos.",
     "findings": []
+  },
+  "nutrition_update": {
+    "reviewed_at": "2027-01-01",
+    "reviewer": "Claude-arvioagentti, ei muutoksen tekijä; käynnistetty tekijän istunnosta",
+    "url": "https://github.com/ozirix-dev/Reseptit/pull/1264#issuecomment-8274915481",
+    "head": "de329b3dd10284eac997c04d07fb0b81c94db5cc",
+    "decision": "PUBLISH_ESTIMATES",
+    "scope": "Neljä makrokenttää ja niihin liittyvä huomautus. Muut tarkistukset säilyvät aiemman arvion mukaisina. Aiempi päätös arvojen pidättämisestä korvautuu.",
+    "calculation_sha256": "3a317d1445951b3f2ac3abef85a6904b6292fe8b64090f4763ecfc5e80eec941",
+    "previous_source_sha256": "0bd413642ca94e4f7986b95649ecad8f90f03159d417afa2bc068c361c1b8a79"
   }
 }
