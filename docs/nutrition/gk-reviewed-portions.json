@@ -2476,9 +2476,9 @@
     "wholeCarbohydrateOnly": {
       "localizedScopeSha256": {
         "fi": "c0c610f380af4eb030170e3851dba1ec33c3145b594eff85ebb5aca0bda1a0f0",
-        "en": "ba978d3c82967a56b96388dc1e0d8a55c1987eb4aceb444afff4c9dc9f41a679",
-        "sv": "ed15756131e6d77a72ff50119311c2f6207b3d914fc9b30a4a6103ebd14c60e2",
-        "th": "62c1ef765debba14533e285ae895751532e5776fb22a1f5831a63e40f68ea10e"
+        "en": "e9dfa6ff0c3b25aadb79a33149b8fecd940923e327ac0e4e731a7632907dfef9",
+        "sv": "c11f34faef5e81f1a80548b41f4aa4323d9e17e1b371488b7630b53da09fb737",
+        "th": "4e1c1b4198852c835ed6c3d0f16e17c67f77bb7e24330d9e8b47d4ea89b42fc2"
       },
       "preparationChoices": {
         "index": 0,
@@ -3658,9 +3658,9 @@
     "wholeCarbohydrateOnly": {
       "localizedScopeSha256": {
         "fi": "fd5423cf3623cb9d89c624355ad44fe8ed4318d3cabf9e686c84ce72c70b5925",
-        "en": "e23d396f012a8c42e441af6c4f4bab1a5a9f2762736d59bfbb64dbd7651d0c10",
-        "sv": "cb3ade6dfb1050e4c980e314fa3cdba1d9c7d51940a65e8d152739d8034e7d1c",
-        "th": "5c0511649ad19d5d84bd5c341659fb6deac55c89cddfa1b3f7ef2ffd3c07fed1"
+        "en": "686bef85961a684341483f932b1ece5d233322cf27ffca78c38c2cdad3723b05",
+        "sv": "b01e03cf75e8a2c64a20abc41e322cb89bb1cdff4012f046418c436af328e97e",
+        "th": "8b033a743b0f1f26780cfe50c526dd8fe9b3dd0a81b56e021e8c3a0546c95ad1"
       }
     },
     "publicSource": "https://github.com/ozirix-dev/Reseptit/blob/0ea9dce64ea0ea95d5915726802035685568358b/docs/nutrition/calculations/suklaa-raejuustokakku.json",
@@ -3718,9 +3718,9 @@
     "wholeCarbohydrateOnly": {
       "localizedScopeSha256": {
         "fi": "e3408f520dccb5c9e8ec59c8891e65dedd0a609bf2b5f7374311fc5d5715858b",
-        "en": "14a90fcd3868206e135e7984a4118783da39900eaa282ec3b346c6a3e9b847c0",
-        "sv": "015a113e3ccc70841474ef11ec44a64451d62416691e907615e8d4065bf1adc4",
-        "th": "6d0d7d05e7f3935954ab01a66a8d582cad9fb90e37b9560a0cc7f3d4cfb0b8ee"
+        "en": "a13302db6698ff02728bb52e59c2814ff8b5d2a352642a9ebe936e4adb347554",
+        "sv": "537b9aa9208245a3b87e442b678b3f802554bc9cd9ea71466c9e63c4a19534ee",
+        "th": "797206d737c4cbbc4147b8001314d5618f396c4c9c3d5eaa6afa75da0d3bce04"
       }
     },
     "publicSource": "https://github.com/ozirix-dev/Reseptit/blob/0ea9dce64ea0ea95d5915726802035685568358b/docs/nutrition/calculations/avokado-perunasampylat.json",
@@ -4090,9 +4090,9 @@
     "wholeCarbohydrateOnly": {
       "localizedScopeSha256": {
         "fi": "2afddfe0a2d8d28453d919b0c0a467197dcaa118b9e494c5b57d890db7df213e",
-        "en": "269e8a6ce091f752ee7ccde8a6fc42553d449191df339a3f81c4c5dff93195f0",
-        "sv": "10833a47e5cf8662667bb0249f2753dc154452cfc062ac2edc96cef2e85962e0",
-        "th": "76b554fd703216c6c87b6e22a4d6acee3efa565f1bbb81ec82342f744a8a6ed4"
+        "en": "2d54b7e2bd408267a9839090ffcdffd3c0a7e8806f8f53013b350a9dd452ca13",
+        "sv": "fedd660b3e9bc550b90b86a009fc72e4c22d85b4864e84ee44ffc1255d39a0ee",
+        "th": "cd575e5ef00e5f1e3cc2acddf79ace56128bf9c93ea5dd218b832fc4f635f205"
       },
       "preparationChoices": {
         "index": 0,

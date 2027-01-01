@@ -28,7 +28,7 @@ ingredients:
 - amount: 230
   unit: g
   item: tillagad sötpotatis
-  note: skalad och kyld massa
+  note: skalad och avsvalnad
 - amount: 100
   unit: g
   item: ägg utan skal
@@ -48,20 +48,20 @@ source_recipe: reseptit/leivonnaiset/bataattibrowniet.md
 
 ## Beskrivning
 
-Mogen sötpotatis ger kakaobrownies en mjuk inredning. Bred ut degen i ett grunt lager och låt plåten svalna i pannan innan du skär upp den.
+Tillagad sötpotatis ger kakaobrownies ett mjukt inre. Bred ut smeten i ett tunt lager och låt kakan svalna i formen innan du skär den.
 
 ## Gör så här
 
-1. Värm ugnen till 175°C med konstant värme. Klä en form på 16 x 16 cm med bakplåtspapper.
-2. Mosa sötpotatisen tills den är slät. Blanda i ägg och honung. Sikta i kakaopulvret och blanda tills det är slätt.
-3. Bred ut degen i formen och grädda på medelhög nivå i ca 20-25 minuter. Kontrollera vid 20 minuter. Kanterna och mitten ska ha stelnat och innertemperaturen ska vara minst 71 °C.
-4. Kyl i formen innan du skär skivan i nio bitar.
+1. Värm ugnen till 175 °C med över- och undervärme. Klä en form på 16 × 16 cm med bakplåtspapper.
+2. Mosa sötpotatisen slätt. Rör ner ägg och honung. Sikta i kakaopulvret och rör till en slät smet.
+3. Bred ut smeten i formen och grädda i mitten av ugnen i ca 20–25 minuter. Kontrollera efter 20 minuter. Kanterna och mitten ska ha stelnat och innertemperaturen ska vara minst 71 °C.
+4. Låt kakan svalna i formen innan du skär den i nio bitar.
 
 ## Anteckningar
 
 - Innehåller ägg.
-- Brownie-delen av videon börjar vid cirka 15 sekunder. Kvantiteter och pannstorlek är uppskattningar. Den totala tiden beräknas från redan tillagad sötpotatis.
-- Förhållandet mellan sötpotatis, ägg och kakao utvärderades med hjälp av motsvarande recept från Bake It Paleo. [Jämförelseguide](https://bakeitpaleo.com/sweet-potato-brownies/)
-- [Original Facebook-rulle](https://www.facebook.com/reel/992043580064582)
-- Honung ges inte till barn under ett år.
-- Bilden är en perceptionsbild gjord med artificiell intelligens.
+- Avsnittet med brownies börjar vid cirka 15 sekunder i videon. Mängderna och formens storlek är uppskattningar. Den totala tiden förutsätter att sötpotatisen redan är tillagad.
+- Förhållandet mellan sötpotatis, ägg och kakao bedömdes med hjälp av ett liknande recept från Bake It Paleo. [Jämförelserecept](https://bakeitpaleo.com/sweet-potato-brownies/)
+- [Ursprunglig Facebook Reel](https://www.facebook.com/reel/992043580064582)
+- Ge inte honung till barn under ett år.
+- AI-genererad illustration.
