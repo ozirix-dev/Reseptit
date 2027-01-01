@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "paahdetut-edamamepavut",
   "source_path": "reseptit/valipalat/paahdetut-edamamepavut.md",
-  "source_sha256": "0306a5bd138b930e199ff7fc0d1152e82f604f46b961b5e88b8a507e08cecdf3",
+  "source_sha256": "a3e79d602b67af47cb53ce149a6bc17334395d54a3a3714e42f3c049f8acc0de",
   "decision": "approved",
   "reviewed_by": "Kokki-Codex",
   "reviewed_at": "2026-11-25",
@@ -36,7 +36,7 @@
     },
     "nutrition": {
       "status": "pass",
-      "notes": "Nimetyn vertailupavun ravintoilmoitus koskee myyntitilaa. Esikypsennyksen valutus, syötävä saanto sekä öljyn ja juuston jäämät ovat avoimia. Kaikki neljä arvoa jäävät määrittämättömiksi."
+      "notes": "Makroarvot ovat yleisiin elintarviketietoihin perustuvia arvioita, eivät varmennettuja tuotearvoja. Laskelma ja arvio päivitettiin 2027-01-01."
     },
     "glycemic": {
       "status": "unavailable",
@@ -106,31 +106,41 @@
         "path": "reseptit/valipalat/paahdetut-edamamepavut.md",
         "language": "fi",
         "slug": "paahdetut-edamamepavut",
-        "sha256": "0306a5bd138b930e199ff7fc0d1152e82f604f46b961b5e88b8a507e08cecdf3",
-        "semantic_sha256": "3cca3acb627fa1d04b479e5f3ce4178ead91e85b5008ef71645efe43db079229"
+        "sha256": "a3e79d602b67af47cb53ce149a6bc17334395d54a3a3714e42f3c049f8acc0de",
+        "semantic_sha256": "c117a3f5b6a410e71cae1516fb0d4fd9d392b193297dca644692d84fae138935"
       },
       {
         "path": "kaannokset/en/valipalat/paahdetut-edamamepavut.md",
         "language": "en",
         "slug": "paahdetut-edamamepavut-en",
-        "sha256": "1adc06290b31ff625c8eecd718ef9069d5c651479792a44921686eeb010562d0",
-        "semantic_sha256": "49c82eb8647485beb8d10a4c5d3a7bb2d0f8592e558da516c0234942333e909c"
+        "sha256": "cb3004fcc72f0b680ad58305047f8e29a0a98f992326f1a20c5dee6402b6c46f",
+        "semantic_sha256": "d042f28771377715a26fb2f167e062591d3e7f6248dc847ef954ee2742c07351"
       },
       {
         "path": "kaannokset/sv/valipalat/paahdetut-edamamepavut.md",
         "language": "sv",
         "slug": "paahdetut-edamamepavut-sv",
-        "sha256": "ea27560fab1f417966baaff5a41526a50c950e80ee47a8a3d34f9bf639797f96",
-        "semantic_sha256": "33a844eea1e6e7aa1574b2a71be8d2afe5034d26bfd916520810df9baf74880a"
+        "sha256": "26598dce4d9024f04cec356811d357ae301b34a502f8ca754779b3cd2194f2c7",
+        "semantic_sha256": "f1f23d0fa564062a84b88fa746017d0730a5872189cf4ee12306bbdf7dfc4225"
       },
       {
         "path": "kaannokset/th/valipalat/paahdetut-edamamepavut.md",
         "language": "th",
         "slug": "paahdetut-edamamepavut-th",
-        "sha256": "261d484ba95cb7b106cb0b6a6166217a5e2bcb99936e483588e68dce7ac6aca6",
-        "semantic_sha256": "f9e0552cdf97be5c4e0d5314b0158227a34dbaf78164154f140c868a0038878f"
+        "sha256": "528c6b73f6358ecdc65dd3fb3180de3b848968fac5ee695f132287a775db1efe",
+        "semantic_sha256": "db89a3cb70380fe4e3ac2adc9863299e066e137a28f8d6b3a8b1a3eaf05e4f90"
       }
     ],
     "final_independent_delta": "pending"
+  },
+  "nutrition_update": {
+    "reviewed_at": "2027-01-01",
+    "reviewer": "Claude-arvioagentti, ei muutoksen tekijä; käynnistetty tekijän istunnosta",
+    "url": "https://github.com/ozirix-dev/Reseptit/pull/1269#issuecomment-8278662277",
+    "head": "57a044bb58074d8231240f7ede8e873e14685461",
+    "decision": "PUBLISH_ESTIMATES",
+    "scope": "Neljä makrokenttää ja niihin liittyvä huomautus. Muut tarkistukset säilyvät aiemman arvion mukaisina. Aiempi päätös arvojen pidättämisestä korvautuu.",
+    "calculation_sha256": "cd769c6eee5d52cfbfd7844b5958a4b8f411632f89c12ec83f242c3126f870d0",
+    "previous_source_sha256": "0306a5bd138b930e199ff7fc0d1152e82f604f46b961b5e88b8a507e08cecdf3"
   }
 }

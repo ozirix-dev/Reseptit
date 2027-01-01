@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "paprikapopcorn",
   "source_path": "reseptit/valipalat/paprikapopcorn.md",
-  "source_sha256": "fd37be6f3f325f9f3dd53f0e301220e265df4c1ae1a4fa12511a31672408e964",
+  "source_sha256": "0218e31abec967d1e6637c3f82b35c338f5d8f6a46934d055845af00b489a867",
   "decision": "approved",
   "reviewed_by": "Kokki-Codex",
   "reviewed_at": "2026-11-25",
@@ -36,7 +36,7 @@
     },
     "nutrition": {
       "status": "pass",
-      "notes": "Raakamaissin tuoteseloste on saatavilla. Poksauttamatta jääneiden jyvien sekä kattilaan jäävän öljyn syötäväksi päätyvä määrä puuttuu. Kaikki neljä arvoa jäävät määrittämättömiksi."
+      "notes": "Makroarvot ovat yleisiin elintarviketietoihin perustuvia arvioita, eivät varmennettuja tuotearvoja. Laskelma ja arvio päivitettiin 2027-01-01."
     },
     "glycemic": {
       "status": "unavailable",
@@ -106,31 +106,41 @@
         "path": "reseptit/valipalat/paprikapopcorn.md",
         "language": "fi",
         "slug": "paprikapopcorn",
-        "sha256": "fd37be6f3f325f9f3dd53f0e301220e265df4c1ae1a4fa12511a31672408e964",
-        "semantic_sha256": "7eee24b21a4a7ace8f6c01c69edbdc0ee76df2ff581a4724c3294ee5302650ce"
+        "sha256": "0218e31abec967d1e6637c3f82b35c338f5d8f6a46934d055845af00b489a867",
+        "semantic_sha256": "74c0bbc5b4ac8569762645b8b180653a92f8a705e9dbc4616d3beeadf94978ce"
       },
       {
         "path": "kaannokset/en/valipalat/paprikapopcorn.md",
         "language": "en",
         "slug": "paprikapopcorn-en",
-        "sha256": "1aa56439e345bffbae9b270719b614828de213e19cf1a3af0fc6e66e81cd8d1d",
-        "semantic_sha256": "4ae491c336d00aa81ffc5001265f449b2e07e9a90da48eed8a1bfd50e73a065a"
+        "sha256": "a8e55363e9b73ecaba2982aab11ccb50d4d7b8db4e9a64eb347c3fe6ea894715",
+        "semantic_sha256": "beae405c407224a630839da6286aa6ee54c7711933ef7b43afb8f22d9b28ea81"
       },
       {
         "path": "kaannokset/sv/valipalat/paprikapopcorn.md",
         "language": "sv",
         "slug": "paprikapopcorn-sv",
-        "sha256": "cf4924ad1c0a04caedd00c658d859d02471320dfb428417b8f91d71329879733",
-        "semantic_sha256": "34729088c156c14ca787922af1f49be14982641b1a43fd367e5d581f0ac809b3"
+        "sha256": "895d47828d9e63e5a6b681455b99c67b21dc9e144fb74777a4977938997dae0c",
+        "semantic_sha256": "1bbd077aaffcdf86f4e9830db6a7dcf762307b5c2b6e56828e914c218c4cc7ce"
       },
       {
         "path": "kaannokset/th/valipalat/paprikapopcorn.md",
         "language": "th",
         "slug": "paprikapopcorn-th",
-        "sha256": "988487f9f633d8edbdded81a3cbdbccafb3432df1b42ab3f55ed8f46d0220877",
-        "semantic_sha256": "c145b8f18ba44eaa9b51257817bf2630ce28e26bb2d6d73d1d7401177417d442"
+        "sha256": "e2e593a0e5b60c10dac1fc776a0447ae2613cd0aef271ac45ecb0b5443a293c1",
+        "semantic_sha256": "9e6bcccfcbab1dd93578d7d9509e254a96bbfc937d09422280adb393d611c22a"
       }
     ],
     "final_independent_delta": "pending"
+  },
+  "nutrition_update": {
+    "reviewed_at": "2027-01-01",
+    "reviewer": "Claude-arvioagentti, ei muutoksen tekijä; käynnistetty tekijän istunnosta",
+    "url": "https://github.com/ozirix-dev/Reseptit/pull/1269#issuecomment-8278662277",
+    "head": "57a044bb58074d8231240f7ede8e873e14685461",
+    "decision": "PUBLISH_ESTIMATES",
+    "scope": "Neljä makrokenttää ja niihin liittyvä huomautus. Muut tarkistukset säilyvät aiemman arvion mukaisina. Aiempi päätös arvojen pidättämisestä korvautuu.",
+    "calculation_sha256": "d53b0147c8b37fad61c255952434dc19c99305029467ce32d63ffe05fd7952c9",
+    "previous_source_sha256": "fd37be6f3f325f9f3dd53f0e301220e265df4c1ae1a4fa12511a31672408e964"
   }
 }

@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "jaadytetyt-jogurtti-marjapalat",
   "source_path": "reseptit/valipalat/jaadytetyt-jogurtti-marjapalat.md",
-  "source_sha256": "304508fa1e16a494cad9a2196eb7fd88305dd66efa0e2bb569187be3dbee00e5",
+  "source_sha256": "31a2c9f1293ded52d5603df8a92ffa7aa7d9b17ce3dd44a06280f95b3e7576ce",
   "decision": "approved",
   "reviewed_by": "Kokki-Codex",
   "reviewed_at": "2026-11-25",
@@ -37,7 +37,7 @@
     },
     "nutrition": {
       "status": "pass",
-      "notes": "Jogurtin ja granolan tuotekoostumus sekä valitun mustikkalajin koostumus eivät ole vielä sidottuja. Kaikki neljä arvoa jäävät määrittämättömiksi."
+      "notes": "Makroarvot ovat yleisiin elintarviketietoihin perustuvia arvioita, eivät varmennettuja tuotearvoja. Laskelma ja arvio päivitettiin 2027-01-01."
     },
     "glycemic": {
       "status": "unavailable",
@@ -107,31 +107,41 @@
         "path": "reseptit/valipalat/jaadytetyt-jogurtti-marjapalat.md",
         "language": "fi",
         "slug": "jaadytetyt-jogurtti-marjapalat",
-        "sha256": "304508fa1e16a494cad9a2196eb7fd88305dd66efa0e2bb569187be3dbee00e5",
-        "semantic_sha256": "ece6aefded504449f8d0194a6894ac7d942921ba642cd3621b663fe21f7c14a6"
+        "sha256": "31a2c9f1293ded52d5603df8a92ffa7aa7d9b17ce3dd44a06280f95b3e7576ce",
+        "semantic_sha256": "a407ad989165f5241c218232f849ffdffe328a1ea110c825d849a49b9c1b38ba"
       },
       {
         "path": "kaannokset/en/valipalat/jaadytetyt-jogurtti-marjapalat.md",
         "language": "en",
         "slug": "jaadytetyt-jogurtti-marjapalat-en",
-        "sha256": "a0fcc599206a2ffa02c3dfc12cc5568ea4e93e6f93ec208627b9dad09e2fd253",
-        "semantic_sha256": "b36a4ee7d66d0e6271c8330d960a305288016dd42efbd2b3f06ce8ab10f2b999"
+        "sha256": "d59de0490ef1e3c8c962d5f298710021eb777e1488ba946e51df8aa7c7345111",
+        "semantic_sha256": "7d1e40ebc17deda186ade995546c49a5572ff4ce7834aa7ebae16929d06586ee"
       },
       {
         "path": "kaannokset/sv/valipalat/jaadytetyt-jogurtti-marjapalat.md",
         "language": "sv",
         "slug": "jaadytetyt-jogurtti-marjapalat-sv",
-        "sha256": "09cc16b53e4ea2de555a6640a807a28ac2481feae68f6fd87d39d1d9b4ac47b2",
-        "semantic_sha256": "75601fd729fbbac641e2f9a2f2a740096de85e098a2b447e3f94ca27b26b0cee"
+        "sha256": "7467ee94d26c92e9427a679525e98515e364f26d2916eec8691402a7943dd93c",
+        "semantic_sha256": "ab9339de9f0791cea1725a668d3756c9a1699417bdbc3f241cceeb77338403a9"
       },
       {
         "path": "kaannokset/th/valipalat/jaadytetyt-jogurtti-marjapalat.md",
         "language": "th",
         "slug": "jaadytetyt-jogurtti-marjapalat-th",
-        "sha256": "c6182ec1c45cc4a2f2cd1d4184601fb30e50d476a26093a1e8a6bb0f5c443345",
-        "semantic_sha256": "15baad2c20313400e316d5e080df489e1670ace94a61b51efa48e58f2400813d"
+        "sha256": "646be092a5c570a7dd1baae2750b5d8e1693a6c349c2d97ad845ec3c4cef870e",
+        "semantic_sha256": "d9eb087a1cc304b7fa3a981bdc439f25ca07ef2a912005955d2a58ad567b5346"
       }
     ],
     "final_independent_delta": "pending"
+  },
+  "nutrition_update": {
+    "reviewed_at": "2027-01-01",
+    "reviewer": "Claude-arvioagentti, ei muutoksen tekijä; käynnistetty tekijän istunnosta",
+    "url": "https://github.com/ozirix-dev/Reseptit/pull/1269#issuecomment-8278662277",
+    "head": "57a044bb58074d8231240f7ede8e873e14685461",
+    "decision": "PUBLISH_ESTIMATES",
+    "scope": "Neljä makrokenttää ja niihin liittyvä huomautus. Muut tarkistukset säilyvät aiemman arvion mukaisina. Aiempi päätös arvojen pidättämisestä korvautuu.",
+    "calculation_sha256": "31f40ffa45a6f29c37418131929147c3f5536bba930ef417bb48a3232868bb4a",
+    "previous_source_sha256": "304508fa1e16a494cad9a2196eb7fd88305dd66efa0e2bb569187be3dbee00e5"
   }
 }

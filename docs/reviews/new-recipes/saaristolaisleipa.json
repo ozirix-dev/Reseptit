@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "saaristolaisleipa",
   "source_path": "reseptit/leivonnaiset/saaristolaisleipa.md",
-  "source_sha256": "b2e85ecb7e87f8391724feb8aa1c11c0c1a836ab4bc07a38e287e6cbfc77759e",
+  "source_sha256": "7570e8b35e8c9ba765398a9b39adfbfc2e61b49564b3e7599567264b2c4c9181",
   "decision": "approved",
   "reviewed_by": "Kokki-Codex",
   "reviewed_at": "2026-11-25",
@@ -36,7 +36,7 @@
     },
     "nutrition": {
       "status": "pass",
-      "notes": "Käytetyn maltaan mitattu tilavuusmassa sekä siirappisivelyn ja vuokien jauhottamisen syötäväksi jäävät osuudet ovat avoimia. Kaikki neljä arvoa jäävät määrittämättömiksi."
+      "notes": "Makroarvot ovat yleisiin elintarviketietoihin perustuvia arvioita, eivät varmennettuja tuotearvoja. Laskelma ja arvio päivitettiin 2027-01-01."
     },
     "glycemic": {
       "status": "unavailable",
@@ -106,31 +106,41 @@
         "path": "reseptit/leivonnaiset/saaristolaisleipa.md",
         "language": "fi",
         "slug": "saaristolaisleipa",
-        "sha256": "b2e85ecb7e87f8391724feb8aa1c11c0c1a836ab4bc07a38e287e6cbfc77759e",
-        "semantic_sha256": "80ac55a82f7dd5013d0381c44518853584eecc2affe554195b2c35241f4e2a7c"
+        "sha256": "7570e8b35e8c9ba765398a9b39adfbfc2e61b49564b3e7599567264b2c4c9181",
+        "semantic_sha256": "0be7992adfbf30a617e701720bdc9172851dfe16d6ed2fa5b5f3ded793abb664"
       },
       {
         "path": "kaannokset/en/leivonnaiset/saaristolaisleipa.md",
         "language": "en",
         "slug": "saaristolaisleipa-en",
-        "sha256": "25046bf4e02f6c4052da5e72549f459ead5b41404458a34e5752ce0b2789a846",
-        "semantic_sha256": "b0babf336757884edf5b0c05eb9309ba1b03cfb97133dd10e86ee5d428258812"
+        "sha256": "e673932097c573fb124b6bb407f6b5c658bdb931b998b9697f8fd08a25992d8f",
+        "semantic_sha256": "cab9423a2a433677bf7854b9e94814dd32189198062bf752a44ac8a981e03ff6"
       },
       {
         "path": "kaannokset/sv/leivonnaiset/saaristolaisleipa.md",
         "language": "sv",
         "slug": "saaristolaisleipa-sv",
-        "sha256": "954c1770bf5e42dd0498d7c432ee164a14cf0f98dcd243ddcad14e6b8e449616",
-        "semantic_sha256": "25a09b4ba6cade3593899ef264239b702f865a6a3c22617b78066f7c70bd3f51"
+        "sha256": "89ef6c391ebda3fcb0e2d9cf0629c89e4f2dc5d0346b6561123ed9e43fc8137c",
+        "semantic_sha256": "682ebfd592cd1a58df7fcbfb2612bca3416197f8949fcaeeefd6e0f6f7446ee4"
       },
       {
         "path": "kaannokset/th/leivonnaiset/saaristolaisleipa.md",
         "language": "th",
         "slug": "saaristolaisleipa-th",
-        "sha256": "760ac86f2acf411974fc706387683dd95ae4f6e824f5265f6478aba54e8f9296",
-        "semantic_sha256": "e3f2392eadc9aa8ab1688ed2c528227473ab3a31bfda7f00deced99ea553d79d"
+        "sha256": "06db75eeb5c549ed2120c474169fa96a5b74ed7aedaa549672a47480a17574eb",
+        "semantic_sha256": "3fffd58859b43bd0a8bd5c8a48305381dfcd1b152afff2e05abe8ea606b420a9"
       }
     ],
     "final_independent_delta": "pending"
+  },
+  "nutrition_update": {
+    "reviewed_at": "2027-01-01",
+    "reviewer": "Claude-arvioagentti, ei muutoksen tekijä; käynnistetty tekijän istunnosta",
+    "url": "https://github.com/ozirix-dev/Reseptit/pull/1269#issuecomment-8278662277",
+    "head": "57a044bb58074d8231240f7ede8e873e14685461",
+    "decision": "PUBLISH_ESTIMATES",
+    "scope": "Neljä makrokenttää ja niihin liittyvä huomautus. Muut tarkistukset säilyvät aiemman arvion mukaisina. Aiempi päätös arvojen pidättämisestä korvautuu.",
+    "calculation_sha256": "f70d0f7090deef8025a6a349bbdfad7f88b93e5e8b61a54807d35fa40363c363",
+    "previous_source_sha256": "b2e85ecb7e87f8391724feb8aa1c11c0c1a836ab4bc07a38e287e6cbfc77759e"
   }
 }

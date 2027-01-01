@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "kurpitsa-salviarisotto",
   "source_path": "reseptit/paaruoat/kurpitsa-salviarisotto.md",
-  "source_sha256": "fe13c358b6bf329b0f715631ab50561b193f1c3189036d2cbeb1c0bdadfc3b24",
+  "source_sha256": "6c73e1793caa180a3aee3badf5019a8a2b09f2318a833318931bb1131deeaba2",
   "decision": "approved",
   "reviewed_by": "Chat 2",
   "reviewed_at": "2026-11-26",
@@ -71,29 +71,29 @@
         "path": "reseptit/paaruoat/kurpitsa-salviarisotto.md",
         "language": "fi",
         "slug": "kurpitsa-salviarisotto",
-        "sha256": "fe13c358b6bf329b0f715631ab50561b193f1c3189036d2cbeb1c0bdadfc3b24",
-        "semantic_sha256": "2e1c1a6b57573caeb21235ea60dbd7d3151620f75183378918ab03674a3edaef"
+        "sha256": "6c73e1793caa180a3aee3badf5019a8a2b09f2318a833318931bb1131deeaba2",
+        "semantic_sha256": "24b986871b30da2c32dc36497e60bbfac50f62adce9959646b466cab4531595a"
       },
       {
         "path": "kaannokset/en/paaruoat/kurpitsa-salviarisotto.md",
         "language": "en",
         "slug": "kurpitsa-salviarisotto-en",
-        "sha256": "f08f781a7478662d229b763e5f30a80821990f9f77ed9104c7a9610ce8dd9500",
-        "semantic_sha256": "82370d3bdac9ad0e375a4835d8fc23f138260fd3f32031b551ca3cb592b61a90"
+        "sha256": "32cd0c223f02fbf699b70164dc9a9aea002b32e23c22b9f8b91fc49d7405202d",
+        "semantic_sha256": "09bbdc9cb22e163f5ca458c812bd1f6583555617ca9bf99b0c15a701ae2be431"
       },
       {
         "path": "kaannokset/sv/paaruoat/kurpitsa-salviarisotto.md",
         "language": "sv",
         "slug": "kurpitsa-salviarisotto-sv",
-        "sha256": "42ebb4ad3a96246b6ef7d345f353701730ba919d8f9319af739e9900420e46b3",
-        "semantic_sha256": "20ef166292b38dba4574230db4aa262b6073c53d2e53d93ed224df745d6db658"
+        "sha256": "62fa8ec7590778c22f3237e21fa8a84750334edf6a3582863ed3831384151088",
+        "semantic_sha256": "724b637f0a8a1929dd71a88d9121564a527f693c84239f5c932c25e5b54d25cb"
       },
       {
         "path": "kaannokset/th/paaruoat/kurpitsa-salviarisotto.md",
         "language": "th",
         "slug": "kurpitsa-salviarisotto-th",
-        "sha256": "816539d5cb9ac0f35830187c2760876e644de52742a72af7f43269693ca8bc11",
-        "semantic_sha256": "24f8198e0bca90d8206336f3413660f3250621a0de92960a9bbd573843aaf0e9"
+        "sha256": "1cb6ee5ecf5a01915f9f08209605a4364e7a138ff8d20a1b72f94616b65262a2",
+        "semantic_sha256": "d7bd226d3fe4263e2685a7848e60db82acfdec3feb5258070be9b60571ed0f62"
       }
     ]
   },
@@ -120,7 +120,7 @@
     },
     "nutrition": {
       "status": "pass",
-      "notes": "1kg kokonaisen myskikurpitsan malto ilman kuorta/siemeniä, 1.5l liemen todella käytetty määrä ja koostumus, arborioriisin lähde, juusto ja salviaöljyn retentio."
+      "notes": "Makroarvot ovat yleisiin elintarviketietoihin perustuvia arvioita, eivät varmennettuja tuotearvoja. Laskelma ja arvio päivitettiin 2027-01-01."
     },
     "glycemic": {
       "status": "unavailable",
@@ -132,5 +132,15 @@
     "reviewed_at": "2026-11-26",
     "scope": "FI, EN, SV ja TH yhdessä. Täsmärevision katselmointi ja sisällöltään rajattu julkaisutilan muutos.",
     "findings": []
+  },
+  "nutrition_update": {
+    "reviewed_at": "2027-01-01",
+    "reviewer": "Claude-arvioagentti, ei muutoksen tekijä; käynnistetty tekijän istunnosta",
+    "url": "https://github.com/ozirix-dev/Reseptit/pull/1269#issuecomment-8278662277",
+    "head": "57a044bb58074d8231240f7ede8e873e14685461",
+    "decision": "PUBLISH_ESTIMATES",
+    "scope": "Neljä makrokenttää ja niihin liittyvä huomautus. Muut tarkistukset säilyvät aiemman arvion mukaisina. Aiempi päätös arvojen pidättämisestä korvautuu.",
+    "calculation_sha256": "dc4f1c609156119ce09ccfa5894a08f2ba0cbc5222ad0136d5bdbdb980ddfe6f",
+    "previous_source_sha256": "fe13c358b6bf329b0f715631ab50561b193f1c3189036d2cbeb1c0bdadfc3b24"
   }
 }
