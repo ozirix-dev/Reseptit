@@ -1,9 +1,10 @@
 {
   "recipeId": "kalapiirakka-perunakuorrutteella",
   "sourceHash": "95727d59396d41e95de49286c9510cab70c9bf33cf9a421342a2f57ef443997c",
-  "calculatedAt": "2026-11-29",
+  "calculatedAt": "2027-01-01",
+  "batchId": "batch-33325",
   "servings": 4,
-  "scope": "Paikallinen FI-esikatselu, kaikki ravintokentät pidätetty.",
+  "scope": "Raw-ingredient estimate for the recipe as published, divided into equal servings. Generic food rows represent unnamed products. Kitchen measures, cooking losses and serving yield were not weighed.",
   "reviewerStatus": "AUTOMATED ONLY",
   "carbohydrateOutput": "AVAILABLE_EXCLUDING_FIBRE",
   "ingredients": [
@@ -11,52 +12,315 @@
       "item": "kuorittuja perunoita",
       "amount": 700,
       "unit": "g",
-      "excludedReason": "Reseptin numeerinen ravintolaskenta on pidätetty."
+      "state": "RAW",
+      "matchEvidence": "Fineli 205 PERUNA, VANHA, KUORITTU.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "fineli-205-release-20",
+        "name": "PERUNA, VANHA, KUORITTU",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/205",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "RAW",
+        "basis": "per100g-edible",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 15.5,
+          "FIBT": 1.4,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
+        "per100g": {
+          "carbohydrate": 15.5,
+          "fibre": 1.4,
+          "polyols": 0,
+          "protein": 1.88,
+          "fat": 0.114
+        }
+      }
     },
     {
       "item": "noin 1-prosenttista maitoa",
       "amount": 425,
       "unit": "ml",
-      "excludedReason": "Reseptin numeerinen ravintolaskenta on pidätetty."
+      "state": "IND",
+      "matchEvidence": "Fineli 627 MAITO, YKKÖSMAITO, D-VITAMIINIA 1 UG. 1 % fat milk.",
+      "gramsPerUnit": 1.03,
+      "conversionEvidence": "Mass set for this recipe: 1 ml = 1.03 g. Estimated household measure, not weighed.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "fineli-627-release-20",
+        "name": "MAITO, YKKÖSMAITO, D-VITAMIINIA 1 UG",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/627",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "IND",
+        "basis": "per100g-edible",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 4.8,
+          "FIBT": 0,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
+        "per100g": {
+          "carbohydrate": 4.8,
+          "fibre": 0,
+          "polyols": 0,
+          "protein": 3.38,
+          "fat": 1
+        }
+      }
     },
     {
       "item": "ruoanlaittoon sopivaa vähärasvaista levitettä",
       "amount": 25,
       "unit": "g",
-      "excludedReason": "Reseptin numeerinen ravintolaskenta on pidätetty."
+      "state": "IND",
+      "matchEvidence": "Fineli 29159 MARGARIINI 40 %, TEOLLINEN TUOTEKESKIARVO. Average 40 % fat margarine as a proxy for the unnamed low-fat cooking spread.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "fineli-29159-release-20",
+        "name": "MARGARIINI 40 %, TEOLLINEN TUOTEKESKIARVO",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/29159",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "IND",
+        "basis": "per100g-edible",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 0.736,
+          "FIBT": 0.006,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
+        "per100g": {
+          "carbohydrate": 0.736,
+          "fibre": 0.006,
+          "polyols": 0,
+          "protein": 0.18,
+          "fat": 39.504
+        }
+      }
     },
     {
       "item": "vehnäjauhoja",
       "amount": 25,
       "unit": "g",
-      "excludedReason": "Reseptin numeerinen ravintolaskenta on pidätetty."
+      "state": "RAW",
+      "matchEvidence": "Fineli 110 JAUHO, VEHNÄJAUHO, PUOLIKARKEA. Plain wheat flour; strong bread flour is represented by the same generic row.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "fineli-110-release-20",
+        "name": "JAUHO, VEHNÄJAUHO, PUOLIKARKEA",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/110",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "RAW",
+        "basis": "per100g-edible",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 73.998,
+          "FIBT": 3.5,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
+        "per100g": {
+          "carbohydrate": 73.998,
+          "fibre": 3.5,
+          "polyols": 0,
+          "protein": 11.6,
+          "fat": 1.56
+        }
+      }
     },
     {
       "item": "hienonnettua persiljaa",
       "amount": 2,
       "unit": "rkl",
-      "excludedReason": "Reseptin numeerinen ravintolaskenta on pidätetty."
+      "state": "RAW",
+      "matchEvidence": "Fineli 333 PERSILJA.",
+      "gramsPerUnit": 2,
+      "conversionEvidence": "Estimated mass of this kitchen measure: 1 rkl = 2 g. Estimated household measure, not weighed.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "fineli-333-release-20",
+        "name": "PERSILJA",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/333",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "RAW",
+        "basis": "per100g-edible",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 1.1,
+          "FIBT": 2.9,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
+        "per100g": {
+          "carbohydrate": 1.1,
+          "fibre": 2.9,
+          "polyols": 0,
+          "protein": 1.38,
+          "fat": 0.2
+        }
+      }
     },
     {
       "item": "pakasteherneitä",
       "amount": 100,
       "unit": "g",
-      "excludedReason": "Reseptin numeerinen ravintolaskenta on pidätetty."
+      "state": "FROZ",
+      "matchEvidence": "Fineli 34229 HERNE, VIHREÄ, PAKASTE.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "fineli-34229-release-20",
+        "name": "HERNE, VIHREÄ, PAKASTE",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/34229",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "FROZ",
+        "basis": "per100g-edible",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 9.36,
+          "FIBT": 3.1,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
+        "per100g": {
+          "carbohydrate": 9.36,
+          "fibre": 3.1,
+          "polyols": 0,
+          "protein": 5.06,
+          "fat": 0.864
+        }
+      }
     },
     {
       "item": "ruodotonta nahatonta seitifileetä",
       "amount": 300,
       "unit": "g",
-      "excludedReason": "Reseptin numeerinen ravintolaskenta on pidätetty."
+      "state": "RAW",
+      "matchEvidence": "Fineli 826 SEITI, PAKASTE. Frozen saithe, raw.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "fineli-826-release-20",
+        "name": "SEITI, PAKASTE",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/826",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "RAW",
+        "basis": "per100g-edible",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 0,
+          "FIBT": 0,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
+        "per100g": {
+          "carbohydrate": 0,
+          "fibre": 0,
+          "polyols": 0,
+          "protein": 17.56,
+          "fat": 1
+        }
+      }
     },
     {
       "item": "raastettua kypsytettyä vähärasvaisempaa cheddaria",
       "amount": 25,
       "unit": "g",
-      "excludedReason": "Reseptin numeerinen ravintolaskenta on pidätetty."
+      "state": "as listed in AFCD: Cheese, cheddar, natural, reduced fat (~25%)",
+      "matchEvidence": "AFCD Cheese, cheddar, natural, reduced fat (~25%). Natural reduced-fat cheddar, 23.4 % fat, for the unnamed reduced-fat cheddar.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "afcd-F002413-release-3",
+        "name": "Cheese, cheddar, natural, reduced fat (~25%)",
+        "sourceUrl": "https://www.foodstandards.gov.au/science-data/monitoringnutrition/afcd",
+        "retrievedAt": "2026-10-24",
+        "licence": "FSANZ AFCD Release 3; CC BY-SA 3.0 Australia; Australian data limitation applies",
+        "state": "as listed in AFCD: Cheese, cheddar, natural, reduced fat (~25%)",
+        "basis": "per100g-as-sold",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "AFCD paired available carbohydrate with/without sugar alcohols",
+        "per100g": {
+          "carbohydrate": 0,
+          "fibre": 0,
+          "polyols": 0,
+          "protein": 27.9,
+          "fat": 23.4
+        }
+      }
     }
-  ],
-  "publicationStatus": "WITHHELD_SOURCE_INCOMPLETE",
-  "withholdingReason": "Maidon, levitteen ja cheddarin täsmätuotteita, kalan käsittelyhävikkiä ja tarjoiltua kokonaissaantoa ei ole vahvistettu.",
-  "batchId": "batch-33320"
+  ]
 }

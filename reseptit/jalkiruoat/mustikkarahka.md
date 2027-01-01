@@ -31,6 +31,8 @@ ingredients:
   - amount: 24
     unit: g
     item: "sokeria"
+carbs_total_per_serving_g: 15.92
+
 ---
 
 # Mustikkarahka

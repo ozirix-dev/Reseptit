@@ -44,6 +44,9 @@ ingredients:
   - amount: 8
     unit: "g"
     item: "Maille Dijon Original mustard, contains sulphites (EAN 8711200375684)"
+carbs_net_per_serving_g: 3.07
+carbs_total_per_serving_g: 4.01
+
 ---
 
 # Creamy Peppercorn Sauce for Steak
@@ -59,7 +62,7 @@ A rich peppercorn sauce for steaks, pork fillet and potato sides.
 
 ## Notes
 
-- The illustration was generated with AI. Protein and fat are estimates per serving. Carbohydrate values are unavailable. Glycaemic load could not be determined.
+- The illustration was generated with AI. Available nutrition values are ingredient-based estimates per serving. Glycaemic load could not be determined.
 - Preparation reference: https://www.k-ruoka.fi/reseptit/naudan-pihvi-ja-pippurikastike
 
 - Additional preparation comparison: Valio's pepper sauce using shallot, stock, cream and mustard. This Recipavo version has neither cognac nor pepper-flavoured cheese cream. https://www.valio.fi/reseptit/konjakki-pippurikastike-pihveille/

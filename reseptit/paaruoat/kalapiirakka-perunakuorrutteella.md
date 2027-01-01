@@ -9,10 +9,10 @@ servings: 4
 time_total_min: 70
 difficulty: "helppo"
 main_ingredient: ["seiti"]
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 39.4
+carbs_total_per_serving_g: 42.87
+protein_per_serving_g: 23.92
+fat_per_serving_g: 6.29
 translation_languages: ["en","sv","th"]
 translation_status: {"en":"draft","sv":"draft","th":"draft"}
 image:
@@ -62,7 +62,7 @@ Kermattoman maitokastikkeen, kalan ja herneiden päälle levitetään perunamuus
 - Sisältää kalaa, vehnää ja maitoa. Tarkista levitteen pakkausmerkinnöistä mahdollinen soija ja muut allergeenit.
 - Säilytä raaka kala ja äyriäiset kylmässä, sulata pakaste jääkaapissa ja pidä raa’an aineksen välineet erillään kypsästä ruoasta.
 - Jäähdytä tähteet nopeasti, siirrä jääkaappiin kahden tunnin kuluessa. Säilytä 0–5 °C:ssa, käytä viimeistään seuraavana päivänä ja kuumenna kerran kauttaaltaan 74 °C:seen.
-- Ravintoarvoja ei näytetä, koska laskennan lähtötietoja ei ole vielä vahvistettu. Glykeemistä kuormaa (GK) ei ole määritetty.
+- Saatavilla olevat ravintoarvot ovat ainesosiin perustuvia arvioita annosta kohti. Glykeemistä kuormaa (GK) ei ole määritetty.
 - Vertailulähde: https://www.nhs.uk/healthier-families/recipes/fabulous-fish-pie/
 - Vertailulähde: https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures
 - Vertailulähde: https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts
