@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "mustikka-jogurttijaatelo",
   "source_path": "reseptit/jalkiruoat/mustikka-jogurttijaatelo.md",
-  "source_sha256": "cfebdc3c7b82dd90231fe6c7b045dc503b5434137dffb2571633be5046e3a7a6",
+  "source_sha256": "732e3ea8d9dbce483a2eaa67447f1bb0af3844e3231995f254fdede6415c611b",
   "decision": "approved",
   "reviewed_by": "Codex – kirjallinen toimituksellinen katselmointi",
   "reviewed_at": "2026-11-15",
@@ -38,7 +38,7 @@
     },
     "nutrition": {
       "status": "pass",
-      "notes": "Punnitut ainesrivit sidottiin ravintolähteisiin ja annosmäärään. Julkiset ravintoarvot jätetään pois kokonaispolyolien lähdepuutteen vuoksi."
+      "notes": "Makroarvot ovat yleisiin elintarviketietoihin perustuvia arvioita, eivät varmennettuja tuotearvoja. Laskelma ja arvio päivitettiin 2027-01-01."
     },
     "glycemic": {
       "status": "unavailable",
@@ -53,5 +53,15 @@
     "image_sha256": "5159dc1d4d6290a29022a0848e7fcc8e5b33e593f233733946543b4641108108",
     "image_review": "Tekoälyllä tehty havainnekuva vastaa ohjeen muotoa ja tarjoiluehdotusta.",
     "physical_cook_test": false
+  },
+  "nutrition_update": {
+    "reviewed_at": "2027-01-01",
+    "reviewer": "Claude-arvioagentti, ei muutoksen tekijä; käynnistetty tekijän istunnosta",
+    "url": "https://github.com/ozirix-dev/Reseptit/pull/1265#issuecomment-8275932267",
+    "head": "c6beda886c0a2e89288f56c47e6482a9e5c12422",
+    "decision": "PUBLISH_ESTIMATES",
+    "scope": "Neljä makrokenttää ja niihin liittyvä huomautus. Muut tarkistukset säilyvät aiemman arvion mukaisina. Aiempi päätös arvojen pidättämisestä korvautuu.",
+    "calculation_sha256": "a54b8ab7ac7aa42cee83fa5f788d2982f81ba899c0835ec9a99ecfb30e4785eb",
+    "previous_source_sha256": "cfebdc3c7b82dd90231fe6c7b045dc503b5434137dffb2571633be5046e3a7a6"
   }
 }

@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "uuniriisipuuro",
   "source_path": "reseptit/aamupalat/uuniriisipuuro.md",
-  "source_sha256": "9cffc4dea21badb4af89606209ae1c329eba3cf51a5e91788cde0da9be33deea",
+  "source_sha256": "9189c608db08eac9b22c382d77a88fb7c361620faef679ef6b9bf4e16085e8b9",
   "decision": "approved",
   "reviewed_by": "Codex – kirjallinen toimituksellinen katselmointi",
   "reviewed_at": "2026-11-12",
@@ -36,7 +36,7 @@
     },
     "nutrition": {
       "status": "pass",
-      "notes": "puuroriisiä: polyolit puuttuu Finelin tietueesta 156."
+      "notes": "Makroarvot ovat yleisiin elintarviketietoihin perustuvia arvioita, eivät varmennettuja tuotearvoja. Laskelma ja arvio päivitettiin 2027-01-01."
     },
     "glycemic": {
       "status": "unavailable",
@@ -50,6 +50,16 @@
     "image_review": "Vaalea riisipuuro uunivuoassa, pinnalla kullanruskeita kohtia",
     "image_method": "Built-in ImageGen",
     "image_prompt": "Create one original realistic Finnish cookbook photograph of Finnish baked rice pudding, creamy ivory short-grain rice with a few golden browned milk spots and soft grain texture, in a simple baking dish. Wide landscape hero framing, dish centered with clear edges, natural window light on a warm neutral surface, accurate home-cooked texture. Show only this finished recipe with no text, graphics, branding, people, hands or unlisted garnishes.",
-    "nutrition_calculation_sha256": "0ef1a88e198d96edbd5ce02e3b90235006255db76bbdf4774540356c0f55ff92"
+    "nutrition_calculation_sha256": "8d70ee66354e5317aa59e2e4454b1717b7aed31e6fe8b3c139e54908a7c1dc4c"
+  },
+  "nutrition_update": {
+    "reviewed_at": "2027-01-01",
+    "reviewer": "Claude-arvioagentti, ei muutoksen tekijä; käynnistetty tekijän istunnosta",
+    "url": "https://github.com/ozirix-dev/Reseptit/pull/1265#issuecomment-8275932267",
+    "head": "c6beda886c0a2e89288f56c47e6482a9e5c12422",
+    "decision": "PUBLISH_ESTIMATES",
+    "scope": "Neljä makrokenttää ja niihin liittyvä huomautus. Muut tarkistukset säilyvät aiemman arvion mukaisina. Aiempi päätös arvojen pidättämisestä korvautuu.",
+    "calculation_sha256": "8d70ee66354e5317aa59e2e4454b1717b7aed31e6fe8b3c139e54908a7c1dc4c",
+    "previous_source_sha256": "9cffc4dea21badb4af89606209ae1c329eba3cf51a5e91788cde0da9be33deea"
   }
 }

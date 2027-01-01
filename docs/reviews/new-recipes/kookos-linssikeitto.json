@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "kookos-linssikeitto",
   "source_path": "reseptit/paaruoat/kookos-linssikeitto.md",
-  "source_sha256": "a70f612d38a9e14860da0fbdefb67aeeaf551fb0d5f037161c3bb74be3195fe9",
+  "source_sha256": "aca5452fb156933da8728bc5539f66e512a10ea44860d11f3b6941af4d4035e0",
   "decision": "approved",
   "reviewed_by": "Codex – kirjallinen toimituksellinen katselmointi",
   "reviewed_at": "2026-11-12",
@@ -36,7 +36,7 @@
     },
     "nutrition": {
       "status": "pass",
-      "notes": "valkosipulinkynttä: kuitu puuttuu Finelin tietueesta 393. curryjauhetta: lähde puuttuu. jauhettua juustokuminaa: lähde puuttuu. jauhettua inkivääriä: hiilihydraatit, kuitu, polyolit, proteiini, rasva puuttuu Finelin tietueesta 11186. jauhettua inkivääriä: Finelistä puuttuu määrän grammamuunnos. kuivattuja punaisia linssejä: polyolit puuttuu Finelin tietueesta 31219. täysrasvaista säilykekookosmaitoa: lähde puuttuu. kuorittuja säilyketomaatteja mehuineen: lähde puuttuu. jauhettua mustapippuria: kuitu, polyolit puuttuu Finelin tietueesta 11177."
+      "notes": "Makroarvot ovat yleisiin elintarviketietoihin perustuvia arvioita, eivät varmennettuja tuotearvoja. Laskelma ja arvio päivitettiin 2027-01-01."
     },
     "glycemic": {
       "status": "unavailable",
@@ -50,6 +50,16 @@
     "image_review": "Tasaiseksi soseutettu oranssi kookos-linssikeitto kulhossa",
     "image_method": "Built-in ImageGen",
     "image_prompt": "Create one original realistic Finnish cookbook photograph of a smooth blended rust-orange soup of red lentils, tomato and coconut milk in a simple bowl, silky surface and no topping. Wide landscape hero framing, dish centered with clear edges, natural window light on a warm neutral surface, accurate home-cooked texture. Show only this finished recipe with no text, graphics, branding, people, hands or unlisted garnishes.",
-    "nutrition_calculation_sha256": "edc699a471a2ef8794f8daca64a1f610c423c815135f483c31c703b0153fb382"
+    "nutrition_calculation_sha256": "5d3f263d61b91c9ecbf9a1a4756b531816fb776272112ae4833fc9123dc2dd42"
+  },
+  "nutrition_update": {
+    "reviewed_at": "2027-01-01",
+    "reviewer": "Claude-arvioagentti, ei muutoksen tekijä; käynnistetty tekijän istunnosta",
+    "url": "https://github.com/ozirix-dev/Reseptit/pull/1265#issuecomment-8275932267",
+    "head": "c6beda886c0a2e89288f56c47e6482a9e5c12422",
+    "decision": "PUBLISH_ESTIMATES",
+    "scope": "Neljä makrokenttää ja niihin liittyvä huomautus. Muut tarkistukset säilyvät aiemman arvion mukaisina. Aiempi päätös arvojen pidättämisestä korvautuu.",
+    "calculation_sha256": "5d3f263d61b91c9ecbf9a1a4756b531816fb776272112ae4833fc9123dc2dd42",
+    "previous_source_sha256": "a70f612d38a9e14860da0fbdefb67aeeaf551fb0d5f037161c3bb74be3195fe9"
   }
 }

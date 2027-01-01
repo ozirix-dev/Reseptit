@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "piparkakkulatte-hunajalla",
   "source_path": "reseptit/aamupalat/piparkakkulatte-hunajalla.md",
-  "source_sha256": "a0975247fe7e55a6a4a3f0944e416b3ab1bdbc876091cf7cff6692fb1e9a2308",
+  "source_sha256": "595207d35151d433d1b9f45fdbc917e92ac62c4836462c98abed02d8e39b2ccb",
   "decision": "approved",
   "reviewed_by": "Codex – kirjallinen toimituksellinen katselmointi",
   "reviewed_at": "2026-11-15",
@@ -37,7 +37,7 @@
     },
     "nutrition": {
       "status": "pass",
-      "notes": "Pikakahvin, hunajan ja mausteiden polyolitiedot puuttuvat. Tilavuuspainot ovat annosarvioita. Julkisia makroarvoja ei anneta."
+      "notes": "Makroarvot ovat yleisiin elintarviketietoihin perustuvia arvioita, eivät varmennettuja tuotearvoja. Laskelma ja arvio päivitettiin 2027-01-01."
     },
     "glycemic": {
       "status": "unavailable",
@@ -52,5 +52,15 @@
     "image_sha256": "a41523d2353499e7136df1ae012011e40bdbdd225cf623965277ecf3a2f6e056",
     "image_review": "Havainnekuvituksessa on reseptin mukainen perunapelti tai lämmin latte pakastettuine kahviannoksineen.",
     "physical_cook_test": false
+  },
+  "nutrition_update": {
+    "reviewed_at": "2027-01-01",
+    "reviewer": "Claude-arvioagentti, ei muutoksen tekijä; käynnistetty tekijän istunnosta",
+    "url": "https://github.com/ozirix-dev/Reseptit/pull/1265#issuecomment-8275932267",
+    "head": "c6beda886c0a2e89288f56c47e6482a9e5c12422",
+    "decision": "PUBLISH_ESTIMATES",
+    "scope": "Neljä makrokenttää ja niihin liittyvä huomautus. Muut tarkistukset säilyvät aiemman arvion mukaisina. Aiempi päätös arvojen pidättämisestä korvautuu.",
+    "calculation_sha256": "8de74b81606c95bfced45e34ec99402bae3431f1c0fc87b6c502be63bd607984",
+    "previous_source_sha256": "a0975247fe7e55a6a4a3f0944e416b3ab1bdbc876091cf7cff6692fb1e9a2308"
   }
 }
