@@ -60,7 +60,7 @@ Den ostiga, mjuka Pofiberbotten bakas i varm ugn till en pizza med krispiga kant
 
 ## Beskrivning
 
-Bottenosten, färskosten och ägget binder Pofiber till en deg. Receptet gör en stor pizza eller pannpizza för två.
+Osten, färskosten och ägget binder Pofiber till en deg. Receptet gör en stor pizza eller pannpizza för två.
 
 ## Gör så här
 

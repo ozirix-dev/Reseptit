@@ -31,7 +31,7 @@ ingredients:
   - amount: 600
     unit: g
     item: skinnfritt kycklinglårkött
-    note: skär i lagom stora bitar
+    note: skuret i lagom stora bitar
   - amount: 400
     unit: g
     item: fullfet kokosmjölk

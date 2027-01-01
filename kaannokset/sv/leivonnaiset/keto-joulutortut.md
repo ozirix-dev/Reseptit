@@ -31,7 +31,7 @@ ingredients:
     unit: g
     item: "naturell laktosfri färskost (25 % fett)"
   - amount: 1
-    unit: kpl
+    unit: st
     item: ägg
   - amount: 40
     unit: g

@@ -1,5 +1,5 @@
 ---
-title: Char siu – Kantonesiskt grillfläsk
+title: Char siu – kantonesiskt grillfläsk
 recipe_id: char-siu
 url_slug: char-siu
 category: paaruoka
@@ -62,7 +62,7 @@ fat_per_serving_g: 5.5
 
 ---
 
-# Char siu – Kantonesiskt grillfläsk
+# Char siu – kantonesiskt grillfläsk
 
 Sött och salt fläsk i kantonesisk stil får en rödbrun yta av soja, honung och kinesisk femkrydda.
 

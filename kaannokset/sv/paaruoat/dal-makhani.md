@@ -25,12 +25,12 @@ image:
 ingredients:
   - amount: 250
     unit: g
-    item: svarta urad dal linser
-    note: blötlagd över natten
+    item: svarta urad dal-linser
+    note: blötlagda över natten
   - amount: 80
     unit: g
     item: kidneybönor
-    note: blötlagd över natten
+    note: blötlagda över natten
   - amount: 1.5
     unit: l
     item: vatten
@@ -75,11 +75,11 @@ translation_of: dal-makhani
 
 # Dal makhani – långsamt sjudade linser
 
-En rejäl dal makhani är stuvad med svarta linser och bönor och avslutas med smör och grädde. Servera med ris eller naanbröd.
+En rejäl dal makhani får sjuda länge med svarta linser och bönor och avslutas med smör och grädde. Servera med ris eller naanbröd.
 
 ## Beskrivning
 
-En rejäl dal makhani är stuvad med svarta linser och bönor och avslutas med smör och grädde. Servera med ris eller naanbröd.
+En rejäl dal makhani får sjuda länge med svarta linser och bönor och avslutas med smör och grädde. Servera med ris eller naanbröd.
 
 ## Tillagning
 

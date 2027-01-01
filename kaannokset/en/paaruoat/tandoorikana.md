@@ -26,8 +26,8 @@ image:
 ingredients:
   - amount: 800
     unit: g
-    item: whole chicken legs (thigh and drumstick)
-    note: skin removed, with slits cut into the meat
+    item: skinless chicken thigh meat
+    note: with slits cut into the meat
   - amount: 200
     unit: g
     item: plain yogurt
@@ -47,8 +47,8 @@ ingredients:
     unit: tsp
     item: ground coriander
   - amount: 2
-    unit: kpl
-    item: a clove of garlic
+    unit: pcs
+    item: garlic cloves
     note: crushed
   - amount: 15
     unit: g
@@ -80,10 +80,10 @@ Chicken marinated in yogurt and spices is cooked in a hot oven or on a grill unt
 ## Preparation
 
 1. Mix yogurt, lemon juice, spices, garlic, ginger, salt and oil.
-2. Roll the chicken in the marinade and let it marinate in the fridge for at least an hour, preferably overnight.
+2. Turn the chicken in the marinade and let it marinate in the fridge for at least an hour, preferably overnight.
 3. Heat the oven to 230 degrees. Place the chicken on the rack on the baking sheet.
 4. Bake for 35-45 minutes, turning once. Finally, cook under the oven grill until the surface is toasted.
-5. Check that the internal temperature of the broiler is at least 75 °C. Let rest for 5 minutes before serving.
+5. Check that the internal temperature of the chicken is at least 75 °C. Let rest for 5 minutes before serving.
 
 ## Notes
 

@@ -1,5 +1,5 @@
 ---
-title: Amritsari fisk i en kryddad kikärtsmjölskorpa
+title: Amritsari-fisk i en kryddad kikärtsmjölskorpa
 recipe_id: amritsari-kala
 url_slug: amritsari-kala
 category: paaruoka
@@ -19,7 +19,7 @@ tags:
   - fisk
 image:
   src: paaruoat/amritsari-kala.webp
-  alt: Amritsari-fiskbitar i en knaprig kryddad kikärtsskorpa med citron- och
+  alt: Amritsari-fiskbitar i en knaprig kryddad kikärtsskorpa med citron och
     mintchutney
   width: 1280
   height: 853
@@ -39,7 +39,7 @@ ingredients:
     item: citronsaft
   - amount: 1
     unit: tsk
-    item: ajwain frön
+    item: ajwainfrön
     note: eller spiskummin
   - amount: 1
     unit: tsk
@@ -68,7 +68,7 @@ fat_per_serving_g: 10.81
 
 ---
 
-# Amritsari fisk i en kryddad kikärtsmjölskorpa
+# Amritsari-fisk i en kryddad kikärtsmjölskorpa
 
 Amritsari-fisken från Punjab får sin krispiga skorpa av kikärtsmjöl, yoghurt och aromatiska kryddor.
 

@@ -41,6 +41,7 @@ ingredients:
   - amount: 2
     unit: ชิ้น
     item: กลีบกระเทียม
+    note: สับละเอียด
   - amount: 1
     unit: ช้อนโต๊ะ
     item: ขิงขูด

@@ -1425,13 +1425,18 @@
     ]
   },
   "kaannokset/sv/leivonnaiset/keto-joulutortut.md": {
-    "currentSha256": "648748cbd109b373b91791442558405cb37b359f0e5a150ec4436b3218bf13a1",
+    "currentSha256": "40f06c22bb518a4a1099281b121a6cfa04b1e537cb73b649432e1237c7f90d6a",
     "historicalSha256": "784d8ce4e19b720da9c73fc9671afabea1878c595f3b7bbea4ccc7275de31b79",
     "inverseEdits": [
       [
         41,
         4,
         "carbs_net_per_serving_g: 3.44\ncarbs_total_per_serving_g: 5.57\nprotein_per_serving_g: 7.53\nfat_per_serving_g: 24.28\n"
+      ],
+      [
+        33,
+        1,
+        "    unit: kpl\n"
       ],
       [
         31,
@@ -1446,7 +1451,7 @@
     ]
   },
   "kaannokset/sv/paaruoat/amritsari-kala.md": {
-    "currentSha256": "63ee41559754dbf2e621dd23a2de413cd243477d9416f352d5647fecb28dcf88",
+    "currentSha256": "f0db0b0ec752d1b2adeb8bc60d2cbb2bb521c1f92cd3edda49af185cb673bb24",
     "historicalSha256": "7e8ee09b7a63357f3a89cc2c65a9111ed7964b22c158044205ec3892a7209043",
     "inverseEdits": [
       [
@@ -1470,9 +1475,24 @@
         "Punjabi Amritsari-fisken får sin krispiga skorpa från kikärtsmjöl, yoghurt och aromatiska kryddor.\n"
       ],
       [
+        70,
+        1,
+        "# Amritsari fisk i en kryddad kikärtsmjölskorpa\n"
+      ],
+      [
+        41,
+        1,
+        "    item: ajwain frön\n"
+      ],
+      [
         21,
         1,
         "  alt: Amritsari fiskbitar i en knaprig kryddad kikärtsskorpa med citron- och\n"
+      ],
+      [
+        1,
+        1,
+        "title: Amritsari fisk i en kryddad kikärtsmjölskorpa\n"
       ]
     ]
   },
@@ -2555,13 +2575,23 @@
     ]
   },
   "kaannokset/sv/alkuruoat/vada-pav.md": {
-    "currentSha256": "d8bb86e3464a39cbb5d4add808af1336a6fbe1a5277cb9edb5ac3c6913b03ebb",
+    "currentSha256": "c2c63219cfc73327b17afcbaf2ad88488b4d55d2f94faa6df39031ecbfcaefdc",
     "historicalSha256": "d4c454c62c0cb74c08501ab5732c74eaa683903c9ebb38547b0d4f9cf016f05d",
     "inverseEdits": [
+      [
+        76,
+        1,
+        "# Vada pav – kryddig potatisfritters i bröd\n"
+      ],
       [
         42,
         2,
         "    item: en vitlöksklyfta\n    note: krossad\n"
+      ],
+      [
+        1,
+        1,
+        "title: Vada pav – kryddig potatisfritters i bröd\n"
       ]
     ]
   },
@@ -2625,7 +2655,7 @@
     ]
   },
   "kaannokset/sv/paaruoat/char-siu.md": {
-    "currentSha256": "fb842b27f7c2350e822c6858c12485daf8765e7d46397a0e6eb9eac6c4e740fb",
+    "currentSha256": "ba03434b55b3323b45d6f96dd501325ddd4e684d889d938a0474b79b5b904157",
     "historicalSha256": "bf30a568fae2e5f17cca2cd1f1d479505a8cb7c43abaf916d197d330ed470530",
     "inverseEdits": [
       [
@@ -2637,6 +2667,11 @@
         76,
         2,
         "3. Värm ugnen till 220 grader. Lägg köttet på gallret på plåten och grädda i 25–35 minuter. Vänd en gång och pensla med marinaden som sparades separat.\n4. Pensla ytan med honung och grädda i ytterligare 3–5 minuter tills ytan är blank. Se till att den inre temperaturen är minst 70 °C.\n"
+      ],
+      [
+        64,
+        1,
+        "# Char siu – Kantonesiskt grillfläsk\n"
       ],
       [
         44,
@@ -2652,17 +2687,47 @@
         19,
         1,
         "  alt: Char siu grillad fläsk glittrande skivor med ris och gröna grönsaker\n"
+      ],
+      [
+        1,
+        1,
+        "title: Char siu – Kantonesiskt grillfläsk\n"
       ]
     ]
   },
   "kaannokset/sv/paaruoat/chole-bhature.md": {
-    "currentSha256": "f22dd7ec6be1bc9c251888aa6f4786e5da3b9ccbe42c49766f61f8c23811d835",
+    "currentSha256": "caf80d3e8031b4efd0896b79512938c493a1ea8bd79d12b9bc13fa5f2fe92143",
     "historicalSha256": "35643034b14d4db7f5c4048e6f242f65882711565a7c0c537b36721c75e172e7",
     "inverseEdits": [
+      [
+        102,
+        1,
+        "5. Dela degen i 6 delar och rulla till ovala bröd. Hetta upp frityroljan till ca 180 grader.\n"
+      ],
+      [
+        68,
+        1,
+        "    note: för matbröd\n"
+      ],
+      [
+        58,
+        1,
+        "    item: av chole masala kryddblandningen\n"
+      ],
       [
         47,
         1,
         "    item: en vitlöksklyfta\n"
+      ],
+      [
+        36,
+        2,
+        "    item: en tepåse\n    note: valfritt, mörka buljongen\n"
+      ],
+      [
+        33,
+        1,
+        "    note: blötlagd över natten\n"
       ]
     ]
   },
@@ -2693,7 +2758,7 @@
     ]
   },
   "kaannokset/sv/paaruoat/congee-riisipuuro.md": {
-    "currentSha256": "67234c150f4cdd9f68df96182b674acd1234de520fae473eb8db2e4c874bd95e",
+    "currentSha256": "9da5bb5870d948709235101438a098ef63f7c1474c8c1581c2c3f9a62e87e865",
     "historicalSha256": "d0222ebd8a09f53e0b6dc01d93ac72bdd44fa2ccf444d2d973be0bda7841ec73",
     "inverseEdits": [
       [
@@ -2705,22 +2770,57 @@
         73,
         2,
         "2. Lägg riset, kycklingbuljongen och saltet i grytan. Koka upp och sjuda på mycket låg värme med locket på glänt i ca 60 minuter. Rör om då och då.\n3. När riset har brutit ner till en mjuk gröt, rör ner ingefäran och koka i ytterligare 5 minuter.\n"
+      ],
+      [
+        62,
+        1,
+        "# Kinesisk congee risgröt\n"
+      ],
+      [
+        50,
+        1,
+        "    item: kokt ägg\n"
+      ],
+      [
+        1,
+        1,
+        "title: Kinesisk congee risgröt\n"
       ]
     ]
   },
   "kaannokset/sv/paaruoat/dal-makhani.md": {
-    "currentSha256": "23cc19076db05384936a798f93f099db0542ae33bfd0fb9a6edd12c3f6f5f177",
+    "currentSha256": "44fae1626a45e9689ffc32de2513613928425550555670635ac84b4bb3b43f4e",
     "historicalSha256": "2cb2f5225edff9ba04ee81795e0b9481f8ed41fd4a091c4ba02de1716a4e8737",
     "inverseEdits": [
+      [
+        81,
+        1,
+        "En rejäl dal makhani är stuvad med svarta linser och bönor och avslutas med smör och grädde. Servera med ris eller naanbröd.\n"
+      ],
+      [
+        77,
+        1,
+        "En rejäl dal makhani är stuvad med svarta linser och bönor och avslutas med smör och grädde. Servera med ris eller naanbröd.\n"
+      ],
       [
         45,
         1,
         "    item: en vitlöksklyfta\n"
+      ],
+      [
+        32,
+        1,
+        "    note: blötlagd över natten\n"
+      ],
+      [
+        27,
+        2,
+        "    item: svarta urad dal linser\n    note: blötlagd över natten\n"
       ]
     ]
   },
   "kaannokset/sv/paaruoat/dan-dan-nuudelit.md": {
-    "currentSha256": "60896a57cdeadf9076036ba98b6c53f7384e004c0cead8a8cec6f698e320d5b8",
+    "currentSha256": "79637e4d52fe5671ab10af68ccf6d75cfb4a95d1a37b3abbb090ed9e6483c364",
     "historicalSha256": "7c8533bb227f3c65d26c9c00d7325102b7988efa9125953581b4b5bb0375b85a",
     "inverseEdits": [
       [
@@ -2739,6 +2839,11 @@
         "2. Bryn köttfärsen i olja. Tillsätt vitlök och soja och fräs tills det är genomstekt.\n"
       ],
       [
+        75,
+        1,
+        "# Dan dan nudlar med fläsksås\n"
+      ],
+      [
         36,
         2,
         "    item: en vitlöksklyfta\n    note: strimlad\n"
@@ -2752,6 +2857,11 @@
         21,
         1,
         "  alt: Dan dan nudelskål med chiliolja, malet fläsk, jordnötter och vårlök\n"
+      ],
+      [
+        1,
+        1,
+        "title: Dan dan nudlar med fläsksås\n"
       ]
     ]
   },
@@ -2802,7 +2912,7 @@
     ]
   },
   "kaannokset/sv/paaruoat/idli-sambar.md": {
-    "currentSha256": "4fefc048146f2ec0db68cd2bc414cfa3577534789955738e21411824d7a83b6c",
+    "currentSha256": "0b056c902671df607d750d0407e625134b7983506d1e0904918e6dc70a0ab66a",
     "historicalSha256": "daac1c38eb2f3a315f060cf4807ca07621e9bfbf5a71b140aa4a2a4b48c3f84a",
     "inverseEdits": [
       [
@@ -2826,9 +2936,9 @@
         "    item: av sambar kryddblandningen\n"
       ],
       [
-        33,
-        1,
-        "    note: skalas och delas\n"
+        32,
+        2,
+        "    item: urad dal linser\n    note: skalas och delas\n"
       ],
       [
         29,
@@ -2854,9 +2964,19 @@
     ]
   },
   "kaannokset/sv/paaruoat/kana-tagine-sitruunalla.md": {
-    "currentSha256": "ffdfe99dfff9bbe5c5b9f9ccaa45d3879e2cd899a74139ac3f99352cb6ad1fe1",
+    "currentSha256": "74c0c02d1f5b92c41fe1e4d149642a2186d9ca36a7c41971581bdf420fe44d42",
     "historicalSha256": "eb12c7980f69684ab8a45eb9c2701e58db6e8b5a4382fae0360d6a372c7f91dc",
     "inverseEdits": [
+      [
+        77,
+        1,
+        "Långsambräserad kyckling är kryddad med ingefära, gurkmeja, konserverad citron och oliver. Servera med couscous eller bröd.\n"
+      ],
+      [
+        73,
+        1,
+        "Långsambräserad kyckling är kryddad med ingefära, gurkmeja, konserverad citron och oliver. Servera med couscous eller bröd.\n"
+      ],
       [
         35,
         1,
@@ -2912,7 +3032,7 @@
     ]
   },
   "kaannokset/sv/paaruoat/keltainen-kanacurry-vhh.md": {
-    "currentSha256": "ecb2d06791e3ea2b8613dde22e2f1c72189cf6002e47d8ec9579fd18fc09c0a9",
+    "currentSha256": "8f72f8f0bee50a7ee164c9ba39caade64a5aaba8c33c04b6028fe2b8a1a6f273",
     "historicalSha256": "091a27be9f73e2b91bcf55077bbdfe6e1dd360c9d5cec7b5f00c25679ee64923",
     "inverseEdits": [
       [
@@ -2946,6 +3066,11 @@
         "    note: kolla kolhydraterna\n"
       ],
       [
+        34,
+        1,
+        "    note: skär i lagom stora bitar\n"
+      ],
+      [
         1,
         1,
         "title: lågkolhydrat gul kycklingcurry med blomkål\n"
@@ -2953,13 +3078,23 @@
     ]
   },
   "kaannokset/sv/paaruoat/kerala-kalacurry.md": {
-    "currentSha256": "eeada23bde130bbcd80b197f5eacb9c48e7e031f9dfec28055d16c9f8ec202af",
+    "currentSha256": "f0864cf5d64ea312e67bf6545fdcb90d68d2b1e595e591e034cc5d237b305970",
     "historicalSha256": "d8573e1e13f7f5ba3f98aaad147f6517b23089ad059fcb9e767978047bd701b2",
     "inverseEdits": [
+      [
+        80,
+        1,
+        "# Kerala kokos fisk curry\n"
+      ],
       [
         39,
         1,
         "    item: en vitlöksklyfta\n"
+      ],
+      [
+        1,
+        1,
+        "title: Kerala kokos fisk curry\n"
       ]
     ]
   },
@@ -2975,13 +3110,18 @@
     ]
   },
   "kaannokset/sv/paaruoat/ketopizza-pofiber-pohjalla.md": {
-    "currentSha256": "6a4158606c650fe755d9c6656ae4177c8e1676bc9ddae3b0250005072f4cca31",
+    "currentSha256": "a1b9b7e193ede4c6050167f2a373ce41a1f7e5379689338333950f61d09e4c99",
     "historicalSha256": "6eb4d181c7492916493e9bff554d0487f4c65ad6be697f8d3bab4c3a1ffbe41a",
     "inverseEdits": [
       [
         76,
         1,
         "– Botten behöver oftast inte vara förgräddad.\n"
+      ],
+      [
+        62,
+        1,
+        "Bottenosten, färskosten och ägget binder Pofiber till en deg. Receptet gör en stor pizza eller pannpizza för två.\n"
       ],
       [
         58,
@@ -2991,7 +3131,7 @@
     ]
   },
   "kaannokset/sv/paaruoat/khao-kha-moo-vhh.md": {
-    "currentSha256": "c9a4d8046706d88c653eecb2205fddfe71500db98f70f9496eec6da9825b3335",
+    "currentSha256": "21900e692299b826bc9134e573a0f3e3422afb88b574098df41b8b0af9ef7177",
     "historicalSha256": "5b19816ca02f912ed29ddb808fff3fdd8dbba55c493a90c406797dc6a3b1eec1",
     "inverseEdits": [
       [
@@ -3015,6 +3155,11 @@
         "    item: en vitlöksklyfta\n    note: krossad\n"
       ],
       [
+        40,
+        1,
+        "    item: lätt sojasås\n"
+      ],
+      [
         23,
         1,
         "  alt: Bräserat fläsk i Khao kha moo-stil, ägg, gröna grönsaker och blomkålsris\n"
@@ -3027,13 +3172,18 @@
     ]
   },
   "kaannokset/sv/paaruoat/khao-man-gai-vhh.md": {
-    "currentSha256": "cdd2a5d73c6186fd2da3a83d04daaf895041d5c3c222a15bc7145505045bb18e",
+    "currentSha256": "b1ef68fd8192871324425c2480a3bbbe14a189041740b452bf7fe80d4a299889",
     "historicalSha256": "2725e963d0e0617f491e417d1cd97f9504d71b43fd0d95dea02a1571be02ebcb",
     "inverseEdits": [
       [
         93,
         1,
         "– I lågkolhydrat-varianten är det traditionella kryddade riset ersatt av blomkålsris. Såsernas sammansättning varierar.\n"
+      ],
+      [
+        87,
+        1,
+        "3. Blanda ingefära, sojabönspasta, fisksås, limejuice och vitlök till en sås. Späd vid behov med en sked av kokbuljongen.\n"
       ],
       [
         81,
@@ -3046,9 +3196,24 @@
         "Denna lågkolhydrat-variant behåller Khao man gais varsamt tillagade kyckling- och ingefärsdippsås. Varmt blomkålsris serveras istället för det traditionella kryddade riset.\n"
       ],
       [
+        75,
+        1,
+        "# Lågkolhydrat-khao man gai – thailändsk kyckling och blomkålsris\n"
+      ],
+      [
+        33,
+        1,
+        "    note: ben- och hudlös\n"
+      ],
+      [
         22,
         1,
         "  alt: Khao man gai-rätt med kokt kyckling, blomkålsris, gurka och ingefärssås\n"
+      ],
+      [
+        1,
+        1,
+        "title: Lågkolhydrat-khao man gai – thailändsk kyckling och blomkålsris\n"
       ]
     ]
   },
@@ -3297,7 +3462,7 @@
     ]
   },
   "kaannokset/sv/paaruoat/punainen-kanacurry-vhh.md": {
-    "currentSha256": "6e518e0653d6b9805c9862cd561c1d36610ce275468e1dff4c93de36507d0f5e",
+    "currentSha256": "77125fe7c89afe29f053c23a613846dc88ac4fcd770aaac4baba4d98f3dfb1ff",
     "historicalSha256": "dff12363bf60627400bef7a9277e6943cc5b6d5f10863a1e9b73875fe5d0e7a9",
     "inverseEdits": [
       [
@@ -3324,6 +3489,11 @@
         43,
         1,
         "    note: \"avrunnen\"\n"
+      ],
+      [
+        33,
+        1,
+        "    note: skär i lagom stora bitar\n"
       ],
       [
         1,
@@ -3354,9 +3524,34 @@
     ]
   },
   "kaannokset/sv/paaruoat/sichuan-hot-pot.md": {
-    "currentSha256": "697fa57e605675211cb17f4e123a0e71e5b196a40c748d2843c52c72ed420aa8",
+    "currentSha256": "50a7ae72688b5f4172154387dffac9524418248494cd4285acace6f1bdd0ae2d",
     "historicalSha256": "beaa7a4222aa1c96a27419fe440ab42a9bf923cd3fc3d699252c1fc71b57a835",
     "inverseEdits": [
+      [
+        98,
+        1,
+        "- Vid bordet, använd separata tång för rått kött och ätpinnar för lagad mat. Buljongen ska inte lämnas att koka utan uppsikt.\n"
+      ],
+      [
+        94,
+        1,
+        "5. Koka nudlarna i buljongen enligt förpackningens anvisningar. Finhacka salladslöken och fördela i små dippskålar. Tillsätt lite kokande buljong från grytan i varje skål. Servera genast som dipp till den färdiglagade maten.\n"
+      ],
+      [
+        91,
+        1,
+        "2. Häll fonden i grytan och låt koka upp. Sjud på låg värme i 20 minuter. Om så önskas, sila av hela kryddorna.\n"
+      ],
+      [
+        86,
+        1,
+        "En gemensam bordsmåltid där tunna köttbitar och grönsaker tillagas i en het, kryddig buljong. Buljongens hetma kan justeras.\n"
+      ],
+      [
+        82,
+        1,
+        "En gemensam bordsmåltid där tunna köttbitar och grönsaker tillagas i en het, kryddig buljong. Buljongens hetma kan justeras.\n"
+      ],
       [
         36,
         1,
@@ -3411,18 +3606,38 @@
     ]
   },
   "kaannokset/sv/paaruoat/tandoorikana.md": {
-    "currentSha256": "c0e40206861d2e205e225fbdf9ac68356e0f1412ec0f3cb9023a7175c053f831",
+    "currentSha256": "05dbc82180369f729ff067a1007aa1cc58ffb662f06170f1a354d1f27ff45315",
     "historicalSha256": "2d6684586e287d77268701a9c08a09360eeb5d54fe0fdc4ee6ba4d2e974de18f",
     "inverseEdits": [
       [
-        50,
+        84,
         2,
-        "    item: en vitlöksklyfta\n    note: krossad\n"
+        "4. Grädda i 35-45 minuter, vänd en gång. Koka till sist med grillmotstånd tills ytan är rostad.\n5. Kontrollera att slaktkycklingens innertemperatur är minst 75 °C. Låt vila i 5 minuter innan servering.\n"
+      ],
+      [
+        77,
+        1,
+        "Kyckling marinerad i yoghurt och kryddor steks i varm ugn eller grill tills den är genomstekt på ytan och saftig på insidan.\n"
+      ],
+      [
+        73,
+        1,
+        "Kyckling marinerad i yoghurt och kryddor steks i varm ugn eller grill tills den är genomstekt på ytan och saftig på insidan.\n"
+      ],
+      [
+        49,
+        3,
+        "    unit: kpl\n    item: en vitlöksklyfta\n    note: krossad\n"
+      ],
+      [
+        28,
+        2,
+        "    item: hela kycklingklubbor med lår\n    note: utan skinn, med snitt i köttet\n"
       ]
     ]
   },
   "kaannokset/sv/paaruoat/taytetyt-paprikat-vhh.md": {
-    "currentSha256": "8d046973c2c0f807d6ee58a7ab38cdeed264e6a923b37cd1e27efd433442a7b4",
+    "currentSha256": "37222bb39fa1f7fe9e172ec5a8b3e8b3178af5992239a8151c50c6b74a277a9f",
     "historicalSha256": "dd98edea4d64678b27a75db0dccb95ba9b090c550dbf68124b4401905b2f8940",
     "inverseEdits": [
       [
@@ -3434,6 +3649,11 @@
         66,
         1,
         "# lågkolhydrat-fyllda paprikor med köttfärs och ost\n"
+      ],
+      [
+        55,
+        1,
+        "    item: riven halvhård ost\n"
       ],
       [
         28,
@@ -3479,7 +3699,7 @@
     ]
   },
   "kaannokset/sv/paaruoat/tom-kha-gai-vhh.md": {
-    "currentSha256": "b115bb5616f135a0c5a35835b64318681517f4bf24c25a577889bb93221b0a99",
+    "currentSha256": "b4b5c7133097685e0e3305dbbf7c42ca3f3e4d054c62cee2d825597d29b9b710",
     "historicalSha256": "732a17bf05efed3a1360ea0dccc8c273187df0b0a69e2e260a611daefbbed529",
     "inverseEdits": [
       [
@@ -3498,6 +3718,11 @@
         "# lågkolhydrat tom kha gai – kokosnötskycklingsoppa\n"
       ],
       [
+        33,
+        1,
+        "    note: skär i lagom stora bitar\n"
+      ],
+      [
         1,
         1,
         "title: lågkolhydrat tom kha gai – kokosnötskycklingsoppa\n"
@@ -3505,7 +3730,7 @@
     ]
   },
   "kaannokset/sv/paaruoat/tunisialainen-ojja.md": {
-    "currentSha256": "1e94207a6fe8d9463ab0ba048481b6af5cc6d78c84a083a84ace993070d52b08",
+    "currentSha256": "d15c2cba22cdbfa7890d6f2be21e5cc7f015380ab959dad80ab6502475104779",
     "historicalSha256": "daa878241c20f06c97ecf904bdd6a398a96a236bac9b00a14fdb05a3c1cfccf6",
     "inverseEdits": [
       [
@@ -3529,9 +3754,19 @@
         "Ojja är en kryddig tomat-pepparpanna där ägg kokas ovanpå såsen. Harissa tillför tunisisk värme till maten.\n"
       ],
       [
-        36,
-        2,
-        "    item: en vitlöksklyfta\n    note: strimlad\n"
+        51,
+        1,
+        "    unit: kpl\n"
+      ],
+      [
+        35,
+        3,
+        "    unit: kpl\n    item: en vitlöksklyfta\n    note: strimlad\n"
+      ],
+      [
+        27,
+        1,
+        "    unit: kpl\n"
       ],
       [
         22,
@@ -3598,9 +3833,14 @@
     ]
   },
   "kaannokset/sv/paaruoat/vhh-lohikeitto-kukkakaalilla.md": {
-    "currentSha256": "f4614642cc910c1e7c16bddc373ebcbf57e34c72127a82a9e9e4fccc7a4a1c50",
+    "currentSha256": "5128791a36e29aef2610c018c24c7da59d1aeeaaf2012d4b012ce8dacb73359c",
     "historicalSha256": "28f3b0d24ff919ae8e6f28eb597b97fd06e9bde413b0465cf86c193a7dbd6617",
     "inverseEdits": [
+      [
+        89,
+        1,
+        "5. Skär laxen i stora tärningar och lägg i grytan. Häll i vispgrädden och låt puttra på svag värme i några minuter tills laxen är genomstekt.\n"
+      ],
       [
         86,
         1,
@@ -3610,6 +3850,11 @@
         81,
         1,
         "Buljongen kryddas enligt doseringsanvisningen för fiskfonden på förpackningen. Blomkål kokar snabbt och håller en fin konsistens i soppan, när du tillsätter den först efter att buljongen har kokat upp.\n"
+      ],
+      [
+        77,
+        1,
+        "I denna lågkolhydratversion av finsk krämig laxsoppa ersätts potatis med blomkål. Fiskfond, vispgrädde och dill håller smaken välbekant full.\n"
       ],
       [
         75,
@@ -3701,12 +3946,12 @@
     ]
   },
   "kaannokset/th/paaruoat/kung-pao-kana.md": {
-    "currentSha256": "56381a1f0b4705d35a6b7348025059f47c9e9c727ac23ecc5a291349d049d37f",
+    "currentSha256": "d9c9eba7a706c1a8a5d21671f193b7314d1dc126971691ac08c9322e5f4b584d",
     "historicalSha256": "2f950b26c3efdfaa12f2ce59353a89374439318569759cc7c4255019ac317d4b",
     "inverseEdits": [
       [
         42,
-        1,
+        2,
         "    item: กระเทียม\n"
       ]
     ]
@@ -3723,24 +3968,29 @@
     ]
   },
   "kaannokset/th/paaruoat/pav-bhaji.md": {
-    "currentSha256": "244e28e3422af74e2078b8564ff9a875194a4d8e9d81b1c482239dfe1145c813",
+    "currentSha256": "c52d639687db6763e62f2617de4c08b0780646a40e0d3af8baa4ea1ffb689e82",
     "historicalSha256": "8ec500607cbb0ff3d188bae77ba82b433ae921602ad0b00f87fdebfcddc39bd7",
     "inverseEdits": [
       [
         50,
-        1,
+        2,
         "    item: กระเทียม\n"
       ]
     ]
   },
   "kaannokset/th/paaruoat/sichuan-hot-pot.md": {
-    "currentSha256": "929395cc5ac96608027c461e25f94e4bf67ba57bd7ca8b0a1cd9c2334cf3c55c",
+    "currentSha256": "8b2c1afb3d5394d488b276fb66ec90cfcd60336859cdaf353b8609472fc17974",
     "historicalSha256": "e7407582c4ca317c70d04c253d7711b27ed600932e2a7976dba4ad02be3b75cd",
     "inverseEdits": [
       [
-        36,
+        41,
         1,
-        "    item: กระเทียม\n"
+        "    note: เป็นชิ้น\n"
+      ],
+      [
+        36,
+        2,
+        "    item: กระเทียม\n    note: เป็นชิ้น\n"
       ]
     ]
   },
@@ -4059,6 +4309,32 @@
         38,
         1,
         "    item: กระเทียม\n"
+      ]
+    ]
+  },
+  "kaannokset/en/paaruoat/tandoorikana.md": {
+    "currentSha256": "004bec8dd44b3505dc97e1861accec8b97a959cef9dd56de996271c5cea763f4",
+    "historicalSha256": "3c5ec84b4259fca97a8fe23c6af91df2701f515836cbaba1721e505d454dbb16",
+    "inverseEdits": [
+      [
+        85,
+        1,
+        "5. Check that the internal temperature of the broiler is at least 75 °C. Let rest for 5 minutes before serving.\n"
+      ],
+      [
+        82,
+        1,
+        "2. Roll the chicken in the marinade and let it marinate in the fridge for at least an hour, preferably overnight.\n"
+      ],
+      [
+        49,
+        2,
+        "    unit: kpl\n    item: a clove of garlic\n"
+      ],
+      [
+        28,
+        2,
+        "    item: whole chicken legs (thigh and drumstick)\n    note: skin removed, with slits cut into the meat\n"
       ]
     ]
   }

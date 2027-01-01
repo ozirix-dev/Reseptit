@@ -25,7 +25,7 @@ image:
   height: 853
 ingredients:
   - amount: 1
-    unit: kpl
+    unit: st
     item: lök
     note: finhackad
   - amount: 150
@@ -33,7 +33,7 @@ ingredients:
     item: röd paprika
     note: tärnad
   - amount: 2
-    unit: kpl
+    unit: st
     item: vitlöksklyftor
     note: hackade
   - amount: 400
@@ -49,7 +49,7 @@ ingredients:
     unit: msk
     item: olivolja
   - amount: 4
-    unit: kpl
+    unit: st
     item: ägg
   - amount: 0.5
     unit: tsk
