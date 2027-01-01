@@ -17729,26 +17729,26 @@
     "findings": []
   },
   "tofu-appelsiini-inkivaarikastikkeessa:en": {
-    "source_hash": "990eed32884878686451907daaa9a6c6da9bdd519617dd190e13e849d8977f96",
-    "translation_hash": "71efef8418460a83999eb6240e4ab8984c28bcc1a99cfe406c30fb52e6720aee",
-    "reviewed_at": "2026-11-26",
-    "reference": "https://github.com/ozirix-dev/Reseptit/issues/969#issuecomment-7177113084",
+    "source_hash": "e7f56b278fbcfac8bce5c6a084ea16ad50a84e2adb692dfbe68c9e7e78fa837a",
+    "translation_hash": "df2163dce00c9aed4be0d8548b9688391b4bf204e59373ed9d6ce57e5ff88513",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1269#issuecomment-8278780212",
     "outcome": "pass",
     "findings": []
   },
   "tofu-appelsiini-inkivaarikastikkeessa:sv": {
-    "source_hash": "990eed32884878686451907daaa9a6c6da9bdd519617dd190e13e849d8977f96",
-    "translation_hash": "7315a1c6bdeed23d6c11e100733361f7024de03443ec764feb8d07dc16f0d6e4",
-    "reviewed_at": "2026-11-26",
-    "reference": "https://github.com/ozirix-dev/Reseptit/issues/969#issuecomment-7177113084",
+    "source_hash": "e7f56b278fbcfac8bce5c6a084ea16ad50a84e2adb692dfbe68c9e7e78fa837a",
+    "translation_hash": "5af572959e8c1fe624569286087ba5a516c60822291251dd826d4bf9df176100",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1269#issuecomment-8278780212",
     "outcome": "pass",
     "findings": []
   },
   "tofu-appelsiini-inkivaarikastikkeessa:th": {
-    "source_hash": "990eed32884878686451907daaa9a6c6da9bdd519617dd190e13e849d8977f96",
-    "translation_hash": "97c6263a5d106a757f9438d6e1090dc857ded31c31d2729aa5524fdaf024e8d4",
-    "reviewed_at": "2026-11-26",
-    "reference": "https://github.com/ozirix-dev/Reseptit/issues/969#issuecomment-7177113084",
+    "source_hash": "e7f56b278fbcfac8bce5c6a084ea16ad50a84e2adb692dfbe68c9e7e78fa837a",
+    "translation_hash": "f12274169e0ee3edb33434c8b246dd029260855de772713acccbae01d403d65e",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1269#issuecomment-8278780212",
     "outcome": "pass",
     "findings": []
   },
@@ -17921,26 +17921,26 @@
     "findings": []
   },
   "kai-palo:en": {
-    "source_hash": "b8b40ce727c12a9690cb2422199472e6a4f7e9b5bbb1b44dc2c536a5452aa25e",
-    "translation_hash": "e7b5e50ee6a9d9e9ecca59839930a3baab26b00a20b9f3f188f93219cf13a200",
-    "reviewed_at": "2026-11-26",
-    "reference": "docs/reviews/2026-11-26-julkaistujen-reseptien-luonnossanasto.md",
+    "source_hash": "d8bcfff58493537c8978f75ff47382944d5cf387d4158f3b80a6aa38403b046a",
+    "translation_hash": "c2e9d9ddee0813f56a11a7b49421b3ddf73cb6593a73abcd9491b9ceadd011ae",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1269#issuecomment-8278780212",
     "outcome": "pass",
     "findings": []
   },
   "kai-palo:sv": {
-    "source_hash": "b8b40ce727c12a9690cb2422199472e6a4f7e9b5bbb1b44dc2c536a5452aa25e",
-    "translation_hash": "7db8c6725c9ee25c56be35087eb4b2fd6ecce52089811f0a3343eb0cf12e59ad",
-    "reviewed_at": "2026-11-26",
-    "reference": "docs/reviews/2026-11-26-julkaistujen-reseptien-luonnossanasto.md",
+    "source_hash": "d8bcfff58493537c8978f75ff47382944d5cf387d4158f3b80a6aa38403b046a",
+    "translation_hash": "272c22e9e5360702ec8f055aa529a17269ab748443713ac135d4d1ff4c42467c",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1269#issuecomment-8278780212",
     "outcome": "pass",
     "findings": []
   },
   "kai-palo:th": {
-    "source_hash": "b8b40ce727c12a9690cb2422199472e6a4f7e9b5bbb1b44dc2c536a5452aa25e",
-    "translation_hash": "49febf83fc4b71bab92941ec8d7c53dd7a423ef50d22094ca2fbbbbca6b467d8",
-    "reviewed_at": "2026-11-26",
-    "reference": "docs/reviews/2026-11-26-julkaistujen-reseptien-luonnossanasto.md",
+    "source_hash": "d8bcfff58493537c8978f75ff47382944d5cf387d4158f3b80a6aa38403b046a",
+    "translation_hash": "ebcc581c448db08c0b475c0a1f3288ab3c3fb7408de532b45bf4087072aaed7d",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1269#issuecomment-8278780212",
     "outcome": "pass",
     "findings": []
   },
@@ -18017,50 +18017,50 @@
     "findings": []
   },
   "moo-hong:en": {
-    "source_hash": "fb7c53dd633f3160ffab9abe989c06c4eb0f20fea7cb1a594c43a459a774f98b",
-    "translation_hash": "c35fd2d2312b41e0577a133363e02b4f77511a76e190b9bf0ef2ca18c03fc602",
-    "reviewed_at": "2026-11-26",
-    "reference": "docs/reviews/2026-11-26-julkaistujen-reseptien-luonnossanasto.md",
+    "source_hash": "b8483cb9ec3f04ed259d62d892740aff00cf418b9220b9d1ff86bc2f6177290d",
+    "translation_hash": "24065568de88a36865dab70b1930aa05f3005fcef6209be97d68c51c8417c96b",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1269#issuecomment-8278780212",
     "outcome": "pass",
     "findings": []
   },
   "moo-hong:sv": {
-    "source_hash": "fb7c53dd633f3160ffab9abe989c06c4eb0f20fea7cb1a594c43a459a774f98b",
-    "translation_hash": "60d67e6383323c9194dc5483be9374970e9a53f88bd64369b689897ba7523b27",
-    "reviewed_at": "2026-11-26",
-    "reference": "docs/reviews/2026-11-26-julkaistujen-reseptien-luonnossanasto.md",
+    "source_hash": "b8483cb9ec3f04ed259d62d892740aff00cf418b9220b9d1ff86bc2f6177290d",
+    "translation_hash": "c837df9a5dc982deb15be8c70503182eb34498578fa0c4726e303ce23e6f4720",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1269#issuecomment-8278780212",
     "outcome": "pass",
     "findings": []
   },
   "moo-hong:th": {
-    "source_hash": "fb7c53dd633f3160ffab9abe989c06c4eb0f20fea7cb1a594c43a459a774f98b",
-    "translation_hash": "3a4532221a13d068511fc221abd3c7f143cb03308c130206b6e2f9f71b27ff8d",
-    "reviewed_at": "2026-11-26",
-    "reference": "docs/reviews/2026-11-26-julkaistujen-reseptien-luonnossanasto.md",
+    "source_hash": "b8483cb9ec3f04ed259d62d892740aff00cf418b9220b9d1ff86bc2f6177290d",
+    "translation_hash": "c4e376a9024336ae86df1c3a8e6afa55fc223496fb2eeb4c7119407712596ccf",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1269#issuecomment-8278780212",
     "outcome": "pass",
     "findings": []
   },
   "nam-tok-moo:en": {
-    "source_hash": "5ad6f61465186eed6b50f3d7d79b31fcb73975756931602dd9d8cff5015fccaf",
-    "translation_hash": "a64b905791a6eeacc0ec7c0f1b78cf4af3edd7a984956fbcb3577f5e7db80f6e",
-    "reviewed_at": "2026-11-26",
-    "reference": "docs/reviews/2026-11-26-julkaistujen-reseptien-luonnossanasto.md",
+    "source_hash": "e5afc5a17d21188b9e21ac88ebe3e772536f2ceabb0055295ef1f0e0dbfee1de",
+    "translation_hash": "476e1c80c34a4d110e219821fdda84e9a370ad2cb50b898c5f62441025da4d24",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1269#issuecomment-8278780212",
     "outcome": "pass",
     "findings": []
   },
   "nam-tok-moo:sv": {
-    "source_hash": "5ad6f61465186eed6b50f3d7d79b31fcb73975756931602dd9d8cff5015fccaf",
-    "translation_hash": "35484c90b04aec7799168466fa317c8e73cbf0786c74777161b2b8998a1758dc",
-    "reviewed_at": "2026-11-26",
-    "reference": "docs/reviews/2026-11-26-julkaistujen-reseptien-luonnossanasto.md",
+    "source_hash": "e5afc5a17d21188b9e21ac88ebe3e772536f2ceabb0055295ef1f0e0dbfee1de",
+    "translation_hash": "e712b3de5907277e1e80d6813c9b80894224d88a36b69bab35d70f9e4975da06",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1269#issuecomment-8278780212",
     "outcome": "pass",
     "findings": []
   },
   "nam-tok-moo:th": {
-    "source_hash": "5ad6f61465186eed6b50f3d7d79b31fcb73975756931602dd9d8cff5015fccaf",
-    "translation_hash": "7632f599784c51f231fd15a0244647461a7dcfdf971d75e537c136d7db6b8a72",
-    "reviewed_at": "2026-11-26",
-    "reference": "docs/reviews/2026-11-26-julkaistujen-reseptien-luonnossanasto.md",
+    "source_hash": "e5afc5a17d21188b9e21ac88ebe3e772536f2ceabb0055295ef1f0e0dbfee1de",
+    "translation_hash": "172007b0926b0271efcbf2ce5463f74e6d686a4a7d2f9b787e1a2c41eb94b8cf",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1269#issuecomment-8278780212",
     "outcome": "pass",
     "findings": []
   },

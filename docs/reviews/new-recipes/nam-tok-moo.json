@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "nam-tok-moo",
   "source_path": "reseptit/paaruoat/nam-tok-moo.md",
-  "source_sha256": "c6026f643b54518096f2e80231ddc3a4ae8f3109affd3881251e13c61516b607",
+  "source_sha256": "1952d31fd7b5e53b91812dd0ac29d5594fd4fce5cba1616167a4d62f130a2983",
   "decision": "approved",
   "reviewed_by": "Chat 2",
   "reviewed_at": "2026-11-26",
@@ -70,29 +70,29 @@
         "path": "reseptit/paaruoat/nam-tok-moo.md",
         "language": "fi",
         "slug": "nam-tok-moo",
-        "sha256": "c6026f643b54518096f2e80231ddc3a4ae8f3109affd3881251e13c61516b607",
-        "semantic_sha256": "5ad6f61465186eed6b50f3d7d79b31fcb73975756931602dd9d8cff5015fccaf"
+        "sha256": "1952d31fd7b5e53b91812dd0ac29d5594fd4fce5cba1616167a4d62f130a2983",
+        "semantic_sha256": "e5afc5a17d21188b9e21ac88ebe3e772536f2ceabb0055295ef1f0e0dbfee1de"
       },
       {
         "path": "kaannokset/en/paaruoat/nam-tok-moo.md",
         "language": "en",
         "slug": "nam-tok-moo-en",
-        "sha256": "a2f55ac7774fdff47e94e6c73c0b9dcda792038ea0db7f53208eb3e809295917",
-        "semantic_sha256": "a64b905791a6eeacc0ec7c0f1b78cf4af3edd7a984956fbcb3577f5e7db80f6e"
+        "sha256": "38d0f05ca859a2b5c3ac550b76a234622384e8ea62ef8eda34c3140adbe6138f",
+        "semantic_sha256": "476e1c80c34a4d110e219821fdda84e9a370ad2cb50b898c5f62441025da4d24"
       },
       {
         "path": "kaannokset/sv/paaruoat/nam-tok-moo.md",
         "language": "sv",
         "slug": "nam-tok-moo-sv",
-        "sha256": "84f29406b4480107a969e2b708a787e0eca2867e534d62b1c04bdbdb610fca41",
-        "semantic_sha256": "35484c90b04aec7799168466fa317c8e73cbf0786c74777161b2b8998a1758dc"
+        "sha256": "1008b540b75bd0906b466eb7a74bdad8f5baf72b94b9d306ee4d79805db9882d",
+        "semantic_sha256": "e712b3de5907277e1e80d6813c9b80894224d88a36b69bab35d70f9e4975da06"
       },
       {
         "path": "kaannokset/th/paaruoat/nam-tok-moo.md",
         "language": "th",
         "slug": "nam-tok-moo-th",
-        "sha256": "93f041585cbe0cd146fea4c68270786801219f85e229eb686ff2cb497e58d28d",
-        "semantic_sha256": "7632f599784c51f231fd15a0244647461a7dcfdf971d75e537c136d7db6b8a72"
+        "sha256": "f53d8c98a6033b13662932681c3414bf69aa690a33088f9592a13dedd557dc05",
+        "semantic_sha256": "172007b0926b0271efcbf2ce5463f74e6d686a4a7d2f9b787e1a2c41eb94b8cf"
       }
     ]
   },
@@ -121,7 +121,7 @@
     },
     "nutrition": {
       "status": "pass",
-      "notes": "Marinadin poisjäävä osuus, grillihävikki, 37,5 ml riisijauheen massa ja kastiketuotteet."
+      "notes": "Makroarvot ovat yleisiin elintarviketietoihin perustuvia arvioita, eivät varmennettuja tuotearvoja. Laskelma ja arvio päivitettiin 2027-01-01."
     },
     "duplicates": {
       "status": "pass",
@@ -137,5 +137,15 @@
     "scope": "Published draft wording only. Earlier content, safety, nutrition and image decisions retained.",
     "base": "89458a132f0d84bfc32917bb7a0c1b396abb1aa9",
     "review_package_sha256": "0fa259b7c2b5cdbed1f5ab1a10d051b2e83cdc7ad8b924e470861aa621797335"
+  },
+  "nutrition_update": {
+    "reviewed_at": "2027-01-01",
+    "reviewer": "Claude-arvioagentti, ei muutoksen tekijä; käynnistetty tekijän istunnosta",
+    "url": "https://github.com/ozirix-dev/Reseptit/pull/1269#issuecomment-8278780212",
+    "head": "c63af048d5148217258a90b8041225baa5e669ba",
+    "decision": "PUBLISH_ESTIMATES",
+    "scope": "Neljä makrokenttää ja niihin liittyvä huomautus. Muut tarkistukset säilyvät aiemman arvion mukaisina. Aiempi päätös arvojen pidättämisestä korvautuu.",
+    "calculation_sha256": "08aba9baf8b31dfec2b54899a5e73ff6a540ae54c6d0c6f8ada357c086532677",
+    "previous_source_sha256": "c6026f643b54518096f2e80231ddc3a4ae8f3109affd3881251e13c61516b607"
   }
 }
