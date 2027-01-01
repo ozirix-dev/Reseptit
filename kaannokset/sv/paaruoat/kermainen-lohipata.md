@@ -77,11 +77,11 @@ Krämig laxgryta är en enkel och mättande huvudrätt till vardags.
 
 ## Beskrivning
 
-Lax, spenat och mjuk gräddsås tillagas i ugnen samtidigt. Servera grytan för sig eller till en grönsaksrätt.
+Lax, spenat och mjuk gräddsås tillagas i ugnen samtidigt. Servera grytan som den är eller med grönsaker som tillbehör.
 
 ## Gör så här
 
-1. Värm ugnen till 200 grader.
+1. Värm ugnen till 200 °C.
 2. Hacka löken och vitlöken. Fräs dem i smör i en panna.
 3. Tillsätt färskost, vispgrädde, citronsaft, senap och kryddor. Blanda till en slät sås.
 4. Vänd ner spenaten snabbt i såsen.
@@ -91,5 +91,5 @@ Lax, spenat och mjuk gräddsås tillagas i ugnen samtidigt. Servera grytan för 
 
 ## Anteckningar
 
-– Passar bra till till exempel stekt zucchini eller mosad blomkål.
+- Passar bra med till exempel stekt zucchini eller blomkålsmos.
 - Näringsvärdena är ungefärliga uppskattningar och påverkas av produkter och portionsstorlek.

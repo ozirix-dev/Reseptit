@@ -27,18 +27,18 @@ ingredients:
   - amount: 1
     unit: kg
     item: mogna tomater
-    note: "skuren i klyftor"
+    note: skurna i klyftor
   - amount: 1
     unit: st
     item: gurka
-    note: skalade och hackade
+    note: skalad och hackad
   - amount: 1
     unit: st
     item: röd paprika
     note: frön borttagna
   - amount: 1
     unit: st
-    item: en vitlöksklyfta
+    item: vitlöksklyfta
   - amount: 2
     unit: msk
     item: sherryvinäger eller rödvinsvinäger
@@ -68,20 +68,20 @@ fat_per_serving_g: 14.69
 
 # Andalusisk gazpacho
 
-Purerad kall tomatsoppa är smaksatt med gurka, paprika, vitlök och olivolja. Servera väl kyld.
+Den mixade kalla tomatsoppan får smak av gurka, paprika, vitlök och olivolja. Servera väl kyld.
 
 ## Beskrivning
 
-Purerad kall tomatsoppa är smaksatt med gurka, paprika, vitlök och olivolja. Servera väl kyld.
+Den mixade kalla tomatsoppan får smak av gurka, paprika, vitlök och olivolja. Servera väl kyld.
 
 ## Tillagning
 
 1. Lägg tomater, gurka, paprika, vitlök, vinäger och salt i en mixer. Lägg till bröd om du vill.
 2. Mixa grönsakerna. Tillsätt oljan medan mixern går och fortsätt tills soppan är slät.
-3. Justera konsistensen med kallt vatten och kolla smaken.
+3. Justera konsistensen med kallt vatten och smaka av.
 4. Täck över och ställ i kylen i minst en timme. Servera kall, garnerad med små grönsakstärningar.
 
 ## Anteckningar
 
-– Skala tomaterna om du vill ha en finare konsistens.
+- Skala tomaterna om du vill ha en finare konsistens.
 - Beräknad totaltid är 80 minuter: 20 min förberedelser och mixning, 60 min kylning. Kyl längre vid behov så att soppan är kall vid servering.

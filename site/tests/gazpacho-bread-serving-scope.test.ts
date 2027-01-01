@@ -28,7 +28,7 @@ const cases = [
   {
     "locale": "sv",
     "path": "kaannokset/sv/alkuruoat/gazpacho.md",
-    "blob": "3cfcd586c9777924e8e7edd1842ece128343a707",
+    "blob": "3552c091a1d4c51151717f6a43b2e50d7bb4e888",
     "old": "Lägg till bröd om du vill.",
     "newPhrase": "De visade näringsvärdena har beräknats för en sats på fyra portioner där brödet ingår.",
     "notePhrase": "De visade näringsvärdena omfattar två skivor vitt bröd (sammanlagt 50 g)"

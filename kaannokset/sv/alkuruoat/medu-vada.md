@@ -31,7 +31,7 @@ ingredients:
   - amount: 250
     unit: g
     item: urad dal linser
-    note: skalas och delas
+    note: skalade och delade
   - amount: 1
     unit: st
     item: grön chili
@@ -61,21 +61,21 @@ translation_of: medu-vada
 
 # Medu Vada – krispiga linsringar
 
-En luftig smet gjord på urad dal-linser steks till ringar och serveras med sambarsoppa eller chutney.
+En luftig deg av urad dal-linser friteras till ringar och serveras med sambarsoppa eller chutney.
 
 ## Beskrivning
 
-En luftig smet gjord på urad dal-linser steks till ringar och serveras med sambarsoppa eller chutney.
+En luftig deg av urad dal-linser friteras till ringar och serveras med sambarsoppa eller chutney.
 
 ## Tillagning
 
-1. Skölj linserna och blötlägg i kallt vatten i 3-4 timmar. Dränera väl.
-2. Purea linserna i små omgångar med väldigt lite vatten till en tjock, svampig pasta.
+1. Skölj linserna och blötlägg i kallt vatten i 3-4 timmar. Låt rinna av väl.
+2. Mixa linserna i små omgångar med väldigt lite vatten till en tjock, luftig pasta.
 3. Blanda i chili, ingefära, curryblad, salt och rismjöl.
 4. Blöt dina händer. Forma degen till bollar och gör ett hål i mitten.
 5. Värm friteringsoljan till 170 °C. Fritera några vada i taget i 3–4 minuter per sida tills de är gyllenbruna och genomstekta.
-6. Ta bort till hushållspapper för att rinna av. Servera varm med chutney eller sambarsoppa.
+6. Lägg på hushållspapper och låt rinna av. Servera varma med chutney eller sambarsoppa.
 
 ## Anteckningar
 
-– Degen håller ihop bättre när linserna är försiktigt avrunna och mosade utan överflödigt vatten.
+- Degen håller ihop bättre när linserna får rinna av ordentligt och mixas utan överflödigt vatten.

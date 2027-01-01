@@ -40,7 +40,7 @@ ingredients:
     item: น้ำเลมอน
   - amount: 1
     unit: ชิ้น
-    item: กระเทียม
+    item: กลีบกระเทียม
   - amount: 4
     unit: ช้อนโต๊ะ
     item: น้ำเย็น

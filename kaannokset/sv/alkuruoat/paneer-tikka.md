@@ -1,5 +1,5 @@
 ---
-title: Paneer tikka – grillad ost och grönsaksspett
+title: Paneer tikka – grillade spett med ost och grönsaker
 recipe_id: paneer-tikka
 url_slug: paneer-tikka
 category: alkuruoka
@@ -62,7 +62,7 @@ source_recipe: reseptit/alkuruoat/paneer-tikka.md
 translation_of: paneer-tikka
 ---
 
-# Paneer tikka – grillad ost och grönsaksspett
+# Paneer tikka – grillade spett med ost och grönsaker
 
 Bitar av paneerost och grönsaker marinerade i yoghurt, citron och indiska kryddor steks snabbt på grillen eller under ugnens grillelement.
 
@@ -73,11 +73,11 @@ Bitar av paneerost och grönsaker marinerade i yoghurt, citron och indiska krydd
 ## Tillagning
 
 1. Blanda yoghurt, citronsaft, kryddor, salt och olja till en marinad.
-2. Vänd paneer och paprika i marinaden. Låt smaksättas i kylen i 30 minuter.
+2. Vänd paneer och paprika i marinaden. Låt dra i kylen i 30 minuter.
 3. Trä upp osten och paprikan på spetten växelvis.
-4. Grilla på medelvärme eller grädda under grillelementet i en 230 graders ugn i 10–14 minuter. Vänd en gång.
+4. Grilla på medelvärme eller tillaga under grillelementet i en 230 graders ugn i 10–14 minuter. Vänd en gång.
 5. Servera varm med citronklyftor och mintchutney.
 
 ## Anteckningar
 
-– Om du använder träspett, blötlägg dem i vatten i 20 minuter innan du grillar.
+- Om du använder träspett, blötlägg dem i vatten i 20 minuter innan du grillar.

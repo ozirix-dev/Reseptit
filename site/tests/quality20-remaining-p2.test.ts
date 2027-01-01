@@ -18,7 +18,7 @@ const cases = [
   {
     id: "keto-pannukakku", category: "jalkiruoat", servings: 4,
     image: "kuvat/jalkiruoat/keto-pannukakku.webp", imageBlob: "0e598b99085db20df6573847b5671f659576fb73",
-    sources: ["3a1769328ec0154bb572db330528d72648f915a1", "dfdba9bbb94b2f09432e1da828310b259c5f37ff", "f8ceefa89e73de90fac0a6e7f68d8d3472a2c098", "513804e1613af2dd70f322addf2083e4ae20e581"],
+    sources: ["3a1769328ec0154bb572db330528d72648f915a1", "dfdba9bbb94b2f09432e1da828310b259c5f37ff", "c2c0f2907ac53e25ec630f93d2dbd61d1d9b4db6", "513804e1613af2dd70f322addf2083e4ae20e581"],
     nutrition: { carbsNetG: 3.01, carbsTotalG: 5.88, proteinG: 11.06, fatG: 35.48 },
     notes: ["Kuvassa olevat mustikat", "The pictured blueberries", "Blåbären, hallonen", "บลูเบอร์รี ราสป์เบอร์รี"],
   },
@@ -32,7 +32,7 @@ const cases = [
   {
     id: "pad-kra-pao-vhh", category: "paaruoat", servings: 4,
     image: "kuvat/paaruoat/pad-kra-pao-vhh.webp", imageBlob: null,
-    sources: ["93a52ad822e505b064dae7f4eb7263a2c269d1c3", "f4b20407ed6a0ee3c867e84e801fefab8b398ef2", "f9ec6ed326b9d937932a026b10aff8d9bd7893b3", "dfb59871717efdb6d26191628f2da45b4694a0af"],
+    sources: ["93a52ad822e505b064dae7f4eb7263a2c269d1c3", "f4b20407ed6a0ee3c867e84e801fefab8b398ef2", "22415abc2d79f6ea729c47bec5f77c8305a2326a", "dfb59871717efdb6d26191628f2da45b4694a0af"],
     nutrition: { carbsNetG: 4.87, carbsTotalG: 9.85, proteinG: 42.67, fatG: 28.2 },
     notes: null,
   },
