@@ -17,7 +17,7 @@
       "edibleFraction": 1,
       "edibleEvidence": "The listed amount is taken as the edible amount.",
       "retainedFraction": 1,
-      "retentionEvidence": "All ingredient mass is counted as eaten; no discarded liquid or trimming is deducted.",
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a raw-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
       "record": {
         "id": "fineli-204-release-20",
         "name": "PERUNA, UUSI",
@@ -57,7 +57,7 @@
       "edibleFraction": 1,
       "edibleEvidence": "The listed amount is taken as the edible amount.",
       "retainedFraction": 1,
-      "retentionEvidence": "All ingredient mass is counted as eaten; no discarded liquid or trimming is deducted.",
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a raw-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
       "record": {
         "id": "fineli-300-release-20",
         "name": "PORKKANA",
@@ -97,7 +97,7 @@
       "edibleFraction": 1,
       "edibleEvidence": "The listed amount is taken as the edible amount.",
       "retainedFraction": 1,
-      "retentionEvidence": "All ingredient mass is counted as eaten; no discarded liquid or trimming is deducted.",
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a raw-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
       "record": {
         "id": "fineli-322-release-20",
         "name": "KUKKAKAALI",
@@ -137,7 +137,7 @@
       "edibleFraction": 1,
       "edibleEvidence": "The listed amount is taken as the edible amount.",
       "retainedFraction": 1,
-      "retentionEvidence": "All ingredient mass is counted as eaten; no discarded liquid or trimming is deducted.",
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a raw-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
       "record": {
         "id": "fineli-34229-release-20",
         "name": "HERNE, VIHREÄ, PAKASTE",
@@ -177,7 +177,7 @@
       "edibleFraction": 1,
       "edibleEvidence": "The listed amount is taken as the edible amount.",
       "retainedFraction": 1,
-      "retentionEvidence": "All ingredient mass is counted as eaten; no discarded liquid or trimming is deducted.",
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a raw-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
       "record": {
         "id": "afcd-F006250-release-3",
         "name": "Onion, spring, fresh, raw",
@@ -227,7 +227,7 @@
       "edibleFraction": 1,
       "edibleEvidence": "The listed amount is taken as the edible amount.",
       "retainedFraction": 1,
-      "retentionEvidence": "All ingredient mass is counted as eaten; no discarded liquid or trimming is deducted.",
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a raw-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
       "record": {
         "id": "fineli-684-release-20",
         "name": "MAITO, KEVYTMAITO, D-VITAMIINIA 1 UG",
@@ -267,7 +267,7 @@
       "edibleFraction": 1,
       "edibleEvidence": "The listed amount is taken as the edible amount.",
       "retainedFraction": 1,
-      "retentionEvidence": "All ingredient mass is counted as eaten; no discarded liquid or trimming is deducted.",
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a raw-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
       "record": {
         "id": "fineli-110-release-20",
         "name": "JAUHO, VEHNÄJAUHO, PUOLIKARKEA",
@@ -367,7 +367,7 @@
       "edibleFraction": 1,
       "edibleEvidence": "The listed amount is taken as the edible amount.",
       "retainedFraction": 1,
-      "retentionEvidence": "All ingredient mass is counted as eaten; no discarded liquid or trimming is deducted.",
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a raw-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
       "record": {
         "id": "fineli-369-release-20",
         "name": "TILLI, TUORE",

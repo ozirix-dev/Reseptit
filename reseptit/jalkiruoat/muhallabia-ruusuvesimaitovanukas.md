@@ -51,7 +51,7 @@ Hento ruusun tuoksu ja viileä, lusikoitava maitovanukas.
 
 ## Muistiinpanot
 
-- Ravintoarvoja ei näytetä, koska laskennan lähtötietoja ei ole vielä vahvistettu. Glykeemistä kuormaa (GK) ei ole määritetty.
+- Saatavilla olevat ravintoarvot ovat ainesosiin perustuvia arvioita annosta kohti. Glykeemistä kuormaa (GK) ei ole määritetty.
 - Sisältää maitoa ja pistaasipähkinää. Käytä elintarvikelaatuista ruusuvettä.
 - Vertailulähde: https://feelgoodfoodie.net/recipe/muhallabia/
 - Vertailulähde: https://www.themediterraneandish.com/mahalabia-milk-pudding/

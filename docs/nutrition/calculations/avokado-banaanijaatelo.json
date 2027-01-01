@@ -17,7 +17,7 @@
       "edibleFraction": 1,
       "edibleEvidence": "The listed amount is taken as the edible amount.",
       "retainedFraction": 1,
-      "retentionEvidence": "All ingredient mass is counted as eaten; no discarded liquid or trimming is deducted.",
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a raw-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
       "record": {
         "id": "fineli-11049-release-20",
         "name": "BANAANI, KUORITTU",
@@ -57,7 +57,7 @@
       "edibleFraction": 1,
       "edibleEvidence": "The listed amount is taken as the edible amount.",
       "retainedFraction": 1,
-      "retentionEvidence": "All ingredient mass is counted as eaten; no discarded liquid or trimming is deducted.",
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a raw-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
       "record": {
         "id": "fineli-11057-release-20",
         "name": "AVOKADO, KUORITTU, KIVETÖN",
@@ -97,7 +97,7 @@
       "edibleFraction": 1,
       "edibleEvidence": "The listed amount is taken as the edible amount.",
       "retainedFraction": 1,
-      "retentionEvidence": "All ingredient mass is counted as eaten; no discarded liquid or trimming is deducted.",
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a raw-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
       "record": {
         "id": "fineli-619-release-20",
         "name": "JOGURTTI, MAUSTAMATON, RASVAA 2,5 %, VL",
@@ -137,7 +137,7 @@
       "edibleFraction": 1,
       "edibleEvidence": "The listed amount is taken as the edible amount.",
       "retainedFraction": 1,
-      "retentionEvidence": "All ingredient mass is counted as eaten; no discarded liquid or trimming is deducted.",
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a raw-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
       "record": {
         "id": "fineli-4-with-afcd-F004380-polyol-2027-01-01",
         "name": "HUNAJA + F004380 polyol reference",
@@ -167,7 +167,7 @@
       "edibleFraction": 1,
       "edibleEvidence": "The listed amount is taken as the edible amount.",
       "retainedFraction": 1,
-      "retentionEvidence": "All ingredient mass is counted as eaten; no discarded liquid or trimming is deducted.",
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a raw-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
       "record": {
         "id": "fineli-11557-release-20",
         "name": "TÄYSMEHU, SITRUUNATÄYSMEHU, LAIMENTAMATON",

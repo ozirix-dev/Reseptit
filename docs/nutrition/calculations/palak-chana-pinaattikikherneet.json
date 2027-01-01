@@ -1,404 +1,86 @@
 {
   "recipeId": "palak-chana-pinaattikikherneet",
   "sourceHash": "033d1df105c6c54da5e6d15920fa9fa0dc1bfbbf52569265b2115e1c8b923436",
-  "calculatedAt": "2027-01-01",
-  "batchId": "batch-33322",
+  "calculatedAt": "2026-11-26",
   "servings": 4,
-  "scope": "Raw-ingredient estimate for the recipe as published, divided into equal servings. Generic food rows represent unnamed products. Kitchen measures, cooking losses and serving yield were not weighed.",
+  "scope": "Yksi reseptin määrittelemä annos. Ravintoarvot pidätetään puuttuvan lähdenäytön vuoksi.",
   "reviewerStatus": "AUTOMATED ONLY",
   "carbohydrateOutput": "AVAILABLE_EXCLUDING_FIBRE",
   "ingredients": [
     {
-      "item": "kypsiä säilykekikherneitä, valutettuna",
       "amount": 7.2,
       "unit": "dl",
-      "state": "BOIL",
-      "matchEvidence": "Fineli 11089 KIKHERNE SUOLATTOMASSA VEDESSÄ.",
-      "gramsPerUnit": 60,
-      "conversionEvidence": "Fineli portion mass: 1 dl = 60 g. Estimated household measure, not weighed.",
-      "edibleFraction": 1,
-      "edibleEvidence": "The listed amount is taken as the edible amount.",
-      "retainedFraction": 1,
-      "retentionEvidence": "All ingredient mass is counted as eaten; no discarded liquid or trimming is deducted.",
-      "record": {
-        "id": "fineli-11089-release-20",
-        "name": "KIKHERNE SUOLATTOMASSA VEDESSÄ",
-        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/11089",
-        "retrievedAt": "2026-10-24",
-        "licence": "THL, Fineli Release 20, CC BY 4.0",
-        "state": "BOIL",
-        "basis": "per100g-edible",
-        "carbohydrateDefinition": "EU_AVAILABLE",
-        "componentValues": {
-          "CHO": 17.6,
-          "FIBT": 5,
-          "POLYL": 0
-        },
-        "componentIds": {
-          "CHO": 2034,
-          "FIBT": 2168,
-          "POLYL": 2260
-        },
-        "polyolsSourceVerified": true,
-        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
-        "per100g": {
-          "carbohydrate": 17.6,
-          "fibre": 5,
-          "polyols": 0,
-          "protein": 8.44,
-          "fat": 2.5
-        }
-      }
+      "item": "kypsiä säilykekikherneitä, valutettuna",
+      "excludedReason": "Koko annoksen laskennan lähdenäyttö on keskeneräinen."
     },
     {
-      "item": "tuoretta pinaattia, ilmavasti mitattuna",
       "amount": 11,
       "unit": "dl",
-      "state": "RAW",
-      "matchEvidence": "Fineli 33456 PINAATTI.",
-      "gramsPerUnit": 50,
-      "conversionEvidence": "Fineli portion mass: 1 dl = 50 g. Estimated household measure, not weighed.",
-      "edibleFraction": 1,
-      "edibleEvidence": "The listed amount is taken as the edible amount.",
-      "retainedFraction": 1,
-      "retentionEvidence": "All ingredient mass is counted as eaten; no discarded liquid or trimming is deducted.",
-      "record": {
-        "id": "fineli-33456-release-20",
-        "name": "PINAATTI",
-        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/33456",
-        "retrievedAt": "2026-10-24",
-        "licence": "THL, Fineli Release 20, CC BY 4.0",
-        "state": "RAW",
-        "basis": "per100g-edible",
-        "carbohydrateDefinition": "EU_AVAILABLE",
-        "componentValues": {
-          "CHO": 0.25,
-          "FIBT": 1.3,
-          "POLYL": 0
-        },
-        "componentIds": {
-          "CHO": 2034,
-          "FIBT": 2168,
-          "POLYL": 2260
-        },
-        "polyolsSourceVerified": true,
-        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
-        "per100g": {
-          "carbohydrate": 0.25,
-          "fibre": 1.3,
-          "polyols": 0,
-          "protein": 2.1,
-          "fat": 0.56
-        }
-      }
+      "item": "tuoretta pinaattia, ilmavasti mitattuna",
+      "excludedReason": "Koko annoksen laskennan lähdenäyttö on keskeneräinen."
     },
     {
-      "item": "tuoreita korianterinlehtiä",
       "amount": 15,
       "unit": "g",
-      "state": "as listed in AFCD: Coriander, fresh, raw",
-      "matchEvidence": "AFCD Coriander, fresh, raw.",
-      "edibleFraction": 1,
-      "edibleEvidence": "The listed amount is taken as the edible amount.",
-      "retainedFraction": 1,
-      "retentionEvidence": "All ingredient mass is counted as eaten; no discarded liquid or trimming is deducted.",
-      "record": {
-        "id": "afcd-F003192-release-3",
-        "name": "Coriander, fresh, raw",
-        "sourceUrl": "https://www.foodstandards.gov.au/science-data/monitoringnutrition/afcd",
-        "retrievedAt": "2026-10-24",
-        "licence": "FSANZ AFCD Release 3; CC BY-SA 3.0 Australia; Australian data limitation applies",
-        "state": "as listed in AFCD: Coriander, fresh, raw",
-        "basis": "per100g-as-sold",
-        "carbohydrateDefinition": "EU_AVAILABLE",
-        "polyolsSourceVerified": true,
-        "polyolsEvidence": "AFCD paired available carbohydrate with/without sugar alcohols",
-        "per100g": {
-          "carbohydrate": 1.9,
-          "fibre": 3.2,
-          "polyols": 0,
-          "protein": 3.1,
-          "fat": 0.6
-        }
-      }
+      "item": "tuoreita korianterinlehtiä",
+      "excludedReason": "Koko annoksen laskennan lähdenäyttö on keskeneräinen."
     },
     {
-      "item": "hienonnettua keltasipulia",
       "amount": 160,
       "unit": "g",
-      "state": "RAW",
-      "matchEvidence": "Fineli 335 SIPULI, KELTASIPULI.",
-      "edibleFraction": 1,
-      "edibleEvidence": "The listed amount is taken as the edible amount.",
-      "retainedFraction": 1,
-      "retentionEvidence": "All ingredient mass is counted as eaten; no discarded liquid or trimming is deducted.",
-      "record": {
-        "id": "fineli-335-release-20",
-        "name": "SIPULI, KELTASIPULI",
-        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/335",
-        "retrievedAt": "2026-10-24",
-        "licence": "THL, Fineli Release 20, CC BY 4.0",
-        "state": "RAW",
-        "basis": "per100g-edible",
-        "carbohydrateDefinition": "EU_AVAILABLE",
-        "componentValues": {
-          "CHO": 4.8,
-          "FIBT": 1.2,
-          "POLYL": 0
-        },
-        "componentIds": {
-          "CHO": 2034,
-          "FIBT": 2168,
-          "POLYL": 2260
-        },
-        "polyolsSourceVerified": true,
-        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
-        "per100g": {
-          "carbohydrate": 4.8,
-          "fibre": 1.2,
-          "polyols": 0,
-          "protein": 1.25,
-          "fat": 0.1
-        }
-      }
+      "item": "hienonnettua keltasipulia",
+      "excludedReason": "Koko annoksen laskennan lähdenäyttö on keskeneräinen."
     },
     {
-      "item": "noin 2 cm pitkä pala tuoretta inkivääriä",
       "amount": 1,
       "unit": "kpl",
-      "state": "as listed in AFCD: Ginger, peeled, fresh, raw",
-      "matchEvidence": "AFCD Ginger, peeled, fresh, raw.",
-      "gramsPerUnit": 15,
-      "conversionEvidence": "Kitchen-measure mass used in this repository: 1 kpl = 15 g. Estimated household measure, not weighed.",
-      "edibleFraction": 1,
-      "edibleEvidence": "The listed amount is taken as the edible amount.",
-      "retainedFraction": 1,
-      "retentionEvidence": "All ingredient mass is counted as eaten; no discarded liquid or trimming is deducted.",
-      "record": {
-        "id": "afcd-F004213-release-3",
-        "name": "Ginger, peeled, fresh, raw",
-        "sourceUrl": "https://www.foodstandards.gov.au/science-data/monitoringnutrition/afcd",
-        "retrievedAt": "2026-10-24",
-        "licence": "FSANZ AFCD Release 3; CC BY-SA 3.0 Australia; Australian data limitation applies",
-        "state": "as listed in AFCD: Ginger, peeled, fresh, raw",
-        "basis": "per100g-as-sold",
-        "carbohydrateDefinition": "EU_AVAILABLE",
-        "polyolsSourceVerified": true,
-        "polyolsEvidence": "AFCD paired available carbohydrate with/without sugar alcohols",
-        "per100g": {
-          "carbohydrate": 4.8,
-          "fibre": 2.8,
-          "polyols": 0,
-          "protein": 0.8,
-          "fat": 0.4
-        }
-      }
+      "item": "noin 2 cm pitkä pala tuoretta inkivääriä",
+      "excludedReason": "Koko annoksen laskennan lähdenäyttö on keskeneräinen."
     },
     {
-      "item": "valkosipulinkynttä",
       "amount": 2,
       "unit": "kpl",
-      "state": "as listed in AFCD: Garlic, peeled, fresh, raw",
-      "matchEvidence": "AFCD Garlic, peeled, fresh, raw.",
-      "gramsPerUnit": 3,
-      "conversionEvidence": "Kitchen-measure mass used in this repository: 1 kpl = 3 g. Estimated household measure, not weighed.",
-      "edibleFraction": 1,
-      "edibleEvidence": "The listed amount is taken as the edible amount.",
-      "retainedFraction": 1,
-      "retentionEvidence": "All ingredient mass is counted as eaten; no discarded liquid or trimming is deducted.",
-      "record": {
-        "id": "afcd-F004193-release-3",
-        "name": "Garlic, peeled, fresh, raw",
-        "sourceUrl": "https://www.foodstandards.gov.au/science-data/monitoringnutrition/afcd",
-        "retrievedAt": "2026-10-24",
-        "licence": "FSANZ AFCD Release 3; CC BY-SA 3.0 Australia; Australian data limitation applies",
-        "state": "as listed in AFCD: Garlic, peeled, fresh, raw",
-        "basis": "per100g-as-sold",
-        "carbohydrateDefinition": "EU_AVAILABLE",
-        "polyolsSourceVerified": true,
-        "polyolsEvidence": "AFCD paired available carbohydrate with/without sugar alcohols",
-        "per100g": {
-          "carbohydrate": 10.2,
-          "fibre": 16.9,
-          "polyols": 0,
-          "protein": 6.1,
-          "fat": 2.8
-        }
-      }
+      "item": "valkosipulinkynttä",
+      "excludedReason": "Koko annoksen laskennan lähdenäyttö on keskeneräinen."
     },
     {
-      "item": "vihreä chili",
       "amount": 1,
       "unit": "kpl",
-      "state": "as listed in AFCD: Chilli (chili), green, raw",
-      "matchEvidence": "AFCD Chilli (chili), green, raw.",
-      "gramsPerUnit": 8,
-      "conversionEvidence": "Mass set for this recipe: 1 kpl = 8 g. Estimated household measure, not weighed.",
-      "edibleFraction": 1,
-      "edibleEvidence": "The listed amount is taken as the edible amount.",
-      "retainedFraction": 1,
-      "retentionEvidence": "All ingredient mass is counted as eaten; no discarded liquid or trimming is deducted.",
-      "record": {
-        "id": "afcd-F002896-release-3",
-        "name": "Chilli (chili), green, raw",
-        "sourceUrl": "https://www.foodstandards.gov.au/science-data/monitoringnutrition/afcd",
-        "retrievedAt": "2026-10-24",
-        "licence": "FSANZ AFCD Release 3; CC BY-SA 3.0 Australia; Australian data limitation applies",
-        "state": "as listed in AFCD: Chilli (chili), green, raw",
-        "basis": "per100g-as-sold",
-        "carbohydrateDefinition": "EU_AVAILABLE",
-        "polyolsSourceVerified": true,
-        "polyolsEvidence": "AFCD paired available carbohydrate with/without sugar alcohols",
-        "per100g": {
-          "carbohydrate": 1,
-          "fibre": 12.9,
-          "polyols": 0,
-          "protein": 2.8,
-          "fat": 0.3
-        }
-      }
+      "item": "vihreä chili",
+      "excludedReason": "Koko annoksen laskennan lähdenäyttö on keskeneräinen."
     },
     {
-      "item": "rypsiöljyä",
       "amount": 37.5,
       "unit": "ml",
-      "state": "IND",
-      "matchEvidence": "Fineli 541 RUOKAÖLJY KESKIARVO, 87 % RYPSI- 8 % AURINGONKUKKA- JA 5% OLIIVIÖLJY. Rapeseed-based cooking oil.",
-      "gramsPerUnit": 0.9,
-      "conversionEvidence": "Fineli portion mass: 1 ml = 0.9 g. Estimated household measure, not weighed.",
-      "edibleFraction": 1,
-      "edibleEvidence": "The listed amount is taken as the edible amount.",
-      "retainedFraction": 1,
-      "retentionEvidence": "All listed fat is counted as eaten. Fat left in the pan or dish is an unmeasured loss.",
-      "record": {
-        "id": "fineli-541-release-20",
-        "name": "RUOKAÖLJY KESKIARVO, 87 % RYPSI- 8 % AURINGONKUKKA- JA 5% OLIIVIÖLJY",
-        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/541",
-        "retrievedAt": "2026-10-24",
-        "licence": "THL, Fineli Release 20, CC BY 4.0",
-        "state": "IND",
-        "basis": "per100g-edible",
-        "carbohydrateDefinition": "EU_AVAILABLE",
-        "componentValues": {
-          "CHO": 0,
-          "FIBT": 0,
-          "POLYL": 0
-        },
-        "componentIds": {
-          "CHO": 2034,
-          "FIBT": 2168,
-          "POLYL": 2260
-        },
-        "polyolsSourceVerified": true,
-        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
-        "per100g": {
-          "carbohydrate": 0,
-          "fibre": 0,
-          "polyols": 0,
-          "protein": 0,
-          "fat": 99.9
-        }
-      }
+      "item": "rypsiöljyä",
+      "excludedReason": "Koko annoksen laskennan lähdenäyttö on keskeneräinen."
     },
     {
-      "item": "tomaatteja",
       "amount": 250,
       "unit": "g",
-      "state": "RAW",
-      "matchEvidence": "Fineli 352 TOMAATTI.",
-      "edibleFraction": 1,
-      "edibleEvidence": "The listed amount is taken as the edible amount.",
-      "retainedFraction": 1,
-      "retentionEvidence": "All ingredient mass is counted as eaten; no discarded liquid or trimming is deducted.",
-      "record": {
-        "id": "fineli-352-release-20",
-        "name": "TOMAATTI",
-        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/352",
-        "retrievedAt": "2026-10-24",
-        "licence": "THL, Fineli Release 20, CC BY 4.0",
-        "state": "RAW",
-        "basis": "per100g-edible",
-        "carbohydrateDefinition": "EU_AVAILABLE",
-        "componentValues": {
-          "CHO": 3.45,
-          "FIBT": 0.4,
-          "POLYL": 0
-        },
-        "componentIds": {
-          "CHO": 2034,
-          "FIBT": 2168,
-          "POLYL": 2260
-        },
-        "polyolsSourceVerified": true,
-        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
-        "per100g": {
-          "carbohydrate": 3.45,
-          "fibre": 0.4,
-          "polyols": 0,
-          "protein": 0.55,
-          "fat": 0.3
-        }
-      }
+      "item": "tomaatteja",
+      "excludedReason": "Koko annoksen laskennan lähdenäyttö on keskeneräinen."
     },
     {
-      "item": "garam masalaa",
       "amount": 0.75,
       "unit": "tl",
-      "state": "excluded",
-      "matchEvidence": "No complete composition row is used for 'garam masalaa' (small seasoning amount).",
-      "edibleFraction": 1,
-      "edibleEvidence": "Ingredient basis is the documented edible amount",
-      "retainedFraction": 1,
-      "retentionEvidence": "All ingredient mass is included; no discarded cooking liquid or fat",
-      "excludedReason": "Small seasoning amount without a complete composition row",
-      "omissionImpactUpperBoundPerServing": {
-        "kcal": 3.375,
-        "netCarbohydrate": 0.375,
-        "totalCarbohydrate": 0.375,
-        "protein": 0.375,
-        "fat": 0.375
-      },
-      "omissionImpactEvidence": "Mass bound: 1.5 g in the whole recipe, 0.375 g per serving. Each macronutrient is at most the full mass, and energy at most 9 kcal/g."
+      "item": "garam masalaa",
+      "excludedReason": "Koko annoksen laskennan lähdenäyttö on keskeneräinen."
     },
     {
-      "item": "suolaa",
       "amount": 1,
       "unit": "tl",
-      "state": "excluded",
-      "matchEvidence": "Salt contains none of the four macronutrients.",
-      "edibleFraction": 1,
-      "edibleEvidence": "Ingredient basis is the documented edible amount",
-      "retainedFraction": 1,
-      "retentionEvidence": "All ingredient mass is included; no discarded cooking liquid or fat",
-      "excludedReason": "Salt",
-      "omissionImpactUpperBoundPerServing": {
-        "kcal": 0,
-        "netCarbohydrate": 0,
-        "totalCarbohydrate": 0,
-        "protein": 0,
-        "fat": 0
-      },
-      "omissionImpactEvidence": "Contains no carbohydrate, fibre, polyols, protein or fat."
+      "item": "suolaa",
+      "excludedReason": "Koko annoksen laskennan lähdenäyttö on keskeneräinen."
     },
     {
-      "item": "vettä",
       "amount": 360,
       "unit": "ml",
-      "state": "excluded",
-      "matchEvidence": "Water contains none of the four macronutrients.",
-      "edibleFraction": 1,
-      "edibleEvidence": "Ingredient basis is the documented edible amount",
-      "retainedFraction": 1,
-      "retentionEvidence": "All ingredient mass is included; no discarded cooking liquid or fat",
-      "excludedReason": "Water",
-      "omissionImpactUpperBoundPerServing": {
-        "kcal": 0,
-        "netCarbohydrate": 0,
-        "totalCarbohydrate": 0,
-        "protein": 0,
-        "fat": 0
-      },
-      "omissionImpactEvidence": "Contains no carbohydrate, fibre, polyols, protein or fat."
+      "item": "vettä",
+      "excludedReason": "Koko annoksen laskennan lähdenäyttö on keskeneräinen."
     }
-  ]
+  ],
+  "publicationStatus": "WITHHELD_SOURCE_INCOMPLETE",
+  "withholdingReason": "7.2dl kypsien valutettujen säilykekikherneiden massa, 11dl ilmavasti mitatun pinaatin massa, 2cm inkiväärin syötävä massa ja mausteseoksen koostumus.",
+  "batchId": "batch-33312"
 }

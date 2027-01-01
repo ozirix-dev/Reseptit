@@ -87,4 +87,4 @@ Kardemummadoftande bulldeg rullas kring en kanelfyllning. Bullarna toppas med p�
 - Innehåller vete, mjölk och ägg.
 - Vertailulähde / Reference: https://www.martat.fi/reseptit/korvapuustit/
 
-- Det gick inte att fastställa tillförlitliga näringsvärden per portion.
+- Tillgängliga näringsvärden per portion är uppskattningar utifrån ingredienserna.

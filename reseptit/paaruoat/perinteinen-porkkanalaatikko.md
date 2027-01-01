@@ -80,4 +80,4 @@ Porkkanasose ja maitoinen riisipuuro sekoitetaan ja paistetaan vuoassa. Muskotti
 - Sisältää maitoa ja kananmunaa.
 - Vertailulähteet (eri valmistusversioita): https://www.martat.fi/reseptit/porkkanalaatikko/ ja / and https://www.k-ruoka.fi/reseptit/porkkanalaatikko-soseesta
 
-- Annoksen ravintoarvoja ei voitu määrittää luotettavasti.
+- Saatavilla olevat ravintoarvot ovat ainesosiin perustuvia arvioita annosta kohti.

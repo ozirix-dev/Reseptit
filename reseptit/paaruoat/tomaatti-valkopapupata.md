@@ -65,4 +65,4 @@ Tölkkipavut tekevät tomaattipadasta nopean. Oregano ja valkosipuli maustavat k
 - Punnitse pavut vasta huuhtelun ja valutuksen jälkeen.
 - Valmistuksen vertailulähde: https://www.k-ruoka.fi/reseptit/helppo-papupata
 
-- Annoksen ravintoarvoja ei voitu määrittää luotettavasti.
+- Saatavilla olevat ravintoarvot ovat ainesosiin perustuvia arvioita annosta kohti.

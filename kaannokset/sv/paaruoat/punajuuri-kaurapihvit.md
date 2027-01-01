@@ -60,4 +60,4 @@ Kokta rödbetor ger biffarna färg och havregrynen binder smeten. Receptet ger c
 - Innehåller havre och ägg.
 - Jämförelsekälla för tillagningen: https://www.martat.fi/reseptit/kauraiset-kasvispihvit/
 
-- Det gick inte att fastställa tillförlitliga näringsvärden per portion.
+- Tillgängliga näringsvärden per portion är uppskattningar utifrån ingredienserna.

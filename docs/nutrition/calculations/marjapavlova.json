@@ -15,11 +15,11 @@
       "state": "RAW",
       "matchEvidence": "Fineli 852 KANANMUNAN VALKUAINEN, 66 % KANANMUNAN MASSASTA.",
       "gramsPerUnit": 1.03,
-      "conversionEvidence": "Kitchen-measure mass used in this repository: 1 ml = 1.03 g. Estimated household measure, not weighed.",
+      "conversionEvidence": "Estimated mass of this kitchen measure: 1 ml = 1.03 g. Estimated household measure, not weighed.",
       "edibleFraction": 1,
       "edibleEvidence": "The listed amount is taken as the edible amount.",
       "retainedFraction": 1,
-      "retentionEvidence": "All ingredient mass is counted as eaten; no discarded liquid or trimming is deducted.",
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a raw-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
       "record": {
         "id": "fineli-852-release-20",
         "name": "KANANMUNAN VALKUAINEN, 66 % KANANMUNAN MASSASTA",
@@ -59,7 +59,7 @@
       "edibleFraction": 1,
       "edibleEvidence": "The listed amount is taken as the edible amount.",
       "retainedFraction": 1,
-      "retentionEvidence": "All ingredient mass is counted as eaten; no discarded liquid or trimming is deducted.",
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a raw-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
       "record": {
         "id": "fineli-1-release-20",
         "name": "SOKERI",
@@ -101,7 +101,7 @@
       "edibleFraction": 1,
       "edibleEvidence": "The listed amount is taken as the edible amount.",
       "retainedFraction": 1,
-      "retentionEvidence": "All ingredient mass is counted as eaten; no discarded liquid or trimming is deducted.",
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a raw-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
       "record": {
         "id": "fineli-11557-release-20",
         "name": "TÄYSMEHU, SITRUUNATÄYSMEHU, LAIMENTAMATON",
@@ -143,7 +143,7 @@
       "edibleFraction": 1,
       "edibleEvidence": "The listed amount is taken as the edible amount.",
       "retainedFraction": 1,
-      "retentionEvidence": "All ingredient mass is counted as eaten; no discarded liquid or trimming is deducted.",
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a raw-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
       "record": {
         "id": "fineli-27-release-20",
         "name": "JAUHO, MAISSITÄRKKELYS",
@@ -183,7 +183,7 @@
       "edibleFraction": 1,
       "edibleEvidence": "The listed amount is taken as the edible amount.",
       "retainedFraction": 1,
-      "retentionEvidence": "All ingredient mass is counted as eaten; no discarded liquid or trimming is deducted.",
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a raw-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
       "record": {
         "id": "afcd-F008952-release-3",
         "name": "Strawberry, raw",
@@ -213,7 +213,7 @@
       "edibleFraction": 1,
       "edibleEvidence": "The listed amount is taken as the edible amount.",
       "retainedFraction": 1,
-      "retentionEvidence": "All ingredient mass is counted as eaten; no discarded liquid or trimming is deducted.",
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a raw-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
       "record": {
         "id": "afcd-F007619-release-3",
         "name": "Raspberry, raw",
@@ -241,11 +241,11 @@
       "state": "as listed in AFCD: Sugar, white, icing",
       "matchEvidence": "AFCD Sugar, white, icing.",
       "gramsPerUnit": 8,
-      "conversionEvidence": "Kitchen-measure mass used in this repository: 1 rkl = 8 g. Estimated household measure, not weighed.",
+      "conversionEvidence": "Estimated mass of this kitchen measure: 1 rkl = 8 g. Estimated household measure, not weighed.",
       "edibleFraction": 1,
       "edibleEvidence": "The listed amount is taken as the edible amount.",
       "retainedFraction": 1,
-      "retentionEvidence": "All ingredient mass is counted as eaten; no discarded liquid or trimming is deducted.",
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a raw-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
       "record": {
         "id": "afcd-F008980-release-3",
         "name": "Sugar, white, icing",
@@ -277,7 +277,7 @@
       "edibleFraction": 1,
       "edibleEvidence": "The listed amount is taken as the edible amount.",
       "retainedFraction": 1,
-      "retentionEvidence": "All ingredient mass is counted as eaten; no discarded liquid or trimming is deducted.",
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a raw-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
       "record": {
         "id": "fineli-11557-release-20",
         "name": "TÄYSMEHU, SITRUUNATÄYSMEHU, LAIMENTAMATON",
@@ -317,7 +317,7 @@
       "edibleFraction": 1,
       "edibleEvidence": "The listed amount is taken as the edible amount.",
       "retainedFraction": 1,
-      "retentionEvidence": "All ingredient mass is counted as eaten; no discarded liquid or trimming is deducted.",
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a raw-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
       "record": {
         "id": "fineli-628-release-20",
         "name": "CREME FRAICHE, RANSKANKERMA, RASVAA 28 %",
@@ -357,7 +357,7 @@
       "edibleFraction": 1,
       "edibleEvidence": "The listed amount is taken as the edible amount.",
       "retainedFraction": 1,
-      "retentionEvidence": "All ingredient mass is counted as eaten; no discarded liquid or trimming is deducted.",
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a raw-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
       "record": {
         "id": "afcd-F008980-release-3",
         "name": "Sugar, white, icing",
@@ -385,11 +385,11 @@
       "state": "as listed in AFCD: Vanilla bean extract",
       "matchEvidence": "AFCD Vanilla bean extract.",
       "gramsPerUnit": 4.2,
-      "conversionEvidence": "Kitchen-measure mass used in this repository: 1 tl = 4.2 g. Estimated household measure, not weighed.",
+      "conversionEvidence": "Estimated mass of this kitchen measure: 1 tl = 4.2 g. Estimated household measure, not weighed.",
       "edibleFraction": 1,
       "edibleEvidence": "The listed amount is taken as the edible amount.",
       "retainedFraction": 1,
-      "retentionEvidence": "All ingredient mass is counted as eaten; no discarded liquid or trimming is deducted.",
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a raw-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
       "record": {
         "id": "afcd-F009350-release-3",
         "name": "Vanilla bean extract",

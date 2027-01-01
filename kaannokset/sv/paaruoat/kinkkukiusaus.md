@@ -71,4 +71,4 @@ En krämig finsk vardagsrätt i ugn med potatisstrimlor, rökt kokt skinka, lök
 - Innehåller mjölk. Kontrollera skinkans innehåll och eventuella andra allergener på förpackningen. Glutenfrihet har inte granskats.
 - Kyl den färdiga rätten snabbt i grunda kärl och förvara i kylskåp under +6 °C.
 - Jämförelsekälla: [K-Ruoka kinkkukiusaus](https://www.k-ruoka.fi/reseptit/kinkkukiusaus). Text och mängder har bearbetats självständigt för Recipavo.
-- Bilden är en AI-genererad illustration. Recipavo har tagit fram receptet redaktionellt och har inte provlagat det i eget kök. Näringsvärden i siffror utelämnas eftersom en godkänd beräkning saknas. Glykemisk belastning är inte fastställd.
+- Bilden är en AI-genererad illustration. Recipavo har tagit fram receptet redaktionellt och har inte provlagat det i eget kök. Tillgängliga näringsvärden per portion är uppskattningar utifrån ingredienserna. Glykemisk belastning är inte fastställd.

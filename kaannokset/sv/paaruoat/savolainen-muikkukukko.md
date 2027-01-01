@@ -77,4 +77,4 @@ Små siklöjor och sidfläsk tillagas långsamt inuti ett tjockt rågskal. Skär
 
 [Utbildningsstyrelsens övningsrecept](https://www.oph.fi/sites/default/files/documents/kalasta-on-moneksi.pdf) · [Livsmedelsverkets råd om tillagning av kött](https://www.ruokavirasto.fi/elintarvikkeet/ohjeita-kuluttajille/kasittely-ja-sailyttaminen/hygienia-kotikeittiossa/liha/) · [förvaring av mat](https://www.ruokavirasto.fi/elintarvikkeet/ohjeita-kuluttajille/kasittely-ja-sailyttaminen/lampotila/tietoa-elintarvikkeiden-sailytysajoista/)
 
-Näringsvärden och glykemisk belastning har inte fastställts. Bilden är en illustration som har tagits fram för receptet.
+Tillgängliga näringsvärden per portion är uppskattningar utifrån ingredienserna. Glykemisk belastning har inte fastställts. Bilden är en illustration som har tagits fram för receptet.

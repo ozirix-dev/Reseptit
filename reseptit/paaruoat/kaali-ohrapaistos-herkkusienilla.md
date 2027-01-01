@@ -66,4 +66,4 @@ Herkkusienet ja ohrasuurimot tekevät pehmeäksi hautuneesta kaaliuuniruoasta ru
 - Sisältää ohraa ja maitoa.
 - Valmistuksen vertailulähde: https://www.martat.fi/reseptit/kasviskaalilaatikko/
 
-- Annoksen ravintoarvoja ei voitu määrittää luotettavasti.
+- Saatavilla olevat ravintoarvot ovat ainesosiin perustuvia arvioita annosta kohti.

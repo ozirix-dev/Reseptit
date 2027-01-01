@@ -81,4 +81,4 @@ Perinteinen suomalainen uuniruoka.
 - Sisältää kalaa, maitoa ja kananmunaa.
 - Valmistuksen vertailulähde / Reference: https://www.k-ruoka.fi/reseptit/lohi-perunalaatikko
 
-- Annoksen ravintoarvoja ei voitu määrittää luotettavasti.
+- Saatavilla olevat ravintoarvot ovat ainesosiin perustuvia arvioita annosta kohti.

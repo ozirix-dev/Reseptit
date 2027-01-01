@@ -53,6 +53,6 @@ Tunn gurka och wakame smaksätts med sötsyrlig risvinäger.
 
 ## Anteckningar
 
-- Näringsvärden utelämnas eftersom näringsdata för alla ingredienser inte har kunnat verifieras.
+- Tillgängliga näringsvärden per portion är uppskattningar utifrån ingredienserna.
 - En tillförlitlig uppskattning av glykemisk belastning är inte tillgänglig.
 - Bilden är en AI-genererad illustration. [Receptkälla](https://www.justonecookbook.com/sunomono-with-cucumber-and-wakame/)

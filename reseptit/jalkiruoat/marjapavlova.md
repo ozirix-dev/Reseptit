@@ -75,7 +75,7 @@ Rapea marenkikuori, pehmeä sisus ja raikkaat marjat.
 
 - Kokonaisaika 180 min on arvio. Täydellinen jäähtyminen uunissa voi kestää pidempään. Täytä pavlova vasta, kun pohja on täysin jäähtynyt.
 - Sisältää maitoa ja kananmunaa. Käytä pastöroitua, marenkiin soveltuvaa valkuaista. Varmista kypsyys; uuniaika on arvio.
-- Ravintoarvoja ei näytetä, koska laskennan lähtötietoja ei ole vielä vahvistettu. Glykeemistä kuormaa (GK) ei ole määritetty.
+- Saatavilla olevat ravintoarvot ovat ainesosiin perustuvia arvioita annosta kohti. Glykeemistä kuormaa (GK) ei ole määritetty.
 - Vertailulähde: https://www.bbcgoodfood.com/recipes/pavlova
 - Vertailulähde: https://www.munax.fi/proegg/reseptipankki/keskikesan-hedelmapavlova/
 - Vertailulähde: https://www.munax.fi/tuotteet/muut-tuotteet/laitilan-kanatarha-valkuainen/

@@ -87,4 +87,4 @@ Cardamom-scented dough is rolled around a cinnamon filling, then topped with pea
 - Contains wheat, milk and egg.
 - Vertailulähde / Reference: https://www.martat.fi/reseptit/korvapuustit/
 
-- Reliable nutrition values could not be determined for one serving.
+- Available nutrition values are ingredient-based estimates per serving.

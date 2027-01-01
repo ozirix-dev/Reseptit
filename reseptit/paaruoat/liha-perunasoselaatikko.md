@@ -74,5 +74,5 @@ Pehmeä perunamuusi ja sipulilla maustettu, kypsä naudan jauheliha kerrostetaan
 ## Muistiinpanot
 
 - Sisältää maitoa. Kypsennä jauheliha täysin kypsäksi; jäähdytä tähteet nopeasti matalissa astioissa ja säilytä jääkaapissa alle +6 °C:ssa.
-- Kuva on tekoälyllä tehty havainnekuva. Omaa fyysistä kokkivarmistusta tai hyväksyttyä koko reseptin ravintoarvolaskelmaa ei ole tehty. Numeeriset ravintoarvot jätetään pois ja GK on määrittämätön; gluteenittomuusväitettä ei ole hyväksytty.
+- Kuva on tekoälyllä tehty havainnekuva. Omaa fyysistä kokkivarmistusta ei ole tehty. Saatavilla olevat ravintoarvot ovat ainesosiin perustuvia arvioita annosta kohti. GK on määrittämätön; gluteenittomuusväitettä ei ole hyväksytty.
 - Oma, lähteisiin perustuva muunnelma: [K-Ruoka](https://www.k-ruoka.fi/reseptit/liha-perunasoselaatikko) · [Valio](https://www.valio.fi/reseptit/liha-perunasoselaatikko/)

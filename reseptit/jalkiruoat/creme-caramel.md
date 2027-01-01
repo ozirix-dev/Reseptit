@@ -59,6 +59,6 @@ Kylmä munamaitovanukas kumotaan lautaselle meripihkanvärisen karamellikastikke
 ## Muistiinpanot
 
 - Sisältää maitoa ja kananmunaa. Varo kuuman karamellin ja vesihauteen aiheuttamia palovammoja. Älä kosketa karamellia ennen jäähtymistä.
-- Ravintoarvoja ei näytetä, koska laskennan lähtötietoja ei ole vielä vahvistettu. Glykeemistä kuormaa (GK) ei ole määritetty.
+- Saatavilla olevat ravintoarvot ovat ainesosiin perustuvia arvioita annosta kohti. Glykeemistä kuormaa (GK) ei ole määritetty.
 - Vertailulähde: https://www.bbcgoodfood.com/recipes/creme-caramel
 - Vertailulähde: https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures

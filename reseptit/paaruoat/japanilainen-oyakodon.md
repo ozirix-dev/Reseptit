@@ -62,6 +62,6 @@ Sipuli, kana ja muna kypsyvät makeansuolaisessa dashi-liemessä ja tarjotaan ri
 ## Muistiinpanot
 
 - Sisältää kananmunaa, kalaa, soijaa, vehnää.
-- Ravintoarviota ei julkaista, koska kaikkien ainesosien ravintotietoa ei voitu vahvistaa.
+- Saatavilla olevat ravintoarvot ovat ainesosiin perustuvia arvioita annosta kohti.
 - GK-arviota ei voida laskea luotettavasti.
 - Kuva on tekoälyllä luotu havainnekuva. [Valmistuslähde](https://www.justonecookbook.com/oyakodon/)

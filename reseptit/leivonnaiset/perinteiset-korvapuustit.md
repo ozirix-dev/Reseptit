@@ -92,4 +92,4 @@ Kardemummalla maustettu pullataikina kääritään kanelitäytteen ympärille. K
 - Sisältää vehnää, maitoa ja kananmunaa.
 - Vertailulähde / Reference: https://www.martat.fi/reseptit/korvapuustit/
 
-- Annoksen ravintoarvoja ei voitu määrittää luotettavasti.
+- Saatavilla olevat ravintoarvot ovat ainesosiin perustuvia arvioita annosta kohti.

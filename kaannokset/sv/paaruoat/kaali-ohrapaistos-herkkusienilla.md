@@ -67,4 +67,4 @@ Champinjoner och korngryn gör den mjukbakade kålrätten matig.
 - Innehåller korn och mjölk.
 - Jämförelsekälla för tillagningen: https://www.martat.fi/reseptit/kasviskaalilaatikko/
 
-- Det gick inte att fastställa tillförlitliga näringsvärden per portion.
+- Tillgängliga näringsvärden per portion är uppskattningar utifrån ingredienserna.

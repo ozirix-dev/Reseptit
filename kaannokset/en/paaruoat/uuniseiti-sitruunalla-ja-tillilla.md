@@ -60,4 +60,4 @@ Alaska pollock bakes quickly with lemon, dill and oil.
 - Contains fish. Thawing is outside the 35-minute preparation time.
 - Method reference: https://www.k-ruoka.fi/reseptit/pikamarinoitu-uuniseiti
 
-- Reliable nutrition values could not be determined for one serving.
+- Available nutrition values are ingredient-based estimates per serving.

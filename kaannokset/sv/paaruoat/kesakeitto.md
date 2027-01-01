@@ -83,5 +83,5 @@ Nypotatis, morötter, blomkål, ärter och dill blir en mild finsk sommarsoppa m
 ## Anteckningar
 
 - Innehåller mjölk och vete. Servera varm. Kyl rester snabbt i grunda kärl och förvara i kylskåp under +6 °C.
-- Bilden är en AI-genererad illustration. Recipavo har inte provlagat receptet i eget kök. Det finns ingen godkänd näringsberäkning för hela receptet. Den glykemiska belastningen är inte fastställd, och inget påstående om glutenfrihet har godkänts.
+- Bilden är en AI-genererad illustration. Recipavo har inte provlagat receptet i eget kök. Tillgängliga näringsvärden per portion är uppskattningar utifrån ingredienserna. Den glykemiska belastningen är inte fastställd, och inget påstående om glutenfrihet har godkänts.
 - Jämförelsekälla: [Martat](https://www.martat.fi/reseptit/kesakeitto/). Eget bearbetat recept, ingen textkopia.

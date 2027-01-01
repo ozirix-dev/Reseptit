@@ -77,4 +77,4 @@ Small vendace and pork belly cook slowly inside a thick rye crust. Slice the pie
 
 [Finnish National Agency for Education’s teaching recipe](https://www.oph.fi/sites/default/files/documents/kalasta-on-moneksi.pdf) · [Finnish Food Authority’s guidance on cooking meat](https://www.ruokavirasto.fi/elintarvikkeet/ohjeita-kuluttajille/kasittely-ja-sailyttaminen/hygienia-kotikeittiossa/liha/) · [storing food safely](https://www.ruokavirasto.fi/elintarvikkeet/ohjeita-kuluttajille/kasittely-ja-sailyttaminen/lampotila/tietoa-elintarvikkeiden-sailytysajoista/)
 
-Nutrition values and glycemic load have not been determined. The image is an illustration made for this recipe.
+Available nutrition values are ingredient-based estimates per serving. Glycemic load has not been determined. The image is an illustration made for this recipe.

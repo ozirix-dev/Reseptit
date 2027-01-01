@@ -49,6 +49,6 @@ Sitruunan happo hyydyttää makean kerman pehmeäksi, kylmänä tarjoiltavaksi j
 
 - Sisältää maitoa. Älä korvaa kuohukermaa maidolla, sillä vanukas voi jäädä juoksevaksi.
 - Käytä 38-prosenttista kuohukermaa.
-- Ravintoarvoja ei näytetä, koska laskennan lähtötietoja ei ole vielä vahvistettu. Glykeemistä kuormaa (GK) ei ole määritetty.
+- Saatavilla olevat ravintoarvot ovat ainesosiin perustuvia arvioita annosta kohti. Glykeemistä kuormaa (GK) ei ole määritetty.
 - Vertailulähde: https://www.k-ruoka.fi/reseptit/sitruunaposset
 - Vertailulähde: https://www.valio.fi/reseptit/sitruuna-posset/

@@ -76,4 +76,4 @@ Pitkä haudutus kypsentää pienet muikut ja siankyljen paksun ruiskuoren sisäl
 
 Ohje on sovellettu [Opetushallituksen harjoitusohjeesta](https://www.oph.fi/sites/default/files/documents/kalasta-on-moneksi.pdf). Kypsennysraja ja tähteiden käsittely perustuvat Ruokaviraston [lihaohjeeseen](https://www.ruokavirasto.fi/elintarvikkeet/ohjeita-kuluttajille/kasittely-ja-sailyttaminen/hygienia-kotikeittiossa/liha/) ja [säilytysohjeeseen](https://www.ruokavirasto.fi/elintarvikkeet/ohjeita-kuluttajille/kasittely-ja-sailyttaminen/lampotila/tietoa-elintarvikkeiden-sailytysajoista/).
 
-Ravintoarvoja ei ole määritetty. **GK ei ole määritetty.** Kuva on reseptiä varten tehty kuvitus.
+Saatavilla olevat ravintoarvot ovat ainesosiin perustuvia arvioita annosta kohti. **GK ei ole määritetty.** Kuva on reseptiä varten tehty kuvitus.

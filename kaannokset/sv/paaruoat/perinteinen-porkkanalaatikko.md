@@ -75,4 +75,4 @@ Morotspuré och risgrynsgröt gräddas tillsammans i den här finska julrätten,
 - Innehåller mjölk och ägg.
 - Jämförelsekällor (olika receptvarianter): https://www.martat.fi/reseptit/porkkanalaatikko/ ja / and https://www.k-ruoka.fi/reseptit/porkkanalaatikko-soseesta
 
-- Det gick inte att fastställa tillförlitliga näringsvärden per portion.
+- Tillgängliga näringsvärden per portion är uppskattningar utifrån ingredienserna.

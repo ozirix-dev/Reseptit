@@ -75,4 +75,4 @@ Carrot purée and milky rice porridge are baked together in this Finnish Christm
 - Contains milk and egg.
 - Comparison sources (different recipe versions): https://www.martat.fi/reseptit/porkkanalaatikko/ ja / and https://www.k-ruoka.fi/reseptit/porkkanalaatikko-soseesta
 
-- Reliable nutrition values could not be determined for one serving.
+- Available nutrition values are ingredient-based estimates per serving.

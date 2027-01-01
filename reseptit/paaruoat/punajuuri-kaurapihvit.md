@@ -59,4 +59,4 @@ Kypsä punajuuri antaa pannupihveille syvän värin ja kaurahiutaleet sitovat ta
 - Sisältää kauraa ja kananmunaa.
 - Valmistuksen vertailulähde: https://www.martat.fi/reseptit/kauraiset-kasvispihvit/
 
-- Annoksen ravintoarvoja ei voitu määrittää luotettavasti.
+- Saatavilla olevat ravintoarvot ovat ainesosiin perustuvia arvioita annosta kohti.

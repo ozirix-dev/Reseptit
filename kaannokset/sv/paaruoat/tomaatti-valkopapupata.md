@@ -66,4 +66,4 @@ Konserverade bönor gör tomatgrytan snabb. Vitlök och oregano smaksätter sås
 - Väg bönorna efter sköljning och avrinning.
 - Jämförelsekälla för tillagningen: https://www.k-ruoka.fi/reseptit/helppo-papupata
 
-- Det gick inte att fastställa tillförlitliga näringsvärden per portion.
+- Tillgängliga näringsvärden per portion är uppskattningar utifrån ingredienserna.

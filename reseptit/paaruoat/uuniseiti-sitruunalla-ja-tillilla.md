@@ -59,4 +59,4 @@ Alaskanseiti kypsyy nopeasti uunissa sitruunan, tillin ja öljyn kanssa.
 - Sisältää kalaa. Sulatusaika ei sisälly 35 minuutin valmistusaikaan.
 - Valmistuksen vertailulähde: https://www.k-ruoka.fi/reseptit/pikamarinoitu-uuniseiti
 
-- Annoksen ravintoarvoja ei voitu määrittää luotettavasti.
+- Saatavilla olevat ravintoarvot ovat ainesosiin perustuvia arvioita annosta kohti.

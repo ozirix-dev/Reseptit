@@ -12,10 +12,10 @@ time_total_min: 30
 difficulty: "helppo"
 main_ingredient: ["herkkusieni","hapankerma"]
 cooking_method: ["haudutus"]
-carbs_net_per_serving_g: 5.72
-carbs_total_per_serving_g: 11.65
-protein_per_serving_g: 5.06
-fat_per_serving_g: 14.93
+carbs_net_per_serving_g: null
+carbs_total_per_serving_g: null
+protein_per_serving_g: null
+fat_per_serving_g: null
 image:
   src: paaruoat/sienistroganoff.webp
   alt: "Viipaloituja sieniä kermaisessa kastikkeessa"

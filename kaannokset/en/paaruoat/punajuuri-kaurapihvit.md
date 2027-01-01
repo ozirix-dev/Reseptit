@@ -60,4 +60,4 @@ Cooked beetroot gives the patties their deep colour and oats bind the mixture. M
 - Contains oats and egg.
 - Method reference: https://www.martat.fi/reseptit/kauraiset-kasvispihvit/
 
-- Reliable nutrition values could not be determined for one serving.
+- Available nutrition values are ingredient-based estimates per serving.

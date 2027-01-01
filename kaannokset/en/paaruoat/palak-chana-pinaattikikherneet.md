@@ -13,10 +13,10 @@ time_total_min: 40
 difficulty: "easy"
 main_ingredient: ["kikherne","pinaatti"]
 cooking_method: ["haudutus"]
-carbs_net_per_serving_g: 23.85
-carbs_total_per_serving_g: 32.51
-protein_per_serving_g: 13.14
-fat_per_serving_g: 12.21
+carbs_net_per_serving_g: null
+carbs_total_per_serving_g: null
+protein_per_serving_g: null
+fat_per_serving_g: null
 image:
   src: paaruoat/palak-chana-pinaattikikherneet.webp
   alt: "Chickpeas in a thick green spinach sauce"

@@ -70,6 +70,6 @@ Ananas och banan mixas med kokosmjölk och lime till en tjock, krämig fruktglas
 - Utifrån ingrediensernas vikt är varje portion cirka 164 g före eventuellt svinn.
 - Använd kokosmjölk, inte en tunn kokosdryck. Kokosmjölkens näringsinnehåll varierar mellan olika produkter.
 - Serveringsbilden visar ananas, lime och kokosflingor. Dessa är valfri garnering och ingår inte i de angivna näringsvärdena eller portionsmängderna.
-- Detta är inte en keto- eller lågkolhydratdessert. Ett numeriskt värde för glykemisk belastning har inte fastställts. Saknade näringsvärden får inte tolkas som noll.
+- Detta är inte en keto- eller lågkolhydratdessert. Ett numeriskt värde för glykemisk belastning har inte fastställts.
 - Ursprunglig tillagningsidé: [Smart Tips Facebook-video](https://www.facebook.com/reel/1703813614507191). Ingrediensmängderna och portionsindelningen har standardiserats redaktionellt. Alla grammängder har inte kunnat verifieras från videon. Receptet har inte tillagats i Recipavos eget provkök.
 - Bilden är en AI-genererad illustration, inte ett fotografi av en portion som tillagats i Recipavos provkök.

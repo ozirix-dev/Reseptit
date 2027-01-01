@@ -63,6 +63,6 @@ Kyckling, lök och ägg kokas i en sötsalt dashibuljong och serveras över ris.
 ## Anteckningar
 
 - Innehåller ägg, fisk, soja, vete.
-- Näringsvärden utelämnas eftersom näringsdata för alla ingredienser inte har kunnat verifieras.
+- Tillgängliga näringsvärden per portion är uppskattningar utifrån ingredienserna.
 - En tillförlitlig uppskattning av glykemisk belastning är inte tillgänglig.
 - Bilden är en AI-genererad illustration. [Receptkälla](https://www.justonecookbook.com/oyakodon/)

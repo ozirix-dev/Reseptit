@@ -60,4 +60,4 @@ Alaska pollock bakas snabbt i ugnen med citron, dill och olja.
 - Innehåller fisk. Upptining ingår inte i tillagningstiden på 35 minuter.
 - Jämförelsekälla för tillagningen: https://www.k-ruoka.fi/reseptit/pikamarinoitu-uuniseiti
 
-- Det gick inte att fastställa tillförlitliga näringsvärden per portion.
+- Tillgängliga näringsvärden per portion är uppskattningar utifrån ingredienserna.

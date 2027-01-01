@@ -4,6 +4,9 @@
   "scope": "Puuttuvien makroarvojen täydennys, erä 2/3. Yhdistelmätietueet ja niiden perusteet ovat laskelmatiedostoissa.",
   "recipes": [
     {
+      "recipeId": "hernepestopasta"
+    },
+    {
       "recipeId": "japanilainen-oyakodon"
     },
     {
@@ -22,9 +25,6 @@
       "recipeId": "okramuhennos-tomaateilla"
     },
     {
-      "recipeId": "palak-chana-pinaattikikherneet"
-    },
-    {
       "recipeId": "perinteinen-lohilaatikko"
     },
     {
@@ -38,9 +38,6 @@
     },
     {
       "recipeId": "punajuuri-kaurapihvit"
-    },
-    {
-      "recipeId": "sienistroganoff"
     },
     {
       "recipeId": "sitruuna-valkopapupasta"

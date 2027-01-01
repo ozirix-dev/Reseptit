@@ -62,6 +62,6 @@ Vaniljainen kermavanukas ja ohut rapsahtava karamellipinta.
 
 - Kokonaisaika 240 min on arvio. Paisto ja jäähdytys voivat pidentää aikaa. Anna vanukkaiden olla jääkaapissa vähintään 3 tuntia.
 - Sisältää maitoa ja kananmunaa. Käytä vain keittiöpolttimeksi tarkoitettua välinettä valmistajan ohjeella.
-- Ravintoarvoja ei näytetä, koska laskennan lähtötietoja ei ole vielä vahvistettu. Glykeemistä kuormaa (GK) ei ole määritetty.
+- Saatavilla olevat ravintoarvot ovat ainesosiin perustuvia arvioita annosta kohti. Glykeemistä kuormaa (GK) ei ole määritetty.
 - Vertailulähde: https://www.valio.fi/reseptit/creme-brulee/
 - Vertailulähde: https://www.bbcgoodfood.com/recipes/cambridge-burnt-creams

@@ -76,4 +76,4 @@ A traditional Finnish oven dish.
 - Contains fish, milk and eggs.
 - Valmistuksen vertailulähde / Reference: https://www.k-ruoka.fi/reseptit/lohi-perunalaatikko
 
-- Reliable nutrition values could not be determined for one serving.
+- Available nutrition values are ingredient-based estimates per serving.

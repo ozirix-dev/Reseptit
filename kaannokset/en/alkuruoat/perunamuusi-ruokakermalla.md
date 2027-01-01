@@ -51,4 +51,4 @@ Floury potatoes and warm cooking cream make a fluffy mash. Serve it with dishes 
 - Contains milk. Drain and discard the cooking water.
 - Method reference: https://www.valio.fi/reseptit/perunamuusi-ruokakermalla/
 
-- Reliable nutrition values could not be determined for one serving.
+- Available nutrition values are ingredient-based estimates per serving.

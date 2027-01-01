@@ -56,6 +56,6 @@ Ananaksesta, banaanista, kookosmaidosta ja limetistä syntyy paksu, kermainen he
 - Neljän annoksen koko on raaka-ainemassasta laskettuna noin 164 g annosta kohti ennen hävikkiä.
 - Käytä nimenomaan kookosmaitoa, älä ohutta kookosjuomaa. Kookosmaidon ravintosisältö vaihtelee tuotteen mukaan.
 - Tarjoilukuvassa on ananasta, limeä ja kookoshiutaleita. Ne ovat valinnaisia koristeita eivätkä kuulu ilmoitettuihin ravinto- tai annosmääriin.
-- Tämä ei ole keto- eikä vähähiilihydraattinen jälkiruoka. Numeerinen GK on määrittämättä; puuttuvia ravintoarvoja ei tulkita nolliksi.
+- Tämä ei ole keto- eikä vähähiilihydraattinen jälkiruoka. Numeerinen GK on määrittämättä.
 - Alkuperäinen valmistusidea: [Smart Tipsin Facebook-video](https://www.facebook.com/reel/1703813614507191). Ainemäärät ja annosjako on vakioitu toimituksellisesti; kaikki grammamäärät eivät ole videosta varmistettuja. Reseptiä ei ole valmistettu Recipavon omassa koekeittiössä.
 - Kuva on tekoälyllä luotu havainnekuva, ei valokuva Recipavon koekeittiössä valmistetusta annoksesta.

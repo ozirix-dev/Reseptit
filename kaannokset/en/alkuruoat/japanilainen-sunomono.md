@@ -53,6 +53,6 @@ Thin cucumbers and wakame are dressed with sweet-sour rice vinegar.
 
 ## Notes
 
-- Nutrition values are withheld because a complete set of ingredient data could not be verified.
+- Available nutrition values are ingredient-based estimates per serving.
 - A reliable glycemic load estimate is not available.
 - The image is an AI-generated illustration. [Recipe source](https://www.justonecookbook.com/sunomono-with-cucumber-and-wakame/)

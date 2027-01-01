@@ -77,4 +77,4 @@ fat_per_serving_g: 22.13
 
 [แบบฝึกหัดการทำอาหารของสำนักงานการศึกษาแห่งชาติฟินแลนด์](https://www.oph.fi/sites/default/files/documents/kalasta-on-moneksi.pdf) · [คำแนะนำของสำนักงานอาหารฟินแลนด์เรื่องการปรุงเนื้อ](https://www.ruokavirasto.fi/elintarvikkeet/ohjeita-kuluttajille/kasittely-ja-sailyttaminen/hygienia-kotikeittiossa/liha/) · [การเก็บรักษาอาหาร](https://www.ruokavirasto.fi/elintarvikkeet/ohjeita-kuluttajille/kasittely-ja-sailyttaminen/lampotila/tietoa-elintarvikkeiden-sailytysajoista/)
 
-ยังไม่ได้กำหนดค่าทางโภชนาการและค่าภาระน้ำตาล ภาพเป็นภาพประกอบที่จัดทำขึ้นสำหรับสูตรนี้
+ข้อมูลโภชนาการที่แสดงเป็นค่าประมาณต่อหนึ่งที่จากส่วนผสม ยังไม่ได้กำหนดค่าภาระน้ำตาล ภาพเป็นภาพประกอบที่จัดทำขึ้นสำหรับสูตรนี้

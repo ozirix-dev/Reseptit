@@ -67,4 +67,4 @@ Button mushrooms and barley make this soft-baked cabbage dish substantial enough
 - Contains barley and milk.
 - Method reference: https://www.martat.fi/reseptit/kasviskaalilaatikko/
 
-- Reliable nutrition values could not be determined for one serving.
+- Available nutrition values are ingredient-based estimates per serving.

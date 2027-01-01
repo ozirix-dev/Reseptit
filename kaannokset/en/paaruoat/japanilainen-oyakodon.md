@@ -63,6 +63,6 @@ Chicken, onion and egg cook in a sweet-savoury dashi broth and are served over r
 ## Notes
 
 - Contains egg, fish, soy, wheat.
-- Nutrition values are withheld because a complete set of ingredient data could not be verified.
+- Available nutrition values are ingredient-based estimates per serving.
 - A reliable glycemic load estimate is not available.
 - The image is an AI-generated illustration. [Recipe source](https://www.justonecookbook.com/oyakodon/)

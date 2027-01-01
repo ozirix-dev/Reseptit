@@ -88,5 +88,5 @@ Uudet perunat, porkkanat, kukkakaali, herneet ja tilli kypsyvät kesäkeitoksi l
 ## Muistiinpanot
 
 - Sisältää maitoa ja vehnää. Tarjoa kuumana. Jäähdytä tähteet nopeasti matalissa astioissa ja säilytä jääkaapissa alle +6 °C:ssa.
-- Kuva on tekoälyllä tuotettu havainnekuva; resepti on toimituksellisesti laadittu. Omaa fyysistä valmistustestiä tai hyväksyttyä koko reseptin ravintolaskentaa ei ole tehty. GK on määrittämätön, eikä gluteenittomuusväitettä ole hyväksytty.
+- Kuva on tekoälyllä tuotettu havainnekuva; resepti on toimituksellisesti laadittu. Omaa fyysistä valmistustestiä ei ole tehty. Saatavilla olevat ravintoarvot ovat ainesosiin perustuvia arvioita annosta kohti. GK on määrittämätön, eikä gluteenittomuusväitettä ole hyväksytty.
 - Lähdevertailu: [Martat](https://www.martat.fi/reseptit/kesakeitto/). Oma, muokattu annosresepti, ei lähdetekstin kopio.

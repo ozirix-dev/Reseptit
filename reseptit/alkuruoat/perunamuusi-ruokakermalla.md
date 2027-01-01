@@ -50,4 +50,4 @@ Kuohkea muusi syntyy jauhoisesta perunasta ja lämpimästä ruokakermasta. Muusi
 - Sisältää maitoa. Keitinvesi valutetaan pois eikä kuulu annokseen.
 - Valmistuksen vertailulähde: https://www.valio.fi/reseptit/perunamuusi-ruokakermalla/
 
-- Annoksen ravintoarvoja ei voitu määrittää luotettavasti.
+- Saatavilla olevat ravintoarvot ovat ainesosiin perustuvia arvioita annosta kohti.
