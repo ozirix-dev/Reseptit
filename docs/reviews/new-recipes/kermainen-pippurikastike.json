@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "kermainen-pippurikastike",
   "source_path": "reseptit/alkuruoat/kermainen-pippurikastike.md",
-  "source_sha256": "17c3b9b9b8418d67adfc8ab007b7079dbe3458c5e75011f674630ed5c9ac5d1a",
+  "source_sha256": "237c8012289ab8d205908cc56b36c3fa2970179714fda739c2122c137c55fca1",
   "decision": "approved",
   "reviewed_by": "Chat-2",
   "reviewed_at": "2026-11-25",
@@ -38,7 +38,7 @@
     },
     "nutrition": {
       "status": "pass",
-      "notes": "Kanoninen laskenta tarkistettu. Lihaliemen ja Dijon-sinapin EU-merkinnöistä puuttuu varmennettu polyolimäärä. Proteiini ja rasva kattavat kaikki ainekset. Chat-2 vahvisti annosarvion ja pidätysten rajauksen tälle katselmoidulle versiolle."
+      "notes": "Makroarvot ovat yleisiin elintarviketietoihin perustuvia arvioita, eivät varmennettuja tuotearvoja. Laskelma ja arvio päivitettiin 2027-01-01."
     },
     "glycemic": {
       "status": "unavailable",
@@ -93,29 +93,29 @@
         "path": "reseptit/alkuruoat/kermainen-pippurikastike.md",
         "language": "fi",
         "slug": "kermainen-pippurikastike",
-        "sha256": "17c3b9b9b8418d67adfc8ab007b7079dbe3458c5e75011f674630ed5c9ac5d1a",
-        "semantic_sha256": "b9cd306d9830f1c6d39f85c727d88cd084a6b4a365db6209c79c491e33c6c4a1"
+        "sha256": "237c8012289ab8d205908cc56b36c3fa2970179714fda739c2122c137c55fca1",
+        "semantic_sha256": "4c681a4d28cb8049e333df1a38d1558c30909dc67b19561e8753dad98ab50fcd"
       },
       {
         "path": "kaannokset/en/alkuruoat/kermainen-pippurikastike.md",
         "language": "en",
         "slug": "kermainen-pippurikastike-en",
-        "sha256": "c0afe02e2b19c77daee167ef0ddedb6c4d3e19d6bff89596139b982fe5bfbda0",
-        "semantic_sha256": "dd9f451fda6bb26d9601e23aafaa2e47325d8e216fa259f6eaf73151bd0a6d58"
+        "sha256": "10e2a958dde34e9b9b0e3b3c6203baed3c10603015f0b62dc78df636f6300428",
+        "semantic_sha256": "3c37cf4f13944371b897db607d8396f57b650a532b5a6def586887d607a3fdf6"
       },
       {
         "path": "kaannokset/sv/alkuruoat/kermainen-pippurikastike.md",
         "language": "sv",
         "slug": "kermainen-pippurikastike-sv",
-        "sha256": "bb7d9e23f44dc471c4cc90a97151a6e3d24b0e5b1a815c26e4e8eeb55cdcc02f",
-        "semantic_sha256": "f78f5bb535d502f528ddc30e4824cf98a73add9eda6e3c08d9fc6c2d4193cc51"
+        "sha256": "a98aafa6fe9393992f235e2b4b3646533482dc025e26908de870c38b38b7ba3e",
+        "semantic_sha256": "a67e5d933d4587c54c1b737ba9cef1e55d6f8e9760ddae1d45ddaa0681bb89f1"
       },
       {
         "path": "kaannokset/th/alkuruoat/kermainen-pippurikastike.md",
         "language": "th",
         "slug": "kermainen-pippurikastike-th",
-        "sha256": "34d3af35a441a2d0308f44f504fd8f4825d9e68794bbb65d058462acae8829ba",
-        "semantic_sha256": "9937b3a66a019911df35d1e1811344fcdbdc6f332a6f04d6595797a12dc34ff8"
+        "sha256": "2c582f2eb72756bb81daf9c7cf6755b9f9b68261d931e9161e7ca81b37429cf0",
+        "semantic_sha256": "54b3afd508535151ba88acd72d7b0eca1b2a65aebc3c1a25d5bdb177f6cfac83"
       }
     ],
     "nutrition_sha256": "f7368b89ad16ee9b43bef480d0b9fe3a6b51e66d95027b0e3b10652a0fea5d9f",
@@ -128,5 +128,15 @@
     "reference": "https://github.com/ozirix-dev/Reseptit/pull/993#issuecomment-7154517398",
     "decision": "pass"
   },
-  "review_reference": "https://github.com/ozirix-dev/Reseptit/pull/993#issuecomment-7154517398"
+  "review_reference": "https://github.com/ozirix-dev/Reseptit/pull/993#issuecomment-7154517398",
+  "nutrition_update": {
+    "reviewed_at": "2027-01-01",
+    "reviewer": "Claude-arvioagentti, ei muutoksen tekijä; käynnistetty tekijän istunnosta",
+    "url": "https://github.com/ozirix-dev/Reseptit/pull/1267#issuecomment-8278191918",
+    "head": "c505a80074191b0be868ae4b8a1844be16a387dd",
+    "decision": "PUBLISH_ESTIMATES",
+    "scope": "Neljä makrokenttää ja niihin liittyvä huomautus. Muut tarkistukset säilyvät aiemman arvion mukaisina. Aiempi päätös arvojen pidättämisestä korvautuu.",
+    "calculation_sha256": "52a7b42095bc0d0f3e6d9365fa331f5c9dbc5d807f9020d317fae185cd9909f5",
+    "previous_source_sha256": "17c3b9b9b8418d67adfc8ab007b7079dbe3458c5e75011f674630ed5c9ac5d1a"
+  }
 }

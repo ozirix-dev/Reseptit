@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "halloumi-kasvisvartaat",
   "source_path": "reseptit/alkuruoat/halloumi-kasvisvartaat.md",
-  "source_sha256": "6c9b43c9f6add1fbb7d504c577f656bec0715eff0cccc42981ce50ce15971a0c",
+  "source_sha256": "b5200ea086266ec272450a9f1ffb31e2d53716e0bcb4d663bcac979b3eeeb618",
   "decision": "approved",
   "reviewed_by": "Chat 2",
   "reviewed_at": "2026-11-26",
@@ -70,29 +70,29 @@
         "path": "reseptit/alkuruoat/halloumi-kasvisvartaat.md",
         "language": "fi",
         "slug": "halloumi-kasvisvartaat",
-        "sha256": "6c9b43c9f6add1fbb7d504c577f656bec0715eff0cccc42981ce50ce15971a0c",
-        "semantic_sha256": "6aae939c52614d71374a0d5a1bc5243485c5e61ebac600eececfe3c91e9b7377"
+        "sha256": "b5200ea086266ec272450a9f1ffb31e2d53716e0bcb4d663bcac979b3eeeb618",
+        "semantic_sha256": "e9aaba2a8fae1cce042a19726434f4aeba7438f9bf9b30e322d219440f4a7ae6"
       },
       {
         "path": "kaannokset/en/alkuruoat/halloumi-kasvisvartaat.md",
         "language": "en",
         "slug": "halloumi-kasvisvartaat-en",
-        "sha256": "ed3aedf8faa7b25e8d45c5d2478c8d47edd3e859ea68b689bf981c4aced48a56",
-        "semantic_sha256": "19f05655b42be76285c7b29a8ae22e956b2d04f4f50d64ee14ccfe698a9eb17a"
+        "sha256": "a36ca146c9e03a708268b6dc2f41bca449ff62dd537c3bc1027513f70b10b509",
+        "semantic_sha256": "19b00885c9e8244bc571b6cd475dd226bd243e238ddea78ae3a114f2d4e20639"
       },
       {
         "path": "kaannokset/sv/alkuruoat/halloumi-kasvisvartaat.md",
         "language": "sv",
         "slug": "halloumi-kasvisvartaat-sv",
-        "sha256": "7da7d43f577fff601707361222d85627573a5fd8e6b321396b716abea8292b8e",
-        "semantic_sha256": "cb8fe29f171e26b5158b8dbe4c7bc8ec224f3d9558238cbc6b8307b13d3ca70b"
+        "sha256": "d0b292ad4a18a47529061a9ff0632f48032d15095764b74e2d4ddf3709cf1f90",
+        "semantic_sha256": "b649dac461c740bfc73ddd574832d995d8bb6c2d27c3fea616ebcdfcd5734a7d"
       },
       {
         "path": "kaannokset/th/alkuruoat/halloumi-kasvisvartaat.md",
         "language": "th",
         "slug": "halloumi-kasvisvartaat-th",
-        "sha256": "89ac39e1550487f74d690b934d7f8086cf4607682527a2bf01a10c3b77a2ab5b",
-        "semantic_sha256": "85e21ef01c8d30850fa1d88e4244bd331e4c96c114a2e8994b947d7feb03fed8"
+        "sha256": "85797fa41d9e6a669c067f8b9a207a13fc09982541c601ccfe418ae90a565e91",
+        "semantic_sha256": "31ac307673ba472e22f71b2e452a3d7ad3028f4681076843171e90c4965809e3"
       }
     ]
   },
@@ -119,7 +119,7 @@
     },
     "nutrition": {
       "status": "pass",
-      "notes": "120g halloumin tuotekoostumus, keltaisen paprikan ja kesäkurpitsan syötävä kappalemassa, sitruunasta vain kuori ja 30ml marinadiöljyn syöty osuus."
+      "notes": "Makroarvot ovat yleisiin elintarviketietoihin perustuvia arvioita, eivät varmennettuja tuotearvoja. Laskelma ja arvio päivitettiin 2027-01-01."
     },
     "glycemic": {
       "status": "unavailable",
@@ -131,5 +131,15 @@
     "reviewed_at": "2026-11-26",
     "scope": "FI, EN, SV ja TH yhdessä. Täsmärevision katselmointi ja sisällöltään rajattu julkaisutilan muutos.",
     "findings": []
+  },
+  "nutrition_update": {
+    "reviewed_at": "2027-01-01",
+    "reviewer": "Claude-arvioagentti, ei muutoksen tekijä; käynnistetty tekijän istunnosta",
+    "url": "https://github.com/ozirix-dev/Reseptit/pull/1267#issuecomment-8278191918",
+    "head": "c505a80074191b0be868ae4b8a1844be16a387dd",
+    "decision": "PUBLISH_ESTIMATES",
+    "scope": "Neljä makrokenttää ja niihin liittyvä huomautus. Muut tarkistukset säilyvät aiemman arvion mukaisina. Aiempi päätös arvojen pidättämisestä korvautuu.",
+    "calculation_sha256": "49ffed5e398d289bb20d105c7cbd3fe4a6b234d5300575ca52dedd07be4f68c3",
+    "previous_source_sha256": "6c9b43c9f6add1fbb7d504c577f656bec0715eff0cccc42981ce50ce15971a0c"
   }
 }

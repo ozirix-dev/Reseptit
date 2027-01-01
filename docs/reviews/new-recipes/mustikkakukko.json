@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "mustikkakukko",
   "source_path": "reseptit/jalkiruoat/mustikkakukko.md",
-  "source_sha256": "59b9131e756c579a9fde8d23adc0e17400bbd5748b31bdf0305ec7626eb01cac",
+  "source_sha256": "5ac8c1a519771c180401e62667a03f54d8c9143556d61816db93c2aec6b38aeb",
   "decision": "approved",
   "reviewed_by": "Misc",
   "reviewed_at": "2026-11-29",
@@ -37,11 +37,21 @@
     },
     "nutrition": {
       "status": "pass",
-      "notes": "Misc, RH261-MISC-MUSTIKKAKUKKO-FI-JULKAISUKATSELMUS-KUITTI ja RH261-MISC-MUSTIKKAKUKKO-OMISTAJAN-DELTA-PASS-EA4C3FE8. Riippumattomasti tarkastettu laskenta ja batch-33314 säilyivät tavuittain. Annos 40,37 g nettohiilihydraatteja, 2,87 g proteiinia ja 21,29 g rasvaa. Kokonaishiilihydraatit pidätetään lähdenäytön puuttuessa."
+      "notes": "Makroarvot ovat yleisiin elintarviketietoihin perustuvia arvioita, eivät varmennettuja tuotearvoja. Laskelma ja arvio päivitettiin 2027-01-01."
     },
     "glycemic": {
       "status": "unavailable",
       "notes": "Chat 3, RH261-C3-MUSTIKKAKUKKO-GK-SIDONTA: NO_RELIABLE_GK. Tälle valmiille piirakalle ei ole hyväksyttyä GI-arvoa tai validoitua GK-mallia. Viimeiset näkyvät huomautukset eivät muuta laskentasyötettä tai valmistusta."
     }
+  },
+  "nutrition_update": {
+    "reviewed_at": "2027-01-01",
+    "reviewer": "Claude-arvioagentti, ei muutoksen tekijä; käynnistetty tekijän istunnosta",
+    "url": "https://github.com/ozirix-dev/Reseptit/pull/1267#issuecomment-8278191918",
+    "head": "c505a80074191b0be868ae4b8a1844be16a387dd",
+    "decision": "PUBLISH_ESTIMATES",
+    "scope": "Neljä makrokenttää ja niihin liittyvä huomautus. Muut tarkistukset säilyvät aiemman arvion mukaisina. Aiempi päätös arvojen pidättämisestä korvautuu.",
+    "calculation_sha256": "6e3e260d10ed02eb72ea53384a97bffffe5e4c4fee79895a2167efac10429822",
+    "previous_source_sha256": "59b9131e756c579a9fde8d23adc0e17400bbd5748b31bdf0305ec7626eb01cac"
   }
 }

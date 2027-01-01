@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "perinteinen-ruskea-kastike",
   "source_path": "reseptit/alkuruoat/perinteinen-ruskea-kastike.md",
-  "source_sha256": "0903adbff5753791625c11d8bc8c642bf950fd7f808a3645ac87aa1c1d81fdab",
+  "source_sha256": "53b0630625a67c688ecf432f0b555c1a0f98548ff8571f4754f7c39c5bea2e6c",
   "decision": "approved",
   "reviewed_by": "Chat-2",
   "reviewed_at": "2026-11-25",
@@ -36,7 +36,7 @@
     },
     "nutrition": {
       "status": "pass",
-      "notes": "Kanoninen laskenta tarkistettu. Lihaliemen ja soijakastikkeen EU-merkinnöistä puuttuu varmennettu polyolimäärä. Proteiini ja rasva kattavat kaikki ainekset. Chat-2 varmisti tämän ravintopäätöksen katselmoidulle versiolle."
+      "notes": "Makroarvot ovat yleisiin elintarviketietoihin perustuvia arvioita, eivät varmennettuja tuotearvoja. Laskelma ja arvio päivitettiin 2027-01-01."
     },
     "glycemic": {
       "status": "unavailable",
@@ -88,29 +88,29 @@
         "path": "reseptit/alkuruoat/perinteinen-ruskea-kastike.md",
         "language": "fi",
         "slug": "perinteinen-ruskea-kastike",
-        "sha256": "0903adbff5753791625c11d8bc8c642bf950fd7f808a3645ac87aa1c1d81fdab",
-        "semantic_sha256": "5a4fd18bdcf82977606f2152d003a3cd58f7c469edae471d9fc4d97dca0f3209"
+        "sha256": "53b0630625a67c688ecf432f0b555c1a0f98548ff8571f4754f7c39c5bea2e6c",
+        "semantic_sha256": "937e564dae47727b39629ac37e0ed83ccfd1ca62a016a7fd0b411bf14da0c418"
       },
       {
         "path": "kaannokset/en/alkuruoat/perinteinen-ruskea-kastike.md",
         "language": "en",
         "slug": "perinteinen-ruskea-kastike-en",
-        "sha256": "b59fcf702b5d8f699c2aaf3ccf283bbaa2ac763204cf9f502d738b1134cc5e01",
-        "semantic_sha256": "38b39333152c5144828372eaab74b5a87adf40f196b38bf309bc5cd57ecaf960"
+        "sha256": "63a1f378c551c6f1c154e0c94cda5704f1bd8c0ac201eb9b5f8a90ae75169e2f",
+        "semantic_sha256": "bac38b9baed9d64f86a5dae0e49b63d61802af888de514e97330784a01cc299d"
       },
       {
         "path": "kaannokset/sv/alkuruoat/perinteinen-ruskea-kastike.md",
         "language": "sv",
         "slug": "perinteinen-ruskea-kastike-sv",
-        "sha256": "d7bffc5e0da5c206e9663c0863c5e424cee0c55e1dcaaf4cc58613753bc5bc3f",
-        "semantic_sha256": "eb90abab970e71fe97412235ee2fed20e43ff3fd9b3eacdcb2790db0024ea832"
+        "sha256": "3b3886e78c2316395687f16fcd03e8e362713a5cf172969a5dcf0ad5c1b6cb33",
+        "semantic_sha256": "68373ab3ba18f019b1cc59c6ea322aa8adcf6b2b1d1b7de08a19b8699cd2f6c5"
       },
       {
         "path": "kaannokset/th/alkuruoat/perinteinen-ruskea-kastike.md",
         "language": "th",
         "slug": "perinteinen-ruskea-kastike-th",
-        "sha256": "2a070d6156f87cd100f249ad853a5f8cd8389bafec29550b09cd2dcde7cb65b9",
-        "semantic_sha256": "a998ef98b84a20cd5c2077dc389b1ca8e3d20b7158f8237c71d0bb3356a9a69c"
+        "sha256": "7cbf612daa6c6fa6bb0a3db08cdff97ed9c273d66f8e8c51d74780a547661f7c",
+        "semantic_sha256": "1b98d5ea6d062e60a339811ac2d0327e16d951e3702949f00c533ed9e850eb02"
       }
     ],
     "nutrition_sha256": "b47c75ca7ddd4418f1fad97795065248b0e83d9581f9b91987853ac780c1652a",
@@ -123,5 +123,15 @@
     "reviewed_head": "a4fe57938bd3189032a0b7109fc25016391e5fc2",
     "reference": "https://github.com/ozirix-dev/Reseptit/pull/993#issuecomment-7154350144",
     "decision": "pass"
+  },
+  "nutrition_update": {
+    "reviewed_at": "2027-01-01",
+    "reviewer": "Claude-arvioagentti, ei muutoksen tekijä; käynnistetty tekijän istunnosta",
+    "url": "https://github.com/ozirix-dev/Reseptit/pull/1267#issuecomment-8278191918",
+    "head": "c505a80074191b0be868ae4b8a1844be16a387dd",
+    "decision": "PUBLISH_ESTIMATES",
+    "scope": "Neljä makrokenttää ja niihin liittyvä huomautus. Muut tarkistukset säilyvät aiemman arvion mukaisina. Aiempi päätös arvojen pidättämisestä korvautuu.",
+    "calculation_sha256": "b08182efb8b8bb852793a96e2119b1532bbeed70482d9a65ba3020f4eda9d55f",
+    "previous_source_sha256": "0903adbff5753791625c11d8bc8c642bf950fd7f808a3645ac87aa1c1d81fdab"
   }
 }

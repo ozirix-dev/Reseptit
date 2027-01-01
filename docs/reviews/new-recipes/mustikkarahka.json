@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "mustikkarahka",
   "source_path": "reseptit/jalkiruoat/mustikkarahka.md",
-  "source_sha256": "8c23b368caa7cc9f77f6898a1b1ce8ebb29809a6d63ff9ca243b7b04f4694aa6",
+  "source_sha256": "7d373584d6d8814a4f51581870750e990a8109cb36b805f0e17bdcf50f945425",
   "decision": "approved",
   "reviewed_by": "Chat-2",
   "reviewed_at": "2026-11-25",
@@ -36,7 +36,7 @@
     },
     "nutrition": {
       "status": "pass",
-      "notes": "Julkaistaan vain sidotut kentät. Metsämustikan polyolikenttä puuttuu; rahka on geneerinen vähärasvainen maitorahka."
+      "notes": "Makroarvot ovat yleisiin elintarviketietoihin perustuvia arvioita, eivät varmennettuja tuotearvoja. Laskelma ja arvio päivitettiin 2027-01-01."
     },
     "glycemic": {
       "status": "unavailable",
@@ -98,30 +98,40 @@
         "path": "kaannokset/en/jalkiruoat/mustikkarahka.md",
         "language": "en",
         "slug": "mustikkarahka-en",
-        "sha256": "d1c6d924328503b800342ad5f3547faa3aaba660ac8cf077762db92d78741328",
-        "semantic_sha256": "06f259afdb0cf497770066337190d846db248854b68874006e5f123fa49e5754"
+        "sha256": "cee5abbaa751909594e034d4c656761dd21652fe20d61a9e5f31c91e55f64923",
+        "semantic_sha256": "a28f5a4d062306c3e498a3f5ed1839de05815ac4e921fa249f18c1684178f395"
       },
       {
         "path": "kaannokset/sv/jalkiruoat/mustikkarahka.md",
         "language": "sv",
         "slug": "mustikkarahka-sv",
-        "sha256": "e5df48494b67325a7a908a54915cda494899018f547e5ae005c1e004e505b284",
-        "semantic_sha256": "784626de77dfb5e989173330ec43562f8c6f1d4967395916092d2688d9215842"
+        "sha256": "50ceb2b262eccb2a1f96bc4d429c0232a0d12276a2c9f5df7b40a7d8603d310f",
+        "semantic_sha256": "704e4f08f9d2ed691401ddfb3c0a9dccc2f2f04d318bd626a1a7204748af7a02"
       },
       {
         "path": "kaannokset/th/jalkiruoat/mustikkarahka.md",
         "language": "th",
         "slug": "mustikkarahka-th",
-        "sha256": "b16512b348fe20bb733b2d51150f0edd7bfd390c921963c854c44ae894f7b6e1",
-        "semantic_sha256": "c8fb36be6b401a37bc2803feb9eec2ae86003b020cfe721df83258be05f1af43"
+        "sha256": "371ba8afa6fcee9761540f96026fee2339b8bbdfa7ca8e69bfa6a636545e6084",
+        "semantic_sha256": "164c4e1e864a3ae128b2c6afe55a74d23b06d1711c5a3bacbb6cdc168aaf7b5c"
       },
       {
         "path": "reseptit/jalkiruoat/mustikkarahka.md",
         "language": "fi",
         "slug": "mustikkarahka",
-        "sha256": "8c23b368caa7cc9f77f6898a1b1ce8ebb29809a6d63ff9ca243b7b04f4694aa6",
-        "semantic_sha256": "df6a06ec6383aeedd300b2af0effc836bff249b0db1e177d4d7f6302a4af0835"
+        "sha256": "7d373584d6d8814a4f51581870750e990a8109cb36b805f0e17bdcf50f945425",
+        "semantic_sha256": "873557cea725c40f60192a1466037250f5fc1cf4fc9b10d0c79f1d1c2f37a7a7"
       }
     ]
+  },
+  "nutrition_update": {
+    "reviewed_at": "2027-01-01",
+    "reviewer": "Claude-arvioagentti, ei muutoksen tekijä; käynnistetty tekijän istunnosta",
+    "url": "https://github.com/ozirix-dev/Reseptit/pull/1267#issuecomment-8278191918",
+    "head": "c505a80074191b0be868ae4b8a1844be16a387dd",
+    "decision": "PUBLISH_ESTIMATES",
+    "scope": "Neljä makrokenttää ja niihin liittyvä huomautus. Muut tarkistukset säilyvät aiemman arvion mukaisina. Aiempi päätös arvojen pidättämisestä korvautuu.",
+    "calculation_sha256": "89f50027e7597c33a25df231948a1dc6471129dd874b3888e654ac5d177b2c99",
+    "previous_source_sha256": "8c23b368caa7cc9f77f6898a1b1ce8ebb29809a6d63ff9ca243b7b04f4694aa6"
   }
 }
