@@ -20,7 +20,7 @@ tags:
 - taateli
 image:
   src: alkuruoat/taateliketsuppi.webp
-  alt: Red date ketchup in a glass jar and a small dipping bowl
+  alt: Red date-sweetened ketchup in a glass jar and a small dipping bowl
   width: 1600
   height: 900
 ingredients:
@@ -65,7 +65,7 @@ Blend tomato paste and soft dates into a thick ketchup. Apple cider vinegar adds
 
 ## Notes
 
-- Make a small batch and use within three days. The sauce is stored in the cold.
-- The reel has a small jar of tomato paste, three soaked dates, a splash of vinegar, garlic and salt. Gram amounts and soaking time are an adjustment. [Reel by Peter Jackson](https://www.facebook.com/reel/4522751821280480)
-- The combination of tomato paste, dates and vinegar was compared to the corresponding instruction of the Seattle YMCA. [Comparison guide](https://www.seattleymca.org/blog/recipe-homemade-ketchup)
-- The image is an AI-generated illustration.
+- Make a small batch and use it within three days. Keep the sauce refrigerated.
+- The reel uses a small jar of tomato paste, three soaked dates, a splash of vinegar, garlic and salt. The gram amounts and soaking time are our adaptation. [Peter Jackson's Reel](https://www.facebook.com/reel/4522751821280480)
+- The combination of tomato paste, dates and vinegar was compared with a similar recipe from the Seattle YMCA. [Comparison recipe](https://www.seattleymca.org/blog/recipe-homemade-ketchup)
+- AI-generated illustration.

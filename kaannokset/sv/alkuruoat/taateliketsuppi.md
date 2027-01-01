@@ -55,17 +55,17 @@ source_recipe: reseptit/alkuruoat/taateliketsuppi.md
 
 ## Beskrivning
 
-Tomatpuré och mjuka dadlar mosas till en tjock ketchup. Äppelcidervinäger ger syra och vitlöksskärpa.
+Mixa tomatpuré och mjuka dadlar till en tjock ketchup. Äppelcidervinägern ger syra och vitlöken sting.
 
 ## Gör så här
 
 1. Täck dadlarna med hett vatten och låt dem ligga i blöt i cirka 15 minuter. Häll av och släng blötläggningsvattnet.
 2. Lägg dadlar, tomatpuré, äppelcidervinäger, skalad vitlök och salt i en hög mixerskål. Mixa med stavmixer till en slät sås.
-3. Tillsätt eventuellt rent kallt vatten en matsked i taget tills såsen är lagom tjock. Överför till en ren behållare med lock och förvara i kylen.
+3. Tillsätt vid behov rent kallt vatten, en matsked i taget, tills såsen är lagom tjock. Häll över i en ren behållare med lock och förvara i kylen.
 
 ## Anteckningar
 
-- Gör en liten sats och använd inom tre dagar. Såsen förvaras kallt.
-- Rullen har en liten burk tomatpuré, tre blötlagda dadlar, en skvätt vinäger, vitlök och salt. Gramängder och blötläggningstid är en justering. [Reel av Peter Jackson](https://www.facebook.com/reel/4522751821280480)
-- Kombinationen av tomatpuré, dadlar och vinäger jämfördes med motsvarande instruktion från Seattle YMCA. [Jämförelseguide](https://www.seattleymca.org/blog/recipe-homemade-ketchup)
-- Bilden är en AI-genererad illustration.
+- Gör en liten sats och använd den inom tre dagar. Förvara såsen i kylen.
+- I reeln används en liten burk tomatpuré, tre blötlagda dadlar, en skvätt vinäger, vitlök och salt. Grammängderna och blötläggningstiden är vår anpassning. [Peter Jacksons Reel](https://www.facebook.com/reel/4522751821280480)
+- Kombinationen av tomatpuré, dadlar och vinäger jämfördes med ett liknande recept från Seattle YMCA. [Jämförelserecept](https://www.seattleymca.org/blog/recipe-homemade-ketchup)
+- AI-genererad illustration.
