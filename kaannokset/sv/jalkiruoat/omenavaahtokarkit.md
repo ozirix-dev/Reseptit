@@ -27,7 +27,7 @@ ingredients:
 - amount: 300
   unit: g
   item: äpple
-  note: skalade och urkärnade
+  note: skalat och urkärnat
 - amount: 50
   unit: g
   item: vatten

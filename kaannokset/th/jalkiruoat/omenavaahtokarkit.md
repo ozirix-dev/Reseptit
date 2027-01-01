@@ -57,7 +57,7 @@ source_recipe: reseptit/jalkiruoat/omenavaahtokarkit.md
 
 ## หมายเหตุ
 
-- เก็บขนมในภาชนะปิดในตู้เย็นและรับประทานภายในสองสามวัน
+- เก็บขนมในภาชนะปิดในตู้เย็นและรับประทานภายในประมาณ 2 วัน
 - วิดีโอแสดงวิธีทำ ส่วนปริมาณและเวลาแช่ให้เซตตัวปรับจากสูตรที่ Fooby เขียนไว้ [มาร์ชแมลโลว์แอปเปิลของ Fooby](https://fooby.ch/en/recipes/29148/apple-marshmallows)
 - [รีลจากบัญชี Health is Peace](https://www.facebook.com/reel/1538173824787539)
 - ภาพประกอบที่สร้างด้วย AI

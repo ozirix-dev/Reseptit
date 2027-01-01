@@ -48,7 +48,7 @@ ingredients:
   note: สำหรับทอด
 - amount: 40
   unit: กรัม
-  item: บลูเบอร์รีสด
+  item: บลูเบอร์รีพันธุ์พุ่มสูงสด
   note: สำหรับเสิร์ฟ
 - amount: 7
   unit: กรัม

@@ -34,7 +34,7 @@ ingredients:
   item: flytande honung
 - amount: 4
   unit: tsk
-  item: varmt vatten
+  item: hett vatten
 - amount: 0.5
   unit: tsk
   item: mald kanel
@@ -47,7 +47,7 @@ ingredients:
   note: en liten nypa
 - amount: 8
   unit: dl
-  item: lättmjölk
+  item: mellanmjölk
   note: 2 dl per portion
 source_language: fi
 translation_of: piparkakkulatte-hunajalla

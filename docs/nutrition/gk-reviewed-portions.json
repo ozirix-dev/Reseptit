@@ -1966,7 +1966,7 @@
         "fi": "74c1f8fbd682b8dfd809b66359c55db948883d533451a5e7045b2dc7887e2512",
         "en": "f8664a028dc68bb39eff2bf7d2c1ee02324695a73d12630c43eedfb0fba0765c",
         "sv": "424a3c03625f5572b31cbf4af06d12696929737fd9b8b2399afa5a0a997b5b6b",
-        "th": "8d94755f018bc693d8ddd0c4711ffb6ecbd1e61fe183dc618277a7020b26c957"
+        "th": "cc9bddb8e380182ec655d841e20d189102cfa71a5c3531944ebc57b8491f13e3"
       },
       "compositionMatches": [
         {
@@ -3695,8 +3695,8 @@
       "localizedScopeSha256": {
         "fi": "66265391827c262e36ebe1ac681943ef8039ba7d4b6170f7756b682f79a7b74a",
         "en": "78577d3ca3b50eded9456e07047505dfa9bf9cd2e0e43b3950d4caa0fa6f78f9",
-        "sv": "deaaa8dbfe56bcdcd6c460d3faf1c7160ab5f1126873ee342407d48652b406d2",
-        "th": "b833ae68380d54547e238a64a287672ba99b67eb401927bda77524ca7c4b6334"
+        "sv": "f475d5a4ad15935dfd89cdd07915c5e5b45d37000cb01114250682ce36bccdc4",
+        "th": "83a1b8a1de443f8e6f55b5f7c78269f6e1f184cbf1e18348eddc64e077564a74"
       }
     },
     "publicSource": "https://github.com/ozirix-dev/Reseptit/blob/0ea9dce64ea0ea95d5915726802035685568358b/docs/nutrition/calculations/omenavaahtokarkit.json",
@@ -4719,7 +4719,7 @@
       "localizedScopeSha256": {
         "fi": "ac2f3b1d6df0dc9c235f75653faaa457921ab07577d5a5076fadb7f66032b2a1",
         "en": "088a965ed20ddc93fe04ad183f45b0b0f1a0eca5216dccd04c859b305c9f6884",
-        "sv": "9c6389b4ec4d98f8afa6c0424f913093f819ef7ac7fea8ec5ae6d6a27454c90b",
+        "sv": "5b5ded7a28f098b67ed11b874cecb97db59ca0c37c5ce6b45d3fa7326637bb64",
         "th": "2fb91a8243eaabaecd4604982012b0fa13bf90690342d529a82d03e9753b17b2"
       },
       "compositionMatches": [

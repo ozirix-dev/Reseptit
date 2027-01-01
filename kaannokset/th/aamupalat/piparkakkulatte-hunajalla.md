@@ -1,5 +1,5 @@
 ---
-title: ลาเต้เครื่องเทศขิงกับน้ำผึ้ง
+title: ลาเต้ขนมปังขิงกับน้ำผึ้ง
 recipe_id: piparkakkulatte-hunajalla
 url_slug: piparkakkulatte-hunajalla
 category: aamupala
@@ -54,7 +54,7 @@ translation_of: piparkakkulatte-hunajalla
 source_recipe: reseptit/aamupalat/piparkakkulatte-hunajalla.md
 ---
 
-# ลาเต้เครื่องเทศขิงกับน้ำผึ้ง
+# ลาเต้ขนมปังขิงกับน้ำผึ้ง
 
 ## คำอธิบาย
 
