@@ -4010,6 +4010,343 @@
       ]
     ]
   },
+  "kaannokset/sv/alkuruoat/gazpacho.md": {
+    "currentSha256": "9c4f2aa1cc2df025e88d3e4f0d1801f2e1a141df5ee292506f0991b432ec19ed",
+    "historicalSha256": "ff7a2ee3ef7fbd8bf0723dadc7181561c02cbfe9482474b4b8056e4d766243cf",
+    "inverseEdits": [
+      [
+        85,
+        1,
+        "– Skala tomaterna om du vill ha en finare konsistens.\n"
+      ],
+      [
+        80,
+        1,
+        "3. Justera konsistensen med kallt vatten och kolla smaken.\n"
+      ],
+      [
+        74,
+        1,
+        "Purerad kall tomatsoppa är smaksatt med gurka, paprika, vitlök och olivolja. Servera väl kyld.\n"
+      ],
+      [
+        70,
+        1,
+        "Purerad kall tomatsoppa är smaksatt med gurka, paprika, vitlök och olivolja. Servera väl kyld.\n"
+      ],
+      [
+        40,
+        1,
+        "    item: en vitlöksklyfta\n"
+      ],
+      [
+        33,
+        1,
+        "    note: skalade och hackade\n"
+      ],
+      [
+        29,
+        1,
+        "    note: \"skuren i klyftor\"\n"
+      ]
+    ]
+  },
+  "kaannokset/sv/alkuruoat/hummus.md": {
+    "currentSha256": "c03e088df314354d0a829b735825e87820084c684dd9e12974a5b3e5e431bb8b",
+    "historicalSha256": "4fa1152974dc430fbe0e7c7ef3d706fc6fab57f6348650e8d5574c815d52c03a",
+    "inverseEdits": [
+      [
+        68,
+        1,
+        "Smidig hummus är gjord av kikärter, tahini, citron och vitlök. Servera som bröd eller grönsaksdipp.\n"
+      ],
+      [
+        64,
+        1,
+        "Smidig hummus är gjord av kikärter, tahini, citron och vitlök. Servera som bröd eller grönsaksdipp.\n"
+      ],
+      [
+        42,
+        1,
+        "    item: en vitlöksklyfta\n"
+      ],
+      [
+        26,
+        1,
+        "  alt: Hummus med olivolja, kikärter och paprika avslutad med pitabröd\n"
+      ]
+    ]
+  },
+  "kaannokset/sv/alkuruoat/medu-vada.md": {
+    "currentSha256": "d6cec5cbfd6833a54b3536697c53b9c9ad8a33da30d5cf63dd0d64f5e62c463b",
+    "historicalSha256": "0fb2d040d51c48ef7c258ebba4c1b3214af5f3fef5f36d3c2659d06b44c4a83d",
+    "inverseEdits": [
+      [
+        80,
+        1,
+        "– Degen håller ihop bättre när linserna är försiktigt avrunna och mosade utan överflödigt vatten.\n"
+      ],
+      [
+        76,
+        1,
+        "6. Ta bort till hushållspapper för att rinna av. Servera varm med chutney eller sambarsoppa.\n"
+      ],
+      [
+        71,
+        2,
+        "1. Skölj linserna och blötlägg i kallt vatten i 3-4 timmar. Dränera väl.\n2. Purea linserna i små omgångar med väldigt lite vatten till en tjock, svampig pasta.\n"
+      ],
+      [
+        67,
+        1,
+        "En luftig smet gjord på urad dal-linser steks till ringar och serveras med sambarsoppa eller chutney.\n"
+      ],
+      [
+        63,
+        1,
+        "En luftig smet gjord på urad dal-linser steks till ringar och serveras med sambarsoppa eller chutney.\n"
+      ],
+      [
+        32,
+        2,
+        "    item: urad dal linser\n    note: skalas och delas\n"
+      ]
+    ]
+  },
+  "kaannokset/sv/alkuruoat/paneer-tikka.md": {
+    "currentSha256": "0e0ea7a4601828fc17d34b1355d63d73b831795db5da6218a8a7012d5f6bbd6b",
+    "historicalSha256": "4425d4d885913ccef6b838a4642b4ca89ebbf4fb56f89442a2058e18bfcfbf79",
+    "inverseEdits": [
+      [
+        82,
+        1,
+        "– Om du använder träspett, blötlägg dem i vatten i 20 minuter innan du grillar.\n"
+      ],
+      [
+        77,
+        1,
+        "4. Grilla på medelvärme eller grädda under grillelementet i en 230 graders ugn i 10–14 minuter. Vänd en gång.\n"
+      ],
+      [
+        75,
+        1,
+        "2. Vänd paneer och paprika i marinaden. Låt smaksättas i kylen i 30 minuter.\n"
+      ],
+      [
+        64,
+        1,
+        "# Paneer tikka – grillad ost och grönsaksspett\n"
+      ],
+      [
+        22,
+        1,
+        "  alt: Paneer tikka spett med rostad paneerost och färgglada paprika\n"
+      ],
+      [
+        1,
+        1,
+        "title: Paneer tikka – grillad ost och grönsaksspett\n"
+      ]
+    ]
+  },
+  "kaannokset/sv/jalkiruoat/keto-pannukakku.md": {
+    "currentSha256": "1cb15297209d32c0d92c2240ca234c1b90e624ab6d937793e525d3b594b3d3a1",
+    "historicalSha256": "f08f25576dafc6d0238ea7918adf532c5719ced719b34ccd4a86d4ff51d042f9",
+    "inverseEdits": [
+      [
+        23,
+        1,
+        "  alt: En pannkakabit med blåbär, hallon och vispgrädde\n"
+      ]
+    ]
+  },
+  "kaannokset/sv/jalkiruoat/tangyuan.md": {
+    "currentSha256": "d0a54d45267133b79bcd8784a18cad1b9d8b0e99f9e5433b65d915186871688a",
+    "historicalSha256": "22d55b4df220a96b3205d34d11e961152ae7f5a0f094979ad9506ffb55258979",
+    "inverseEdits": [
+      [
+        76,
+        1,
+        "– Degen torkar snabbt. Täck oanvända degbitar med en fuktig trasa.\n"
+      ],
+      [
+        70,
+        1,
+        "3. Dela degen i 16 bitar. Platta till biten, lägg en liten klick fyllning i mitten och förslut degen till en boll.\n"
+      ],
+      [
+        68,
+        1,
+        "1. Mal sesamfrön fint och blanda med socker och mjukt smör. Kyl fyllningen för att stelna.\n"
+      ],
+      [
+        58,
+        1,
+        "# Tangyuan risbollar med sesamfyllning\n"
+      ],
+      [
+        44,
+        1,
+        "    note: ner i soppan\n"
+      ],
+      [
+        40,
+        1,
+        "    note: mjuk\n"
+      ],
+      [
+        19,
+        1,
+        "  alt: Tangyuan risbollar i söt ingefärabuljong, sesamfyllningen syns i den delade\n"
+      ],
+      [
+        1,
+        1,
+        "title: Tangyuan risbollar med sesamfyllning\n"
+      ]
+    ]
+  },
+  "kaannokset/sv/paaruoat/kermainen-lohipata.md": {
+    "currentSha256": "6cfd1625a28a0cca4891bd4996921a1b391b9f4bda61336111b2f72f99f862ac",
+    "historicalSha256": "8c5ff5de6f035c257886a2d94f2748295985ae7e5b8ddca0662cc08d7e2a38d7",
+    "inverseEdits": [
+      [
+        93,
+        1,
+        "– Passar bra till till exempel stekt zucchini eller mosad blomkål.\n"
+      ],
+      [
+        83,
+        1,
+        "1. Värm ugnen till 200 grader.\n"
+      ],
+      [
+        79,
+        1,
+        "Lax, spenat och mjuk gräddsås tillagas i ugnen samtidigt. Servera grytan för sig eller till en grönsaksrätt.\n"
+      ]
+    ]
+  },
+  "kaannokset/sv/paaruoat/pad-kra-pao-vhh.md": {
+    "currentSha256": "e3a16dae8f7495b6d0c6873d06ac359a456be6959723671b06b24c2e1feab771",
+    "historicalSha256": "a20168baf62dc3a76852c14fa08f4b0e4f59644454405560a1c3a84016a24fbc",
+    "inverseEdits": [
+      [
+        88,
+        1,
+        "– I lågkolhydrat-varianten ersätts riset med blomkålsris. Kolla produktbeskrivningarna på såserna.\n"
+      ],
+      [
+        83,
+        1,
+        "5. Värm blomkålsriset i en panna tills det är kokt men knaprigt.\n"
+      ],
+      [
+        71,
+        1,
+        "En varm och snabbt tillagad vardagsmat: malet fläsk, vitlök, chili och thaibasilika, serverad med blomkålsris och ett knaprigt ägg.\n"
+      ],
+      [
+        49,
+        1,
+        "    note: varmhet efter din smak\n"
+      ],
+      [
+        45,
+        1,
+        "    item: en vitlöksklyfta\n"
+      ],
+      [
+        42,
+        1,
+        "    item: Thailändska basilikablad\n"
+      ],
+      [
+        32,
+        1,
+        "    item: malet fläsk\n"
+      ],
+      [
+        22,
+        1,
+        "  alt: Pad kra pao köttfärs med thaibasilika och chili, stekt ägg och blomkålsris\n"
+      ]
+    ]
+  },
+  "kaannokset/sv/paaruoat/palak-paneer.md": {
+    "currentSha256": "2db07af3e11a068d2111c78f27258e8637f77372495c3287bf091e2e42ba3166",
+    "historicalSha256": "d94751a3f65f8d5a6a0b5bf28b3de8a1ab2c67d0881e2b0294d299c9bb43e804",
+    "inverseEdits": [
+      [
+        83,
+        2,
+        "2. Purea spenaten till en grov puré.\n3. Bryn paneerkuberna i en matsked olja och lägg dem åt sidan.\n"
+      ],
+      [
+        78,
+        1,
+        "Mjuk spenatsås och stekta paneerkuber är en klassisk vegetarisk rätt. Servera med ris eller naanbröd.\n"
+      ],
+      [
+        74,
+        1,
+        "Mjuk spenatsås och stekta paneerkuber är en klassisk vegetarisk rätt. Servera med ris eller naanbröd.\n"
+      ],
+      [
+        38,
+        1,
+        "    item: en vitlöksklyfta\n"
+      ],
+      [
+        21,
+        1,
+        "  alt: Palak paneer spenatcurry med paneerosttärningar\n"
+      ]
+    ]
+  },
+  "kaannokset/th/alkuruoat/hummus.md": {
+    "currentSha256": "1feeb155cf2466b10ef9003c1c177d03e149b64fd18540045d5502b0d9a6f0da",
+    "historicalSha256": "a7b49869c8d6231fa7139976a24c7788230b57c4ecdd3aeac20299a63574148c",
+    "inverseEdits": [
+      [
+        68,
+        1,
+        "ฮัมมูสเนื้อเรียบทำจากถั่วชิกพี ทาฮินี เลมอน และกระเทียม เสิร์ฟเป็นขนมปังหรือผักจิ้ม\n"
+      ],
+      [
+        64,
+        1,
+        "ฮัมมูสเนื้อเรียบทำจากถั่วชิกพี ทาฮินี เลมอน และกระเทียม เสิร์ฟเป็นขนมปังหรือผักจิ้ม\n"
+      ],
+      [
+        42,
+        1,
+        "    item: กระเทียม\n"
+      ]
+    ]
+  },
+  "kaannokset/th/alkuruoat/taateliketsuppi.md": {
+    "currentSha256": "5b729f88d9c34b882192bf06ffe05336d978a598031f274947aa2dd7977552b9",
+    "historicalSha256": "da898cf746b58bb043fbd4e52385d0c46420af97a20279358b48ea14567ea262",
+    "inverseEdits": [
+      [
+        39,
+        1,
+        "  item: กระเทียม 1 กลีบ\n"
+      ]
+    ]
+  },
+  "kaannokset/th/paaruoat/palak-paneer.md": {
+    "currentSha256": "f37129f5d6cf06a9fe4f31ccecff0d81e46c7985dae94b78185c7b23cad81551",
+    "historicalSha256": "ec75ffb50073277a15803ee95e064c13881a43cf0ea5226dd39df017bd4e6872",
+    "inverseEdits": [
+      [
+        38,
+        1,
+        "    item: กระเทียม\n"
+      ]
+    ]
+  },
   "kaannokset/en/paaruoat/tandoorikana.md": {
     "currentSha256": "004bec8dd44b3505dc97e1861accec8b97a959cef9dd56de996271c5cea763f4",
     "historicalSha256": "3c5ec84b4259fca97a8fe23c6af91df2701f515836cbaba1721e505d454dbb16",

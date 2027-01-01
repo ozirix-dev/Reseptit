@@ -17,7 +17,7 @@ test("Chat 4 date ketchup TH: garlic clove and soaking-water meaning", () => {
   const garlic = src.findIndex(x => x.item === "valkosipulinkynsi");
   assert.ok(garlic >= 0);
   assert.equal(dst[garlic].amount, 3);
-  assert.match(dst[garlic].item, /กระเทียม.*1 กลีบ/);
+  assert.equal(dst[garlic].item, "กลีบกระเทียม");
   assert.match(dst[garlic].note ?? "", /1 กลีบ/);
   const water = src.findIndex(x => x.item === "vettä");
   assert.ok(water >= 0);

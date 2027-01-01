@@ -19,7 +19,7 @@ tags:
   - "paneer"
 image:
   src: paaruoat/palak-paneer.webp
-  alt: Palak paneer spenatcurry med paneerosttärningar
+  alt: Palak paneer, spenatcurry med tärnad paneerost
   width: 1280
   height: 853
 ingredients:
@@ -36,7 +36,7 @@ ingredients:
     note: "finhackad"
   - amount: 2
     unit: st
-    item: en vitlöksklyfta
+    item: vitlöksklyftor
   - amount: 15
     unit: g
     item: färsk ingefära
@@ -72,17 +72,17 @@ translation_of: palak-paneer
 
 # Palak paneer – spenat med indisk färskost
 
-Mjuk spenatsås och stekta paneerkuber är en klassisk vegetarisk rätt. Servera med ris eller naanbröd.
+Mjuk spenatsås och stekta paneertärningar är en klassisk vegetarisk rätt. Servera med ris eller naanbröd.
 
 ## Beskrivning
 
-Mjuk spenatsås och stekta paneerkuber är en klassisk vegetarisk rätt. Servera med ris eller naanbröd.
+Mjuk spenatsås och stekta paneertärningar är en klassisk vegetarisk rätt. Servera med ris eller naanbröd.
 
 ## Tillagning
 
 1. Skölj spenaten och blanchera i kokande vatten i en minut. Kyl snabbt och låt rinna av.
-2. Purea spenaten till en grov puré.
-3. Bryn paneerkuberna i en matsked olja och lägg dem åt sidan.
+2. Mixa spenaten till en grov puré.
+3. Bryn paneertärningarna i en matsked olja och lägg dem åt sidan.
 4. Fräs löken mjuk i resten av oljan. Tillsätt vitlök, ingefära, spiskummin och gurkmeja. Fräs i en minut.
 5. Tillsätt spenatpuré, salt och en halv deciliter vatten. Sjud i 8 minuter.
 6. Tillsätt grädde, garam masala och paneer. Värm försiktigt i 5 minuter. Smaksätt med citronsaft.

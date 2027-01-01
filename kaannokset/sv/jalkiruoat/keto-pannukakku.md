@@ -21,7 +21,7 @@ tags:
   - finsk husmanskost
 image:
   src: jalkiruoat/keto-pannukakku.webp
-  alt: En pannkakabit med blåbär, hallon och vispgrädde
+  alt: En bit ugnspannkaka med blåbär, hallon och vispgrädde
   width: 1280
   height: 853
 ingredients:

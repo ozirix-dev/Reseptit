@@ -58,8 +58,8 @@ export const reviewedDietFilters: Readonly<Record<string, ReviewedDietSource>> =
     sourceBlobShas: {
       fi: "cd792d70d50753a5f8f93eeca030ec3743cfb209",
       en: "cdf5c01a82e3b2e0180fe655c817af1f26c76433",
-      sv: "726acb81b821bd42962cd169dab3227eac8ca6a0",
-      th: "ecd6f325344988af9ab6242ee57d49714937b32f",
+      sv: "686130ec4ff5929859022fc302e4b6c00c003654",
+      th: "da1abc6704dc4530bc272689c45719b3e2c17c82",
     },
   },
   caponata: {
@@ -94,13 +94,13 @@ export const reviewedDietFilters: Readonly<Record<string, ReviewedDietSource>> =
     sourceBlobShas: {
       fi: "b22e39b5d034debf7203b7a7129a021970cba925",
       en: "4a0eb25207e102e5a2bbb9535eb3d9aff4dd5782",
-      sv: "93557e26d465775c70933afcc244e93b2bd4c9c9",
+      sv: "23072682b31e6e0ec32806763bb42aceb5a89c61",
       th: "cad8468700cf5afc7a5d17d4038fe645542be1ba",
     },
   },
   "medu-vada": {
     tags: ["vegetarian","vegan","pescatarian"],
-    sourceBlobShas: { fi: "9dbe56bc2ca4389cdd1924796e2e65c550018a42", en: "ae71ae2dcca513006efad6d183585786fe43d0bb", sv: "c1a091c8496875536577f34a62264b8c616a4942", th: "d343e434d76415dcdf5ae4d6975aff7a70b3f399" },
+    sourceBlobShas: { fi: "9dbe56bc2ca4389cdd1924796e2e65c550018a42", en: "ae71ae2dcca513006efad6d183585786fe43d0bb", sv: "59e5ea0aa2e0af55a4f53a882ebfd000306b2775", th: "d343e434d76415dcdf5ae4d6975aff7a70b3f399" },
   },
   "tabbouleh": {
     tags: ["vegetarian","vegan","pescatarian"],
@@ -136,16 +136,16 @@ export const reviewedDietFilters: Readonly<Record<string, ReviewedDietSource>> =
   },
   "paneer-tikka": {
     tags: ["vegetarian","pescatarian"],
-    sourceBlobShas: { fi: "3ea73d0d275bc53355bdd705fc3a076ccd8099b0", en: "0db3e9fb6e9ba258cb0ec46b38add63175483aef", sv: "9037586927abd14f8c3c82a9379f44c4da345530", th: "45086a5249b67df6401c8f3653319fd1fdab9401" },
+    sourceBlobShas: { fi: "3ea73d0d275bc53355bdd705fc3a076ccd8099b0", en: "0db3e9fb6e9ba258cb0ec46b38add63175483aef", sv: "512a903cc6279225363211b65f439ac6d8cd609d", th: "45086a5249b67df6401c8f3653319fd1fdab9401" },
   },
   // #895: only Thai garlic piece -> clove; no ingredient or dietary scope change.
   "gazpacho": {
     tags: ["vegetarian","pescatarian"],
-    sourceBlobShas: { fi: "61b92f37817a09c4d04bdaba1acc378c1918f0a3", en: "ceab50d7bd11dac188c93a02564415920061ae2a", sv: "3cfcd586c9777924e8e7edd1842ece128343a707", th: "d7ee3febd451002866bcee269e0c676c46ed5a48" },
+    sourceBlobShas: { fi: "61b92f37817a09c4d04bdaba1acc378c1918f0a3", en: "ceab50d7bd11dac188c93a02564415920061ae2a", sv: "3552c091a1d4c51151717f6a43b2e50d7bb4e888", th: "d7ee3febd451002866bcee269e0c676c46ed5a48" },
   },
   "palak-paneer": {
     tags: ["vegetarian","pescatarian"],
-    sourceBlobShas: { fi: "765a16654e1700caf257e5a959e8724f630d8177", en: "5ade01c716c84c9a6e524ba8056a5b6965303e54", sv: "98f6a1cc2a50bc51a99e38e9427bf858d57a8105", th: "90c15c4448789b1096d72236ae4b710fe0a89832" },
+    sourceBlobShas: { fi: "765a16654e1700caf257e5a959e8724f630d8177", en: "5ade01c716c84c9a6e524ba8056a5b6965303e54", sv: "077a0cbe8436569442f15c4dc63a7995466685e4", th: "6b9404739fb38ec1d50eb1b07067d415f175b6fc" },
   },
 };
 

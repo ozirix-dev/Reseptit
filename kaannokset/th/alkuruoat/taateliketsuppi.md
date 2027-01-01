@@ -37,7 +37,7 @@ ingredients:
   note: ประมาณ 1 ช้อนโต๊ะ
 - amount: 3
   unit: กรัม
-  item: กระเทียม 1 กลีบ
+  item: กลีบกระเทียม
   note: ประมาณ 1 กลีบ
 - amount: 1
   unit: กรัม

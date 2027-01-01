@@ -16,6 +16,36 @@ interface ReviewedRecipeCopy {
 // Display-only edits. Canonical ingredients, release evidence and calculation inputs
 // stay in their source files. Edits match the approved display text before this pass.
 const reviewedCopy: Readonly<Record<string, ReviewedRecipeCopy>> = {
+  // The sources of these five recipes are sealed by GK approvals, so their
+  // Swedish and Thai wording is corrected for display only.
+  "chettinad-kana/sv": {
+    title: "Chettinad-kyckling med rostade kryddor",
+    description: "Chettinad-kycklingen från Tamil Nadu är känd för sina rostade hela kryddor, svartpeppar och fylliga tomatsås.",
+    ingredientItem: [["en vitlöksklyfta", "vitlöksklyftor"]],
+    notes: [["– Justera", "- Justera"]],
+  },
+  "chettinad-kana/th": { ingredientItem: [["กระเทียม", "กลีบกระเทียม"]] },
+  "pad-kee-mao-vhh-konjac/sv": {
+    ingredientItem: [["en vitlöksklyfta", "vitlöksklyftor"], ["Thailändska basilikablad", "thailändska basilikablad"]],
+    ingredientNote: [["krossad", "krossade"], ["halverad", "halverade"]],
+    notes: [["- konjaknudlar ersätter", "- Konjaknudlar ersätter"]],
+  },
+  "pad-see-ew-vhh-konjac/sv": {
+    description: "Den salta och söta thaiwoken får sin smak från sojasås, ägg och grönsaker stekta i en het panna. Konjaknudlar ersätter de traditionella breda risnudlarna.",
+    ingredientItem: [["en vitlöksklyfta", "vitlöksklyftor"]],
+    ingredientNote: [["finhackad", "finhackade"]],
+  },
+  "panang-curry-kanalla-vhh/sv": {
+    title: "Panang-kycklingcurry med blomkålsris",
+    ingredientItem: [["Thai basilika", "thaibasilika"]],
+    ingredientNote: [["krossad", "krossade"]],
+    method: [["på låg värme i någon minut", "på låg värme i en minut"]],
+    notes: [["– I lågkolhydrat-versionen", "- I lågkolhydratversionen"]],
+  },
+  "vhh-mustikkapiirakka/sv": {
+    title: "Lågkolhydratpaj med blåbär",
+    method: [["Kyl innan du skär.", "Låt pajen kallna innan du skär upp den."]],
+  },
   "gaeng-som-bambunversoilla/fi": {
     notes: [
       ["; alkuperäinen papaijaversio jää erilliseen hankinta-HOLDiin.", "."],

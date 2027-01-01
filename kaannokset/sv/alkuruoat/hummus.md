@@ -24,7 +24,7 @@ tags:
   - "Tahini"
 image:
   src: paaruoat/hummus.webp
-  alt: Hummus med olivolja, kikärter och paprika avslutad med pitabröd
+  alt: Hummus med olivolja, kikärter och paprikapulver, serverad med pitabröd
   width: 1279
   height: 853
 ingredients:
@@ -40,7 +40,7 @@ ingredients:
     item: citronsaft
   - amount: 1
     unit: st
-    item: en vitlöksklyfta
+    item: vitlöksklyfta
   - amount: 4
     unit: msk
     item: kallt vatten
@@ -62,11 +62,11 @@ translation_of: hummus
 
 # Krämig kikärtshummus
 
-Smidig hummus är gjord av kikärter, tahini, citron och vitlök. Servera som bröd eller grönsaksdipp.
+Len hummus görs av kikärter, tahini, citron och vitlök. Servera som dipp till bröd eller grönsaker.
 
 ## Beskrivning
 
-Smidig hummus är gjord av kikärter, tahini, citron och vitlök. Servera som bröd eller grönsaksdipp.
+Len hummus görs av kikärter, tahini, citron och vitlök. Servera som dipp till bröd eller grönsaker.
 
 ## Tillagning
 
