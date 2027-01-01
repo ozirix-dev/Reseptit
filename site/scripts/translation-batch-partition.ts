@@ -8,6 +8,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseMarkdown } from "../src/content/markdown";
 import { recipeFrontmatterSchema } from "../src/content/schema";
+import { recipeFileStem } from "./recipe-file-identity";
 import { knownTermErrors, sourceCategories } from "./translation-audit";
 import {
   semanticHash, semanticEvidenceSchema, semanticStatus, preparationRegressionErrors,
@@ -143,7 +144,7 @@ export async function partitionFromLedger(root: string, raw: unknown, evidenceRa
     const sourceFailures: string[] = [];
     for (const category of sourceCategories) {
       try {
-        const source = await readRecipe(root, "reseptit/" + category + "/" + id + ".md");
+        const source = await readRecipe(root, "reseptit/" + category + "/" + recipeFileStem(id) + ".md");
         if (source) matches.push({ category, source });
       } catch (error) {
         sourceFailures.push(category + ": invalid FI source metadata or content: " + String(error));
@@ -159,7 +160,7 @@ export async function partitionFromLedger(root: string, raw: unknown, evidenceRa
     const targetFailures: string[] = [];
     for (const locale of locales) {
       try {
-        const t = await readRecipe(root, "kaannokset/" + locale + "/" + category + "/" + id + ".md");
+        const t = await readRecipe(root, "kaannokset/" + locale + "/" + category + "/" + recipeFileStem(id) + ".md");
         if (t) targets[locale] = t;
       } catch (error) {
         targetFailures.push(locale + ": invalid translation metadata or content: " + String(error));
