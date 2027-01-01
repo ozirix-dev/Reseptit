@@ -4,14 +4,7 @@
   "scope": "Pilotti 5. Kymmenen suomalaisen kastikkeen annosarvioiden ja ravintopidätysten resepti- ja kenttäkohtainen sidonta.",
   "recipes": [
     {
-      "recipeId": "perinteinen-ruskea-kastike",
-      "partialNutrition": {
-        "evidenceSha256": "81f9ca5cb17e0a99345356e1f91b694e844e9ec3c249b81a4d885a2c3cbabfe7",
-        "fields": [
-          "protein_per_serving_g",
-          "fat_per_serving_g"
-        ]
-      }
+      "recipeId": "perinteinen-ruskea-kastike"
     },
     {
       "recipeId": "kermainen-tillikastike"
@@ -44,14 +37,7 @@
       "recipeId": "perinteinen-munakastike"
     },
     {
-      "recipeId": "kermainen-pippurikastike",
-      "partialNutrition": {
-        "evidenceSha256": "8e2b284cd31d8c092222032bf392a57e63f19e46d8c68d435bc0e21367268ac6",
-        "fields": [
-          "protein_per_serving_g",
-          "fat_per_serving_g"
-        ]
-      }
+      "recipeId": "kermainen-pippurikastike"
     },
     {
       "recipeId": "perinteinen-valkokastike"

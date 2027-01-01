@@ -32,6 +32,8 @@ ingredients:
   - amount: 24
     unit: g
     item: "sugar"
+carbs_total_per_serving_g: 15.92
+
 ---
 
 # Finnish Bilberry Quark

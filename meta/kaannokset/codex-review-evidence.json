@@ -15545,26 +15545,26 @@
     "findings": []
   },
   "perinteinen-ruskea-kastike:en": {
-    "source_hash": "5a4fd18bdcf82977606f2152d003a3cd58f7c469edae471d9fc4d97dca0f3209",
-    "translation_hash": "38b39333152c5144828372eaab74b5a87adf40f196b38bf309bc5cd57ecaf960",
-    "reviewed_at": "2026-11-25",
-    "reference": "docs/reviews/new-recipes/perinteinen-ruskea-kastike.json",
+    "source_hash": "937e564dae47727b39629ac37e0ed83ccfd1ca62a016a7fd0b411bf14da0c418",
+    "translation_hash": "bac38b9baed9d64f86a5dae0e49b63d61802af888de514e97330784a01cc299d",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1267#issuecomment-8278191918",
     "outcome": "pass",
     "findings": []
   },
   "perinteinen-ruskea-kastike:sv": {
-    "source_hash": "5a4fd18bdcf82977606f2152d003a3cd58f7c469edae471d9fc4d97dca0f3209",
-    "translation_hash": "eb90abab970e71fe97412235ee2fed20e43ff3fd9b3eacdcb2790db0024ea832",
-    "reviewed_at": "2026-11-25",
-    "reference": "docs/reviews/new-recipes/perinteinen-ruskea-kastike.json",
+    "source_hash": "937e564dae47727b39629ac37e0ed83ccfd1ca62a016a7fd0b411bf14da0c418",
+    "translation_hash": "68373ab3ba18f019b1cc59c6ea322aa8adcf6b2b1d1b7de08a19b8699cd2f6c5",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1267#issuecomment-8278191918",
     "outcome": "pass",
     "findings": []
   },
   "perinteinen-ruskea-kastike:th": {
-    "source_hash": "5a4fd18bdcf82977606f2152d003a3cd58f7c469edae471d9fc4d97dca0f3209",
-    "translation_hash": "a998ef98b84a20cd5c2077dc389b1ca8e3d20b7158f8237c71d0bb3356a9a69c",
-    "reviewed_at": "2026-11-25",
-    "reference": "docs/reviews/new-recipes/perinteinen-ruskea-kastike.json",
+    "source_hash": "937e564dae47727b39629ac37e0ed83ccfd1ca62a016a7fd0b411bf14da0c418",
+    "translation_hash": "1b98d5ea6d062e60a339811ac2d0327e16d951e3702949f00c533ed9e850eb02",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1267#issuecomment-8278191918",
     "outcome": "pass",
     "findings": []
   },
@@ -15707,18 +15707,18 @@
     "findings": []
   },
   "kermainen-pippurikastike:en": {
-    "source_hash": "b9cd306d9830f1c6d39f85c727d88cd084a6b4a365db6209c79c491e33c6c4a1",
-    "translation_hash": "dd9f451fda6bb26d9601e23aafaa2e47325d8e216fa259f6eaf73151bd0a6d58",
-    "reviewed_at": "2026-11-25",
-    "reference": "docs/reviews/new-recipes/kermainen-pippurikastike.json",
+    "source_hash": "4c681a4d28cb8049e333df1a38d1558c30909dc67b19561e8753dad98ab50fcd",
+    "translation_hash": "3c37cf4f13944371b897db607d8396f57b650a532b5a6def586887d607a3fdf6",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1267#issuecomment-8278191918",
     "outcome": "pass",
     "findings": []
   },
   "kermainen-pippurikastike:sv": {
-    "source_hash": "b9cd306d9830f1c6d39f85c727d88cd084a6b4a365db6209c79c491e33c6c4a1",
-    "translation_hash": "f78f5bb535d502f528ddc30e4824cf98a73add9eda6e3c08d9fc6c2d4193cc51",
-    "reviewed_at": "2026-11-25",
-    "reference": "docs/reviews/new-recipes/kermainen-pippurikastike.json",
+    "source_hash": "4c681a4d28cb8049e333df1a38d1558c30909dc67b19561e8753dad98ab50fcd",
+    "translation_hash": "a67e5d933d4587c54c1b737ba9cef1e55d6f8e9760ddae1d45ddaa0681bb89f1",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1267#issuecomment-8278191918",
     "outcome": "pass",
     "findings": [
       {
@@ -15734,10 +15734,10 @@
     ]
   },
   "kermainen-pippurikastike:th": {
-    "source_hash": "b9cd306d9830f1c6d39f85c727d88cd084a6b4a365db6209c79c491e33c6c4a1",
-    "translation_hash": "9937b3a66a019911df35d1e1811344fcdbdc6f332a6f04d6595797a12dc34ff8",
-    "reviewed_at": "2026-11-25",
-    "reference": "docs/reviews/new-recipes/kermainen-pippurikastike.json",
+    "source_hash": "4c681a4d28cb8049e333df1a38d1558c30909dc67b19561e8753dad98ab50fcd",
+    "translation_hash": "54b3afd508535151ba88acd72d7b0eca1b2a65aebc3c1a25d5bdb177f6cfac83",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1267#issuecomment-8278191918",
     "outcome": "pass",
     "findings": [
       {
@@ -16162,26 +16162,26 @@
     "findings": []
   },
   "mustikkarahka:en": {
-    "source_hash": "df6a06ec6383aeedd300b2af0effc836bff249b0db1e177d4d7f6302a4af0835",
-    "translation_hash": "06f259afdb0cf497770066337190d846db248854b68874006e5f123fa49e5754",
-    "reviewed_at": "2026-11-25",
-    "reference": "docs/reviews/new-recipes/mustikkarahka.json",
+    "source_hash": "873557cea725c40f60192a1466037250f5fc1cf4fc9b10d0c79f1d1c2f37a7a7",
+    "translation_hash": "a28f5a4d062306c3e498a3f5ed1839de05815ac4e921fa249f18c1684178f395",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1267#issuecomment-8278191918",
     "outcome": "pass",
     "findings": []
   },
   "mustikkarahka:sv": {
-    "source_hash": "df6a06ec6383aeedd300b2af0effc836bff249b0db1e177d4d7f6302a4af0835",
-    "translation_hash": "784626de77dfb5e989173330ec43562f8c6f1d4967395916092d2688d9215842",
-    "reviewed_at": "2026-11-25",
-    "reference": "docs/reviews/new-recipes/mustikkarahka.json",
+    "source_hash": "873557cea725c40f60192a1466037250f5fc1cf4fc9b10d0c79f1d1c2f37a7a7",
+    "translation_hash": "704e4f08f9d2ed691401ddfb3c0a9dccc2f2f04d318bd626a1a7204748af7a02",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1267#issuecomment-8278191918",
     "outcome": "pass",
     "findings": []
   },
   "mustikkarahka:th": {
-    "source_hash": "df6a06ec6383aeedd300b2af0effc836bff249b0db1e177d4d7f6302a4af0835",
-    "translation_hash": "c8fb36be6b401a37bc2803feb9eec2ae86003b020cfe721df83258be05f1af43",
-    "reviewed_at": "2026-11-25",
-    "reference": "docs/reviews/new-recipes/mustikkarahka.json",
+    "source_hash": "873557cea725c40f60192a1466037250f5fc1cf4fc9b10d0c79f1d1c2f37a7a7",
+    "translation_hash": "164c4e1e864a3ae128b2c6afe55a74d23b06d1711c5a3bacbb6cdc168aaf7b5c",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1267#issuecomment-8278191918",
     "outcome": "pass",
     "findings": []
   },
@@ -17074,26 +17074,26 @@
     "findings": []
   },
   "pissaladiere-sipulipiirakka:en": {
-    "source_hash": "297ded3d4602d5b174587aefc420ac77f703121562a988c0a2d38797ce63ae10",
-    "translation_hash": "997744fbc3322adac3dabf61b7d5be453859f0142e0bcd001945bbcf018e9a19",
-    "reviewed_at": "2026-11-25",
-    "reference": "docs/reviews/new-recipes/pissaladiere-sipulipiirakka.json",
+    "source_hash": "676276600c267d0685a067168efbacf5dfafa8b4e5d102948c787e84d25bcdcc",
+    "translation_hash": "0e093a3cd5a9c91d424ef289ccc0f4190191aa6d5e5a5207ba5498e90d2efcbf",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1267#issuecomment-8278191918",
     "outcome": "pass",
     "findings": []
   },
   "pissaladiere-sipulipiirakka:sv": {
-    "source_hash": "297ded3d4602d5b174587aefc420ac77f703121562a988c0a2d38797ce63ae10",
-    "translation_hash": "572b8aded0d15eeb498f1a7af44e45095855c33c33c5c97556317c4fda86a22a",
-    "reviewed_at": "2026-11-25",
-    "reference": "docs/reviews/new-recipes/pissaladiere-sipulipiirakka.json",
+    "source_hash": "676276600c267d0685a067168efbacf5dfafa8b4e5d102948c787e84d25bcdcc",
+    "translation_hash": "43b260864e6266f0a5ced9a8cebfdc79a563325cb92ff8e9c704cad0cae0d29b",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1267#issuecomment-8278191918",
     "outcome": "pass",
     "findings": []
   },
   "pissaladiere-sipulipiirakka:th": {
-    "source_hash": "297ded3d4602d5b174587aefc420ac77f703121562a988c0a2d38797ce63ae10",
-    "translation_hash": "812789572768a900202c8034e136dd747472c49e46e52a0db4492cd98aa9fb42",
-    "reviewed_at": "2026-11-25",
-    "reference": "docs/reviews/new-recipes/pissaladiere-sipulipiirakka.json",
+    "source_hash": "676276600c267d0685a067168efbacf5dfafa8b4e5d102948c787e84d25bcdcc",
+    "translation_hash": "03c6d59ea8aa9df67f0c713e272c7be7744fd4be32cc4bcc021195bd54d70186",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1267#issuecomment-8278191918",
     "outcome": "pass",
     "findings": []
   },
@@ -17273,26 +17273,26 @@
     "findings": []
   },
   "halloumi-kasvisvartaat:en": {
-    "source_hash": "6aae939c52614d71374a0d5a1bc5243485c5e61ebac600eececfe3c91e9b7377",
-    "translation_hash": "19f05655b42be76285c7b29a8ae22e956b2d04f4f50d64ee14ccfe698a9eb17a",
-    "reviewed_at": "2026-11-26",
-    "reference": "https://github.com/ozirix-dev/Reseptit/issues/969#issuecomment-7177113084",
+    "source_hash": "e9aaba2a8fae1cce042a19726434f4aeba7438f9bf9b30e322d219440f4a7ae6",
+    "translation_hash": "19b00885c9e8244bc571b6cd475dd226bd243e238ddea78ae3a114f2d4e20639",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1267#issuecomment-8278191918",
     "outcome": "pass",
     "findings": []
   },
   "halloumi-kasvisvartaat:sv": {
-    "source_hash": "6aae939c52614d71374a0d5a1bc5243485c5e61ebac600eececfe3c91e9b7377",
-    "translation_hash": "cb8fe29f171e26b5158b8dbe4c7bc8ec224f3d9558238cbc6b8307b13d3ca70b",
-    "reviewed_at": "2026-11-26",
-    "reference": "https://github.com/ozirix-dev/Reseptit/issues/969#issuecomment-7177113084",
+    "source_hash": "e9aaba2a8fae1cce042a19726434f4aeba7438f9bf9b30e322d219440f4a7ae6",
+    "translation_hash": "b649dac461c740bfc73ddd574832d995d8bb6c2d27c3fea616ebcdfcd5734a7d",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1267#issuecomment-8278191918",
     "outcome": "pass",
     "findings": []
   },
   "halloumi-kasvisvartaat:th": {
-    "source_hash": "6aae939c52614d71374a0d5a1bc5243485c5e61ebac600eececfe3c91e9b7377",
-    "translation_hash": "85e21ef01c8d30850fa1d88e4244bd331e4c96c114a2e8994b947d7feb03fed8",
-    "reviewed_at": "2026-11-26",
-    "reference": "https://github.com/ozirix-dev/Reseptit/issues/969#issuecomment-7177113084",
+    "source_hash": "e9aaba2a8fae1cce042a19726434f4aeba7438f9bf9b30e322d219440f4a7ae6",
+    "translation_hash": "31ac307673ba472e22f71b2e452a3d7ad3028f4681076843171e90c4965809e3",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1267#issuecomment-8278191918",
     "outcome": "pass",
     "findings": []
   },
@@ -17489,26 +17489,26 @@
     "findings": []
   },
   "kvinoa-taytteiset-paprikat:en": {
-    "source_hash": "bd88f068caa3e793d1da4064946cc189d8e11c13e66e79c652a42201fbc4e49f",
-    "translation_hash": "cd2f403a61d90f223d6ab8d7d0c10c00630e900bd594244f227fd5ca4cdfe341",
-    "reviewed_at": "2026-11-26",
-    "reference": "https://github.com/ozirix-dev/Reseptit/issues/969#issuecomment-7177113084",
+    "source_hash": "e4c0354f1dd3c945b0d17692808dffc06b2a1ea522959306f56f459b68d22430",
+    "translation_hash": "64dd8bf64f112be27bef364dbefea9efd41395c4e5e049823e5deace228c2b34",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1267#issuecomment-8278191918",
     "outcome": "pass",
     "findings": []
   },
   "kvinoa-taytteiset-paprikat:sv": {
-    "source_hash": "bd88f068caa3e793d1da4064946cc189d8e11c13e66e79c652a42201fbc4e49f",
-    "translation_hash": "27538e839af055d541dafe0b6bc16e4fbcddd7a52bdb35e24badaa6402f84bc5",
-    "reviewed_at": "2026-11-26",
-    "reference": "https://github.com/ozirix-dev/Reseptit/issues/969#issuecomment-7177113084",
+    "source_hash": "e4c0354f1dd3c945b0d17692808dffc06b2a1ea522959306f56f459b68d22430",
+    "translation_hash": "3abae5bb516746c1ce74fe796a03f262ac669f8ef6fa5f60014a11a386a35373",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1267#issuecomment-8278191918",
     "outcome": "pass",
     "findings": []
   },
   "kvinoa-taytteiset-paprikat:th": {
-    "source_hash": "bd88f068caa3e793d1da4064946cc189d8e11c13e66e79c652a42201fbc4e49f",
-    "translation_hash": "16472681b0d23d3595e6cad06dcba65c023d3a08582a713754a5b423bb1c248b",
-    "reviewed_at": "2026-11-26",
-    "reference": "https://github.com/ozirix-dev/Reseptit/issues/969#issuecomment-7177113084",
+    "source_hash": "e4c0354f1dd3c945b0d17692808dffc06b2a1ea522959306f56f459b68d22430",
+    "translation_hash": "58bfc4ae6f801840cae59d2b4ab90500d8a131e0e2b46f536685ea50b15d0f0d",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1267#issuecomment-8278191918",
     "outcome": "pass",
     "findings": []
   },

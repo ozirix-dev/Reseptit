@@ -1,86 +1,422 @@
 {
   "recipeId": "pissaladiere-sipulipiirakka",
   "sourceHash": "245ca8090501711c36e877716ff91ca90c18d92cac60389643b32809db8c310d",
-  "calculatedAt": "2026-11-25",
+  "calculatedAt": "2027-01-01",
+  "batchId": "batch-33325",
   "servings": 8,
-  "scope": "Yksi reseptin määrittelemä annos. Ravintoarvio pidätetään puuttuvan lähdenäytön vuoksi.",
+  "scope": "Raw-ingredient estimate for the recipe as published, divided into equal servings. Generic food rows represent unnamed products. Kitchen measures, cooking losses and serving yield were not weighed.",
   "reviewerStatus": "AUTOMATED ONLY",
   "carbohydrateOutput": "AVAILABLE_EXCLUDING_FIBRE",
   "ingredients": [
     {
+      "item": "vahvoja vaaleita vehnäjauhoja",
       "amount": 200,
       "unit": "g",
-      "item": "vahvoja vaaleita vehnäjauhoja",
-      "excludedReason": "Koko annoksen laskennan lähdenäyttö on keskeneräinen."
+      "state": "RAW",
+      "matchEvidence": "Fineli 110 JAUHO, VEHNÄJAUHO, PUOLIKARKEA. Plain wheat flour; strong bread flour is represented by the same generic row.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "fineli-110-release-20",
+        "name": "JAUHO, VEHNÄJAUHO, PUOLIKARKEA",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/110",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "RAW",
+        "basis": "per100g-edible",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 73.998,
+          "FIBT": 3.5,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
+        "per100g": {
+          "carbohydrate": 73.998,
+          "fibre": 3.5,
+          "polyols": 0,
+          "protein": 11.6,
+          "fat": 1.56
+        }
+      }
     },
     {
+      "item": "hienoa suolaa",
       "amount": 1,
       "unit": "tl",
-      "item": "hienoa suolaa",
-      "excludedReason": "Koko annoksen laskennan lähdenäyttö on keskeneräinen."
+      "state": "excluded",
+      "matchEvidence": "Salt contains none of the four macronutrients.",
+      "edibleFraction": 1,
+      "edibleEvidence": "Ingredient basis is the documented edible amount",
+      "retainedFraction": 1,
+      "retentionEvidence": "All ingredient mass is included; no discarded cooking liquid or fat",
+      "excludedReason": "Salt",
+      "omissionImpactUpperBoundPerServing": {
+        "kcal": 0,
+        "netCarbohydrate": 0,
+        "totalCarbohydrate": 0,
+        "protein": 0,
+        "fat": 0
+      },
+      "omissionImpactEvidence": "Contains no carbohydrate, fibre, polyols, protein or fat."
     },
     {
+      "item": "kuivahiivaa",
       "amount": 2,
       "unit": "tl",
-      "item": "kuivahiivaa",
-      "excludedReason": "Koko annoksen laskennan lähdenäyttö on keskeneräinen."
+      "state": "as listed in AFCD: Yeast, dry powder",
+      "matchEvidence": "AFCD Yeast, dry powder.",
+      "gramsPerUnit": 3,
+      "conversionEvidence": "Estimated mass of this kitchen measure: 1 tl = 3 g. Estimated household measure, not weighed.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "afcd-F009606-release-3",
+        "name": "Yeast, dry powder",
+        "sourceUrl": "https://www.foodstandards.gov.au/science-data/monitoringnutrition/afcd",
+        "retrievedAt": "2026-10-24",
+        "licence": "FSANZ AFCD Release 3; CC BY-SA 3.0 Australia; Australian data limitation applies",
+        "state": "as listed in AFCD: Yeast, dry powder",
+        "basis": "per100g-as-sold",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "AFCD paired available carbohydrate with/without sugar alcohols",
+        "per100g": {
+          "carbohydrate": 6.3,
+          "fibre": 26.9,
+          "polyols": 0,
+          "protein": 36.4,
+          "fat": 5
+        }
+      }
     },
     {
+      "item": "lämmintä vettä",
       "amount": 150,
       "unit": "ml",
-      "item": "lämmintä vettä",
-      "excludedReason": "Koko annoksen laskennan lähdenäyttö on keskeneräinen."
+      "state": "excluded",
+      "matchEvidence": "Water contains none of the four macronutrients.",
+      "edibleFraction": 1,
+      "edibleEvidence": "Ingredient basis is the documented edible amount",
+      "retainedFraction": 1,
+      "retentionEvidence": "All ingredient mass is included; no discarded cooking liquid or fat",
+      "excludedReason": "Water",
+      "omissionImpactUpperBoundPerServing": {
+        "kcal": 0,
+        "netCarbohydrate": 0,
+        "totalCarbohydrate": 0,
+        "protein": 0,
+        "fat": 0
+      },
+      "omissionImpactEvidence": "Contains no carbohydrate, fibre, polyols, protein or fat."
     },
     {
+      "item": "oliiviöljyä taikinaan",
       "amount": 15,
       "unit": "ml",
-      "item": "oliiviöljyä taikinaan",
-      "excludedReason": "Koko annoksen laskennan lähdenäyttö on keskeneräinen."
+      "state": "IND",
+      "matchEvidence": "Fineli 536 OLIIVIÖLJY.",
+      "gramsPerUnit": 0.91,
+      "conversionEvidence": "Mass set for this recipe: 1 ml = 0.91 g. Estimated household measure, not weighed.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed fat is counted as eaten. Fat left in the pan or dish is an unmeasured loss.",
+      "record": {
+        "id": "fineli-536-release-20",
+        "name": "OLIIVIÖLJY",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/536",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "IND",
+        "basis": "per100g-edible",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 0,
+          "FIBT": 0,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
+        "per100g": {
+          "carbohydrate": 0,
+          "fibre": 0,
+          "polyols": 0,
+          "protein": 0,
+          "fat": 100
+        }
+      }
     },
     {
+      "item": "oliiviöljyä sipuleille",
       "amount": 60,
       "unit": "ml",
-      "item": "oliiviöljyä sipuleille",
-      "excludedReason": "Koko annoksen laskennan lähdenäyttö on keskeneräinen."
+      "state": "IND",
+      "matchEvidence": "Fineli 536 OLIIVIÖLJY.",
+      "gramsPerUnit": 0.91,
+      "conversionEvidence": "Mass set for this recipe: 1 ml = 0.91 g. Estimated household measure, not weighed.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed fat is counted as eaten. Fat left in the pan or dish is an unmeasured loss.",
+      "record": {
+        "id": "fineli-536-release-20",
+        "name": "OLIIVIÖLJY",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/536",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "IND",
+        "basis": "per100g-edible",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 0,
+          "FIBT": 0,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
+        "per100g": {
+          "carbohydrate": 0,
+          "fibre": 0,
+          "polyols": 0,
+          "protein": 0,
+          "fat": 100
+        }
+      }
     },
     {
+      "item": "keltaista sipulia, kuorittu paino",
       "amount": 1000,
       "unit": "g",
-      "item": "keltaista sipulia, kuorittu paino",
-      "excludedReason": "Koko annoksen laskennan lähdenäyttö on keskeneräinen."
+      "state": "RAW",
+      "matchEvidence": "Fineli 335 SIPULI, KELTASIPULI.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "fineli-335-release-20",
+        "name": "SIPULI, KELTASIPULI",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/335",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "RAW",
+        "basis": "per100g-edible",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 4.8,
+          "FIBT": 1.2,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
+        "per100g": {
+          "carbohydrate": 4.8,
+          "fibre": 1.2,
+          "polyols": 0,
+          "protein": 1.25,
+          "fat": 0.1
+        }
+      }
     },
     {
+      "item": "tuoreita timjaminlehtiä",
       "amount": 2,
       "unit": "tl",
-      "item": "tuoreita timjaminlehtiä",
-      "excludedReason": "Koko annoksen laskennan lähdenäyttö on keskeneräinen."
+      "state": "as listed in AFCD: Thyme, fresh, raw",
+      "matchEvidence": "AFCD Thyme, fresh, raw.",
+      "gramsPerUnit": 1,
+      "conversionEvidence": "Estimated mass of this kitchen measure: 1 tl = 1 g. Estimated household measure, not weighed.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "afcd-F010466-release-3",
+        "name": "Thyme, fresh, raw",
+        "sourceUrl": "https://www.foodstandards.gov.au/science-data/monitoringnutrition/afcd",
+        "retrievedAt": "2026-10-24",
+        "licence": "FSANZ AFCD Release 3; CC BY-SA 3.0 Australia; Australian data limitation applies",
+        "state": "as listed in AFCD: Thyme, fresh, raw",
+        "basis": "per100g-as-sold",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "AFCD paired available carbohydrate with/without sugar alcohols",
+        "per100g": {
+          "carbohydrate": 1.1,
+          "fibre": 14,
+          "polyols": 0,
+          "protein": 5.6,
+          "fat": 1.7
+        }
+      }
     },
     {
+      "item": "kuorittua tomaattia",
       "amount": 200,
       "unit": "g",
-      "item": "kuorittua tomaattia",
-      "excludedReason": "Koko annoksen laskennan lähdenäyttö on keskeneräinen."
+      "state": "RAW",
+      "matchEvidence": "Fineli 352 TOMAATTI.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "fineli-352-release-20",
+        "name": "TOMAATTI",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/352",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "RAW",
+        "basis": "per100g-edible",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 3.45,
+          "FIBT": 0.4,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
+        "per100g": {
+          "carbohydrate": 3.45,
+          "fibre": 0.4,
+          "polyols": 0,
+          "protein": 0.55,
+          "fat": 0.3
+        }
+      }
     },
     {
+      "item": "öljyyn säilöttyjä suolattuja sardellifileitä, valutettu paino",
       "amount": 60,
       "unit": "g",
-      "item": "öljyyn säilöttyjä suolattuja sardellifileitä, valutettu paino",
-      "excludedReason": "Koko annoksen laskennan lähdenäyttö on keskeneräinen."
+      "state": "as listed in AFCD: Anchovy, canned in oil, drained",
+      "matchEvidence": "AFCD Anchovy, canned in oil, drained. Salted anchovies packed in oil, drained.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "afcd-F000074-release-3",
+        "name": "Anchovy, canned in oil, drained",
+        "sourceUrl": "https://www.foodstandards.gov.au/science-data/monitoringnutrition/afcd",
+        "retrievedAt": "2026-10-24",
+        "licence": "FSANZ AFCD Release 3; CC BY-SA 3.0 Australia; Australian data limitation applies",
+        "state": "as listed in AFCD: Anchovy, canned in oil, drained",
+        "basis": "per100g-as-sold",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "AFCD paired available carbohydrate with/without sugar alcohols",
+        "per100g": {
+          "carbohydrate": 0,
+          "fibre": 0,
+          "polyols": 0,
+          "protein": 25.4,
+          "fat": 8.9
+        }
+      }
     },
     {
+      "item": "kivettömiä mustia oliiveja, valutettu paino",
       "amount": 50,
       "unit": "g",
-      "item": "kivettömiä mustia oliiveja, valutettu paino",
-      "excludedReason": "Koko annoksen laskennan lähdenäyttö on keskeneräinen."
+      "state": "as listed in AFCD: Olive, green or black, drained",
+      "matchEvidence": "AFCD Olive, green or black, drained. Drained green or black olives.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "afcd-F006198-release-3",
+        "name": "Olive, green or black, drained",
+        "sourceUrl": "https://www.foodstandards.gov.au/science-data/monitoringnutrition/afcd",
+        "retrievedAt": "2026-10-24",
+        "licence": "FSANZ AFCD Release 3; CC BY-SA 3.0 Australia; Australian data limitation applies",
+        "state": "as listed in AFCD: Olive, green or black, drained",
+        "basis": "per100g-as-sold",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "AFCD paired available carbohydrate with/without sugar alcohols",
+        "per100g": {
+          "carbohydrate": 0,
+          "fibre": 3.2,
+          "polyols": 0,
+          "protein": 2.2,
+          "fat": 21.7
+        }
+      }
     },
     {
+      "item": "oliiviöljyä vuokaan",
       "amount": 5,
       "unit": "ml",
-      "item": "oliiviöljyä vuokaan",
-      "excludedReason": "Koko annoksen laskennan lähdenäyttö on keskeneräinen."
+      "state": "IND",
+      "matchEvidence": "Fineli 536 OLIIVIÖLJY.",
+      "gramsPerUnit": 0.91,
+      "conversionEvidence": "Mass set for this recipe: 1 ml = 0.91 g. Estimated household measure, not weighed.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed fat is counted as eaten. Fat left in the pan or dish is an unmeasured loss.",
+      "record": {
+        "id": "fineli-536-release-20",
+        "name": "OLIIVIÖLJY",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/536",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "IND",
+        "basis": "per100g-edible",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 0,
+          "FIBT": 0,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
+        "per100g": {
+          "carbohydrate": 0,
+          "fibre": 0,
+          "polyols": 0,
+          "protein": 0,
+          "fat": 100
+        }
+      }
     }
-  ],
-  "publicationStatus": "WITHHELD_SOURCE_INCOMPLETE",
-  "withholdingReason": "Sardellin ja oliivin valutettujen tuotteiden täsmärivit ja vuoan öljyn jäämä puuttuvat.",
-  "batchId": "batch-33311"
+  ]
 }

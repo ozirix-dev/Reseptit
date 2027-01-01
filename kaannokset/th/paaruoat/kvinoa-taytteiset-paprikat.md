@@ -13,10 +13,10 @@ time_total_min: 95
 difficulty: "ง่าย"
 main_ingredient: ["paprika","kvinoa","mustapapu"]
 cooking_method: ["uuni"]
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 58.42
+carbs_total_per_serving_g: 75.03
+protein_per_serving_g: 15.11
+fat_per_serving_g: 9.39
 image:
   src: paaruoat/kvinoa-taytteiset-paprikat.webp
   alt: "พริกหวานสีแดงและสีเหลืองผ่าครึ่ง ยัดไส้ควินัวในถาดอบ"

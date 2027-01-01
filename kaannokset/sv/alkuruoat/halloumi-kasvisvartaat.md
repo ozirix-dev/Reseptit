@@ -13,10 +13,10 @@ time_total_min: 35
 difficulty: "lätt"
 main_ingredient: ["halloumi","kesakurpitsa"]
 cooking_method: ["grillaus"]
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 4.05
+carbs_total_per_serving_g: 6.45
+protein_per_serving_g: 5.05
+fat_per_serving_g: 9.74
 image:
   src: alkuruoat/halloumi-kasvisvartaat.webp
   alt: "Spett med brynt halloumi, zucchini, gul paprika och körsbärstomater"

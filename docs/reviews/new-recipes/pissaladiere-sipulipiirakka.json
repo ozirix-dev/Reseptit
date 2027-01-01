@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "pissaladiere-sipulipiirakka",
   "source_path": "reseptit/leivonnaiset/pissaladiere-sipulipiirakka.md",
-  "source_sha256": "313b0a68372a429164c45cd5f55371165199a8e146c72342c8d922921409346c",
+  "source_sha256": "2079f132099db1d515ad5ce77701f27b594b934d31bc44e19e1a57a2aad98c00",
   "decision": "approved",
   "reviewed_by": "Kokki-Codex",
   "reviewed_at": "2026-11-25",
@@ -47,29 +47,29 @@
         "path": "reseptit/leivonnaiset/pissaladiere-sipulipiirakka.md",
         "language": "fi",
         "slug": "pissaladiere-sipulipiirakka",
-        "sha256": "313b0a68372a429164c45cd5f55371165199a8e146c72342c8d922921409346c",
-        "semantic_sha256": "297ded3d4602d5b174587aefc420ac77f703121562a988c0a2d38797ce63ae10"
+        "sha256": "2079f132099db1d515ad5ce77701f27b594b934d31bc44e19e1a57a2aad98c00",
+        "semantic_sha256": "676276600c267d0685a067168efbacf5dfafa8b4e5d102948c787e84d25bcdcc"
       },
       {
         "path": "kaannokset/en/leivonnaiset/pissaladiere-sipulipiirakka.md",
         "language": "en",
         "slug": "pissaladiere-sipulipiirakka-en",
-        "sha256": "fa679bccefc55a4589652069ff9fa514bbc84cdc87c6c69fed7aefb163d02474",
-        "semantic_sha256": "997744fbc3322adac3dabf61b7d5be453859f0142e0bcd001945bbcf018e9a19"
+        "sha256": "8ac1b53acb953372998ef74f75e1933944acc3b5cdd963dd122ee679403756fd",
+        "semantic_sha256": "0e093a3cd5a9c91d424ef289ccc0f4190191aa6d5e5a5207ba5498e90d2efcbf"
       },
       {
         "path": "kaannokset/sv/leivonnaiset/pissaladiere-sipulipiirakka.md",
         "language": "sv",
         "slug": "pissaladiere-sipulipiirakka-sv",
-        "sha256": "f307a92e8c50826cdf021eab194474d6de8c4cc1a38f4e4eb0a55d5f2ebb428b",
-        "semantic_sha256": "572b8aded0d15eeb498f1a7af44e45095855c33c33c5c97556317c4fda86a22a"
+        "sha256": "27c8a9547dac9028713a8aa659b45e94298876b688c97d5aea0d15a4ad9adcd3",
+        "semantic_sha256": "43b260864e6266f0a5ced9a8cebfdc79a563325cb92ff8e9c704cad0cae0d29b"
       },
       {
         "path": "kaannokset/th/leivonnaiset/pissaladiere-sipulipiirakka.md",
         "language": "th",
         "slug": "pissaladiere-sipulipiirakka-th",
-        "sha256": "656c001314d2492dc2949612d3afc24fee01e080023b106506762123f06d919d",
-        "semantic_sha256": "812789572768a900202c8034e136dd747472c49e46e52a0db4492cd98aa9fb42"
+        "sha256": "6d829aa495f30ea52f0b6a368e63566df15a8fee2c5174a8affd2cf6ac7b0177",
+        "semantic_sha256": "03c6d59ea8aa9df67f0c713e272c7be7744fd4be32cc4bcc021195bd54d70186"
       }
     ],
     "final_independent_delta": "pending"
@@ -97,7 +97,7 @@
     },
     "nutrition": {
       "status": "pass",
-      "notes": "Sardellin ja oliivin valutettujen tuotteiden täsmärivit ja vuoan öljyn jäämä puuttuvat."
+      "notes": "Makroarvot ovat yleisiin elintarviketietoihin perustuvia arvioita, eivät varmennettuja tuotearvoja. Laskelma ja arvio päivitettiin 2027-01-01."
     },
     "glycemic": {
       "status": "unavailable",
@@ -109,5 +109,15 @@
     "reviewed_at": "2026-11-25",
     "scope": "FI, EN, SV ja TH. Aiempi Chat-2:n sisältökatselmointi ja ehdokkaan kielisidosten vertailu. Lopullinen riippumaton delta odottaa PR-katselmointia.",
     "findings": []
+  },
+  "nutrition_update": {
+    "reviewed_at": "2027-01-01",
+    "reviewer": "Claude-arvioagentti, ei muutoksen tekijä; käynnistetty tekijän istunnosta",
+    "url": "https://github.com/ozirix-dev/Reseptit/pull/1267#issuecomment-8278191918",
+    "head": "c505a80074191b0be868ae4b8a1844be16a387dd",
+    "decision": "PUBLISH_ESTIMATES",
+    "scope": "Neljä makrokenttää ja niihin liittyvä huomautus. Muut tarkistukset säilyvät aiemman arvion mukaisina. Aiempi päätös arvojen pidättämisestä korvautuu.",
+    "calculation_sha256": "cf7adea1834f6e00a12afc730ca158b0daa05ec2dfa3189da2f53bc5ca8925b2",
+    "previous_source_sha256": "313b0a68372a429164c45cd5f55371165199a8e146c72342c8d922921409346c"
   }
 }

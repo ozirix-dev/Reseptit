@@ -41,6 +41,9 @@ ingredients:
   - amount: 1
     unit: "g"
     item: "svartpeppar"
+carbs_net_per_serving_g: 7.42
+carbs_total_per_serving_g: 8.54
+
 ---
 
 # Traditionell finsk brunsås
@@ -57,7 +60,7 @@ Brynt vetemjöl, smör och köttbuljong ger en fyllig sås till köttbullar och 
 ## Anteckningar
 
 - Kontrollera allergener på förpackningarna.
-- Illustrationen är AI-genererad. Protein och fett är uppskattade värden per portion. Kolhydratvärden saknas. Den glykemiska belastningen kunde inte fastställas.
+- Illustrationen är AI-genererad. Tillgängliga näringsvärden per portion är uppskattningar utifrån ingredienserna. Den glykemiska belastningen kunde inte fastställas.
 - Preparation reference (independently adapted): https://www.k-ruoka.fi/reseptit/ruskea-kastike
 - Innehåller **mjölk, vete och soja**. Sojasås kan även innehålla vete, och buljong kan innehålla selleri. Kontrollera produktmärkningen.
 - Servera såsen varm direkt. Vid förberedelse i förväg: kyl snabbt i ett grunt kärl, förvara under +6 °C och värm igen tills såsen är genomvarm. Kontrollera buljong och soja för selleri, vete och soja.

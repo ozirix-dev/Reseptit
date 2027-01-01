@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "kalapiirakka-perunakuorrutteella",
   "source_path": "reseptit/paaruoat/kalapiirakka-perunakuorrutteella.md",
-  "source_sha256": "c3bff6dd5e137685144f762ae3b6b3c683d6a880d243bb533c85bb6f6b2badd0",
+  "source_sha256": "14babe26b8c75f1a802ec34268bfa4880bbb570561957837a3bb4ffd720ce59b",
   "decision": "approved",
   "reviewed_by": "Misc",
   "reviewed_at": "2026-11-29",
@@ -41,7 +41,7 @@
     },
     "nutrition": {
       "status": "pass",
-      "notes": "Misc varmisti näkyvän pidätyksen sekä neljä null-kenttää ja Recipe JSON-LD:n ilman ravintoarvoja. Maidon, levitteen ja cheddarin täsmätuotteita, kalan käsittelyhävikkiä ja tarjoiltua kokonaissaantoa ei ole vahvistettu.",
+      "notes": "Makroarvot ovat yleisiin elintarviketietoihin perustuvia arvioita, eivät varmennettuja tuotearvoja. Laskelma ja arvio päivitettiin 2027-01-01.",
       "reference": "https://github.com/ozirix-dev/Reseptit/pull/1011#issuecomment-7207332481"
     },
     "glycemic": {
@@ -75,5 +75,15 @@
     "receipt_id": "C2-J05-KALAPIIRAKKA-4CF306B7",
     "candidate_tree": "a5a437b660939026f0ddd0b4e6e81799509d59ec",
     "scope": "FI-only. Four null nutrient fields, visible nutrition/GK withholding and EN/SV/TH Draft."
+  },
+  "nutrition_update": {
+    "reviewed_at": "2027-01-01",
+    "reviewer": "Claude-arvioagentti, ei muutoksen tekijä; käynnistetty tekijän istunnosta",
+    "url": "https://github.com/ozirix-dev/Reseptit/pull/1267#issuecomment-8278191918",
+    "head": "c505a80074191b0be868ae4b8a1844be16a387dd",
+    "decision": "PUBLISH_ESTIMATES",
+    "scope": "Neljä makrokenttää ja niihin liittyvä huomautus. Muut tarkistukset säilyvät aiemman arvion mukaisina. Aiempi päätös arvojen pidättämisestä korvautuu.",
+    "calculation_sha256": "bf2304ae014e7992e61afd87d48c89fe54f969a71026f73418acab59ce9bf61e",
+    "previous_source_sha256": "c3bff6dd5e137685144f762ae3b6b3c683d6a880d243bb533c85bb6f6b2badd0"
   }
 }
