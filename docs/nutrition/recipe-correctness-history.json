@@ -2408,7 +2408,7 @@
     ]
   },
   "kaannokset/sv/paaruoat/pizza-margherita.md": {
-    "currentSha256": "f21aed54f52773b8fc129db82758f9da472d498bbe365fdbe17790ae3b277373",
+    "currentSha256": "8b48b6de22cfe5420809f94effb228dc7740f0e6301e15bb336ae096dddac4a7",
     "historicalSha256": "989f223f9c991a3338ff6c29f47f16144c3659f53edee04f62b72da2a39dcc11",
     "inverseEdits": [
       [
@@ -2423,8 +2423,8 @@
       ],
       [
         71,
-        1,
-        "1. Blanda vatten och jäst. Tillsätt mjöl och salt och knåda ihop till en deg i ca 8 minuter. Täck över och jäs på en varm plats i cirka en timme.\n"
+        2,
+        "1. Blanda vatten och jäst. Tillsätt mjöl och salt och knåda ihop till en deg i ca 8 minuter. Täck över och jäs på en varm plats i cirka en timme.\n2. Värm ugnen med pizzastenen så varm som möjligt, gärna 250 grader eller varmare.\n"
       ],
       [
         67,
@@ -2435,17 +2435,32 @@
         63,
         1,
         "Den enkla fyllningen av en napolitansk pizza är tomat, mozzarella, basilika och olivolja. En varm ugn bryner den luftiga bården.\n"
+      ],
+      [
+        61,
+        1,
+        "# Napolitansk Margherita pizza\n"
+      ],
+      [
+        22,
+        1,
+        "  alt: Napolitansk Margherita pizza med tomat, mozzarella och färsk basilika\n"
+      ],
+      [
+        1,
+        1,
+        "title: Napolitansk Margherita pizza\n"
       ]
     ]
   },
   "kaannokset/th/paaruoat/pizza-margherita.md": {
-    "currentSha256": "479cec10b7dd05a78cfb63cbc4324991a9e63a4aa4ad3cd3dde6879b09151576",
+    "currentSha256": "3b2e9112abf52698f5875793f4451593ebc326ee95cc42311a5395d462308a2d",
     "historicalSha256": "bb331f3dd0ff84eea2f697ca00f377c42da6d611ba406c94621cd8884d7b99a3",
     "inverseEdits": [
       [
         79,
-        1,
-        "- ระบายมอสซาเรลล่าชีสให้ดีเพื่อไม่ให้ไส้ชุ่มฐาน\n"
+        2,
+        "- ระบายมอสซาเรลล่าชีสให้ดีเพื่อไม่ให้ไส้ชุ่มฐาน\n- เวลารวมโดยประมาณ 100 นาที: 20 min ทำแป้งและขึ้นรูปพิซซ่า, 60 min พักแป้งให้ขึ้น, 20 min อบพิซซ่าสองถาดทีละถาด. อุ่นเตาอบและหินพิซซ่าระหว่างพักแป้งให้ขึ้น\n"
       ],
       [
         75,
@@ -2453,9 +2468,9 @@
         "5. อบพิซซ่าทีละชิ้นบนถาดอบหรือหินร้อนประมาณ 7-10 นาทีจนขอบเป็นสีน้ำตาล เพิ่มใบโหระพาและน้ำมันมะกอกหลังอบ\n"
       ],
       [
-        73,
-        1,
-        "3. แบ่งแป้งออกเป็นสองส่วนแล้วใช้มือเหยียดเป็นฐานบาง ๆ ปล่อยให้ขอบหนาขึ้นเล็กน้อย\n"
+        72,
+        2,
+        "2. อุ่นเตาอบด้วยหินพิซซ่าให้ร้อนที่สุดเท่าที่จะเป็นไปได้ โดยควรตั้งอุณหภูมิไว้ที่ 250 องศาหรือสูงกว่านั้น\n3. แบ่งแป้งออกเป็นสองส่วนแล้วใช้มือเหยียดเป็นฐานบาง ๆ ปล่อยให้ขอบหนาขึ้นเล็กน้อย\n"
       ]
     ]
   },
