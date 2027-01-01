@@ -16,7 +16,7 @@ source_recipe: reseptit/paaruoat/kebab-munakasrulla.md
 translation_of: kebab-munakasrulla
 ingredients:
   - amount: 6
-    unit: piece
+    unit: pcs
     item: eggs
     note: Medium (M), about 55 g each without the shell.
   - amount: 5
@@ -40,7 +40,7 @@ ingredients:
     item: red onion
     note: Medium, about 55 g each after peeling.
   - amount: 2
-    unit: piece
+    unit: pcs
     item: tomatoes
     note: About 125 g each.
   - amount: 0.5

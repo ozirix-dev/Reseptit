@@ -77,7 +77,7 @@ Red curry paste, coconut milk and Thai basil form a rich sauce for chicken and b
 
 ## Description
 
-The hotness and sugar content of curry pastes vary. Add the paste sparingly at first and taste the sauce before serving.
+The heat and sugar content of curry pastes vary. Add the paste sparingly at first and taste the sauce before serving.
 
 ## Preparation
 

@@ -33,7 +33,7 @@ ingredients:
     item: red bell pepper
     note: diced
   - amount: 2
-    unit: piece
+    unit: pcs
     item: garlic cloves
     note: shredded
   - amount: 400
@@ -49,7 +49,7 @@ ingredients:
     unit: tbsp
     item: olive oil
   - amount: 4
-    unit: piece
+    unit: pcs
     item: eggs
   - amount: 0.5
     unit: tsp

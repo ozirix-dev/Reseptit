@@ -51,7 +51,7 @@ ingredients:
   - amount: 24
     unit: g
     item: red chili
-    note: hotness according to your taste
+    note: adjust the heat to taste
   - amount: 30
     unit: g
     item: Squid Brand fish sauce

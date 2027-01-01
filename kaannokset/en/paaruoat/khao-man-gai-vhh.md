@@ -61,7 +61,7 @@ ingredients:
     item: lime juice
   - amount: 3.5
     unit: g
-    item: garlic cloves
+    item: garlic clove
     note: "finely chopped"
   - amount: 5
     unit: g

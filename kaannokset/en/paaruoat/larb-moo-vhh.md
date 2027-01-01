@@ -80,7 +80,7 @@ The warm Isan-style minced meat salad gets its flavor from lime, fish sauce, chi
 
 ## Description
 
-Roasted rice powder brings a traditional toasted flavour and texture. A small amount is optional.
+Roasted rice powder brings a traditional toasted flavor and texture. A small amount is optional.
 
 ## Preparation
 

@@ -22,7 +22,7 @@ const fixtures = [
   },
   {
     id: "paneer-tikka", dir: "alkuruoat", servings: 4,
-    blobs: ["3ea73d0d275bc53355bdd705fc3a076ccd8099b0", "60c8ba2c9ad0990ae6a2f6f8296f1358d4b61970", "37a1d47a69c9eb1e8b5414d21d737b59a627009c", "45086a5249b67df6401c8f3653319fd1fdab9401"],
+    blobs: ["3ea73d0d275bc53355bdd705fc3a076ccd8099b0", "60c8ba2c9ad0990ae6a2f6f8296f1358d4b61970", "d0720e2f65a657bd32c983cf5f62e2f4f96960f6", "45086a5249b67df6401c8f3653319fd1fdab9401"],
     macros: { carbsNetG: null, carbsTotalG: null, proteinG: null, fatG: null },
     note: ["Sitruunalohkot ja minttuchutney", "Lemon wedges and mint chutney", "Citronklyftor och mintchutney", "เลมอนหั่นเสี้ยวและชัทนีย์มินต์"],
   },

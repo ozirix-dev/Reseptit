@@ -136,7 +136,7 @@ export const reviewedDietFilters: Readonly<Record<string, ReviewedDietSource>> =
   },
   "paneer-tikka": {
     tags: ["vegetarian","pescatarian"],
-    sourceBlobShas: { fi: "3ea73d0d275bc53355bdd705fc3a076ccd8099b0", en: "60c8ba2c9ad0990ae6a2f6f8296f1358d4b61970", sv: "37a1d47a69c9eb1e8b5414d21d737b59a627009c", th: "45086a5249b67df6401c8f3653319fd1fdab9401" },
+    sourceBlobShas: { fi: "3ea73d0d275bc53355bdd705fc3a076ccd8099b0", en: "60c8ba2c9ad0990ae6a2f6f8296f1358d4b61970", sv: "d0720e2f65a657bd32c983cf5f62e2f4f96960f6", th: "45086a5249b67df6401c8f3653319fd1fdab9401" },
   },
   // #895: only Thai garlic piece -> clove; no ingredient or dietary scope change.
   "gazpacho": {

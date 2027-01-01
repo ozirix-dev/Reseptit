@@ -52,8 +52,6 @@ const reviewedCopy: Readonly<Record<string, ReviewedRecipeCopy>> = {
     method: [["på låg värme i någon minut", "på låg värme i en minut"]],
     notes: [["– I lågkolhydrat-versionen", "- I lågkolhydratversionen"]],
   },
-  "kaalilaatikko/en": { method: [["Bake at 175 degrees until", "Bake at 175 °C until"]] },
-  "kaalilaatikko/sv": { method: [["175 grader", "175 °C"]] },
   "vhh-mustikkapiirakka/sv": {
     title: "Lågkolhydratpaj med blåbär",
     method: [["Kyl innan du skär.", "Låt pajen kallna innan du skär upp den."]],
@@ -621,14 +619,17 @@ const reviewedCopy: Readonly<Record<string, ReviewedRecipeCopy>> = {
   },
   "vhh-kaalilaatikko/en": {
     "useSeoDescription": true,
+    "method": [["Bake at 175 degrees until", "Bake at 175 °C until"]],
     "nutritionBasis": "Use the exact ingredient compositions and edible weights listed. Keep all liquid, fat and spices in the dish. The salt quantity is unchanged from the original recipe."
   },
   "vhh-kaalilaatikko/sv": {
     "useSeoDescription": true,
+    "method": [["Grädda i 175 grader tills", "Grädda i 175 °C tills"]],
     "nutritionBasis": "Använd ingredienslistans exakta sammansättningar och ätliga vikter. All vätska, allt fett och alla kryddor stannar i rätten. Saltmängden är oförändrad från originalreceptet."
   },
   "vhh-kaalilaatikko/th": {
     "useSeoDescription": true,
+    "method": [["อบที่ 175 องศาจน", "อบที่ 175 °C จน"]],
     "nutritionBasis": "ใช้ส่วนประกอบและน้ำหนักส่วนที่กินได้ตามรายการอย่างเคร่งครัด เก็บของเหลว ไขมัน และเครื่องเทศทั้งหมดไว้ในอาหาร ปริมาณเกลือคงเดิมตามสูตรต้นฉบับ"
   },
   "vhh-korvapuustit/fi": {

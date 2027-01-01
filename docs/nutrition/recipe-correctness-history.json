@@ -3895,13 +3895,13 @@
     ]
   },
   "kaannokset/th/paaruoat/char-siu.md": {
-    "currentSha256": "eace4c372625bef6d01683341368b49a2428669347b48fd17ee22bea386bef67",
+    "currentSha256": "469f774ccb0b593d7be1cba06a6d1635b40ab8064cda1024692170fba30da17c",
     "historicalSha256": "7544f1f3a65fc750419cdb405b6a701e4e0232ef8fb42dde938524ea0413f26e",
     "inverseEdits": [
       [
-        83,
-        1,
-        "- เวลารวมโดยประมาณ 90 นาที: 15 min เตรียมส่วนผสม, 30 min หมัก, 35 min อบ, 5 min อบเคลือบน้ำผึ้ง, 5 min พักเนื้อ. เวลาประมาณนี้รวมการหมักอย่างน้อย 30 นาที หากหมักนานกว่านี้เวลารวมจะเพิ่มขึ้น\n"
+        82,
+        2,
+        "- น้ำดองมีเนื้อดิบจึงไม่ควรใช้เป็นซอสสำหรับอาหารสำเร็จรูปโดยไม่ต้องต้ม\n- เวลารวมโดยประมาณ 90 นาที: 15 min เตรียมส่วนผสม, 30 min หมัก, 35 min อบ, 5 min อบเคลือบน้ำผึ้ง, 5 min พักเนื้อ. เวลาประมาณนี้รวมการหมักอย่างน้อย 30 นาที หากหมักนานกว่านี้เวลารวมจะเพิ่มขึ้น\n"
       ],
       [
         76,
@@ -4139,7 +4139,7 @@
     ]
   },
   "kaannokset/sv/alkuruoat/paneer-tikka.md": {
-    "currentSha256": "482844c1a1ebe44debad3c84f192543faedc4d96ad0700be011dd95b20858bd9",
+    "currentSha256": "f8f4b8b43d1042918da9e777b5cc866b6adc083a2f6317eb01866fc2d867b3e4",
     "historicalSha256": "4425d4d885913ccef6b838a4642b4ca89ebbf4fb56f89442a2058e18bfcfbf79",
     "inverseEdits": [
       [
@@ -4617,7 +4617,7 @@
     ]
   },
   "kaannokset/en/paaruoat/khao-man-gai-vhh.md": {
-    "currentSha256": "12f926f9c197c74a4ed6e00b7bbf45555088adb6f7f7ed33841183db7820bf77",
+    "currentSha256": "de1ee48e25f815bc8f58a188d4f1043837247c1c99fb13a48e8acad6d9c6608d",
     "historicalSha256": "80ff3fbe537bd2d12c03a15d326573d3e6bedee28b38327f0e87e9da246fc090",
     "inverseEdits": [
       [
@@ -4638,20 +4638,30 @@
     ]
   },
   "kaannokset/en/paaruoat/pad-thai-vhh-konjac.md": {
-    "currentSha256": "5b6bd503ac271916f091895c533891a366356b6507096cdd1b2ed664f57d1855",
+    "currentSha256": "b2c4c3a632331aed20d86ad4deb1c2531066ac4b7b0481380731ed8c1300bc0e",
     "historicalSha256": "82e7add30a01acaccd050b46bbc211427e9291f02fc847005275b92408075bfd",
     "inverseEdits": [
       [
-        99,
+        98,
+        2,
+        "- konjac noodles replace rice noodles. The carbohydrates in tamarind paste vary; check the package label.\n- The nutritional values ​​are indicative.\n"
+      ],
+      [
+        80,
         1,
-        "- The nutritional values ​​are indicative.\n"
+        "A tamarind, salty and slightly sweet variation of pad thai. konjac noodles replace rice noodles; shrimp, tofu and egg make the dish filling.\n"
       ]
     ]
   },
   "kaannokset/en/paaruoat/punainen-kanacurry-vhh.md": {
-    "currentSha256": "25639e0b6ee7d265e60d2d4c7f64f3e1008a6737832906dc6ce78b15078366f0",
+    "currentSha256": "4a150b8e51e0ebb2c4fbf0433985f81efb156b8ffb994063eb0191b668800df0",
     "historicalSha256": "c313404b434f679097d36a30bcece0a24ceb118d45258f34c82a6e8aaf3b9220",
     "inverseEdits": [
+      [
+        79,
+        1,
+        "The hotness and sugar content of curry pastes vary. Add the paste sparingly at first and taste the sauce before serving.\n"
+      ],
       [
         73,
         1,
@@ -4749,7 +4759,7 @@
     ]
   },
   "kaannokset/en/paaruoat/kebab-munakasrulla.md": {
-    "currentSha256": "e25ca7e111c6d7ac508ff8c911b3b511245b052cade2bd76b0ccf350ec42aae6",
+    "currentSha256": "c405112c23a62766cdc77f096b7fa5e0d85c20d8f3f86100b694f6306712e12e",
     "historicalSha256": "f4039e741f39f2c5b203d0d2bdfcba7aaa618d10610f8200558a64a341de53cf",
     "inverseEdits": [
       [
@@ -4872,13 +4882,18 @@
     ]
   },
   "kaannokset/en/paaruoat/tom-yum-goong-vhh.md": {
-    "currentSha256": "f7bf14ad006a03b058627cc666bf8ae7e250f0401aef8ed21db7b5367c0e6397",
+    "currentSha256": "af65796e63791d965ffe6febf6e0fe800904fd86d60c65ae7ef3e2d00b89c4d1",
     "historicalSha256": "8a183916ee50c0515551602971cb41b6a90932d0b6965678c70d05451db21049",
     "inverseEdits": [
       [
         93,
         1,
         "- The nutritional values ​​do not contain rice or coconut milk and are indicative.\n"
+      ],
+      [
+        53,
+        1,
+        "    note: hotness according to your taste\n"
       ]
     ]
   },
@@ -4995,7 +5010,7 @@
     ]
   },
   "kaannokset/en/paaruoat/tunisialainen-ojja.md": {
-    "currentSha256": "5310cafec023c5227f0c79adf5d3a8ee2b5f63692edd2139c346fe70f6622129",
+    "currentSha256": "75fccc0772d414d54883827626bbf855d5a2ea505ce4dbf73deada8195d016e5",
     "historicalSha256": "78d4feda18b66927eb41a2ddd0e47553cd4350c2c399a76a0a0a30792a4738de",
     "inverseEdits": [
       [
@@ -5100,9 +5115,14 @@
     ]
   },
   "kaannokset/en/paaruoat/dan-dan-nuudelit.md": {
-    "currentSha256": "79bdbddf77f61c7f1817164fa49632ebf6cede91b04ec32c9e1201301e738ad1",
+    "currentSha256": "e37edaf2bf2dac869bb57a7a87eb52a5b67b43f9aadf477cc22e2e0c2db6fa83",
     "historicalSha256": "61d560a4d15f77ac7df9ac58b23a6d1ec3cadc36ea3c68fe6ff40a596e5e6aa6",
     "inverseEdits": [
+      [
+        93,
+        1,
+        "- The hotness of chili oil varies. Add a little of it first and adjust the dose by tasting.\n"
+      ],
       [
         36,
         1,
@@ -5111,7 +5131,7 @@
     ]
   },
   "kaannokset/en/paaruoat/larb-moo-vhh.md": {
-    "currentSha256": "0292c6624f94931942a25b195d50bc42a3fcac55e1b259e75c15a9bfe2f28aea",
+    "currentSha256": "0c5f3bf333a3895a2b4421d8dea8d2f9dda781b9c1f697a6d141a8c5121a327c",
     "historicalSha256": "c36fbea28e7cb5acb9631478a7cd8bac9f913ad251dfe08fd69ff87e262d2416",
     "inverseEdits": [
       [
@@ -5247,7 +5267,7 @@
     ]
   },
   "kaannokset/en/valipalat/taytetyt-kananmunat-yrteilla.md": {
-    "currentSha256": "3f64733d7dcdb9b91825f6078379db37def5e2b5a19b874fb3c59abda16365a6",
+    "currentSha256": "22035908f987f1e68a22e411c8c3b5b5e3a6afae1e90f571bf38a29885e39786",
     "historicalSha256": "3af38a18fa2604a38bdb1cc05904826446cde84faae3aee36b465c5a4f7e2a32",
     "inverseEdits": [
       [
@@ -5280,24 +5300,39 @@
     ]
   },
   "kaannokset/th/paaruoat/pekingin-ankka.md": {
-    "currentSha256": "ea2f111e455d82961837404a1fda3a4c08f7081b61cb5ef16b09d403a22436a6",
+    "currentSha256": "04bca8fffb36e2260182b8338db6aa6771000edc6a9a11b113dda5ace8c2b487",
     "historicalSha256": "aca527d7e335fcd1322df64efc37bd5394a86fd1c24238d0f2667d3a94e6b942",
     "inverseEdits": [
       [
         77,
         1,
         "- เวลารวมโดยประมาณ 510 นาที: 25 min เตรียมส่วนผสม, 360 min ผึ่งให้แห้งในตู้เย็น, 110 min อบ, 15 min พักเนื้อ. หากผึ่งนานกว่านี้ เวลารวมจะเพิ่มขึ้น ตรวจสอบความสุกด้วยเทอร์โมมิเตอร์อาหาร\n"
+      ],
+      [
+        64,
+        1,
+        "เป็ดปักกิ่งในครัวที่บ้าน: เป็ดทอดกรอบเสิร์ฟเป็นแผ่นบางๆ พร้อมด้วยแตงกวา ต้นหอม และซอสฮอยซิน\n"
+      ],
+      [
+        60,
+        1,
+        "เป็ดปักกิ่งในครัวที่บ้าน: เป็ดทอดกรอบเสิร์ฟเป็นแผ่นบางๆ พร้อมด้วยแตงกวา ต้นหอม และซอสฮอยซิน\n"
       ]
     ]
   },
   "kaannokset/th/paaruoat/kreikkalainen-moussaka.md": {
-    "currentSha256": "14643f3bf0e43b1c38814d789d35c022f74fe03cd6f17c87d2d009e0553bc8f0",
+    "currentSha256": "bbc45ed224bdb4faf92f80a96c9a76261f7768e94c66981f2676a6ea2454ece7",
     "historicalSha256": "1bd4796338cd60edc27953193df8855558a27ee349cd46e199f8c86890b12b46",
     "inverseEdits": [
       [
-        96,
+        95,
+        2,
+        "4. เรียงมันฝรั่ง มะเขือม่วงครึ่งหนึ่ง ซอสเนื้อบด และมะเขือม่วงที่เหลือเป็นชั้นในภาชนะอบ ราดซอสเบชาเมลแล้วโรยชีสที่เหลือ\n5. อบที่ 190 องศา ประมาณ 35 นาที จนผิวเป็นสีน้ำตาลทอง พักไว้ 15 นาทีก่อนตัด\n"
+      ],
+      [
+        92,
         1,
-        "5. อบที่ 190 องศา ประมาณ 35 นาที จนผิวเป็นสีน้ำตาลทอง พักไว้ 15 นาทีก่อนตัด\n"
+        "1. อุ่นเตาอบที่ 200 °C ทาน้ำมันบนมะเขือม่วงและมันฝรั่งที่หั่นเป็นแผ่น แล้วอบบนถาด 20 นาที\n"
       ]
     ]
   },
@@ -5370,9 +5405,24 @@
     ]
   },
   "kaannokset/th/paaruoat/tunisialainen-ojja.md": {
-    "currentSha256": "792ac2a279ad43f88cc15d01b520abd504d4c3135ae6908faae2cb9b39a8e9c1",
+    "currentSha256": "c7001ffb7a5bbc759132a868e856ef6845bc649c9be69dd07cf016133b315320",
     "historicalSha256": "708fdea3948783ebedff69aaae8748358ac95f0fea45025dcceef08588de1983",
     "inverseEdits": [
+      [
+        83,
+        2,
+        "1. ตั้งน้ำมันให้ร้อนในกระทะ ผัดหัวหอมและปาปริก้าจนนิ่มประมาณ 6 นาที\n2. ใส่กระเทียม ยี่หร่า และฮาริสซา ผัดสักครู่\n"
+      ],
+      [
+        79,
+        1,
+        "Ojja เป็นกระทะมะเขือเทศพริกไทยรสเผ็ดที่ใช้ไข่ปรุงสุกบนซอส ฮาริสซานำความร้อนแรงของตูนิเซียมาสู่อาหาร\n"
+      ],
+      [
+        75,
+        1,
+        "Ojja เป็นกระทะมะเขือเทศพริกไทยรสเผ็ดที่ใช้ไข่ปรุงสุกบนซอส ฮาริสซานำความร้อนแรงของตูนิเซียมาสู่อาหาร\n"
+      ],
       [
         51,
         1,
@@ -5387,17 +5437,27 @@
         27,
         1,
         "    unit: kpl\n"
+      ],
+      [
+        22,
+        1,
+        "  alt: ออจจาตูนิเซียกับไข่ ซอสมะเขือเทศพริกไทยและฮาริสซา\n"
       ]
     ]
   },
   "kaannokset/th/paaruoat/chole-bhature.md": {
-    "currentSha256": "73b1300d12ef9ff69e8573e8ce029ccb7c19065ee7846923d25d17af829f4cc0",
+    "currentSha256": "4490251820535129f15eb8e9ccea2408c82a6255dfe7ffa7ef769930e8fa31fc",
     "historicalSha256": "bd9da46bca737b178b153e343497027ceda1afd39dcde31222f849e839749c1e",
     "inverseEdits": [
       [
         109,
         1,
         "- เวลารวมโดยประมาณ 900 นาที: 720 min แช่ถั่วข้ามคืน, 180 min ต้มถั่ว ทำแกงและแป้ง พักแป้ง และทอดขนมปัง. เวลาประมาณนี้เผื่อแช่ถั่ว 12 ชั่วโมง ให้ทำตามคำแนะนำการแช่บนบรรจุภัณฑ์ถั่วลูกไก่ เวลาปรุงขึ้นอยู่กับถั่วและจำนวนรอบที่ทอด\n"
+      ],
+      [
+        102,
+        1,
+        "5. แบ่งแป้งเป็น 6 ส่วนแล้วคลึงเป็นแผ่นรูปวงรี ตั้งน้ำมันสำหรับทอดให้ร้อนประมาณ 180 องศาเซลเซียส\n"
       ]
     ]
   },
@@ -5477,7 +5537,7 @@
     ]
   },
   "kaannokset/sv/paaruoat/kreikkalainen-moussaka.md": {
-    "currentSha256": "90c8a507f0192eaabe25cb8374ed79d1926a1018d33f6334808ad5ac26a21aa9",
+    "currentSha256": "be1be3710c7fb7562e447e43280df9df22df1a5a53dad79bfaf716a2b1b7011f",
     "historicalSha256": "fe8a2db0307269395eb1118533d7cfef64a388e36c5aebc73ef596c01e9f473a",
     "inverseEdits": [
       [
@@ -5486,9 +5546,24 @@
         "5. Grädda i 190 grader i ca 35 minuter tills ytan är gyllenbrun. Låt stelna i 15 minuter innan du skär.\n"
       ],
       [
+        94,
+        1,
+        "3. Smält smöret i en kastrull. Blanda i mjölet och tillsätt mjölken gradvis under vispning. Koka tills såsen tjocknar. Ta av från spisen, svalna en stund och blanda i ägget och hälften av osten.\n"
+      ],
+      [
         92,
         1,
         "1. Värm ugnen till 200 grader. Pensla aubergine- och potatisskivorna med olja och rosta på plåt i 20 minuter.\n"
+      ],
+      [
+        82,
+        1,
+        "# grekisk moussaka\n"
+      ],
+      [
+        1,
+        1,
+        "title: grekisk moussaka\n"
       ]
     ]
   },
