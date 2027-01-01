@@ -55,7 +55,7 @@ ingredients:
     item: tamarind paste
   - amount: 1
     unit: tbsp
-    item: of the sambar spice mix
+    item: sambar spice mix
   - amount: 1
     unit: tsp
     item: mustard seeds

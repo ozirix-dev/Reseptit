@@ -40,7 +40,7 @@ ingredients:
     item: lemon juice
   - amount: 1
     unit: piece
-    item: a clove of garlic
+    item: garlic clove
   - amount: 4
     unit: tbsp
     item: cold water

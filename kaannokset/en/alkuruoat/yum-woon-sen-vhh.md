@@ -79,7 +79,7 @@ translation_of: yum-woon-sen-vhh
 
 # Low-carb Yum Woon Sen with shrimp and konjac noodles
 
-Yum Woon Sen sen can be recognized by the fresh sauce of lime, fish sauce and chili. This low-carb variation uses konjac noodles instead of mung bean noodles.
+Yum woon sen is known for its fresh dressing of lime, fish sauce and chili. This low-carb variation uses konjac noodles instead of mung bean noodles.
 
 ## Description
 
@@ -96,5 +96,5 @@ The salad should be mixed with the dressing just before serving, so that the veg
 
 ## Notes
 
-- konjac noodles replace mung bean noodles. The amount of erythritol can be adjusted according to the sweet and sour balance.
+- Konjac noodles replace mung bean noodles. The amount of erythritol can be adjusted according to the sweet and sour balance.
 - Nutrition values are approximate estimates and depend on the products and portion size used.

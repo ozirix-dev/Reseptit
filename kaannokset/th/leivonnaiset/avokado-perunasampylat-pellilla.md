@@ -24,7 +24,7 @@ ingredients:
     item: อะโวคาโดสุก
     note: น้ำหนักเฉพาะเนื้ออะโวคาโด
   - amount: 1
-    unit: kpl
+    unit: ฟอง
     item: ไข่ไก่
     note: ประมาณ 55 กรัม ไม่รวมเปลือก
   - amount: 20

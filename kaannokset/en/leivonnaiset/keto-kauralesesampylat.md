@@ -79,7 +79,7 @@ Psyllium binds the soft dough, which rests before shaping.
 
 ## Preparation
 
-1. Heat the oven to 200 degrees and line a baking sheet with baking paper.
+1. Heat the oven to 200 °C and line a baking sheet with baking paper.
 2. Melt the butter and let it cool for a while. Mix almond flour, oat bran, psyllium, baking powder and salt in a bowl.
 3. Puree the cottage cheese and eggs until smooth with a stick blender or in a blender. Mix in the cream and cooled melted butter.
 4. Pour the wet ingredients into the dry ingredients mixture and mix until smooth. Let the dough rest and swell for 10 minutes.

@@ -73,7 +73,7 @@ Spenat, fetaost, dill och vårlök gömmer sig inuti de krispiga filolagren. Paj
 
 ## Tillagning
 
-1. Värm ugnen till 190 grader. Förväll spenaten hastigt eller låt den mjukna i en stekpanna. Låt svalna och krama ur vätskan ordentligt.
+1. Värm ugnen till 190 °C. Förväll spenaten hastigt eller låt den mjukna i en stekpanna. Låt svalna och krama ur vätskan ordentligt.
 2. Blanda spenat, vårlök, fetaost, ägg, dill och peppar.
 3. Olja ugnsformen. Lägg i fyra filodegsark, ett i taget, och pensla varje ark lätt med olja.
 4. Bred ut fyllningen i formen. Täck med resten av filodegen, pensla varje ark med olja och vik in kanterna.

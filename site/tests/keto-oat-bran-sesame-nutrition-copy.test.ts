@@ -10,8 +10,8 @@ const root = path.resolve(fileURLToPath(new URL("../..", import.meta.url)));
 const id = "keto-kauralesesampylat";
 const sources = {
   fi: ["reseptit/leivonnaiset/keto-kauralesesampylat.md", "4bdb99d71b4b1ea860b73b94762de9a1e833e2fd"],
-  en: ["kaannokset/en/leivonnaiset/keto-kauralesesampylat.md", "cd98a3cbf9fe7271234250b567ca0acb2cafedbb"],
-  sv: ["kaannokset/sv/leivonnaiset/keto-kauralesesampylat.md", "eedec5f11dacc3807b8c8de0d731902162dc1cb5"],
+  en: ["kaannokset/en/leivonnaiset/keto-kauralesesampylat.md", "2f4703a51c2e471bf9d1d8d9a976b0f48fd92da8"],
+  sv: ["kaannokset/sv/leivonnaiset/keto-kauralesesampylat.md", "9bc3d94fb518c71a65fdfeb0ca3cf9f8832678ce"],
   th: ["kaannokset/th/leivonnaiset/keto-kauralesesampylat.md", "b6580f0adf72ecf7c03ae7e2c0e2a6e24e83d1f9"],
 } as const;
 

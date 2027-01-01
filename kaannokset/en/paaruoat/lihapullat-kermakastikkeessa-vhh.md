@@ -89,7 +89,7 @@ Succulent Finnish meatballs are accompanied by peppery cream sauce and buttery c
 
 ## Description
 
-In this low-carb version, the breadcrumbs have been replaced with a small amount of almond flour and the mashed potatoes with cauliflower. Season the salt sparingly, as the meat broth also affects the saltiness of the sauce.
+In this low-carb version, the breadcrumbs have been replaced with a small amount of almond flour and the mashed potatoes with cauliflower. Add salt sparingly, as the meat broth also affects the saltiness of the sauce.
 
 ## Preparation
 

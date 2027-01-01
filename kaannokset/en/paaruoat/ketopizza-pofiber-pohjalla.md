@@ -60,13 +60,13 @@ The cheesy, soft Pofiber base is baked in a hot oven into a pizza with crispy ed
 
 ## Description
 
-The bottom cheese, cream cheese and egg bind Pofiber into a dough. The recipe makes one large pizza or pan pizza for two.
+The cheese, cream cheese and egg bind Pofiber into a dough. The recipe makes one large pizza or pan pizza for two.
 
 ## Preparation
 
 1. Preheat the oven to around 250–275°C only if your baking paper is rated for the chosen temperature. Never exceed the maximum temperature on the paper packaging; lower the oven temperature if necessary. Use the pizza setting, bottom heat or fan setting if desired.
 2. If you want, melt the grated cheese and cream cheese in the microwave for 30-60 seconds to get a softer dough.
-3. Mix the cheese, cream cheese, egg and Pofiber into a smooth mass. Knead by hand or mix vigorously until the dough is uniform. The dough should remain soft.
+3. Mix the cheese, cream cheese, egg and Pofiber into a smooth dough. Knead by hand or mix vigorously until the dough is uniform. The dough should remain soft.
 4. Spread the dough on baking paper on a tray. Place another sheet of baking paper on top and spread into a thin round base or spoon into a thicker pan pizza. Remove the top paper.
 5. Spread the tomato sauce on the base and add the measured default toppings.
 6. Bake for about 8–12 minutes, until the edges are crisp and the cheese has melted. Baking may take longer at a lower temperature; check for doneness.

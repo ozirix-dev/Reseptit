@@ -1,5 +1,5 @@
 ---
-title: low-carb red chicken curry with cauliflower rice
+title: Low-carb red chicken curry with cauliflower rice
 recipe_id: punainen-kanacurry-vhh
 url_slug: punainen-kanacurry-vhh
 category: paaruoka
@@ -71,7 +71,7 @@ source_recipe: reseptit/paaruoat/punainen-kanacurry-vhh.md
 translation_of: punainen-kanacurry-vhh
 ---
 
-# low-carb red chicken curry with cauliflower rice
+# Low-carb red chicken curry with cauliflower rice
 
 Red curry paste, coconut milk and Thai basil form a rich sauce for chicken and bamboo shoots. Cauliflower rice keeps the portion low in carbohydrates.
 

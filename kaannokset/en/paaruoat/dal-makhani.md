@@ -43,7 +43,7 @@ ingredients:
     note: "finely chopped"
   - amount: 2
     unit: piece
-    item: a clove of garlic
+    item: garlic cloves
     note: "finely chopped"
   - amount: 20
     unit: g
@@ -75,11 +75,11 @@ translation_of: dal-makhani
 
 # Dal makhani – slow simmered lentils
 
-A hearty dal makhani is stewed with black lentils and beans, and finished with butter and cream. Serve with rice or naan bread.
+A hearty dal makhani is made by slowly simmering black lentils and beans, and is finished with butter and cream. Serve with rice or naan bread.
 
 ## Description
 
-A hearty dal makhani is stewed with black lentils and beans, and finished with butter and cream. Serve with rice or naan bread.
+A hearty dal makhani is made by slowly simmering black lentils and beans, and is finished with butter and cream. Serve with rice or naan bread.
 
 ## Preparation
 

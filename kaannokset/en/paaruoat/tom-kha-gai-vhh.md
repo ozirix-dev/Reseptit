@@ -1,5 +1,5 @@
 ---
-title: low-carb tom kha gai – coconut chicken soup
+title: Low-carb tom kha gai – coconut chicken soup
 recipe_id: tom-kha-gai-vhh
 url_slug: tom-kha-gai-vhh
 category: paaruoka
@@ -74,7 +74,7 @@ source_recipe: reseptit/paaruoat/tom-kha-gai-vhh.md
 translation_of: tom-kha-gai-vhh
 ---
 
-# low-carb tom kha gai – coconut chicken soup
+# Low-carb tom kha gai – coconut chicken soup
 
 Tom kha gai is an aromatic Thai chicken soup where coconut milk softens the flavors of lime, fresh ginger and lemongrass. This low-carb version is served without rice.
 
@@ -92,4 +92,4 @@ The soup's lemongrass and lime leaves give the broth its fragrance; you can leav
 
 ## Notes
 
-- Check the labels on the broth and fish sauce. Carbohydrate values ​​are indicative.
+- Check the labels on the broth and fish sauce. Carbohydrate values are indicative.

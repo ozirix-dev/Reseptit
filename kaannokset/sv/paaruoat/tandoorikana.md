@@ -81,7 +81,7 @@ Kyckling marinerad i yoghurt och kryddor steks i varm ugn eller grill tills den 
 
 1. Blanda yoghurt, citronsaft, kryddor, vitlök, ingefära, salt och olja.
 2. Rulla kycklingen i marinaden och låt den marinera i kylen minst en timme, gärna över natten.
-3. Värm ugnen till 230 grader. Lägg kycklingen på gallret på plåten.
+3. Värm ugnen till 230 °C. Lägg kycklingen på gallret på plåten.
 4. Grädda i 35-45 minuter, vänd en gång. Ge ytan färg under ugnens grillelement på slutet.
 5. Kontrollera att kycklingens innertemperatur är minst 75 °C. Låt vila i 5 minuter innan servering.
 

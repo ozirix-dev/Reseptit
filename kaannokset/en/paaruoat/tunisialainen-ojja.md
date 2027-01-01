@@ -25,7 +25,7 @@ image:
   height: 853
 ingredients:
   - amount: 1
-    unit: kpl
+    unit: piece
     item: onion
     note: finely chopped
   - amount: 150
@@ -33,8 +33,8 @@ ingredients:
     item: red bell pepper
     note: diced
   - amount: 2
-    unit: kpl
-    item: a clove of garlic
+    unit: piece
+    item: garlic cloves
     note: shredded
   - amount: 400
     unit: g
@@ -49,8 +49,8 @@ ingredients:
     unit: tbsp
     item: olive oil
   - amount: 4
-    unit: kpl
-    item: egg
+    unit: piece
+    item: eggs
   - amount: 0.5
     unit: tsp
     item: salt
@@ -81,7 +81,7 @@ Ojja is a spicy tomato-pepper pan in which eggs are cooked on top of the sauce. 
 
 ## Preparation
 
-1. Heat the oil in a pan. Sauté the onion and paprika until soft for about 6 minutes.
+1. Heat the oil in a pan. Sauté the onion and pepper until soft for about 6 minutes.
 2. Add garlic, cumin and harissa. Fry for a minute.
 3. Pour crushed tomatoes and salt into the pan. Simmer for 12-15 minutes until the sauce thickens.
 4. Make four wells in the sauce and crack one egg into each. Cover and cook until the whites and yolks have set.
@@ -89,4 +89,4 @@ Ojja is a spicy tomato-pepper pan in which eggs are cooked on top of the sauce. 
 
 ## Notes
 
-- Harissa's hotness varies. Start with a smaller amount and increase to taste.
+- The heat of harissa varies. Start with a smaller amount and increase to taste.

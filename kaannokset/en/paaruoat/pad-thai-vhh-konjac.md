@@ -97,4 +97,4 @@ Rinse the noodles well and fry them dry before adding them to the wok. This way 
 ## Notes
 
 - konjac noodles replace rice noodles. The carbohydrates in tamarind paste vary; check the package label.
-- The nutritional values ​​are indicative.
+- The nutritional values are indicative.

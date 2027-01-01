@@ -1066,13 +1066,18 @@
     ]
   },
   "kaannokset/en/leivonnaiset/keto-joulutortut.md": {
-    "currentSha256": "98bf141430c24885bc14bb726d4ca291a6279bf79cb11303c75a041350658619",
+    "currentSha256": "f6530e5e668ffd0359765b9e2e3912c21c5d656743eb7d8746975f1600704c64",
     "historicalSha256": "a3c356c88bc122b83e2265020655bb5364f0c3fd19ba5ad85f003f54740b9ab1",
     "inverseEdits": [
       [
         41,
         4,
         "carbs_net_per_serving_g: 3.44\ncarbs_total_per_serving_g: 5.57\nprotein_per_serving_g: 7.53\nfat_per_serving_g: 24.28\n"
+      ],
+      [
+        33,
+        1,
+        "    unit: kpl\n"
       ],
       [
         31,
@@ -1082,18 +1087,23 @@
     ]
   },
   "kaannokset/en/paaruoat/amritsari-kala.md": {
-    "currentSha256": "0092c9211b979fa1bf57ed6d83a6ff48311d4c2ce92db62b7fee233a769f657c",
+    "currentSha256": "e24da7974ac6b372c7c111b59fae21e016611fa71791b2a067554b9e483fc590",
     "historicalSha256": "e5ea36cf2e6a274c9527b368fc56c658afa5ac640ebdb43e54ef8ee6f68b4cef",
     "inverseEdits": [
       [
         80,
-        1,
-        "1. Thaw the pollock in the refrigerator. Cut into bite-sized pieces and pat dry.\n"
+        3,
+        "1. Thaw the pollock in the refrigerator. Cut into bite-sized pieces and pat dry.\n2. Mix yogurt, chickpea flour, lemon juice, ajwain, paprika, chili, salt and garlic into a smooth dough.\n3. Roll the fish pieces in the dough and leave to marinate in the refrigerator for 20 minutes.\n"
       ],
       [
         76,
         1,
         "The Punjabi Amritsari fish gets its crispy crust from chickpea flour, yogurt and aromatic spices.\n"
+      ],
+      [
+        54,
+        1,
+        "    item: clove of garlic\n"
       ]
     ]
   },
@@ -1813,13 +1823,18 @@
     ]
   },
   "kaannokset/th/leivonnaiset/keto-joulutortut.md": {
-    "currentSha256": "c3ae2eecc90ec5906e77187f45b0d6d03314dd3ce3016cf08d303820bc45389e",
+    "currentSha256": "ebb69a46efefe732c4c539f5fcfc7c0977ecb57aef5a8d65579e32fdbd95e979",
     "historicalSha256": "dbbccb567476e3c8370d8b2a40ce5569670122538396a2d8d97be422e6ddc40d",
     "inverseEdits": [
       [
         41,
         4,
         "carbs_net_per_serving_g: 3.44\ncarbs_total_per_serving_g: 5.57\nprotein_per_serving_g: 7.53\nfat_per_serving_g: 24.28\n"
+      ],
+      [
+        33,
+        1,
+        "    unit: kpl\n"
       ],
       [
         31,
@@ -2696,7 +2711,7 @@
     ]
   },
   "kaannokset/sv/paaruoat/chole-bhature.md": {
-    "currentSha256": "caf80d3e8031b4efd0896b79512938c493a1ea8bd79d12b9bc13fa5f2fe92143",
+    "currentSha256": "cbc0dd8215e34c074f962cef7851518b07a5a04376ea602c4065e8b35b4812c7",
     "historicalSha256": "35643034b14d4db7f5c4048e6f242f65882711565a7c0c537b36721c75e172e7",
     "inverseEdits": [
       [
@@ -3606,13 +3621,13 @@
     ]
   },
   "kaannokset/sv/paaruoat/tandoorikana.md": {
-    "currentSha256": "05dbc82180369f729ff067a1007aa1cc58ffb662f06170f1a354d1f27ff45315",
+    "currentSha256": "b0a0edd9354cb3234777cbe0bafdddafbb1ea433e11cf96bc8bb8bee08e3f2f9",
     "historicalSha256": "2d6684586e287d77268701a9c08a09360eeb5d54fe0fdc4ee6ba4d2e974de18f",
     "inverseEdits": [
       [
-        84,
-        2,
-        "4. Grädda i 35-45 minuter, vänd en gång. Koka till sist med grillmotstånd tills ytan är rostad.\n5. Kontrollera att slaktkycklingens innertemperatur är minst 75 °C. Låt vila i 5 minuter innan servering.\n"
+        83,
+        3,
+        "3. Värm ugnen till 230 grader. Lägg kycklingen på gallret på plåten.\n4. Grädda i 35-45 minuter, vänd en gång. Koka till sist med grillmotstånd tills ytan är rostad.\n5. Kontrollera att slaktkycklingens innertemperatur är minst 75 °C. Låt vila i 5 minuter innan servering.\n"
       ],
       [
         77,
@@ -3880,9 +3895,19 @@
     ]
   },
   "kaannokset/th/paaruoat/char-siu.md": {
-    "currentSha256": "56c3f8ab4d45352b9e843be5463ebdaef369dd87091d8b0760b90ccadb3116f7",
+    "currentSha256": "eace4c372625bef6d01683341368b49a2428669347b48fd17ee22bea386bef67",
     "historicalSha256": "7544f1f3a65fc750419cdb405b6a701e4e0232ef8fb42dde938524ea0413f26e",
     "inverseEdits": [
+      [
+        83,
+        1,
+        "- เวลารวมโดยประมาณ 90 นาที: 15 min เตรียมส่วนผสม, 30 min หมัก, 35 min อบ, 5 min อบเคลือบน้ำผึ้ง, 5 min พักเนื้อ. เวลาประมาณนี้รวมการหมักอย่างน้อย 30 นาที หากหมักนานกว่านี้เวลารวมจะเพิ่มขึ้น\n"
+      ],
+      [
+        76,
+        1,
+        "3. เปิดเตาอบที่ 220 องศา วางเนื้อบนตะแกรงบนถาดอบแล้วอบประมาณ 25–35 นาที พลิกหนึ่งครั้งแล้วทาด้วยน้ำหมักที่แยกไว้\n"
+      ],
       [
         44,
         1,
@@ -4114,7 +4139,7 @@
     ]
   },
   "kaannokset/sv/alkuruoat/paneer-tikka.md": {
-    "currentSha256": "0e0ea7a4601828fc17d34b1355d63d73b831795db5da6218a8a7012d5f6bbd6b",
+    "currentSha256": "482844c1a1ebe44debad3c84f192543faedc4d96ad0700be011dd95b20858bd9",
     "historicalSha256": "4425d4d885913ccef6b838a4642b4ca89ebbf4fb56f89442a2058e18bfcfbf79",
     "inverseEdits": [
       [
@@ -4348,7 +4373,7 @@
     ]
   },
   "kaannokset/en/paaruoat/tandoorikana.md": {
-    "currentSha256": "004bec8dd44b3505dc97e1861accec8b97a959cef9dd56de996271c5cea763f4",
+    "currentSha256": "e88f6a8d46d0ebab7e4cc8bda51cc452222b9910a7d80f9f1775e0555a3cd60f",
     "historicalSha256": "3c5ec84b4259fca97a8fe23c6af91df2701f515836cbaba1721e505d454dbb16",
     "inverseEdits": [
       [
@@ -4358,8 +4383,8 @@
       ],
       [
         82,
-        1,
-        "2. Roll the chicken in the marinade and let it marinate in the fridge for at least an hour, preferably overnight.\n"
+        2,
+        "2. Roll the chicken in the marinade and let it marinate in the fridge for at least an hour, preferably overnight.\n3. Heat the oven to 230 degrees. Place the chicken on the rack on the baking sheet.\n"
       ],
       [
         49,
@@ -4370,6 +4395,1178 @@
         28,
         2,
         "    item: whole chicken legs (thigh and drumstick)\n    note: skin removed, with slits cut into the meat\n"
+      ]
+    ]
+  },
+  "kaannokset/en/alkuruoat/medu-vada.md": {
+    "currentSha256": "3c0422aec988bef546de0dc75d510675ff83b331c090dd6c2ff29d7152eb77c2",
+    "historicalSha256": "534688117c9c729949d6ebe6559b890946d9ace4fbcc4a395d9dacdfc55ea89f",
+    "inverseEdits": [
+      [
+        80,
+        1,
+        "- The dough holds together better when the lentils are carefully drained and pureed without excess water.\n"
+      ],
+      [
+        74,
+        1,
+        "4. Wet your hands. Shape the dough into balls and make a hole in the middle.\n"
+      ],
+      [
+        72,
+        1,
+        "2. Puree the lentils in small batches with very little water into a thick, spongy paste.\n"
+      ]
+    ]
+  },
+  "kaannokset/en/alkuruoat/spanakopita.md": {
+    "currentSha256": "e7222bbab826dc1351c1726924dd7f35b10c68080eee61b7fef66028b6f5f185",
+    "historicalSha256": "8b00203e1893c8e77622ec252be49f41118897e951f999f46f416e17038f3603",
+    "inverseEdits": [
+      [
+        75,
+        1,
+        "1. Heat the oven to 190 degrees. Briefly blanch the spinach or wilt it in a frying pan. Cool and squeeze out the liquid thoroughly.\n"
+      ]
+    ]
+  },
+  "kaannokset/en/alkuruoat/dim-sum.md": {
+    "currentSha256": "abd0fb5f2ccdc360f1d8fa3f6bc6bbb5d1d2465afd778508ad326965cbbf8b48",
+    "historicalSha256": "88c76b74dfac1fa537c9b2c1f0f0ffa5ecc9fcd1873b61632668121a3c5e1a71",
+    "inverseEdits": [
+      [
+        84,
+        1,
+        "- This is a variety of dim sum adapted to the home kitchen, not a single traditional dim sum dish.\n"
+      ],
+      [
+        77,
+        1,
+        "2. Divide the filling among the dough sheets. Fold the edges upwards into open dumplings and firmly press the filling into place.\n"
+      ],
+      [
+        72,
+        1,
+        "Easy home brunch dim sum is made from ready-made dumpling shells, shrimp and pork filling, and steamed buns.\n"
+      ],
+      [
+        68,
+        1,
+        "Easy home brunch dim sum is made from ready-made dumpling shells, shrimp and pork filling, and steamed buns.\n"
+      ],
+      [
+        66,
+        1,
+        "# Cantonese variety of dim sum\n"
+      ],
+      [
+        28,
+        1,
+        "    item: dumpling dough sheets\n"
+      ],
+      [
+        1,
+        1,
+        "title: Cantonese variety of dim sum\n"
+      ]
+    ]
+  },
+  "kaannokset/en/alkuruoat/vada-pav.md": {
+    "currentSha256": "7fabf476edbde899760c56294ea4bc99601d048f35abb100e7336c1865ec7627",
+    "historicalSha256": "655bbdfe06f3c97f021d89bea8575e62836828a712a7c194357b08a8f2fa48e6",
+    "inverseEdits": [
+      [
+        89,
+        1,
+        "4. Mix chickpea flour, water, chili and salt into a thick dough.\n"
+      ],
+      [
+        57,
+        1,
+        "    note: \"for the dough\"\n"
+      ],
+      [
+        42,
+        1,
+        "    item: a clove of garlic\n"
+      ]
+    ]
+  },
+  "kaannokset/en/alkuruoat/yum-woon-sen-vhh.md": {
+    "currentSha256": "4a12fdc1805af41cd4564409e843565d06d7e35041df70dfeb96f3dbd429fe2f",
+    "historicalSha256": "a4385fea90073bd501999d473f183865b100aef42192049a0d155c6b4117e1c9",
+    "inverseEdits": [
+      [
+        98,
+        1,
+        "- konjac noodles replace mung bean noodles. The amount of erythritol can be adjusted according to the sweet and sour balance.\n"
+      ],
+      [
+        81,
+        1,
+        "Yum Woon Sen sen can be recognized by the fresh sauce of lime, fish sauce and chili. This low-carb variation uses konjac noodles instead of mung bean noodles.\n"
+      ]
+    ]
+  },
+  "kaannokset/en/alkuruoat/hummus.md": {
+    "currentSha256": "565e2d31a31b374f1bf030e843a5cbdc19fbf7d3d1307582a1da8d28b32dc9a6",
+    "historicalSha256": "364cfe1a5a3778ad645358b10e0e283c476426a080dc5df7e94a3124bead8fa7",
+    "inverseEdits": [
+      [
+        42,
+        1,
+        "    item: a clove of garlic\n"
+      ]
+    ]
+  },
+  "kaannokset/en/alkuruoat/paneer-tikka.md": {
+    "currentSha256": "996647afc6946c7a98e3ad74c937d8bd23f55cecd988a4bf850d00edabffc17f",
+    "historicalSha256": "35bef0830fd8d54dd1b9163467f8abc8d58057210f727e670b6804dd49ead340",
+    "inverseEdits": [
+      [
+        77,
+        1,
+        "4. Grill on medium heat or bake under the grill in a 230-degree oven for 10–14 minutes. Turn once.\n"
+      ],
+      [
+        75,
+        1,
+        "2. Turn the paneer and peppers in the marinade. Allow to season in the refrigerator for 30 minutes.\n"
+      ]
+    ]
+  },
+  "kaannokset/en/alkuruoat/gazpacho.md": {
+    "currentSha256": "65ff4e94a77eaee6e81f3f1ee4d475ad12adb13aef295bdd6fbf8efcd66b8455",
+    "historicalSha256": "675703929bf3101a89365907c994486bd3a3daf72eb40b1cb7a81f8fe1d3a538",
+    "inverseEdits": [
+      [
+        40,
+        1,
+        "    item: a clove of garlic\n"
+      ]
+    ]
+  },
+  "kaannokset/en/leivonnaiset/keto-kauralesesampylat.md": {
+    "currentSha256": "90511f9b826160df1462c62f7cce983dd455b1cf67a3d1772ceceac138829a9e",
+    "historicalSha256": "03c2d1d8ecdedc8b3622de4a529b1fe3e5e8b759436560a3fac5365c8fa06410",
+    "inverseEdits": [
+      [
+        81,
+        1,
+        "1. Heat the oven to 200 degrees and line a baking sheet with baking paper.\n"
+      ]
+    ]
+  },
+  "kaannokset/en/leivonnaiset/avokado-perunasampylat-pellilla.md": {
+    "currentSha256": "1bdc7fe38601fb882ad93d3526f4a9fb0f4774a9ecdf3bea538444c653281ce4",
+    "historicalSha256": "7a821c4961e02de35aec07638e873b91c99e64e756777d1bf46b1bf0ca632bb4",
+    "inverseEdits": [
+      [
+        26,
+        1,
+        "    unit: kpl\n"
+      ]
+    ]
+  },
+  "kaannokset/en/paaruoat/pekingin-ankka.md": {
+    "currentSha256": "1cf0cbdfbbd8cbce7a3abe685de12749d129b9ed129ef12829051a3ab293d539",
+    "historicalSha256": "4dc0b985a3f418bc8441af1036b557c041e85a4bf1b77d78cd14a038279fa829",
+    "inverseEdits": [
+      [
+        64,
+        1,
+        "The home kitchen's version of Peking duck: crisply roasted duck served in thin strips with cucumber, spring onion and hoisin sauce.\n"
+      ],
+      [
+        60,
+        1,
+        "The home kitchen's version of Peking duck: crisply roasted duck served in thin strips with cucumber, spring onion and hoisin sauce.\n"
+      ]
+    ]
+  },
+  "kaannokset/en/paaruoat/souvlaki.md": {
+    "currentSha256": "d3621f0c24dbd51237e9260b0a0562065954ea38b1e27aeb9fe9fda0f77c0b68",
+    "historicalSha256": "4225f60a7b61636f2934e7c7dda21aaab14a2a30fec1a1f526203f3381cdda2e",
+    "inverseEdits": [
+      [
+        58,
+        1,
+        "    item: a clove of garlic\n"
+      ],
+      [
+        40,
+        1,
+        "    item: a clove of garlic\n"
+      ],
+      [
+        37,
+        1,
+        "    item: lemon juice\n"
+      ]
+    ]
+  },
+  "kaannokset/en/paaruoat/lihapullat-kermakastikkeessa-vhh.md": {
+    "currentSha256": "6817620f3ae5211ea4dd5b5513a6c98c827ab7568812c8a573a465b59d624450",
+    "historicalSha256": "6810a9a117a480734baeae4eaa5a6301839abd118745c8dcfee328e2b977295a",
+    "inverseEdits": [
+      [
+        91,
+        1,
+        "In this low-carb version, the breadcrumbs have been replaced with a small amount of almond flour and the mashed potatoes with cauliflower. Season the salt sparingly, as the meat broth also affects the saltiness of the sauce.\n"
+      ]
+    ]
+  },
+  "kaannokset/en/paaruoat/khao-man-gai-vhh.md": {
+    "currentSha256": "12f926f9c197c74a4ed6e00b7bbf45555088adb6f7f7ed33841183db7820bf77",
+    "historicalSha256": "80ff3fbe537bd2d12c03a15d326573d3e6bedee28b38327f0e87e9da246fc090",
+    "inverseEdits": [
+      [
+        95,
+        1,
+        "- The nutritional values ​​are indicative.\n"
+      ],
+      [
+        87,
+        1,
+        "2. Cook under the lid for 15–20 minutes until the internal temperature of the broiler is at least 75 °C. Remove the meat from the broth and let it rest.\n"
+      ],
+      [
+        63,
+        1,
+        "    item: clove of garlic\n"
+      ]
+    ]
+  },
+  "kaannokset/en/paaruoat/pad-thai-vhh-konjac.md": {
+    "currentSha256": "5b6bd503ac271916f091895c533891a366356b6507096cdd1b2ed664f57d1855",
+    "historicalSha256": "82e7add30a01acaccd050b46bbc211427e9291f02fc847005275b92408075bfd",
+    "inverseEdits": [
+      [
+        99,
+        1,
+        "- The nutritional values ​​are indicative.\n"
+      ]
+    ]
+  },
+  "kaannokset/en/paaruoat/punainen-kanacurry-vhh.md": {
+    "currentSha256": "25639e0b6ee7d265e60d2d4c7f64f3e1008a6737832906dc6ce78b15078366f0",
+    "historicalSha256": "c313404b434f679097d36a30bcece0a24ceb118d45258f34c82a6e8aaf3b9220",
+    "inverseEdits": [
+      [
+        73,
+        1,
+        "# low-carb red chicken curry with cauliflower rice\n"
+      ],
+      [
+        1,
+        1,
+        "title: low-carb red chicken curry with cauliflower rice\n"
+      ]
+    ]
+  },
+  "kaannokset/en/paaruoat/mapo-tofu.md": {
+    "currentSha256": "8590e0e323d79d8551c5246e892afd24759a3d9c0f56b2f6f041090e14e5643c",
+    "historicalSha256": "be198ffacbf58dbac9c46b14eb7f5758a2d780749b76d9c9ada0b2344aa410ca",
+    "inverseEdits": [
+      [
+        92,
+        1,
+        "- Doubanjiang is a salty and fiery fermented bean-chili paste. Add it gradually according to your own hotness preference.\n"
+      ],
+      [
+        87,
+        1,
+        "4. Mix cornstarch with a tablespoon of water. Pour into the pan in a thin strip and stir until the sauce thickens a little.\n"
+      ],
+      [
+        61,
+        1,
+        "    item: ground sichuan pepper\n"
+      ],
+      [
+        40,
+        1,
+        "    item: a clove of garlic\n"
+      ]
+    ]
+  },
+  "kaannokset/en/paaruoat/keltainen-kanacurry-vhh.md": {
+    "currentSha256": "8d6cbfff2e60033b3d741ca64822dd5d239434c874cd268b986b7b1574772c39",
+    "historicalSha256": "61b61f9527469bbb5838a0f333284f79d7fee75dd2616306bfa27994be97c54b",
+    "inverseEdits": [
+      [
+        80,
+        1,
+        "Cauliflower cooks soft in curry but keeps its shape. If you like a firmer texture, add cauliflower only towards the end of cooking.\n"
+      ],
+      [
+        74,
+        1,
+        "# low-carb yellow chicken curry with cauliflower\n"
+      ],
+      [
+        1,
+        1,
+        "title: low-carb yellow chicken curry with cauliflower\n"
+      ]
+    ]
+  },
+  "kaannokset/en/paaruoat/broileri-kukkakaaligratiini.md": {
+    "currentSha256": "458d76e70468bdd02eb10eaf4ccaca4ff1a8633a5af1dbd940a2e2e80bb878f8",
+    "historicalSha256": "27c8522a21778568b2a4418b003aebf2815059db3ac3a1d21c21af0bba6ae588",
+    "inverseEdits": [
+      [
+        25,
+        1,
+        "  alt: Broiler and cauliflower in a creamy cheese-glazed gratin\n"
+      ]
+    ]
+  },
+  "kaannokset/en/paaruoat/khao-kha-moo-vhh.md": {
+    "currentSha256": "9481ea3eebe3b7324c65c1e016bad2ea47ea9c6e564f7924e91f40fbad80c457",
+    "historicalSha256": "fdc870ccc6c7f51687c14470d3a0b9bece636dcff962ef2bdf2ebf1cdd482137",
+    "inverseEdits": [
+      [
+        102,
+        1,
+        "- The nutritional values ​​are indicative and depend on the fat content of the meat and the broth.\n"
+      ],
+      [
+        81,
+        1,
+        "# low-carb-khao kha moo – braised pork with cauliflower rice\n"
+      ],
+      [
+        61,
+        1,
+        "    item: a clove of garlic\n"
+      ],
+      [
+        1,
+        1,
+        "title: low-carb-khao kha moo – braised pork with cauliflower rice\n"
+      ]
+    ]
+  },
+  "kaannokset/en/paaruoat/kebab-munakasrulla.md": {
+    "currentSha256": "e25ca7e111c6d7ac508ff8c911b3b511245b052cade2bd76b0ccf350ec42aae6",
+    "historicalSha256": "f4039e741f39f2c5b203d0d2bdfcba7aaa618d10610f8200558a64a341de53cf",
+    "inverseEdits": [
+      [
+        46,
+        1,
+        "    unit: kpl\n"
+      ],
+      [
+        42,
+        1,
+        "    unit: kpl\n"
+      ],
+      [
+        38,
+        1,
+        "    unit: kpl\n"
+      ],
+      [
+        18,
+        1,
+        "    unit: kpl\n"
+      ]
+    ]
+  },
+  "kaannokset/en/paaruoat/roujiamo.md": {
+    "currentSha256": "9be0aa952ef1ecdcca0f7f436ad19c4a8c4ffe321d203923c2f027cbb6af0e0c",
+    "historicalSha256": "6048c82e75bb74423d1d2416df7beac40211b702af8680af269aed2e1ace6409",
+    "inverseEdits": [
+      [
+        83,
+        1,
+        "3. Divide the dough into four parts. Roll into round loaves, about a centimeter thick.\n"
+      ],
+      [
+        77,
+        1,
+        "Renowned for Xi'an street food, roujiamo fills a crispy pancake with long-braised, spicy pork.\n"
+      ],
+      [
+        73,
+        1,
+        "Renowned for Xi'an street food, roujiamo fills a crispy pancake with long-braised, spicy pork.\n"
+      ]
+    ]
+  },
+  "kaannokset/en/paaruoat/uuniporsas-kermakastikkeessa-vhh.md": {
+    "currentSha256": "5c75fb8ed257e5a4f3d3b79b80b5d52d4988d3a1f646605dcbd51d9bc5071faf",
+    "historicalSha256": "3b20e2b193bfa3eedc60f8faff9ae1f5f4fcf78f76868553483175f475d0050c",
+    "inverseEdits": [
+      [
+        24,
+        1,
+        "  alt: Sliced ​​roast pork with creamy sauce, cauliflower mash and green beans\n"
+      ]
+    ]
+  },
+  "kaannokset/en/paaruoat/tom-kha-gai-vhh.md": {
+    "currentSha256": "4523f8e0238e29013b4fdd80add2001b63484458639884cc24f0a01d2aa29030",
+    "historicalSha256": "a8aebb9cdd81efa35374027bf680c45b87069ea5732bf2f91b7c4dd583cf7efd",
+    "inverseEdits": [
+      [
+        94,
+        1,
+        "- Check the labels on the broth and fish sauce. Carbohydrate values ​​are indicative.\n"
+      ],
+      [
+        76,
+        1,
+        "# low-carb tom kha gai – coconut chicken soup\n"
+      ],
+      [
+        1,
+        1,
+        "title: low-carb tom kha gai – coconut chicken soup\n"
+      ]
+    ]
+  },
+  "kaannokset/en/paaruoat/vhh-kaalikaarryleet.md": {
+    "currentSha256": "f58eff61ef8efffec8609fda4140d4848efbd05c394f9fa02c9f585fab020112",
+    "historicalSha256": "80e26f8430a1669b4695e1e2c8677f65819184fb0799324cfe913fd3e90de908",
+    "inverseEdits": [
+      [
+        73,
+        1,
+        "3. Dose the filling on the leaves and roll into tight rolls.\n"
+      ]
+    ]
+  },
+  "kaannokset/en/paaruoat/vhh-lihamureke.md": {
+    "currentSha256": "7c73d6207c10d90309e0ba5355fe059fb618f3b2f4e8a467310464d5a582d58c",
+    "historicalSha256": "697e8afec635960c822078df73fcd1ded5b5d7e7795b210044be12f6d45bd827",
+    "inverseEdits": [
+      [
+        24,
+        1,
+        "  alt: Sliced ​​meatloaf with cauliflower puree and green beans\n"
+      ]
+    ]
+  },
+  "kaannokset/en/paaruoat/kerala-kalacurry.md": {
+    "currentSha256": "c369978575511ddd58826054fdd6105e359a91113679ff3c2dea96cff30a0cc2",
+    "historicalSha256": "48e54a1990f193c8697c674bd3173ffdbe9c28f877cb37e03105f6d22001aafc",
+    "inverseEdits": [
+      [
+        39,
+        1,
+        "    item: a clove of garlic\n"
+      ]
+    ]
+  },
+  "kaannokset/en/paaruoat/chow-mein.md": {
+    "currentSha256": "788c0177b1e6369cd2909dd0193a0327bf17e2be51492ec20bf81cde821f1c21",
+    "historicalSha256": "6cde020a79782b324ff074d94f957e78778f7d505c1717c56aeea061a60f5c7b",
+    "inverseEdits": [
+      [
+        37,
+        1,
+        "    item: a clove of garlic\n"
+      ]
+    ]
+  },
+  "kaannokset/en/paaruoat/tom-yum-goong-vhh.md": {
+    "currentSha256": "f7bf14ad006a03b058627cc666bf8ae7e250f0401aef8ed21db7b5367c0e6397",
+    "historicalSha256": "8a183916ee50c0515551602971cb41b6a90932d0b6965678c70d05451db21049",
+    "inverseEdits": [
+      [
+        93,
+        1,
+        "- The nutritional values ​​do not contain rice or coconut milk and are indicative.\n"
+      ]
+    ]
+  },
+  "kaannokset/en/paaruoat/vhh-lohikeitto-kukkakaalilla.md": {
+    "currentSha256": "e57a92b84788a31b1b9bf68463e54a074e389aa64264930ea98b80babf622610",
+    "historicalSha256": "8cb04f67c0bf103a6e4cb76cb19c9e947594bbd625b6aa29300a4e08f779774f",
+    "inverseEdits": [
+      [
+        86,
+        1,
+        "2. Heat the butter in a pot according to your taste. Sauté the onion and leek for a few minutes until soft.\n"
+      ]
+    ]
+  },
+  "kaannokset/en/paaruoat/taytetyt-paprikat-vhh.md": {
+    "currentSha256": "1edf136dbcf6d1c1b68c4f5d8020d29b1c60ce06f88548708c29e2c94d965c44",
+    "historicalSha256": "02f797339d8c49739a96fd482a23d6a3e6fde6e61a0fa7835a106d1677c0d4fe",
+    "inverseEdits": [
+      [
+        72,
+        1,
+        "3. Fill the peppers with all filling and top with 150 g semi-hard grated cheese. Bake for 25–30 min until the pepper is soft and the meat cooked through. Divide everything into four portions; separate salad is excluded.\n"
+      ],
+      [
+        55,
+        1,
+        "    item: grated semi-hard cheese\n"
+      ]
+    ]
+  },
+  "kaannokset/en/paaruoat/palak-paneer.md": {
+    "currentSha256": "94c6a528884dd99c17e093b0bea0e2ad750d4c2bd9acdd30ece520ff6d69856b",
+    "historicalSha256": "6e5542322a3c2073f68755cc0bdfc7e294ab6d1f8150a6d6344970bf92083242",
+    "inverseEdits": [
+      [
+        38,
+        1,
+        "    item: a clove of garlic\n"
+      ]
+    ]
+  },
+  "kaannokset/en/paaruoat/idli-sambar.md": {
+    "currentSha256": "eda92e92b8e4932473a72ff6c8ccff54c7721a31b6c65931241aa9103158b6ee",
+    "historicalSha256": "0c755d7a06f90988d89d535d9704e95cbcb442253084274fa34970660730cd35",
+    "inverseEdits": [
+      [
+        57,
+        1,
+        "    item: of the sambar spice mix\n"
+      ]
+    ]
+  },
+  "kaannokset/en/paaruoat/karjalanpaisti-vhh.md": {
+    "currentSha256": "33ca5abbf1be009c36cba5feb76daa515a606f8f06e4b408d8040e52fac62dcd",
+    "historicalSha256": "d2e9eac41639476f279aa884095f7645ee6334e943e19deee7721f2600524af8",
+    "inverseEdits": [
+      [
+        75,
+        1,
+        "Karelian roast slowly cooked in the oven is low in carbohydrates as such. Roasted cabbage brings a filling addition to the plate instead of potatoes.\n"
+      ],
+      [
+        25,
+        1,
+        "  alt: Long-simmered Karelian roast and roasted cabbage chunks\n"
+      ]
+    ]
+  },
+  "kaannokset/en/paaruoat/gai-yang-vhh.md": {
+    "currentSha256": "3bd1a51e18126ea2c542f53a8e5cafec70d827b84ef2bc2457cc6010436f6fd2",
+    "historicalSha256": "a5421748e228e9a94f484d419793399e720fcc8de582d86baa800ae7d035e924",
+    "inverseEdits": [
+      [
+        95,
+        1,
+        "- Check the labels on the sauces. The nutritional values ​​are indicative.\n"
+      ],
+      [
+        87,
+        2,
+        "2. Turn the chicken in the marinade. Allow to season for 30 minutes or overnight in the refrigerator.\n3. Heat the oven to 220 degrees or prepare the grill for medium heat.\n"
+      ],
+      [
+        78,
+        1,
+        "Isan-style gai yang gets its flavor from garlic, coriander, fish sauce and white pepper. The chicken is marinated and grilled or baked in the oven; Cauliflower rice is served as a side dish.\n"
+      ],
+      [
+        46,
+        1,
+        "    item: a clove of garlic\n"
+      ]
+    ]
+  },
+  "kaannokset/en/paaruoat/char-siu.md": {
+    "currentSha256": "caa7b8c0c81679c61c23cc11a60155556741d3d8eefbb9a0aa78cbee6e451756",
+    "historicalSha256": "c82e5b58cd7437d5d871d4edea299fc6d1e418226d4e189c4bddd17d83471b8b",
+    "inverseEdits": [
+      [
+        76,
+        1,
+        "3. Heat the oven to 220 degrees. Put the meat on the rack on the baking sheet and bake for 25–35 minutes. Turn once and baste with the reserved marinade.\n"
+      ],
+      [
+        44,
+        1,
+        "    item: a clove of garlic\n"
+      ],
+      [
+        26,
+        1,
+        "    note: cut into long bars\n"
+      ]
+    ]
+  },
+  "kaannokset/en/paaruoat/tunisialainen-ojja.md": {
+    "currentSha256": "5310cafec023c5227f0c79adf5d3a8ee2b5f63692edd2139c346fe70f6622129",
+    "historicalSha256": "78d4feda18b66927eb41a2ddd0e47553cd4350c2c399a76a0a0a30792a4738de",
+    "inverseEdits": [
+      [
+        91,
+        1,
+        "- Harissa's hotness varies. Start with a smaller amount and increase to taste.\n"
+      ],
+      [
+        83,
+        1,
+        "1. Heat the oil in a pan. Sauté the onion and paprika until soft for about 6 minutes.\n"
+      ],
+      [
+        51,
+        2,
+        "    unit: kpl\n    item: egg\n"
+      ],
+      [
+        35,
+        2,
+        "    unit: kpl\n    item: a clove of garlic\n"
+      ],
+      [
+        27,
+        1,
+        "    unit: kpl\n"
+      ]
+    ]
+  },
+  "kaannokset/en/paaruoat/ketopizza-pofiber-pohjalla.md": {
+    "currentSha256": "b3abbc28b77958234ddffc595baa7564d24cefd5842d4530ba47f21ce1ca1674",
+    "historicalSha256": "973d686cca3beaa8a10911302fbc753e70b36243ebe71a1a9c2d181472390a6b",
+    "inverseEdits": [
+      [
+        68,
+        1,
+        "3. Mix the cheese, cream cheese, egg and Pofiber into a smooth mass. Knead by hand or mix vigorously until the dough is uniform. The dough should remain soft.\n"
+      ],
+      [
+        62,
+        1,
+        "The bottom cheese, cream cheese and egg bind Pofiber into a dough. The recipe makes one large pizza or pan pizza for two.\n"
+      ]
+    ]
+  },
+  "kaannokset/en/paaruoat/khao-soi-vhh-konjac.md": {
+    "currentSha256": "6933a65b47c2f0a9fd81431c318ba4b0dd1961698df9112f6a45ec490541199a",
+    "historicalSha256": "13ef6af7e44d981567808c40d06cffc7fdbb5a1831a686ac579c12de3b32d517",
+    "inverseEdits": [
+      [
+        97,
+        2,
+        "- konjac noodles replace traditional noodles. The sugar content of curry paste and pickled cabbage varies.\n- The nutritional values ​​are indicative.\n"
+      ],
+      [
+        84,
+        1,
+        "Red curry paste, curry powder and turmeric form the readily available Khao soi spice base.\n"
+      ]
+    ]
+  },
+  "kaannokset/en/paaruoat/dal-makhani.md": {
+    "currentSha256": "988b1205a01bebf35cea1b1b727f3a6f8540825f2493c97eb6028ea114f9c130",
+    "historicalSha256": "7b441e59ac628c284eaac15b37beb7afe4472986994894782ad98745995d29da",
+    "inverseEdits": [
+      [
+        81,
+        1,
+        "A hearty dal makhani is stewed with black lentils and beans, and finished with butter and cream. Serve with rice or naan bread.\n"
+      ],
+      [
+        77,
+        1,
+        "A hearty dal makhani is stewed with black lentils and beans, and finished with butter and cream. Serve with rice or naan bread.\n"
+      ],
+      [
+        45,
+        1,
+        "    item: a clove of garlic\n"
+      ]
+    ]
+  },
+  "kaannokset/en/paaruoat/mala-xiang-guo.md": {
+    "currentSha256": "ec3ff01cf6ec345f9913934bc03cb1fabd754fd4e1a1be880bdef195368825c9",
+    "historicalSha256": "27d75548a1250df3c3acbecc45ac7a632effd2cc76d9f5da26d315dacbf8c8d1",
+    "inverseEdits": [
+      [
+        56,
+        1,
+        "    item: a clove of garlic\n"
+      ],
+      [
+        53,
+        1,
+        "    item: sichuan pepper\n"
+      ],
+      [
+        21,
+        1,
+        "  alt: Ma la Xiang Guo dry pan with chili, chicken, mushrooms and crispy vegetables\n"
+      ]
+    ]
+  },
+  "kaannokset/en/paaruoat/dan-dan-nuudelit.md": {
+    "currentSha256": "79bdbddf77f61c7f1817164fa49632ebf6cede91b04ec32c9e1201301e738ad1",
+    "historicalSha256": "61d560a4d15f77ac7df9ac58b23a6d1ec3cadc36ea3c68fe6ff40a596e5e6aa6",
+    "inverseEdits": [
+      [
+        36,
+        1,
+        "    item: a clove of garlic\n"
+      ]
+    ]
+  },
+  "kaannokset/en/paaruoat/larb-moo-vhh.md": {
+    "currentSha256": "0292c6624f94931942a25b195d50bc42a3fcac55e1b259e75c15a9bfe2f28aea",
+    "historicalSha256": "c36fbea28e7cb5acb9631478a7cd8bac9f913ad251dfe08fd69ff87e262d2416",
+    "inverseEdits": [
+      [
+        94,
+        2,
+        "- Rice powder can be left out if you want to minimize carbohydrates; a small amount belongs to the traditional taste of the larbi.\n- Nutritional values ​​are indicative and calculated with rice powder.\n"
+      ],
+      [
+        89,
+        1,
+        "4. Taste and adjust saltiness, acidity and hotness.\n"
+      ],
+      [
+        82,
+        1,
+        "Roasted rice powder brings traditional roastiness and texture. A small amount is optional.\n"
+      ]
+    ]
+  },
+  "kaannokset/en/paaruoat/chole-bhature.md": {
+    "currentSha256": "14d64f2df1cced131070291724328f3e31b0776d12b71ba652738242a33ae25a",
+    "historicalSha256": "6dc8a285987ff2752cc3e466907a6613c5391144e593954a9dc726aadc1d405a",
+    "inverseEdits": [
+      [
+        102,
+        1,
+        "5. Divide the dough into 6 parts and roll into oval loaves. Heat the frying oil to about 180 degrees.\n"
+      ],
+      [
+        58,
+        1,
+        "    item: of the chole masala spice mixture\n"
+      ],
+      [
+        47,
+        1,
+        "    item: a clove of garlic\n"
+      ],
+      [
+        36,
+        2,
+        "    item: a tea bag\n    note: optional, darken the broth\n"
+      ]
+    ]
+  },
+  "kaannokset/en/paaruoat/massaman-curry-kanalla-vhh.md": {
+    "currentSha256": "b057aab75e67c566ac70aa993390bbaac068cebd60c0ded20979daa877b8c156",
+    "historicalSha256": "e6c3e17c1d6f8b5b6cc6467e910f751cb90436b6cf747d7c34649b0d2b0e2000",
+    "inverseEdits": [
+      [
+        94,
+        1,
+        "- The nutritional values ​​are indicative.\n"
+      ],
+      [
+        80,
+        1,
+        "Massamani combines warm spices and a slightly sweet coconut sauce. Serve with cauliflower rice.\n"
+      ],
+      [
+        76,
+        1,
+        "The mildly spicy massaman curry gets richness from coconut milk and peanuts. Turnips and cauliflower provide a lower-carb addition than potatoes.\n"
+      ]
+    ]
+  },
+  "kaannokset/en/paaruoat/sichuan-hot-pot.md": {
+    "currentSha256": "287322e743b592d20de75cb23b2211bfcdd33725dd358c456ed63d8e6c1fc521",
+    "historicalSha256": "1f15adfe7d086335be5bf67f57bf5c23385913302041232f381877e7b7ca3792",
+    "inverseEdits": [
+      [
+        91,
+        1,
+        "2. Pour the stock into the pot and bring to a boil. Simmer on low heat for 20 minutes. If desired, strain the whole spices.\n"
+      ],
+      [
+        86,
+        1,
+        "A shared table meal where thin pieces of meat and vegetables are cooked in a hot, spicy broth. The hotness of the broth can be adjusted.\n"
+      ],
+      [
+        82,
+        1,
+        "A shared table meal where thin pieces of meat and vegetables are cooked in a hot, spicy broth. The hotness of the broth can be adjusted.\n"
+      ],
+      [
+        44,
+        1,
+        "    item: sichuan pepper\n"
+      ],
+      [
+        36,
+        1,
+        "    item: a clove of garlic\n"
+      ]
+    ]
+  },
+  "kaannokset/en/paaruoat/kana-tagine-sitruunalla.md": {
+    "currentSha256": "84d54d260b9a587a18d9bdfe1ab6e4b808227345c7ab17a5adada5067483ace3",
+    "historicalSha256": "16f7bb7d26274894dd47e3c41e15685d4d32db6feaab94b5e7b151f4db98f0e8",
+    "inverseEdits": [
+      [
+        35,
+        1,
+        "    item: a clove of garlic\n"
+      ]
+    ]
+  },
+  "kaannokset/en/paaruoat/pad-kra-pao-vhh.md": {
+    "currentSha256": "08838b828da0f54d03fb4713a9c9390eadb03eaa31c843f4274ea7c5918cce01",
+    "historicalSha256": "60ac40593c7278d28e4eb002d8facdd2d192a0471fca3ac8dfae8fde1f36ad82",
+    "inverseEdits": [
+      [
+        90,
+        1,
+        "- The nutritional values ​​are indicative and depend on the fat content of the minced meat and the sauces.\n"
+      ],
+      [
+        84,
+        1,
+        "5. Heat the cauliflower rice in a pan until cooked but crisp.\n"
+      ],
+      [
+        50,
+        1,
+        "    note: hotness according to your taste\n"
+      ],
+      [
+        46,
+        1,
+        "    item: a clove of garlic\n"
+      ]
+    ]
+  },
+  "kaannokset/en/valipalat/taytetyt-kananmunat-yrteilla.md": {
+    "currentSha256": "3f64733d7dcdb9b91825f6078379db37def5e2b5a19b874fb3c59abda16365a6",
+    "historicalSha256": "3af38a18fa2604a38bdb1cc05904826446cde84faae3aee36b465c5a4f7e2a32",
+    "inverseEdits": [
+      [
+        16,
+        1,
+        "    unit: kpl\n"
+      ]
+    ]
+  },
+  "kaannokset/th/alkuruoat/spanakopita.md": {
+    "currentSha256": "b68f176f63ff085b6c973a2dc62cee13f4fe66810404af7f32505d8fa70cde8e",
+    "historicalSha256": "a0314b2937f241f3cd8855e3a4982556f61c7cb8e0dd13fbaa2aecd6f4209562",
+    "inverseEdits": [
+      [
+        75,
+        1,
+        "1. เปิดเตาอบที่ 190 องศา ลวกผักโขมสักครู่หรือผัดในกระทะให้ยุบ พักให้เย็นแล้วบีบน้ำออกให้หมด.\n"
+      ]
+    ]
+  },
+  "kaannokset/th/leivonnaiset/avokado-perunasampylat-pellilla.md": {
+    "currentSha256": "b897c5e3bbd78a745e9a2d54652e89ac3075349336b70dd34642017911d982ed",
+    "historicalSha256": "9ca1fc945faabdc89c2844bacd0092dbc93b35105372b32a97867a7416c89e2c",
+    "inverseEdits": [
+      [
+        26,
+        1,
+        "    unit: kpl\n"
+      ]
+    ]
+  },
+  "kaannokset/th/paaruoat/pekingin-ankka.md": {
+    "currentSha256": "ea2f111e455d82961837404a1fda3a4c08f7081b61cb5ef16b09d403a22436a6",
+    "historicalSha256": "aca527d7e335fcd1322df64efc37bd5394a86fd1c24238d0f2667d3a94e6b942",
+    "inverseEdits": [
+      [
+        77,
+        1,
+        "- เวลารวมโดยประมาณ 510 นาที: 25 min เตรียมส่วนผสม, 360 min ผึ่งให้แห้งในตู้เย็น, 110 min อบ, 15 min พักเนื้อ. หากผึ่งนานกว่านี้ เวลารวมจะเพิ่มขึ้น ตรวจสอบความสุกด้วยเทอร์โมมิเตอร์อาหาร\n"
+      ]
+    ]
+  },
+  "kaannokset/th/paaruoat/kreikkalainen-moussaka.md": {
+    "currentSha256": "14643f3bf0e43b1c38814d789d35c022f74fe03cd6f17c87d2d009e0553bc8f0",
+    "historicalSha256": "1bd4796338cd60edc27953193df8855558a27ee349cd46e199f8c86890b12b46",
+    "inverseEdits": [
+      [
+        96,
+        1,
+        "5. อบที่ 190 องศา ประมาณ 35 นาที จนผิวเป็นสีน้ำตาลทอง พักไว้ 15 นาทีก่อนตัด\n"
+      ]
+    ]
+  },
+  "kaannokset/th/paaruoat/kebab-munakasrulla.md": {
+    "currentSha256": "cf66e70c72a739ef806d2dca200d253e13dd24fcdae246aa8e05e575b661161a",
+    "historicalSha256": "0225706c198892592d3b32863dd5b06b445816a8f3a073ccbd18024902eb2b02",
+    "inverseEdits": [
+      [
+        46,
+        1,
+        "    unit: kpl\n"
+      ],
+      [
+        42,
+        1,
+        "    unit: kpl\n"
+      ],
+      [
+        38,
+        1,
+        "    unit: kpl\n"
+      ],
+      [
+        18,
+        1,
+        "    unit: kpl\n"
+      ]
+    ]
+  },
+  "kaannokset/th/paaruoat/kermainen-lohipata.md": {
+    "currentSha256": "eecc68fee32d4e66c14cb289294040e7ad972fd4accb424a70a24f0b7eb2b4b9",
+    "historicalSha256": "f831370e66f76028ab2da58b344325d24240abe36b6bee4f7279863dab4f43b9",
+    "inverseEdits": [
+      [
+        83,
+        1,
+        "1. เปิดเตาอบที่ 200 องศา\n"
+      ]
+    ]
+  },
+  "kaannokset/th/paaruoat/tandoorikana.md": {
+    "currentSha256": "2e09d9bc526fad9dc92470d1ee937b9a6d0574ba5b9d1eb7b85f34c6adcbe301",
+    "historicalSha256": "eba89101864130a2c6d97029fbba2214ba9d396ddcda9c5d09b39348e74dd293",
+    "inverseEdits": [
+      [
+        90,
+        1,
+        "- เวลารวมโดยประมาณ 130 นาที: 15 min เตรียมส่วนผสม, 60 min หมัก, 45 min อบ, 5 min ย่างผิวด้วยไฟบน, 5 min พักเนื้อ. เวลาประมาณนี้ใช้การหมักหนึ่งชั่วโมง หากหมักข้ามคืนเวลารวมจะเพิ่มขึ้น ปรุงนานขึ้นหากจำเป็นโดยดูค่าจากเทอร์โมมิเตอร์\n"
+      ],
+      [
+        83,
+        1,
+        "3. เปิดเตาอบที่ 230 องศา วางไก่ไว้บนตะแกรงบนถาดอบ\n"
+      ],
+      [
+        77,
+        1,
+        "ไก่หมักในโยเกิร์ตและเครื่องเทศจะถูกทอดในเตาอบหรือย่างร้อนจนเนื้อไก่ย่างและชุ่มฉ่ำด้านใน\n"
+      ],
+      [
+        73,
+        1,
+        "ไก่หมักในโยเกิร์ตและเครื่องเทศจะถูกทอดในเตาอบหรือย่างร้อนจนเนื้อไก่ย่างและชุ่มฉ่ำด้านใน\n"
+      ],
+      [
+        49,
+        1,
+        "    unit: kpl\n"
+      ]
+    ]
+  },
+  "kaannokset/th/paaruoat/tunisialainen-ojja.md": {
+    "currentSha256": "792ac2a279ad43f88cc15d01b520abd504d4c3135ae6908faae2cb9b39a8e9c1",
+    "historicalSha256": "708fdea3948783ebedff69aaae8748358ac95f0fea45025dcceef08588de1983",
+    "inverseEdits": [
+      [
+        51,
+        1,
+        "    unit: kpl\n"
+      ],
+      [
+        35,
+        1,
+        "    unit: kpl\n"
+      ],
+      [
+        27,
+        1,
+        "    unit: kpl\n"
+      ]
+    ]
+  },
+  "kaannokset/th/paaruoat/chole-bhature.md": {
+    "currentSha256": "73b1300d12ef9ff69e8573e8ce029ccb7c19065ee7846923d25d17af829f4cc0",
+    "historicalSha256": "bd9da46bca737b178b153e343497027ceda1afd39dcde31222f849e839749c1e",
+    "inverseEdits": [
+      [
+        109,
+        1,
+        "- เวลารวมโดยประมาณ 900 นาที: 720 min แช่ถั่วข้ามคืน, 180 min ต้มถั่ว ทำแกงและแป้ง พักแป้ง และทอดขนมปัง. เวลาประมาณนี้เผื่อแช่ถั่ว 12 ชั่วโมง ให้ทำตามคำแนะนำการแช่บนบรรจุภัณฑ์ถั่วลูกไก่ เวลาปรุงขึ้นอยู่กับถั่วและจำนวนรอบที่ทอด\n"
+      ]
+    ]
+  },
+  "kaannokset/th/valipalat/taytetyt-kananmunat-yrteilla.md": {
+    "currentSha256": "a0b36304f62c2e6c521b610291d20090b65ce7db6ef13e4f472aaadf93b52ee4",
+    "historicalSha256": "642f4d298b0311abfd8a12250f39c2811e7591d875d62b711f9f398eea98a4e2",
+    "inverseEdits": [
+      [
+        16,
+        1,
+        "    unit: kpl\n"
+      ]
+    ]
+  },
+  "kaannokset/sv/alkuruoat/spanakopita.md": {
+    "currentSha256": "f7f5e5581ccbd8eb6c9a33fc1fd6813406dcdad0e0458278ae743dbbf6df20fd",
+    "historicalSha256": "f95b98ad727d6b1a8f324eadfc80cfda2a55504265492d0ce20fda2229fee978",
+    "inverseEdits": [
+      [
+        75,
+        1,
+        "1. Värm ugnen till 190 grader. Förväll spenaten hastigt eller låt den mjukna i en stekpanna. Låt svalna och krama ur vätskan ordentligt.\n"
+      ]
+    ]
+  },
+  "kaannokset/sv/alkuruoat/yum-woon-sen-vhh.md": {
+    "currentSha256": "3522f7c0c4323d53f08aa6d728edbde177962a70b7581478b87c1a36a53fdcc1",
+    "historicalSha256": "5b7ae8ddea7b71ccb9889a295545f1682bc0ba734f64f6b4d4245661eae66f52",
+    "inverseEdits": [
+      [
+        98,
+        1,
+        "- konjaknudlar ersätter mungbönsnudlar. Mängden erytritol kan justeras efter den söta och sura balansen.\n"
+      ],
+      [
+        90,
+        2,
+        "2. Hetta upp oljan i en panna och stek fläskfärsen genomstekt. Krydda med en fjärdedel av fisksåsen och ställ åt sidan.\n3. Koka räkorna i kokande vatten i 1-2 minuter tills de är kokta. Dränera.\n"
+      ],
+      [
+        81,
+        1,
+        "Yum Woon Sen sen kan kännas igen på den fräscha såsen av lime, fisksås och chili. Denna lågkolhydrat-variant använder konjaknudlar istället för mungbönnudlar.\n"
+      ],
+      [
+        36,
+        1,
+        "    item: malet fläsk\n"
+      ],
+      [
+        23,
+        1,
+        "  alt: Yum Woon sen sallad med konjaknudlar, räkor, fläskfärs och lime\n"
+      ]
+    ]
+  },
+  "kaannokset/sv/leivonnaiset/keto-kauralesesampylat.md": {
+    "currentSha256": "64edd4609b657c853a87632c19d1b6f131757a66abd23dd54b6f5e8ed5cdab76",
+    "historicalSha256": "45938e6254e7eae0eee155c5e88242105d9a0a241b57d275f5e7864fe8bf27c9",
+    "inverseEdits": [
+      [
+        81,
+        1,
+        "1. Värm ugnen till 200 grader och klä en plåt med bakplåtspapper.\n"
+      ]
+    ]
+  },
+  "kaannokset/sv/leivonnaiset/avokado-perunasampylat-pellilla.md": {
+    "currentSha256": "fd2983172c72b857df4d45a8edac00b42d26b581354adf297685de7dd6de2d68",
+    "historicalSha256": "8a6303ede67d4fd9abe20b2d2827c537c4eb69902ea91c93f45a7cc30dc7ec4a",
+    "inverseEdits": [
+      [
+        26,
+        1,
+        "    unit: kpl\n"
+      ]
+    ]
+  },
+  "kaannokset/sv/paaruoat/kreikkalainen-moussaka.md": {
+    "currentSha256": "90c8a507f0192eaabe25cb8374ed79d1926a1018d33f6334808ad5ac26a21aa9",
+    "historicalSha256": "fe8a2db0307269395eb1118533d7cfef64a388e36c5aebc73ef596c01e9f473a",
+    "inverseEdits": [
+      [
+        96,
+        1,
+        "5. Grädda i 190 grader i ca 35 minuter tills ytan är gyllenbrun. Låt stelna i 15 minuter innan du skär.\n"
+      ],
+      [
+        92,
+        1,
+        "1. Värm ugnen till 200 grader. Pensla aubergine- och potatisskivorna med olja och rosta på plåt i 20 minuter.\n"
+      ]
+    ]
+  },
+  "kaannokset/sv/paaruoat/kebab-munakasrulla.md": {
+    "currentSha256": "c169477fa8f398897719beb85e7fd82c4d43b27a67a36ff425b8bc3e257df42a",
+    "historicalSha256": "398afc133f554026591ffb103be50a73758a7dbfd07067211304d7df0465f737",
+    "inverseEdits": [
+      [
+        46,
+        1,
+        "    unit: kpl\n"
+      ],
+      [
+        42,
+        1,
+        "    unit: kpl\n"
+      ],
+      [
+        38,
+        1,
+        "    unit: kpl\n"
+      ],
+      [
+        18,
+        1,
+        "    unit: kpl\n"
+      ]
+    ]
+  },
+  "kaannokset/sv/paaruoat/khao-soi-vhh-konjac.md": {
+    "currentSha256": "30d7f08b4a82804a612faeab305bebdf97b954edacb62f50192acad01ffd7c8e",
+    "historicalSha256": "ad1204d95e50e2d756595cf435b744e8b0021b88d0b369e9faaa837d2b57e7f9",
+    "inverseEdits": [
+      [
+        97,
+        1,
+        "- konjaknudlar ersätter traditionella nudlar. Sockerhalten i currypasta och inlagd kål varierar.\n"
+      ],
+      [
+        88,
+        1,
+        "1. Fräs currypastan, currypulver och gurkmeja i en gryta på låg värme i någon minut.\n"
+      ],
+      [
+        84,
+        1,
+        "Röd currypasta, currypulver och gurkmeja bildar den lättillgängliga Khao soi kryddbasen.\n"
+      ],
+      [
+        80,
+        1,
+        "Khao soi är en nordthailändsk currynudelsoppa. Denna lågkolhydrat-variant är gjord med konjaknudlar istället för traditionella nudlar. Rik kokosbuljong, kyckling och inlagd senapskål behåller den välbekanta smakkombinationen.\n"
+      ],
+      [
+        78,
+        1,
+        "# Lågkolhydrat-Khao Soi med kyckling och konjaknudlar\n"
+      ],
+      [
+        35,
+        1,
+        "    note: benfritt\n"
+      ],
+      [
+        1,
+        1,
+        "title: Lågkolhydrat-Khao Soi med kyckling och konjaknudlar\n"
+      ]
+    ]
+  },
+  "kaannokset/sv/valipalat/taytetyt-kananmunat-yrteilla.md": {
+    "currentSha256": "a02d74f3bf0a4c00870c9a04614ac4606410b4e30dd891b643854a1275a91ca5",
+    "historicalSha256": "ce0ee07f9268858273d7ed9738d3f72afc4cd40c0f4188d96faf50bc131ab9d2",
+    "inverseEdits": [
+      [
+        16,
+        1,
+        "    unit: kpl\n"
       ]
     ]
   }

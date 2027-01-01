@@ -16,7 +16,7 @@ source_recipe: reseptit/paaruoat/kebab-munakasrulla.md
 translation_of: kebab-munakasrulla
 ingredients:
   - amount: 6
-    unit: kpl
+    unit: ฟอง
     item: ไข่ไก่
     note: ขนาด M ประมาณฟองละ 55 กรัม ไม่รวมเปลือก
   - amount: 5
@@ -36,15 +36,15 @@ ingredients:
     unit: ช้อนชา
     item: น้ำมันเรพซีด
   - amount: 1
-    unit: kpl
+    unit: ชิ้น
     item: หอมหัวใหญ่แดง
     note: ขนาดกลาง ประมาณหัวละ 55 กรัมหลังปอกเปลือก
   - amount: 2
-    unit: kpl
+    unit: ชิ้น
     item: มะเขือเทศ
     note: ประมาณลูกละ 125 กรัม
   - amount: 0.5
-    unit: kpl
+    unit: ชิ้น
     item: แตงกวา
     note: แตงกวาทั้งลูกหนักประมาณ 400 กรัม
   - amount: 100

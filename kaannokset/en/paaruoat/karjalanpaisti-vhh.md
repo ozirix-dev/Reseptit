@@ -23,7 +23,7 @@ tags:
   - long stewing
 image:
   src: paaruoat/karjalanpaisti-vhh.webp
-  alt: Long-simmered Karelian roast and roasted cabbage chunks
+  alt: Long-simmered Karelian stew and roasted cabbage chunks
   width: 1280
   height: 853
 ingredients:
@@ -73,7 +73,7 @@ fat_per_serving_g: 9.07
 
 # Karelian Stew with Roasted Cabbage
 
-Karelian roast slowly cooked in the oven is low in carbohydrates as such. Roasted cabbage brings a filling addition to the plate instead of potatoes.
+Karelian stew slowly cooked in the oven is low in carbohydrates as such. Roasted cabbage brings a filling addition to the plate instead of potatoes.
 
 ## Description
 

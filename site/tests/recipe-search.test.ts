@@ -418,7 +418,7 @@ test("FI-only dietary approvals require a valid FI source and never fabricate EN
     ...fiOnly,
     sourceBlobShas: {
       ...fiOnly.sourceBlobShas,
-      en: "cdf5c01a82e3b2e0180fe655c817af1f26c76433",
+      en: "f4572d1e7a4a7f01d915543d4b6ffb51b7277ee2",
     },
   };
   assert.deepEqual(await reviewedDietTagsForVersion(withEnglishReview, "en", en, fi), ["vegetarian"]);

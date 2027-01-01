@@ -75,7 +75,7 @@ Bitar av paneerost och grönsaker marinerade i yoghurt, citron och indiska krydd
 1. Blanda yoghurt, citronsaft, kryddor, salt och olja till en marinad.
 2. Vänd paneer och paprika i marinaden. Låt dra i kylen i 30 minuter.
 3. Trä upp osten och paprikan på spetten växelvis.
-4. Grilla på medelvärme eller tillaga under grillelementet i en 230 graders ugn i 10–14 minuter. Vänd en gång.
+4. Grilla på medelvärme eller tillaga under grillelementet i en 230 °Cs ugn i 10–14 minuter. Vänd en gång.
 5. Servera varm med citronklyftor och mintchutney.
 
 ## Anteckningar

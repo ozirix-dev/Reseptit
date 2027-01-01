@@ -37,7 +37,7 @@ ingredients:
     note: "finely chopped"
   - amount: 2
     unit: piece
-    item: a clove of garlic
+    item: garlic cloves
     note: "finely chopped"
   - amount: 15
     unit: g

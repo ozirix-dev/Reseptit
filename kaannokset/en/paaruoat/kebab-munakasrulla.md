@@ -16,7 +16,7 @@ source_recipe: reseptit/paaruoat/kebab-munakasrulla.md
 translation_of: kebab-munakasrulla
 ingredients:
   - amount: 6
-    unit: kpl
+    unit: piece
     item: eggs
     note: Medium (M), about 55 g each without the shell.
   - amount: 5
@@ -36,15 +36,15 @@ ingredients:
     unit: tsp
     item: rapeseed oil
   - amount: 1
-    unit: kpl
+    unit: piece
     item: red onion
     note: Medium, about 55 g each after peeling.
   - amount: 2
-    unit: kpl
+    unit: piece
     item: tomatoes
     note: About 125 g each.
   - amount: 0.5
-    unit: kpl
+    unit: piece
     item: cucumber
     note: A whole cucumber weighs about 400 g.
   - amount: 100

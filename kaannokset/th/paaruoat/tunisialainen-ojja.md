@@ -25,7 +25,7 @@ image:
   height: 853
 ingredients:
   - amount: 1
-    unit: kpl
+    unit: ชิ้น
     item: หัวหอม
     note: สับละเอียด
   - amount: 150
@@ -33,7 +33,7 @@ ingredients:
     item: พริกหยวกแดง
     note: หั่นเต๋า
   - amount: 2
-    unit: kpl
+    unit: กลีบ
     item: กระเทียม
     note: หั่นฝอย
   - amount: 400
@@ -49,7 +49,7 @@ ingredients:
     unit: ช้อนโต๊ะ
     item: น้ำมันมะกอก
   - amount: 4
-    unit: kpl
+    unit: ฟอง
     item: ไข่
   - amount: 0.5
     unit: ช้อนชา

@@ -40,7 +40,7 @@ ingredients:
     item: mustard seeds
   - amount: 2
     unit: piece
-    item: a clove of garlic
+    item: garlic cloves
     note: crushed
   - amount: 0.5
     unit: tsp
@@ -55,7 +55,7 @@ ingredients:
   - amount: 1
     unit: dl
     item: water
-    note: "for the dough"
+    note: "for the batter"
   - amount: 0.5
     unit: tsp
     item: chili powder
@@ -87,7 +87,7 @@ Mumbai's popular street food dish combines a spicy, crispy deep-fried potato pat
 1. Boil the potatoes until cooked, peel and mash.
 2. Heat the oil, add the mustard seeds. When they pop, add garlic and turmeric. Mix with mashed potatoes and coriander.
 3. Shape the potato mixture into 4 round patties.
-4. Mix chickpea flour, water, chili and salt into a thick dough.
+4. Mix chickpea flour, water, chili and salt into a thick batter.
 5. Dip the patties in the batter and deep-fry in batches at 170 °C for about 4 minutes, until the coating is cooked and golden. Drain the excess oil.
 6. Split the rolls and put a potato patty in each. Serve immediately with chutney on the side if desired.
 

@@ -79,7 +79,7 @@ Psyllium binder den mjuka degen, som får svälla före formning.
 
 ## Gör så här
 
-1. Värm ugnen till 200 grader och klä en plåt med bakplåtspapper.
+1. Värm ugnen till 200 °C och klä en plåt med bakplåtspapper.
 2. Smält smöret och låt det svalna en stund. Blanda mandelmjöl, havrekli, psyllium, bakpulver och salt i en skål.
 3. Mosa keso och ägg till en jämn smet med en stavmixer eller i en mixer. Blanda i grädden och avsvalnat smält smör.
 4. Häll de våta ingredienserna i blandningen av torra ingredienser och blanda tills det är slätt. Låt degen svälla i 10 minuter.

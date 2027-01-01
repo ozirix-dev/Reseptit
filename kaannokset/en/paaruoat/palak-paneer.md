@@ -36,7 +36,7 @@ ingredients:
     note: "finely chopped"
   - amount: 2
     unit: piece
-    item: a clove of garlic
+    item: garlic cloves
   - amount: 15
     unit: g
     item: fresh ginger

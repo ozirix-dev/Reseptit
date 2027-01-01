@@ -34,7 +34,7 @@ ingredients:
     item: neutral oil
   - amount: 2
     unit: piece
-    item: a clove of garlic
+    item: garlic cloves
     note: shredded
   - amount: 1
     unit: tbsp

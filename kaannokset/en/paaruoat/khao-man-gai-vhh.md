@@ -61,7 +61,7 @@ ingredients:
     item: lime juice
   - amount: 3.5
     unit: g
-    item: clove of garlic
+    item: garlic cloves
     note: "finely chopped"
   - amount: 5
     unit: g
@@ -85,7 +85,7 @@ The cooking broth makes a light, clear broth for serving. The ginger sauce is sa
 ## Preparation
 
 1. Heat the water and chicken broth to a boil. Add the chicken and lower the heat so that the broth is just bubbling.
-2. Cook under the lid for 15–20 minutes until the internal temperature of the broiler is at least 75 °C. Remove the meat from the broth and let it rest.
+2. Cook under the lid for 15–20 minutes until the internal temperature of the chicken is at least 75 °C. Remove the meat from the broth and let it rest.
 3. Mix ginger, soybean paste, fish sauce, lime juice and garlic into a sauce. If necessary, thin with a spoonful of stock.
 4. Heat the cauliflower rice in a pan until soft and season lightly.
 5. Slice the chicken and serve with cauliflower rice, cucumber, the sauce and coriander. Serve the broth separately if desired.
@@ -93,4 +93,4 @@ The cooking broth makes a light, clear broth for serving. The ginger sauce is sa
 ## Notes
 
 - In the low-carb variant, the traditional seasoned rice is replaced by cauliflower rice. The compositions of the sauces vary.
-- The nutritional values ​​are indicative.
+- The nutritional values are indicative.

@@ -16,13 +16,13 @@ const locales = ["fi", "en", "sv", "th"] as const;
 const fixtures = [
   {
     id: "hummus", dir: "alkuruoat", servings: 4,
-    blobs: ["cd792d70d50753a5f8f93eeca030ec3743cfb209", "cdf5c01a82e3b2e0180fe655c817af1f26c76433", "686130ec4ff5929859022fc302e4b6c00c003654", "da1abc6704dc4530bc272689c45719b3e2c17c82"],
+    blobs: ["cd792d70d50753a5f8f93eeca030ec3743cfb209", "f4572d1e7a4a7f01d915543d4b6ffb51b7277ee2", "686130ec4ff5929859022fc302e4b6c00c003654", "da1abc6704dc4530bc272689c45719b3e2c17c82"],
     macros: { carbsNetG: 18.54, carbsTotalG: 25.16, proteinG: 11.04, fatG: 15.79 },
     note: ["Kuvassa näkyvä pitaleipä", "The pictured pita bread", "Pitabrödet på bilden", "ขนมปังพิตาในภาพ"],
   },
   {
     id: "paneer-tikka", dir: "alkuruoat", servings: 4,
-    blobs: ["3ea73d0d275bc53355bdd705fc3a076ccd8099b0", "0db3e9fb6e9ba258cb0ec46b38add63175483aef", "512a903cc6279225363211b65f439ac6d8cd609d", "45086a5249b67df6401c8f3653319fd1fdab9401"],
+    blobs: ["3ea73d0d275bc53355bdd705fc3a076ccd8099b0", "60c8ba2c9ad0990ae6a2f6f8296f1358d4b61970", "37a1d47a69c9eb1e8b5414d21d737b59a627009c", "45086a5249b67df6401c8f3653319fd1fdab9401"],
     macros: { carbsNetG: null, carbsTotalG: null, proteinG: null, fatG: null },
     note: ["Sitruunalohkot ja minttuchutney", "Lemon wedges and mint chutney", "Citronklyftor och mintchutney", "เลมอนหั่นเสี้ยวและชัทนีย์มินต์"],
   },

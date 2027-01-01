@@ -74,11 +74,11 @@ translation_of: massaman-curry-kanalla-vhh
 
 # Massaman chicken curry with cauliflower rice
 
-The mildly spicy massaman curry gets richness from coconut milk and peanuts. Turnips and cauliflower provide a lower-carb addition than potatoes.
+The mildly spicy massaman curry gets richness from coconut milk and peanuts. Turnips and cauliflower provide a lower-carb alternative to potatoes.
 
 ## Description
 
-Massamani combines warm spices and a slightly sweet coconut sauce. Serve with cauliflower rice.
+Massaman combines warm spices and a slightly sweet coconut sauce. Serve with cauliflower rice.
 
 ## Preparation
 
@@ -92,4 +92,4 @@ Massamani combines warm spices and a slightly sweet coconut sauce. Serve with ca
 ## Notes
 
 - The potato has been replaced with turnip and cauliflower. Curry paste may contain sugar; check the packaging.
-- The nutritional values ​​are indicative.
+- The nutritional values are indicative.

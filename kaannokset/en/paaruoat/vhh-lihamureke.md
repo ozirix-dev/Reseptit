@@ -22,7 +22,7 @@ tags:
 - low carb
 image:
   src: paaruoat/vhh-lihamureke.webp
-  alt: Sliced ​​meatloaf with cauliflower puree and green beans
+  alt: Sliced meatloaf with cauliflower puree and green beans
   width: 1280
   height: 853
 ingredients:

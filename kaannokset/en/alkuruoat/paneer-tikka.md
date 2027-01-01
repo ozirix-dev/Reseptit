@@ -73,9 +73,9 @@ Pieces of paneer cheese and vegetables marinated in yogurt, lemon and Indian spi
 ## Preparation
 
 1. Mix yogurt, lemon juice, spices, salt and oil to make a marinade.
-2. Turn the paneer and peppers in the marinade. Allow to season in the refrigerator for 30 minutes.
+2. Turn the paneer and peppers in the marinade. Leave to marinate in the refrigerator for 30 minutes.
 3. Thread the cheese and peppers onto the skewers alternately.
-4. Grill on medium heat or bake under the grill in a 230-degree oven for 10–14 minutes. Turn once.
+4. Grill on medium heat or bake under the grill in a 230 °C oven for 10–14 minutes. Turn once.
 5. Serve hot with lemon wedges and mint chutney.
 
 ## Notes

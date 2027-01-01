@@ -91,4 +91,4 @@ Lime juice is added at the end to preserve its fresh taste. You can leave out th
 ## Notes
 
 - The estimate uses Fineli’s generic fish stock cube record; products can differ.
-- The nutritional values ​​do not contain rice or coconut milk and are indicative.
+- The nutritional values do not contain rice or coconut milk and are indicative.

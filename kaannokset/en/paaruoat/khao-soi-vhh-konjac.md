@@ -82,7 +82,7 @@ Khao soi is a northern Thai curry noodle soup. This low-carb variation is made w
 
 ## Description
 
-Red curry paste, curry powder and turmeric form the readily available Khao soi spice base.
+Red curry paste, curry powder and turmeric form an easy-to-find spice base for khao soi.
 
 ## Preparation
 
@@ -95,5 +95,5 @@ Red curry paste, curry powder and turmeric form the readily available Khao soi s
 
 ## Notes
 
-- konjac noodles replace traditional noodles. The sugar content of curry paste and pickled cabbage varies.
-- The nutritional values ​​are indicative.
+- Konjac noodles replace traditional noodles. The sugar content of curry paste and pickled cabbage varies.
+- The nutritional values are indicative.
