@@ -149,7 +149,7 @@
       "amount": 680,
       "unit": "g",
       "state": "as listed in AFCD: Pork, belly, rind removed, raw",
-      "matchEvidence": "AFCD Pork, belly, rind removed, raw. Raw pork belly without rind, 26.2 g fat/100 g. All rendered fat is counted as eaten with the sauce.",
+      "matchEvidence": "AFCD Pork, belly, rind removed, raw. Raw pork belly without rind, 26.2 g fat/100 g. Other sources list 15 to 30.9 g fat/100 g (a skin-on belly label 15, a UK table 20, Fineli 706 30.9), which is about 19 g less to 8 g more fat per serving. All rendered fat is counted as eaten with the sauce.",
       "edibleFraction": 1,
       "edibleEvidence": "The listed amount is taken as the edible amount.",
       "retainedFraction": 1,

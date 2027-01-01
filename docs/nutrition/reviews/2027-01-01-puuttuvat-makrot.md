@@ -173,14 +173,17 @@ arvot puuttuivat tuotteiden, massojen tai hävikin vuoksi.
 Lukuihin vaikuttavat valinnat:
 
 - Porsaan kylki on AFCD:n raa'an, nahattoman kyljen riviltä (26,2 g
-  rasvaa/100 g). Padassa sulava rasva lasketaan syödyksi. Jos sitä kuoritaan
+  rasvaa/100 g). Muissa lähteissä rasvaa on 15–30,9 g/100 g, joten annoksen
+  rasva voi olla noin 19 g pienempi tai 8 g suurempi. Moo hongin resepti ei
+  kerro, onko kylki nahaton. Padassa sulava rasva lasketaan syödyksi. Jos sitä kuoritaan
   pois, rasvaa on vähemmän.
 - Nam tok moon marinadi lasketaan kokonaan, vaikka ylimäärä pyyhitään pois.
-  Osterikastikkeen osuus on enintään noin 1,9 g nettohiilihydraattia annosta
+  Marinadin osuus on enintään noin 2,2 g nettohiilihydraattia annosta
   kohti. Grillaushävikkiä ei vähennetä.
 - Kai palon makea tumma soijakastike lasketaan kecap maniksen
-  pakkaustiedoista, paistettu tofu tavallisena kiinteänä tofuna ja
-  viisimauste kanelina. Paistetussa tofussa on enemmän rasvaa.
-- Tofureseptissä kaikki maissitärkkelys ja kastike lasketaan syödyiksi.
+  pakkaustiedoista ja viisimauste kanelina. Paistettu tofu on brittiläisen
+  CoFID 2021 -taulukon riviltä, ja sen kuitu AFCD:n kiinteästä tofusta.
+- Tofureseptin tofu on Finelin kiinteä tofu 35619, ja sen kuitu on AFCD:stä.
+  Kaikki maissitärkkelys ja kastike lasketaan syödyiksi.
   Agavesiirappi on Matvaretabellenin riviltä 09.179.
 - Tähtianis ja kanelitanko poistetaan, joten niitä ei lasketa.

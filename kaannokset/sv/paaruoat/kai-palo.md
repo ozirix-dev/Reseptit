@@ -10,10 +10,10 @@ time_total_min: 120
 difficulty: "medel"
 main_ingredient: ["porsaan kylki","kananmuna","tofu"]
 cooking_method: ["haudutus"]
-carbs_net_per_serving_g: 14.52
-carbs_total_per_serving_g: 16.62
-protein_per_serving_g: 46.94
-fat_per_serving_g: 62.05
+carbs_net_per_serving_g: 15.52
+carbs_total_per_serving_g: 17.62
+protein_per_serving_g: 52.54
+fat_per_serving_g: 66.9
 source_language: "fi"
 source_recipe: "reseptit/paaruoat/kai-palo.md"
 translation_of: "kai-palo"
