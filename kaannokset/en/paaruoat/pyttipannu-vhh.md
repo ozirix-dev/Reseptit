@@ -54,7 +54,7 @@ ingredients:
   - amount: null
     unit: ""
     item: chives
-    note: chopped
+    note: shredded
 source_language: fi
 source_recipe: reseptit/paaruoat/pyttipannu-vhh.md
 translation_of: vhh-pyttipannu
