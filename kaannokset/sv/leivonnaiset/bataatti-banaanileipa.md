@@ -29,11 +29,11 @@ ingredients:
 - amount: 240
   unit: g
   item: tillagad sötpotatis
-  note: skalad och kyld massa
+  note: skalad och avsvalnad
 - amount: 230
   unit: g
   item: mogen banan
-  note: skalade, ca 2 bananer
+  note: skalad, ca 2 bananer
 - amount: 100
   unit: g
   item: ägg utan skal
@@ -47,7 +47,7 @@ ingredients:
 - amount: 60
   unit: g
   item: valnötter
-  note: krossad
+  note: grovhackade
 - amount: 80
   unit: g
   item: mörka chokladchips
@@ -60,19 +60,19 @@ source_recipe: reseptit/leivonnaiset/bataatti-banaanileipa.md
 
 ## Beskrivning
 
-Sötpotatispuré och mogen banan bildar en fuktig deg. Jordnötssmör smaksätter brödet och valnötter och choklad läggs till degen och toppingen.
+Mosad sötpotatis och mogen banan ger en saftig smet. Jordnötssmör smaksätter brödet, och valnötter och choklad läggs både i smeten och ovanpå.
 
 ## Gör så här
 
-1. Värm ugnen till 175°C med konstant värme. Klä en brödform 20 x 10 cm med bakplåtspapper.
-2. Mosa sötpotatisen och bananerna tills den är slät. Blanda i jordnötssmöret och äggen. Tillsätt bakpulver och blanda jämnt.
-3. Vik ner det mesta av nötterna och chokladbitarna i degen. Häll upp i en kastrull och strö resten ovanpå.
-4. Grädda på medium i ca 50-60 minuter. Börja kolla efter 50 minuter. Mitten måste koagulera och nå minst 71 °C. Fuktiga smulor och smält choklad kan fästas på testpinnen. Täck eventuellt ytan lätt med folie i slutet av gräddningen.
-5. Låt vila i pannan i 15 minuter. Lägg på galler med bakplåtspapper och svalna innan du skivar.
+1. Värm ugnen till 175 °C med över- och undervärme. Klä en brödform på ca 20 × 10 cm med bakplåtspapper.
+2. Mosa sötpotatisen och bananerna slätt. Rör ner jordnötssmör och ägg. Tillsätt bakpulvret och blanda jämnt.
+3. Vänd ner det mesta av nötterna och chokladbitarna i smeten. Häll smeten i formen och strö resten ovanpå.
+4. Grädda i mitten av ugnen i ca 50–60 minuter. Börja kontrollera efter 50 minuter. Mitten ska stelna och nå minst 71 °C. Fuktiga smulor och smält choklad får fastna på provstickan. Täck vid behov ytan löst med folie mot slutet av gräddningen.
+5. Låt brödet vila i formen i 15 minuter. Lyft upp det på ett galler med hjälp av bakplåtspappret och låt det svalna innan du skivar det.
 
 ## Anteckningar
 
-- Innehåller ägg, jordnöt och valnöt. Kontrollera etiketterna på chokladförpackningen.
-- Bananbrödet i videon börjar på cirka 26 sekunder. Grammängderna och pannans storlek är uppskattningar baserade på en skriftlig jämförelse. Den totala tiden beräknas från redan tillagad sötpotatis. [Jämförelseguide](https://empirecipes.com/flourless-banana-sweet-potato-cake/)
-- [Original Facebook-rulle](https://www.facebook.com/reel/992043580064582)
-- Bilden är en perceptionsbild gjord med artificiell intelligens.
+- Innehåller ägg, jordnöt och valnöt. Läs märkningen på chokladförpackningen.
+- Bananbrödet i videon börjar vid cirka 26 sekunder. Grammängderna och formens storlek är uppskattningar som bygger på ett skriftligt jämförelserecept. Den totala tiden förutsätter att sötpotatisen redan är tillagad. [Jämförelserecept](https://empirecipes.com/flourless-banana-sweet-potato-cake/)
+- [Ursprunglig Facebook Reel](https://www.facebook.com/reel/992043580064582)
+- AI-genererad illustration.

@@ -21,7 +21,7 @@ tags:
 - munakas
 image:
   src: aamupalat/pinaatti-raejuustopaistos.webp
-  alt: A piece of spinach-cottage cheese roast on a plate and the remaining pieces in a baking dish
+  alt: A piece of spinach and cottage cheese bake on a plate and the remaining pieces in a baking dish
   width: 1600
   height: 900
 carbs_total_per_serving_g: 1.19
@@ -60,19 +60,19 @@ source_recipe: reseptit/aamupalat/pinaatti-raejuustopaistos.md
 
 ## Description
 
-The baked omelet supplemented with spinach and cottage cheese is cut into six pieces. Mozzarella becomes juicy from frying and browns on the surface.
+This oven-baked omelette with spinach and cottage cheese is cut into six pieces. Mozzarella keeps the bake moist and browns on top.
 
 ## Instructions
 
-1. Preheat the oven to 190 °C with constant heat. Line an approximately 18 × 18 cm baking dish with baking paper.
-2. Rinse the spinach, dry it carefully and chop it. Drain the mozzarella and cut it into small cubes. Beat the eggs to break the texture. Mix in cottage cheese, spinach, smoked paprika, salt and 40 g of mozzarella.
-3. Pour the mixture into the pan and sprinkle the remaining 20 g of mozzarella on top. Bake on medium for about 25-35 minutes. Check doneness for the first time at 25 minutes. Baking is ready when the surface has acquired color, the center has congealed and the cooking gauge shows at least 71 °C in the center.
-4. Let rest for 5-10 minutes and cut into six pieces.
+1. Preheat the oven to 190 °C using top and bottom heat. Line an ovenproof dish of about 18 × 18 cm with baking paper.
+2. Rinse the spinach, dry it thoroughly and chop it. Drain the mozzarella and cut it into small cubes. Lightly beat the eggs. Mix in the cottage cheese, spinach, smoked paprika, salt and 40 g of the mozzarella.
+3. Pour the mixture into the dish and sprinkle the remaining 20 g of mozzarella on top. Bake on the middle rack for about 25–35 minutes. Check for doneness for the first time at 25 minutes. The bake is ready when the top has coloured, the centre has set and a food thermometer shows at least 71 °C in the centre.
+4. Leave to rest for 5–10 minutes and cut into six pieces.
 
 ## Notes
 
 - **Allergens** · Contains milk and egg.
-- The video mentions four eggs, a cup of cottage cheese, two good handfuls of spinach and a handful of mozzarella. The exact gram amounts, the size of the pan and the distribution of the cheese are an adjustment. [Original Facebook Reel](https://www.facebook.com/reel/1608544407107199)
-- The oven temperature in the video was unclear. The instruction's 190 °C is based on the corresponding oven baking. Baking time is an estimate. [Comparison guide](https://cookingkitchn.com/recipes/cheesy-spinach-egg-casserole) · [Internal heat of egg dishes](https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures)
-- The image is a perception image made with artificial intelligence.
-- Nutritional values ​​are estimates based on raw material quantities. The small portion of smoked paprika is limited in the calculation.
+- The video mentions four eggs, a cup of cottage cheese, two generous handfuls of spinach and a handful of mozzarella. The exact gram amounts, dish size and division of the cheese are our adaptation. [Original Facebook Reel](https://www.facebook.com/reel/1608544407107199)
+- The oven temperature in the video was unclear. The 190 °C given here is based on a similar oven bake. The baking time is an estimate. [Comparison recipe](https://cookingkitchn.com/recipes/cheesy-spinach-egg-casserole) · [Internal temperature of egg dishes](https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures)
+- AI-generated illustration.
+- The nutrition values are estimates based on the ingredient quantities. The smoked paprika is left out of the calculation because its contribution is small.

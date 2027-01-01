@@ -217,20 +217,6 @@ const reviewedCopy: Readonly<Record<string, ReviewedRecipeCopy>> = {
     ],
     "description": "ปั่นสับปะรดสดกับน้ำเลมอน น้ำเย็น และอบเชยเล็กน้อยเป็นเครื่องดื่มรสสดชื่น เนื้อสับปะรดที่ปั่นรวมลงไปทำให้เครื่องดื่มมีเนื้อสัมผัส"
   },
-  "avokado-banaanijaatelo/sv": {
-    "method": [
-      ["Puré tills den är slät.", "Mixa tills blandningen är slät."]
-    ]
-  },
-  "avokado-banaanijaatelo/th": {
-    "description": "ปั่นกล้วยแช่แข็งกับอะโวคาโดสุกให้เนียนเป็นไอศกรีม โยเกิร์ตรสธรรมชาติและน้ำเลมอนช่วยตัดความหวานของกล้วย",
-    "method": [
-      ["น้ำมะนาว", "น้ำเลมอน"]
-    ],
-    "ingredientNote": [
-      ["ประมาณหนึ่งมะนาว", "ประมาณหนึ่งผล"]
-    ]
-  },
   "omenavaahtokarkit/en": {
     "ingredientNote": [
       ["peeled and without seed coat", "peeled and cored"]
@@ -280,21 +266,6 @@ const reviewedCopy: Readonly<Record<string, ReviewedRecipeCopy>> = {
     ],
     "ingredientNote": [
       ["น้ำหนักเยื่อกระดาษ", "น้ำหนักเฉพาะเนื้ออะโวคาโด"]
-    ]
-  },
-  "bataatti-banaanileipa/en": {
-    "method": [
-      ["Preheat the oven to 175°C with constant heat.", "Preheat the oven to 175 °C using top and bottom heat."]
-    ]
-  },
-  "bataatti-banaanileipa/sv": {
-    "method": [
-      ["Värm ugnen till 175°C med konstant värme.", "Värm ugnen till 175 °C med över- och undervärme."]
-    ]
-  },
-  "bataatti-banaanileipa/th": {
-    "ingredientNote": [
-      ["เยื่อกระดาษที่ปอกเปลือกและเย็น", "เนื้อมันเทศที่ปอกเปลือกและพักให้เย็นแล้ว"]
     ]
   },
   "bataatti-mustikkakakku/en": {
@@ -496,11 +467,6 @@ const reviewedCopy: Readonly<Record<string, ReviewedRecipeCopy>> = {
       ["Lisää 200 g täysmaitoa,2,6 g jauhettua kanelia ja 5 g nimettyä vaniljauutetta. Syö mausteet kokonaan; ei siivilöintiä.", "Lisää 200 g täysmaitoa, 2,6 g jauhettua kanelia ja 5 g nimettyä vaniljauutetta. Syö mausteet kokonaan; ei siivilöintiä."]
     ]
   },
-  "mustikka-jogurttijaatelo/sv": {
-    "method": [
-      ["Puré tills den är slät.", "Mixa tills blandningen är slät."]
-    ]
-  },
   "nakkikastike-kukkakaalimuusi/fi": {
     "ingredientItem": [
       ["kuohukermaa,38%", "kuohukermaa, 38 %"]
@@ -679,16 +645,6 @@ const reviewedCopy: Readonly<Record<string, ReviewedRecipeCopy>> = {
       ]
     ]
   },
-  "parmesaani-lyttyperunat/en": {
-    "method": [
-      ["Preheat the oven to 200 °C with constant heat.", "Preheat the oven to 200 °C using top and bottom heat."]
-    ]
-  },
-  "parmesaani-lyttyperunat/sv": {
-    "method": [
-      ["Värm ugnen till 200 °C med konstant värme.", "Värm ugnen till 200 °C med över- och undervärme."]
-    ]
-  },
   "pasta-alla-norma/en": {
     "description": "Fry the aubergine until golden, then toss it with tomato sauce and penne. Finish with basil and pecorino. Cook the specified penne for 11 minutes. Nine-minute al dente pasta, rigatoni, other cheeses and chilled pasta need separate estimates. Nutrition values are unavailable because the polyol content of the cheese has not been verified."
   },
@@ -703,16 +659,6 @@ const reviewedCopy: Readonly<Record<string, ReviewedRecipeCopy>> = {
   },
   "perinteinen-mansikkataytekakku-sienikakkupohjalla/en": {
     "description": "A traditional strawberry cake with a light hot-water sponge, strawberry jam, fresh strawberries and vanilla whipped cream. The recipe makes one 24 cm cake, about 10 slices."
-  },
-  "pinaatti-raejuustopaistos/en": {
-    "method": [
-      ["Preheat the oven to 190 °C with constant heat.", "Preheat the oven to 190 °C using top and bottom heat."]
-    ]
-  },
-  "pinaatti-raejuustopaistos/sv": {
-    "method": [
-      ["Värm ugnen till 190 °C med konstant värme.", "Värm ugnen till 190 °C med över- och undervärme."]
-    ]
   },
   "pohjoisafrikkalainen-minttutee-kaurapuuro/en": {
     "description": "Whole milk makes the oat porridge creamy, and honey sweetens it. Stir in chopped mint leaves and eat them with the porridge.",

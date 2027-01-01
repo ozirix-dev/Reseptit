@@ -21,7 +21,7 @@ tags:
 - munakas
 image:
   src: aamupalat/pinaatti-raejuustopaistos.webp
-  alt: En bit spenat-keso stekt på en tallrik och de återstående bitarna i en ugnsform
+  alt: En bit ugnsomelett med spenat och keso på en tallrik och resten av bitarna i en ugnsform
   width: 1600
   height: 900
 carbs_total_per_serving_g: 1.19
@@ -60,19 +60,19 @@ source_recipe: reseptit/aamupalat/pinaatti-raejuustopaistos.md
 
 ## Beskrivning
 
-Den bakade omeletten kompletterad med spenat och keso skärs i sex bitar. Mozzarella blir saftig av stekning och blir brun på ytan.
+Ugnsomeletten med spenat och keso skärs i sex bitar. Mozzarellan gör omeletten saftig och får färg på ytan.
 
 ## Gör så här
 
-1. Värm ugnen till 190 °C med konstant värme. Klä en ugnsform ca 18 × 18 cm med bakplåtspapper.
-2. Skölj spenaten, torka den försiktigt och hacka den. Låt mozzarellan rinna av och skär den i små tärningar. Vispa äggen för att bryta konsistensen. Blanda i keso, spenat, rökt paprika, salt och 40 g mozzarella.
-3. Häll blandningen i pannan och strö resterande 20 g mozzarella ovanpå. Grädda på medium i ca 25-35 minuter. Kontrollera färdigheten första gången efter 25 minuter. Bakningen är klar när ytan har fått färg, mitten stelnat och tillagningsmätaren visar minst 71 °C i mitten.
-4. Låt vila i 5-10 minuter och skär i sex bitar.
+1. Värm ugnen till 190 °C med över- och undervärme. Klä en ugnsform på ca 18 × 18 cm med bakplåtspapper.
+2. Skölj spenaten, torka den noggrant och hacka den. Låt mozzarellan rinna av och skär den i små tärningar. Vispa äggen lätt. Rör ner keso, spenat, rökt paprika, salt och 40 g av mozzarellan.
+3. Häll blandningen i formen och strö resten av mozzarellan, 20 g, ovanpå. Grädda i mitten av ugnen i ca 25–35 minuter. Kontrollera första gången efter 25 minuter. Omeletten är klar när ytan har fått färg, mitten har stelnat och en matlagningstermometer visar minst 71 °C i mitten.
+4. Låt vila i 5–10 minuter och skär i sex bitar.
 
 ## Anteckningar
 
 - **Allergener** · Innehåller mjölk och ägg.
-- Videon nämner fyra ägg, en kopp keso, två goda nävar spenat och en näve mozzarella. De exakta grammängderna, pannans storlek och fördelningen av osten är en justering. [Original Facebook-rulle](https://www.facebook.com/reel/1608544407107199)
-- Ugnstemperaturen i videon var otydlig. Instruktionens 190 °C baseras på motsvarande ugnsbakning. Gräddningstiden är en uppskattning. [Jämförelseguide](https://cookingkitchn.com/recipes/cheesy-spinach-egg-casserole) · [Inre värme av äggrätter](https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures)
-- Bilden är en perceptionsbild gjord med artificiell intelligens.
-- Näringsvärden är uppskattningar baserade på råvarukvantiteter. Den lilla portionen rökt paprika är begränsad i beräkningen.
+- I videon nämns fyra ägg, en kopp keso, två rejäla nävar spenat och en näve mozzarella. De exakta grammängderna, formens storlek och fördelningen av osten är vår anpassning. [Ursprunglig Facebook Reel](https://www.facebook.com/reel/1608544407107199)
+- Ugnstemperaturen i videon var otydlig. Receptets 190 °C bygger på en liknande ugnsrätt. Gräddningstiden är en uppskattning. [Jämförelserecept](https://cookingkitchn.com/recipes/cheesy-spinach-egg-casserole) · [Innertemperatur för äggrätter](https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures)
+- AI-genererad illustration.
+- Näringsvärdena är uppskattningar som bygger på råvarornas mängder. Den rökta paprikan ingår inte i beräkningen eftersom andelen är liten.

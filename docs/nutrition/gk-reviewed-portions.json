@@ -2024,9 +2024,9 @@
     "wholeCarbohydrateOnly": {
       "localizedScopeSha256": {
         "fi": "ddb892320a0d3e8371aa99b9fd9741793f554d8a75a47597a972dae04b69b55f",
-        "en": "4b30a64736681084594d4b4a15ad843e6c686fbbf11318c79e5ea2cf1cc8db53",
-        "sv": "e103c3551bb9665b2c4e6172bfce6c35bfeaba39e6fa7b434ed2c73c859aa47d",
-        "th": "b0ff5a159adb7be11c4950a703b090686212b5ae9d84cffd45a13e613f2a47b8"
+        "en": "9eed31918c23ebe3a4b5ffffdd9baf4a8d22667b1d8e5b257abf16e36a60c9ab",
+        "sv": "7ffbcdcec2bda0108c972171519dc9d29f134b7d9e6840f4475dc2fa87f88aa1",
+        "th": "63c57638da2883e20249f542bd1d40cc1277e6680f92df0285ce6a4590a19979"
       }
     },
     "publicSource": "https://github.com/ozirix-dev/Reseptit/blob/0ea9dce64ea0ea95d5915726802035685568358b/docs/nutrition/calculations/avokado-banaanijaatelo.json"
@@ -2060,9 +2060,9 @@
     "wholeCarbohydrateOnly": {
       "localizedScopeSha256": {
         "fi": "c2a38c6fd67c74dc88b84340385b724faade90afd2f39b8b22e3f171a287931f",
-        "en": "d7224cf73fbf7177c71378dae3f2a8d0af968254847363762a85a669f1156c8e",
-        "sv": "be3f38293e01f3571b081127ec2da8233c6e6f41e7e05ead6da2e55ddb37167c",
-        "th": "b3292367ccba9392f0f3d5e98828c7c402a08bcc414e35e9594014324c4bb23a"
+        "en": "20a40a21a1e574679a5f486fe01ff97e8dc67a0e9dba29a77a36e0c39df5fd7b",
+        "sv": "23d0d7fc7e9b3c651f513f684c5ae40b452cf4f42549976626072d0a7d0c81ec",
+        "th": "ad881fa2af0cee4e43c74bc10ed07b8c310494e7d845f4d62914c37a924347dd"
       },
       "compositionMatches": [
         {
@@ -4210,9 +4210,9 @@
     "wholeCarbohydrateOnly": {
       "localizedScopeSha256": {
         "fi": "25eab041fda077e9bf156ffd349e129c819636eff1062628aefc6a9324842cc9",
-        "en": "077cb3fb1fba428617ba48399285eced6b8f3856634d07a832566a81a8adbd7a",
-        "sv": "aa066a7414ae7996e06b2688faf9afcdad34e263d7850c66b2bdfd378c9328e7",
-        "th": "0c6d2bbb96bcc25620814522f316b00e04da51101156b8a319edf2362fe89b40"
+        "en": "0fdbad7fb05501f4eeba54553c1f0a066bb612fd8bb9e4482584017053659bc7",
+        "sv": "6455bebd6d72b7bbbf1485c3e65e10601aa5126cc4a1767fa59172f5facf7dc7",
+        "th": "25c859c624c62ea95c7ce1dd8baaffecf00ff7e81fb4f01196d889ffcbb365b9"
       },
       "compositionMatches": [
         {
@@ -4506,9 +4506,9 @@
     "wholeCarbohydrateOnly": {
       "localizedScopeSha256": {
         "fi": "48b749207f57af66ea7c84483d48ea5cdebddcd8501e018318ea0ffeeae94b57",
-        "en": "e4a39bfdea0182cf55fa1cd606d60e4b6c0b9069bb3d87f7fff77525c0986247",
-        "sv": "9f35992ff0b4a647dd725ddb08fbaff36a518adafd89325750e661ea579d5018",
-        "th": "5425360049af61d13ce0ff430723d8e46d31c46f5590c02ea44f1d65f4db1ef5"
+        "en": "38d2dfafb3c3aa90c7b0beb7845b61bb1d606449c06480e6206a63b51aa3c327",
+        "sv": "b5ba0031672de1601d896e47310957bab8132f3a3ed1457ff1c0e392bba2a3ae",
+        "th": "76172c883a4d060a53d0356995d96213593fd729f586e891033e195b2af948dc"
       },
       "compositionMatches": [
         {

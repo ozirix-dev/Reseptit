@@ -11556,10 +11556,10 @@
   },
   "pinaatti-raejuustopaistos:en": {
     "source_hash": "8251d20a855c7750b8bb5ad51a3ef76c6f9cb14c8c667fe0831dc8306e98cff0",
-    "translation_hash": "7812238b22890ffc23aab4f0716bca3bb7aa74bcf8a443cfd67b2dc41b04024a",
-    "reviewed_at": "2026-11-15",
-    "reference": "docs/reviews/2026-11-15-20-reseptin-kielikatselmointi.md",
-    "correction_pr": 668,
+    "translation_hash": "fef42d8d8b934a5786c2207c90f5aeb307986d68087e6244dbbaec0434ef4515",
+    "reviewed_at": "2026-12-31",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1251#issuecomment-8267915072",
+    "correction_pr": 1251,
     "outcome": "pass",
     "findings": [
       {
@@ -11571,6 +11571,16 @@
         "severity": "P2",
         "status": "fixed",
         "summary": "17.11.2026, toisen copykierroksen jatkotarkistus. Uunisanaston jatkohaku. Uuniohjeen 190 °C ja FI:n tasalämpö vastaavat ylä- ja alalämpöä. Muut paisto- ja kypsyysehdot säilyvät. Tarkistettu julkinen teksti: site/scripts/public-recipe-copy-r2.ts. Näyttötekstin korjaus-PR #698."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "31.12.2026. Uunivuoka, uunitaso, ylä- ja alalämpö sekä kypsyysohje vastaavat FI-ohjetta."
+      },
+      {
+        "severity": "P3",
+        "status": "fixed",
+        "summary": "31.12.2026. Muistiinpano kertoo, että savupaprika on jätetty laskelmasta pois."
       }
     ]
   },
@@ -11636,10 +11646,10 @@
   },
   "parmesaani-lyttyperunat:en": {
     "source_hash": "166df8d114b97e2b61119e458c2245fce3ee12e99455c81ad2b8c462cadf2326",
-    "translation_hash": "227070217034cbec88b505509be27d45591620d92867f54c4e18ba8abcc606e4",
-    "reviewed_at": "2026-11-15",
-    "reference": "docs/reviews/2026-11-15-20-reseptin-kielikatselmointi.md",
-    "correction_pr": 668,
+    "translation_hash": "24086489832538f4208a9bb078a6a1673414d8b37491115afafadd83571791e7",
+    "reviewed_at": "2026-12-31",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1251#issuecomment-8267890641",
+    "correction_pr": 1251,
     "outcome": "pass",
     "findings": [
       {
@@ -11651,6 +11661,11 @@
         "severity": "P2",
         "status": "fixed",
         "summary": "17.11.2026, toisen copykierroksen jatkotarkistus. Uunisanaston jatkohaku. Uuniohjeen 200 °C ja FI:n tasalämpö vastaavat ylä- ja alalämpöä. Muut paisto- ja kypsyysehdot säilyvät. Tarkistettu julkinen teksti: site/scripts/public-recipe-copy-r2.ts. Näyttötekstin korjaus-PR #698."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "31.12.2026. Keitto kuorineen, uunitaso ja jäähdytysohje vastaavat FI-ohjetta."
       }
     ]
   },
@@ -11671,27 +11686,38 @@
   },
   "avokado-banaanijaatelo:en": {
     "source_hash": "f6fe7539e199daf51e4575e19c9c46df2077b526fbcb46cc01400416c5ea7798",
-    "translation_hash": "23d69a73671405fcfceb68dcc9a9c530efa4f5c3e2042001ffaa61a9a6ecb2d7",
-    "reviewed_at": "2026-11-15",
-    "reference": "docs/reviews/2026-11-15-20-reseptin-kielikatselmointi.md",
-    "correction_pr": 668,
+    "translation_hash": "d9dc26e08e13f66975abe14267338d98cf3e1ff0b22ccc98cb8deeb3cd88ed25",
+    "reviewed_at": "2026-12-31",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1251#issuecomment-8267890641",
+    "correction_pr": 1251,
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "17.11.2026, toinen julkisen tekstin vertailu FI-ohjeeseen. Kuvahuomautus kertoo FI-lähteen mukaisesti kuvan tekoälyalkuperän ja havainnollistavan tehtävän. Näyttötekstit: site/scripts/public-recipe-copy-r2.ts."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "31.12.2026. Avokadon käsittely, soseutus ja pakastusastia vastaavat FI-ohjetta."
       }
     ]
   },
   "mustikka-jogurttijaatelo:en": {
     "source_hash": "fc3476bbd09d887bcc60895e6510850f27fb5cc95a349822f9fecc7b130a09dc",
-    "translation_hash": "29ee44faac9e07b25f8d544649a95e471dc7209a7a32716d9c340ea2c9ff21ee",
-    "reviewed_at": "2026-11-15",
-    "reference": "docs/reviews/2026-11-15-20-reseptin-kielikatselmointi.md",
-    "correction_pr": 668,
+    "translation_hash": "68d36127f2b2a24477ec3cab57206b31a1a66e26522057980aac9fc1be22958e",
+    "reviewed_at": "2026-12-31",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1251#issuecomment-8267890641",
+    "correction_pr": 1251,
     "outcome": "pass",
-    "findings": []
+    "findings": [
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "31.12.2026. Soseutus ja pakastusastia vastaavat FI-ohjetta. Muualta kuin Suomesta tulevat pakastemustikat keitetään."
+      }
+    ]
   },
   "omenavaahtokarkit:en": {
     "source_hash": "8513520265069c7df2f9dd70579c55c64a8aa5df7f32bf381ca14c9823a1754e",
@@ -11760,10 +11786,10 @@
   },
   "bataatti-banaanileipa:en": {
     "source_hash": "76f0d71b648862fcd531067bb6e1585145c7d2b9418079cf5af670628fa79b38",
-    "translation_hash": "b1358cc3db881abf5f84d6267944f244da11abc8b193917a91bc864e6cfa040e",
-    "reviewed_at": "2026-11-15",
-    "reference": "docs/reviews/2026-11-15-20-reseptin-kielikatselmointi.md",
-    "correction_pr": 668,
+    "translation_hash": "f16ce57da88430f6aac0dbcaec11585ccddc7aa71ca6bc793cb2143852f3bbe4",
+    "reviewed_at": "2026-12-31",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1251#issuecomment-8267890641",
+    "correction_pr": 1251,
     "outcome": "pass",
     "findings": [
       {
@@ -11775,6 +11801,11 @@
         "severity": "P2",
         "status": "fixed",
         "summary": "17.11.2026, toisen copykierroksen jatkotarkistus. Uunisanaston jatkohaku. Uuniohjeen 175 °C ja FI:n tasalämpö vastaavat ylä- ja alalämpöä. Muut paisto- ja kypsyysehdot säilyvät. Tarkistettu julkinen teksti: site/scripts/public-recipe-copy-r2.ts. Näyttötekstin korjaus-PR #698."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "31.12.2026. Sose, taikina, leipävuoka, uunitaso ja kypsyysohje vastaavat FI-ohjetta."
       }
     ]
   },
@@ -11978,10 +12009,10 @@
   },
   "pinaatti-raejuustopaistos:sv": {
     "source_hash": "8251d20a855c7750b8bb5ad51a3ef76c6f9cb14c8c667fe0831dc8306e98cff0",
-    "translation_hash": "9692ca2fbc4e89c236a3254be97e6a8a0dcb42388cb858ff0bc88c85e1592137",
-    "reviewed_at": "2026-11-15",
-    "reference": "docs/reviews/2026-11-15-20-reseptin-kielikatselmointi.md",
-    "correction_pr": 668,
+    "translation_hash": "a849898c5da716ec4b5ac4c0a924f9f8e0a064406f7eb1e8add078ab49e95e24",
+    "reviewed_at": "2026-12-31",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1251#issuecomment-8267915072",
+    "correction_pr": 1251,
     "outcome": "pass",
     "findings": [
       {
@@ -11993,6 +12024,16 @@
         "severity": "P2",
         "status": "fixed",
         "summary": "17.11.2026, toisen copykierroksen jatkotarkistus. Uunisanaston jatkohaku. Uuniohjeen 190 °C ja FI:n tasalämpö vastaavat ylä- ja alalämpöä. Muut paisto- ja kypsyysehdot säilyvät. Tarkistettu julkinen teksti: site/scripts/public-recipe-copy-r2.ts. Näyttötekstin korjaus-PR #698."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "31.12.2026. Uunivuoka, uunitaso, ylä- ja alalämpö sekä kypsyysohje vastaavat FI-ohjetta."
+      },
+      {
+        "severity": "P3",
+        "status": "fixed",
+        "summary": "31.12.2026. Muistiinpano kertoo, että savupaprika on jätetty laskelmasta pois."
       }
     ]
   },
@@ -12058,10 +12099,10 @@
   },
   "parmesaani-lyttyperunat:sv": {
     "source_hash": "166df8d114b97e2b61119e458c2245fce3ee12e99455c81ad2b8c462cadf2326",
-    "translation_hash": "6f75b39cf67872a9ea583a652ee01c041d744993f7602922d84d78318dd6fe5f",
-    "reviewed_at": "2026-11-15",
-    "reference": "docs/reviews/2026-11-15-20-reseptin-kielikatselmointi.md",
-    "correction_pr": 668,
+    "translation_hash": "521018e2ce1918fe7e62242e1f5250a16812c8334259fcc80539264e013d93df",
+    "reviewed_at": "2026-12-31",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1251#issuecomment-8267890641",
+    "correction_pr": 1251,
     "outcome": "pass",
     "findings": [
       {
@@ -12073,6 +12114,11 @@
         "severity": "P2",
         "status": "fixed",
         "summary": "17.11.2026, toisen copykierroksen jatkotarkistus. Uunisanaston jatkohaku. Uuniohjeen 200 °C ja FI:n tasalämpö vastaavat ylä- ja alalämpöä. Muut paisto- ja kypsyysehdot säilyvät. Tarkistettu julkinen teksti: site/scripts/public-recipe-copy-r2.ts. Näyttötekstin korjaus-PR #698."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "31.12.2026. Keitto kuorineen, uunitaso ja jäähdytysohje vastaavat FI-ohjetta."
       }
     ]
   },
@@ -12093,10 +12139,10 @@
   },
   "avokado-banaanijaatelo:sv": {
     "source_hash": "f6fe7539e199daf51e4575e19c9c46df2077b526fbcb46cc01400416c5ea7798",
-    "translation_hash": "fcd6d3249f40cdcaa19fe32a7802dba4c0819ee7572129f2174d1bea44f984bc",
-    "reviewed_at": "2026-11-15",
-    "reference": "docs/reviews/2026-11-15-20-reseptin-kielikatselmointi.md",
-    "correction_pr": 668,
+    "translation_hash": "a8cc147d0784d2e0c64d3f6afe8bcc58ac4a886ab1eab0ecca486898345b2fcf",
+    "reviewed_at": "2026-12-31",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1251#issuecomment-8267915072",
+    "correction_pr": 1251,
     "outcome": "pass",
     "findings": [
       {
@@ -12108,21 +12154,36 @@
         "severity": "P2",
         "status": "fixed",
         "summary": "17.11.2026, toisen copykierroksen jatkotarkistus. R2-L07:n verbijatkohaun osuma. Mixa palauttaa FI-ohjeen toiminnon, soseuttamisen tasaiseksi. Koneen pysäytys ja massan kaapiminen ennen jatkamista säilyvät. Tarkistettu julkinen teksti: site/scripts/public-recipe-copy-r2.ts. Näyttötekstin korjaus-PR #698."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "31.12.2026. Avokadon käsittely, soseutus ja pakastusastia vastaavat FI-ohjetta."
+      },
+      {
+        "severity": "P3",
+        "status": "fixed",
+        "summary": "31.12.2026. Pallon annostelu ja pehmenemisaika on muotoiltu luontevasti."
       }
     ]
   },
   "mustikka-jogurttijaatelo:sv": {
     "source_hash": "fc3476bbd09d887bcc60895e6510850f27fb5cc95a349822f9fecc7b130a09dc",
-    "translation_hash": "2cacfd78c7e97383acaaa3f04c875f5f55bc34d076a3e1b260a56f5d96708780",
-    "reviewed_at": "2026-11-15",
-    "reference": "docs/reviews/2026-11-15-20-reseptin-kielikatselmointi.md",
-    "correction_pr": 668,
+    "translation_hash": "3d2834d0764e6a0feb8b6561748a97b264ed8c4046f53689335005b7c8f7c128",
+    "reviewed_at": "2026-12-31",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1251#issuecomment-8267890641",
+    "correction_pr": 1251,
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "17.11.2026, toisen copykierroksen jatkotarkistus. R2-L07:n verbijatkohaun osuma. Mixa palauttaa FI-ohjeen toiminnon, soseuttamisen tasaiseksi. Koneen pysäytys ja massan kaapiminen ennen jatkamista säilyvät. Tarkistettu julkinen teksti: site/scripts/public-recipe-copy-r2.ts. Näyttötekstin korjaus-PR #698."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "31.12.2026. Soseutus ja pakastusastia vastaavat FI-ohjetta. Muualta kuin Suomesta tulevat pakastemustikat keitetään."
       }
     ]
   },
@@ -12193,10 +12254,10 @@
   },
   "bataatti-banaanileipa:sv": {
     "source_hash": "76f0d71b648862fcd531067bb6e1585145c7d2b9418079cf5af670628fa79b38",
-    "translation_hash": "9e2fbac6bf2d40a865c751c0ebea41b86b1e95f98cf934e32490640ae4cd47c5",
-    "reviewed_at": "2026-11-15",
-    "reference": "docs/reviews/2026-11-15-20-reseptin-kielikatselmointi.md",
-    "correction_pr": 668,
+    "translation_hash": "78b01ea01793b97782f46698ae10caa6cb15083e6c0a1b0fc0773e8babe4edeb",
+    "reviewed_at": "2026-12-31",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1251#issuecomment-8267890641",
+    "correction_pr": 1251,
     "outcome": "pass",
     "findings": [
       {
@@ -12208,6 +12269,11 @@
         "severity": "P2",
         "status": "fixed",
         "summary": "17.11.2026, toisen copykierroksen jatkotarkistus. Uunisanaston jatkohaku. Uuniohjeen 175 °C ja FI:n tasalämpö vastaavat ylä- ja alalämpöä. Muut paisto- ja kypsyysehdot säilyvät. Tarkistettu julkinen teksti: site/scripts/public-recipe-copy-r2.ts. Näyttötekstin korjaus-PR #698."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "31.12.2026. Sose, taikina, leipävuoka, uunitaso ja kypsyysohje vastaavat FI-ohjetta."
       }
     ]
   },
@@ -12396,16 +12462,26 @@
   },
   "pinaatti-raejuustopaistos:th": {
     "source_hash": "8251d20a855c7750b8bb5ad51a3ef76c6f9cb14c8c667fe0831dc8306e98cff0",
-    "translation_hash": "9c369abe846fa81081726cd564d1e24afb82a748b735e600c764a34183fdccad",
-    "reviewed_at": "2026-11-15",
-    "reference": "docs/reviews/2026-11-15-20-reseptin-kielikatselmointi.md",
-    "correction_pr": 668,
+    "translation_hash": "a793a12cf887229ef0c88c3599354d2bc1a0582e6cffa6b9a0c3fb4a8ef87096",
+    "reviewed_at": "2026-12-31",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1251#issuecomment-8267915072",
+    "correction_pr": 1251,
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "17.11.2026, toinen julkisen tekstin vertailu FI-ohjeeseen. Kuvahuomautus kertoo FI-lähteen mukaisesti kuvan tekoälyalkuperän ja havainnollistavan tehtävän. Näyttötekstit: site/scripts/public-recipe-copy-r2.ts."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "31.12.2026. Uunivuoka, uunitaso, ylä- ja alalämpö sekä kypsyysohje vastaavat FI-ohjetta."
+      },
+      {
+        "severity": "P3",
+        "status": "fixed",
+        "summary": "31.12.2026. Muistiinpano kertoo, että savupaprika on jätetty laskelmasta pois."
       }
     ]
   },
@@ -12471,16 +12547,21 @@
   },
   "parmesaani-lyttyperunat:th": {
     "source_hash": "166df8d114b97e2b61119e458c2245fce3ee12e99455c81ad2b8c462cadf2326",
-    "translation_hash": "449e9d6efefce0e6600b69e60788d3e39b21634868eed15cbab088293bb05812",
-    "reviewed_at": "2026-11-15",
-    "reference": "docs/reviews/2026-11-15-20-reseptin-kielikatselmointi.md",
-    "correction_pr": 668,
+    "translation_hash": "d9589b2ecec3480ebdda264d2957e27446b4c704201088e14f8bf7082e37fe2e",
+    "reviewed_at": "2026-12-31",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1251#issuecomment-8267890641",
+    "correction_pr": 1251,
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "17.11.2026, toinen julkisen tekstin vertailu FI-ohjeeseen. Kuvahuomautus kertoo FI-lähteen mukaisesti kuvan tekoälyalkuperän ja havainnollistavan tehtävän. Näyttötekstit: site/scripts/public-recipe-copy-r2.ts."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "31.12.2026. Keitto kuorineen, uunitaso ja jäähdytysohje vastaavat FI-ohjetta."
       }
     ]
   },
@@ -12506,27 +12587,43 @@
   },
   "avokado-banaanijaatelo:th": {
     "source_hash": "f6fe7539e199daf51e4575e19c9c46df2077b526fbcb46cc01400416c5ea7798",
-    "translation_hash": "a035169a45a71d20f84c962b912e14b10ca89f169653765400d9b38d70c7c742",
-    "reviewed_at": "2026-11-15",
-    "reference": "docs/reviews/2026-11-15-20-reseptin-kielikatselmointi.md",
-    "correction_pr": 668,
+    "translation_hash": "bd9ec3a02fae7ef5f025992ff1c2103f4b7cfcbbb3518aa520920189d2bd6bd3",
+    "reviewed_at": "2026-12-31",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1251#issuecomment-8267890641",
+    "correction_pr": 1251,
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "17.11.2026, toinen julkisen tekstin vertailu FI-ohjeeseen. Kuvahuomautus kertoo FI-lähteen mukaisesti kuvan tekoälyalkuperän ja havainnollistavan tehtävän. Näyttötekstit: site/scripts/public-recipe-copy-r2.ts."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "31.12.2026. Avokadon käsittely, soseutus ja pakastusastia vastaavat FI-ohjetta."
       }
     ]
   },
   "mustikka-jogurttijaatelo:th": {
     "source_hash": "fc3476bbd09d887bcc60895e6510850f27fb5cc95a349822f9fecc7b130a09dc",
-    "translation_hash": "8f817c24bb5689c12ac3bfe5595b3e0c6553988ea84c91b6e583492939d65109",
-    "reviewed_at": "2026-11-15",
-    "reference": "docs/reviews/2026-11-15-20-reseptin-kielikatselmointi.md",
-    "correction_pr": 668,
+    "translation_hash": "54a585bcfcd1d7b411fcdd03400a1fbcd081e240b8774fd3f64b4e9b1de7bfbe",
+    "reviewed_at": "2026-12-31",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1251#issuecomment-8267915072",
+    "correction_pr": 1251,
     "outcome": "pass",
-    "findings": []
+    "findings": [
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "31.12.2026. Soseutus ja pakastusastia vastaavat FI-ohjetta. Muualta kuin Suomesta tulevat pakastemustikat keitetään."
+      },
+      {
+        "severity": "P3",
+        "status": "fixed",
+        "summary": "31.12.2026. Linkkiteksti viittaa muualta kuin Suomesta tuleviin pakastemarjoihin."
+      }
+    ]
   },
   "omenavaahtokarkit:th": {
     "source_hash": "8513520265069c7df2f9dd70579c55c64a8aa5df7f32bf381ca14c9823a1754e",
@@ -12590,10 +12687,10 @@
   },
   "bataatti-banaanileipa:th": {
     "source_hash": "76f0d71b648862fcd531067bb6e1585145c7d2b9418079cf5af670628fa79b38",
-    "translation_hash": "0f360e709c02c887876964b9053743fcb20310f2199e04e8a92cf75ca371cc73",
-    "reviewed_at": "2026-11-15",
-    "reference": "docs/reviews/2026-11-15-20-reseptin-kielikatselmointi.md",
-    "correction_pr": 668,
+    "translation_hash": "b414120264380c496db6189361a77b92977447a7edf5aef82b51f25862e61f47",
+    "reviewed_at": "2026-12-31",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1251#issuecomment-8267890641",
+    "correction_pr": 1251,
     "outcome": "pass",
     "findings": [
       {
@@ -12605,6 +12702,11 @@
         "severity": "P2",
         "status": "fixed",
         "summary": "17.11.2026, toinen julkisen tekstin vertailu FI-ohjeeseen. Kuvahuomautus kertoo FI-lähteen mukaisesti kuvan tekoälyalkuperän ja havainnollistavan tehtävän. Näyttötekstit: site/scripts/public-recipe-copy-r2.ts."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "31.12.2026. Sose, taikina, leipävuoka, uunitaso ja kypsyysohje vastaavat FI-ohjetta."
       }
     ]
   },

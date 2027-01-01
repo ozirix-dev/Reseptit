@@ -20,7 +20,7 @@ tags:
 - jogurtti
 image:
   src: jalkiruoat/mustikka-jogurttijaatelo.webp
-  alt: Ljuslila blåbärsglass i en metallpanna och två skopor i en glasskål
+  alt: Ljuslila blåbärsglass i en metallform och två kulor i en glasskål
   width: 1600
   height: 900
 ingredients:
@@ -30,7 +30,7 @@ ingredients:
   note: ca 2,4 dl tjock yoghurt, gärna 10% fett
 - amount: 150
   unit: g
-  item: inhemska frysta blåbär
+  item: frysta blåbär från Finland
 - amount: 42
   unit: g
   item: flytande honung
@@ -48,19 +48,19 @@ source_recipe: reseptit/jalkiruoat/mustikka-jogurttijaatelo.md
 
 ## Beskrivning
 
-Grekisk yoghurt och frysta blåbär gör glass smaksatt med honung och vanilj. Mosa ingredienserna i en mixer och frys in i en grund panna.
+Grekisk yoghurt och frysta blåbär blir en glass smaksatt med honung och vanilj. Mixa ingredienserna i en mixer och frys i en grund form.
 
 ## Gör så här
 
-1. Tillsätt yoghurt, honung, vaniljextrakt och frysta blåbär i mixern. Puré tills den är slät. Stoppa maskinen vid behov och skrapa bort massan som finns kvar på kanterna innan du fortsätter.
-2. Bred ut blandningen i en grund, fryssäker form. Täck över och frys i ca 3-4 timmar tills massan stelnat. Du kan röra om massan vid första och andra timmen så att den fryser jämnare.
-3. Låt glassen mjukna i rumstemperatur ca 10-15 minuter innan servering. Efter längre frysning kan det behöva mer tid.
+1. Lägg yoghurt, honung, vaniljextrakt och frysta blåbär i mixern. Mixa tills blandningen är slät. Stanna mixern vid behov och skrapa ner massan som fastnat på sidorna innan du fortsätter.
+2. Bred ut blandningen i en grund form som tål att frysas. Täck över och frys i ca 3–4 timmar, tills massan har frusit fast. Du kan röra om massan efter den första och den andra timmen så att den fryser jämnare.
+3. Låt glassen mjukna i rumstemperatur i ca 10–15 minuter före servering. Efter längre infrysning kan den behöva mer tid.
 
 ## Anteckningar
 
 - Innehåller mjölk.
-- Kontrollera ursprunget på de frysta bären. Om du använder främmande frysta blåbär, koka dem i två minuter och kyl blandningen innan du puréer. [Livsmedelsverkets anvisningar för utländska frysta bär](https://www.ruokavirasto.fi/elintarvikkeet/ohjeita-kuluttajille/turvallisen-kayton-ohjeet/ulkomaiset-pakastemarjat/)
-- Rullen innehåller en amerikansk kopp av varje huvudingrediens. Yoghurt avrundas till 2,4 deciliter och frysta blåbär till cirka 150 gram. Serveringsmängd och frystid är uppskattningar. [Smart Tips Rulle](https://www.facebook.com/reel/1622846009374391)
-- Bilden är en illustration av artificiell intelligens som är modellerad från skärmdumpar.
-- Den grunda rätten används även till motsvarande blåbäryoghurtglass. [Jämförelseguide för Giada De Laurentiis](https://www.foodnetwork.com/recipes/giada-de-laurentiis/blueberry-frozen-yogurt-2102384)
-- Honung ges inte till barn under ett år.
+- Kontrollera de frysta bärens ursprung. Om du använder frysta blåbär från något annat land än Finland kokar du dem i två minuter och låter blandningen svalna innan du mixar den. [Finska Livsmedelsverkets anvisningar för utländska frysta bär](https://www.ruokavirasto.fi/elintarvikkeet/ohjeita-kuluttajille/turvallisen-kayton-ohjeet/ulkomaiset-pakastemarjat/)
+- I videon används en amerikansk kopp av varje huvudingrediens. Yoghurten har avrundats till 2,4 dl och de frysta blåbären till ca 150 g. Antalet portioner och frystiden är uppskattningar. [Smart Tips Reel](https://www.facebook.com/reel/1622846009374391)
+- Bilden är en AI-illustration som bygger på skärmdumpar.
+- En grund form används också till en liknande blåbärsyoghurtglass. [Giada De Laurentiis jämförelserecept](https://www.foodnetwork.com/recipes/giada-de-laurentiis/blueberry-frozen-yogurt-2102384)
+- Ge inte honung till barn under ett år.
