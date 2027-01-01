@@ -33,7 +33,7 @@ ingredients:
     note: skivad
   - amount: 2
     unit: st
-    item: en vitlöksklyfta
+    item: vitlöksklyftor
     note: "finhackad"
   - amount: 1
     unit: tsk

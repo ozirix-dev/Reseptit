@@ -20,7 +20,7 @@ tags:
   - VHH
 image:
   src: paaruoat/khao-man-gai-vhh.webp
-  alt: Khao man gai-rätt med kokt kyckling, blomkålsris, gurka och ingefärssås
+  alt: Khao man gai med kokt kyckling, blomkålsris, gurka och ingefärssås
   width: 1280
   height: 853
 carbs_net_per_serving_g: 6.75
@@ -75,11 +75,11 @@ translation_of: khao-man-gai-vhh
 
 # Lågkolhydrat-khao man gai – thailändsk kyckling och blomkålsris
 
-Denna lågkolhydrat-variant behåller Khao man gais varsamt tillagade kyckling- och ingefärsdippsås. Varmt blomkålsris serveras istället för det traditionella kryddade riset.
+Denna lågkolhydratvariant behåller khao man gais varsamt tillagade kyckling och ingefärsdippsås. Varmt blomkålsris serveras istället för det traditionella kryddade riset.
 
 ## Beskrivning
 
-Kokbuljongen ger en lätt, klar buljong för servering. Ingefärssåsen är salt, syrlig och aromatisk.
+Kokspadet blir en lätt, klar buljong till serveringen. Ingefärssåsen är salt, syrlig och aromatisk.
 
 ## Tillagning
 
@@ -91,5 +91,5 @@ Kokbuljongen ger en lätt, klar buljong för servering. Ingefärssåsen är salt
 
 ## Anteckningar
 
-– I lågkolhydrat-varianten är det traditionella kryddade riset ersatt av blomkålsris. Såsernas sammansättning varierar.
+- I lågkolhydratvarianten är det traditionella kryddade riset ersatt av blomkålsris. Såsernas sammansättning varierar.
 - Näringsvärdena är vägledande.

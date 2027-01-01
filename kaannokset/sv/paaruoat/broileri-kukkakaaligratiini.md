@@ -23,7 +23,7 @@ tags:
   - lågkolhydrat
 image:
   src: paaruoat/broileri-kukkakaaligratiini.webp
-  alt: Broiler och blomkål i krämig ostglaserad gratäng
+  alt: Kyckling och blomkål i krämig gratäng med osttäcke
   width: 1280
   height: 853
 ingredients:
@@ -70,4 +70,4 @@ Vitlökspulver och svartpeppar smaksätter gratängen.
 
 ## Anteckningar
 
-– Kontrollera om de är färdiga och krydda till sist efter egen smak.
+- Kontrollera att rätten är färdig och smaka av med kryddor till sist.

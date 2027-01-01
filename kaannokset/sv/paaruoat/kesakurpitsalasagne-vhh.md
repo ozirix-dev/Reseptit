@@ -69,11 +69,11 @@ Varven fylls med nötfärs, tomat och grädde och toppas med ost.
 
 ## Gör så här
 
-1. Skär zucchinin i långa tunna skivor och torka torrt.
+1. Skär zucchinin i långa tunna skivor och klappa dem torra.
 2. Bryn köttfärsen och löken. Tillsätt krossade tomater och kryddor, låt sjuda i 10 minuter.
 3. Varva zucchini, sås och grädde i en ugnsform. Toppa med osten.
 4. Grädda i 200 °C i cirka 35 minuter. Låt lasagnen vila i 10 minuter.
 
 ## Anteckningar
 
-– Kontrollera om de är färdiga och krydda till sist efter egen smak.
+- Kontrollera att rätten är färdig och smaka av med kryddor till sist.

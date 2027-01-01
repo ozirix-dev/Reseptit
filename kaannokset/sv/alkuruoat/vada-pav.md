@@ -40,8 +40,8 @@ ingredients:
     item: senapsfrön
   - amount: 2
     unit: st
-    item: en vitlöksklyfta
-    note: krossad
+    item: vitlöksklyftor
+    note: krossade
   - amount: 0.5
     unit: tsk
     item: gurkmeja

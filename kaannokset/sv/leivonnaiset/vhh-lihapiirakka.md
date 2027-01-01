@@ -1,5 +1,5 @@
 ---
-title: lågkolhydrat-köttfärspaj
+title: Lågkolhydratpaj med köttfärs
 recipe_id: vhh-lihapiirakka
 url_slug: vhh-lihapiirakka
 category: leivonnainen
@@ -57,7 +57,7 @@ fat_per_serving_g: 26.96
 
 ---
 
-# lågkolhydrat-köttfärspaj
+# Lågkolhydratpaj med köttfärs
 
 Den öppna köttpajen har ett pajskal av mandelmjöl, ost och ägg.
 
@@ -74,4 +74,4 @@ Fyllningen består av nötfärs och lök.
 
 ## Anteckningar
 
-– Kontrollera om de är färdiga och krydda till sist efter egen smak.
+- Kontrollera att bakverket är färdiggräddat och smaksätt till sist efter egen smak.

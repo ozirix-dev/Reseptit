@@ -23,7 +23,7 @@ tags:
   - lång stuvning
 image:
   src: paaruoat/karjalanpaisti-vhh.webp
-  alt: Långstekt karelsk stek och rostade kålbitar
+  alt: Långkokt karelsk gryta och rostade kålklyftor
   width: 1280
   height: 853
 ingredients:
@@ -73,21 +73,21 @@ fat_per_serving_g: 9.07
 
 # Karelsk gryta med rostad vitkål
 
-Karelsk stek som tillagas långsamt i ugnen är låg i kolhydrater som sådan. Rostad kål ger ett mättande tillskott till tallriken istället för potatis.
+Karelsk gryta som tillagas långsamt i ugnen har i sig få kolhydrater. Rostad kål blir ett mättande tillbehör i stället för potatis.
 
 ## Beskrivning
 
-Kombinationen av nötkött och fläsk kokas tills den är mjuk med lök, kryddpeppar och lagerblad. Receptet använder inte rotfrukter för att hålla tillskottet lågkolhydrathaltigt.
+Kombinationen av nötkött och fläsk får sjuda mör med lök, kryddpeppar och lagerblad. Receptet innehåller inga rotfrukter, så att tillbehöret håller sig lågt i kolhydrater.
 
 ## Gör så här
 
-1. Värm ugnen till 150 grader. Lägg köttbitarna och lökklyftorna i ugnsgrytan med lock.
+1. Värm ugnen till 150 °C. Lägg köttbitarna och lökklyftorna i ugnsgrytan med lock.
 2. Tillsätt vatten, salt, kryddpeppar och lagerblad. Vätskan ska nå nästan upp till köttets nivå.
-3. Tillaga under lock på nedre delen av ugnen i ca 2,5-3 timmar tills köttet är mjukt. Kontrollera då och då att det finns tillräckligt med vätska i pannan.
-4. Skär kålen i klyftor och lägg på bakplåtspapper. Pensla med olja och krydda med peppar. Rosta i 225 grader i 20-25 minuter, tills kanterna tar färg.
+3. Tillaga under lock på nedre delen av ugnen i ca 2,5-3 timmar tills köttet är mjukt. Kontrollera då och då att det finns tillräckligt med vätska i grytan.
+4. Skär kålen i klyftor och lägg på bakplåtspapper. Pensla med olja och krydda med peppar. Rosta i 225 °C i 20-25 minuter, tills kanterna tar färg.
 5. Servera den karelska köttgrytan med den rostade kålen.
 
 ## Anteckningar
 
-– På traditionellt sätt kan man lägga morötter i grytan, men det ökar andelen kolhydrater.
-- Bräseringstidens längd beror på storleken på köttbitarna.
+- Traditionellt kan man lägga morötter i grytan, men de ökar mängden kolhydrater i portionen.
+- Hur lång tid köttet behöver sjuda beror på storleken på köttbitarna.

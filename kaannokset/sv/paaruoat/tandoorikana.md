@@ -48,8 +48,8 @@ ingredients:
     item: mald koriander
   - amount: 2
     unit: kpl
-    item: en vitlöksklyfta
-    note: krossad
+    item: vitlöksklyftor
+    note: krossade
   - amount: 15
     unit: g
     item: färsk ingefära

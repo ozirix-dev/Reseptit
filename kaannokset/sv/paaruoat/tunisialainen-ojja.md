@@ -20,7 +20,7 @@ tags:
   - "tomat"
 image:
   src: paaruoat/tunisialainen-ojja.webp
-  alt: Tunisisk ojja med ägg, tomat-pepparsås och harissa
+  alt: Tunisisk ojja med ägg, tomat- och paprikasås och harissa
   width: 1279
   height: 853
 ingredients:
@@ -34,8 +34,8 @@ ingredients:
     note: tärnad
   - amount: 2
     unit: kpl
-    item: en vitlöksklyfta
-    note: strimlad
+    item: vitlöksklyftor
+    note: hackade
   - amount: 400
     unit: g
     item: krossade tomater
@@ -73,15 +73,15 @@ fat_per_serving_g: 9.35
 
 # Tunisisk ojja med harissa och ägg
 
-Ojja är en kryddig tomat-pepparpanna där ägg kokas ovanpå såsen. Harissa tillför tunisisk värme till maten.
+Ojja är en kryddig tomat- och paprikapanna där äggen tillagas ovanpå såsen. Harissa ger rätten tunisisk hetta.
 
 ## Beskrivning
 
-Ojja är en kryddig tomat-pepparpanna där ägg kokas ovanpå såsen. Harissa tillför tunisisk värme till maten.
+Ojja är en kryddig tomat- och paprikapanna där äggen tillagas ovanpå såsen. Harissa ger rätten tunisisk hetta.
 
 ## Tillagning
 
-1. Hetta upp oljan i en panna. Fräs löken och paprikan tills den är mjuk i cirka 6 minuter.
+1. Hetta upp oljan i en panna. Fräs löken och paprikan i cirka 6 minuter tills de är mjuka.
 2. Tillsätt vitlök, spiskummin och harissa. Stek i en minut.
 3. Häll krossade tomater och salt i pannan. Sjud i 12-15 minuter tills såsen tjocknar.
 4. Gör fyra gropar i såsen och knäck ett ägg i varje. Lägg på lock och tillaga tills både vitan och gulan har stelnat.
@@ -89,4 +89,4 @@ Ojja är en kryddig tomat-pepparpanna där ägg kokas ovanpå såsen. Harissa ti
 
 ## Anteckningar
 
-– Harissas heta varierar. Börja med en mindre mängd och öka efter smak.
+- Hettan i harissa varierar. Börja med en mindre mängd och öka efter smak.

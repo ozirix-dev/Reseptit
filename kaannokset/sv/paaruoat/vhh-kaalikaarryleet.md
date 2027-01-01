@@ -1,5 +1,5 @@
 ---
-title: lågkolhydrat-kåldolmar
+title: Kåldolmar med låg kolhydrathalt
 recipe_id: vhh-kaalikaarryleet
 url_slug: vhh-kaalikaarryleet
 category: paaruoka
@@ -23,7 +23,7 @@ tags:
   - lågkolhydrat
 image:
   src: paaruoat/vhh-kaalikaarryleet.webp
-  alt: Gyllene kålrullar med blomkålspuré och lingon
+  alt: Gyllene kålrullar med blomkålsmos och lingon
   width: 1280
   height: 853
 ingredients:
@@ -59,7 +59,7 @@ source_recipe: reseptit/paaruoat/vhh-kaalikaarryleet.md
 translation_of: vhh-kaalikaarryleet
 ---
 
-# lågkolhydrat-kåldolmar
+# Kåldolmar med låg kolhydrathalt
 
 Kålblad fylls med nötfärs och finhackad blomkål.
 
@@ -71,10 +71,10 @@ Den här varianten av kåldolmar görs utan ris.
 
 1. Koka kålen tills bladen lätt lossnar. Ta bort bladen och spara kokvattnet.
 2. Blanda köttfärs, blomkål, hackad lök, ägg, grädde och kryddor.
-3. Dosera fyllningen på bladen och rulla till täta rullar.
+3. Fördela fyllningen på bladen och rulla till täta rullar.
 4. Lägg rullarna i en smord ugnsform. Häll över det smälta smöret och en skvätt av kålens kokvatten.
 5. Grädda vid 200 °C i cirka 45–55 minuter och ös med skyn från formen en gång. Fortsätt vid behov tills färsfyllningen är genomstekt även i mitten.
 
 ## Anteckningar
 
-– Kontrollera om de är färdiga och krydda till sist efter egen smak.
+- Kontrollera att rätten är färdig och smaka av med kryddor till sist.

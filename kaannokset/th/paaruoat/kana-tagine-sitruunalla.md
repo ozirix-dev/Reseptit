@@ -33,7 +33,7 @@ ingredients:
     note: หั่นบาง ๆ
   - amount: 2
     unit: ชิ้น
-    item: กระเทียม
+    item: กลีบกระเทียม
     note: "สับละเอียด"
   - amount: 1
     unit: ช้อนชา

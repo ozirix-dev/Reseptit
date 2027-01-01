@@ -35,8 +35,8 @@ ingredients:
     item: neutral olja
   - amount: 2
     unit: st
-    item: en vitlöksklyfta
-    note: hackad
+    item: vitlöksklyftor
+    note: hackade
   - amount: 200
     unit: g
     item: vitkål
@@ -78,12 +78,12 @@ Snabb chow mein kombinerar wokade nudlar, kyckling och knapriga grönsaker med e
 
 ## Tillagning
 
-1. Koka nudlarna enligt anvisningarna på förpackningen tills de precis är kokta. Häll av kokvattnet.
+1. Koka nudlarna enligt anvisningarna på förpackningen tills de precis är klara. Häll av kokvattnet.
 2. Blanda soja, ostronsås och sesamolja.
-3. Värm woken tills den är varm och tillsätt olja. Stek kycklingen tills den är genomstekt och ställ åt sidan.
-4. Fräs vitlök, vitkål och morot snabbt i en wok. Tillsätt nudlar och sås.
+3. Hetta upp woken ordentligt och tillsätt oljan. Stek kycklingen tills den är genomstekt och ställ åt sidan.
+4. Fräs vitlök, vitkål och morot snabbt i woken. Tillsätt nudlar och sås.
 5. Lägg tillbaka kycklingen i woken och vänd allt tills det är varmt. Avsluta med vårlök.
 
 ## Anteckningar
 
-– Om woken är liten, stek ingredienserna i två omgångar så att de får färg och inte ångar.
+- Om woken är liten, stek ingredienserna i två omgångar så att de får färg och inte ångkokas.

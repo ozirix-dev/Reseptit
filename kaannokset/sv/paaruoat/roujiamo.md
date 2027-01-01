@@ -71,11 +71,11 @@ translation_of: roujiamo
 
 # Roujiamo – kinesiskt bröd med långkokt fläsk från Xi’an
 
-Roujiamo är känd för Xi'an street food och fyller en krispig pannkaka med långbräserat, kryddigt fläsk.
+Roujiamo är känd gatumat från Xi’an: ett krispigt pannbröd fyllt med långkokt, kryddigt fläsk.
 
 ## Beskrivning
 
-Roujiamo är känd för Xi'an street food och fyller en krispig pannkaka med långbräserat, kryddigt fläsk.
+Roujiamo är känd gatumat från Xi’an: ett krispigt pannbröd fyllt med långkokt, kryddigt fläsk.
 
 ## Tillagning
 
@@ -87,4 +87,4 @@ Roujiamo är känd för Xi'an street food och fyller en krispig pannkaka med lå
 
 ## Anteckningar
 
-– Den här hemmaversionen använder pannstekt vetebröd. Traditionella bröd kan ha regionala skillnader.
+- Den här hemmaversionen använder pannstekt vetebröd. Traditionella bröd kan ha regionala skillnader.

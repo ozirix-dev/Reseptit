@@ -19,7 +19,7 @@ tags:
   - grönsaker
 image:
   src: paaruoat/mala-xiang-guo.webp
-  alt: Ma la Xiang Guo torrpanna med chili, kyckling, svamp och krispiga grönsaker
+  alt: Ma la xiang guo-wok med chili, kyckling, svamp och krispiga grönsaker
   width: 1279
   height: 853
 ingredients:
@@ -51,11 +51,11 @@ ingredients:
     item: doubanjiang chilipasta
   - amount: 1
     unit: tsk
-    item: sichuan peppar
+    item: sichuanpeppar
   - amount: 2
     unit: st
-    item: en vitlöksklyfta
-    note: strimlad
+    item: vitlöksklyftor
+    note: hackade
   - amount: 1
     unit: msk
     item: sojasås
@@ -81,7 +81,7 @@ Eldig och aromatisk wok, där kött, tofu och grönsaker smaksätts med chiliolj
 
 ## Tillagning
 
-1. Koka broccoli och lotusrot i 2 minuter. Dränera väl.
+1. Koka broccoli och lotusrot i 2 minuter. Låt rinna av väl.
 2. Hetta upp oljan i en wok. Stek kycklingen i omgångar tills den är genomstekt.
 3. Tillsätt chilipasta, Sichuanpeppar och vitlök. Fräs i 30 sekunder.
 4. Tillsätt tofu, svamp, broccoli och lotusrot. Stek i några minuter tills grönsakerna är kokta men krispiga.
@@ -89,4 +89,4 @@ Eldig och aromatisk wok, där kött, tofu och grönsaker smaksätts med chiliolj
 
 ## Anteckningar
 
-– Sichuanpeppar ger en lätt bedövande känsla i munnen. Börja med en liten mängd om smaken är obekant.
+- Sichuanpeppar ger en lätt bedövande känsla i munnen. Börja med en liten mängd om smaken är obekant.

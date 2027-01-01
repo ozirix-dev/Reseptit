@@ -17,7 +17,7 @@ tags:
   - finsk husmanskost
 image:
   src: leivonnaiset/keto-joulutortut.webp
-  alt: Guldbruna jultårtor med plommonsyltcentrum på ett fat
+  alt: Gyllenbruna julstjärnor med plommonsylt i mitten på ett fat
   width: 1280
   height: 853
 ingredients:
@@ -62,5 +62,5 @@ I mitten läggs plommonsylt, vars kolhydratinnehåll varierar mellan produkter.
 
 ## Anteckningar
 
-– Kontrollera om de är färdiga och krydda till sist efter egen smak.
+- Kontrollera att bakverket är färdiggräddat och smaksätt till sist efter egen smak.
 - Kolhydratmängden beror på vilka produkter du använder och portionsstorleken. Beräkna den utifrån förpackningarnas näringsvärden och räkna även med tillbehör och fyllningar.

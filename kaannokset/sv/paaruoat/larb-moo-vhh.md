@@ -21,7 +21,7 @@ tags:
   - "VHH"
 image:
   src: paaruoat/larb-moo-vhh.webp
-  alt: Larb moo fläsksallad med örter, lime, chili och kål och gurka
+  alt: Larb moo-fläsksallad med örter, lime, chili och kål och gurka
   width: 1280
   height: 853
 carbs_net_per_serving_g: 6.82
@@ -31,7 +31,7 @@ fat_per_serving_g: 16.13
 ingredients:
   - amount: 600
     unit: g
-    item: malet fläsk
+    item: fläskfärs
   - amount: 30
     unit: g
     item: vatten
@@ -76,21 +76,21 @@ translation_of: larb-moo-vhh
 
 # Larb moo – thailändsk kryddig fläsksallad
 
-Den varma köttfärssalladen i Isan-stil får sin smak från lime, fisksås, chili och färska örter. Servera med kål och gurka.
+Den varma köttfärssalladen i Isan-stil får sin smak av lime, fisksås, chili och färska örter. Servera med kål och gurka.
 
 ## Beskrivning
 
-Rostat rispulver ger traditionell rostighet och konsistens. En liten mängd är valfritt.
+Rostat rispulver ger traditionell rostad smak och konsistens. Den lilla mängden är valfri.
 
 ## Tillagning
 
-1. Hetta upp vatten i en kastrull. Tillsätt köttfärsen och koka på svag värme, smula tills köttet är helt genomstekt.
-2. Ta bort kastrullen från spisen. Blanda i fisksås, limejuice och chili.
+1. Hetta upp vattnet i en panna. Tillsätt färsen och tillaga på svag värme medan du smular den, tills köttet är helt genomstekt.
+2. Ta pannan från spisen. Blanda i fisksås, limejuice och chili.
 3. Tillsätt rostat rispulver om du vill. Vänd ner schalottenlök, mynta och koriander.
 4. Smaka av och justera sälta, syra och hetta.
 5. Servera varm med kålklyftor och gurkskivor.
 
 ## Anteckningar
 
-– Rispulver kan utelämnas om du vill minimera kolhydrater; en liten mängd hör till larbins traditionella smak.
+- Rispulver kan utelämnas om du vill minimera kolhydrater; en liten mängd hör till larbens traditionella smak.
 - Näringsvärden är vägledande och beräknade med rispulver.

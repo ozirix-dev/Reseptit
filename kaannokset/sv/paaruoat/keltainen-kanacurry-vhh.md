@@ -1,5 +1,5 @@
 ---
-title: lågkolhydrat gul kycklingcurry med blomkål
+title: Gul lågkolhydratcurry med kyckling och blomkål
 recipe_id: keltainen-kanacurry-vhh
 url_slug: keltainen-kanacurry-vhh
 category: paaruoka
@@ -39,7 +39,7 @@ ingredients:
   - amount: 30
     unit: g
     item: "Mae Ploy gul currypasta"
-    note: kolla kolhydraterna
+    note: kontrollera kolhydraterna
   - amount: 400
     unit: g
     item: blomkål
@@ -72,23 +72,23 @@ source_recipe: reseptit/paaruoat/keltainen-kanacurry-vhh.md
 translation_of: keltainen-kanacurry-vhh
 ---
 
-# lågkolhydrat gul kycklingcurry med blomkål
+# Gul lågkolhydratcurry med kyckling och blomkål
 
 Gaeng garee eller gul curry är en milt kryddig kokoscurry. I den här varianten ersätter blomkål potatisen och suger upp den kryddiga såsen.
 
 ## Beskrivning
 
-Blomkål kokar mjuk i curry men håller formen. Om du gillar en fastare konsistens, tillsätt blomkål först mot slutet av tillagningen.
+Blomkålen blir mjuk i curryn men behåller formen. Om du gillar en fastare konsistens, tillsätt blomkål först mot slutet av tillagningen.
 
 ## Tillagning
 
 1. Hetta upp kokosolja i en gryta. Tillsätt gul currypasta och gurkmeja. Stek under omrörning en minut.
-2. Tillsätt kycklingen och rör i pastan i några minuter.
+2. Tillsätt kycklingen och vänd runt den i pastan i några minuter.
 3. Häll i kokosmjölken. Tillsätt löken och låt sjuda på svag värme i 15 minuter.
-4. Tillsätt blomkålen och fortsätt koka i 8-10 minuter tills kycklingen och blomkålen är genomstekt.
+4. Tillsätt blomkålen och fortsätt koka i 8-10 minuter tills kycklingen är genomstekt och blomkålen klar.
 5. Smaksätt med fisksås och eventuellt erytritol. Toppa med koriander och servera curryn som den är eller med blomkålsris.
 
 ## Anteckningar
 
-– Blomkål ersätter potatisen som ofta används i gula curryrätter. Kontrollera kolhydraterna i currypasta och kokosmjölk.
+- Blomkål ersätter potatisen som ofta används i gula curryrätter. Kontrollera kolhydraterna i currypasta och kokosmjölk.
 - Näringsvärdena är ungefärliga uppskattningar och påverkas av produkter och portionsstorlek.

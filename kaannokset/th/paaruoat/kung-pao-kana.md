@@ -40,7 +40,7 @@ ingredients:
     item: พริกแดงแห้ง
   - amount: 2
     unit: ชิ้น
-    item: กระเทียม
+    item: กลีบกระเทียม
   - amount: 1
     unit: ช้อนโต๊ะ
     item: ขิงขูด

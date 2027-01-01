@@ -37,7 +37,7 @@ ingredients:
     note: "finhackad"
   - amount: 2
     unit: st
-    item: en vitlöksklyfta
+    item: vitlöksklyftor
     note: "finhackad"
   - amount: 15
     unit: g

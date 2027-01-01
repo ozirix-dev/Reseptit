@@ -34,7 +34,7 @@ ingredients:
     item: doubanjiang chilipasta
   - amount: 2
     unit: st
-    item: en vitlöksklyfta
+    item: vitlöksklyftor
     note: i skivor
   - amount: 1
     unit: msk

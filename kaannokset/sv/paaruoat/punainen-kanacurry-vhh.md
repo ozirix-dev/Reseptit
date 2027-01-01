@@ -1,5 +1,5 @@
 ---
-title: lågkolhydrat röd kycklingcurry med blomkålsris
+title: Röd lågkolhydratcurry med kyckling och blomkålsris
 recipe_id: punainen-kanacurry-vhh
 url_slug: punainen-kanacurry-vhh
 category: paaruoka
@@ -41,7 +41,7 @@ ingredients:
   - amount: 200
     unit: g
     item: bambuskott
-    note: "avrunnen"
+    note: avrunna
   - amount: 120
     unit: g
     item: röd paprika
@@ -57,7 +57,7 @@ ingredients:
     item: kokosolja
   - amount: 20
     unit: g
-    item: Thailändska basilikablad
+    item: thailändska basilikablad
   - amount: 600
     unit: g
     item: blomkålsris
@@ -71,9 +71,9 @@ source_recipe: reseptit/paaruoat/punainen-kanacurry-vhh.md
 translation_of: punainen-kanacurry-vhh
 ---
 
-# lågkolhydrat röd kycklingcurry med blomkålsris
+# Röd lågkolhydratcurry med kyckling och blomkålsris
 
-Röd currypasta, kokosmjölk och thaibasilika bildar en rik sås för kyckling och bambuskott. Blomkålsris håller portionen låg i kolhydrater.
+Röd currypasta, kokosmjölk och thaibasilika blir en fyllig sås för kyckling och bambuskott. Blomkålsris håller portionen låg i kolhydrater.
 
 ## Beskrivning
 
@@ -90,5 +90,5 @@ Hettan och sockerhalten i currypastor varierar. Tillsätt först sparsamt med pa
 
 ## Anteckningar
 
-– Blomkålsris ersätter vanligt ris. Kontrollera förpackningsetiketterna för currypasta och kokosmjölk.
+- Blomkålsris ersätter vanligt ris. Kontrollera förpackningsetiketterna för currypasta och kokosmjölk.
 - Näringsvärdena är ungefärliga uppskattningar och påverkas av produkter och portionsstorlek.

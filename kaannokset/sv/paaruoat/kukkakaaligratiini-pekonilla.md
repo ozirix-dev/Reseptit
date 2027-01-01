@@ -23,7 +23,7 @@ tags:
   - lågkolhydrat
 image:
   src: paaruoat/kukkakaaligratiini-pekonilla.webp
-  alt: Guldbrun osttoppad blomkålsgratäng med bacon
+  alt: Gyllenbrun osttoppad blomkålsgratäng med bacon
   width: 1280
   height: 853
 ingredients:
@@ -67,4 +67,4 @@ I ugnen får ytan färg medan blomkålen ligger i den krämiga såsen.
 
 ## Anteckningar
 
-– Kontrollera om de är färdiga och krydda till sist efter egen smak.
+- Kontrollera att rätten är färdig och smaka av med kryddor till sist.

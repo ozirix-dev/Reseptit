@@ -42,7 +42,7 @@ ingredients:
     item: lök
   - amount: 2
     unit: tsk
-    item: korma krydda
+    item: kormakrydda
   - amount: 1
     unit: msk
     item: smör
@@ -74,4 +74,4 @@ Grovriven blomkål steks som tillbehör i stället för ris.
 
 ## Anteckningar
 
-– Kontrollera om de är färdiga och krydda till sist efter egen smak.
+- Kontrollera att rätten är färdig och smaka av med kryddor till sist.

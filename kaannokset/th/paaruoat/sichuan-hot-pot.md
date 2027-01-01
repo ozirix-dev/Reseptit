@@ -34,7 +34,7 @@ ingredients:
     item: น้ำพริกโต้วปันเจียง
   - amount: 2
     unit: ชิ้น
-    item: กระเทียม
+    item: กลีบกระเทียม
     note: เป็นชิ้น
   - amount: 1
     unit: ช้อนโต๊ะ

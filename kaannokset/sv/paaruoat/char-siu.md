@@ -17,14 +17,14 @@ tags:
   - fläsk
 image:
   src: paaruoat/char-siu.webp
-  alt: Char siu grillad fläsk glittrande skivor med ris och gröna grönsaker
+  alt: Blanka skivor av char siu-grillat fläsk med ris och gröna grönsaker
   width: 1279
   height: 853
 ingredients:
   - amount: 800
     unit: g
     item: fläskytterfilé, putsad från synligt fett
-    note: skär i långa stänger
+    note: skuren i långa bitar
   - amount: 3
     unit: msk
     item: hoisinsås
@@ -42,7 +42,7 @@ ingredients:
     item: kinesisk femkrydda
   - amount: 1
     unit: st
-    item: en vitlöksklyfta
+    item: vitlöksklyfta
     note: riven
   - amount: 1
     unit: msk
@@ -74,11 +74,11 @@ Sött och salt fläsk i kantonesisk stil får en rödbrun yta av soja, honung oc
 
 1. Blanda hoisinsås, sojasås, honung, risvinäger, kinesisk femkrydda och vitlök. Häll en matsked marinad i en ren skål innan det råa köttet läggs i.
 2. Vänd fläsket i marinaden och låt det marinera i kylen i minst 30 minuter.
-3. Värm ugnen till 220 grader. Lägg köttet på gallret på plåten och grädda i 25–35 minuter. Vänd en gång och pensla med marinaden som sparades separat.
-4. Pensla ytan med honung och grädda i ytterligare 3–5 minuter tills ytan är blank. Se till att den inre temperaturen är minst 70 °C.
+3. Värm ugnen till 220 grader. Lägg köttet på gallret på plåten och stek i 25–35 minuter. Vänd en gång och pensla med marinaden som sparades separat.
+4. Pensla ytan med honung och stek i ytterligare 3–5 minuter tills ytan är blank. Se till att den inre temperaturen är minst 70 °C.
 5. Låt köttet vila i 5 minuter och skär i skivor. Servera med ris.
 
 ## Anteckningar
 
-– Marinaden innehåller rått kött, så använd den inte som sås till färdigmat utan att koka den.
+- Marinaden har varit i kontakt med rått kött, så använd den inte som sås till den färdiga rätten utan att koka upp den.
 - Beräknad totaltid är 90 minuter: 15 min förberedelser, 30 min marinering, 35 min stekning i ugn, 5 min glasering med honung, 5 min vila. Beräkningen inkluderar minst 30 minuters marinering; längre marinering ökar totaltiden.

@@ -85,22 +85,22 @@ translation_of: lihapullat-kermakastikkeessa-vhh
 
 # Köttbullar i gräddsås med blomkålsmos
 
-saftiga finska köttbullar åtföljs av pepprig gräddsås och smörig blomkålspuré.
+Saftiga finska köttbullar serveras med pepprig gräddsås och smörigt blomkålsmos.
 
 ## Beskrivning
 
-I denna lågkolhydrat-version har ströbrödet ersatts med en liten mängd mandelmjöl och potatismoset med blomkål. Krydda saltet sparsamt eftersom köttbuljongen också påverkar såsens sälta.
+I denna lågkolhydratversion har ströbrödet ersatts med en liten mängd mandelmjöl och potatismoset med blomkål. Salta sparsamt eftersom köttbuljongen också påverkar såsens sälta.
 
 ## Gör så här
 
 1. Blanda mandelmjölet med den grädde som är avsedd för köttbullarna. Låt svälla i 5 minuter.
-2. Hacka löken. Tillsätt köttfärs, ägg, lök, salt, svartpeppar och kryddpeppar i skålen. Blanda precis tillräckligt för att blanda ingredienserna.
-3. Rulla degen till små köttbullar. Stek dem i smör i en panna i flera omgångar tills de är bruna och genomstekta. Överför till en tallrik.
-4. Häll köttbuljongen och vispgrädden i pannan. Koka upp och koka sakta i 5-8 minuter tills såsen tjocknar. Lägg tillbaka köttbullarna i pannan för att värma upp.
+2. Hacka löken. Tillsätt köttfärs, ägg, lök, salt, svartpeppar och kryddpeppar i skålen. Blanda bara tills ingredienserna har gått ihop.
+3. Rulla smeten till små köttbullar. Stek dem i smör i en panna i flera omgångar tills de är bruna och genomstekta. Överför till en tallrik.
+4. Häll köttbuljongen och vispgrädden i pannan. Koka upp och låt sjuda i 5-8 minuter tills såsen tjocknar. Lägg tillbaka köttbullarna i pannan så att de blir varma.
 5. Hacka blomkålen och koka i saltat vatten tills den är mjuk, ca 10–12 minuter. Låt rinna av väl och låt ångan avdunsta en stund.
-6. Purea blomkålen med smör tills den är slät. Krydda och servera med köttbullar.
+6. Mixa blomkålen slät med smöret. Krydda och servera med köttbullar.
 
 ## Anteckningar
 
-– Du bör rinna av blomkålen ordentligt innan du puréer, så att moset inte blir vattnigt.
-– Om du vill, bjud på en liten mängd lingon eller en fräsch sallad.
+- Låt blomkålen rinna av ordentligt innan du mixar den, så att moset inte blir vattnigt.
+- Servera gärna med lite lingon eller en fräsch sallad.
