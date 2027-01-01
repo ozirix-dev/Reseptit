@@ -2247,30 +2247,48 @@
   },
   "linssimakaronilaatikko:en": {
     "source_hash": "088c374b48f1752db690afae3c329ba2cda0d42b722a0fcd8181bd3d5c006fba",
-    "translation_hash": "b202f6144d8c8781140569acdc71d59b417d25e3624bd8a3fd1de68eafc66988",
-    "reviewed_at": "2026-11-07",
-    "reference": "PR #311 V9: ChatGPT FI/EN/SV/TH content comparison and automated structural CI review, 2026-11-07; not a human native-speaker review",
-    "correction_pr": 311,
+    "translation_hash": "ef388526f251f6fbd9942b1669427aea81393cbc2186a9eb4b38f0edea33f3da",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1257#issuecomment-8269975913",
+    "correction_pr": 1257,
     "outcome": "pass",
-    "findings": []
+    "findings": [
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Lisättiin vaiheen 5 kypsyysmerkki: keskusta hyytynyt ja pinta saanut väriä."
+      }
+    ]
   },
   "linssimakaronilaatikko:sv": {
     "source_hash": "088c374b48f1752db690afae3c329ba2cda0d42b722a0fcd8181bd3d5c006fba",
-    "translation_hash": "af6f3022c8b3568fb819f393646d9f49b9371136e96906e61f1150653eb30965",
-    "reviewed_at": "2026-11-07",
-    "reference": "PR #311 V9: ChatGPT FI/EN/SV/TH content comparison and automated structural CI review, 2026-11-07; not a human native-speaker review",
-    "correction_pr": 311,
+    "translation_hash": "7f823cb74d21dd2c27ec899c66d81b29fd982c962c01d2015ebb0b42989ae438",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1257#issuecomment-8269975913",
+    "correction_pr": 1257,
     "outcome": "pass",
-    "findings": []
+    "findings": [
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin 1,5 %:n maidon nimeksi mellanmjölk ja lisättiin vaiheen 5 kypsyysmerkki."
+      }
+    ]
   },
   "linssimakaronilaatikko:th": {
     "source_hash": "088c374b48f1752db690afae3c329ba2cda0d42b722a0fcd8181bd3d5c006fba",
-    "translation_hash": "e3c621379b6c26ac05a553746a5532cca095dfde19a77394a4c84fac889e09c7",
-    "reviewed_at": "2026-11-07",
-    "reference": "PR #311 V9: ChatGPT FI/EN/SV/TH content comparison and automated structural CI review, 2026-11-07; not a human native-speaker review",
-    "correction_pr": 311,
+    "translation_hash": "9c503de6ff1198a7c01e28e94b022e7b2dd0edcb80a3d071172778c26202bd6f",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1257#issuecomment-8269975913",
+    "correction_pr": 1257,
     "outcome": "pass",
-    "findings": []
+    "findings": [
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Lisättiin vaiheen 5 kypsyysmerkki: pinta saanut väriä."
+      }
+    ]
   },
   "lohikeitto-kuohukermalla:en": {
     "source_hash": "144df3bfc29cc9ca441c9db597dd52cbf06a95700cea02a76e2d1c37cd5af339",
@@ -6170,11 +6188,18 @@
   },
   "jauheliha-makaronilaatikko:sv": {
     "source_hash": "daa5640721db39728455a59150bfa4bc4f7e2e55d850be5d9e25251c31dc56f3",
-    "translation_hash": "ba967a3c7624682afd9e3b79adba680c94cb3f4468dd5ef4d3c086b2d11d5c91",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-40-kielikatselmointi.md. Verrattu neljä kieltä. Kuiva makaroni, keittäminen 2 minuuttia pakkauksen aikaa lyhyemmin, 200 + 100 g juustoa, 40–50 minuutin paisto ja 10 minuutin lepo. GK149:n julkaistut tekstit täsmäsivät.",
+    "translation_hash": "9cc5ba71de68c7961abed4b59a0a8322d0a0299725a2807bee6eccb06f48e1fb",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1257#issuecomment-8269975913",
     "outcome": "pass",
-    "findings": []
+    "findings": [
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin 1,5 %:n maidon nimeksi mellanmjölk."
+      }
+    ],
+    "correction_pr": 1257
   },
   "jauheliha-makaronilaatikko:th": {
     "source_hash": "daa5640721db39728455a59150bfa4bc4f7e2e55d850be5d9e25251c31dc56f3",
@@ -7295,27 +7320,48 @@
   },
   "nakkikastike-kukkakaalimuusi:en": {
     "source_hash": "186625016bebafb95a1a85502d80855032e39f69ccb4b1bd9c782c0567e4b738",
-    "translation_hash": "2469108e00bd23730a0bb5aa04a2736683e92fe50beeaace5e59ddc3db64974b",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-seuraavat-40-kielikatselmointi.md. Kypsät nakit, käyttövalmis lihaliemi ja nimetty Dijon-tuote vastaavat punnittua versiota. Kastike saostetaan hauduttamalla.",
+    "translation_hash": "789765c5d9fdb3b8c4589f7ad776a62874ebcf5ca2551d3ba6b63af805ab4ce2",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1257#issuecomment-8269975913",
     "outcome": "pass",
-    "findings": []
+    "findings": [
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin kuvaus, lisäke, liemen nimi ja valutus."
+      }
+    ],
+    "correction_pr": 1257
   },
   "nakkikastike-kukkakaalimuusi:sv": {
     "source_hash": "186625016bebafb95a1a85502d80855032e39f69ccb4b1bd9c782c0567e4b738",
-    "translation_hash": "6bbce55b751ddf06082177dd18e215d8ef0999238bcb4b2095c3b2070da853b3",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-seuraavat-40-kielikatselmointi.md. Kypsät nakit, käyttövalmis lihaliemi ja nimetty Dijon-tuote vastaavat punnittua versiota. Kastike saostetaan hauduttamalla.",
+    "translation_hash": "df7535d336e566dd95172e49ed090f3118c9f1bd1090799a274f91725fbf3d92",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1257#issuecomment-8269975913",
     "outcome": "pass",
-    "findings": []
+    "findings": [
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Poistettiin tekstiin jääneet suomen sanat, korjattiin kuvaus, soseutus ja luettelomerkit."
+      }
+    ],
+    "correction_pr": 1257
   },
   "nakkikastike-kukkakaalimuusi:th": {
     "source_hash": "186625016bebafb95a1a85502d80855032e39f69ccb4b1bd9c782c0567e4b738",
-    "translation_hash": "fed288ad3d91709b5962e2031b4f950747e807ca633139e6ab0d4801200cb38f",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-seuraavat-40-kielikatselmointi.md. Kypsät nakit, käyttövalmis lihaliemi ja nimetty Dijon-tuote vastaavat punnittua versiota. Kastike saostetaan hauduttamalla.",
+    "translation_hash": "87403c3671a1b5d114227812de0d181ba7a7e39b392f9ed0994b9f5a1a4579bf",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1257#issuecomment-8269975913",
     "outcome": "pass",
-    "findings": []
+    "findings": [
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin kuvaus, kukkakaalin keittäminen suolatussa vedessä ja valutus."
+      }
+    ],
+    "correction_pr": 1257
   },
   "nakkikeitto-kukkakaalilla:en": {
     "source_hash": "715ea72ee6199298abf1bef6f49e5770ecfe6ef853fbd77e865b9a6543cc1dbc",
@@ -7898,39 +7944,58 @@
   },
   "pizza-margherita:en": {
     "source_hash": "b1430fed53ac278b0022a625806a04bc418c17d75103f2b61403f0c012b6c03d",
-    "translation_hash": "7beb3a716558ec5172fb4cb7c1ee88ff8c9e0aa5411092ce6f394bc8a49a0efb",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-seuraavat-60-kielikatselmointi.md. Ruotsin tomaattimurska ja revitty mozzarella sekä thain levitys taikinapohjalle korjattiin. Kahden pizzan paistoaika säilyy.",
+    "translation_hash": "4297296e7c8779a9a178216f6421c5053d9ee7dd5e2132dfad4356a00dd18f2a",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1257#issuecomment-8269975913",
     "outcome": "pass",
-    "findings": []
+    "findings": [
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin täyte, reunus, kohotus, lämpötilan yksikkö ja mozzarellan valutus."
+      }
+    ],
+    "correction_pr": 1257
   },
   "pizza-margherita:sv": {
     "source_hash": "b1430fed53ac278b0022a625806a04bc418c17d75103f2b61403f0c012b6c03d",
-    "translation_hash": "739bbb815d85a57dcaae075b491992a4e60f72a960b2a3b87755b69f12242388",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-seuraavat-60-kielikatselmointi.md. Ruotsin tomaattimurska ja revitty mozzarella sekä thain levitys taikinapohjalle korjattiin. Kahden pizzan paistoaika säilyy.",
+    "translation_hash": "eb327951b97525116336676bfb1f14607107e02752f9af7cfbac2cc1a1233f9d",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1257#issuecomment-8269975913",
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "Ruotsin tomaattimurska ja revitty mozzarella sekä thain levitys taikinapohjalle korjattiin. Kahden pizzan paistoaika säilyy."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin nimi, täyte, reunus, kohotus, paisto, lämpötilan yksikkö ja mozzarellan valutus."
       }
-    ]
+    ],
+    "correction_pr": 1257
   },
   "pizza-margherita:th": {
     "source_hash": "b1430fed53ac278b0022a625806a04bc418c17d75103f2b61403f0c012b6c03d",
-    "translation_hash": "5dfb9c4ee3728fe3cba626ba6339aa05cf8005abfe1a656e59a1dba82855b558",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-seuraavat-60-kielikatselmointi.md. Ruotsin tomaattimurska ja revitty mozzarella sekä thain levitys taikinapohjalle korjattiin. Kahden pizzan paistoaika säilyy.",
+    "translation_hash": "1d0a01d0d5652c0e1b3844ced167cd382f5c1c7b4df8f2969e1c345c4d5a20d4",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1257#issuecomment-8269975913",
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "Ruotsin tomaattimurska ja revitty mozzarella sekä thain levitys taikinapohjalle korjattiin. Kahden pizzan paistoaika säilyy."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin pohjan venytys, paisto yksi kerrallaan, lämpötilan ja ajan yksiköt ja mozzarellan valutus."
       }
-    ]
+    ],
+    "correction_pr": 1257
   },
   "poronkaristys-kukkakaalimuusilla:en": {
     "source_hash": "e5b1cd02b5e3c3787b32eaff22642c69ad63c9a9999ed255cdee4576826e608f",
