@@ -1,5 +1,5 @@
 ---
-title: Dan dan nudlar med fläsksås
+title: Dan dan-nudlar med fläsksås
 recipe_id: dan-dan-nuudelit
 url_slug: dan-dan-nuudelit
 category: paaruoka
@@ -73,7 +73,7 @@ fat_per_serving_g: 31.03
 
 ---
 
-# Dan dan nudlar med fläsksås
+# Dan dan-nudlar med fläsksås
 
 Nudlar i Sichuan-stil serveras med fläsksås kryddad med sesam, chili och soja.
 

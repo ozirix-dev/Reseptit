@@ -1,5 +1,5 @@
 ---
-title: Vada pav – kryddig potatisfritters i bröd
+title: Vada pav – kryddig potatisbiff i bröd
 recipe_id: vada-pav
 url_slug: vada-pav
 category: alkuruoka
@@ -74,7 +74,7 @@ source_recipe: reseptit/alkuruoat/vada-pav.md
 translation_of: vada-pav
 ---
 
-# Vada pav – kryddig potatisfritters i bröd
+# Vada pav – kryddig potatisbiff i bröd
 
 Mumbais populära street food-rätt kombinerar en kryddig, krispig friterad potatisbiff med en mjuk bulle och chutneyer.
 

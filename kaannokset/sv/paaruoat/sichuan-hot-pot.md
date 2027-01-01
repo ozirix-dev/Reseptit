@@ -80,20 +80,20 @@ translation_of: sichuan-hot-pot
 
 # Sichuan hot pot hemma
 
-En gemensam bordsmåltid där tunna köttbitar och grönsaker tillagas i en het, kryddig buljong. Buljongens hetma kan justeras.
+En gemensam bordsmåltid där tunna köttbitar och grönsaker tillagas i en het, kryddig buljong. Buljongens hetta kan justeras.
 
 ## Beskrivning
 
-En gemensam bordsmåltid där tunna köttbitar och grönsaker tillagas i en het, kryddig buljong. Buljongens hetma kan justeras.
+En gemensam bordsmåltid där tunna köttbitar och grönsaker tillagas i en het, kryddig buljong. Buljongens hetta kan justeras.
 
 ## Tillagning
 
 1. Hetta upp oljan i en gryta. Fräs chilipasta, vitlök, ingefära, sichuanpeppar, kanel och stjärnanis i en minut.
-2. Häll fonden i grytan och låt koka upp. Sjud på låg värme i 20 minuter. Om så önskas, sila av hela kryddorna.
+2. Häll buljongen i grytan och låt koka upp. Sjud på låg värme i 20 minuter. Om så önskas, sila av hela kryddorna.
 3. Häll buljongen i en värmetålig gryta som passar för användning vid bordet. Håll den sjudande på spisen eller på en bordsapparat avsedd för hot pot.
 4. Lägg små omgångar kött, tofu, svamp och kål i buljongen. Låt köttet bli genomkokt och grönsakerna mjuka.
-5. Koka nudlarna i buljongen enligt förpackningens anvisningar. Finhacka salladslöken och fördela i små dippskålar. Tillsätt lite kokande buljong från grytan i varje skål. Servera genast som dipp till den färdiglagade maten.
+5. Koka nudlarna i buljongen enligt förpackningens anvisningar. Finhacka vårlöken och fördela i små dippskålar. Tillsätt lite kokande buljong från grytan i varje skål. Servera genast som dipp till den färdiglagade maten.
 
 ## Anteckningar
 
-- Vid bordet, använd separata tång för rått kött och ätpinnar för lagad mat. Buljongen ska inte lämnas att koka utan uppsikt.
+- Vid bordet, använd en separat tång för rått kött och ätpinnar för lagad mat. Buljongen ska inte lämnas att koka utan uppsikt.

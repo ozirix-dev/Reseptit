@@ -53,7 +53,7 @@ ingredients:
     item: malen svartpeppar
   - amount: 150
     unit: g
-    item: riven halvhård ost
+    item: riven halvhård ost, fetthalt 25–35 % enligt sammansättningsjämförelsen
   - amount: 13.5
     unit: g
     item: olivolja

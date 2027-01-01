@@ -1,5 +1,5 @@
 ---
-title: Kinesisk congee risgröt
+title: Kinesisk congee-risgröt
 recipe_id: congee-riisipuuro
 url_slug: congee-riisipuuro
 category: paaruoka
@@ -48,7 +48,7 @@ ingredients:
     note: för servering
   - amount: 2
     unit: st
-    item: kokt ägg
+    item: kokta ägg
     note: "halverat, valfritt"
 source_language: fi
 source_recipe: reseptit/paaruoat/congee-riisipuuro.md
@@ -60,7 +60,7 @@ fat_per_serving_g: 5.14
 
 ---
 
-# Kinesisk congee risgröt
+# Kinesisk congee-risgröt
 
 Långkokt risgrynsgröt är en mjuk och mild vardagsrätt som kan serveras med ingefära, vårlök och andra salta tillbehör.
 

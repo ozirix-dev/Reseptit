@@ -38,7 +38,7 @@ ingredients:
     item: kycklingbuljong
   - amount: 30
     unit: g
-    item: lätt sojasås
+    item: ljus sojasås
   - amount: 15
     unit: g
     item: "Squid Brand fisksås"

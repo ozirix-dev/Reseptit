@@ -30,7 +30,7 @@ ingredients:
     item: idli-ris eller grötris
   - amount: 100
     unit: g
-    item: urad dal linser
+    item: urad dal-linser
     note: skalade och delade
   - amount: 1
     unit: tsk
