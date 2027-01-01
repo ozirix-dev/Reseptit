@@ -21,25 +21,25 @@ tags:
 - seesami
 image:
   src: leivonnaiset/avokado-perunasampylat.webp
-  alt: Gyllene avokadopotatisrullar med sesamöverdrag, varav en är delad
+  alt: Gyllenbruna avokado- och potatisfrallor med sesamfrön, varav en är delad
   width: 1600
   height: 900
 ingredients:
 - amount: 180
   unit: g
   item: kokt mjölig potatis
-  note: skalad, kokt utan salt, väl dränerad och kyld vikt
+  note: vikt efter skalning, kokning utan salt, noggrann avrinning och avsvalning
 - amount: 100
   unit: g
   item: mogen avokado
-  note: massa vikt
+  note: fruktköttets vikt
 - amount: 100
   unit: g
   item: ägg utan skal
   note: ca 2 ägg
 - amount: 35
   unit: g
-  item: tjock grekisk yoghurt utan smak
+  item: tjock naturell grekisk yoghurt
 - amount: 5
   unit: g
   item: bakpulver
@@ -49,7 +49,7 @@ ingredients:
 - amount: 17
   unit: g
   item: äggula
-  note: ungefär en äggula, för att smörja ytan
+  note: ungefär en äggula, till pensling
 - amount: 8
   unit: g
   item: skalade sesamfrön
@@ -62,19 +62,19 @@ source_recipe: reseptit/leivonnaiset/avokado-perunasampylat.md
 
 ## Beskrivning
 
-Små rullar blandade med potatis, avokado och grekisk yoghurt. Ytan kommer att smörjas med äggula och sesamfrön. Portionen gör sex stycken.
+Potatis, avokado och grekisk yoghurt blir sex små frallor. Pensla med äggula och strö över sesamfrön före gräddningen.
 
 ## Gör så här
 
-1. Värm ugnen till 190 °C med konstant värme. Förbered sex muffinsformar i silikon eller klä hålen i muffinsplåten med bakplåtspapper.
-2. Mosa den kylda potatisen och avokadon med en gaffel så slät som möjligt. Vispa äggen och yoghurten lätt i en annan skål.
-3. Blanda äggblandningen med potatis-avokadopurén. Strö i bakpulvret och saltet och blanda till en slät smet.
-4. Dela degen i sex formar, ca 70 g vardera, och jämna till ytorna med en sked. Bryt äggulans struktur och bred ut ett tunt lager på degens yta. Strö sesamfrön ovanpå.
-5. Grädda på medium i ca 25-35 minuter. Börja kontrollera om den är färdig efter 25 minuter. Rullarna är klara när ytan är gyllenbrun, mitten stelnat och innertemperaturen är minst 71 °C.
-6. Låt vila i formarna i 10 minuter. Ta upp på galler och svalna innan du skär upp.
+1. Värm ugnen till 190 °C med över- och undervärme. Ställ fram sex separata muffinsformar i silikon eller sätt pappersformar i sex hål i en muffinsplåt.
+2. Mosa den avsvalnade potatisen och avokadon med en gaffel så slätt som möjligt. Vispa äggen och yoghurten lätt i en annan skål.
+3. Blanda äggblandningen med potatis- och avokadomoset. Strö i bakpulvret och saltet och blanda till en slät smet.
+4. Fördela smeten i de sex formarna, cirka 70 g i varje. Jämna till ytan med en sked. Rör ihop äggulan, pensla på ett tunt lager och strö över sesamfrön.
+5. Grädda mitt i ugnen i cirka 25–35 minuter. Kontrollera frallorna första gången efter 25 minuter. De är klara när de är gyllenbruna, mitten har stelnat och innertemperaturen är minst 71 °C.
+6. Låt vila i formarna i 10 minuter. Lägg frallorna på ett galler och låt dem svalna innan du delar dem.
 
 ## Anteckningar
 
-- Inspiration: [Ren Nakamuras Facebook-rulle](https://www.facebook.com/reel/1129552859726321). Mängderna och grytan är anpassningen av detta recept. Den totala tiden är en uppskattning, som inkluderar kokning av potatisen och kylning av rullarna.
+- Inspiration: [Ren Nakamuras Facebook Reel](https://www.facebook.com/reel/1129552859726321). Mängderna och gräddningen i muffinsformar är vår anpassning. Den totala tiden är en uppskattning som omfattar kokning av potatisen och avsvalning av frallorna.
 - Innehåller ägg, mjölk och sesam.
-- Bilden är en perceptionsbild gjord med artificiell intelligens.
+- AI-genererad illustration.

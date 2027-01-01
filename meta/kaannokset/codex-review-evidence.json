@@ -11517,10 +11517,10 @@
   },
   "bataattiletut:en": {
     "source_hash": "b14a49a5311da43e836d4d7839eb1fc1b3015173417493e15f99110c1d9efadd",
-    "translation_hash": "d1e7244353b89701317e66536a5ab0f51105b5edb18a49594fbfeaf9048c35a4",
-    "reviewed_at": "2026-11-15",
-    "reference": "docs/reviews/2026-11-15-20-reseptin-kielikatselmointi.md",
-    "correction_pr": 668,
+    "translation_hash": "9f38eefc0f5c79f3dbb5f125e133c2b06c7c6b2778e2cf207c3e3f0a8747aa35",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1253#issuecomment-8268879342",
+    "correction_pr": 1253,
     "outcome": "pass",
     "findings": [
       {
@@ -11537,6 +11537,11 @@
         "severity": "P2",
         "status": "fixed",
         "summary": "17.11.2026, toinen julkisen tekstin vertailu FI-ohjeeseen. Kuvahuomautus kertoo FI-lähteen mukaisesti kuvan tekoälyalkuperän ja havainnollistavan tehtävän. Näyttötekstit: site/scripts/public-recipe-copy-r2.ts."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Letun koko, paistoöljy ja videokohta vastaavat FI-ohjetta."
       }
     ]
   },
@@ -11736,10 +11741,10 @@
   },
   "suklaa-raejuustokakku:en": {
     "source_hash": "02be34af7f62fcbebefed9d7940c3f701d723619cffd8caab9177c8fe3fe2b2a",
-    "translation_hash": "b4e3179709d1a7c199d723137c40653617caa07dd09f825c9f5281324bd211a3",
-    "reviewed_at": "2026-11-17",
-    "reference": "https://github.com/ozirix-dev/Reseptit/pull/704",
-    "correction_pr": 704,
+    "translation_hash": "8eeacd34b3390b153ce757bd4c66a3c5aad6ff8f3caff6165450d7ec344776f4",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1253#issuecomment-8268879342",
+    "correction_pr": 1253,
     "outcome": "pass",
     "findings": [
       {
@@ -11761,15 +11766,20 @@
         "severity": "P2",
         "status": "fixed",
         "summary": "17.11.2026. Kohdennetun jatkohaun todettu osuma. Huomautuksen kirjaimellinen mitoitus-käännös korjattu kertomaan, että vuoan koko, annosmäärä sekä paisto- ja jäähdytysajat on valittu tätä reseptiä varten. Muuttunut EN-huomautus verrattu FI-lähteeseen. Muu muodostettu reseptiteksti ja ainesosat, ajat, lämpötilat, ravintoarvot sekä lähdeosoitteet tarkistettu aiempaa main-sisältöä vasten."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Uunin paistolämpö, pohjaton kakku ja lähdeviitteet vastaavat FI-ohjetta."
       }
     ]
   },
   "avokado-perunasampylat:en": {
     "source_hash": "d6a21725203cda793f025a59b6448b610e2e4d8d19f27c11ec97a48aaee159c2",
-    "translation_hash": "e45c7110d0f503a6be65d6262efd80833ffe46ba3772246ffc9a88d5169a9657",
-    "reviewed_at": "2026-11-15",
-    "reference": "docs/reviews/2026-11-15-20-reseptin-kielikatselmointi.md",
-    "correction_pr": 668,
+    "translation_hash": "ee4bb986a7fb6b56fc395664a584f8e8e8e7cbeea819e8c768f2df277bfcc522",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1253#issuecomment-8268879342",
+    "correction_pr": 1253,
     "outcome": "pass",
     "findings": [
       {
@@ -11781,6 +11791,11 @@
         "severity": "P2",
         "status": "fixed",
         "summary": "17.11.2026, toinen julkisen tekstin vertailu FI-ohjeeseen. Kuvahuomautus kertoo FI-lähteen mukaisesti kuvan tekoälyalkuperän ja havainnollistavan tehtävän. Näyttötekstit: site/scripts/public-recipe-copy-r2.ts."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Keltuaisvoitelu, muffinivuoat ja jäähdytys vastaavat FI-ohjetta."
       }
     ]
   },
@@ -11835,10 +11850,10 @@
   },
   "bataattibrowniet:en": {
     "source_hash": "6079154ce0c3c50a574b9c266a9376ff17f2514deca41a9c1dc282866caa0eec",
-    "translation_hash": "643ee0e8dc788ce39df23ff6c7cbfb1c9598d2be7310e65ac37281555ad97935",
-    "reviewed_at": "2026-11-15",
-    "reference": "docs/reviews/2026-11-15-20-reseptin-kielikatselmointi.md",
-    "correction_pr": 668,
+    "translation_hash": "29d400bba654c01d771914d4ec7e9c922684270d953d96c7a8c0ed7eb6149a21",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1253#issuecomment-8268879342",
+    "correction_pr": 1253,
     "outcome": "pass",
     "findings": [
       {
@@ -11855,6 +11870,11 @@
         "severity": "P2",
         "status": "fixed",
         "summary": "17.11.2026, toisen copykierroksen jatkotarkistus. Uunisanaston jatkohaku. Uuniohjeen 175 °C ja FI:n tasalämpö vastaavat ylä- ja alalämpöä. Muut paisto- ja kypsyysehdot säilyvät. Tarkistettu julkinen teksti: site/scripts/public-recipe-copy-r2.ts. Näyttötekstin korjaus-PR #698."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Kypsä bataatti, taikina, vuoka ja uunitaso vastaavat FI-ohjetta."
       }
     ]
   },
@@ -11965,10 +11985,10 @@
   },
   "bataattiletut:sv": {
     "source_hash": "b14a49a5311da43e836d4d7839eb1fc1b3015173417493e15f99110c1d9efadd",
-    "translation_hash": "f20168e9b1a39099db46c32e360cfcd62f58fdf3050d16f1616a3939892435ff",
-    "reviewed_at": "2026-11-15",
-    "reference": "docs/reviews/2026-11-15-20-reseptin-kielikatselmointi.md",
-    "correction_pr": 668,
+    "translation_hash": "abc2995a4624945fdfc3e45d79c643e9340f17e4ed8ff43632ab42e1bc6d249a",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1253#issuecomment-8268879342",
+    "correction_pr": 1253,
     "outcome": "pass",
     "findings": [
       {
@@ -11985,6 +12005,11 @@
         "severity": "P2",
         "status": "fixed",
         "summary": "17.11.2026, toinen julkisen tekstin vertailu FI-ohjeeseen. Kuvahuomautus kertoo FI-lähteen mukaisesti kuvan tekoälyalkuperän ja havainnollistavan tehtävän. Näyttötekstit: site/scripts/public-recipe-copy-r2.ts."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Letun koko, paistoöljy ja videokohta vastaavat FI-ohjetta."
       }
     ]
   },
@@ -12204,10 +12229,10 @@
   },
   "suklaa-raejuustokakku:sv": {
     "source_hash": "02be34af7f62fcbebefed9d7940c3f701d723619cffd8caab9177c8fe3fe2b2a",
-    "translation_hash": "ee4ed835bbce4dcb5fb12ff7f6ca73e557aa1f53b49ef31a224280b14db271e7",
-    "reviewed_at": "2026-11-17",
-    "reference": "https://github.com/ozirix-dev/Reseptit/pull/704",
-    "correction_pr": 704,
+    "translation_hash": "73008f6f837161cafccbb9d47791e417f2d4b56866b650ef7767ff3ace6ce01d",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1253#issuecomment-8268890917",
+    "correction_pr": 1253,
     "outcome": "pass",
     "findings": [
       {
@@ -12229,15 +12254,25 @@
         "severity": "P2",
         "status": "fixed",
         "summary": "17.11.2026. Kohdennetun jatkohaun todettu osuma. Huomautuksen kirjaimellinen mitoitus-käännös korjattu kertomaan, että vuoan koko, annosmäärä sekä paisto- ja jäähdytysajat on valittu tätä reseptiä varten. Muuttunut SV-huomautus verrattu FI-lähteeseen. Muu muodostettu reseptiteksti ja ainesosat, ajat, lämpötilat, ravintoarvot sekä lähdeosoitteet tarkistettu aiempaa main-sisältöä vasten."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Uunin paistolämpö, pohjaton kakku ja lähdeviitteet vastaavat FI-ohjetta."
+      },
+      {
+        "severity": "P3",
+        "status": "fixed",
+        "summary": "1.1.2027. Otsikko kertoo aineksia olevan yhteensä viisi."
       }
     ]
   },
   "avokado-perunasampylat:sv": {
     "source_hash": "d6a21725203cda793f025a59b6448b610e2e4d8d19f27c11ec97a48aaee159c2",
-    "translation_hash": "ba65a10071956d9fa3ba21567e74b4aebe2767dde49ea36859c5b9536d9083e4",
-    "reviewed_at": "2026-11-15",
-    "reference": "docs/reviews/2026-11-15-20-reseptin-kielikatselmointi.md",
-    "correction_pr": 668,
+    "translation_hash": "30e1f1609b9414308b1d052e114b96bc08c1c545759b291dc9068c28e211eae0",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1253#issuecomment-8268879342",
+    "correction_pr": 1253,
     "outcome": "pass",
     "findings": [
       {
@@ -12249,6 +12284,11 @@
         "severity": "P2",
         "status": "fixed",
         "summary": "17.11.2026, toinen julkisen tekstin vertailu FI-ohjeeseen. Kuvahuomautus kertoo FI-lähteen mukaisesti kuvan tekoälyalkuperän ja havainnollistavan tehtävän. Näyttötekstit: site/scripts/public-recipe-copy-r2.ts."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Keltuaisvoitelu, muffinivuoat ja jäähdytys vastaavat FI-ohjetta."
       }
     ]
   },
@@ -12303,10 +12343,10 @@
   },
   "bataattibrowniet:sv": {
     "source_hash": "6079154ce0c3c50a574b9c266a9376ff17f2514deca41a9c1dc282866caa0eec",
-    "translation_hash": "ad3787c705d66c3c73bb7ec40062e57c80a398d98b4c6d863361fc366a9d1efd",
-    "reviewed_at": "2026-11-15",
-    "reference": "docs/reviews/2026-11-15-20-reseptin-kielikatselmointi.md",
-    "correction_pr": 668,
+    "translation_hash": "f43870e878f98479bb5680236465b0144d0d3881c22feadf2ee5b11da06a7541",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1253#issuecomment-8268879342",
+    "correction_pr": 1253,
     "outcome": "pass",
     "findings": [
       {
@@ -12318,6 +12358,11 @@
         "severity": "P2",
         "status": "fixed",
         "summary": "17.11.2026, toisen copykierroksen jatkotarkistus. Uunisanaston jatkohaku. Uuniohjeen 175 °C ja FI:n tasalämpö vastaavat ylä- ja alalämpöä. Muut paisto- ja kypsyysehdot säilyvät. Tarkistettu julkinen teksti: site/scripts/public-recipe-copy-r2.ts. Näyttötekstin korjaus-PR #698."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Kypsä bataatti, taikina, vuoka ja uunitaso vastaavat FI-ohjetta."
       }
     ]
   },
@@ -12428,10 +12473,10 @@
   },
   "bataattiletut:th": {
     "source_hash": "b14a49a5311da43e836d4d7839eb1fc1b3015173417493e15f99110c1d9efadd",
-    "translation_hash": "a670cb4b56d318c29ea3137921c381462c1f10b71fe87b06fc5bfdbb55e50da1",
-    "reviewed_at": "2026-11-15",
-    "reference": "docs/reviews/2026-11-15-20-reseptin-kielikatselmointi.md",
-    "correction_pr": 668,
+    "translation_hash": "6728d20efb1efbf748150a4c6878a2f9908860583a764ddd9cc60ba013be5c21",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1253#issuecomment-8268879342",
+    "correction_pr": 1253,
     "outcome": "pass",
     "findings": [
       {
@@ -12443,6 +12488,11 @@
         "severity": "P2",
         "status": "fixed",
         "summary": "17.11.2026, toinen julkisen tekstin vertailu FI-ohjeeseen. Kuvahuomautus kertoo FI-lähteen mukaisesti kuvan tekoälyalkuperän ja havainnollistavan tehtävän. Näyttötekstit: site/scripts/public-recipe-copy-r2.ts."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Letun koko, paistoöljy ja videokohta vastaavat FI-ohjetta."
       }
     ]
   },
@@ -12642,10 +12692,10 @@
   },
   "suklaa-raejuustokakku:th": {
     "source_hash": "02be34af7f62fcbebefed9d7940c3f701d723619cffd8caab9177c8fe3fe2b2a",
-    "translation_hash": "94b011c727268fd7b61a5996ecee2ae3ad8f9695b339f694480ed9763b95ef8a",
-    "reviewed_at": "2026-11-17",
-    "reference": "https://github.com/ozirix-dev/Reseptit/pull/704",
-    "correction_pr": 704,
+    "translation_hash": "60dcd89af325bf62678c9f6fa68516a99f433d62dbc66fad7f044b782413c791",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1253#issuecomment-8268879342",
+    "correction_pr": 1253,
     "outcome": "pass",
     "findings": [
       {
@@ -12662,15 +12712,20 @@
         "severity": "P2",
         "status": "fixed",
         "summary": "17.11.2026. Kohdennetun jatkohaun todettu osuma. Huomautuksen kirjaimellinen mitoitus-käännös korjattu kertomaan, että vuoan koko, annosmäärä sekä paisto- ja jäähdytysajat on valittu tätä reseptiä varten. Muuttunut TH-huomautus verrattu FI-lähteeseen. Muu muodostettu reseptiteksti ja ainesosat, ajat, lämpötilat, ravintoarvot sekä lähdeosoitteet tarkistettu aiempaa main-sisältöä vasten."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Uunin paistolämpö, pohjaton kakku ja lähdeviitteet vastaavat FI-ohjetta."
       }
     ]
   },
   "avokado-perunasampylat:th": {
     "source_hash": "d6a21725203cda793f025a59b6448b610e2e4d8d19f27c11ec97a48aaee159c2",
-    "translation_hash": "b3a53dbb1e4a0f4be53c8efb10666bb91cce7d9d0227065e59aa6c73f16fc363",
-    "reviewed_at": "2026-11-15",
-    "reference": "docs/reviews/2026-11-15-20-reseptin-kielikatselmointi.md",
-    "correction_pr": 668,
+    "translation_hash": "fc320bab0e81bba952087c314c649727a5cf2a127c8851bd1fe48c699a4a8ce3",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1253#issuecomment-8268879342",
+    "correction_pr": 1253,
     "outcome": "pass",
     "findings": [
       {
@@ -12682,6 +12737,11 @@
         "severity": "P2",
         "status": "fixed",
         "summary": "17.11.2026, toinen julkisen tekstin vertailu FI-ohjeeseen. Kuvahuomautus kertoo FI-lähteen mukaisesti kuvan tekoälyalkuperän ja havainnollistavan tehtävän. Näyttötekstit: site/scripts/public-recipe-copy-r2.ts."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Keltuaisvoitelu, muffinivuoat ja jäähdytys vastaavat FI-ohjetta."
       }
     ]
   },
@@ -12731,10 +12791,10 @@
   },
   "bataattibrowniet:th": {
     "source_hash": "6079154ce0c3c50a574b9c266a9376ff17f2514deca41a9c1dc282866caa0eec",
-    "translation_hash": "5b3ab899650dacf5708d07cfb00d383608de26aa4f35f2312f3c99a3185cc1e9",
-    "reviewed_at": "2026-11-15",
-    "reference": "docs/reviews/2026-11-15-20-reseptin-kielikatselmointi.md",
-    "correction_pr": 668,
+    "translation_hash": "704921c44f515781073b42626132ea844b065114fff6fe981c9b6ceacc91b39b",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1253#issuecomment-8268879342",
+    "correction_pr": 1253,
     "outcome": "pass",
     "findings": [
       {
@@ -12746,6 +12806,11 @@
         "severity": "P2",
         "status": "fixed",
         "summary": "17.11.2026, toinen julkisen tekstin vertailu FI-ohjeeseen. Kuvahuomautus kertoo FI-lähteen mukaisesti kuvan tekoälyalkuperän ja havainnollistavan tehtävän. Näyttötekstit: site/scripts/public-recipe-copy-r2.ts."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Kypsä bataatti, taikina, vuoka ja uunitaso vastaavat FI-ohjetta."
       }
     ]
   },

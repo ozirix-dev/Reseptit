@@ -20,14 +20,14 @@ tags:
 - jauhoton
 image:
   src: aamupalat/bataattiletut.webp
-  alt: En bunt små sötpotatisplättar, färska blåbär och lönnsirap
+  alt: En stapel små sötpotatisplättar, färska blåbär och lönnsirap
   width: 1600
   height: 900
 ingredients:
 - amount: 210
   unit: g
   item: tillagad sötpotatis
-  note: skalad och kyld massa
+  note: skalad och avsvalnad
 - amount: 100
   unit: g
   item: ägg utan skal
@@ -59,18 +59,18 @@ source_recipe: reseptit/aamupalat/bataattiletut.md
 
 ## Beskrivning
 
-Sötpotatispuré och ägg gör små bullar med kanelsmak. Servera varm med blåbär och lönnsirap.
+Sötpotatispuré och ägg blir små plättar med smak av kanel. Servera dem varma med blåbär och lönnsirap.
 
 ## Gör så här
 
-1. Mosa sötpotatis och ägg tills det är slätt. Blanda i bakpulvret och kanelen.
-2. Hetta upp en non-stick stekpanna på medelvärme och pensla den med ett tunt lager olja. Häll små, ca 7–8 cm långa biffar på pannan.
-3. Stek ca 3 minuter på första sidan, tills kanterna stelnat och botten är gyllenbrun. Vänd med en tunn spatel och grädda i ytterligare 2-3 minuter tills även mitten stelnat.
-4. Grädda resten av biffarna på samma sätt. Dela i två delar och tillsätt blåbär och lönnsirap.
+1. Mixa sötpotatisen med äggen till en slät smet. Blanda i bakpulvret och kanelen.
+2. Hetta upp en stekpanna med nonstickbeläggning på medelvärme och pensla den tunt med olja. Skeda ut smeten till plättar som är cirka 7–8 cm i diameter.
+3. Stek cirka 3 minuter på första sidan tills kanterna stelnat och undersidan är gyllenbrun. Vänd med en tunn stekspade och stek i ytterligare 2–3 minuter tills även mitten har stelnat.
+4. Stek resten av smeten på samma sätt. Fördela plättarna på två portioner och toppa med blåbär och lönnsirap.
 
 ## Anteckningar
 
 - Innehåller ägg.
-- Avsnittet med sötpotatisplättar börjar på cirka 38 sekunder. Frityroljan, grammängderna och pannans storlek är anpassningen av denna version. Den totala tiden beräknas från redan tillagad sötpotatis. [Liknande handledning av Meghan Splawn](https://www.thekitchn.com/sweet-potato-pancakes-259059)
-- [Original Facebook-rulle](https://www.facebook.com/reel/992043580064582)
-- Bilden är en perceptionsbild gjord med artificiell intelligens.
+- Avsnittet med plättarna börjar vid cirka 38 sekunder i videon. Stekoljan, grammängderna och plättarnas storlek är vår anpassning. Den totala tiden förutsätter att sötpotatisen redan är tillagad. [Liknande recept av Meghan Splawn](https://www.thekitchn.com/sweet-potato-pancakes-259059)
+- [Ursprunglig Facebook Reel](https://www.facebook.com/reel/992043580064582)
+- AI-genererad illustration.
