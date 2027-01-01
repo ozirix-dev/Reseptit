@@ -71,7 +71,7 @@ ingredients:
     note: som ska tillagas
   - amount: 2
     unit: st
-    item: vårlök
+    item: salladslök
     note: för dippsås
 source_language: fi
 source_recipe: reseptit/paaruoat/sichuan-hot-pot.md
@@ -92,7 +92,7 @@ En gemensam bordsmåltid där tunna köttbitar och grönsaker tillagas i en het,
 2. Häll buljongen i grytan och låt koka upp. Sjud på låg värme i 20 minuter. Om så önskas, sila av de hela kryddorna.
 3. Häll buljongen i en värmetålig gryta som passar för användning vid bordet. Håll den sjudande på spisen eller på en bordsapparat avsedd för hot pot.
 4. Lägg små omgångar kött, tofu, svamp och kål i buljongen. Låt köttet bli genomkokt och grönsakerna mjuka.
-5. Koka nudlarna i buljongen enligt förpackningens anvisningar. Finhacka vårlöken och fördela i små dippskålar. Tillsätt lite kokande buljong från grytan i varje skål. Servera genast som dipp till den färdiglagade maten.
+5. Koka nudlarna i buljongen enligt förpackningens anvisningar. Finhacka salladslöken och fördela i små dippskålar. Tillsätt lite kokande buljong från grytan i varje skål. Servera genast som dipp till den färdiglagade maten.
 
 ## Anteckningar
 
