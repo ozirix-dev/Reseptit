@@ -43,6 +43,11 @@ ingredients:
 source_language: fi
 translation_of: parmesaani-lyttyperunat
 source_recipe: reseptit/alkuruoat/parmesaani-lyttyperunat.md
+carbs_net_per_serving_g: 23.37
+carbs_total_per_serving_g: 25.5
+protein_per_serving_g: 6.08
+fat_per_serving_g: 10.37
+
 ---
 
 # Krossad potatis med parmesan

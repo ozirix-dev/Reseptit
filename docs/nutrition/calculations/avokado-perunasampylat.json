@@ -1,253 +1,302 @@
 {
   "recipeId": "avokado-perunasampylat",
   "sourceHash": "1d080241765e67bde77abf8ef68ade5ffdca2533711608b5c1a57fcc3e1bd98d",
-  "calculatedAt": "2026-11-15",
-  "batchId": "batch-573",
+  "calculatedAt": "2027-01-01",
+  "batchId": "batch-33324",
   "servings": 6,
-  "scope": "Independent ingredient accounting from Fineli Release 20 for six equal buns. Ingredient inputs only, including a 17 g estimated yolk. No measured baked yield.",
+  "scope": "Raw-ingredient estimate for the recipe as published, divided into equal servings. Generic food rows represent unnamed products. Kitchen measures, cooking losses and serving yield were not weighed.",
   "reviewerStatus": "AUTOMATED ONLY",
-  "publicationStatus": "WITHHELD_SOURCE_INCOMPLETE",
-  "withholdingReason": "Baking powder has no source polyol value and glaze retention is unmeasured. Public macro fields stay empty.",
   "carbohydrateOutput": "AVAILABLE_EXCLUDING_FIBRE",
   "ingredients": [
     {
+      "item": "keitettyä jauhoista perunaa",
       "amount": 180,
       "unit": "g",
-      "item": "keitettyä jauhoista perunaa",
+      "state": "BOIL",
+      "matchEvidence": "Fineli 11511 PERUNA, KUORITTU, KEITETTY, SUOLATON.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
       "record": {
-        "id": "fineli-11511",
+        "id": "fineli-11511-release-20",
         "name": "PERUNA, KUORITTU, KEITETTY, SUOLATON",
-        "sourceUrl": "https://fineli.fi/fineli/fi/elintarvikkeet/11511",
-        "retrievedAt": "2026-11-15",
-        "licence": "THL Fineli Release 20, CC BY 4.0",
-        "state": "peeled potato, boiled without salt and drained",
-        "basis": "per100g-prepared",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/11511",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "BOIL",
+        "basis": "per100g-edible",
         "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 15.5,
+          "FIBT": 1.4,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
         "per100g": {
           "carbohydrate": 15.5,
           "fibre": 1.4,
-          "polyols": 0.0,
+          "polyols": 0,
           "protein": 1.88,
           "fat": 0.114
-        },
-        "polyolsSourceVerified": true,
-        "polyolsEvidence": "Reported sugar alcohol value in the pinned Fineli Release 20 reference."
-      },
-      "state": "peeled potato, boiled without salt and drained",
-      "matchEvidence": "Generic peeled boiled unsalted potato is a proxy for the floury variety.",
-      "edibleFraction": 1,
-      "edibleEvidence": "Mass represents the edible ingredient charged to the recipe.",
-      "retainedFraction": 1,
-      "retentionEvidence": "Charged-mass accounting assumes full retention. Actual topping loss, glaze retention and baked yield are unmeasured."
+        }
+      }
     },
     {
+      "item": "kypsää avokadoa",
       "amount": 100,
       "unit": "g",
-      "item": "kypsää avokadoa",
+      "state": "RAW",
+      "matchEvidence": "Fineli 11057 AVOKADO, KUORITTU, KIVETÖN.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
       "record": {
-        "id": "fineli-11057",
+        "id": "fineli-11057-release-20",
         "name": "AVOKADO, KUORITTU, KIVETÖN",
-        "sourceUrl": "https://fineli.fi/fineli/fi/elintarvikkeet/11057",
-        "retrievedAt": "2026-11-15",
-        "licence": "THL Fineli Release 20, CC BY 4.0",
-        "state": "raw avocado flesh without peel or pit",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/11057",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "RAW",
         "basis": "per100g-edible",
         "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 0.77,
+          "FIBT": 3.6,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
         "per100g": {
           "carbohydrate": 0.77,
           "fibre": 3.6,
-          "polyols": 0.0,
+          "polyols": 0,
           "protein": 2.63,
           "fat": 19.4
-        },
-        "polyolsSourceVerified": true,
-        "polyolsEvidence": "Reported sugar alcohol value in the pinned Fineli Release 20 reference."
-      },
-      "state": "raw avocado flesh without peel or pit",
-      "matchEvidence": "The recipe weighs only the edible flesh.",
-      "edibleFraction": 1,
-      "edibleEvidence": "Mass represents the edible ingredient charged to the recipe.",
-      "retainedFraction": 1,
-      "retentionEvidence": "Charged-mass accounting assumes full retention. Actual topping loss, glaze retention and baked yield are unmeasured."
+        }
+      }
     },
     {
+      "item": "kananmunaa ilman kuorta",
       "amount": 100,
       "unit": "g",
-      "item": "kananmunaa ilman kuorta",
+      "state": "RAW",
+      "matchEvidence": "Fineli 858 KANANMUNA, KUORETON.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
       "record": {
-        "id": "fineli-858",
+        "id": "fineli-858-release-20",
         "name": "KANANMUNA, KUORETON",
-        "sourceUrl": "https://fineli.fi/fineli/fi/elintarvikkeet/858",
-        "retrievedAt": "2026-11-15",
-        "licence": "THL Fineli Release 20, CC BY 4.0",
-        "state": "raw whole egg without shell",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/858",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "RAW",
         "basis": "per100g-edible",
         "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 0.3,
+          "FIBT": 0,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
         "per100g": {
           "carbohydrate": 0.3,
-          "fibre": 0.0,
-          "polyols": 0.0,
+          "fibre": 0,
+          "polyols": 0,
           "protein": 12.61,
           "fat": 9.24
-        },
-        "polyolsSourceVerified": true,
-        "polyolsEvidence": "Reported sugar alcohol value in the pinned Fineli Release 20 reference."
-      },
-      "state": "raw whole egg without shell",
-      "matchEvidence": "The recipe weighs the raw edible whole egg.",
-      "edibleFraction": 1,
-      "edibleEvidence": "Mass represents the edible ingredient charged to the recipe.",
-      "retainedFraction": 1,
-      "retentionEvidence": "Charged-mass accounting assumes full retention. Actual topping loss, glaze retention and baked yield are unmeasured."
+        }
+      }
     },
     {
+      "item": "maustamatonta paksua kreikkalaista jogurttia",
       "amount": 35,
       "unit": "g",
-      "item": "maustamatonta paksua kreikkalaista jogurttia",
+      "state": "IND",
+      "matchEvidence": "Fineli 32201 JOGURTTI, TURKKILAINEN/KREIKKALAINEN, RASVAA 10 %. Plain 10 % fat Turkish/Greek yoghurt.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
       "record": {
-        "id": "fineli-32201",
+        "id": "fineli-32201-release-20",
         "name": "JOGURTTI, TURKKILAINEN/KREIKKALAINEN, RASVAA 10 %",
-        "sourceUrl": "https://fineli.fi/fineli/fi/elintarvikkeet/32201",
-        "retrievedAt": "2026-11-15",
-        "licence": "THL Fineli Release 20, CC BY 4.0",
-        "state": "plain thick Greek-style yogurt as sold",
-        "basis": "per100g-as-sold",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/32201",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "IND",
+        "basis": "per100g-edible",
         "carbohydrateDefinition": "EU_AVAILABLE",
-        "per100g": {
-          "carbohydrate": 4.298,
-          "fibre": 0.0,
-          "polyols": 0.0,
-          "protein": 3.98,
-          "fat": 10.047
+        "componentValues": {
+          "CHO": 4.298,
+          "FIBT": 0,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
         },
         "polyolsSourceVerified": true,
-        "polyolsEvidence": "Reported sugar alcohol value in the pinned Fineli Release 20 reference."
-      },
-      "state": "plain thick Greek-style yogurt as sold",
-      "matchEvidence": "Generic 10% Greek/Turkish-style yogurt is a proxy. Actual values depend on the product.",
-      "edibleFraction": 1,
-      "edibleEvidence": "Mass represents the edible ingredient charged to the recipe.",
-      "retainedFraction": 1,
-      "retentionEvidence": "Charged-mass accounting assumes full retention. Actual topping loss, glaze retention and baked yield are unmeasured."
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
+        "per100g": {
+          "carbohydrate": 4.298,
+          "fibre": 0,
+          "polyols": 0,
+          "protein": 3.98,
+          "fat": 10.047
+        }
+      }
     },
     {
+      "item": "leivinjauhetta",
       "amount": 5,
       "unit": "g",
-      "item": "leivinjauhetta",
+      "state": "drie-fineli-74",
+      "matchEvidence": "LEIVINJAUHE + AFCD F000247 polyol reference: Fineli 74 leaves polyols blank. AFCD Release 3 F000247 (Baking powder, dry powder) reports the same available carbohydrate with and without sugar alcohols, a difference of 0 g/100 g, and is used as the polyol reference for this food. Carbohydrate, fibre, protein and fat are Fineli 74 values.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
       "record": {
-        "id": "fineli-74",
-        "name": "LEIVINJAUHE",
-        "sourceUrl": "https://fineli.fi/fineli/fi/elintarvikkeet/74",
-        "retrievedAt": "2026-11-15",
-        "licence": "THL Fineli Release 20, CC BY 4.0",
-        "state": "dry baking powder",
-        "basis": "per100g-as-sold",
+        "id": "fineli-74-with-afcd-F000247-polyol-2027-01-01",
+        "name": "LEIVINJAUHE + AFCD F000247 polyol reference",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/74",
+        "retrievedAt": "2027-01-01",
+        "licence": "THL, Fineli Release 20, CC BY 4.0; FSANZ AFCD Release 3, CC BY-SA 3.0 Australia, for the polyol reference",
+        "state": "drie-fineli-74",
+        "basis": "per100g-edible",
         "carbohydrateDefinition": "EU_AVAILABLE",
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli 74 leaves polyols blank. AFCD Release 3 F000247 (Baking powder, dry powder) reports the same available carbohydrate with and without sugar alcohols, a difference of 0 g/100 g, and is used as the polyol reference for this food. Carbohydrate, fibre, protein and fat are Fineli 74 values.",
         "per100g": {
           "carbohydrate": 37.8,
           "fibre": 0.5,
-          "polyols": null,
+          "polyols": 0,
           "protein": 5.2,
-          "fat": 0.0
-        },
-        "polyolsSourceVerified": false
-      },
-      "state": "dry baking powder",
-      "matchEvidence": "Generic baking powder is a proxy for the product used.",
-      "edibleFraction": 1,
-      "edibleEvidence": "Mass represents the edible ingredient charged to the recipe.",
-      "retainedFraction": 1,
-      "retentionEvidence": "Charged-mass accounting assumes full retention. Actual topping loss, glaze retention and baked yield are unmeasured."
+          "fat": 0
+        }
+      }
     },
     {
+      "item": "hienoa suolaa",
       "amount": 2,
       "unit": "g",
-      "item": "hienoa suolaa",
-      "record": {
-        "id": "fineli-30",
-        "name": "RUOKASUOLA, JODIOITU",
-        "sourceUrl": "https://fineli.fi/fineli/fi/elintarvikkeet/30",
-        "retrievedAt": "2026-11-15",
-        "licence": "THL Fineli Release 20, CC BY 4.0",
-        "state": "fine table salt",
-        "basis": "per100g-as-sold",
-        "carbohydrateDefinition": "EU_AVAILABLE",
-        "per100g": {
-          "carbohydrate": 0.0,
-          "fibre": 0.0,
-          "polyols": 0.0,
-          "protein": 0.63,
-          "fat": 0.0
-        },
-        "polyolsSourceVerified": true,
-        "polyolsEvidence": "Reported sugar alcohol value in the pinned Fineli Release 20 reference."
-      },
-      "state": "fine table salt",
-      "matchEvidence": "Generic iodized table salt is a proxy for fine table salt.",
+      "state": "excluded",
+      "matchEvidence": "Salt contains none of the four macronutrients.",
       "edibleFraction": 1,
-      "edibleEvidence": "Mass represents the edible ingredient charged to the recipe.",
+      "edibleEvidence": "Ingredient basis is the documented edible amount",
       "retainedFraction": 1,
-      "retentionEvidence": "Charged-mass accounting assumes full retention. Actual topping loss, glaze retention and baked yield are unmeasured."
+      "retentionEvidence": "All ingredient mass is included; no discarded cooking liquid or fat",
+      "excludedReason": "Salt",
+      "omissionImpactUpperBoundPerServing": {
+        "kcal": 0,
+        "netCarbohydrate": 0,
+        "totalCarbohydrate": 0,
+        "protein": 0,
+        "fat": 0
+      },
+      "omissionImpactEvidence": "Contains no carbohydrate, fibre, polyols, protein or fat."
     },
     {
+      "item": "kananmunan keltuaista",
       "amount": 17,
       "unit": "g",
-      "item": "kananmunan keltuaista",
+      "state": "RAW",
+      "matchEvidence": "Fineli 851 KANANMUNAN KELTUAINEN, 34 % KANANMUNAN MASSASTA.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
       "record": {
-        "id": "fineli-851",
+        "id": "fineli-851-release-20",
         "name": "KANANMUNAN KELTUAINEN, 34 % KANANMUNAN MASSASTA",
-        "sourceUrl": "https://fineli.fi/fineli/fi/elintarvikkeet/851",
-        "retrievedAt": "2026-11-15",
-        "licence": "THL Fineli Release 20, CC BY 4.0",
-        "state": "raw separated egg yolk",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/851",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "RAW",
         "basis": "per100g-edible",
         "carbohydrateDefinition": "EU_AVAILABLE",
-        "per100g": {
-          "carbohydrate": 0.2,
-          "fibre": 0.0,
-          "polyols": 0.0,
-          "protein": 15.94,
-          "fat": 29.17
+        "componentValues": {
+          "CHO": 0.2,
+          "FIBT": 0,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
         },
         "polyolsSourceVerified": true,
-        "polyolsEvidence": "Reported sugar alcohol value in the pinned Fineli Release 20 reference."
-      },
-      "state": "raw separated egg yolk",
-      "matchEvidence": "One yolk is estimated as 17 g (34% of a 50 g shell-free egg). Any glaze left in the bowl is unmeasured.",
-      "edibleFraction": 1,
-      "edibleEvidence": "Mass represents the edible ingredient charged to the recipe.",
-      "retainedFraction": 1,
-      "retentionEvidence": "Charged-mass accounting assumes full retention. Actual topping loss, glaze retention and baked yield are unmeasured."
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
+        "per100g": {
+          "carbohydrate": 0.2,
+          "fibre": 0,
+          "polyols": 0,
+          "protein": 15.94,
+          "fat": 29.17
+        }
+      }
     },
     {
+      "item": "kuorittuja seesaminsiemeniä",
       "amount": 8,
       "unit": "g",
-      "item": "kuorittuja seesaminsiemeniä",
+      "state": "DRIE",
+      "matchEvidence": "Fineli 34245 SEESAMINSIEMEN, VALKOINEN, KOKONAINEN, KUORITTU.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
       "record": {
-        "id": "fineli-34245",
+        "id": "fineli-34245-release-20",
         "name": "SEESAMINSIEMEN, VALKOINEN, KOKONAINEN, KUORITTU",
-        "sourceUrl": "https://fineli.fi/fineli/fi/elintarvikkeet/34245",
-        "retrievedAt": "2026-11-15",
-        "licence": "THL Fineli Release 20, CC BY 4.0",
-        "state": "whole hulled white sesame seed",
-        "basis": "per100g-as-sold",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/34245",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "DRIE",
+        "basis": "per100g-edible",
         "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 1.171,
+          "FIBT": 11.3,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
         "per100g": {
           "carbohydrate": 1.171,
           "fibre": 11.3,
-          "polyols": 0.0,
+          "polyols": 0,
           "protein": 24.6,
           "fat": 59.7
-        },
-        "polyolsSourceVerified": true,
-        "polyolsEvidence": "Reported sugar alcohol value in the pinned Fineli Release 20 reference."
-      },
-      "state": "whole hulled white sesame seed",
-      "matchEvidence": "The record matches hulled white sesame seeds used on the surface.",
-      "edibleFraction": 1,
-      "edibleEvidence": "Mass represents the edible ingredient charged to the recipe.",
-      "retainedFraction": 1,
-      "retentionEvidence": "Charged-mass accounting assumes full retention. Actual topping loss, glaze retention and baked yield are unmeasured."
+        }
+      }
     }
   ]
 }

@@ -52,6 +52,11 @@ ingredients:
 source_language: fi
 translation_of: piparkakkulatte-hunajalla
 source_recipe: reseptit/aamupalat/piparkakkulatte-hunajalla.md
+carbs_net_per_serving_g: 15.75
+carbs_total_per_serving_g: 16.16
+protein_per_serving_g: 6.42
+fat_per_serving_g: 3.11
+
 ---
 
 # ลาเต้ขนมปังขิงกับน้ำผึ้ง

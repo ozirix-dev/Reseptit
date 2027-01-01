@@ -1,371 +1,462 @@
 {
   "recipeId": "paahtopaistileipa-piparjuurikastikkeella",
   "sourceHash": "2ade945b059ec075a896f5834cca92eb1c2b71b8d619ebc1a98615873f2f0ba0",
-  "calculatedAt": "2026-11-15",
-  "batchId": "batch-576",
+  "calculatedAt": "2027-01-01",
+  "batchId": "batch-33324",
   "servings": 4,
-  "scope": "Ingredient input accounting using cited food-composition records. No cooked yield measured.",
+  "scope": "Raw-ingredient estimate for the recipe as published, divided into equal servings. Generic food rows represent unnamed products. Kitchen measures, cooking losses and serving yield were not weighed.",
   "reviewerStatus": "AUTOMATED ONLY",
-  "publicationStatus": "WITHHELD_SOURCE_INCOMPLETE",
-  "withholdingReason": "Smetanan ja kapristen polyolitietoa puuttuu. Täytteen loppupainoa ei mitattu.",
   "carbohydrateOutput": "AVAILABLE_EXCLUDING_FIBRE",
   "ingredients": [
     {
+      "item": "kypsä kylmä naudan paahtopaisti",
       "amount": 240,
       "unit": "g",
-      "item": "kypsä kylmä naudan paahtopaisti",
+      "state": "BAK",
+      "matchEvidence": "Fineli 7152 NAUDANPAISTI, UUNISSA. Oven-cooked beef roast.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
       "record": {
-        "id": "fineli-7152",
+        "id": "fineli-7152-release-20",
         "name": "NAUDANPAISTI, UUNISSA",
-        "sourceUrl": "https://fineli.fi/fineli/fi/elintarvikkeet/7152",
-        "retrievedAt": "2026-11-15",
-        "licence": "THL Fineli Release 20, CC BY 4.0",
-        "state": "naudanpaisti, uunissa",
-        "basis": "per100g-prepared",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/7152",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "BAK",
+        "basis": "per100g-edible",
         "carbohydrateDefinition": "EU_AVAILABLE",
-        "per100g": {
-          "carbohydrate": 0.0,
-          "fibre": 0.0,
-          "polyols": 0.0,
-          "protein": 30.63,
-          "fat": 4.074
+        "componentValues": {
+          "CHO": 0,
+          "FIBT": 0,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
         },
         "polyolsSourceVerified": true,
-        "polyolsEvidence": "Reported sugar alcohol value in the pinned Fineli Release 20 reference."
-      },
-      "state": "naudanpaisti, uunissa",
-      "matchEvidence": "Reference NAUDANPAISTI, UUNISSA used for kypsä kylmä naudan paahtopaisti; generic composition, brand or cut may differ.",
-      "edibleFraction": 1,
-      "retainedFraction": 1,
-      "edibleEvidence": "Edible charged ingredient input excluding inedible trim.",
-      "retentionEvidence": "Charged-mass accounting. Actual cooking losses, drained weight if applicable and retention are unmeasured."
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
+        "per100g": {
+          "carbohydrate": 0,
+          "fibre": 0,
+          "polyols": 0,
+          "protein": 30.63,
+          "fat": 4.074
+        }
+      }
     },
     {
+      "item": "ruisvuokaleipä",
       "amount": 200,
       "unit": "g",
-      "item": "ruisvuokaleipä",
+      "state": "BAK",
+      "matchEvidence": "Fineli 31824 RUISLEIPÄ, OULULAINEN JÄLKIUUNIVUOKA, FAZER, TÄYSJYVÄRUISJAUHO, -LESE.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
       "record": {
-        "id": "fineli-31824",
+        "id": "fineli-31824-release-20",
         "name": "RUISLEIPÄ, OULULAINEN JÄLKIUUNIVUOKA, FAZER, TÄYSJYVÄRUISJAUHO, -LESE",
-        "sourceUrl": "https://fineli.fi/fineli/fi/elintarvikkeet/31824",
-        "retrievedAt": "2026-11-15",
-        "licence": "THL Fineli Release 20, CC BY 4.0",
-        "state": "ruisleipä, oululainen jälkiuunivuoka, fazer, täysjyväruisjauho, -lese",
-        "basis": "per100g-as-sold",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/31824",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "BAK",
+        "basis": "per100g-edible",
         "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 39.455,
+          "FIBT": 9.807,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
         "per100g": {
           "carbohydrate": 39.455,
           "fibre": 9.807,
-          "polyols": 0.0,
+          "polyols": 0,
           "protein": 7.32,
           "fat": 1.555
-        },
-        "polyolsSourceVerified": true,
-        "polyolsEvidence": "Reported sugar alcohol value in the pinned Fineli Release 20 reference."
-      },
-      "state": "ruisleipä, oululainen jälkiuunivuoka, fazer, täysjyväruisjauho, -lese",
-      "matchEvidence": "Reference RUISLEIPÄ, OULULAINEN JÄLKIUUNIVUOKA, FAZER, TÄYSJYVÄRUISJAUHO, -LESE used for ruisvuokaleipä; generic composition, brand or cut may differ.",
-      "edibleFraction": 1,
-      "retainedFraction": 1,
-      "edibleEvidence": "Edible charged ingredient input excluding inedible trim.",
-      "retentionEvidence": "Charged-mass accounting. Actual cooking losses, drained weight if applicable and retention are unmeasured."
+        }
+      }
     },
     {
+      "item": "smetana",
       "amount": 80,
       "unit": "g",
-      "item": "smetana",
+      "state": "ind-fineli-630",
+      "matchEvidence": "SMETANA, RASVAA N. 40 % + AFCD F003269 polyol reference: Fineli 630 leaves polyols blank. AFCD Release 3 F003269 (Cream, sour, regular fat) reports the same available carbohydrate with and without sugar alcohols, a difference of 0 g/100 g, and is used as the polyol reference for this food. Carbohydrate, fibre, protein and fat are Fineli 630 values.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
       "record": {
-        "id": "fineli-630",
-        "name": "SMETANA, RASVAA N. 40 %",
-        "sourceUrl": "https://fineli.fi/fineli/fi/elintarvikkeet/630",
-        "retrievedAt": "2026-11-15",
-        "licence": "THL Fineli Release 20, CC BY 4.0",
-        "state": "smetana, rasvaa n. 40 %",
-        "basis": "per100g-as-sold",
+        "id": "fineli-630-with-afcd-F003269-polyol-2027-01-01",
+        "name": "SMETANA, RASVAA N. 40 % + AFCD F003269 polyol reference",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/630",
+        "retrievedAt": "2027-01-01",
+        "licence": "THL, Fineli Release 20, CC BY 4.0; FSANZ AFCD Release 3, CC BY-SA 3.0 Australia, for the polyol reference",
+        "state": "ind-fineli-630",
+        "basis": "per100g-edible",
         "carbohydrateDefinition": "EU_AVAILABLE",
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli 630 leaves polyols blank. AFCD Release 3 F003269 (Cream, sour, regular fat) reports the same available carbohydrate with and without sugar alcohols, a difference of 0 g/100 g, and is used as the polyol reference for this food. Carbohydrate, fibre, protein and fat are Fineli 630 values.",
         "per100g": {
           "carbohydrate": 2.2,
-          "fibre": 0.0,
-          "polyols": null,
+          "fibre": 0,
+          "polyols": 0,
           "protein": 2.13,
-          "fat": 42.0
-        },
-        "polyolsSourceVerified": false
-      },
-      "state": "smetana, rasvaa n. 40 %",
-      "matchEvidence": "Reference SMETANA, RASVAA N. 40 % used for smetana; generic composition, brand or cut may differ.",
-      "edibleFraction": 1,
-      "retainedFraction": 1,
-      "edibleEvidence": "Edible charged ingredient input excluding inedible trim.",
-      "retentionEvidence": "Charged-mass accounting. Actual cooking losses, drained weight if applicable and retention are unmeasured."
+          "fat": 42
+        }
+      }
     },
     {
+      "item": "majoneesi",
       "amount": 40,
       "unit": "g",
-      "item": "majoneesi",
+      "state": "IND",
+      "matchEvidence": "Fineli 30925 MAJONEESI, RASVAA 80 %.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
       "record": {
-        "id": "fineli-30925",
+        "id": "fineli-30925-release-20",
         "name": "MAJONEESI, RASVAA 80 %",
-        "sourceUrl": "https://fineli.fi/fineli/fi/elintarvikkeet/30925",
-        "retrievedAt": "2026-11-15",
-        "licence": "THL Fineli Release 20, CC BY 4.0",
-        "state": "majoneesi, rasvaa 80 %",
-        "basis": "per100g-as-sold",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/30925",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "IND",
+        "basis": "per100g-edible",
         "carbohydrateDefinition": "EU_AVAILABLE",
-        "per100g": {
-          "carbohydrate": 1.029,
-          "fibre": 0.0,
-          "polyols": 0.0,
-          "protein": 1.12,
-          "fat": 81.042
+        "componentValues": {
+          "CHO": 1.029,
+          "FIBT": 0,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
         },
         "polyolsSourceVerified": true,
-        "polyolsEvidence": "Reported sugar alcohol value in the pinned Fineli Release 20 reference."
-      },
-      "state": "majoneesi, rasvaa 80 %",
-      "matchEvidence": "Reference MAJONEESI, RASVAA 80 % used for majoneesi; generic composition, brand or cut may differ.",
-      "edibleFraction": 1,
-      "retainedFraction": 1,
-      "edibleEvidence": "Edible charged ingredient input excluding inedible trim.",
-      "retentionEvidence": "Charged-mass accounting. Actual cooking losses, drained weight if applicable and retention are unmeasured."
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
+        "per100g": {
+          "carbohydrate": 1.029,
+          "fibre": 0,
+          "polyols": 0,
+          "protein": 1.12,
+          "fat": 81.042
+        }
+      }
     },
     {
+      "item": "tuore piparjuuri raastettuna",
       "amount": 20,
       "unit": "g",
-      "item": "tuore piparjuuri raastettuna",
+      "state": "RAW",
+      "matchEvidence": "Fineli 11589 PIPARJUURI.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
       "record": {
-        "id": "fineli-11589",
+        "id": "fineli-11589-release-20",
         "name": "PIPARJUURI",
-        "sourceUrl": "https://fineli.fi/fineli/fi/elintarvikkeet/11589",
-        "retrievedAt": "2026-11-15",
-        "licence": "THL Fineli Release 20, CC BY 4.0",
-        "state": "piparjuuri",
-        "basis": "per100g-as-sold",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/11589",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "RAW",
+        "basis": "per100g-edible",
         "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 14.061,
+          "FIBT": 7.3,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
         "per100g": {
           "carbohydrate": 14.061,
           "fibre": 7.3,
-          "polyols": 0.0,
+          "polyols": 0,
           "protein": 3.929,
           "fat": 0.254
-        },
-        "polyolsSourceVerified": true,
-        "polyolsEvidence": "Reported sugar alcohol value in the pinned Fineli Release 20 reference."
-      },
-      "state": "piparjuuri",
-      "matchEvidence": "Reference PIPARJUURI used for tuore piparjuuri raastettuna; generic composition, brand or cut may differ.",
-      "edibleFraction": 1,
-      "retainedFraction": 1,
-      "edibleEvidence": "Edible charged ingredient input excluding inedible trim.",
-      "retentionEvidence": "Charged-mass accounting. Actual cooking losses, drained weight if applicable and retention are unmeasured."
+        }
+      }
     },
     {
+      "item": "Dijon-sinappi",
       "amount": 10,
       "unit": "g",
-      "item": "Dijon-sinappi",
+      "state": "IND",
+      "matchEvidence": "Fineli 28 SINAPPI.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
       "record": {
-        "id": "fineli-28",
+        "id": "fineli-28-release-20",
         "name": "SINAPPI",
-        "sourceUrl": "https://fineli.fi/fineli/fi/elintarvikkeet/28",
-        "retrievedAt": "2026-11-15",
-        "licence": "THL Fineli Release 20, CC BY 4.0",
-        "state": "sinappi",
-        "basis": "per100g-as-sold",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/28",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "IND",
+        "basis": "per100g-edible",
         "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 14.1,
+          "FIBT": 1.7,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
         "per100g": {
           "carbohydrate": 14.1,
           "fibre": 1.7,
-          "polyols": 0.0,
+          "polyols": 0,
           "protein": 4.38,
-          "fat": 6.0
-        },
-        "polyolsSourceVerified": true,
-        "polyolsEvidence": "Reported sugar alcohol value in the pinned Fineli Release 20 reference."
-      },
-      "state": "sinappi",
-      "matchEvidence": "Reference SINAPPI used for Dijon-sinappi; generic composition, brand or cut may differ.",
-      "edibleFraction": 1,
-      "retainedFraction": 1,
-      "edibleEvidence": "Edible charged ingredient input excluding inedible trim.",
-      "retentionEvidence": "Charged-mass accounting. Actual cooking losses, drained weight if applicable and retention are unmeasured."
+          "fat": 6
+        }
+      }
     },
     {
+      "item": "sitruunamehu",
       "amount": 10,
       "unit": "g",
-      "item": "sitruunamehu",
+      "state": "MASH",
+      "matchEvidence": "Fineli 11557 TÄYSMEHU, SITRUUNATÄYSMEHU, LAIMENTAMATON. Undiluted lemon juice.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
       "record": {
-        "id": "fineli-11557",
+        "id": "fineli-11557-release-20",
         "name": "TÄYSMEHU, SITRUUNATÄYSMEHU, LAIMENTAMATON",
-        "sourceUrl": "https://fineli.fi/fineli/fi/elintarvikkeet/11557",
-        "retrievedAt": "2026-11-15",
-        "licence": "THL Fineli Release 20, CC BY 4.0",
-        "state": "täysmehu, sitruunatäysmehu, laimentamaton",
-        "basis": "per100g-as-sold",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/11557",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "MASH",
+        "basis": "per100g-edible",
         "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 1.6,
+          "FIBT": 0.1,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
         "per100g": {
           "carbohydrate": 1.6,
           "fibre": 0.1,
-          "polyols": 0.0,
+          "polyols": 0,
           "protein": 0.31,
-          "fat": 0.0
-        },
-        "polyolsSourceVerified": true,
-        "polyolsEvidence": "Reported sugar alcohol value in the pinned Fineli Release 20 reference."
-      },
-      "state": "täysmehu, sitruunatäysmehu, laimentamaton",
-      "matchEvidence": "Reference TÄYSMEHU, SITRUUNATÄYSMEHU, LAIMENTAMATON used for sitruunamehu; generic composition, brand or cut may differ.",
-      "edibleFraction": 1,
-      "retainedFraction": 1,
-      "edibleEvidence": "Edible charged ingredient input excluding inedible trim.",
-      "retentionEvidence": "Charged-mass accounting. Actual cooking losses, drained weight if applicable and retention are unmeasured."
+          "fat": 0
+        }
+      }
     },
     {
+      "item": "rucola",
       "amount": 30,
       "unit": "g",
-      "item": "rucola",
+      "state": "RAW",
+      "matchEvidence": "Fineli 34159 RUKOLA, RUCOLA, SINAPPIKAALI.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
       "record": {
-        "id": "fineli-34159",
+        "id": "fineli-34159-release-20",
         "name": "RUKOLA, RUCOLA, SINAPPIKAALI",
-        "sourceUrl": "https://fineli.fi/fineli/fi/elintarvikkeet/34159",
-        "retrievedAt": "2026-11-15",
-        "licence": "THL Fineli Release 20, CC BY 4.0",
-        "state": "rukola, rucola, sinappikaali",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/34159",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "RAW",
         "basis": "per100g-edible",
         "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 0.452,
+          "FIBT": 1.6,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
         "per100g": {
           "carbohydrate": 0.452,
           "fibre": 1.6,
-          "polyols": 0.0,
+          "polyols": 0,
           "protein": 2.607,
           "fat": 0.303
-        },
-        "polyolsSourceVerified": true,
-        "polyolsEvidence": "Reported sugar alcohol value in the pinned Fineli Release 20 reference."
-      },
-      "state": "rukola, rucola, sinappikaali",
-      "matchEvidence": "Reference RUKOLA, RUCOLA, SINAPPIKAALI used for rucola; generic composition, brand or cut may differ.",
-      "edibleFraction": 1,
-      "retainedFraction": 1,
-      "edibleEvidence": "Edible charged ingredient input excluding inedible trim.",
-      "retentionEvidence": "Charged-mass accounting. Actual cooking losses, drained weight if applicable and retention are unmeasured."
+        }
+      }
     },
     {
+      "item": "suolakurkku",
       "amount": 80,
       "unit": "g",
-      "item": "suolakurkku",
-      "record": {
-        "id": "fineli-348",
-        "name": "MAUSTEKURKKU, HERKKUKURKKU, SOKERISUOLATTU",
-        "sourceUrl": "https://fineli.fi/fineli/fi/elintarvikkeet/348",
-        "retrievedAt": "2026-11-15",
-        "licence": "THL Fineli Release 20, CC BY 4.0",
-        "state": "maustekurkku, herkkukurkku, sokerisuolattu",
-        "basis": "per100g-as-sold",
-        "carbohydrateDefinition": "EU_AVAILABLE",
-        "per100g": {
-          "carbohydrate": 3.0,
-          "fibre": 1.8,
-          "polyols": 0.0,
-          "protein": 0.69,
-          "fat": 0.1
-        },
-        "polyolsSourceVerified": true,
-        "polyolsEvidence": "Reported sugar alcohol value in the pinned Fineli Release 20 reference."
-      },
-      "state": "maustekurkku, herkkukurkku, sokerisuolattu",
-      "matchEvidence": "Reference MAUSTEKURKKU, HERKKUKURKKU, SOKERISUOLATTU used for suolakurkku; generic composition, brand or cut may differ.",
+      "state": "CANN",
+      "matchEvidence": "Fineli 348 MAUSTEKURKKU, HERKKUKURKKU, SOKERISUOLATTU.",
       "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
       "retainedFraction": 1,
-      "edibleEvidence": "Edible charged ingredient input excluding inedible trim.",
-      "retentionEvidence": "Charged-mass accounting. Actual cooking losses, drained weight if applicable and retention are unmeasured."
-    },
-    {
-      "amount": 40,
-      "unit": "g",
-      "item": "punasipuli",
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
       "record": {
-        "id": "fineli-34234",
-        "name": "SIPULI, PUNASIPULI",
-        "sourceUrl": "https://fineli.fi/fineli/fi/elintarvikkeet/34234",
-        "retrievedAt": "2026-11-15",
-        "licence": "THL Fineli Release 20, CC BY 4.0",
-        "state": "sipuli, punasipuli",
+        "id": "fineli-348-release-20",
+        "name": "MAUSTEKURKKU, HERKKUKURKKU, SOKERISUOLATTU",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/348",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "CANN",
         "basis": "per100g-edible",
         "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 3,
+          "FIBT": 1.8,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
+        "per100g": {
+          "carbohydrate": 3,
+          "fibre": 1.8,
+          "polyols": 0,
+          "protein": 0.69,
+          "fat": 0.1
+        }
+      }
+    },
+    {
+      "item": "punasipuli",
+      "amount": 40,
+      "unit": "g",
+      "state": "RAW",
+      "matchEvidence": "Fineli 34234 SIPULI, PUNASIPULI.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "fineli-34234-release-20",
+        "name": "SIPULI, PUNASIPULI",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/34234",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "RAW",
+        "basis": "per100g-edible",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 5.447,
+          "FIBT": 1.2,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
         "per100g": {
           "carbohydrate": 5.447,
           "fibre": 1.2,
-          "polyols": 0.0,
+          "polyols": 0,
           "protein": 1.506,
           "fat": 0.114
-        },
-        "polyolsSourceVerified": true,
-        "polyolsEvidence": "Reported sugar alcohol value in the pinned Fineli Release 20 reference."
-      },
-      "state": "sipuli, punasipuli",
-      "matchEvidence": "Reference SIPULI, PUNASIPULI used for punasipuli; generic composition, brand or cut may differ.",
-      "edibleFraction": 1,
-      "retainedFraction": 1,
-      "edibleEvidence": "Edible charged ingredient input excluding inedible trim.",
-      "retentionEvidence": "Charged-mass accounting. Actual cooking losses, drained weight if applicable and retention are unmeasured."
+        }
+      }
     },
     {
+      "item": "kaprikset",
       "amount": 15,
       "unit": "g",
-      "item": "kaprikset",
-      "record": {
-        "id": "usda-172238",
-        "name": "Capers, canned",
-        "sourceUrl": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/172238/nutrients",
-        "retrievedAt": "2026-11-15",
-        "licence": "USDA FoodData Central SR Legacy, public domain",
-        "state": "drained canned capers",
-        "basis": "per100g-edible",
-        "carbohydrateDefinition": "US_TOTAL_INCLUDING_FIBRE",
-        "per100g": {
-          "carbohydrate": 4.89,
-          "fibre": 3.2,
-          "polyols": null,
-          "protein": 2.36,
-          "fat": 0.86
-        },
-        "polyolsSourceVerified": false
-      },
-      "state": "drained canned capers",
-      "matchEvidence": "Reference Capers, canned used for kaprikset; generic composition, brand or cut may differ.",
+      "state": "as listed in AFCD: Capers, pickled, canned, drained",
+      "matchEvidence": "AFCD Capers, pickled, canned, drained.",
       "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
       "retainedFraction": 1,
-      "edibleEvidence": "Edible charged ingredient input excluding inedible trim.",
-      "retentionEvidence": "Charged-mass accounting. Actual cooking losses, drained weight if applicable and retention are unmeasured."
-    },
-    {
-      "amount": 1,
-      "unit": "g",
-      "item": "mustapippuri",
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
       "record": {
-        "id": "fineli-11177",
-        "name": "MUSTAPIPPURI",
-        "sourceUrl": "https://fineli.fi/fineli/fi/elintarvikkeet/11177",
-        "retrievedAt": "2026-11-15",
-        "licence": "THL Fineli Release 20, CC BY 4.0",
-        "state": "mustapippuri",
+        "id": "afcd-F002220-release-3",
+        "name": "Capers, pickled, canned, drained",
+        "sourceUrl": "https://www.foodstandards.gov.au/science-data/monitoringnutrition/afcd",
+        "retrievedAt": "2026-10-24",
+        "licence": "FSANZ AFCD Release 3; CC BY-SA 3.0 Australia; Australian data limitation applies",
+        "state": "as listed in AFCD: Capers, pickled, canned, drained",
         "basis": "per100g-as-sold",
         "carbohydrateDefinition": "EU_AVAILABLE",
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "AFCD paired available carbohydrate with/without sugar alcohols",
         "per100g": {
-          "carbohydrate": 38.31,
-          "fibre": null,
-          "polyols": null,
-          "protein": 10.9,
-          "fat": 3.3
-        },
-        "polyolsSourceVerified": false
-      },
-      "state": "mustapippuri",
-      "matchEvidence": "Reference MUSTAPIPPURI used for mustapippuri; generic composition, brand or cut may differ.",
+          "carbohydrate": 1.7,
+          "fibre": 3.2,
+          "polyols": 0,
+          "protein": 2.4,
+          "fat": 0.9
+        }
+      }
+    },
+    {
+      "item": "mustapippuri",
+      "amount": 1,
+      "unit": "g",
+      "state": "as listed in AFCD: Pepper, black, ground",
+      "matchEvidence": "AFCD Pepper, black, ground.",
       "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
       "retainedFraction": 1,
-      "edibleEvidence": "Edible charged ingredient input excluding inedible trim.",
-      "retentionEvidence": "Charged-mass accounting. Actual cooking losses, drained weight if applicable and retention are unmeasured."
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "afcd-F006618-release-3",
+        "name": "Pepper, black, ground",
+        "sourceUrl": "https://www.foodstandards.gov.au/science-data/monitoringnutrition/afcd",
+        "retrievedAt": "2026-10-24",
+        "licence": "FSANZ AFCD Release 3; CC BY-SA 3.0 Australia; Australian data limitation applies",
+        "state": "as listed in AFCD: Pepper, black, ground",
+        "basis": "per100g-as-sold",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "AFCD paired available carbohydrate with/without sugar alcohols",
+        "per100g": {
+          "carbohydrate": 38.6,
+          "fibre": 25.3,
+          "polyols": 0,
+          "protein": 10.4,
+          "fat": 3.3
+        }
+      }
     }
   ]
 }

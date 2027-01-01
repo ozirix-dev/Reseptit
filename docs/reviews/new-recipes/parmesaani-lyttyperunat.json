@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "parmesaani-lyttyperunat",
   "source_path": "reseptit/alkuruoat/parmesaani-lyttyperunat.md",
-  "source_sha256": "66b71e8f2dc0af3ff35d5667e2620d0eeda575eb76a055ea0d925ec014f7a5e1",
+  "source_sha256": "a2c320bef44501de646b34c77a555ecbbb9d71a8261a36b0bbf64de7398c8b67",
   "decision": "approved",
   "reviewed_by": "Codex – kirjallinen toimituksellinen katselmointi",
   "reviewed_at": "2026-11-15",
@@ -38,7 +38,7 @@
     },
     "nutrition": {
       "status": "pass",
-      "notes": "Parmesaanille ja valkosipulijauheelle puuttuu varmennettu polyoliarvo. Julkisia makroarvoja ei anneta."
+      "notes": "Makroarvot ovat yleisiin elintarviketietoihin perustuvia arvioita, eivät varmennettuja tuotearvoja. Laskelma ja arvio päivitettiin 2027-01-01."
     },
     "glycemic": {
       "status": "unavailable",
@@ -53,5 +53,15 @@
     "image_sha256": "c5a44a796aaec1857df1b4c6f5111e8f5fe725e9b6e44bd25b738006b55a85f0",
     "image_review": "Havainnekuvituksessa on reseptin mukainen perunapelti tai lämmin latte pakastettuine kahviannoksineen.",
     "physical_cook_test": false
+  },
+  "nutrition_update": {
+    "reviewed_at": "2027-01-01",
+    "reviewer": "Claude-arvioagentti, ei muutoksen tekijä; käynnistetty tekijän istunnosta",
+    "url": "https://github.com/ozirix-dev/Reseptit/pull/1265#issuecomment-8275932267",
+    "head": "c6beda886c0a2e89288f56c47e6482a9e5c12422",
+    "decision": "PUBLISH_ESTIMATES",
+    "scope": "Neljä makrokenttää ja niihin liittyvä huomautus. Muut tarkistukset säilyvät aiemman arvion mukaisina. Aiempi päätös arvojen pidättämisestä korvautuu.",
+    "calculation_sha256": "baf53a972e74ae45da7866093aefc01434736664fdc2253ce60b6cf287c3618b",
+    "previous_source_sha256": "66b71e8f2dc0af3ff35d5667e2620d0eeda575eb76a055ea0d925ec014f7a5e1"
   }
 }

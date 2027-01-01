@@ -12,10 +12,10 @@ const root = path.resolve(import.meta.dirname, "../..");
 const recipeId = "banaani-maapahkinavoimuffinit";
 
 const sources = {
-  fi: ["reseptit/leivonnaiset/banaani-maapahkinavoimuffinit.md", "72a99472f8281712a9b626e3c70051d913c34f70"],
-  en: ["kaannokset/en/leivonnaiset/banaani-maapahkinavoimuffinit.md", "b798273c3131b047074573f1bb455d62c8b773d7"],
-  sv: ["kaannokset/sv/leivonnaiset/banaani-maapahkinavoimuffinit.md", "b607019dc95b9104cbfc3dc22bb367b2b3706fbc"],
-  th: ["kaannokset/th/leivonnaiset/banaani-maapahkinavoimuffinit.md", "7546ed1fc5dc92e05ae7241b2bea256fef9e1c64"],
+  fi: ["reseptit/leivonnaiset/banaani-maapahkinavoimuffinit.md", "8ccf14ab266d586977707d4d3947a78a5b201d69"],
+  en: ["kaannokset/en/leivonnaiset/banaani-maapahkinavoimuffinit.md", "fca4824d8ff11b6f7a20417bf946e6463ee487df"],
+  sv: ["kaannokset/sv/leivonnaiset/banaani-maapahkinavoimuffinit.md", "bf31885380fbb0b1a47300fa1ab5b1543267053c"],
+  th: ["kaannokset/th/leivonnaiset/banaani-maapahkinavoimuffinit.md", "4aaa267c38d1fb634d6fe2ee4d82f9f1c6083102"],
 } as const;
 
 const sourceNotes = {

@@ -235,11 +235,42 @@ test("an independently reviewed carb estimate does not publish the other nutriti
   }
 });
 
+test("complete macro estimates show with their reviewed serving scope and no GL value", async () => {
+  const reviews = await loadReviewedPortions(path.resolve(import.meta.dirname, "../.."));
+  for (const id of ["mustikka-jogurttijaatelo", "parmesaani-lyttyperunat", "piparkakkulatte-hunajalla",
+    "paahtopaistileipa-piparjuurikastikkeella", "porkkanaletut", "kookos-linssikeitto", "papu-myskikurpitsapelti",
+    "uuniriisipuuro", "avokado-perunasampylat", "avokado-perunasampylat-pellilla"]) {
+    const entries = siteContent.recipes.filter(entry => entry.recipeId === id);
+    assert.equal(entries.length, 4, id);
+    for (const { locale, routePath, nutrition } of entries) {
+      assert.ok(Object.values(nutrition).every(value => value !== null), routePath);
+      const html = await readFile(path.join(dist, routePath.slice(1), "index.html"), "utf8");
+      const rendered = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
+      assert.match(rendered, /data-portion-carbohydrate="available"/, routePath);
+      assert.doesNotMatch(rendered, /data-portion-gk=|data-gk-status="(?:QUALITATIVE|CALCULATED)"/, routePath);
+      const condition = renderToStaticMarkup(createElement("p", { className: "recipe-disclosure" }, reviews[id].condition![locale]));
+      assert.ok(rendered.includes(condition), routePath);
+      assert.ok(rendered.includes('href="' + (reviews[id].publicSource ?? reviews[id].source) + '"'), routePath);
+      if (id === "porkkanaletut") {
+        assert.ok(rendered.indexOf(condition) < rendered.indexOf('data-portion-carbohydrate="available"'), routePath);
+        assert.match(rendered, /data-ingredient-carbohydrate="declared"/, routePath);
+        assert.match(rendered, /href="https:\/\/apetit\.fi\/tuotteet\//, routePath);
+        assert.match(rendered, /href="https:\/\/www\.matvaretabellen\.no\/en\/carrot-cooked\//, routePath);
+        assert.ok(rendered.includes(portionCopy[locale].declaredIngredientCarbsSource), routePath);
+      }
+      if (id === "piparkakkulatte-hunajalla" && locale === "en") {
+        assert.match(rendered, /Beat again briefly\./, routePath);
+        assert.doesNotMatch(rendered, /Vatkaa vielä hetki/, routePath);
+      }
+    }
+  }
+});
+
 test("standalone carbohydrate and source warnings follow reviewed quantities and locales", async () => {
   const reviews = await loadReviewedPortions(path.resolve(import.meta.dirname, "../.."));
   const whole = Object.entries(reviews).filter(([, review]) => review.wholeCarbohydrateOnly?.localizedScopeSha256);
-  assert.ok(whole.some(([id]) => id === "uuniriisipuuro"));
-  assert.ok(whole.some(([id]) => id === "avokado-perunasampylat-pellilla"));
+  assert.ok(whole.some(([id]) => id === "kaurakeksit"));
+  assert.ok(whole.some(([id]) => id === "uunibataatit-fetalla"));
   assert.ok(whole.some(([id]) => id === "paahtopaistileivat-kauralesesampyloilla"));
   for (const [id, review] of whole) {
     const entries = siteContent.recipes.filter(entry => entry.recipeId === id);
@@ -263,17 +294,6 @@ test("standalone carbohydrate and source warnings follow reviewed quantities and
         }
         assert.equal([...rendered.matchAll(/data-ingredient-carb-alternative=/g)].length,
           review.ingredientPortion?.carbohydrateAlternatives?.length ?? 0, routePath);
-      }
-      if (id === "porkkanaletut") {
-        assert.ok(rendered.indexOf(condition) < rendered.indexOf('data-portion-carbohydrate="available"'), routePath);
-        assert.match(rendered, /data-ingredient-carbohydrate="declared"/, routePath);
-        assert.match(rendered, /href="https:\/\/apetit\.fi\/tuotteet\//, routePath);
-        assert.match(rendered, /href="https:\/\/www\.matvaretabellen\.no\/en\/carrot-cooked\//, routePath);
-        assert.ok(rendered.includes(portionCopy[locale].declaredIngredientCarbsSource), routePath);
-      }
-      if (id === "piparkakkulatte-hunajalla" && locale === "en") {
-        assert.match(rendered, /Beat again briefly\./, routePath);
-        assert.doesNotMatch(rendered, /Vatkaa vielä hetki/, routePath);
       }
       if (id === "paahtopaistileivat-kauralesesampyloilla") {
         const wholeCarbs = rendered.match(/data-portion-carbohydrate="available"[^>]*>([\s\S]*?)<\/div>/)?.[1];

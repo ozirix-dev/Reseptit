@@ -1,251 +1,340 @@
 {
   "recipeId": "papu-myskikurpitsapelti",
   "sourceHash": "a3006c2cefd3f77188a892a0165c34dcbf1ec8ca04cb6e6fcd30321031b00c59",
-  "calculatedAt": "2026-11-12",
-  "batchId": "batch-519",
+  "calculatedAt": "2027-01-01",
+  "batchId": "batch-33324",
   "servings": 4,
-  "scope": "Annoksen laskennallinen makroarvio reseptin raaka-aineista. Yleiset koostumustiedot ovat Fineli Release 20 -poiminnasta.",
+  "scope": "Raw-ingredient estimate for the recipe as published, divided into equal servings. Generic food rows represent unnamed products. Kitchen measures, cooking losses and serving yield were not weighed.",
   "reviewerStatus": "AUTOMATED ONLY",
   "carbohydrateOutput": "AVAILABLE_EXCLUDING_FIBRE",
   "ingredients": [
     {
+      "item": "myskikurpitsaa ilman kuorta ja siemeniä",
       "amount": 700,
       "unit": "g",
-      "item": "myskikurpitsaa ilman kuorta ja siemeniä",
-      "state": "Lähde tai vastaavuus vahvistamatta",
-      "matchEvidence": "Täsmällistä, valmistustapaa ja ainesmuotoa vastaavaa ravintotietuetta ei vahvistettu."
+      "state": "as listed in AFCD: Pumpkin, butternut, peeled, fresh, raw",
+      "matchEvidence": "AFCD Pumpkin, butternut, peeled, fresh, raw.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "afcd-F007535-release-3",
+        "name": "Pumpkin, butternut, peeled, fresh, raw",
+        "sourceUrl": "https://www.foodstandards.gov.au/science-data/monitoringnutrition/afcd",
+        "retrievedAt": "2026-10-24",
+        "licence": "FSANZ AFCD Release 3; CC BY-SA 3.0 Australia; Australian data limitation applies",
+        "state": "as listed in AFCD: Pumpkin, butternut, peeled, fresh, raw",
+        "basis": "per100g-as-sold",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "AFCD paired available carbohydrate with/without sugar alcohols",
+        "per100g": {
+          "carbohydrate": 6.9,
+          "fibre": 1.8,
+          "polyols": 0,
+          "protein": 2.1,
+          "fat": 0.6
+        }
+      }
     },
     {
+      "item": "ruusukaaleja",
       "amount": 300,
       "unit": "g",
-      "item": "ruusukaaleja",
       "state": "RAW",
-      "matchEvidence": "Fineli Release 20 #327 RUUSUKAALI. Ainesosan yleinen koostumus.",
+      "matchEvidence": "Fineli 327 RUUSUKAALI.",
       "edibleFraction": 1,
-      "edibleEvidence": "Määrä kuvaa syötävää tai reseptissä käytettävää osaa.",
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
       "retainedFraction": 1,
-      "retentionEvidence": "Laskennassa annoksiin jaetaan käytetty aines; haihtuva vesi ei muuta annoskohtaisia makroja.",
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
       "record": {
         "id": "fineli-327-release-20",
         "name": "RUUSUKAALI",
-        "sourceUrl": "https://fineli.fi/fineli/fi/elintarvikkeet/327",
-        "retrievedAt": "2026-11-12",
-        "licence": "THL Fineli Release 20, CC BY 4.0",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/327",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
         "state": "RAW",
         "basis": "per100g-edible",
         "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 3.87,
+          "FIBT": 2.5,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
         "per100g": {
           "carbohydrate": 3.87,
           "fibre": 2.5,
           "polyols": 0,
           "protein": 3.6,
           "fat": 0.1
-        },
-        "polyolsSourceVerified": true,
-        "polyolsEvidence": "Fineli Release 20 SUGOH -arvo kiinnitetyssä lähdepoiminnassa."
+        }
       }
     },
     {
+      "item": "valutettuja kypsiä valkoisia säilykepapuja",
       "amount": 230,
       "unit": "g",
-      "item": "valutettuja kypsiä valkoisia säilykepapuja",
-      "state": "BOIL",
-      "matchEvidence": "Fineli Release 20 #395 PAPU, VALKOINEN, KEITETTY. Ainesosan yleinen koostumus. Yleinen kypsän valkopavun vertailutieto valutetulle säilykepavulle.",
+      "state": "Canned cooked white haricot or cannellini beans, drained",
+      "matchEvidence": "Bean, haricot or cannellini, canned, drained + AFCD F000437 polyol reference: The source reports available carbohydrate without an aggregate polyol value. AFCD Release 3 F000437 (Bean, haricot, dried, boiled, drained) reports the same available carbohydrate with and without sugar alcohols and is used as the polyol reference for this food. All other values are from the source record.",
       "edibleFraction": 1,
-      "edibleEvidence": "Määrä kuvaa syötävää tai reseptissä käytettävää osaa.",
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
       "retainedFraction": 1,
-      "retentionEvidence": "Laskennassa annoksiin jaetaan käytetty aines; haihtuva vesi ei muuta annoskohtaisia makroja.",
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
       "record": {
-        "id": "fineli-395-release-20",
-        "name": "PAPU, VALKOINEN, KEITETTY",
-        "sourceUrl": "https://fineli.fi/fineli/fi/elintarvikkeet/395",
-        "retrievedAt": "2026-11-12",
-        "licence": "THL Fineli Release 20, CC BY 4.0",
-        "state": "BOIL",
-        "basis": "per100g-edible",
+        "id": "ausnut-2023-F000423-with-afcd-F000437-polyol-2027-01-01",
+        "name": "Bean, haricot or cannellini, canned, drained + AFCD F000437 polyol reference",
+        "sourceUrl": "https://www.foodstandards.gov.au/science-data/food-nutrient-databases/ausnut/data-files",
+        "retrievedAt": "2026-11-18",
+        "licence": "FSANZ AUSNUT 2023 published direct nutrient profiles",
+        "state": "Canned cooked white haricot or cannellini beans, drained",
+        "basis": "per100g-prepared",
         "carbohydrateDefinition": "EU_AVAILABLE",
-        "per100g": {
-          "carbohydrate": 14,
-          "fibre": 8.208,
-          "polyols": 0,
-          "protein": 8.3,
-          "fat": 0.8
-        },
         "polyolsSourceVerified": true,
-        "polyolsEvidence": "Fineli Release 20 SUGOH -arvo kiinnitetyssä lähdepoiminnassa."
+        "polyolsEvidence": "The source reports available carbohydrate without an aggregate polyol value. AFCD Release 3 F000437 (Bean, haricot, dried, boiled, drained) reports the same available carbohydrate with and without sugar alcohols and is used as the polyol reference for this food. All other values are from the source record.",
+        "per100g": {
+          "carbohydrate": 12.2,
+          "fibre": 6.4,
+          "polyols": 0,
+          "protein": 6.2,
+          "fat": 0.6
+        }
       }
     },
     {
+      "item": "oliiviöljyä",
       "amount": 2,
       "unit": "rkl",
-      "item": "oliiviöljyä",
       "state": "IND",
-      "matchEvidence": "Fineli Release 20 #536 OLIIVIÖLJY. Ainesosan yleinen koostumus.",
+      "matchEvidence": "Fineli 536 OLIIVIÖLJY.",
+      "gramsPerUnit": 13.5,
+      "conversionEvidence": "Fineli portion mass: 1 rkl = 13.5 g. Estimated household measure, not weighed.",
       "edibleFraction": 1,
-      "edibleEvidence": "Määrä kuvaa syötävää tai reseptissä käytettävää osaa.",
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
       "retainedFraction": 1,
-      "retentionEvidence": "Laskennassa annoksiin jaetaan käytetty aines; haihtuva vesi ei muuta annoskohtaisia makroja.",
+      "retentionEvidence": "All listed fat is counted as eaten. Fat left in the pan or dish is an unmeasured loss.",
       "record": {
         "id": "fineli-536-release-20",
         "name": "OLIIVIÖLJY",
-        "sourceUrl": "https://fineli.fi/fineli/fi/elintarvikkeet/536",
-        "retrievedAt": "2026-11-12",
-        "licence": "THL Fineli Release 20, CC BY 4.0",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/536",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
         "state": "IND",
         "basis": "per100g-edible",
         "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 0,
+          "FIBT": 0,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
         "per100g": {
           "carbohydrate": 0,
           "fibre": 0,
           "polyols": 0,
           "protein": 0,
           "fat": 100
-        },
-        "polyolsSourceVerified": true,
-        "polyolsEvidence": "Fineli Release 20 SUGOH -arvo kiinnitetyssä lähdepoiminnassa."
-      },
-      "gramsPerUnit": 13.5,
-      "conversionEvidence": "Fineli Release 20 #536, portion_mass_g RKL."
-    },
-    {
-      "amount": 0.75,
-      "unit": "tl",
-      "item": "suolaa",
-      "state": "IND",
-      "matchEvidence": "Fineli Release 20 #30 RUOKASUOLA, JODIOITU. Ainesosan yleinen koostumus.",
-      "edibleFraction": 1,
-      "edibleEvidence": "Määrä kuvaa syötävää tai reseptissä käytettävää osaa.",
-      "retainedFraction": 1,
-      "retentionEvidence": "Laskennassa annoksiin jaetaan käytetty aines; haihtuva vesi ei muuta annoskohtaisia makroja.",
-      "record": {
-        "id": "fineli-30-release-20",
-        "name": "RUOKASUOLA, JODIOITU",
-        "sourceUrl": "https://fineli.fi/fineli/fi/elintarvikkeet/30",
-        "retrievedAt": "2026-11-12",
-        "licence": "THL Fineli Release 20, CC BY 4.0",
-        "state": "IND",
-        "basis": "per100g-edible",
-        "carbohydrateDefinition": "EU_AVAILABLE",
-        "per100g": {
-          "carbohydrate": 0,
-          "fibre": 0,
-          "polyols": 0,
-          "protein": 0.63,
-          "fat": 0
-        },
-        "polyolsSourceVerified": true,
-        "polyolsEvidence": "Fineli Release 20 SUGOH -arvo kiinnitetyssä lähdepoiminnassa."
-      },
-      "gramsPerUnit": 6.5,
-      "conversionEvidence": "Fineli Release 20 #30, portion_mass_g TL."
-    },
-    {
-      "amount": 0.25,
-      "unit": "tl",
-      "item": "jauhettua mustapippuria",
-      "state": "DRIE",
-      "matchEvidence": "Fineli Release 20 #11177 MUSTAPIPPURI. Ainesosan yleinen koostumus.",
-      "edibleFraction": 1,
-      "edibleEvidence": "Määrä kuvaa syötävää tai reseptissä käytettävää osaa.",
-      "retainedFraction": 1,
-      "retentionEvidence": "Laskennassa annoksiin jaetaan käytetty aines; haihtuva vesi ei muuta annoskohtaisia makroja.",
-      "record": {
-        "id": "fineli-11177-release-20",
-        "name": "MUSTAPIPPURI",
-        "sourceUrl": "https://fineli.fi/fineli/fi/elintarvikkeet/11177",
-        "retrievedAt": "2026-11-12",
-        "licence": "THL Fineli Release 20, CC BY 4.0",
-        "state": "DRIE",
-        "basis": "per100g-edible",
-        "carbohydrateDefinition": "EU_AVAILABLE",
-        "per100g": {
-          "carbohydrate": 38.31,
-          "fibre": null,
-          "polyols": null,
-          "protein": 10.9,
-          "fat": 3.3
-        },
-        "polyolsSourceVerified": false
-      },
-      "gramsPerUnit": 2,
-      "conversionEvidence": "Fineli Release 20 #11177, portion_mass_g TL."
-    },
-    {
-      "amount": 60,
-      "unit": "g",
-      "item": "pekaanipähkinöitä",
-      "state": "RAW",
-      "matchEvidence": "Fineli Release 20 #33095 PÄHKINÄ, PEKAANIPÄHKINÄ. Ainesosan yleinen koostumus.",
-      "edibleFraction": 1,
-      "edibleEvidence": "Määrä kuvaa syötävää tai reseptissä käytettävää osaa.",
-      "retainedFraction": 1,
-      "retentionEvidence": "Laskennassa annoksiin jaetaan käytetty aines; haihtuva vesi ei muuta annoskohtaisia makroja.",
-      "record": {
-        "id": "fineli-33095-release-20",
-        "name": "PÄHKINÄ, PEKAANIPÄHKINÄ",
-        "sourceUrl": "https://fineli.fi/fineli/fi/elintarvikkeet/33095",
-        "retrievedAt": "2026-11-12",
-        "licence": "THL Fineli Release 20, CC BY 4.0",
-        "state": "RAW",
-        "basis": "per100g-edible",
-        "carbohydrateDefinition": "EU_AVAILABLE",
-        "per100g": {
-          "carbohydrate": 4.43,
-          "fibre": 9.6,
-          "polyols": null,
-          "protein": 9.17,
-          "fat": 71.97
-        },
-        "polyolsSourceVerified": false
+        }
       }
     },
     {
-      "amount": 150,
-      "unit": "g",
-      "item": "maustamatonta soijajogurttia",
-      "state": "Lähde tai vastaavuus vahvistamatta",
-      "matchEvidence": "Täsmällistä, valmistustapaa ja ainesmuotoa vastaavaa ravintotietuetta ei vahvistettu."
+      "item": "suolaa",
+      "amount": 0.75,
+      "unit": "tl",
+      "state": "excluded",
+      "matchEvidence": "Salt contains none of the four macronutrients.",
+      "edibleFraction": 1,
+      "edibleEvidence": "Ingredient basis is the documented edible amount",
+      "retainedFraction": 1,
+      "retentionEvidence": "All ingredient mass is included; no discarded cooking liquid or fat",
+      "excludedReason": "Salt",
+      "omissionImpactUpperBoundPerServing": {
+        "kcal": 0,
+        "netCarbohydrate": 0,
+        "totalCarbohydrate": 0,
+        "protein": 0,
+        "fat": 0
+      },
+      "omissionImpactEvidence": "Contains no carbohydrate, fibre, polyols, protein or fat."
     },
     {
+      "item": "jauhettua mustapippuria",
+      "amount": 0.25,
+      "unit": "tl",
+      "state": "as listed in AFCD: Pepper, black, ground",
+      "matchEvidence": "AFCD Pepper, black, ground.",
+      "gramsPerUnit": 2,
+      "conversionEvidence": "Estimated mass of this kitchen measure: 1 tl = 2 g. Estimated household measure, not weighed.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "afcd-F006618-release-3",
+        "name": "Pepper, black, ground",
+        "sourceUrl": "https://www.foodstandards.gov.au/science-data/monitoringnutrition/afcd",
+        "retrievedAt": "2026-10-24",
+        "licence": "FSANZ AFCD Release 3; CC BY-SA 3.0 Australia; Australian data limitation applies",
+        "state": "as listed in AFCD: Pepper, black, ground",
+        "basis": "per100g-as-sold",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "AFCD paired available carbohydrate with/without sugar alcohols",
+        "per100g": {
+          "carbohydrate": 38.6,
+          "fibre": 25.3,
+          "polyols": 0,
+          "protein": 10.4,
+          "fat": 3.3
+        }
+      }
+    },
+    {
+      "item": "pekaanipähkinöitä",
+      "amount": 60,
+      "unit": "g",
+      "state": "raw-fineli-33095",
+      "matchEvidence": "PÄHKINÄ, PEKAANIPÄHKINÄ + AFCD F006111 polyol reference: Fineli 33095 leaves polyols blank. AFCD Release 3 F006111 (Nut, pecan, raw, unsalted) reports the same available carbohydrate with and without sugar alcohols, a difference of 0 g/100 g, and is used as the polyol reference for this food. Carbohydrate, fibre, protein and fat are Fineli 33095 values.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "fineli-33095-with-afcd-F006111-polyol-2027-01-01",
+        "name": "PÄHKINÄ, PEKAANIPÄHKINÄ + AFCD F006111 polyol reference",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/33095",
+        "retrievedAt": "2027-01-01",
+        "licence": "THL, Fineli Release 20, CC BY 4.0; FSANZ AFCD Release 3, CC BY-SA 3.0 Australia, for the polyol reference",
+        "state": "raw-fineli-33095",
+        "basis": "per100g-edible",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli 33095 leaves polyols blank. AFCD Release 3 F006111 (Nut, pecan, raw, unsalted) reports the same available carbohydrate with and without sugar alcohols, a difference of 0 g/100 g, and is used as the polyol reference for this food. Carbohydrate, fibre, protein and fat are Fineli 33095 values.",
+        "per100g": {
+          "carbohydrate": 4.43,
+          "fibre": 9.6,
+          "polyols": 0,
+          "protein": 9.17,
+          "fat": 71.97
+        }
+      }
+    },
+    {
+      "item": "maustamatonta soijajogurttia",
+      "amount": 150,
+      "unit": "g",
+      "state": "Natural, unflavoured cultured soy yoghurt with slight sweetening",
+      "matchEvidence": "Yoghurt, soy based, natural + Fineli 31525 polyol reference: The source reports available carbohydrate without an aggregate polyol value. Fineli Release 20 31525 (plain fermented soy snack) reports polyols 0 g/100 g and is used as the polyol reference for this food. All other values are from the source record.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "ausnut-2023-F009879-with-fineli-31525-polyol-2027-01-01",
+        "name": "Yoghurt, soy based, natural + Fineli 31525 polyol reference",
+        "sourceUrl": "https://www.foodstandards.gov.au/science-data/food-nutrient-databases/ausnut/data-files",
+        "retrievedAt": "2026-11-18",
+        "licence": "FSANZ AUSNUT 2023 published direct nutrient profiles",
+        "state": "Natural, unflavoured cultured soy yoghurt with slight sweetening",
+        "basis": "per100g-as-sold",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "The source reports available carbohydrate without an aggregate polyol value. Fineli Release 20 31525 (plain fermented soy snack) reports polyols 0 g/100 g and is used as the polyol reference for this food. All other values are from the source record.",
+        "per100g": {
+          "carbohydrate": 3.8,
+          "fibre": 0,
+          "polyols": 0,
+          "protein": 5,
+          "fat": 4.2
+        }
+      }
+    },
+    {
+      "item": "sitruunamehua",
       "amount": 1,
       "unit": "rkl",
-      "item": "sitruunamehua",
       "state": "MASH",
-      "matchEvidence": "Fineli Release 20 #11557 TÄYSMEHU, SITRUUNATÄYSMEHU, LAIMENTAMATON. Ainesosan yleinen koostumus.",
+      "matchEvidence": "Fineli 11557 TÄYSMEHU, SITRUUNATÄYSMEHU, LAIMENTAMATON. Undiluted lemon juice.",
+      "gramsPerUnit": 15,
+      "conversionEvidence": "Fineli portion mass: 1 rkl = 15 g. Estimated household measure, not weighed.",
       "edibleFraction": 1,
-      "edibleEvidence": "Määrä kuvaa syötävää tai reseptissä käytettävää osaa.",
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
       "retainedFraction": 1,
-      "retentionEvidence": "Laskennassa annoksiin jaetaan käytetty aines; haihtuva vesi ei muuta annoskohtaisia makroja.",
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
       "record": {
         "id": "fineli-11557-release-20",
         "name": "TÄYSMEHU, SITRUUNATÄYSMEHU, LAIMENTAMATON",
-        "sourceUrl": "https://fineli.fi/fineli/fi/elintarvikkeet/11557",
-        "retrievedAt": "2026-11-12",
-        "licence": "THL Fineli Release 20, CC BY 4.0",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/11557",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
         "state": "MASH",
         "basis": "per100g-edible",
         "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 1.6,
+          "FIBT": 0.1,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
         "per100g": {
           "carbohydrate": 1.6,
           "fibre": 0.1,
           "polyols": 0,
           "protein": 0.31,
           "fat": 0
-        },
-        "polyolsSourceVerified": true,
-        "polyolsEvidence": "Fineli Release 20 SUGOH -arvo kiinnitetyssä lähdepoiminnassa."
-      },
-      "gramsPerUnit": 15,
-      "conversionEvidence": "Fineli Release 20 #11557, portion_mass_g RKL."
+        }
+      }
     },
     {
+      "item": "hienoksi raastettua sitruunankuorta",
       "amount": 1,
       "unit": "tl",
-      "item": "hienoksi raastettua sitruunankuorta",
-      "state": "Lähde tai vastaavuus vahvistamatta",
-      "matchEvidence": "Täsmällistä, valmistustapaa ja ainesmuotoa vastaavaa ravintotietuetta ei vahvistettu."
+      "state": "Fresh raw lemon zest from an ordinary lemon",
+      "matchEvidence": "Lemon peel + AFCD F005172 polyol reference: The source reports available carbohydrate without an aggregate polyol value. AFCD Release 3 F005172 (Lemon peel, raw) reports the same available carbohydrate with and without sugar alcohols and is used as the polyol reference for this food. All other values are from the source record.",
+      "gramsPerUnit": 2,
+      "conversionEvidence": "Mass set for this recipe: 1 tl = 2 g. Estimated household measure, not weighed.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "matvaretabellen-lemon-peel-with-afcd-F005172-polyol-2027-01-01",
+        "name": "Lemon peel + AFCD F005172 polyol reference",
+        "sourceUrl": "https://www.matvaretabellen.no/en/lemon-peel/",
+        "retrievedAt": "2026-11-18",
+        "licence": "Matvaretabellen, Norwegian Food Safety Authority and University of Oslo published food profile",
+        "state": "Fresh raw lemon zest from an ordinary lemon",
+        "basis": "per100g-edible",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "The source reports available carbohydrate without an aggregate polyol value. AFCD Release 3 F005172 (Lemon peel, raw) reports the same available carbohydrate with and without sugar alcohols and is used as the polyol reference for this food. All other values are from the source record.",
+        "per100g": {
+          "carbohydrate": 5.4,
+          "fibre": 11,
+          "polyols": 0,
+          "protein": 1.5,
+          "fat": 0.3
+        }
+      }
     }
-  ],
-  "publicationStatus": "WITHHELD_SOURCE_INCOMPLETE",
-  "withholdingReason": "myskikurpitsaa ilman kuorta ja siemeniä: lähde puuttuu. jauhettua mustapippuria: kuitu, polyolit puuttuu Finelin tietueesta 11177. pekaanipähkinöitä: polyolit puuttuu Finelin tietueesta 33095. maustamatonta soijajogurttia: lähde puuttuu. hienoksi raastettua sitruunankuorta: lähde puuttuu."
+  ]
 }

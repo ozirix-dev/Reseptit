@@ -11,10 +11,10 @@ difficulty: "helppo"
 main_ingredient: ["myskikurpitsa","ruusukaali","valkoinen papu"]
 cooking_method: ["uunissa paistaminen"]
 tags: []
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 24.22
+carbs_total_per_serving_g: 34.45
+protein_per_serving_g: 13.22
+fat_per_serving_g: 20.6
 image:
   src: "paaruoat/papu-myskikurpitsapelti.webp"
   alt: "Paahdettua myskikurpitsaa, ruusukaalia, valkopapuja ja pekaanipähkinöitä pellillä, vaalea kastike vieressä"

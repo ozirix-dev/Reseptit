@@ -71,6 +71,11 @@ ingredients:
 source_language: fi
 translation_of: paahtopaistileipa-piparjuurikastikkeella
 source_recipe: reseptit/alkuruoat/paahtopaistileipa-piparjuurikastikkeella.md
+carbs_net_per_serving_g: 22.7
+carbs_total_per_serving_g: 28.8
+protein_per_serving_g: 23.49
+fat_per_serving_g: 19.98
+
 ---
 
 # แซนด์วิชเปิดหน้าเนื้ออบกับซอสฮอร์สแรดิช

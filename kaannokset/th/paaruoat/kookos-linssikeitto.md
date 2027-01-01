@@ -15,10 +15,10 @@ main_ingredient:
 cooking_method:
 - keittäminen
 tags: []
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 29.87
+carbs_total_per_serving_g: 35.43
+protein_per_serving_g: 13.92
+fat_per_serving_g: 21.74
 image:
   src: paaruoat/kookos-linssikeitto.webp
   alt: ซุปกะทิถั่วเลนทิลสีส้มเนื้อเนียนในชาม

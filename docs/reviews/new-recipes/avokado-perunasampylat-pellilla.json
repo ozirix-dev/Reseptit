@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "avokado-perunasampylat-pellilla",
   "source_path": "reseptit/leivonnaiset/avokado-perunasampylat-pellilla.md",
-  "source_sha256": "777149a4f8008a9720b03e371d59e4977469e8d74596e02fb8096d54e04278ee",
+  "source_sha256": "16b806a619b3fe7ea21e8aaae0901eb6df3399b197cdffe71d5adacaa7c50838",
   "decision": "approved",
   "reviewed_by": "Codex – kirjallinen toimituksellinen katselmointi",
   "reviewed_at": "2026-11-17",
@@ -37,7 +37,7 @@
     },
     "nutrition": {
       "status": "pass",
-      "notes": "Seitsemän ainesriviä sidottiin reseptin mittoihin ja Fineli Release 20 -lähteisiin. Leivinjauheen polyolitieto on tuntematon, joten julkiset makrot jätetään tyhjiksi."
+      "notes": "Makroarvot ovat yleisiin elintarviketietoihin perustuvia arvioita, eivät varmennettuja tuotearvoja. Laskelma ja arvio päivitettiin 2027-01-01."
     },
     "glycemic": {
       "status": "unavailable",
@@ -52,5 +52,15 @@
     "image_sha256": "982ef4c0b2f64de44cf2c0eb6a1aaac1b0ee761d479888daeb1100d55d137440",
     "image_review": "Havainnekuvassa on kuusi pellillä paistettua seesamipintaista sämpylää, joista yksi on avattu.",
     "physical_cook_test": false
+  },
+  "nutrition_update": {
+    "reviewed_at": "2027-01-01",
+    "reviewer": "Claude-arvioagentti, ei muutoksen tekijä; käynnistetty tekijän istunnosta",
+    "url": "https://github.com/ozirix-dev/Reseptit/pull/1265#issuecomment-8275932267",
+    "head": "c6beda886c0a2e89288f56c47e6482a9e5c12422",
+    "decision": "PUBLISH_ESTIMATES",
+    "scope": "Neljä makrokenttää ja niihin liittyvä huomautus. Muut tarkistukset säilyvät aiemman arvion mukaisina. Aiempi päätös arvojen pidättämisestä korvautuu.",
+    "calculation_sha256": "981c379200ad6917e04f2543722289e58335e99fae4e0b1116838c6f2ff4e87f",
+    "previous_source_sha256": "777149a4f8008a9720b03e371d59e4977469e8d74596e02fb8096d54e04278ee"
   }
 }

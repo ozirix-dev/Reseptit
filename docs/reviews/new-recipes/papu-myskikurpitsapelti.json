@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "papu-myskikurpitsapelti",
   "source_path": "reseptit/paaruoat/papu-myskikurpitsapelti.md",
-  "source_sha256": "a481fe9a2506376d8b673dd79eb69b60085ad9e07affbf56e49e14b832a043c8",
+  "source_sha256": "cd4bc7d6812c938e67060dc5f517cb8d647924823fcb3f7282c4b8a0e2fb4975",
   "decision": "approved",
   "reviewed_by": "Codex – kirjallinen toimituksellinen katselmointi",
   "reviewed_at": "2026-11-12",
@@ -36,7 +36,7 @@
     },
     "nutrition": {
       "status": "pass",
-      "notes": "myskikurpitsaa ilman kuorta ja siemeniä: lähde puuttuu. jauhettua mustapippuria: kuitu, polyolit puuttuu Finelin tietueesta 11177. pekaanipähkinöitä: polyolit puuttuu Finelin tietueesta 33095. maustamatonta soijajogurttia: lähde puuttuu. hienoksi raastettua sitruunankuorta: lähde puuttuu."
+      "notes": "Makroarvot ovat yleisiin elintarviketietoihin perustuvia arvioita, eivät varmennettuja tuotearvoja. Laskelma ja arvio päivitettiin 2027-01-01."
     },
     "glycemic": {
       "status": "unavailable",
@@ -50,6 +50,16 @@
     "image_review": "Paahdettua myskikurpitsaa, ruusukaalia, valkopapuja ja pekaanipähkinöitä pellillä, vaalea kastike vieressä",
     "image_method": "Built-in ImageGen",
     "image_prompt": "Create one original realistic Finnish cookbook photograph of oven roasted crescent slices of orange butternut squash, halved browned Brussels sprouts, white butter beans and pecans on a baking tray with lemon soy yogurt sauce served alongside. Wide landscape hero framing, dish centered with clear edges, natural window light on a warm neutral surface, accurate home-cooked texture. Show only this finished recipe with no text, graphics, branding, people, hands or unlisted garnishes.",
-    "nutrition_calculation_sha256": "67ea9742e0765682a9fc66283f14c89cc477d28636c003c286e1ca63494cf0a0"
+    "nutrition_calculation_sha256": "8f85350aca97363c614a5b1aeb883d8b5963f03d0c41b82a27501c3d4c6a3ba7"
+  },
+  "nutrition_update": {
+    "reviewed_at": "2027-01-01",
+    "reviewer": "Claude-arvioagentti, ei muutoksen tekijä; käynnistetty tekijän istunnosta",
+    "url": "https://github.com/ozirix-dev/Reseptit/pull/1265#issuecomment-8275932267",
+    "head": "c6beda886c0a2e89288f56c47e6482a9e5c12422",
+    "decision": "PUBLISH_ESTIMATES",
+    "scope": "Neljä makrokenttää ja niihin liittyvä huomautus. Muut tarkistukset säilyvät aiemman arvion mukaisina. Aiempi päätös arvojen pidättämisestä korvautuu.",
+    "calculation_sha256": "8f85350aca97363c614a5b1aeb883d8b5963f03d0c41b82a27501c3d4c6a3ba7",
+    "previous_source_sha256": "a481fe9a2506376d8b673dd79eb69b60085ad9e07affbf56e49e14b832a043c8"
   }
 }

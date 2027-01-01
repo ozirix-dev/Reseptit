@@ -56,6 +56,11 @@ ingredients:
 source_language: fi
 translation_of: avokado-perunasampylat
 source_recipe: reseptit/leivonnaiset/avokado-perunasampylat.md
+carbs_net_per_serving_g: 5.42
+carbs_total_per_serving_g: 6.59
+protein_per_serving_g: 4.16
+fat_per_serving_g: 7.02
+
 ---
 
 # ขนมปังก้อนมันฝรั่งกับอะโวคาโด

@@ -52,6 +52,11 @@ image:
   alt: Sesame-topped avocado and potato rolls on a baking tray, with one cut open.
   width: 1600
   height: 900
+carbs_net_per_serving_g: 7.01
+carbs_total_per_serving_g: 8.29
+protein_per_serving_g: 2.83
+fat_per_serving_g: 4.94
+
 ---
 
 # Tray-baked avocado and potato rolls

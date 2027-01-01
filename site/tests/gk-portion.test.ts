@@ -385,16 +385,16 @@ test("a standalone carbohydrate estimate requires a proved zero bound on every o
 });
 
 test("a missing polyol value is safe only when normalization yields available carbohydrate", async (t) => {
-  const id = "uuniriisipuuro";
+  const id = "kaurakeksit";
   const calculationPath = path.join("docs/nutrition/calculations", id + ".json");
   const [reviews, markdown, raw] = await Promise.all([
     loadReviewedPortions(root),
-    readFile(path.join(root, "reseptit/aamupalat", id + ".md"), "utf8"),
+    readFile(path.join(root, "reseptit/jalkiruoat", id + ".md"), "utf8"),
     readFile(path.join(root, calculationPath), "utf8"),
   ]);
   const review = reviews[id];
   const { portion } = await projectPortionEvidence(root, id, markdown, review);
-  assert.deepEqual(portion.availableCarbs, { min: 44.15, max: 44.15 });
+  assert.deepEqual(portion.availableCarbs, { min: 8.94, max: 8.94 });
   assert.deepEqual(portion.driver, { ingredientIndex: 1, coversMajority: true });
   assert.equal(portion.verbal, undefined);
 
@@ -403,7 +403,7 @@ test("a missing polyol value is safe only when normalization yields available ca
   const file = path.join(fixture, calculationPath);
   await mkdir(path.dirname(file), { recursive: true });
   const evidence = JSON.parse(raw);
-  evidence.ingredients[1].record.carbohydrateDefinition = "EU_TOTAL_INCLUDING_POLYOLS";
+  evidence.ingredients[3].record.carbohydrateDefinition = "EU_TOTAL_INCLUDING_POLYOLS";
   const changed = JSON.stringify(evidence);
   await writeFile(file, changed, "utf8");
   await assert.rejects(projectPortionEvidence(fixture, id, markdown, {
@@ -485,14 +485,7 @@ test("manufacturer-label carbohydrates do not become standalone available carboh
 test("reviewed standalone composition uses its pinned historical input without releasing macro or GL data", async () => {
   const reviews = await loadReviewedPortions(root);
   for (const [id, category, expected] of [
-    ["mustikka-jogurttijaatelo", "jalkiruoat", 15.01],
-    ["parmesaani-lyttyperunat", "alkuruoat", 23.37],
     ["makea-banaanimunakas", "aamupalat", 32.43],
-    ["piparkakkulatte-hunajalla", "aamupalat", 15.75],
-    ["paahtopaistileipa-piparjuurikastikkeella", "alkuruoat", 22.7],
-    ["porkkanaletut", "paaruoat", 51.03],
-    ["kookos-linssikeitto", "paaruoat", 29.87],
-    ["papu-myskikurpitsapelti", "paaruoat", 24.22],
     ["uunibataatit-fetalla", "paaruoat", 47.01],
   ] as const) {
     const markdown = await readFile(path.join(root, "reseptit", category, id + ".md"), "utf8");
@@ -513,13 +506,35 @@ test("reviewed standalone composition uses its pinned historical input without r
     await assert.rejects(projectPortionEvidence(root, id, markdown, {
       ...review, wholeCarbohydrateOnly: { compositionMatches: [match, match] },
     }), /invalid reviewed portion composition indices/);
+  }
+});
+
+test("complete macro calculations keep the previously reviewed serving carbohydrate without releasing GL data", async () => {
+  const reviews = await loadReviewedPortions(root);
+  for (const [id, category, expected] of [
+    ["mustikka-jogurttijaatelo", "jalkiruoat", 15.01],
+    ["parmesaani-lyttyperunat", "alkuruoat", 23.37],
+    ["piparkakkulatte-hunajalla", "aamupalat", 15.75],
+    ["paahtopaistileipa-piparjuurikastikkeella", "alkuruoat", 22.7],
+    ["porkkanaletut", "paaruoat", 51.03],
+    ["kookos-linssikeitto", "paaruoat", 29.87],
+    ["papu-myskikurpitsapelti", "paaruoat", 24.22],
+    ["uuniriisipuuro", "aamupalat", 44.15],
+    ["avokado-perunasampylat", "leivonnaiset", 5.42],
+    ["avokado-perunasampylat-pellilla", "leivonnaiset", 7.01],
+  ] as const) {
+    const markdown = await readFile(path.join(root, "reseptit", category, id + ".md"), "utf8");
+    const review = reviews[id];
+    assert.equal(review.wholeCarbohydrateOnly, undefined, id);
+    const { portion } = await projectPortionEvidence(root, id, markdown, review);
+    assert.deepEqual(portion.availableCarbs, { min: expected, max: expected }, id);
+    assert.equal(portion.verbal, undefined, id);
+    assert.equal(originalGlycemicLoadCategory(undefined, portion), null, id);
+    await assert.rejects(projectPortionEvidence(root, id, markdown, { ...review, nutritionSha256: "0".repeat(64) }),
+      /nutrition evidence changed and requires review/);
     if (id === "porkkanaletut") {
       assert.equal(portion.ingredientPortion?.declaredCarbsGPerServing, 7.125);
       assert.match(portion.ingredientPortion?.source ?? "", /^https:\/\/apetit\.fi\//);
-      const unbounded = structuredClone(review);
-      const oil = unbounded.wholeCarbohydrateOnly!.compositionMatches!.find(row => row.excludedReason)!;
-      oil.omissionImpactUpperBoundPerServing!.totalCarbohydrate = 0.1;
-      await assert.rejects(projectPortionEvidence(root, id, markdown, unbounded), /requires evidence for every ingredient/);
     }
   }
 });

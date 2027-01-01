@@ -2,7 +2,7 @@
   "schema_version": 1,
   "recipe_id": "banaani-maapahkinavoimuffinit",
   "source_path": "reseptit/leivonnaiset/banaani-maapahkinavoimuffinit.md",
-  "source_sha256": "86e6e6921dcfe02d08832b1ec71bd677dd93fe3b7d1874522db00e34f471c488",
+  "source_sha256": "ea8266ef51122729e602ec50264e477d7deec4524794d77d8678fb53ef4ef469",
   "decision": "approved",
   "reviewed_by": "Kokki-Codex",
   "reviewed_at": "2026-11-25",
@@ -47,29 +47,29 @@
         "path": "reseptit/leivonnaiset/banaani-maapahkinavoimuffinit.md",
         "language": "fi",
         "slug": "banaani-maapahkinavoimuffinit",
-        "sha256": "86e6e6921dcfe02d08832b1ec71bd677dd93fe3b7d1874522db00e34f471c488",
-        "semantic_sha256": "4a28b67f3bf6daea902fad9f04e044cbe6e242f2856f866a966aac03e98599a4"
+        "sha256": "ea8266ef51122729e602ec50264e477d7deec4524794d77d8678fb53ef4ef469",
+        "semantic_sha256": "0accab82cd628ebb788e27bb11af0f4647a0c393e9682908769e162d52fb4e79"
       },
       {
         "path": "kaannokset/en/leivonnaiset/banaani-maapahkinavoimuffinit.md",
         "language": "en",
         "slug": "banaani-maapahkinavoimuffinit-en",
-        "sha256": "624fee198e3568a80d0e1c2fedcac4ccb5ee2282b61aec918aa1d75111f10839",
-        "semantic_sha256": "0f9a579e03ab4a07926cba9abc88610833ed97cc04f790b440e27a752378f82a"
+        "sha256": "75670c0211e03309c82d9200ead93a98bf5a7ebc346b9f7728b1ec23906f376c",
+        "semantic_sha256": "b8293132b156441091ae4f18590546c187f641dedacda1729d71247ebd4c0f08"
       },
       {
         "path": "kaannokset/sv/leivonnaiset/banaani-maapahkinavoimuffinit.md",
         "language": "sv",
         "slug": "banaani-maapahkinavoimuffinit-sv",
-        "sha256": "469a9330f1a495145113eb829cf59678aec05bdfbb1823126183f3b4347c7f79",
-        "semantic_sha256": "e6ff51d5616676bed22f0870082ead2f50eb97fc0ac55396e852d32b4fc1c78b"
+        "sha256": "bbd8ed739d0b3ea6610ad12c0bd94a97119a07ca8012530ca8df6103e3d5ed64",
+        "semantic_sha256": "a26556761831fef28ceda7a42d184bee809bd0be5ae49777b0e0675729ddfc1a"
       },
       {
         "path": "kaannokset/th/leivonnaiset/banaani-maapahkinavoimuffinit.md",
         "language": "th",
         "slug": "banaani-maapahkinavoimuffinit-th",
-        "sha256": "7765d81a7d32f82457680a22e0958fd094cfa8f4dfc711f07ab6a934a8bcbd43",
-        "semantic_sha256": "40bf3e35f89be7507a9c119560c8aa866d6099dea887726f62c8ed922327986c"
+        "sha256": "bd4e0c2ae11923610610f6ecee9311ae4d15e9e3b852fc8733224256aea46ddb",
+        "semantic_sha256": "38add2f0e720217b9f1dde6c67193211dfd74bcf17d95e95e409070fbf0b1235"
       }
     ],
     "final_independent_delta": "pending"
@@ -97,7 +97,7 @@
     },
     "nutrition": {
       "status": "pass",
-      "notes": "Makeuttamattoman mantelijuoman, jogurtin ja maapähkinävoin tuoteskenaario tarkistettava."
+      "notes": "Makroarvot ovat yleisiin elintarviketietoihin perustuvia arvioita, eivät varmennettuja tuotearvoja. Laskelma ja arvio päivitettiin 2027-01-01."
     },
     "glycemic": {
       "status": "unavailable",
@@ -109,5 +109,15 @@
     "reviewed_at": "2026-11-25",
     "scope": "FI, EN, SV ja TH. Aiempi Chat-2:n sisältökatselmointi ja ehdokkaan kielisidosten vertailu. Lopullinen riippumaton delta odottaa PR-katselmointia.",
     "findings": []
+  },
+  "nutrition_update": {
+    "reviewed_at": "2027-01-01",
+    "reviewer": "Claude-arvioagentti, ei muutoksen tekijä; käynnistetty tekijän istunnosta",
+    "url": "https://github.com/ozirix-dev/Reseptit/pull/1265#issuecomment-8275932267",
+    "head": "c6beda886c0a2e89288f56c47e6482a9e5c12422",
+    "decision": "PUBLISH_ESTIMATES",
+    "scope": "Neljä makrokenttää ja niihin liittyvä huomautus. Muut tarkistukset säilyvät aiemman arvion mukaisina. Aiempi päätös arvojen pidättämisestä korvautuu.",
+    "calculation_sha256": "6d848b8365b97177dfb618109f51e2d87a05855bfeef2836c5aa81d5879ecd7b",
+    "previous_source_sha256": "86e6e6921dcfe02d08832b1ec71bd677dd93fe3b7d1874522db00e34f471c488"
   }
 }
