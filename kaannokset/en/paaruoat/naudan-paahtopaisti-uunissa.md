@@ -25,21 +25,21 @@ image:
 ingredients:
 - amount: 1000
   unit: g
-  item: roast beef, an intact whole piece of meat
+  item: beef roasting joint, one intact whole piece
 - amount: 12
   unit: g
   item: rapeseed oil
-  note: to the pan
+  note: for the pan
 - amount: 10
   unit: g
   item: unsalted butter
-  note: to the pan
+  note: for the pan
 - amount: 10
   unit: g
   item: salt
 - amount: 2
   unit: g
-  item: ground black pepper
+  item: coarsely ground black pepper
 - amount: 12
   unit: g
   item: garlic
@@ -47,7 +47,7 @@ ingredients:
 - amount: 4
   unit: g
   item: fresh thyme
-  note: branches are removed before slicing
+  note: remove the sprigs before slicing
 source_language: fi
 translation_of: naudan-paahtopaisti-uunissa
 source_recipe: reseptit/paaruoat/naudan-paahtopaisti-uunissa.md
@@ -57,20 +57,20 @@ source_recipe: reseptit/paaruoat/naudan-paahtopaisti-uunissa.md
 
 ## Description
 
-Brown the whole roast beef in a pan and cook it in a moderate oven using a cooking gauge. Cut in half and serve warm or cool the roast for loaves.
+Brown a whole beef joint in a pan, then roast it gently in the oven using a meat thermometer. Slice it against the grain and serve warm, or chill it for sandwiches.
 
 ## Instructions
 
-1. Preheat the oven to 125°C with constant heat. Dry the surface of an intact whole piece of meat with a paper towel and rub salt and black pepper on the surface.
-2. Heat the rapeseed oil in a pan and brown the roast all over, including the ends. At the end, add butter, crushed garlic cloves and thyme. Grease the surface of the roast for a while with pan grease.
-3. Transfer the roast to the baking dish. Insert the tip of the thermometer into the center of the thickest part. Bake on the middle level of the oven until the thermometer reads at least 63 °C. You can set aside 1½–2½ hours for a roast of about one kilo. The shape and starting temperature affect the time.
-4. Let rest loosely covered for about 15-20 minutes before cutting. Remove the thyme sprigs and cut the meat crosswise into thin slices.
-5. If you serve the roast cold, after it has rested, transfer it to a clean shallow container and cool it immediately in the refrigerator. You can use clean utensils to divide a thick roast into smaller pieces to speed up cooling. Only cut the thin slices after the meat has cooled.
+1. Preheat the oven to 125 °C using top and bottom heat. Pat the surface of the intact joint dry with paper towels and rub it with the salt and black pepper.
+2. Heat the rapeseed oil in a pan and brown the joint all over, including the ends. Towards the end, add the butter, crushed garlic cloves and thyme. Baste the joint briefly with the fat in the pan.
+3. Transfer the joint to an oven dish. Insert the tip of a meat thermometer into the centre of the thickest part. Roast on the middle rack until the thermometer reads at least 63 °C. Allow 1½–2½ hours for a joint of about one kilo. The shape and starting temperature affect the time.
+4. Leave to rest, loosely covered, for about 15–20 minutes before slicing. Remove the thyme sprigs and slice the meat thinly against the grain.
+5. If you are serving the beef cold, transfer it after resting to a clean, shallow container and chill it in the fridge without delay. You can use clean utensils to divide a thick joint into smaller pieces so that it cools faster. Cut thin slices only once the meat has cooled.
 
 ## Notes
 
-- Contains milk. Use whole, whole cut roast beef. Wash hands, utensils and cutting board that have touched raw meat before handling cooked meat. [The Food Agency's meat handling instructions](https://www.ruokavirasto.fi/elintarvikkeet/ohjeita-kuluttajille/kasittely-ja-sailyttaminen/hygienia-kotikeittiossa/liha/)
-- The gauge target of 63 °C for a roast beef and a rest of at least three minutes are based on FoodSafety.gov guidelines. If meat is recommended for the diner, prepare a portion cooked all over. [Cooking temperatures](https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures)
-- Oven temperature, browning and slicing are based on the corresponding roasting instructions. [Heart sign](https://ammattilaiset.sydanmerkki.fi/resepti/paahtopaisti) · [Champion](https://www.valio.fi/reseptit/paahtopaisti-ja-piparjuurismetana/)
-- You can make a cold roast beef [horseradish rye bread](https://ozirix-dev.github.io/Reseptit/paahtopaistileipa-piparjuurikastikkeella/) or [filled oat bran bun](https://ozirix-dev.github.io/Reseptit/paahtopaistileivat-kauralesesampyloilla/).
-- The image is a perception image made with artificial intelligence.
+- Contains milk. Use an intact beef joint that has been cut as one whole piece. Wash your hands, utensils and cutting board after they have touched raw meat and before handling cooked meat. [The Finnish Food Authority's guidance on handling meat](https://www.ruokavirasto.fi/elintarvikkeet/ohjeita-kuluttajille/kasittely-ja-sailyttaminen/hygienia-kotikeittiossa/liha/)
+- The 63 °C thermometer target for a whole beef joint and the rest of at least three minutes are based on FoodSafety.gov guidance. If someone has been advised to eat thoroughly cooked meat, prepare them a portion that is cooked all the way through. [Cooking temperatures](https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures)
+- The oven temperature, browning and slicing are based on similar roast beef recipes. [Sydänmerkki](https://ammattilaiset.sydanmerkki.fi/resepti/paahtopaisti) · [Valio](https://www.valio.fi/reseptit/paahtopaisti-ja-piparjuurismetana/)
+- Use cold roast beef for [a rye bread sandwich with horseradish](https://ozirix-dev.github.io/Reseptit/paahtopaistileipa-piparjuurikastikkeella/) or [a filled oat bran roll](https://ozirix-dev.github.io/Reseptit/paahtopaistileivat-kauralesesampyloilla/).
+- AI-generated illustration.

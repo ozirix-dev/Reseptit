@@ -2416,9 +2416,9 @@
     "wholeCarbohydrateOnly": {
       "localizedScopeSha256": {
         "fi": "5ee9cd4355b95e03e46b8508af7f1feb4300cc7b393e098ca28f69ace01894f0",
-        "en": "a5c3fec682952a280a4032c052ea28e885cf4dba15a46e9c5cd11e22dfdb05ef",
-        "sv": "1d137f1a4492b2259dc03142ad44faca2e50373699a164ed5d792b4d5ed5e9b6",
-        "th": "974c4a8b171310e32a0ca7502833545df0d4e7257b795f0dfd11cd8625293d74"
+        "en": "15949aadb48f6396a7636efda8f72ef9b3147d90a349ffb92294d9cd35791335",
+        "sv": "6a9c4555a4a3fcf34334336a61d1069e1caaa62b46933f168495e67a01188abe",
+        "th": "c4c37422aac3ee161e82eae6f69500cbddf7d1cf94eeac49e940b2d657357ba1"
       },
       "compositionMatches": [
         {
@@ -5182,9 +5182,9 @@
       },
       "localizedScopeSha256": {
         "fi": "f4d102ca671118d7074793116893fd21f02975804288813219cbc544ce1e1b70",
-        "en": "cb4253c9c54aa8fe1b4052c0c4445b0261299ac47ddda5e198bd2c807617f0c9",
-        "sv": "cae7557e8622f34272414fa0e0d81af9f0ad077eb9f105c422b2879ff43d18ba",
-        "th": "6e8e89fdf4867e792cb74360024e335cc3e2e13a3faaa5ea39be5e89bf7d22a3"
+        "en": "27b2ad9155ecf8ee6e68ab399d47377ae7d86cfe2f4fedec587459fc5c01158c",
+        "sv": "0e2ef150769bfc56fba805fed8b510f7d62a55a96e91496dd59df808630fc0d5",
+        "th": "ebdaaa531b118ea9924f3c4158d5bc19d5daf0f1ff04189ae9e27a98658f0557"
       }
     },
     "carbohydrateComparisonRecipeId": "paahtopaistileipa-piparjuurikastikkeella"

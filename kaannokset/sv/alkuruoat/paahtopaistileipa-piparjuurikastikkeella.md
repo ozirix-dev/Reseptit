@@ -22,7 +22,7 @@ tags:
 - voileipa
 image:
   src: alkuruoat/paahtopaistileipa-piparjuurikastikkeella.webp
-  alt: Två öppna rågbröd med rostbiff, pepparrotssås och saltgurka
+  alt: Två öppna rågbrödssmörgåsar med rostbiff, pepparrotssås och saltgurka
   width: 1600
   height: 900
 ingredients:
@@ -43,7 +43,7 @@ ingredients:
 - amount: 20
   unit: g
   item: riven färsk pepparrot
-  note: börja smaka med 12 gram, öka upp till 20 gram
+  note: börja med 12 g, smaka av och öka till högst 20 g totalt
 - amount: 10
   unit: g
   item: Dijonsenap
@@ -55,8 +55,8 @@ ingredients:
   item: ruccola
 - amount: 80
   unit: g
-  item: pickle
-  note: tunt skivad, låt rinna av
+  item: saltgurka
+  note: tunt skivad och avrunnen
 - amount: 40
   unit: g
   item: rödlök
@@ -64,7 +64,7 @@ ingredients:
 - amount: 15
   unit: g
   item: kapris
-  note: dränerad
+  note: avrunnen
 - amount: 1
   unit: g
   item: svartpeppar
@@ -77,19 +77,19 @@ source_recipe: reseptit/alkuruoat/paahtopaistileipa-piparjuurikastikkeella.md
 
 ## Beskrivning
 
-Kalla rostbiffskivor, pepparrotssmetanassås och ruccola sätts ihop till öppna rågbröd. Pickles, kapris och lök ger syra och crunch.
+Toppa rågbrödsskivor med kall rostbiff, pepparrotssås på smetana och ruccola. Saltgurka, kapris och lök ger syra och knaprighet.
 
 ## Gör så här
 
-1. Skära [mogen, kyld rostbiff](https://ozirix-dev.github.io/Reseptit/naudan-paahtopaisti-uunissa/) i tunna skivor och väg 240 g. Lägg fyra skivor rågbröd på tallrikar. Du kan rosta bottnarna lätt. Låt dem svalna innan de fylls.
-2. Blanda smetana, majonnäs, dijonsenap och citronsaft. Riv först 12 g pepparrot. Smaka av och tillsätt mer rivet om så önskas upp till max 20 gram. Krydda med svartpeppar.
-3. Skölj och torka ruccolan. Skiva den inlagda gurkan och rödlöken tunt. Häll av saltgurkan och kaprisen.
-4. Bred ut såsen på bottnarna och tillsätt ruccola. Vik 60 g rostbiff på varje brödbit. Avsluta med saltgurka, lök och kapris. Erbjud nu.
+1. Skär [tillagad, kyld rostbiff](https://ozirix-dev.github.io/Reseptit/naudan-paahtopaisti-uunissa/) i tunna skivor och väg upp 240 g. Lägg fyra skivor rågbröd på tallrikar. Du kan rosta bottnarna lätt. Låt dem svalna innan du lägger på fyllningen.
+2. Blanda smetana, majonnäs, dijonsenap och citronsaft. Riv först ner 12 g pepparrot. Smaka av och tillsätt mer riven pepparrot om du vill, upp till 20 g totalt. Krydda med svartpeppar.
+3. Skölj och torka ruccolan. Skiva saltgurkan och rödlöken tunt. Låt saltgurkan och kaprisen rinna av.
+4. Bred såsen på bottnarna och lägg på ruccola. Lägg 60 g rostbiff i lösa veck på varje smörgås. Toppa med saltgurka, lök och kapris. Servera genast.
 
 ## Anteckningar
 
-- Innehåller råg (gluten), mjölk, ägg och senap. Kontrollera förpackningsetiketterna på bröd och färdiga produkter.
-- Den totala tiden avser montering av färdiga sulor och moget kallt kött. Förvara steken och såsen i kylen tills den ska monteras.
-- Prova samma fyllningar [med en havreklirulle](https://ozirix-dev.github.io/Reseptit/paahtopaistileivat-kauralesesampyloilla/).
-- Rostbiff och pepparrotsmedley är baserad på en traditionell kombination. [Valios jämförelseguide](https://www.valio.fi/reseptit/paahtopaisti-ja-piparjuurismetana/) · [Rostbiff från Uotila som kallskuret](https://www.uotilat.fi/reseptit/paahtopaisti-leikkeleeksi)
-- Bilden är en perceptionsbild gjord med artificiell intelligens.
+- Innehåller råg (gluten), mjölk, ägg och senap. Kontrollera förpackningarna till brödet och de färdiga produkterna.
+- Den totala tiden gäller när du använder färdiga bottnar och tillagat, kallt kött. Förvara rostbiffen och såsen i kylen tills du lägger ihop smörgåsarna.
+- Prova samma fyllning [på en havreklifralla](https://ozirix-dev.github.io/Reseptit/paahtopaistileivat-kauralesesampyloilla/).
+- Rostbiff med pepparrotssmetana är en traditionell kombination. [Valios jämförelserecept](https://www.valio.fi/reseptit/paahtopaisti-ja-piparjuurismetana/) · [Uotilas rostbiff som pålägg](https://www.uotilat.fi/reseptit/paahtopaisti-leikkeleeksi)
+- AI-genererad illustration.
