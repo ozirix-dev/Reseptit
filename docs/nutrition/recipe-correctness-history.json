@@ -3524,18 +3524,13 @@
     ]
   },
   "kaannokset/sv/paaruoat/sichuan-hot-pot.md": {
-    "currentSha256": "9aeb160caab357a26f88b29d8b3d1cd1374d1a25a2df00b85a69193203ef29de",
+    "currentSha256": "a222830f570fa42c7a363a1a6f7d0825acf0386c335cf39e933acc6ea1557334",
     "historicalSha256": "beaa7a4222aa1c96a27419fe440ab42a9bf923cd3fc3d699252c1fc71b57a835",
     "inverseEdits": [
       [
         98,
         1,
         "- Vid bordet, använd separata tång för rått kött och ätpinnar för lagad mat. Buljongen ska inte lämnas att koka utan uppsikt.\n"
-      ],
-      [
-        94,
-        1,
-        "5. Koka nudlarna i buljongen enligt förpackningens anvisningar. Finhacka salladslöken och fördela i små dippskålar. Tillsätt lite kokande buljong från grytan i varje skål. Servera genast som dipp till den färdiglagade maten.\n"
       ],
       [
         91,
@@ -3551,6 +3546,11 @@
         82,
         1,
         "En gemensam bordsmåltid där tunna köttbitar och grönsaker tillagas i en het, kryddig buljong. Buljongens hetma kan justeras.\n"
+      ],
+      [
+        73,
+        1,
+        "    item: vårlök\n"
       ],
       [
         36,
