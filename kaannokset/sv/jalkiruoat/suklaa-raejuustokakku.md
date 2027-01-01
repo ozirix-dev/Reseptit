@@ -1,5 +1,5 @@
 ---
-title: Chokladkaka med keso och fem ingredienser
+title: Chokladkaka med keso – fem ingredienser
 recipe_id: suklaa-raejuustokakku
 url_slug: suklaa-raejuustokakku
 category: jalkiruoka
@@ -49,7 +49,7 @@ translation_of: suklaa-raejuustokakku
 source_recipe: reseptit/jalkiruoat/suklaa-raejuustokakku.md
 ---
 
-# Chokladkaka med keso och fem ingredienser
+# Chokladkaka med keso – fem ingredienser
 
 ## Beskrivning
 
