@@ -44,7 +44,7 @@ ingredients:
 - amount: 0.2
   unit: g
   item: ground cloves
-  note: a little touch
+  note: a small pinch
 - amount: 8
   unit: dl
   item: semi-skimmed milk
@@ -58,18 +58,18 @@ source_recipe: reseptit/aamupalat/piparkakkulatte-hunajalla.md
 
 ## Description
 
-Coffee foam is whipped from instant coffee, honey and gingerbread spices. Freeze the foam in small portions and mix one portion with hot milk.
+Whip instant coffee, honey and gingerbread spices into a coffee foam. Freeze the foam in small portions and stir one portion into hot milk.
 
 ## Instructions
 
-1. Combine instant coffee, honey and hot water in a narrow, tall bowl. Stir until the coffee dissolves.
-2. Beat with an electric mixer for 2–5 minutes until the mixture becomes lighter and noticeably thickens. Add cinnamon, ginger and cloves. Vatkaa vielä hetki.
-3. Spoon the foam into the four holes in the ice cube tray. Cover and freeze for at least 2 hours. The honey foam can remain a little soft, so you can remove it with a spoon if necessary.
-4. Heat 2 dl of milk for one serving. Add one scoop of frozen coffee foam and stir until dissolved.
+1. Combine the instant coffee, honey and hot water in a narrow, tall bowl. Stir until the coffee dissolves.
+2. Beat with an electric mixer for 2–5 minutes until the mixture is paler and clearly thicker. Add the cinnamon, ginger and cloves. Beat again briefly.
+3. Spoon the foam into four compartments of an ice cube tray. Cover and freeze for at least 2 hours. Foam made with honey can stay slightly soft, so loosen it with a spoon if needed.
+4. Heat 2 dl of milk for one serving. Add one portion of frozen coffee foam and stir until it has dissolved.
 
 ## Notes
 
-- Contains milk. Do not give honey to children under one year old.
-- Reel does not give exact measurements. The volume ratio of instant coffee, honey and water is adapted from the honey-dalgona comparison guide. [Guide to the Savannah Bee Company](https://savannahbee.com/blogs/recipes/honey-dalgona)
-- [Ryan Marcon Reel](https://www.facebook.com/reel/1329386712576464)
-- The image is a perception image made with artificial intelligence.
+- Contains milk. Do not give honey to children under one year of age.
+- The reel does not give exact measurements. The volume ratio of instant coffee, honey and water is adapted from a honey dalgona recipe used for comparison. [Savannah Bee Company recipe](https://savannahbee.com/blogs/recipes/honey-dalgona)
+- [Ryan Marco's Reel](https://www.facebook.com/reel/1329386712576464)
+- AI-generated illustration.

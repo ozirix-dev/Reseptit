@@ -67,13 +67,13 @@ Mogen banan ger omeletten sötma, och kanel och vanilj för tankarna till fattig
 
 ## Gör så här
 
-1. Mosa bananen med en gaffel tills den är slät. Vispa i ägg, kanel och vaniljextrakt.
-2. Hetta upp oljan i en non-stick panna på ca 20 cm på medelvärme. Häll blandningen i pannan och fördela jämnt.
-3. Sänk till låg värme. Lägg lock på stekpannan och stek i cirka 4–6 minuter tills hela ytan har stelnat. Fortsätt steka under lock om mitten fortfarande är rinnig.
-4. Vik omeletten på mitten med en stekspade och låt den glida över på en tallrik. Tillsätt blåbär och ringla över honung.
+1. Mosa bananen slät med en gaffel. Vispa i ägg, kanel och vaniljextrakt.
+2. Hetta upp oljan på medelvärme i en stekpanna med nonstickbeläggning, cirka 20 cm i diameter. Häll i smeten och fördela den jämnt.
+3. Sänk till ganska låg värme. Lägg lock på stekpannan och stek i cirka 4–6 minuter tills hela ytan har stelnat. Fortsätt steka under lock om mitten fortfarande är rinnig.
+4. Vik omeletten på mitten med en stekspade och låt den glida över på en tallrik. Tillsätt blåbären och ringla över honungen.
 
 ## Anteckningar
 
 - Innehåller ägg.
-- Vaniljpulvret i videon har ersatts med vaniljextrakt. Servering med blåbär och honung är en justering gjord utifrån bilden. [Wellness Tips USA:s Facebook-rulle](https://www.facebook.com/reel/1111232558038849)
-- Bilden är en perceptionsbild gjord med artificiell intelligens.
+- Vaniljpulvret i videon har ersatts med vaniljextrakt. Serveringen med blåbär och honung är vår anpassning utifrån bilden. [Wellness Tips USA på Facebook Reels](https://www.facebook.com/reel/1111232558038849)
+- AI-genererad illustration.

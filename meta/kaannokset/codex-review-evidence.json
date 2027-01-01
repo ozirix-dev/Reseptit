@@ -11547,17 +11547,23 @@
   },
   "makea-banaanimunakas:en": {
     "source_hash": "36ba91afa5a76f90c20fb53a50eb35d22a83bae4d8d40e091d03e7ead2950d8b",
-    "translation_hash": "9b33922f52133c3bf197ee3b6012a80815cceb330fe03f32508d229f1b0deaaf",
-    "reviewed_at": "2026-11-16",
-    "reference": "Recipavon reseptitekstien otos 2026-11-16 / ReportHub",
+    "translation_hash": "2e05d22174866076da690fc971f254a572c1868a544978e3354b1195c9347afc",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1254#issuecomment-8269120688",
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "Pannulla kannen alla kypsennys, puolikuuksi taittaminen ja köyhän ritarin vertaus korjattu."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Videon tilin nimi ja tarjoilun sovitus vastaavat FI-lähdettä."
       }
-    ]
+    ],
+    "correction_pr": 1254
   },
   "pinaatti-raejuustopaistos:en": {
     "source_hash": "8251d20a855c7750b8bb5ad51a3ef76c6f9cb14c8c667fe0831dc8306e98cff0",
@@ -11591,10 +11597,10 @@
   },
   "piparkakkulatte-hunajalla:en": {
     "source_hash": "c37f4d6eaae4f89d2146296ddb3485ba5000edb4bdfebcca7f45054baf3d42c3",
-    "translation_hash": "de7b20144baf7b6546604f8f9396b03565faecc1d8a4b462c320d1666276e3d5",
-    "reviewed_at": "2026-11-15",
-    "reference": "docs/reviews/2026-11-15-20-reseptin-kielikatselmointi.md",
-    "correction_pr": 668,
+    "translation_hash": "f18decd64aa5ae694f0942da48deb58318030fabe0f32b21c4e262c0978f5a90",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1254#issuecomment-8269120688",
+    "correction_pr": 1254,
     "outcome": "pass",
     "findings": [
       {
@@ -11606,6 +11612,11 @@
         "severity": "P2",
         "status": "fixed",
         "summary": "17.11.2026, toinen julkisen tekstin vertailu FI-ohjeeseen. Kuvahuomautus kertoo FI-lähteen mukaisesti kuvan tekoälyalkuperän ja havainnollistavan tehtävän. Näyttötekstit: site/scripts/public-recipe-copy-r2.ts."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Vaahdon annostelu, jääpalamuotti ja lähdeviitteet vastaavat FI-ohjetta."
       }
     ]
   },
@@ -11676,16 +11687,21 @@
   },
   "taateliketsuppi:en": {
     "source_hash": "05cbc349098885e4649047820c1249c7da43163a353461df17bba3240da1e363",
-    "translation_hash": "be7fcccb7863efe799dd6f11e885b5c33f5359a214f3b570050268f1cd8f7a2f",
-    "reviewed_at": "2026-11-23",
-    "reference": "Issue #896: Kokki-Codex full FI→EN semantic PASS #7087665770; FI Git blob a5c9ffebc59952e33fdb0bbc1c5dde1fbb9a2475; EN Git blob 56f8d03f40bffbc93ab43b56f45b1f7e85cc14b0; documented handoff docs/reviews/new-recipes/chat4-date-ketchup-approved-2026-11-23.md.",
-    "correction_pr": 906,
+    "translation_hash": "7770e193c7d0a20b96ce5c689446bd9945b19e00da58dd1a54497a67a1ea9aab",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1254#issuecomment-8269120688",
+    "correction_pr": 1254,
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "FI garlic clove 3 g translated correctly as about 1 clove rather than nail; clean cold thinning water is separate from soaking water which is discarded."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Kuvaus, sovitusmaininta ja lähdeviitteet vastaavat FI-lähdettä."
       }
     ]
   },
@@ -11726,16 +11742,21 @@
   },
   "omenavaahtokarkit:en": {
     "source_hash": "8513520265069c7df2f9dd70579c55c64a8aa5df7f32bf381ca14c9823a1754e",
-    "translation_hash": "563fc266d96ae683dd8e1b7ce69d3093aafe102fc034573368a2a4b261528d19",
-    "reviewed_at": "2026-11-15",
-    "reference": "docs/reviews/2026-11-15-20-reseptin-kielikatselmointi.md",
-    "correction_pr": 668,
+    "translation_hash": "92d5cb1eebcfa9f6ec926da509360c37594a06348518b86c2bbf7b2db5d9768e",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1254#issuecomment-8269120688",
+    "correction_pr": 1254,
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "17.11.2026, toinen julkisen tekstin vertailu FI-ohjeeseen. Kuvahuomautus kertoo FI-lähteen mukaisesti kuvan tekoälyalkuperän ja havainnollistavan tehtävän. Näyttötekstit: site/scripts/public-recipe-copy-r2.ts."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Omenoiden ja liivatteen käsittely, vuoka ja Foobyn lähdeviite vastaavat FI-ohjetta."
       }
     ]
   },
@@ -11965,10 +11986,10 @@
   },
   "jaaiset-banaani-suklaapalat:en": {
     "source_hash": "6c5664420acf1aafe096aceea83c2ba359079883919a5e208d285138d15db1ee",
-    "translation_hash": "6ae77ff6d4cbe0ced0380253267e7805f76d89121cf70ce0c1c85c666eb966f9",
-    "reviewed_at": "2026-11-15",
-    "reference": "docs/reviews/2026-11-15-20-reseptin-kielikatselmointi.md",
-    "correction_pr": 668,
+    "translation_hash": "b1b096f240f14f53952e2670ad1896c233188ca67b77d34d97140fb6f3206657",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1254#issuecomment-8269120688",
+    "correction_pr": 1254,
     "outcome": "pass",
     "findings": [
       {
@@ -11980,6 +12001,11 @@
         "severity": "P2",
         "status": "fixed",
         "summary": "17.11.2026, toinen julkisen tekstin vertailu FI-ohjeeseen. Kuvahuomautus kertoo FI-lähteen mukaisesti kuvan tekoälyalkuperän ja havainnollistavan tehtävän. Näyttötekstit: site/scripts/public-recipe-copy-r2.ts."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Levyn pakastus ja taittaminen, pähkinöiden paahtaminen ja lähdeviitteet vastaavat FI-ohjetta."
       }
     ]
   },
@@ -12015,9 +12041,9 @@
   },
   "makea-banaanimunakas:sv": {
     "source_hash": "36ba91afa5a76f90c20fb53a50eb35d22a83bae4d8d40e091d03e7ead2950d8b",
-    "translation_hash": "a28da01edf986eb922a8c7e427d0ef4eb7394d7ec1baee18476bd78029c46c43",
-    "reviewed_at": "2026-11-16",
-    "reference": "Recipavon reseptitekstien otos 2026-11-16 / ReportHub",
+    "translation_hash": "7da835ad5349bb07c2685843efb977f3ac20d869f1204189eafd4a93b77f1c3c",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1254#issuecomment-8269120688",
     "outcome": "pass",
     "findings": [
       {
@@ -12029,8 +12055,14 @@
         "severity": "P2",
         "status": "fixed",
         "summary": "17.11.2026, toinen julkisen tekstin vertailu FI-ohjeeseen. Kuvahuomautus kertoo FI-lähteen mukaisesti kuvan tekoälyalkuperän ja havainnollistavan tehtävän. Näyttötekstit: site/scripts/public-recipe-copy-r2.ts."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Videon tilin nimi ja tarjoilun sovitus vastaavat FI-lähdettä."
       }
-    ]
+    ],
+    "correction_pr": 1254
   },
   "pinaatti-raejuustopaistos:sv": {
     "source_hash": "8251d20a855c7750b8bb5ad51a3ef76c6f9cb14c8c667fe0831dc8306e98cff0",
@@ -12064,16 +12096,31 @@
   },
   "piparkakkulatte-hunajalla:sv": {
     "source_hash": "c37f4d6eaae4f89d2146296ddb3485ba5000edb4bdfebcca7f45054baf3d42c3",
-    "translation_hash": "93173e824fc01663830fea7e7e07888417ffa87675acdcf2ad9afbe3f43e91a3",
-    "reviewed_at": "2026-11-15",
-    "reference": "docs/reviews/2026-11-15-20-reseptin-kielikatselmointi.md",
-    "correction_pr": 668,
+    "translation_hash": "073af21d3bb3fbfb78bfd61608b26f1c11f6bbffb96b7172bf654b8f1c1f46e0",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1254#issuecomment-8269214096",
+    "correction_pr": 1254,
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "17.11.2026, toinen julkisen tekstin vertailu FI-ohjeeseen. Kuvahuomautus kertoo FI-lähteen mukaisesti kuvan tekoälyalkuperän ja havainnollistavan tehtävän. Näyttötekstit: site/scripts/public-recipe-copy-r2.ts."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Vaahdon annostelu, jääpalamuotti ja lähdeviitteet vastaavat FI-ohjetta."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Maito on 1,5-prosenttista mellanmjölkiä."
+      },
+      {
+        "severity": "P3",
+        "status": "fixed",
+        "summary": "1.1.2027. Aineslistan vesi on kuumaa."
       }
     ]
   },
@@ -12149,16 +12196,21 @@
   },
   "taateliketsuppi:sv": {
     "source_hash": "05cbc349098885e4649047820c1249c7da43163a353461df17bba3240da1e363",
-    "translation_hash": "f55d6154bc4a41e244989e77aee4ae103e48231b6d381fd77eddfa19e87c484d",
-    "reviewed_at": "2026-11-23",
-    "reference": "Issue #896: Kokki-Codex full FI→SV semantic PASS #7087665770; FI Git blob a5c9ffebc59952e33fdb0bbc1c5dde1fbb9a2475; SV Git blob 8525afb55a24c1867238b7ae1b89158e06f0cf8e; documented handoff docs/reviews/new-recipes/chat4-date-ketchup-approved-2026-11-23.md.",
-    "correction_pr": 906,
+    "translation_hash": "c2dced7607d1986356aa40872cfc945e48346490e127c8a6feac8fa1226ed8ba",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1254#issuecomment-8269120688",
+    "correction_pr": 1254,
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "FI 3 g garlic clove is vitlöksklyfta/ungefär 1 klyfta instead of spik; separate date soaking water is discarded and clean cold thinning water may be added."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Kuvaus, sovitusmaininta ja lähdeviitteet vastaavat FI-lähdettä."
       }
     ]
   },
@@ -12214,16 +12266,26 @@
   },
   "omenavaahtokarkit:sv": {
     "source_hash": "8513520265069c7df2f9dd70579c55c64a8aa5df7f32bf381ca14c9823a1754e",
-    "translation_hash": "a3b2c5d03665347eb4613d72f932e76d823aee7049fd26da4aae2f2d3e901f2b",
-    "reviewed_at": "2026-11-15",
-    "reference": "docs/reviews/2026-11-15-20-reseptin-kielikatselmointi.md",
-    "correction_pr": 668,
+    "translation_hash": "2d72a0325e3c6ea563437da37834023fae932af20b3c37012a6c976ce2a97741",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1254#issuecomment-8269214096",
+    "correction_pr": 1254,
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "17.11.2026, toinen julkisen tekstin vertailu FI-ohjeeseen. Kuvahuomautus kertoo FI-lähteen mukaisesti kuvan tekoälyalkuperän ja havainnollistavan tehtävän. Näyttötekstit: site/scripts/public-recipe-copy-r2.ts."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Omenoiden ja liivatteen käsittely, vuoka ja Foobyn lähdeviite vastaavat FI-ohjetta."
+      },
+      {
+        "severity": "P3",
+        "status": "fixed",
+        "summary": "1.1.2027. Omenoiden taivutus korjattu."
       }
     ]
   },
@@ -12453,10 +12515,10 @@
   },
   "jaaiset-banaani-suklaapalat:sv": {
     "source_hash": "6c5664420acf1aafe096aceea83c2ba359079883919a5e208d285138d15db1ee",
-    "translation_hash": "ccdbdac14ed5786de7cc11a95cb188af0c20aa1a656f7acd79d6a7c6ca712da4",
-    "reviewed_at": "2026-11-15",
-    "reference": "docs/reviews/2026-11-15-20-reseptin-kielikatselmointi.md",
-    "correction_pr": 668,
+    "translation_hash": "f7c71ce9be58eb4a4ff846ae92d3a6e0eb295255cabe90a54cf5453d03f3aeae",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1254#issuecomment-8269120688",
+    "correction_pr": 1254,
     "outcome": "pass",
     "findings": [
       {
@@ -12468,6 +12530,11 @@
         "severity": "P2",
         "status": "fixed",
         "summary": "17.11.2026, toinen julkisen tekstin vertailu FI-ohjeeseen. Kuvahuomautus kertoo FI-lähteen mukaisesti kuvan tekoälyalkuperän ja havainnollistavan tehtävän. Näyttötekstit: site/scripts/public-recipe-copy-r2.ts."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Levyn pakastus ja taittaminen, pähkinöiden paahtaminen ja lähdeviitteet vastaavat FI-ohjetta."
       }
     ]
   },
@@ -12498,17 +12565,28 @@
   },
   "makea-banaanimunakas:th": {
     "source_hash": "36ba91afa5a76f90c20fb53a50eb35d22a83bae4d8d40e091d03e7ead2950d8b",
-    "translation_hash": "a173eb0c5f5b7634c01d4d3115965d8d50ad3d0e4b2c0a8a7b86c7d4ca13725a",
-    "reviewed_at": "2026-11-16",
-    "reference": "Recipavon reseptitekstien otos 2026-11-16 / ReportHub",
+    "translation_hash": "6c1dbba82421d97574b2d88929fca44380b674db31594124116ea883032c3481",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1254#issuecomment-8269214096",
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "Pannulla kypsennys, juoksevan seoksen kuvaus, hunajan annostelu ja kuvaus korjattu."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Videon tilin nimi ja tarjoilun sovitus vastaavat FI-lähdettä."
+      },
+      {
+        "severity": "P3",
+        "status": "fixed",
+        "summary": "1.1.2027. Aineslista kertoo mustikoiden olevan pensasmustikoita."
       }
-    ]
+    ],
+    "correction_pr": 1254
   },
   "pinaatti-raejuustopaistos:th": {
     "source_hash": "8251d20a855c7750b8bb5ad51a3ef76c6f9cb14c8c667fe0831dc8306e98cff0",
@@ -12537,16 +12615,26 @@
   },
   "piparkakkulatte-hunajalla:th": {
     "source_hash": "c37f4d6eaae4f89d2146296ddb3485ba5000edb4bdfebcca7f45054baf3d42c3",
-    "translation_hash": "e568266d42b3e02cd870306d68f22e6f8d1dfaf2e0d56be5dc008f271afcf2ef",
-    "reviewed_at": "2026-11-15",
-    "reference": "docs/reviews/2026-11-15-20-reseptin-kielikatselmointi.md",
-    "correction_pr": 668,
+    "translation_hash": "27b6eb97c718052c5a39c82adf2fa066974787e642b194149bed9d5c1a3d02b9",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1254#issuecomment-8269214096",
+    "correction_pr": 1254,
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "17.11.2026, toinen julkisen tekstin vertailu FI-ohjeeseen. Kuvahuomautus kertoo FI-lähteen mukaisesti kuvan tekoälyalkuperän ja havainnollistavan tehtävän. Näyttötekstit: site/scripts/public-recipe-copy-r2.ts."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Vaahdon annostelu, jääpalamuotti ja lähdeviitteet vastaavat FI-ohjetta."
+      },
+      {
+        "severity": "P3",
+        "status": "fixed",
+        "summary": "1.1.2027. Otsikko kertoo juoman olevan piparkakkulatte."
       }
     ]
   },
@@ -12617,10 +12705,10 @@
   },
   "taateliketsuppi:th": {
     "source_hash": "05cbc349098885e4649047820c1249c7da43163a353461df17bba3240da1e363",
-    "translation_hash": "65aaa989f8530865c1383a4da0b48d961d12d90ea2467e167b3c297ce263d785",
-    "reviewed_at": "2026-11-23",
-    "reference": "Issue #896: user-delivered Kokki-Codex version-paired FI→TH semantic PASS, reported in Chat-4 handoff #7086714743 (RESEPTIT-PR-PURKU-221126 / CHAT-4 02); FI Git blob a5c9ffebc59952e33fdb0bbc1c5dde1fbb9a2475; TH Git blob 16f1fa542e47299045807ad82ea8514a038361e7; docs/reviews/new-recipes/chat4-date-ketchup-approved-2026-11-23.md.",
-    "correction_pr": 906,
+    "translation_hash": "e5361a77ce90d037d22f7602a30663aabeed6bb0f077eefead40f4cc3892a041",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1254#issuecomment-8269120688",
+    "correction_pr": 1254,
     "outcome": "pass",
     "findings": [
       {
@@ -12632,6 +12720,11 @@
         "severity": "P2",
         "status": "open",
         "summary": "Non-material TH editorial terminology: duplicated 1 กลีบ across ingredient and note, and awkward รอก as Reel wording (reported by Kokki-Codex)."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Kuvaus, sovitusmaininta ja lähdeviitteet vastaavat FI-lähdettä."
       }
     ]
   },
@@ -12677,16 +12770,26 @@
   },
   "omenavaahtokarkit:th": {
     "source_hash": "8513520265069c7df2f9dd70579c55c64a8aa5df7f32bf381ca14c9823a1754e",
-    "translation_hash": "2ed7b944b195cb93a9cdcbdffff055486f1c7d1770fc9475d13855eccf718426",
-    "reviewed_at": "2026-11-15",
-    "reference": "docs/reviews/2026-11-15-20-reseptin-kielikatselmointi.md",
-    "correction_pr": 668,
+    "translation_hash": "d7b9af0c20f173b075b5d79edc261c7f59fb09704c387bb70e859e3862d92824",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1254#issuecomment-8269214096",
+    "correction_pr": 1254,
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "17.11.2026, toinen julkisen tekstin vertailu FI-ohjeeseen. Kuvahuomautus kertoo FI-lähteen mukaisesti kuvan tekoälyalkuperän ja havainnollistavan tehtävän. Näyttötekstit: site/scripts/public-recipe-copy-r2.ts."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Omenoiden ja liivatteen käsittely, vuoka ja Foobyn lähdeviite vastaavat FI-ohjetta."
+      },
+      {
+        "severity": "P3",
+        "status": "fixed",
+        "summary": "1.1.2027. Säilytysaika on noin kaksi päivää."
       }
     ]
   },
@@ -12896,10 +12999,10 @@
   },
   "jaaiset-banaani-suklaapalat:th": {
     "source_hash": "6c5664420acf1aafe096aceea83c2ba359079883919a5e208d285138d15db1ee",
-    "translation_hash": "9a13e91237055442ffc130bef1f8d579e9b823a0f981eab256a5be75225cf23c",
-    "reviewed_at": "2026-11-15",
-    "reference": "docs/reviews/2026-11-15-20-reseptin-kielikatselmointi.md",
-    "correction_pr": 668,
+    "translation_hash": "1d818a985e92d0861260719bd7823f4a47cfa79b373eb5c0f80d76b07bc8641d",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1254#issuecomment-8269120688",
+    "correction_pr": 1254,
     "outcome": "pass",
     "findings": [
       {
@@ -12911,6 +13014,11 @@
         "severity": "P2",
         "status": "fixed",
         "summary": "17.11.2026, toinen julkisen tekstin vertailu FI-ohjeeseen. Kuvahuomautus kertoo FI-lähteen mukaisesti kuvan tekoälyalkuperän ja havainnollistavan tehtävän. Näyttötekstit: site/scripts/public-recipe-copy-r2.ts."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Levyn pakastus ja taittaminen, pähkinöiden paahtaminen ja lähdeviitteet vastaavat FI-ohjetta."
       }
     ]
   },

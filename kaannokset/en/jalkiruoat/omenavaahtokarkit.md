@@ -20,22 +20,22 @@ tags:
 - liivate
 image:
   src: jalkiruoat/omenavaahtokarkit.webp
-  alt: Light apple marshmallow squares on a ceramic plate
+  alt: Pale apple marshmallow squares on a ceramic plate
   width: 1600
   height: 900
 ingredients:
 - amount: 300
   unit: g
   item: apple
-  note: peeled and without seed coat
+  note: peeled and cored
 - amount: 50
   unit: g
   item: water
-  note: about 0.5 dl for cooking apples
+  note: about 0.5 dl, for cooking the apples
 - amount: 6
   unit: pcs
-  item: gelatin leaf
-  note: cold water for soaking
+  item: gelatine leaves
+  note: plus cold water for soaking
 source_language: fi
 translation_of: omenavaahtokarkit
 source_recipe: reseptit/jalkiruoat/omenavaahtokarkit.md
@@ -45,19 +45,19 @@ source_recipe: reseptit/jalkiruoat/omenavaahtokarkit.md
 
 ## Description
 
-The applesauce is whipped with gelatin into a pale foam and left to set in the refrigerator. Soft apple squares are cut from the solidified sheet.
+Whip apple purée with gelatine into a pale foam and leave it to set in the fridge. Cut the set slab into soft apple squares.
 
 ## Instructions
 
-1. Chop the apples. Heat the apple pieces and water in a pot. Simmer covered for about 15-20 minutes until the apples are completely soft. Stir occasionally.
-2. Soak the gelatin leaves in cold water according to the instructions on the package, usually for about 5 minutes. Line a small, approximately 15 x 15 cm, baking pan with baking paper.
-3. Puree the apples until smooth. Squeeze the excess water from the gelatin leaves and mix them into the hot puree, taken off the stove, until they dissolve.
-4. Transfer the mixture to a large bowl. Beat with an electric mixer for about 15–20 minutes until the mixture has lightened, thickened and increased in volume. Immediately spread into the pan.
-5. Cover and let set in the fridge for at least 3 hours. Remove the sheet from the pan and cut it into 16 pieces.
+1. Chop the apples. Heat the apple pieces and water in a saucepan. Simmer, covered, for about 15–20 minutes until the apples are completely soft. Stir occasionally.
+2. Soak the gelatine leaves in cold water according to the package instructions, usually for about 5 minutes. Line a small tin, about 15 × 15 cm, with baking paper.
+3. Purée the apples until smooth. Squeeze the excess water from the gelatine leaves. Take the hot purée off the heat and stir in the gelatine until it dissolves.
+4. Transfer the mixture to a large bowl. Beat with an electric mixer for about 15–20 minutes until it is paler, thicker and has increased in volume. Spread it in the tin immediately.
+5. Cover and leave to set in the fridge for at least 3 hours. Lift the slab out of the tin and cut it into 16 pieces.
 
 ## Notes
 
-- Keep the pieces in the refrigerator in a closed container and use within a couple of days.
-- Reel tells the manufacturing method. The amounts and freezing time have been agreed on from Fooby's written instructions. [Phoebe's Apple Marshmallows](https://fooby.ch/en/recipes/29148/apple-marshmallows)
-- [Reel of the Health is Peace account](https://www.facebook.com/reel/1538173824787539)
-- The image is a perception image made with artificial intelligence.
+- Keep the pieces in the fridge in a closed container and use within a couple of days.
+- The reel shows the method. The quantities and setting time are adapted from Fooby's written recipe. [Fooby's apple marshmallows](https://fooby.ch/en/recipes/29148/apple-marshmallows)
+- [Reel from the Health is Peace account](https://www.facebook.com/reel/1538173824787539)
+- AI-generated illustration.

@@ -217,21 +217,6 @@ const reviewedCopy: Readonly<Record<string, ReviewedRecipeCopy>> = {
     ],
     "description": "ปั่นสับปะรดสดกับน้ำเลมอน น้ำเย็น และอบเชยเล็กน้อยเป็นเครื่องดื่มรสสดชื่น เนื้อสับปะรดที่ปั่นรวมลงไปทำให้เครื่องดื่มมีเนื้อสัมผัส"
   },
-  "omenavaahtokarkit/en": {
-    "ingredientNote": [
-      ["peeled and without seed coat", "peeled and cored"]
-    ]
-  },
-  "omenavaahtokarkit/sv": {
-    "ingredientNote": [
-      ["skalad och utan fröskal", "skalade och urkärnade"]
-    ]
-  },
-  "omenavaahtokarkit/th": {
-    "ingredientNote": [
-      ["ปอกเปลือกและไม่มีเปลือกหุ้มเมล็ด", "ปอกเปลือกและเอาแกนกับเมล็ดออก"]
-    ]
-  },
   "bataatti-mustikkakakku/th": {
     description: "ชั่งมันเทศ 440 กรัมหลังจากทำให้สุกและปอกเปลือกแล้ว ตะล่อมบลูเบอร์รีแช่แข็งลงในส่วนผสมเป็นขั้นตอนสุดท้าย แล้วอบในพิมพ์ขนาด 20 ซม.",
     "notes": [
@@ -771,9 +756,6 @@ const reviewedCopy: Readonly<Record<string, ReviewedRecipeCopy>> = {
   },
   "vietnamilainen-hu-tieu-aamiaiskeitto/sv": {
     "description": "Strimlat fläsk och risnudlar kokas i samma kastrull. Böngroddar och färsk koriander ger smak åt frukostsoppan för två. Servera med hela kokspadet."
-  },
-  "piparkakkulatte-hunajalla/en": {
-    method: [["Vatkaa vielä hetki.", "Beat again briefly."]],
   },
   "vietnamilainen-hu-tieu-aamiaiskeitto/th": {
     "description": "ต้มหมูสันนอกหั่นเส้นและเส้นก๋วยเตี๋ยวในหม้อเดียวกัน เติมถั่วงอกกับผักชีสด เสิร์ฟเป็นอาหารเช้าสองที่พร้อมน้ำซุปทั้งหมด"
