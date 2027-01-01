@@ -27,17 +27,17 @@ ingredients:
     item: "tuoretta tilliä"
   - amount: 90
     unit: "g"
-    item: "maustamatonta tuorejuustoa"
+    item: "maustamatonta tuorejuustoa, rasvaa noin 25 %"
   - amount: 75
     unit: "g"
     item: "ranskankermaa, 18 % rasvaa"
   - amount: 22.5
     unit: "ml"
     item: "sitruunamehua"
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 1.31
+carbs_total_per_serving_g: 1.4
+protein_per_serving_g: 11.39
+fat_per_serving_g: 10.08
 translation_languages:
   - en
   - sv

@@ -45,6 +45,9 @@ ingredients:
   - amount: 0.3
     unit: "g"
     item: "salt"
+carbs_net_per_serving_g: 15.01
+carbs_total_per_serving_g: 15.01
+
 ---
 
 # Traditional Finnish Vanilla Custard Sauce
@@ -60,7 +63,7 @@ A smooth milk-and-egg-yolk custard for blueberry pie or apple crumble.
 
 ## Notes
 
-- The illustration was generated with AI. Protein and fat are estimates per serving. Carbohydrate values are unavailable. Glycaemic load could not be determined.
+- The illustration was generated with AI. Available nutrition values are ingredient-based estimates per serving. Glycaemic load could not be determined.
 - Preparation reference: https://www.martat.fi/reseptit/vaniljakastike/
 
 - Further comparison: the vanilla custard for K-Ruoka's biscuit baskets uses cornstarch and egg yolks; the Martat recipe uses potato starch instead. Quantities and preparation here are independent adaptations. https://www.k-ruoka.fi/reseptit/keksikorit

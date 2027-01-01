@@ -13,10 +13,10 @@ time_total_min: 40
 difficulty: "lätt"
 main_ingredient: ["valkokaali","tahini"]
 cooking_method: ["uuni"]
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 7.64
+carbs_total_per_serving_g: 12.02
+protein_per_serving_g: 3.86
+fat_per_serving_g: 13.05
 image:
   src: alkuruoat/paahdettu-kaali-tahinikastikkeella.webp
   alt: "Rostade kålklyftor ringlade med ljus tahinisås"

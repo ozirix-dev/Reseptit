@@ -44,6 +44,9 @@ ingredients:
   - amount: 8
     unit: "g"
     item: "fresh chives"
+carbs_net_per_serving_g: 4.41
+carbs_total_per_serving_g: 4.82
+
 ---
 
 # Cold Finnish Horseradish Sauce
@@ -60,7 +63,7 @@ A tangy horseradish sauce for roast beef, smoked fish and beetroot salad.
 ## Notes
 
 - Check packaging for allergens.
-- The illustration was generated with AI. Protein and fat are estimates per serving. Carbohydrate values are unavailable. Glycaemic load could not be determined.
+- The illustration was generated with AI. Available nutrition values are ingredient-based estimates per serving. Glycaemic load could not be determined.
 - Preparation reference (independently adapted): https://www.valio.fi/reseptit/piparjuurikastike/
 - Another Valio reference uses freshly grated horseradish in cold crème fraîche sauce, whereas the earlier sauce uses horseradish paste. Seasoning here is independently adapted. https://www.valio.fi/reseptit/graavattu-piparjuurilohi/
 - Contains **milk** (crème fraîche). Use cleaned, food-grade horseradish only and keep the prepared sauce chilled.

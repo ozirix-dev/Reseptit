@@ -52,6 +52,11 @@ ingredients:
   - amount: 1
     unit: "g"
     item: "mustapippuria"
+carbs_net_per_serving_g: 28.91
+carbs_total_per_serving_g: 31.53
+protein_per_serving_g: 19.03
+fat_per_serving_g: 18.97
+
 ---
 
 # Liha-perunasoselaatikko
@@ -69,5 +74,5 @@ Pehmeä perunamuusi ja sipulilla maustettu, kypsä naudan jauheliha kerrostetaan
 ## Muistiinpanot
 
 - Sisältää maitoa. Kypsennä jauheliha täysin kypsäksi; jäähdytä tähteet nopeasti matalissa astioissa ja säilytä jääkaapissa alle +6 °C:ssa.
-- Kuva on tekoälyllä tehty havainnekuva. Omaa fyysistä kokkivarmistusta tai hyväksyttyä koko reseptin ravintoarvolaskelmaa ei ole tehty. Numeeriset ravintoarvot jätetään pois ja GK on määrittämätön; gluteenittomuusväitettä ei ole hyväksytty.
+- Kuva on tekoälyllä tehty havainnekuva. Omaa fyysistä kokkivarmistusta ei ole tehty. Saatavilla olevat ravintoarvot ovat ainesosiin perustuvia arvioita annosta kohti. GK on määrittämätön; gluteenittomuusväitettä ei ole hyväksytty.
 - Oma, lähteisiin perustuva muunnelma: [K-Ruoka](https://www.k-ruoka.fi/reseptit/liha-perunasoselaatikko) · [Valio](https://www.valio.fi/reseptit/liha-perunasoselaatikko/)

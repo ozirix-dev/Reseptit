@@ -10,10 +10,10 @@ time_total_min: 35
 difficulty: "keskitaso"
 main_ingredient: ["tofu","porsaan jauheliha","kiinankaali"]
 cooking_method: ["keittaminen"]
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 1.65
+carbs_total_per_serving_g: 2.9
+protein_per_serving_g: 13.3
+fat_per_serving_g: 11.49
 translation_languages: ["en","sv","th"]
 translation_status: {"en":"published","sv":"published","th":"published"}
 image:
@@ -51,4 +51,4 @@ Mieto kirkas keitto sisältää jauhelihaa, kiinteää tofua ja kiinankaalia.
 
 - Sisältää kalaa ja soijaa; tarkista liemen ja soijan vehnä/selleri. Kiinankaali, jauhelihan grammapaino ja kuullotusöljy ovat toimituksellisia sovituksia; ei kasvisruoka.
 - Vertailulähde: Rachel, <https://rachelcooksthai.com/pork-and-tofu-soup/>
-- Lähteisiin perustuva resepti. Ravintoarvot ja GK määrittämättä; Recipavon omaa valmistustestiä ei ole tehty.
+- Lähteisiin perustuva resepti. Saatavilla olevat ravintoarvot ovat ainesosiin perustuvia arvioita annosta kohti. GK määrittämättä; Recipavon omaa valmistustestiä ei ole tehty.

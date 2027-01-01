@@ -13,10 +13,10 @@ time_total_min: 30
 difficulty: "lätt"
 main_ingredient: ["herkkusieni","hapankerma"]
 cooking_method: ["haudutus"]
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 7.2
+carbs_total_per_serving_g: 13.74
+protein_per_serving_g: 5.49
+fat_per_serving_g: 10.68
 image:
   src: paaruoat/sienistroganoff.webp
   alt: "Skivad svamp i en krämig sås"
@@ -46,7 +46,7 @@ ingredients:
     item: "vegetarisk worcestershiresås"
   - amount: 45
     unit: "ml"
-    item: "gräddfil"
+    item: "syrad grädde (gräddfil), cirka 18 % fett"
   - amount: 50
     unit: "ml"
     item: "hackad färsk persilja"

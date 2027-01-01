@@ -47,6 +47,11 @@ ingredients:
   - amount: 1
     unit: "g"
     item: "svartpeppar"
+carbs_net_per_serving_g: 28.91
+carbs_total_per_serving_g: 31.53
+protein_per_serving_g: 19.03
+fat_per_serving_g: 18.97
+
 ---
 
 # Köttfärslåda med potatismos
@@ -64,5 +69,5 @@ En klassisk finsk vardagslåda med smörigt potatismos, genomstekt nötfärs och
 ## Anteckningar
 
 - Innehåller mjölk. Genomstek nötfärsen, kyl rester snabbt i grunda kärl och förvara i kylskåp under +6 °C.
-- Bilden är en AI-genererad illustration. Recipavo har inte provlagat receptet i eget kök, och en godkänd näringsberäkning för hela receptet saknas. Näringsvärden i siffror utelämnas. Glykemisk belastning är inte fastställd och inget påstående om glutenfrihet har godkänts.
+- Bilden är en AI-genererad illustration. Recipavo har inte provlagat receptet i eget kök. Tillgängliga näringsvärden per portion är uppskattningar utifrån ingredienserna. Glykemisk belastning är inte fastställd och inget påstående om glutenfrihet har godkänts.
 - Självständig variant baserad på: [K-Ruoka](https://www.k-ruoka.fi/reseptit/liha-perunasoselaatikko) · [Valio](https://www.valio.fi/reseptit/liha-perunasoselaatikko/)

@@ -30,17 +30,17 @@ ingredients:
     item: "fresh dill"
   - amount: 90
     unit: "g"
-    item: "plain cream cheese"
+    item: "plain cream cheese, about 25% fat"
   - amount: 75
     unit: "g"
     item: "crème fraîche, 18% fat"
   - amount: 22.5
     unit: "ml"
     item: "lemon juice"
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 1.31
+carbs_total_per_serving_g: 1.4
+protein_per_serving_g: 11.39
+fat_per_serving_g: 10.08
 ---
 
 # Hot-smoked rainbow trout spread
