@@ -10,10 +10,10 @@ time_total_min: 55
 difficulty: "keskitaso"
 main_ingredient: ["broileri","riisinuudelit","kookosmaito"]
 cooking_method: ["keitto"]
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 49.34
+carbs_total_per_serving_g: 53.97
+protein_per_serving_g: 26.15
+fat_per_serving_g: 28.42
 translation_languages: ["en","sv","th"]
 translation_status: {"en":"published","sv":"published","th":"published"}
 image:
@@ -60,4 +60,4 @@ Indonesialais-malesialainen mausteinen keitto, jossa on kookosmaitoa, kanaa, rii
 
 - Sisältää kananmunaa. Tarkista kanaliemen ja paahdetun salotin allergeenit, erityisesti selleri ja vehnä. Nuudelien, kanan, galangalin, inkiväärin, itujen ja sipulirouheen grammoitus on toimituksellinen sovitus lähteen epätarkoista määristä. Ei thaimaalaiseksi nimetty resepti.
 - Vertailulähde: Bee Yinn Low, <https://rasamalaysia.com/soto-ayam-recipe/>
-- Lähteisiin perustuva resepti. Ravintoarvot ja GK määrittämättä; Recipavon omaa valmistustestiä ei ole tehty.
+- Lähteisiin perustuva resepti. Saatavilla olevat ravintoarvot ovat ainesosiin perustuvia arvioita annosta kohti. GK määrittämättä; Recipavon omaa valmistustestiä ei ole tehty.

@@ -10,10 +10,10 @@ time_total_min: 55
 difficulty: "medel"
 main_ingredient: ["broileri","riisinuudelit","kookosmaito"]
 cooking_method: ["keitto"]
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 49.34
+carbs_total_per_serving_g: 53.97
+protein_per_serving_g: 26.15
+fat_per_serving_g: 28.42
 source_language: "fi"
 source_recipe: "reseptit/paaruoat/soto-ayam-kookosmaidolla.md"
 translation_of: "soto-ayam-kookosmaidolla"
@@ -61,4 +61,4 @@ En indonesisk-malaysisk kryddig soppa med kokosmjölk, kyckling, risnudlar och �
 
 - Innehåller ägg. Kontrollera buljong och rostad schalottenlök för allergener, särskilt selleri och vete. Vikterna för nudlar, kyckling, galangal, ingefära, groddar och rostad lök är redaktionella preciseringar av källans ungefärliga mängder. Rätten anges inte vara thailändsk.
 - Referenskälla: Bee Yinn Low, <https://rasamalaysia.com/soto-ayam-recipe/>
-- Recept baserat på den angivna källan. Näringsvärden och GB är inte fastställda; Recipavo har inte provlagat rätten.
+- Recept baserat på den angivna källan. Tillgängliga näringsvärden per portion är uppskattningar utifrån ingredienserna. GB är inte fastställd; Recipavo har inte provlagat rätten.

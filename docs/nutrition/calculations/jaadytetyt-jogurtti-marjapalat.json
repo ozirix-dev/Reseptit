@@ -1,38 +1,142 @@
 {
   "recipeId": "jaadytetyt-jogurtti-marjapalat",
   "sourceHash": "a8243c693cb5af2929611476cc43ca72188f6414c235130efca3055dcc5fb0e6",
-  "calculatedAt": "2026-11-25",
+  "calculatedAt": "2027-01-01",
+  "batchId": "batch-33327",
   "servings": 12,
-  "scope": "Yksi annos kyseisen reseptin ilmoittamasta annosmäärästä.",
+  "scope": "Raw-ingredient estimate for the recipe as published, divided into equal servings. Generic food rows represent unnamed products. Kitchen measures, cooking losses and serving yield were not weighed.",
   "reviewerStatus": "AUTOMATED ONLY",
   "carbohydrateOutput": "AVAILABLE_EXCLUDING_FIBRE",
   "ingredients": [
     {
+      "item": "täysmaitopohjaista vaniljajogurttia",
       "amount": 480,
       "unit": "g",
-      "item": "täysmaitopohjaista vaniljajogurttia",
-      "excludedReason": "Tätä ainesosaa ei käytetä kokonaisen annoksen laskemiseen ilman reseptikohtaista riittävää lähtönäyttöä."
+      "state": "whole-milk-vanilla-yogurt",
+      "matchEvidence": "Yeo Valley Organic Vanilla Whole Milk Yogurt 450 g + Fineli 620 fibre and polyol reference: The ingredients are whole milk yogurt, sugar, cornflour and flavourings, with no polyol ingredient. The label does not state fibre or polyols; Fineli 620 (plain yoghurt) reports 0 for both and is used as the reference. This is a generic reference, not a product measurement.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "yeo-valley-vanilla-whole-milk-yogurt-2027-01-01",
+        "name": "Yeo Valley Organic Vanilla Whole Milk Yogurt 450 g + Fineli 620 fibre and polyol reference",
+        "sourceUrl": "https://www.sainsburys.co.uk/groceries/product/yeo-valley-organic-450g-vanilla-whole-milk-yogurt",
+        "retrievedAt": "2027-01-01",
+        "licence": "Retailer-published product label facts; product reference only, not an open-database licence",
+        "state": "whole-milk-vanilla-yogurt",
+        "basis": "per100g-as-sold",
+        "carbohydrateDefinition": "EU_TOTAL_INCLUDING_POLYOLS",
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "The ingredients are whole milk yogurt, sugar, cornflour and flavourings, with no polyol ingredient. The label does not state fibre or polyols; Fineli 620 (plain yoghurt) reports 0 for both and is used as the reference. This is a generic reference, not a product measurement.",
+        "per100g": {
+          "carbohydrate": 11.8,
+          "fibre": 0,
+          "polyols": 0,
+          "protein": 3.9,
+          "fat": 3.4
+        }
+      }
     },
     {
+      "item": "tuoreita mansikoita",
       "amount": 75,
       "unit": "g",
-      "item": "tuoreita mansikoita",
-      "excludedReason": "Tätä ainesosaa ei käytetä kokonaisen annoksen laskemiseen ilman reseptikohtaista riittävää lähtönäyttöä."
+      "state": "as listed in AFCD: Strawberry, raw",
+      "matchEvidence": "AFCD Strawberry, raw. Raw strawberry; AFCD row used because Fineli 447 leaves polyols blank.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "afcd-F008952-release-3",
+        "name": "Strawberry, raw",
+        "sourceUrl": "https://www.foodstandards.gov.au/science-data/monitoringnutrition/afcd",
+        "retrievedAt": "2026-10-24",
+        "licence": "FSANZ AFCD Release 3; CC BY-SA 3.0 Australia; Australian data limitation applies",
+        "state": "as listed in AFCD: Strawberry, raw",
+        "basis": "per100g-as-sold",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "AFCD paired available carbohydrate with/without sugar alcohols",
+        "per100g": {
+          "carbohydrate": 5.6,
+          "fibre": 2.1,
+          "polyols": 0,
+          "protein": 0.7,
+          "fat": 0.2
+        }
+      }
     },
     {
+      "item": "tuoreita mustikoita",
       "amount": 38,
       "unit": "g",
-      "item": "tuoreita mustikoita",
-      "excludedReason": "Tätä ainesosaa ei käytetä kokonaisen annoksen laskemiseen ilman reseptikohtaista riittävää lähtönäyttöä."
+      "state": "raw-fineli-35596",
+      "matchEvidence": "MUSTIKKA, PENSASMUSTIKKA + AFCD F001290 polyol reference: Fineli 35596 leaves fibre and polyols blank. AFCD Release 3 F001290 (Blueberry, raw) reports the same available carbohydrate with and without sugar alcohols, a difference of 0 g/100 g, and is used as the polyol reference for this food. Fibre 3 g/100 g also comes from F001290. Carbohydrate, protein and fat are Fineli 35596 values.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "fineli-35596-with-afcd-F001290-fibre-polyol-2027-01-01",
+        "name": "MUSTIKKA, PENSASMUSTIKKA + AFCD F001290 polyol reference",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/35596",
+        "retrievedAt": "2027-01-01",
+        "licence": "THL, Fineli Release 20, CC BY 4.0; FSANZ AFCD Release 3, CC BY-SA 3.0 Australia, for the polyol reference",
+        "state": "raw-fineli-35596",
+        "basis": "per100g-edible",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli 35596 leaves fibre and polyols blank. AFCD Release 3 F001290 (Blueberry, raw) reports the same available carbohydrate with and without sugar alcohols, a difference of 0 g/100 g, and is used as the polyol reference for this food. Fibre 3 g/100 g also comes from F001290. Carbohydrate, protein and fat are Fineli 35596 values.",
+        "per100g": {
+          "carbohydrate": 12.52,
+          "fibre": 3,
+          "polyols": 0,
+          "protein": 0.3,
+          "fat": 0.35
+        }
+      }
     },
     {
+      "item": "granolaa",
       "amount": 30,
       "unit": "g",
-      "item": "granolaa",
-      "excludedReason": "Tätä ainesosaa ei käytetä kokonaisen annoksen laskemiseen ilman reseptikohtaista riittävää lähtönäyttöä."
+      "state": "BAK",
+      "matchEvidence": "Fineli 34533 MYSLI, GRANOLA, KOTITEKOINEN. Home-made granola as a proxy for an unnamed granola.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "fineli-34533-release-20",
+        "name": "MYSLI, GRANOLA, KOTITEKOINEN",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/34533",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "BAK",
+        "basis": "per100g-edible",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 35.535,
+          "FIBT": 7.353,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
+        "per100g": {
+          "carbohydrate": 35.535,
+          "fibre": 7.353,
+          "polyols": 0,
+          "protein": 12.66,
+          "fat": 30.5
+        }
+      }
     }
-  ],
-  "publicationStatus": "WITHHELD_SOURCE_INCOMPLETE",
-  "withholdingReason": "Jogurtin ja granolan tuotekoostumus sekä valitun mustikkalajin koostumus eivät ole vielä sidottuja.",
-  "batchId": "batch-33310"
+  ]
 }

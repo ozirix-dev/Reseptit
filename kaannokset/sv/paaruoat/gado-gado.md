@@ -10,10 +10,10 @@ time_total_min: 40
 difficulty: "medel"
 main_ingredient: ["tempe","peruna","maapähkinä"]
 cooking_method: ["keitto","pannupaisto"]
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 41.03
+carbs_total_per_serving_g: 55.83
+protein_per_serving_g: 46.79
+fat_per_serving_g: 64.88
 source_language: "fi"
 source_recipe: "reseptit/paaruoat/gado-gado.md"
 translation_of: "gado-gado"
@@ -57,4 +57,4 @@ Potatis, tempeh, ägg och grönsaker serveras med varm jordnötssås.
 
 - Innehåller jordnötter, soja och ägg; currypastan kan innehålla kräftdjur eller fisk och sojan vete. Ingen vegetarisk klassning utan produktkontroll. Röd thaicurrypasta är källans genväg; vikterna för spenat, groddar och gurka är redaktionella preciseringar. Valfria räkchips utelämnas.
 - Referenskälla: Nagi Maehashi, RecipeTin Eats, <https://www.recipetineats.com/gado-gado-indonesian-salad-with-peanut-sauce/>
-- Recept baserat på den angivna källan. Näringsvärden och GB är inte fastställda; Recipavo har inte provlagat rätten.
+- Recept baserat på den angivna källan. Tillgängliga näringsvärden per portion är uppskattningar utifrån ingredienserna. GB är inte fastställd; Recipavo har inte provlagat rätten.

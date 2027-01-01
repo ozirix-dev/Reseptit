@@ -41,6 +41,11 @@ ingredients:
   - amount: 1
     unit: g
     item: "dried marjoram"
+carbs_net_per_serving_g: 28.67
+carbs_total_per_serving_g: 40.42
+protein_per_serving_g: 13.53
+fat_per_serving_g: 1.43
+
 ---
 
 # Finnish Vegetarian Pea Soup with Root Vegetables
@@ -58,4 +63,4 @@ Carrots and parsnips lend sweetness to a hearty soup made with dried green peas.
 
 - Method reference: https://www.martat.fi/reseptit/kasvishernekeitto/
 
-- Reliable nutrition values could not be determined for one serving.
+- Available nutrition values are ingredient-based estimates per serving.

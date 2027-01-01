@@ -10,10 +10,10 @@ time_total_min: 40
 difficulty: "ปานกลาง"
 main_ingredient: ["tempe","peruna","maapähkinä"]
 cooking_method: ["keitto","pannupaisto"]
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 41.03
+carbs_total_per_serving_g: 55.83
+protein_per_serving_g: 46.79
+fat_per_serving_g: 64.88
 source_language: "fi"
 source_recipe: "reseptit/paaruoat/gado-gado.md"
 translation_of: "gado-gado"
@@ -57,4 +57,4 @@ ingredients:
 
 - มีถั่วลิสง ถั่วเหลือง และไข่ พริกแกงอาจมีสัตว์น้ำเปลือกแข็งหรือปลา ซีอิ๊วอาจมีข้าวสาลี ไม่ระบุว่าเป็นมังสวิรัติโดยไม่ตรวจฉลาก พริกแกงแดงไทยเป็นวิธีลัดของแหล่งสูตร น้ำหนักผักโขม ถั่วงอก และแตงกวาเป็นการกำหนดเพิ่มเติม ไม่ใส่ข้าวเกรียบกุ้ง
 - แหล่งสูตร: Nagi Maehashi, RecipeTin Eats, <https://www.recipetineats.com/gado-gado-indonesian-salad-with-peanut-sauce/>
-- สูตรอาหารที่ปรับจากแหล่งอ้างอิง ยังไม่ระบุคุณค่าทางโภชนาการและ GL และ Recipavo ยังไม่ได้ทดลองทำเอง
+- สูตรอาหารที่ปรับจากแหล่งอ้างอิง ข้อมูลโภชนาการที่แสดงเป็นค่าประมาณต่อหนึ่งที่จากส่วนผสม ยังไม่ระบุ GL และ Recipavo ยังไม่ได้ทดลองทำเอง

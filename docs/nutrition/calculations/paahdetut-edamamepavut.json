@@ -1,50 +1,198 @@
 {
   "recipeId": "paahdetut-edamamepavut",
   "sourceHash": "416b62fe18b537d0f295b13e80a49822d5bd5bce5cd7d3a3c8c776872ac25497",
-  "calculatedAt": "2026-11-25",
+  "calculatedAt": "2027-01-01",
+  "batchId": "batch-33327",
   "servings": 4,
-  "scope": "Yksi annos kyseisen reseptin ilmoittamasta annosmäärästä.",
+  "scope": "Raw-ingredient estimate for the recipe as published, divided into equal servings. Generic food rows represent unnamed products. Kitchen measures, cooking losses and serving yield were not weighed.",
   "reviewerStatus": "AUTOMATED ONLY",
   "carbohydrateOutput": "AVAILABLE_EXCLUDING_FIBRE",
   "ingredients": [
     {
+      "item": "kuorittuja pakaste-edamamepapuja",
       "amount": 300,
       "unit": "g",
-      "item": "kuorittuja pakaste-edamamepapuja",
-      "excludedReason": "Tätä ainesosaa ei käytetä kokonaisen annoksen laskemiseen ilman reseptikohtaista riittävää lähtönäyttöä."
+      "state": "shelled-frozen-edamame",
+      "matchEvidence": "Yutaka Shelled Frozen Young Soybeans 500 g + Fineli 3710 polyol reference: The ingredient is soybeans 100 %. The label does not state polyols; Fineli 3710 (boiled soybean) reports 0 and is used as the reference. Another shelled frozen product (M&S) lists 6.5 g carbohydrate, 4.3 g fibre, 11.7 g protein and 5.9 g fat per 100 g. This is a generic reference, not a product measurement.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "yutaka-shelled-frozen-edamame-2027-01-01",
+        "name": "Yutaka Shelled Frozen Young Soybeans 500 g + Fineli 3710 polyol reference",
+        "sourceUrl": "https://sainsburys.co.uk/groceries/product/yutaka-shelled-edamame-soybeans-500g",
+        "retrievedAt": "2027-01-01",
+        "licence": "Retailer-published product label facts; product reference only, not an open-database licence",
+        "state": "shelled-frozen-edamame",
+        "basis": "per100g-as-sold",
+        "carbohydrateDefinition": "EU_TOTAL_INCLUDING_POLYOLS",
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "The ingredient is soybeans 100 %. The label does not state polyols; Fineli 3710 (boiled soybean) reports 0 and is used as the reference. Another shelled frozen product (M&S) lists 6.5 g carbohydrate, 4.3 g fibre, 11.7 g protein and 5.9 g fat per 100 g. This is a generic reference, not a product measurement.",
+        "per100g": {
+          "carbohydrate": 2.6,
+          "fibre": 4.9,
+          "polyols": 0,
+          "protein": 12,
+          "fat": 5.7
+        }
+      }
     },
     {
+      "item": "ekstraneitsytoliiviöljyä",
       "amount": 30,
       "unit": "ml",
-      "item": "ekstraneitsytoliiviöljyä",
-      "excludedReason": "Tätä ainesosaa ei käytetä kokonaisen annoksen laskemiseen ilman reseptikohtaista riittävää lähtönäyttöä."
+      "state": "IND",
+      "matchEvidence": "Fineli 536 OLIIVIÖLJY.",
+      "gramsPerUnit": 0.9,
+      "conversionEvidence": "Fineli portion mass: 1 ml = 0.9 g. Estimated household measure, not weighed.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed fat is counted as eaten. Fat left in the pan or dish is an unmeasured loss.",
+      "record": {
+        "id": "fineli-536-release-20",
+        "name": "OLIIVIÖLJY",
+        "sourceUrl": "https://fineli.fi/fineli/api/v1/foods/536",
+        "retrievedAt": "2026-10-24",
+        "licence": "THL, Fineli Release 20, CC BY 4.0",
+        "state": "IND",
+        "basis": "per100g-edible",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "componentValues": {
+          "CHO": 0,
+          "FIBT": 0,
+          "POLYL": 0
+        },
+        "componentIds": {
+          "CHO": 2034,
+          "FIBT": 2168,
+          "POLYL": 2260
+        },
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "Fineli Release 20 POLYL component 2260",
+        "per100g": {
+          "carbohydrate": 0,
+          "fibre": 0,
+          "polyols": 0,
+          "protein": 0,
+          "fat": 100
+        }
+      }
     },
     {
+      "item": "hienoksi raastettua parmesaania",
       "amount": 12,
       "unit": "g",
-      "item": "hienoksi raastettua parmesaania",
-      "excludedReason": "Tätä ainesosaa ei käytetä kokonaisen annoksen laskemiseen ilman reseptikohtaista riittävää lähtönäyttöä."
+      "state": "as listed in AFCD: Cheese, parmesan, fresh, regular fat",
+      "matchEvidence": "AFCD Cheese, parmesan, fresh, regular fat. Hard Parmesan-type cheese. A hard cheese made with vegetarian rennet is represented by the same row.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "afcd-F002479-release-3",
+        "name": "Cheese, parmesan, fresh, regular fat",
+        "sourceUrl": "https://www.foodstandards.gov.au/science-data/monitoringnutrition/afcd",
+        "retrievedAt": "2026-10-24",
+        "licence": "FSANZ AFCD Release 3; CC BY-SA 3.0 Australia; Australian data limitation applies",
+        "state": "as listed in AFCD: Cheese, parmesan, fresh, regular fat",
+        "basis": "per100g-as-sold",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "AFCD paired available carbohydrate with/without sugar alcohols",
+        "per100g": {
+          "carbohydrate": 0,
+          "fibre": 0,
+          "polyols": 0,
+          "protein": 32,
+          "fat": 27
+        }
+      }
     },
     {
+      "item": "savupaprikajauhetta",
       "amount": 0.5,
       "unit": "tl",
-      "item": "savupaprikajauhetta",
-      "excludedReason": "Tätä ainesosaa ei käytetä kokonaisen annoksen laskemiseen ilman reseptikohtaista riittävää lähtönäyttöä."
+      "state": "as listed in AFCD: Paprika, dry powder",
+      "matchEvidence": "AFCD Paprika, dry powder.",
+      "gramsPerUnit": 2,
+      "conversionEvidence": "Estimated mass of this kitchen measure: 1 tl = 2 g. Estimated household measure, not weighed.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "afcd-F006316-release-3",
+        "name": "Paprika, dry powder",
+        "sourceUrl": "https://www.foodstandards.gov.au/science-data/monitoringnutrition/afcd",
+        "retrievedAt": "2026-10-24",
+        "licence": "FSANZ AFCD Release 3; CC BY-SA 3.0 Australia; Australian data limitation applies",
+        "state": "as listed in AFCD: Paprika, dry powder",
+        "basis": "per100g-as-sold",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "AFCD paired available carbohydrate with/without sugar alcohols",
+        "per100g": {
+          "carbohydrate": 19.1,
+          "fibre": 34.9,
+          "polyols": 0,
+          "protein": 14.1,
+          "fat": 12.9
+        }
+      }
     },
     {
-      "amount": 0.25,
-      "unit": "tl",
       "item": "suolaa",
-      "excludedReason": "Tätä ainesosaa ei käytetä kokonaisen annoksen laskemiseen ilman reseptikohtaista riittävää lähtönäyttöä."
-    },
-    {
       "amount": 0.25,
       "unit": "tl",
+      "state": "excluded",
+      "matchEvidence": "Salt contains none of the four macronutrients.",
+      "edibleFraction": 1,
+      "edibleEvidence": "Ingredient basis is the documented edible amount",
+      "retainedFraction": 1,
+      "retentionEvidence": "All ingredient mass is included; no discarded cooking liquid or fat",
+      "excludedReason": "Salt",
+      "omissionImpactUpperBoundPerServing": {
+        "kcal": 0,
+        "netCarbohydrate": 0,
+        "totalCarbohydrate": 0,
+        "protein": 0,
+        "fat": 0
+      },
+      "omissionImpactEvidence": "Contains no carbohydrate, fibre, polyols, protein or fat."
+    },
+    {
       "item": "jauhettua mustapippuria",
-      "excludedReason": "Tätä ainesosaa ei käytetä kokonaisen annoksen laskemiseen ilman reseptikohtaista riittävää lähtönäyttöä."
+      "amount": 0.25,
+      "unit": "tl",
+      "state": "as listed in AFCD: Pepper, black, ground",
+      "matchEvidence": "AFCD Pepper, black, ground.",
+      "gramsPerUnit": 2,
+      "conversionEvidence": "Estimated mass of this kitchen measure: 1 tl = 2 g. Estimated household measure, not weighed.",
+      "edibleFraction": 1,
+      "edibleEvidence": "The listed amount is taken as the edible amount.",
+      "retainedFraction": 1,
+      "retentionEvidence": "All listed ingredient mass is counted as eaten, as a listed-input proxy. Drained cooking or soaking liquid is not consumed, and no unmeasured leaching or loss discount is claimed.",
+      "record": {
+        "id": "afcd-F006618-release-3",
+        "name": "Pepper, black, ground",
+        "sourceUrl": "https://www.foodstandards.gov.au/science-data/monitoringnutrition/afcd",
+        "retrievedAt": "2026-10-24",
+        "licence": "FSANZ AFCD Release 3; CC BY-SA 3.0 Australia; Australian data limitation applies",
+        "state": "as listed in AFCD: Pepper, black, ground",
+        "basis": "per100g-as-sold",
+        "carbohydrateDefinition": "EU_AVAILABLE",
+        "polyolsSourceVerified": true,
+        "polyolsEvidence": "AFCD paired available carbohydrate with/without sugar alcohols",
+        "per100g": {
+          "carbohydrate": 38.6,
+          "fibre": 25.3,
+          "polyols": 0,
+          "protein": 10.4,
+          "fat": 3.3
+        }
+      }
     }
-  ],
-  "publicationStatus": "WITHHELD_SOURCE_INCOMPLETE",
-  "withholdingReason": "Nimetyn vertailupavun ravintoilmoitus koskee myyntitilaa. Esikypsennyksen valutus, syötävä saanto sekä öljyn ja juuston jäämät ovat avoimia.",
-  "batchId": "batch-33310"
+  ]
 }

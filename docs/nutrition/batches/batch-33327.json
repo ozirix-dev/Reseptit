@@ -1,0 +1,34 @@
+{
+  "batchId": "batch-33327",
+  "calculatedAt": "2027-01-01",
+  "scope": "Puuttuvien makroarvojen täydennys, viides erä. Yhdistelmätietueet ja niiden perusteet ovat laskelmatiedostoissa.",
+  "recipes": [
+    {
+      "recipeId": "soto-ayam-kookosmaidolla"
+    },
+    {
+      "recipeId": "gado-gado"
+    },
+    {
+      "recipeId": "jaadytetyt-jogurtti-marjapalat"
+    },
+    {
+      "recipeId": "saaristolaisleipa"
+    },
+    {
+      "recipeId": "kasvishernekeitto-juureksilla"
+    },
+    {
+      "recipeId": "kurpitsa-salviarisotto"
+    },
+    {
+      "recipeId": "kukkakaali-mustapaputacot"
+    },
+    {
+      "recipeId": "paprikapopcorn"
+    },
+    {
+      "recipeId": "paahdetut-edamamepavut"
+    }
+  ]
+}

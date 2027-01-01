@@ -10,10 +10,10 @@ time_total_min: 40
 difficulty: "keskitaso"
 main_ingredient: ["tempe","peruna","maapähkinä"]
 cooking_method: ["keitto","pannupaisto"]
-carbs_net_per_serving_g: null
-carbs_total_per_serving_g: null
-protein_per_serving_g: null
-fat_per_serving_g: null
+carbs_net_per_serving_g: 41.03
+carbs_total_per_serving_g: 55.83
+protein_per_serving_g: 46.79
+fat_per_serving_g: 64.88
 translation_languages: ["en","sv","th"]
 translation_status: {"en":"published","sv":"published","th":"published"}
 image:
@@ -56,4 +56,4 @@ Peruna, tempe, muna ja vihannekset tarjoillaan lämpimän maapähkinäkastikkeen
 
 - Sisältää maapähkinää, soijaa ja kananmunaa; currytahna voi sisältää äyriäisiä tai kalaa ja soijakastike vehnää. Ei kasvissyöjäväitettä ilman tuotekohtaista tarkistusta. Punainen thaicurrytahna on lähteen oikopolku; pinaatin, itujen ja kurkun painot täsmennetty toimituksellisesti. Ei valinnaisia katkarapusipsejä.
 - Vertailulähde: Nagi Maehashi, RecipeTin Eats, <https://www.recipetineats.com/gado-gado-indonesian-salad-with-peanut-sauce/>
-- Lähteisiin perustuva resepti. Ravintoarvot ja GK määrittämättä; Recipavon omaa valmistustestiä ei ole tehty.
+- Lähteisiin perustuva resepti. Saatavilla olevat ravintoarvot ovat ainesosiin perustuvia arvioita annosta kohti. GK määrittämättä; Recipavon omaa valmistustestiä ei ole tehty.

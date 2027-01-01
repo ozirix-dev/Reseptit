@@ -122,3 +122,36 @@ kuin aiemmissa laskelmissa. Virheen suuruutta ei tiedetä.
 Sama oletus koskee myös eriä 33325 ja 33326. Omistajan aiempi päätös koski PR:iä
 1264 ja 1265. Omistaja antoi 1.1.2027 toteuttajan päättää jatkosta, ja toteuttaja
 päätti käyttää samaa oletusta.
+
+## Erä 33327
+
+Yhdeksän reseptiä lisää. Aiemmin arvot puuttuivat, koska tuotteita, massoja
+tai hävikkiä ei ollut varmistettu. Erä korvaa nämä kirjaukset arvioilla.
+
+Reseptitekstiin täsmennettiin kukkakaali-mustapaputacojen maissitortillan
+koko: noin 30 g/kpl.
+
+Lukuihin vaikuttavat valinnat:
+
+- Neljälle tuotteelle ei ollut tietokantariviä, joten niissä käytetään yhden
+  esimerkkituotteen pakkaustietoja. Tuotteet ovat kecap manis, kuorittu
+  pakaste-edamame, rapea paahdettu salottisipuli ja täysmaidosta tehty
+  vaniljajogurtti. Resepti ei nimeä tuotetta, joten oma tuote voi poiketa.
+  Pakkauksesta puuttuva kuitu tai polyolit ovat Finelin vertailuriviltä.
+- Edamamen hiilihydraatti vaihtelee tuotteittain 2,6–6,5 g/100 g. Korkeampi
+  arvo lisäisi annokseen noin 2,9 g nettohiilihydraattia.
+- Kecap maniksen pakkaustiedot ovat 100 millilitraa kohti. Muunnos grammoiksi
+  käyttää arvioitua tiheyttä 1,33 g/ml, joka ei vaikuta tulokseen.
+- Gado-gadon maapähkinävoi on 1,07 g/ml ja currytahna Mae Ployn punainen
+  tahna.
+- Popcornissa kaikki jyvät ja öljy lasketaan syödyiksi, joten arvot ovat
+  yläarvioita.
+- Myskikurpitsan kokonaispainosta 80 % lasketaan syötäväksi. Koko
+  liemimäärä lasketaan mukaan, vaikka sitä voi jäädä yli.
+- Hernekeiton liotusveteen liukenevaa osaa ei vähennetä.
+- Saaristolaisleivän mallas on 50 g/dl. Sively, voitelurasva ja korppujauhot
+  lasketaan kokonaan syödyiksi.
+- Keiton sitruunaruoho poistetaan ennen tarjoilua, joten sitä ei lasketa.
+
+Kirsikkaclafoutis jäi ilman arvoja. Vuoasta ravisteltavan sokerin määrä on
+auki, ja kirsikat sisältävät sorbitolia.
