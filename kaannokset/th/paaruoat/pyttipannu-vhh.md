@@ -54,7 +54,7 @@ ingredients:
   - amount: null
     unit: ""
     item: ไชฟ์
-    note: ฉีก
+    note: สับ
 source_language: fi
 source_recipe: reseptit/paaruoat/pyttipannu-vhh.md
 translation_of: vhh-pyttipannu

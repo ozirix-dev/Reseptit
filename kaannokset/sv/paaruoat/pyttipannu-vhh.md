@@ -54,7 +54,7 @@ ingredients:
   - amount: null
     unit: ""
     item: gräslök
-    note: strimlad
+    note: hackad
 source_language: fi
 source_recipe: reseptit/paaruoat/pyttipannu-vhh.md
 translation_of: vhh-pyttipannu
@@ -73,7 +73,7 @@ Potatisen ersätts med en måttlig mängd kålrot och zucchini. Kålrot innehål
 1. Skär kålroten i små tärningar. Koka i saltat vatten i 5–7 minuter tills den mjuknat något. Häll av vattnet och torka ytan.
 2. Tärna korven och zucchinin. Hacka löken.
 3. Smält smöret i en stor stekpanna. Stek kålrotstärningarna i 5 minuter tills de får färg.
-4. Tillsätt korv och lök. Stek i några minuter och tillsätt sedan zucchinin. Fortsätt att steka tills grönsakerna är kokta men inte vattniga. Krydda med peppar och kontrollera saltet.
+4. Tillsätt korv och lök. Stek i några minuter och tillsätt sedan zucchinin. Fortsätt att steka tills grönsakerna är mjuka men inte vattniga. Krydda med peppar och kontrollera saltet.
 5. Stek äggen i en annan panna och lägg dem ovanpå pyttipannan. Strö över gräslök.
 
 ## Anteckningar

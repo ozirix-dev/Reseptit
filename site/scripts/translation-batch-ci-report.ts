@@ -6,6 +6,7 @@
 import { readFile, mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { recipeIdFromFileStem } from "./recipe-file-identity";
 import { partitionFromLedger } from "./translation-batch-partition";
 
 type Decision = {recipe_id: string; group: string; reasons: string[]; pairs: number};
@@ -19,7 +20,7 @@ export function changedRecipeIds(changedPaths: string): string[] {
   for (const raw of changedPaths.split(/\r?\n/)) {
     const value = raw.trim().replaceAll("\\", "/");
     const m = /^(?:reseptit\/(?:alkuruoat|paaruoat|jalkiruoat|leivonnaiset|aamupalat|valipalat)|kaannokset\/(?:en|sv|th)\/(?:alkuruoat|paaruoat|jalkiruoat|leivonnaiset|aamupalat|valipalat))\/([a-z0-9]+(?:-[a-z0-9]+)*)\.md$/.exec(value);
-    if (m) ids.add(m[1]!);
+    if (m) ids.add(recipeIdFromFileStem(m[1]!));
   }
   return [...ids].sort();
 }

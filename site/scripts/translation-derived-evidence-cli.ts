@@ -12,6 +12,7 @@ import { loadSemanticEvidence } from "./translation-semantic-review";
 import { fiSourceQualitySchema, type FiSourceQualityEvidence } from "./translation-fi-source-quality";
 import { projectEvidenceLedger, type EvidenceProjectionEntry } from "./translation-derived-evidence-ledger";
 import { changedRecipeIds } from "./translation-batch-ci-report";
+import { recipeFileStem } from "./recipe-file-identity";
 import { PILOT_IDS } from "./fi-approved-source-pilot";
 
 type Recipe = TranslationAuditResult["publishedSources"][number];
@@ -33,7 +34,7 @@ export async function readEvidenceEntries(
     seen.add(id);
     const candidates: Recipe[] = [];
     for (const category of sourceCategories) {
-      const relative = "reseptit/" + category + "/" + id + ".md";
+      const relative = "reseptit/" + category + "/" + recipeFileStem(id) + ".md";
       let raw: string;
       try { raw = await readFile(path.join(projectRoot, relative), "utf8"); }
       catch (error) {
@@ -54,7 +55,7 @@ export async function readEvidenceEntries(
     if (source) {
       const category = source.path.split("/")[1];
       for (const locale of locales) {
-        const relative = "kaannokset/" + locale + "/" + category + "/" + id + ".md";
+        const relative = "kaannokset/" + locale + "/" + category + "/" + recipeFileStem(id) + ".md";
         let raw: string;
         try { raw = await readFile(path.join(projectRoot, relative), "utf8"); }
         catch (error) {

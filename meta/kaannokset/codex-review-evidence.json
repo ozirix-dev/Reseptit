@@ -10493,27 +10493,48 @@
   },
   "vhh-pyttipannu:en": {
     "source_hash": "3f7851f0a841a816a146c76c53bc8ca76bbbb70b4cd485f9b64d5af2f831f7a9",
-    "translation_hash": "f35f349c113ef9e758ac585d615e02bc18d45cbedd15729e194de4f3e845e3eb",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-seuraavat-60-kielikatselmointi.md. Käännökset tunnistavat lantun, kesäkurpitsan ja makkaran erikseen. Määrät ja valmistusjärjestys säilyvät. Alkuperäisen makrot puuttuvat.",
+    "translation_hash": "566733d4395a1ac0e6917499354f21460776684c5a2aea534b4970b20fa002d2",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
     "outcome": "pass",
-    "findings": []
+    "findings": [
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: ainesosien esikäsittelyt."
+      }
+    ],
+    "correction_pr": 1261
   },
   "vhh-pyttipannu:sv": {
     "source_hash": "3f7851f0a841a816a146c76c53bc8ca76bbbb70b4cd485f9b64d5af2f831f7a9",
-    "translation_hash": "3a4ef78206f079bdba08efe9c4a2f6de7501fc1a084305559b9a13a6a54da923",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-seuraavat-60-kielikatselmointi.md. Käännökset tunnistavat lantun, kesäkurpitsan ja makkaran erikseen. Määrät ja valmistusjärjestys säilyvät. Alkuperäisen makrot puuttuvat.",
+    "translation_hash": "d4dfcd6d7f427f6f2be40d85ffd5aaaa4b82698812feda5dbe9147187617f3a4",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
     "outcome": "pass",
-    "findings": []
+    "findings": [
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: ainesosien esikäsittelyt, valmistusvaiheet."
+      }
+    ],
+    "correction_pr": 1261
   },
   "vhh-pyttipannu:th": {
     "source_hash": "3f7851f0a841a816a146c76c53bc8ca76bbbb70b4cd485f9b64d5af2f831f7a9",
-    "translation_hash": "3f43405b58816b473b95729679821ee70d3813a81b207cbc955c30e3bea5314c",
-    "reviewed_at": "2026-11-13",
-    "reference": "docs/reviews/2026-11-13-reseptit-seuraavat-60-kielikatselmointi.md. Käännökset tunnistavat lantun, kesäkurpitsan ja makkaran erikseen. Määrät ja valmistusjärjestys säilyvät. Alkuperäisen makrot puuttuvat.",
+    "translation_hash": "da6b6331982c3fb9608f6a7e42bd152ede60d65b42e324e054cd1f7dc956f80c",
+    "reviewed_at": "2027-01-01",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1261#issuecomment-8271502458",
     "outcome": "pass",
-    "findings": []
+    "findings": [
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "1.1.2027. Korjattiin konekäännösvirheitä: ainesosien esikäsittelyt."
+      }
+    ],
+    "correction_pr": 1261
   },
   "vhh-runebergintortut:en": {
     "source_hash": "fb8828adeda49a953c916075c99953eeb4d8ccd42bf189bce6b2ce15511b657b",
