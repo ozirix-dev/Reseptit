@@ -75,4 +75,4 @@ Blomkål som mosas med grädde ersätter det vanliga potatismoset.
 
 ## Anteckningar
 
-- Kontrollera att rätten är färdig och smaka av med kryddor till sist.
+– Kontrollera om de är färdiga och krydda till sist efter egen smak.

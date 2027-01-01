@@ -76,4 +76,4 @@ Varven fylls med nötfärs, tomat och grädde och toppas med ost.
 
 ## Anteckningar
 
-- Kontrollera att rätten är färdig och smaka av med kryddor till sist.
+– Kontrollera om de är färdiga och krydda till sist efter egen smak.

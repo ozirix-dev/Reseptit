@@ -62,5 +62,5 @@ I mitten läggs plommonsylt, vars kolhydratinnehåll varierar mellan produkter.
 
 ## Anteckningar
 
-- Kontrollera att bakverket är färdiggräddat och smaksätt till sist efter egen smak.
+– Kontrollera om de är färdiga och krydda till sist efter egen smak.
 - Kolhydratmängden beror på vilka produkter du använder och portionsstorleken. Beräkna den utifrån förpackningarnas näringsvärden och räkna även med tillbehör och fyllningar.

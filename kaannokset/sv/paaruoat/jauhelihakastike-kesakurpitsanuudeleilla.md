@@ -74,4 +74,4 @@ Servera med hastigt stekta zucchiniremsor i stället för pasta.
 
 ## Anteckningar
 
-- Kontrollera att rätten är färdig och smaka av med kryddor till sist.
+– Kontrollera om de är färdiga och krydda till sist efter egen smak.

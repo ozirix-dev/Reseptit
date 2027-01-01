@@ -67,4 +67,4 @@ I ugnen får ytan färg medan blomkålen ligger i den krämiga såsen.
 
 ## Anteckningar
 
-- Kontrollera att rätten är färdig och smaka av med kryddor till sist.
+– Kontrollera om de är färdiga och krydda till sist efter egen smak.

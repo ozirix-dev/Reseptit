@@ -74,4 +74,4 @@ Grovriven blomkål steks som tillbehör i stället för ris.
 
 ## Anteckningar
 
-- Kontrollera att rätten är färdig och smaka av med kryddor till sist.
+– Kontrollera om de är färdiga och krydda till sist efter egen smak.

@@ -74,4 +74,4 @@ Fyllningen består av nötfärs och lök.
 
 ## Anteckningar
 
-- Kontrollera att bakverket är färdiggräddat och smaksätt till sist efter egen smak.
+– Kontrollera om de är färdiga och krydda till sist efter egen smak.
