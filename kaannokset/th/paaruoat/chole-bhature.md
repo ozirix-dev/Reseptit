@@ -45,7 +45,7 @@ ingredients:
     note: "สับละเอียด"
   - amount: 2
     unit: ชิ้น
-    item: กระเทียม
+    item: กลีบกระเทียม
     note: "สับละเอียด"
   - amount: 20
     unit: g

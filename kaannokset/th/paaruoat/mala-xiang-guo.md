@@ -54,7 +54,7 @@ ingredients:
     item: พริกไทยเสฉวน
   - amount: 2
     unit: ชิ้น
-    item: กระเทียม
+    item: กลีบกระเทียม
     note: หั่นฝอย
   - amount: 1
     unit: ช้อนโต๊ะ
