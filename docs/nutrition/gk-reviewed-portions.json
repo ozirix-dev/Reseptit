@@ -3790,10 +3790,10 @@
     "publicSource": "https://github.com/ozirix-dev/Reseptit/blob/0ea9dce64ea0ea95d5915726802035685568358b/docs/nutrition/calculations/punajuuri-suklaakakku.json",
     "wholeCarbohydrateOnly": {
       "localizedScopeSha256": {
-        "en": "7f8e8e32ba48f7f14331a05986877200050113355bcd085aa8b79d0b7738dbf0",
-        "sv": "9ef77f610b3e0ae92ac244cc7f7def734f84e4784622b1eea514bc680ce6e74a",
+        "en": "8d9fbc90d9850b9acc0afd15b8317255a9720ddaa27cfeda13d23303ecb5e896",
+        "sv": "317959f913d113c69d448ab1d4cd378cd0e31b3bbecf4ba95f700c099c2c30f9",
         "fi": "a04505c211e12989bef4425064d8d0fb304f8ef602daea6c444bdb02a314019f",
-        "th": "8bef02e3d368faa0b045aed80c0ca0f3b9a73e9aa9cff598c270d176d6d5d018"
+        "th": "fa500877e96ba3e564a73b43d85d2363280cd0e0602981a7b4d6ba8f1f0ea5a3"
       }
     },
     "ingredientPortion": {

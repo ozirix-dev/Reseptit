@@ -2935,6 +2935,38 @@
           "th"
         ]
       }
+    },
+    {
+      "recipe_id": "inkivaarinen-punajuuri-suklaakakku",
+      "locales": [
+        "en",
+        "sv",
+        "th"
+      ]
+    },
+    {
+      "recipe_id": "rapeat-parmesaani-perunatikut",
+      "locales": [
+        "en",
+        "sv",
+        "th"
+      ]
+    },
+    {
+      "recipe_id": "thai-kai-jiao-limella",
+      "locales": [
+        "en",
+        "sv",
+        "th"
+      ]
+    },
+    {
+      "recipe_id": "uunikasvis-linssikeitto",
+      "locales": [
+        "en",
+        "sv",
+        "th"
+      ]
     }
   ]
 }

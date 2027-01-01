@@ -76,7 +76,9 @@ export function collectCandidates(entries) {
     } else if (sharedPaths.has(file) || imagePath.test(file) || /^docs\/nutrition\/batches\/batch-[0-9]+\.json$/.test(file)) {
       shared.push(file);
     } else {
-      const match = /^docs\/(?:reviews\/new-recipes|nutrition\/calculations)\/([a-z0-9-]+)\.json$/.exec(file);
+      // The calculation memo is Markdown beside the JSON evidence and must name a changed recipe.
+      const match = /^docs\/(?:reviews\/new-recipes|nutrition\/calculations)\/([a-z0-9-]+)\.json$/.exec(file) ??
+        /^docs\/nutrition\/([a-z0-9-]+)\.md$/.exec(file);
       if (!match) throw new Error('Unsupported file in recipe-only candidate: ' + file);
       evidence.push({ file, id: match[1] });
     }

@@ -229,6 +229,14 @@ test("Thai onion bulb counter is a valid FI kpl translation in besan-chilla", as
   assert.doesNotMatch(thai.issues, /unit not recognized|ingredient 4 unit/);
 });
 
+test("Finnish garlic clove unit matches its translated counters in uunikasvis-linssikeitto", async () => {
+  const audit = await auditTranslations(["uunikasvis-linssikeitto"]);
+  const rows = audit.rows.filter(row => row.recipe_id === "uunikasvis-linssikeitto");
+  assert.deepEqual(rows.map(row => row.locale).sort(), ["en", "sv", "th"]);
+  assert.deepEqual(audit.errors, []);
+  for (const row of rows) assert.doesNotMatch(row.issues, /unit/, row.locale);
+});
+
 // A caller cannot accidentally reuse a previous audit snapshot.
 test("raw capture is scoped to the requested audit and never reused", async () => {
   const rawFiles = new Map<string, string>();

@@ -676,28 +676,6 @@ const reviewedCopy: Readonly<Record<string, ReviewedRecipeCopy>> = {
     "description": "นมเต็มมันเนยทำให้โจ๊กข้าวโอ๊ตเนื้อนุ่ม น้ำผึ้งให้ความหวาน ส่วนใบสะระแหน่สดที่สับแล้วกินได้พร้อมโจ๊ก",
     "title": "โจ๊กข้าวโอ๊ตใส่สะระแหน่ นม และน้ำผึ้ง"
   },
-  "punajuuri-suklaakakku/en": {
-    "ingredientNote": [
-      ["weighed when ripe and drained", "weighed cooked and drained"]
-    ],
-    "notes": [
-      ["300 grams when ripe", "300 g of cooked beetroot"]
-    ],
-    "method": [
-      ["Preheat the oven to 175°C with constant heat.", "Preheat the oven to 175 °C using top and bottom heat."]
-    ]
-  },
-  "punajuuri-suklaakakku/sv": {
-    "ingredientNote": [
-      ["vägda när de är mogna och avrunna", "vägda kokta och avrunna"]
-    ],
-    "notes": [
-      ["300 gram när de är mogna", "300 g kokta rödbetor"]
-    ],
-    "method": [
-      ["Värm ugnen till 175°C med konstant värme.", "Värm ugnen till 175 °C med över- och undervärme."]
-    ]
-  },
   "ropa-vieja/fi": {
     "ingredientItem": [
       ["laakerinlehteä,1 pieni kokonainen lehti", "laakerinlehteä, 1 pieni kokonainen lehti"]

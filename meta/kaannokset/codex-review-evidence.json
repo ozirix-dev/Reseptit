@@ -11860,10 +11860,10 @@
   },
   "punajuuri-suklaakakku:en": {
     "source_hash": "0f3a9d349ef27d05c2a27bd7001ab9f4393c9de1b9f72d8daacb00c080b8e737",
-    "translation_hash": "98a84dac9108038e8b3e0b882aefd81871f756e8a13ba4813ad3b589e872f4bc",
-    "reviewed_at": "2026-11-15",
-    "reference": "docs/reviews/2026-11-15-20-reseptin-kielikatselmointi.md",
-    "correction_pr": 668,
+    "translation_hash": "bc061848388db77ca9853ca8e855751f90850283c48be04fb1780672f27912fd",
+    "reviewed_at": "2026-12-31",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1250#issuecomment-8267031809",
+    "correction_pr": 1250,
     "outcome": "pass",
     "findings": [
       {
@@ -11875,6 +11875,21 @@
         "severity": "P2",
         "status": "fixed",
         "summary": "17.11.2026, toisen copykierroksen jatkotarkistus. Uunisanaston jatkohaku. Uuniohjeen 175 °C ja FI:n tasalämpö vastaavat ylä- ja alalämpöä. Muut paisto- ja kypsyysehdot säilyvät. Tarkistettu julkinen teksti: site/scripts/public-recipe-copy-r2.ts. Näyttötekstin korjaus-PR #698."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "31.12.2026. Punajuuren kypsyys ja kuori, leipävuoka, uunitaso ja kokeilutikku vastaavat FI-ohjetta."
+      },
+      {
+        "severity": "P3",
+        "status": "fixed",
+        "summary": "31.12.2026. Kuvan alt-tekstin alusta on nyt pinta eikä pohja."
+      },
+      {
+        "severity": "P3",
+        "status": "open",
+        "summary": "31.12.2026. Tiedoston havainnekuva-rivillä on konekäännös. Se ei näy sivustolla, koska reviewedImageNote korvaa rivin. Korjataan erillisenä työnä."
       }
     ]
   },
@@ -12308,10 +12323,10 @@
   },
   "punajuuri-suklaakakku:sv": {
     "source_hash": "0f3a9d349ef27d05c2a27bd7001ab9f4393c9de1b9f72d8daacb00c080b8e737",
-    "translation_hash": "63eb07bf967cf6119d19a60c2ece57745771142443710ad0218e553778387886",
-    "reviewed_at": "2026-11-15",
-    "reference": "docs/reviews/2026-11-15-20-reseptin-kielikatselmointi.md",
-    "correction_pr": 668,
+    "translation_hash": "f709881644c829030781ec48b5ba618d9d6794936ea734e3dc5c23bf3b56824b",
+    "reviewed_at": "2026-12-31",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1250#issuecomment-8267031809",
+    "correction_pr": 1250,
     "outcome": "pass",
     "findings": [
       {
@@ -12323,6 +12338,21 @@
         "severity": "P2",
         "status": "fixed",
         "summary": "17.11.2026, toisen copykierroksen jatkotarkistus. Uunisanaston jatkohaku. Uuniohjeen 175 °C ja FI:n tasalämpö vastaavat ylä- ja alalämpöä. Muut paisto- ja kypsyysehdot säilyvät. Tarkistettu julkinen teksti: site/scripts/public-recipe-copy-r2.ts. Näyttötekstin korjaus-PR #698."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "31.12.2026. Punajuuren kypsyys ja kuori, leipävuoka, uunitaso ja kokeilutikku vastaavat FI-ohjetta."
+      },
+      {
+        "severity": "P3",
+        "status": "fixed",
+        "summary": "31.12.2026. Kuvan alt-tekstin alusta on nyt pinta eikä pohja."
+      },
+      {
+        "severity": "P3",
+        "status": "open",
+        "summary": "31.12.2026. Tiedoston havainnekuva-rivillä on konekäännös. Se ei näy sivustolla, koska reviewedImageNote korvaa rivin. Korjataan erillisenä työnä."
       }
     ]
   },
@@ -12721,16 +12751,26 @@
   },
   "punajuuri-suklaakakku:th": {
     "source_hash": "0f3a9d349ef27d05c2a27bd7001ab9f4393c9de1b9f72d8daacb00c080b8e737",
-    "translation_hash": "d3cbbc07b8a4e7ade124769c8e66c17311e10e3c44a1c69d666e65530c668006",
-    "reviewed_at": "2026-11-15",
-    "reference": "docs/reviews/2026-11-15-20-reseptin-kielikatselmointi.md",
-    "correction_pr": 668,
+    "translation_hash": "02664a41f2d968fa8044425b412bd6d95f558a6f9331eb061b93dfb167a04e81",
+    "reviewed_at": "2026-12-31",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1250#issuecomment-8267031809",
+    "correction_pr": 1250,
     "outcome": "pass",
     "findings": [
       {
         "severity": "P2",
         "status": "fixed",
         "summary": "17.11.2026, toinen julkisen tekstin vertailu FI-ohjeeseen. Kuvahuomautus kertoo FI-lähteen mukaisesti kuvan tekoälyalkuperän ja havainnollistavan tehtävän. Näyttötekstit: site/scripts/public-recipe-copy-r2.ts."
+      },
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "31.12.2026. Munat ja hunaja sekoitetaan punajuurisoseeseen, taikina paistetaan leipävuoassa ja kypsyysohje vastaa FI-ohjetta."
+      },
+      {
+        "severity": "P3",
+        "status": "open",
+        "summary": "31.12.2026. Tiedoston havainnekuva-rivillä on konekäännös. Se ei näy sivustolla, koska reviewedImageNote korvaa rivin. Korjataan erillisenä työnä."
       }
     ]
   },
@@ -16531,6 +16571,128 @@
     "translation_hash": "8c4f67fde74af57eb8056fc36e86c3d2029952e98308fb5e547fa6c3cc83ca45",
     "reviewed_at": "2026-11-29",
     "reference": "https://github.com/ozirix-dev/ReportHub/pull/261#issuecomment-7258438872",
+    "outcome": "pass",
+    "findings": []
+  },
+  "inkivaarinen-punajuuri-suklaakakku:en": {
+    "source_hash": "ec0714c4b4cdfc8e3d0e41dfc70adda1c9fd22ac25c8dc92fc9626da682d2e8a",
+    "translation_hash": "16916f97322f879dbea4444e08e6d4945034bf4b1b07e5852cce1c8038cff4d2",
+    "reviewed_at": "2026-12-31",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1248#issuecomment-8266766312",
+    "outcome": "pass",
+    "findings": []
+  },
+  "inkivaarinen-punajuuri-suklaakakku:sv": {
+    "source_hash": "ec0714c4b4cdfc8e3d0e41dfc70adda1c9fd22ac25c8dc92fc9626da682d2e8a",
+    "translation_hash": "b89a0d227197855a09ab887c89f39a9b454607503cf1c3946c0d68cf59587624",
+    "reviewed_at": "2026-12-31",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1248#issuecomment-8266766312",
+    "outcome": "pass",
+    "findings": []
+  },
+  "inkivaarinen-punajuuri-suklaakakku:th": {
+    "source_hash": "ec0714c4b4cdfc8e3d0e41dfc70adda1c9fd22ac25c8dc92fc9626da682d2e8a",
+    "translation_hash": "aaefb21fc265d469a833e0e8430627eff244a34062c4cb7f17120f68214e7397",
+    "reviewed_at": "2026-12-31",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1248#issuecomment-8266766312",
+    "outcome": "pass",
+    "findings": []
+  },
+  "rapeat-parmesaani-perunatikut:en": {
+    "source_hash": "b901fd54ffdf7f64d73c030e2ee5f5c020adf3b90ead0ac7c094256769896509",
+    "translation_hash": "07875f9fe86c4d97275dae5257c253a244193c98fefc3f1f2b9931e14debbc81",
+    "reviewed_at": "2026-12-31",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1248#issuecomment-8266766312",
+    "outcome": "pass",
+    "findings": []
+  },
+  "rapeat-parmesaani-perunatikut:sv": {
+    "source_hash": "b901fd54ffdf7f64d73c030e2ee5f5c020adf3b90ead0ac7c094256769896509",
+    "translation_hash": "e0b5ecbb412694f2ef7d15c9ce8f97d3a69516d2170abecdbf5abc371e5eec09",
+    "reviewed_at": "2026-12-31",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1248#issuecomment-8266766312",
+    "outcome": "pass",
+    "findings": []
+  },
+  "rapeat-parmesaani-perunatikut:th": {
+    "source_hash": "b901fd54ffdf7f64d73c030e2ee5f5c020adf3b90ead0ac7c094256769896509",
+    "translation_hash": "6db4fff9d8f7359f1ca47e8c420b27739850f3defe1c8a43f1639ff7cbc60db0",
+    "reviewed_at": "2026-12-31",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1248#issuecomment-8266784207",
+    "correction_pr": 1248,
+    "outcome": "pass",
+    "findings": [
+      {
+        "severity": "P3",
+        "status": "fixed",
+        "summary": "Muistiinpano kertoo vertailureseptien tukevan valmistustapaa, ei olevan sen lähde."
+      }
+    ]
+  },
+  "thai-kai-jiao-limella:en": {
+    "source_hash": "2804141dd62fcb1763dd979d18679d0fecdcd4a3c6f8765237c26fb17d2abe3c",
+    "translation_hash": "2a21705d2d4e32a42d649b6c8f7d32c0ec161fae007a0ae10f796d95959a77d2",
+    "reviewed_at": "2026-12-31",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1248#issuecomment-8266766312",
+    "outcome": "pass",
+    "findings": []
+  },
+  "thai-kai-jiao-limella:sv": {
+    "source_hash": "2804141dd62fcb1763dd979d18679d0fecdcd4a3c6f8765237c26fb17d2abe3c",
+    "translation_hash": "cced477f4310bd591937b724446787249d492bd03eb4d5238b8648c7497b2c97",
+    "reviewed_at": "2026-12-31",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1248#issuecomment-8266766312",
+    "outcome": "pass",
+    "findings": []
+  },
+  "thai-kai-jiao-limella:th": {
+    "source_hash": "2804141dd62fcb1763dd979d18679d0fecdcd4a3c6f8765237c26fb17d2abe3c",
+    "translation_hash": "3b2adea521df16b10f944a681e39afe6017ddf344a7af83d1c37854ca1a83523",
+    "reviewed_at": "2026-12-31",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1248#issuecomment-8266766312",
+    "outcome": "pass",
+    "findings": []
+  },
+  "uunikasvis-linssikeitto:en": {
+    "source_hash": "c8703e6b1dab0560aa368493e832ed67ef3903badd8b81d2690f888d46941d70",
+    "translation_hash": "8029b26aa95e26501e93cf9ce0f11da6b3f0c6be22ab80124c641e7c53563aea",
+    "reviewed_at": "2026-12-31",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1248#issuecomment-8266784207",
+    "correction_pr": 1248,
+    "outcome": "pass",
+    "findings": [
+      {
+        "severity": "P2",
+        "status": "fixed",
+        "summary": "Johdanto erottaa nyt pakastekasvikset ja linssit eri aineksiksi."
+      },
+      {
+        "severity": "P3",
+        "status": "fixed",
+        "summary": "Otsikko ei enää viittaa paahtamiseen."
+      }
+    ]
+  },
+  "uunikasvis-linssikeitto:sv": {
+    "source_hash": "c8703e6b1dab0560aa368493e832ed67ef3903badd8b81d2690f888d46941d70",
+    "translation_hash": "01e04a36f20d753fc12890c3a5e44c51e48853398e2bcb8ac724bf0097a9924b",
+    "reviewed_at": "2026-12-31",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1248#issuecomment-8266784207",
+    "correction_pr": 1248,
+    "outcome": "pass",
+    "findings": [
+      {
+        "severity": "P3",
+        "status": "fixed",
+        "summary": "Viinietikka on nyt vinsvinäger ainesluettelossa ja vaiheessa 3."
+      }
+    ]
+  },
+  "uunikasvis-linssikeitto:th": {
+    "source_hash": "c8703e6b1dab0560aa368493e832ed67ef3903badd8b81d2690f888d46941d70",
+    "translation_hash": "93f8fdc3c9f2c4f1a23a336b2ae9cbd226e5107b5a26939168392ffb95790fc4",
+    "reviewed_at": "2026-12-31",
+    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1248#issuecomment-8266766312",
     "outcome": "pass",
     "findings": []
   }
