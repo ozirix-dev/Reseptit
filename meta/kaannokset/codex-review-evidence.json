@@ -2256,18 +2256,12 @@
   },
   "linssimakaronilaatikko:sv": {
     "source_hash": "088c374b48f1752db690afae3c329ba2cda0d42b722a0fcd8181bd3d5c006fba",
-    "translation_hash": "91139bdcc1f300915be898e94946fe0660befe4aba73ca8af2ccae1a86fca0ac",
-    "reviewed_at": "2027-01-01",
-    "reference": "https://github.com/ozirix-dev/Reseptit/pull/1256#issuecomment-8269555591",
-    "correction_pr": 1256,
+    "translation_hash": "af6f3022c8b3568fb819f393646d9f49b9371136e96906e61f1150653eb30965",
+    "reviewed_at": "2026-11-07",
+    "reference": "PR #311 V9: ChatGPT FI/EN/SV/TH content comparison and automated structural CI review, 2026-11-07; not a human native-speaker review",
+    "correction_pr": 311,
     "outcome": "pass",
-    "findings": [
-      {
-        "severity": "P2",
-        "status": "fixed",
-        "summary": "1.1.2027. Maito on 1,5-prosenttista mellanmjölkiä, ja kypsyysmerkki mainitsee pinnan värin."
-      }
-    ]
+    "findings": []
   },
   "linssimakaronilaatikko:th": {
     "source_hash": "088c374b48f1752db690afae3c329ba2cda0d42b722a0fcd8181bd3d5c006fba",
