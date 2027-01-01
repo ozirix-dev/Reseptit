@@ -7066,6 +7066,22 @@
       ]
     ]
   },
+  "kaannokset/sv/paaruoat/pyttipannu-vhh.md": {
+    "currentSha256": "72fd999303209da5fa1b528d2c6398be3bacf57e604dfdf01ae11e554c312d93",
+    "historicalSha256": "d0c25613ee5a145c08678cf9264f87bed75db2196b3f6bcc7ea7f84204dc9a04",
+    "inverseEdits": [
+      [
+        75,
+        1,
+        "4. Tillsätt korv och lök. Stek i några minuter och tillsätt sedan zucchinin. Fortsätt att steka tills grönsakerna är kokta men inte vattniga. Krydda med peppar och kontrollera saltet.\n"
+      ],
+      [
+        56,
+        1,
+        "    note: strimlad\n"
+      ]
+    ]
+  },
   "kaannokset/sv/paaruoat/bibimbap.md": {
     "currentSha256": "6401965b376fc68c605f39eb608ac3849f0fcf22d0b0f8051fa9d29905d817fa",
     "historicalSha256": "31845f1b135b02ef5d14eb1ed2d646bc6b56115b364c120c32ca13c2b9840f62",
@@ -7367,6 +7383,17 @@
       ]
     ]
   },
+  "kaannokset/en/paaruoat/pyttipannu-vhh.md": {
+    "currentSha256": "18eab14ab8fc1a3f9fdfcff1cb188c14ffec37522283d4039ee49ae9bc842b1e",
+    "historicalSha256": "fbcdce364dbf0d9f9519cd968ae8dba5b592337b59a4dea550490a3e0c702afe",
+    "inverseEdits": [
+      [
+        56,
+        1,
+        "    note: shredded\n"
+      ]
+    ]
+  },
   "kaannokset/sv/alkuruoat/tunisialainen-brik.md": {
     "currentSha256": "9236e2f65b428f7cfbd1cfa9d52894416636cb31337ba0c64fd87fea42e9bd06",
     "historicalSha256": "633a9155951e4b7f1e88ffc234c09313b6026b1b9cfb6f3bf5970e88d3a61668",
@@ -7375,6 +7402,17 @@
         43,
         1,
         "    note: strimlad\n"
+      ]
+    ]
+  },
+  "kaannokset/th/paaruoat/pyttipannu-vhh.md": {
+    "currentSha256": "2b532aa65247e3e56c0c5abf27328556a6b7d4441ece5273b32a962155b7cb40",
+    "historicalSha256": "5247e65949b16af97d4ae33b13ce1145d1a2b3cdad48a878a01e90723464cca7",
+    "inverseEdits": [
+      [
+        56,
+        1,
+        "    note: ฉีก\n"
       ]
     ]
   },
