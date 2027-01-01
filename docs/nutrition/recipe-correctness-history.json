@@ -2267,5 +2267,230 @@
         "  - amount: 2\n    unit: rkl\n"
       ]
     ]
+  },
+  "kaannokset/en/paaruoat/nakkikastike-kukkakaalimuusi.md": {
+    "currentSha256": "e3438ef5b08fd2a4e0c251015b7c1d9e291d9dcca3d89088bdab344e8d965f50",
+    "historicalSha256": "fa10bc4f5a02809d858af9aaf2fa2befc4b1b0270cecd38bb97c28b7071e1fdb",
+    "inverseEdits": [
+      [
+        88,
+        2,
+        "- Choose as low-carb frankfurter sausages as possible and check the ingredient list.\n- If you want the sauce to be thicker, let it boil a little longer. Do not use wheat flour.\n"
+      ],
+      [
+        82,
+        3,
+        "2. Pour the meat broth and whipping cream into the pan. Mix in the mustard and black pepper. Simmer gently for 8-10 minutes until the sauce thickens a bit. Taste before adding salt.\n3. Chop the cauliflower and cook in salted water until soft. Drain carefully and allow excess steam to evaporate.\n4. Puree the cauliflower with butter. Season with salt and serve with sausage sauce.\n"
+      ],
+      [
+        77,
+        1,
+        "The familiar everyday food is suitable for a low-carbohydrate diet when the sauce is thickened by boiling and cauliflower is chosen as an addition. Check the amount of carbohydrates in the sausage on the product packaging.\n"
+      ],
+      [
+        73,
+        1,
+        "Quick sausage sauce cooks in a pan until creamy, and instead of mashed potatoes, cauliflower mash finished with butter is served.\n"
+      ]
+    ]
+  },
+  "kaannokset/sv/paaruoat/nakkikastike-kukkakaalimuusi.md": {
+    "currentSha256": "a365facadf980ea018cbe175ae45629341ad0cdb570a2d817d5e504910c33250",
+    "historicalSha256": "bf6cf713d400e9570b398aa6494a6eec558fb96f183125df0ef6164309554cc2",
+    "inverseEdits": [
+      [
+        88,
+        2,
+        "– Välj så kolhydratfattig korv som möjligt och kolla ingredienslistan.\n– Vill du att såsen ska vara tjockare, låt den koka lite längre. Använd inte vetemjöl.\n"
+      ],
+      [
+        83,
+        2,
+        "3. Hacka blomkålen och koka i saltat vatten tills den är mjuk. Häll av försiktigt och låt överflödig ånga avdunsta.\n4. Purea blomkålen med smör. Smaka av med salt och servera med nakkisås.\n"
+      ],
+      [
+        77,
+        1,
+        "Den välbekanta vardagsmaten passar till en lågkolhydratkost när såsen tjocknas genom att koka och blomkål väljs som tillsats. Kontrollera mängden kolhydrater i korv på produktförpackningen.\n"
+      ],
+      [
+        73,
+        1,
+        "Snabb Nakkikastike tillagas i panna tills den är krämig och istället för potatismos serveras blomkålsmos avslutat med smör.\n"
+      ]
+    ]
+  },
+  "kaannokset/th/paaruoat/nakkikastike-kukkakaalimuusi.md": {
+    "currentSha256": "321be747a679dfc3d703a3f3e102bc0aa725379770e660d3a45e5267aff0080f",
+    "historicalSha256": "ed0afdc2229399fc22cbe4e41bc9a4fbba4a528ca82a0c8082bd0e37aa571f1a",
+    "inverseEdits": [
+      [
+        88,
+        2,
+        "- เลือกเป็นไส้กรอกที่มีคาร์โบไฮเดรตต่ำที่สุดเท่าที่จะเป็นไปได้และตรวจสอบรายการส่วนผสม\n- หากต้องการให้ซอสข้นขึ้นก็ให้ต้มต่ออีกสักหน่อย ห้ามใช้แป้งสาลี\n"
+      ],
+      [
+        83,
+        2,
+        "3. สับดอกกะหล่ำแล้วปรุงในน้ำเค็มจนนิ่ม ระบายอย่างระมัดระวังและปล่อยให้ไอน้ำส่วนเกินระเหยออกไป\n4. บดดอกกะหล่ำด้วยเนย ปรุงรสด้วยเกลือและเสิร์ฟพร้อมซอสไส้กรอก\n"
+      ],
+      [
+        81,
+        1,
+        "1. หั่นไส้กรอกแฟรงก์เฟิร์ตและสับหัวหอม ทอดไส้กรอกในกระทะให้เป็นสีน้ำตาล แล้วใส่หัวหอมลงผัดให้นิ่ม.\n"
+      ],
+      [
+        77,
+        1,
+        "อาหารประจำวันที่คุ้นเคยเหมาะสำหรับอาหารคาร์โบไฮเดรตต่ำเมื่อซอสข้นโดยการต้มและเลือกดอกกะหล่ำเป็นส่วนเสริม ตรวจสอบปริมาณคาร์โบไฮเดรตในไส้กรอกบนบรรจุภัณฑ์ของผลิตภัณฑ์\n"
+      ],
+      [
+        73,
+        1,
+        "ซอสไส้กรอกสูตรทำเร็ว ปรุงในกระทะจนเป็นเนื้อครีม และแทนที่จะใช้มันฝรั่งบด กลับเสิร์ฟดอกกะหล่ำบดที่ปรุงด้วยเนยแทน\n"
+      ]
+    ]
+  },
+  "kaannokset/en/paaruoat/pizza-margherita.md": {
+    "currentSha256": "f10ffcc9c276a7278186bfa86d809a2e96ac2a1872679afdf41a2c4e9d104a32",
+    "historicalSha256": "db57c183eb329a1bbdd0ff75c81515ff73533b94b121f45045ae8dc65aa3cf7c",
+    "inverseEdits": [
+      [
+        79,
+        1,
+        "- Drain the mozzarella well so that the filling does not water the base.\n"
+      ],
+      [
+        71,
+        2,
+        "1. Mix water and yeast. Add the flour and salt and knead into a dough for about 8 minutes. Cover and rise in a warm place for about an hour.\n2. Heat the oven with the pizza stone as hot as possible, preferably 250 degrees or hotter.\n"
+      ],
+      [
+        67,
+        1,
+        "The simple filling of a Neapolitan pizza is tomato, mozzarella, basil and olive oil. A hot oven browns the airy border.\n"
+      ],
+      [
+        63,
+        1,
+        "The simple filling of a Neapolitan pizza is tomato, mozzarella, basil and olive oil. A hot oven browns the airy border.\n"
+      ]
+    ]
+  },
+  "kaannokset/sv/paaruoat/pizza-margherita.md": {
+    "currentSha256": "8b48b6de22cfe5420809f94effb228dc7740f0e6301e15bb336ae096dddac4a7",
+    "historicalSha256": "989f223f9c991a3338ff6c29f47f16144c3659f53edee04f62b72da2a39dcc11",
+    "inverseEdits": [
+      [
+        79,
+        1,
+        "– Häll av mozzarellan väl så att fyllningen inte vattnar botten.\n"
+      ],
+      [
+        75,
+        1,
+        "5. Grädda pizzorna en i taget på en het plåt eller sten i 7-10 minuter tills kanterna fått färg. Tillsätt basilika och olivolja efter stekning.\n"
+      ],
+      [
+        71,
+        2,
+        "1. Blanda vatten och jäst. Tillsätt mjöl och salt och knåda ihop till en deg i ca 8 minuter. Täck över och jäs på en varm plats i cirka en timme.\n2. Värm ugnen med pizzastenen så varm som möjligt, gärna 250 grader eller varmare.\n"
+      ],
+      [
+        67,
+        1,
+        "Den enkla fyllningen av en napolitansk pizza är tomat, mozzarella, basilika och olivolja. En varm ugn bryner den luftiga bården.\n"
+      ],
+      [
+        63,
+        1,
+        "Den enkla fyllningen av en napolitansk pizza är tomat, mozzarella, basilika och olivolja. En varm ugn bryner den luftiga bården.\n"
+      ],
+      [
+        61,
+        1,
+        "# Napolitansk Margherita pizza\n"
+      ],
+      [
+        22,
+        1,
+        "  alt: Napolitansk Margherita pizza med tomat, mozzarella och färsk basilika\n"
+      ],
+      [
+        1,
+        1,
+        "title: Napolitansk Margherita pizza\n"
+      ]
+    ]
+  },
+  "kaannokset/th/paaruoat/pizza-margherita.md": {
+    "currentSha256": "3b2e9112abf52698f5875793f4451593ebc326ee95cc42311a5395d462308a2d",
+    "historicalSha256": "bb331f3dd0ff84eea2f697ca00f377c42da6d611ba406c94621cd8884d7b99a3",
+    "inverseEdits": [
+      [
+        79,
+        2,
+        "- ระบายมอสซาเรลล่าชีสให้ดีเพื่อไม่ให้ไส้ชุ่มฐาน\n- เวลารวมโดยประมาณ 100 นาที: 20 min ทำแป้งและขึ้นรูปพิซซ่า, 60 min พักแป้งให้ขึ้น, 20 min อบพิซซ่าสองถาดทีละถาด. อุ่นเตาอบและหินพิซซ่าระหว่างพักแป้งให้ขึ้น\n"
+      ],
+      [
+        75,
+        1,
+        "5. อบพิซซ่าทีละชิ้นบนถาดอบหรือหินร้อนประมาณ 7-10 นาทีจนขอบเป็นสีน้ำตาล เพิ่มใบโหระพาและน้ำมันมะกอกหลังอบ\n"
+      ],
+      [
+        72,
+        2,
+        "2. อุ่นเตาอบด้วยหินพิซซ่าให้ร้อนที่สุดเท่าที่จะเป็นไปได้ โดยควรตั้งอุณหภูมิไว้ที่ 250 องศาหรือสูงกว่านั้น\n3. แบ่งแป้งออกเป็นสองส่วนแล้วใช้มือเหยียดเป็นฐานบาง ๆ ปล่อยให้ขอบหนาขึ้นเล็กน้อย\n"
+      ]
+    ]
+  },
+  "kaannokset/sv/paaruoat/jauheliha-makaronilaatikko.md": {
+    "currentSha256": "17ac394d55a1611ea11b779b900c58f8ec508c1ab2e46da8d28e652e1c90ae9e",
+    "historicalSha256": "b27d56f56715d6f32931edd09504227000be6e8fd6ca812643780142359cff73",
+    "inverseEdits": [
+      [
+        52,
+        1,
+        "    item: \"lättmjölk, 1,5 %\"\n"
+      ]
+    ]
+  },
+  "kaannokset/en/paaruoat/linssimakaronilaatikko.md": {
+    "currentSha256": "9064f111a21ee2f21860e7467753d2cafae29bcdc2bbb95c61e4c5cc05f7a000",
+    "historicalSha256": "375fee8fc1a59e6173b352a13724665b1970a97bc03b34e5cf306c7614b3eb6c",
+    "inverseEdits": [
+      [
+        72,
+        1,
+        "5. Grate 100 g Valio Emmental 17% and sprinkle on top. Bake at 190 °C for 35–45 minutes until set. Rest for 10 minutes and divide into six equal portions.\n"
+      ]
+    ]
+  },
+  "kaannokset/sv/paaruoat/linssimakaronilaatikko.md": {
+    "currentSha256": "5330c4016226b5b410f21f69db79ce538e84c74e79633365eca151da0d2b719b",
+    "historicalSha256": "8616bc64373cb9ba4e91b5d63ebfd191aeabedef0237f0e84194bc63bf4b5602",
+    "inverseEdits": [
+      [
+        72,
+        1,
+        "5. Riv 100 g Valio Emmental 17% och strö över. Grädda vid 190 °C i 35–45 minuter tills lådan stelnat. Låt vila 10 minuter och dela i sex lika portioner.\n"
+      ],
+      [
+        33,
+        1,
+        "    item: \"lättmjölk, 1,5% fett\"\n"
+      ]
+    ]
+  },
+  "kaannokset/th/paaruoat/linssimakaronilaatikko.md": {
+    "currentSha256": "c9a204e4a9969fbd67c7a6b54d406043937e5628923f9389fa6b0583fa17cc3a",
+    "historicalSha256": "e415164aa2764985a2e27baea2bd35c633d4a91b5793798fa1f609e12e0a9941",
+    "inverseEdits": [
+      [
+        72,
+        1,
+        "5. ขูดชีส Valio Emmental ไขมัน 17% จำนวน 100 กรัมโรยหน้า อบที่ 190 °C นาน 35–45 นาทีจนตรงกลางอยู่ตัว พัก 10 นาทีแล้วแบ่งเป็น 6 ที่เท่ากัน\n"
+      ]
+    ]
   }
 }

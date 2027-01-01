@@ -71,23 +71,23 @@ translation_status:
 ---
 # Korvsås med blomkålsmos
 
-Snabb Nakkikastike tillagas i panna tills den är krämig och istället för potatismos serveras blomkålsmos avslutat med smör.
+Den snabba korvsåsen blir krämig i stekpannan och serveras med smörigt blomkålsmos i stället för potatismos.
 
 ## Beskrivning
 
-Den välbekanta vardagsmaten passar till en lågkolhydratkost när såsen tjocknas genom att koka och blomkål väljs som tillsats. Kontrollera mängden kolhydrater i korv på produktförpackningen.
+Den välbekanta vardagsrätten passar en lågkolhydratkost när såsen får koka ihop och blomkål serveras som tillbehör. Kontrollera korvens kolhydratmängd på förpackningen.
 
 ## Gör så här
 
 1. Skär korvarna i bitar och finhacka löken. Bryn korven i en stekpanna och tillsätt sedan löken och låt den mjukna.
 2. Häll köttbuljongen och vispgrädden i pannan. Blanda i senap och svartpeppar. Sjud försiktigt i 8-10 minuter tills såsen tjocknar något. Smaka av innan du tillsätter salt.
-3. Hacka blomkålen och koka i saltat vatten tills den är mjuk. Häll av försiktigt och låt överflödig ånga avdunsta.
-4. Purea blomkålen med smör. Smaka av med salt och servera med nakkisås.
+3. Hacka blomkålen och koka i saltat vatten tills den är mjuk. Låt den rinna av ordentligt och låt överflödig ånga avdunsta.
+4. Mixa blomkålen slät med smöret. Smaka av med salt och servera med korvsåsen.
 
 ## Anteckningar
 
-– Välj så kolhydratfattig korv som möjligt och kolla ingredienslistan.
-– Vill du att såsen ska vara tjockare, låt den koka lite längre. Använd inte vetemjöl.
+- Välj korv med så lite kolhydrater som möjligt och kontrollera ingredienslistan.
+- Om du vill ha en tjockare sås kan du låta den koka lite längre. Använd inte vetemjöl.
 
 GK och näringsvärden gäller endast dessa vägda ätliga ingredienser och detta antal portioner. GK är en modellerad uppskattning med LÅG tillförlitlighet: GI-koderna är inte mätningar av denna maträtt. Små dokumenterade utelämnanden bidrar till osäkerheten. Föreslagna tillbehör ingår inte i beräkningen. Byte av produkt eller mängd kräver en ny uppskattning.
 
