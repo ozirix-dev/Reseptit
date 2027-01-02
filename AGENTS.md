@@ -27,7 +27,7 @@
   HEAD, PR stage, required CI, reviews and applicable HOLDs. Reuse unchanged
   evidence. Apply the current Repo Guard policy below without inventing a
   successful guard check. Do not introduce new MCP bridges or local workaround
-  scripts. Chat 1 retains integration and release coordination.
+  scripts. ChatGPT retains integration and release coordination.
 - Apply **KMC — NO MANUAL DOWNLOAD** in all work: complete authorized work
   directly whenever possible. Do not require the user to download files in a
   browser, locate Downloads files or manually extract archives. When a genuine
@@ -97,21 +97,21 @@ the linked project workflow instructions.
   role, scope and ownership rules. Do not ask the user again for routine
   branch work, guarded writes, commits, pushes, PRs, tests, CI or reviews
   covered by the [standing decision](https://github.com/ozirix-dev/Reseptit/issues/969#issuecomment-7212803624).
-- Chat 1 coordinates one main integration at a time and makes routine Ready,
-  merge and release decisions. A named Chat or Codex operator executes the
+- ChatGPT coordinates one main integration at a time and makes routine Ready,
+  merge and release decisions. A delegated ChatGPT or Codex operator executes the
   delegated steps within the recorded authority and available tools.
   Only publish an approved revision through the existing release process.
   An explicit user HOLD or prohibition remains in force until its documented
   resolution. Read the current decision from the relevant PR or issue.
 - Merge PRs as soon as the required reviews and CI pass for the exact HEAD
-  and current base and all other merge gates are satisfied. Follow Chat 1
+  and current base and all other merge gates are satisfied. Follow ChatGPT
   coordination and Repo Guard.
-- Prefer smaller production release batches. Chat 1 records the release
+- Prefer smaller production release batches. ChatGPT records the release
   decision for the exact revision under the owner's existing authorization;
   do not ask the user to repeat an authorization already given.
   Every production deployment still uses the protected release process.
   Any approval required by GitHub Environment must be granted by an authorized
-  environment reviewer; a Chat 1 comment does not satisfy that technical gate.
+  environment reviewer; a ChatGPT comment does not satisfy that technical gate.
 - Keep repository identity, one writer per branch, Repo Guard reservations,
   risk-based independent review, revision-bound evidence, required CI,
   food safety, publication approvals and production verification. Reuse
@@ -125,76 +125,56 @@ the linked project workflow instructions.
   view. If a work cycle is scheduled, carry this decision into its existing
   instructions and record any management-tool blocker in the work queue.
 
-## Temporary two-agent continuity — owner decision 2026-12-08
+## ChatGPT and Codex — owner decision 2027-01-02
 
-- Until either Codex or Grok returns to active use, Chat 0 and Chat 1 are the
-  two active Recipavo agents. Both may execute the C0–C5 competence areas.
-  Chat 2–5 are reserve capacity, activated only for actual need (especially
-  independent review if both active agents authored the change).
-- Chat 1 retains integration and release coordination. For each task record
-  the actual owner, single writer, and independent reviewer. No conversation
-  switch or competence-area assignment transfers an existing branch.
-- Chat 0 is an explicitly authorized temporary implementation owner and writer.
-  Use `[Chat 0]`, `Työn omistaja: Chat 0` and `chat0/` consistently when
-  Chat 0 actually owns a PR. An existing Chat 1-owned PR may name Chat 0 as
-  its delegated writer. Do not invent a different owner or alter a check to
-  disguise inconsistent metadata. See the [continuity decision](docs/operations/recipavo-chat0-chat1-continuity-20261208.md).
-- Exchange tasks, evidence, and decisions in the existing GitHub PR/issue.
-  No owner-mediated copy/paste handoff; no extra per-step acknowledgement gate.
-  GitHub comments do not automatically start another conversation.
-- All existing repository, review, CI, safety, nutrition, and publication gates
-  remain. Dormant Codex/Grok and other agents' branches remain untouched
-  unless their writer is explicitly transferred.
-- When either Codex or Grok is usable again, record the return to the previous
-  model and reconcile open Chat 0-owned work before disabling temporary Chat 0
-  metadata support. No automatic ownership transfer or stale approval reuse.
-
-## Feature delivery: Chat and Codex 1–5
-
+- Use two unnumbered project actor names: **ChatGPT** and **Codex**.
+  Do not assign or ask for numbered Chat/Codex sessions. This replaces the
+  previous numbered and temporary continuity arrangements for new work.
+  Their [historical decision](docs/operations/recipavo-chat0-chat1-continuity-20261208.md)
+  remains evidence, not an active model.
+- ChatGPT normally handles planning, research, content, coordination and
+  independent review; Codex normally handles technical implementation,
+  tests and corrections. Either may perform authorized scoped work.
+  ChatGPT coordinates one main integration at a time; Codex may execute
+  delegated integration steps only within recorded authorization and all
+  existing gates. Owner-only decisions under Master remain owner-only.
 - Use the [shared feature delivery model](docs/architecture/recipavo-feature-delivery-model-v2.md)
-  for ownership, impact-based review, evidence reuse, delivery states and the
-  three-delivery pilot. Its adoption takes effect when PR #1087 is merged after
-  review of the final adoption diff; a draft branch does not activate the model.
-- Outside the temporary two-agent continuity decision above, there are at most
-  five active project chats, Chat 1–5, using the conversations
-  designated by the user. Do not fetch, read or reactivate the 102 archived chats.
-  Preserve existing PR and branch ownership when a conversation changes.
-- The five areas are: 1 product/integration/release, 2 independent
-  quality/security/privacy, 3 content/nutrition/GK, 4 application/server
-  implementation/tests/delivery environment, 5 UX/accessibility.
-  Chat and Codex are executors of these responsibilities, not paired mandatory
-  approval stages. Use only the roles needed by the actual change.
-- Name one implementation owner and one active branch writer. The owner is
-  normally the writer. A reviewer must be competent and independent of the
-  work being reviewed; changing a role number or executor label does not
-  make self-review independent.
-- Chat 1 retains project-level integration and release responsibility and
-  coordinates one main integration at a time. A named Codex 1 may execute the
-  delegated chain under recorded authority and the existing gates without
-  per-step Chat acknowledgements. A name alone grants no authority.
-- Before writing, verify the intended repository, current main, open PRs,
-  overlapping paths, remote branch HEAD and PR stage. One writer owns each
-  branch; an unexpected HEAD or ownership conflict stops writes to that branch.
-  Preserve work and coordinate a single owner before continuing.
-- Record the real owner, writer, branch and scope in the PR description.
-  New Chat-owned PRs use [Chat N], `Työn omistaja: Chat N` and preferably
-  `chatN/`, with N in 1–5 (Chat 0 only under the temporary decision above).
-  Named Codex 1–5 and existing Kokki-Codex work use
-  their actual names; see the [ownership and metadata guide](docs/rinnakkaisten-chatien-omistajuus.md).
-  Do not rename or take over existing work automatically.
-- Local Codex work keeps separate worktrees, branches and bounded file scopes.
-  Follow the [Codex worktree guide](docs/rinnakkaiset-codex-ajot.md), required
-  Repo Guard operations and the same shared delivery model.
-- Establish necessary runtime, dependency, data, image, test and delivery
-  prerequisites early. Preserve required run artifacts for reviewers.
-  A clean Git status or correct checkout does not prove generated output current.
-- Keep one current PR description and link original evidence. Reuse valid
-  unchanged evidence, retain its provenance and verify material deltas and
-  dependencies. Report the actual merged/deployed/enabled stage and where the
-  user can use the completed feature.
+  for impact-based review, evidence reuse and delivery states. Product,
+  independent quality/security/privacy, content/nutrition/GK, engineering
+  and UX/accessibility are competence areas, not separate numbered actors
+  or mandatory handoff stages. Do not reactivate archived conversations.
+- Identify the actual environment, task/PR, branch/worktree, scope and
+  current writer. Exactly one writer owns each PR branch and worktree.
+  A reviewer must be competent and independent of the reviewed work;
+  changing an actor name or using another conversation alone does not make
+  self-review independent.
+- For new PRs use `[ChatGPT]` / `Työn omistaja: ChatGPT` or
+  `[Codex]` / `Työn omistaja: Codex`; prefer `chatgpt/` or `codex/`
+  respectively. A task identifier distinguishes concurrent assignments,
+  not a session number. See the [ownership guide](docs/rinnakkaisten-chatien-omistajuus.md).
+- Preserve existing PR titles, historical names, branches, evidence and
+  actual write ownership (including earlier Chat-numbered and Kokki-Codex
+  work). Do not rename, transfer, reopen or restart them automatically.
+  If ownership genuinely changes, stop the old writer and record explicit
+  handoff, receipt, scope and exact HEAD. Legacy metadata compatibility
+  provides no authority to open new numbered work.
+- Before writes, verify the intended repository, current main, open PRs,
+  overlapping paths, exact remote HEAD and PR stage. Unexpected change or
+  a writer conflict stops writes to that branch.
+- Local Codex work keeps separate worktrees, branches and bounded paths.
+  Follow the [Codex worktree guide](docs/rinnakkaiset-codex-ajot.md).
+  Establish runtime, dependencies, data, image and test prerequisites;
+  clean Git status alone does not establish generated output freshness.
+- Exchange decisions and evidence in the existing PR/issue. Keep a single
+  current description and link original revision-bound evidence. Report
+  actual merged/deployed/enabled stages. A PR comment does not automatically
+  start another conversation; only its recipient can acknowledge receipt.
 - A message beginning with `#CODEX` is work traffic interpreted in context.
-  It does not by itself authorize a new Codex prompt, parallel work or GitHub
-  mutation. Do not restart work that is already running.
+  It does not by itself authorize a new prompt, parallel work or GitHub
+  mutation. Do not restart running work.
+- All existing safety, privacy, independent review, CI, nutrition/GK/F25,
+  translation, image and publication gates, HOLD/PAUSE and user decisions
+  remain unchanged. An actor name does not grant authorization.
 
 ## Continuous Repository Hygiene
 
@@ -233,7 +213,7 @@ the linked project workflow instructions.
   päätös ja löydökset. Botin ”no findings” tai vihreä CI ei yksin ole
   sisältökatselmointi. Laskentamuistiossa erottele laskun oikeellisuus
   ulkoisten lähteiden itsenäisestä varmentamisesta.
-- Chat 1 käyttää kelvollista aiempaa arviota ja tarkistaa muuttuneen sisällön,
+- ChatGPT käyttää kelvollista aiempaa arviota ja tarkistaa muuttuneen sisällön,
   riippuvuudet, HEAD/base-tilan ja nykyiset portit mallin luvun 6 mukaan.
   GitHubin vaatima muodollinen APPROVE tarvitaan, jos sääntö sitä vaatii;
   puuttuvaa vaatimusta ei lisätä omana hyväksyntäportaana.
@@ -270,7 +250,7 @@ the linked project workflow instructions.
 ## Recipe translation quality
 
 - Publish recipe translations after automated checks and a competent,
-  author-independent Chat or Codex comparison against the Finnish source pass,
+  author-independent ChatGPT or Codex comparison against the Finnish source pass,
   with no known material error.
 - Require human review only if material safety or content uncertainty remains
   unresolved. Triage reported errors and correct them by risk.
@@ -278,7 +258,7 @@ the linked project workflow instructions.
   changes to either language file. Save the two semantic hashes, review date,
   reference and findings in `meta/kaannokset/codex-review-evidence.json`.
   The reference identifies the actual reviewer and evidence. Existing registry
-  and field names remain compatible; a Chat review is not Codex or human work.
+  and field names remain compatible; a ChatGPT review is not Codex or human work.
 - Start with unresolved P0/P1 findings and changed pairs. Use the existing
   review queue and continue from its recorded state.
 - Record the checked scope and results. Follow the

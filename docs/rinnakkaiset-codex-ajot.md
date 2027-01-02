@@ -15,8 +15,8 @@ Lyhyt toimintaohje on [AGENTS.md](../AGENTS.md)-tiedostossa.
 > tutkimuseriä ilman erillistä sisältörajausta ja sovittua integraatiota.
 
 Rinnakkaiset kirjoittajat käyttävät erillisiä istuntoja, työhakemistoja,
-haaroja ja tiedostoalueita. Käyttäjän nimeämä Codex 1–5 toteuttaa yhteisen
-mallin vastaavaa vastuualuetta. Nykyinen Kokki-Codex säilyttää tunnisteensa.
+haaroja ja tiedostoalueita. Codex toteuttaa yhteisen mallin rajattua tehtävää. Uusissa töissä käytetään
+vain nimiä ChatGPT ja Codex; vanhojen töiden tunnisteet ja omistajuus säilyvät.
 Suorittajan nimi ei yksin anna integraatio- tai julkaisutoimivaltaa.
 
 Kaksi erillistä worktreetä ei yksin riitä, jos molemmat ajot lopulta
@@ -25,10 +25,10 @@ PASS ei varaa haaraa yhdelle kirjoittajalle.
 
 ## Roolit ja vastuut
 
-Käytä yhteisen toimitusmallin viittä roolia ja
+Käytä yhteisen toimitusmallin osaamisalueita ja
 [omistajuusohjeen GitHub-merkintöjä](rinnakkaisten-chatien-omistajuus.md).
-Chat 1 säilyttää integraatio- ja julkaisuvastuun; nimetty Codex 1 voi suorittaa
-sille valtuutetun ketjun. Käyttämätöntä Chat-paria ei tarvita kuittaamaan
+ChatGPT koordinoi integraation ja julkaisun; Codex voi suorittaa
+sille valtuutetun ketjun. Käyttämätöntä toimijaa ei tarvita kuittaamaan
 jokaista vaihetta. Sama tekijä ei katselmoi omaa osuuttaan riippumattomana.
 
 Ensimmäisen kokeilun Codex1/julkaisu- ja Codex2/tutkimusjako sekä PR #183
@@ -45,14 +45,16 @@ repon lähdekatalogia tai hyväksyntäkirjausta.
 Uudet Codex-ajot kiinnitetään itsenäiseen Active-kloniin
 `D:\Projects\Products\Reseptit-Active` (origin `ozirix-dev/Reseptit`).
 Task-worktreet luodaan Active-rootilta (`git worktree add` / KMC
-`New-ReseptitTaskWorktree.ps1`). Legacy-polku
+`New-ReseptitTaskWorktree.ps1`). Uusissa paikallisissa Codex-töissä käytetään
+`codex/`-haaraa. ChatGPT:n GitHub-työssä suositus on `chatgpt/`;
+KMC:n vanhoja nimiavaruuksia ja poistoehtoja ei laajenneta tässä muutoksessa. Legacy-polku
 `D:\Projects\Products\Reseptit` ei ole uusi työankkuri.
 
 ## Istunto, worktree, haara ja PR:n vastuullinen
 
 | Käsite | Merkitys |
 | --- | --- |
-| Codex N | Käyttäjän nimeämä suorittaja ja rooli; ei ohjelma- tai malliversio |
+| Codex | Tekninen suorittaja; tehtävä ja työvuoro yksilöidään PR:llä, haaralla ja rajauksella, ei numerolla |
 | Codex-istunto | Oma keskustelu, tehtävä ja työskentelykonteksti |
 | Git-worktree | Oma fyysinen työhakemisto; Gitin objektit voivat silti olla yhteisiä |
 | Git-haara | Muutosten ja committien oma kehityslinja |
@@ -82,7 +84,7 @@ ohjeiden mukaan. Tämä toimintatapa ei anna poikkeusta niihin.
 Ennen muutosta omaan PR-haaraan ja ennen pushia tarkistetaan etä-HEAD sekä
 PR:n vaihe. Odottamaton muutos tai toinen kirjoittaja keskeyttää kyseiseen
 haaraan kirjoittamisen. Oma työ säilytetään erillään ja ristiriita
-ratkaistaan nimetyn omistajan ja Chat 1:n kanssa. Käyttäjän päätös tarvitaan
+ratkaistaan nimetyn omistajan ja ChatGPT:n kanssa. Käyttäjän päätös tarvitaan
 vain, jos soveltuva työnjako tai valtuus ei kata ratkaisua. Toisen työn palautus tai ylimääräinen julkaisuajo ei
 ole automaattinen korjauskeino.
 
@@ -170,7 +172,7 @@ Raportoi erän valmistuttua julkaistut reseptit, PR, merge-SHA, CI sekä
 todennetut julkaisukohteet. Nosta kesken työn esiin esteet, jotka muuttavat
 etenemistä tai edellyttävät päätöstä.
 
-## Muiden nimettyjen Codex 1–5 -ajojen osallistuminen
+## Mahdollisten muiden rajattujen ajojen osallistuminen
 
 Sama periaate säilyy: jokaisella kirjoittavalla ajolla on oma worktree ja
 haara, ja jokaisella PR-haaralla yksi kirjoittava vastuullinen. Lisärooleja
