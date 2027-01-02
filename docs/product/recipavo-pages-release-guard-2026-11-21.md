@@ -33,7 +33,7 @@ $script = 'D:\Projects\Products\Reseptit\scripts\recipavo-pages-production.ps1'
 & $script -ExpectedSha $sha -Apply
 ```
 
-Varoitus: `-Apply` on **oikea tuotanto-operaatio**, eikä sen käyttämistä tule automatisoida oletuksena. Älä käytä `-Confirm:$false`-ohitusta tai muuta Repo Guardin julkaisuporttia. Yhden SHA:n rakentaminen ja hyväksyminen sekä mahdollinen viimeisten muiden chattien commitien erottaminen kannattaa tehdä erillisessä puhtaassa release-worktreessä.
+Varoitus: `-Apply` on **oikea tuotanto-operaatio**, eikä sen käyttämistä tule automatisoida oletuksena. Älä käytä `-Confirm:$false`-ohitusta tai muuta suojatun julkaisun hyväksyntäporttia. Yhden SHA:n rakentaminen ja hyväksyminen sekä mahdollinen viimeisten muiden chattien commitien erottaminen kannattaa tehdä erillisessä puhtaassa release-worktreessä.
 
 `-Apply` ei luo D1-kantaa, WAF-sääntöä, Turnstile-avainta, Cron-Workeria, salaisuuksia eikä aseta `FEEDBACK_ENABLED=true` tai `VITE_RECIPAVO_FEEDBACK_ENABLED=true`. Käyttöönotto pysyy HOLDissa, kunnes [palautekanavan portit](recipavo-cloudflare-readiness-2026-11-21.md) ovat todennetut.
 

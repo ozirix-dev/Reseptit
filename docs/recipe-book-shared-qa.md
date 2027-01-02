@@ -1,6 +1,6 @@
 # Recipavo – yhteinen QA (PR #1079)
 
-Käytä **repon juuren** `recipavo-qa-recipe-book.ps1`-käynnistintä. Se kutsuu olemassa olevia, repon versionhallinnassa olevia testejä; se ei perusta uutta testijärjestelmää. Käyttö on sama Chat 1–5:lle ja Codex 1–5:lle. Älä aja samaa hyväksyttyä testiä uudelleen ilman regressioriskiä tai uutta HEADia.
+Käytä **repon juuren** `recipavo-qa-recipe-book.ps1`-käynnistintä. Se kutsuu olemassa olevia, repon versionhallinnassa olevia testejä; se ei perusta uutta testijärjestelmää. Käyttö on sama ChatGPT:lle ja Codexille. Älä aja samaa hyväksyttyä testiä uudelleen ilman regressioriskiä tai uutta HEADia.
 
 ```powershell
 pwsh ./recipavo-qa-recipe-book.ps1 -List
@@ -40,7 +40,7 @@ Get-ChildItem ./qa-results/reference -File -ErrorAction SilentlyContinue |
 ```
 Vertaa löytyviä tiedostoja repon testeihin ja siirrä vain katselmoidut, toimivat, turvallisesti siivoavat testit repon nykyiseen testirakenteeseen. Älä suorita `editorial-pagination.cjs`-luonnosta: aiemmin tarkastettu versio jättää fixturet ja toimitusroolin siivoamatta. Tämän työistunnon GitHub-työkalut eivät pääse suoraan Windows-koneen `qa-results/reference`-hakemistoon; **täydellistä paikallista inventaariota ei ole vielä varmennettu**.
 
-**Työnjako:** yksi QA-operaattori kerrallaan, Repo Guard -varaus ennen PR-kirjoituksia, Chat 2 riippumaton katselmointi, Chat 1 merge/julkaisu. PR #1079 pysyy Draft/HOLD kunnes Pages-runtime ja kaikki pakolliset portit ovat PASS.
+**Työnjako:** yksi QA-operaattori kerrallaan, yksi valtuutettu kirjoittaja per PR-haara, riippumaton katselmointi sekä ChatGPT:n koordinoima omistajan valtuuttama merge/julkaisu. PR #1079 pysyy Draft/HOLD kunnes Pages-runtime ja kaikki pakolliset portit ovat PASS.
 
 ## Paikallisesta ZIP-inventaariosta (2026-12-01)
 
@@ -52,7 +52,7 @@ Käyttäjän toimittamasta `recipavo-qa-scripts(4).zip`-paketista löytyi ennest
 
 Aja repon juuresta PowerShell 7:llä puhtaassa, erillisessä QA-kopiossa. Asenna ensin
 `site`-hakemiston lukitustiedoston mukaiset riippuvuudet komennolla `npm ci`.
-Paikallinen käynnistin tarkistaa Git-juuren, originin, HEADin ja työpuun. Julkaisupolku käyttää Repo Guardia.
+Paikallinen käynnistin tarkistaa Git-juuren, originin, HEADin ja työpuun. Se ei kirjoita GitHubiin.
 
 ```powershell
 pwsh -NoProfile -File ./recipavo-qa-local.ps1 -RepoPath (Get-Location).Path -ExpectedHead (git rev-parse HEAD) -Task pages-safety
@@ -81,15 +81,23 @@ Selaimen lataamat vastaukset verrataan näihin tiivisteisiin. Älä korvaa
 yksittäisiä tiedostoja tai siirrä vain korpusta eri koonnista.
 Nykyiset runtime-runnerit hoitavat synteettisten testitietojen siivouksen.
 
-Oletusajo tallentaa kuitin omaan tilapäishakemistoon. Julkaisu edellyttää
-`-Publish -PrNumber <numero>`, avoimen PR:n tarkkaa HEADia ja kaikkien
-valittujen testien PASSia. Käynnistin tarkistaa PR:n ennen testausta ja ennen
-Repo Guard -kirjoitusta myös mahdollisen vahvistuskehotteen jälkeen. Kohteena on issue #1081. `-WhatIf` pysähtyy
-lukutilan esitarkastukseen. Ajo palauttaa CHECKED ja valitut testit jäävät tilaan NOT_RUN. Mahdollisen epäselvän kirjoitusvasteen jälkeen
-tarkista issue ennen uusinta-ajoa.
+Oletusajo tallentaa kuitin omaan tilapäishakemistoon. Anna tarvittaessa
+`-PrNumber <numero>`, jolloin avoin oikean repon PR ja sen tarkka HEAD
+varmistetaan ennen testausta ja sen jälkeen. `-WhatIf` pysähtyy lukutilan
+esitarkastukseen: CHECKED, valitut testit NOT_RUN. Vanhaksi jäänyt `-Publish`
+valitsin estetään ennen testien käynnistystä
+(`QA_PUBLICATION_REQUIRES_AUTHORIZED_GITHUB_HANDOFF`); se ei kutsu poistettua
+Repo Guardia eikä uutta automaattista kirjoitusreittiä.
 
-Windows-CI käyttää simuloitua julkaisua. Se testaa myös väärän HEADin, väärän
-PR:n ja esikatselun revision vaihtumisen ilman asennettua Repo Guardia,
+Käytä ajoa ilman `-Publish`. Valtuutettu toimija voi kirjata redaktoidun
+PASS-yhteenvedon olemassa olevaan PR:ään tai issueen #1081 tavallisella
+GitHub-yhteydellä, kun PR:n nykyinen HEAD ja kuitin SHA-256 on tarkistettu.
+Älä lähetä raakalokeja tai yksityisiä lapsiraportteja. Epäselvän kirjoitusvasteen
+jälkeen tarkista etätila ennen mahdollista uutta kirjoitusta; QA-kuitti ei
+ole riippumaton review, merge- tai tuotantolupa.
+
+Windows-CI testaa paikalliset kuitit, vanhan julkaisuvalitsimen eston,
+väärän HEADin, väärän PR:n ja esikatselun revision vaihtumisen ilman
 selaimen käyttäjäprofiilia tai paikallisia palveluja.
 
 ### Ajokohtainen runtime-kuitti ja natiivi Brave

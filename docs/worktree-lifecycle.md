@@ -54,8 +54,8 @@ tulos on `KEEP` — ei poistohyväksyntä.
 Git-tiedot eivät varmista, käyttääkö toinen prosessi tai istunto työpuuta.
 Tarkistin säilyttää työpuun luokassa `KEEP`. Kun Git-tarkistukset eivät löydä
 muita esteitä, erillinen `MANUAL_REVIEW`-merkintä ehdottaa omistajan ja
-käyttötilan tarkistamista. Merkintä ei anna poistovaltuutusta. Päivitä `origin/main` hyväksytyllä
-Repo Guard -menettelyllä erikseen, sillä paikallinen viite voi olla vanha.
+käyttötilan tarkistamista. Merkintä ei anna poistovaltuutusta. Päivitä `origin/main` erikseen valtuutetulla Active/KMC-menettelyllä,
+sillä paikallinen viite voi olla vanha. Älä päivitä LEGACY-juurta.
 
 ## Turvallinen paikallinen poistoprosessi
 

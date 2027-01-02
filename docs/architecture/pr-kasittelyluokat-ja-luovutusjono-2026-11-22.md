@@ -1,5 +1,7 @@
 # PR-käsittelyluokat ja kevyt luovutusjono – RFC (Chat-6, 22.11.2026)
 
+> **Historiallinen – ei nykyinen toimintaohje.** Aiempi suunnitelma/pilotti säilyy näyttönä; sen Repo Guard -vaiheita ei suoriteta. Nykyinen kirjoitus-, katselmointi- ja integraatiopolitiikka on repon AGENTS.md:ssä.
+
 **Tila:** historiallinen ehdotus, ei aktiivinen rinnakkainen toimintaohje.
 **Alkuperäinen työn omistaja:** Chat 6. **Integraatio-omistaja:** Chat 1.
 

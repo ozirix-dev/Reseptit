@@ -30,11 +30,11 @@
 Aja vain omalla, vapaaksi varmennetulla QA-vuorolla. Chat 1 koordinoi
 revisiopinniä ja QA-kloonin valmistelua. Jos klooni on jäljessä, nykyinen
 omistaja tekee mahdollisen synkronoinnin erillisenä valtuutettuna vaiheena
-voimassa olevan Repo Guard -politiikan mukaisesti. Teknistä eväystä ei ohiteta.
+voimassa olevan AGENTS- ja Master-ohjeen mukaisesti. Teknistä eväystä ei ohiteta.
 QA-ajolohko ei tee fetch-, checkout-, merge- tai muita Git-päivityksiä.
-Jos voimassa oleva ohje vaatii Repo Guard -tarkistuksen myös testiajolle,
-koordinoija varmistaa sen ennen kutsua. Tämä ei ole lupa ohittaa Repo Guardia
-tai muuttaa QA-kloonia ilman voimassa olevaa valtuutta.
+Koordinoija varmistaa repo/originin, tarkan HEADin, työpuun ja paikallisen
+ympäristön ennen kutsua. Tämä ei ole lupa ohittaa teknisiä portteja tai
+muuttaa QA-kloonia ilman voimassa olevaa valtuutta.
 
 Lohko ei asenna riippuvuuksia, aja Repairia eikä julkaise. Kuvajuurta vaativat koonnit,
 glycemic sekä varsinaiset Pages-, integraatio- ja selaintestit ajetaan erikseen

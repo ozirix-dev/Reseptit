@@ -10,7 +10,6 @@ $global:qa_runtimeOutcome = 'success'
 $global:qa_wrongOrigin = $false
 $global:qa_hiddenPathFlag = $null
 $global:qa_indexProbeFails = $false
-$global:qa_mockApplyStatus = $null
 $global:qa_missing = $false
 $global:qa_missingSupabaseCli = $false
 $global:qa_noNpxCommand = $false
@@ -18,7 +17,7 @@ $global:qa_supabaseCliOutput = 'Supabase CLI version 3.4.0'
 $global:qa_npxProbeCalls = 0
 $global:qa_changeDuring = 0
 $global:qa_lookupCount = 0
-$global:qa_guardCalls = [Collections.Generic.List[string]]::new()
+$global:qa_pythonCalls = [Collections.Generic.List[string]]::new()
 $global:qa_expectedPr = 41
 function git {
     if ($global:qa_wrongOrigin -and $args -contains 'get-url') {
@@ -48,24 +47,9 @@ function gh {
     $global:LASTEXITCODE = 0
 }
 function python {
-    if ($args -contains '--apply') {
-        if (-not $global:qa_mockApplyStatus) { throw 'Unexpected mocked apply' }
-        $global:qa_guardCalls.Add('mock-apply')
-        @{status=$global:qa_mockApplyStatus; url='https://github.com/ozirix-dev/Reseptit/issues/1081#issuecomment-1'} | ConvertTo-Json -Compress
-        $global:LASTEXITCODE = 0
-        return
-    }
-    if ($args -contains 'check') {
-        $global:qa_guardCalls.Add('check')
-    } elseif ($args -contains 'issue-comment') {
-        $global:qa_guardCalls.Add('issue-comment')
-        $bodyPath = $args[[Array]::IndexOf($args, '--body-file') + 1]
-        $body = [IO.File]::ReadAllText($bodyPath)
-        if (-not $body.Contains("PR #41 at $ExpectedHead") -or $body.Contains('SYNTHETIC_SECRET_SHOULD_STAY_PRIVATE')) {
-            throw 'Unexpected mocked publication body'
-        }
-    } else { throw 'Unexpected mocked Repo Guard route' }
-    $global:LASTEXITCODE = 0
+    # Each synthetic case in this suite must avoid invoking Python.
+    $global:qa_pythonCalls.Add('unexpected-python')
+    throw 'Unexpected mocked Python call'
 }
 function node {
     if ($global:qa_fail) {
@@ -78,10 +62,6 @@ function node {
 }
 function Test-Path {
     param([string]$LiteralPath, [string]$PathType)
-    # CI intentionally runs without a Repo Guard installation. The python
-    # mock above handles the simulated guard operations and validates writes.
-    $mockGuard = Join-Path $env:USERPROFILE '.codex/repo-guard/repo_guard.py'
-    if ($LiteralPath -eq $mockGuard -and $PathType -eq 'Leaf') { return $true }
     if ($global:qa_missing -and $LiteralPath -match '[/\\]node_modules[/\\]esbuild$') { return $false }
     if ($LiteralPath -like '*BraveSoftware*brave.exe') { return $true }
     if ($PathType) { Microsoft.PowerShell.Management\Test-Path -LiteralPath $LiteralPath -PathType $PathType }
@@ -215,8 +195,8 @@ function npx.cmd {
     $global:LASTEXITCODE = 0
 }
 function Check-Case {
-    param($Name, $Overall, $Publication, $Reason, $ExitCode, $ExpectedGuardCalls, $Extra)
-    $global:qa_guardCalls.Clear()
+    param($Name, $Overall, $Publication, $Reason, $ExitCode, $ExpectedPythonCalls, $Extra)
+    $global:qa_pythonCalls.Clear()
     $global:qa_lookupCount = 0
     $global:LASTEXITCODE = 0
     $arguments = @{RepoPath=$RepoPath; ExpectedHead=$ExpectedHead; Task='pages-safety'}
@@ -229,10 +209,15 @@ function Check-Case {
     $receipt = $raw | ConvertFrom-Json
     if ($receipt.overall -ne $Overall -or $receipt.publication -ne $Publication -or
         $receipt.reason -ne $Reason -or $exitCodeSeen -ne $ExitCode -or
-        ($global:qa_guardCalls -join ',') -ne $ExpectedGuardCalls -or
+        ($global:qa_pythonCalls -join ',') -ne $ExpectedPythonCalls -or
         ($Overall -eq 'CHECKED' -and @($receipt.checks | Where-Object status -ne 'NOT_RUN').Count) -or
         $raw.Contains('SYNTHETIC_SECRET_SHOULD_STAY_PRIVATE')) {
-        throw "$Name mismatch, exit $exitCodeSeen, guard $global:qa_guardCalls, receipt $raw"
+        throw "$Name mismatch, exit $exitCodeSeen, python $global:qa_pythonCalls, receipt $raw"
+    }
+    if ($Name -like 'retired-publish*' -and ($receipt.publicationUrl -or
+        @($receipt.checks | Where-Object { $_.status -ne 'NOT_RUN' -or $null -ne $_.command }).Count -or
+        $global:qa_lookupCount -ne 1)) {
+        throw 'Retired publication route must stop after the read-only PR check, without tests or writes'
     }
     if ($Name -eq 'all-missing-image-root') {
         $blocked = @($receipt.checks | Where-Object status -ne 'NOT_RUN')
@@ -298,36 +283,33 @@ function Check-Case {
     "$Name PASS"
 }
 Check-Case default PASS NOT_REQUESTED $null 0 '' @{}
-Check-Case whatif CHECKED NOT_RUN $null 0 'check' @{Publish=$true; PrNumber=41; WhatIf=$true}
-Check-Case wrong-head BLOCKED BLOCKED HEAD_MISMATCH 1 'check' @{Publish=$true; PrNumber=41; WhatIf=$true; ExpectedHead=('0'*40)}
+Check-Case whatif CHECKED NOT_REQUESTED $null 0 '' @{PrNumber=41; WhatIf=$true}
+Check-Case wrong-head BLOCKED NOT_REQUESTED HEAD_MISMATCH 1 '' @{PrNumber=41; WhatIf=$true; ExpectedHead=('0'*40)}
 $global:qa_hiddenPathFlag = 'h'
-Check-Case assume-unchanged BLOCKED BLOCKED CHECKOUT_HIDDEN_TRACKED_FILES 1 'check' @{Publish=$true; PrNumber=41; Confirm=$false}
+Check-Case assume-unchanged BLOCKED NOT_REQUESTED CHECKOUT_HIDDEN_TRACKED_FILES 1 '' @{PrNumber=41; Confirm=$false}
 $global:qa_hiddenPathFlag = 'S'
-Check-Case skip-worktree BLOCKED BLOCKED CHECKOUT_HIDDEN_TRACKED_FILES 1 'check' @{Publish=$true; PrNumber=41; Confirm=$false}
+Check-Case skip-worktree BLOCKED NOT_REQUESTED CHECKOUT_HIDDEN_TRACKED_FILES 1 '' @{PrNumber=41; Confirm=$false}
 $global:qa_hiddenPathFlag = $null
 $global:qa_indexProbeFails = $true
-Check-Case index-unavailable BLOCKED BLOCKED CHECKOUT_INDEX_UNVERIFIED 1 'check' @{Publish=$true; PrNumber=41; Confirm=$false}
+Check-Case index-unavailable BLOCKED NOT_REQUESTED CHECKOUT_INDEX_UNVERIFIED 1 '' @{PrNumber=41; Confirm=$false}
 $global:qa_indexProbeFails = $false
-Check-Case wrong-pr BLOCKED BLOCKED PR_IDENTITY_MISMATCH 1 'check' @{Publish=$true; PrNumber=42; WhatIf=$true}
-Check-Case no-pr BLOCKED BLOCKED PUBLISH_REQUIRES_PR_AND_TEST 1 'check' @{Publish=$true; WhatIf=$true}
-Check-Case no-test BLOCKED BLOCKED PUBLISH_REQUIRES_PR_AND_TEST 1 'check' @{Task='status'; Publish=$true; PrNumber=41; WhatIf=$true}
+Check-Case wrong-pr BLOCKED NOT_REQUESTED PR_IDENTITY_MISMATCH 1 '' @{PrNumber=42; WhatIf=$true}
+Check-Case no-pr BLOCKED BLOCKED PUBLISH_REQUIRES_PR_AND_TEST 1 '' @{Publish=$true; WhatIf=$true}
+Check-Case no-test BLOCKED BLOCKED PUBLISH_REQUIRES_PR_AND_TEST 1 '' @{Task='status'; Publish=$true; PrNumber=41; WhatIf=$true}
+# Even an explicit request or suppressed confirmation cannot enable the old route.
+Check-Case retired-publish BLOCKED BLOCKED QA_PUBLICATION_REQUIRES_AUTHORIZED_GITHUB_HANDOFF 1 '' @{Publish=$true; PrNumber=41; Confirm=$false}
+Check-Case retired-publish-whatif BLOCKED BLOCKED QA_PUBLICATION_REQUIRES_AUTHORIZED_GITHUB_HANDOFF 1 '' @{Publish=$true; PrNumber=41; WhatIf=$true}
 $global:qa_fail = $true
-Check-Case failed-test FAIL BLOCKED TEST_EXIT_17 1 'check' @{Publish=$true; PrNumber=41; Confirm=$false}
+Check-Case failed-test FAIL NOT_REQUESTED TEST_EXIT_17 1 '' @{PrNumber=41; Confirm=$false}
 $global:qa_fail = $false
 $global:qa_missing = $true
-Check-Case blocked-dependency BLOCKED BLOCKED LOCAL_DEPENDENCY_MISSING 1 'check' @{Publish=$true; PrNumber=41; Confirm=$false}
+Check-Case blocked-dependency BLOCKED NOT_REQUESTED LOCAL_DEPENDENCY_MISSING 1 '' @{PrNumber=41; Confirm=$false}
 $global:qa_missing = $false
 $global:qa_changeDuring = 2
-Check-Case changed-pr BLOCKED BLOCKED PR_IDENTITY_MISMATCH 1 'check' @{Publish=$true; PrNumber=41; Confirm=$false}
-$global:qa_changeDuring = 3
-Check-Case changed-pr-after-preflight BLOCKED BLOCKED PR_IDENTITY_MISMATCH 1 'check,issue-comment' @{Publish=$true; PrNumber=41; Confirm=$false}
+Check-Case changed-pr BLOCKED NOT_REQUESTED PR_IDENTITY_MISMATCH 1 '' @{PrNumber=41; Confirm=$false}
 $global:qa_changeDuring = 0
-Check-Case post-failure-run PASS NOT_REQUESTED $null 0 '' @{}
+Check-Case post-failure-run PASS NOT_REQUESTED $null 0 '' @{PrNumber=41}
 
-$global:qa_mockApplyStatus = 'created'
-Check-Case mock-apply PASS APPLIED $null 0 'check,issue-comment,mock-apply' @{Publish=$true; PrNumber=41; Confirm=$false}
-$global:qa_mockApplyStatus = 'unexpected'
-Check-Case mock-unconfirmed PASS UNCONFIRMED REPO_GUARD_PUBLICATION_UNCONFIRMED 1 'check,issue-comment,mock-apply' @{Publish=$true; PrNumber=41; Confirm=$false}
 
 $originalPlaywright = $env:RECIPAVO_PLAYWRIGHT_CORE
 try {
@@ -413,7 +395,7 @@ foreach ($fixture in @(
     $global:qa_fixtureMode = $fixture.mode
     $global:qa_previewCalls = 0
     $global:qa_runtimeCalls = 0
-    Check-Case "runtime-$($fixture.mode)" FAIL BLOCKED $fixture.reason 1 'check' @{Task='browser';Publish=$true;PrNumber=41;Confirm=$false}
+    Check-Case "runtime-$($fixture.mode)" FAIL NOT_REQUESTED $fixture.reason 1 '' @{Task='browser';PrNumber=41;Confirm=$false}
 }
 
 foreach ($outcome in @(
@@ -426,7 +408,7 @@ foreach ($outcome in @(
         $global:qa_fixtureMode = $mode
         $global:qa_previewCalls = 0
         $global:qa_runtimeCalls = 0
-        Check-Case "runtime-$($outcome.process)-$mode" FAIL BLOCKED $outcome.reason 1 'check' @{Task='browser';Publish=$true;PrNumber=41;Confirm=$false}
+        Check-Case "runtime-$($outcome.process)-$mode" FAIL NOT_REQUESTED $outcome.reason 1 '' @{Task='browser';PrNumber=41;Confirm=$false}
     }
 }
 

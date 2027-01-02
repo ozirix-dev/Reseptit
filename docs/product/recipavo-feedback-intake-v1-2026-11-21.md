@@ -8,7 +8,7 @@
 
 Yksi nelikielinen avattava lomake viidelle asialle: reseptivirhe (recipe_error), parannus (improvement), uusi resepti (new_recipe), tekninen virhe (technical) ja muu (other). Sivuston alatunnisteessa on yleinen palaute, reseptisivulla kontekstia kantava virheilmoituspainike. Mukaan siirtyvät kieli, lähdesivun polku ilman hakuparametreja sekä tarvittaessa recipeId.
 
-Tämä ei ole uusi käyttäjätilijärjestelmä eikä toinen julkisten reseptien kirjasto. Käyttäjän yksityinen reseptikirja ja sen julkisuusrasti kuuluvat edelleen [Draft #560](https://github.com/ozirix-dev/Reseptit/pull/560):n C1–C3-vaiheisiin. Palaute-idea ei myöskään ohita nykyisiä ravinto-, GI/GK-, F25-, kuva-, käännös- tai Repo Guard -portteja.
+Tämä ei ole uusi käyttäjätilijärjestelmä eikä toinen julkisten reseptien kirjasto. Käyttäjän yksityinen reseptikirja ja sen julkisuusrasti kuuluvat edelleen [Draft #560](https://github.com/ozirix-dev/Reseptit/pull/560):n C1–C3-vaiheisiin. Palaute-idea ei myöskään ohita nykyisiä ravinto-, GI/GK-, F25-, kuva-, käännös- tai GitHubin ja suojatun julkaisun portteja.
 
 ## Suunnitelma ja toteutettu käyttäjäpolku
 
@@ -33,7 +33,7 @@ Palvelin tallentaa vain viestin, aiheen, kielen, sivupolun, reseptitunnisteen, m
 
 ## Lähdekoodin yhdistäminen ja tuotannon vastaanotto ovat kaksi eri päätöstä
 
-GitHubin `main`-haaraan voidaan yhdistää **oletuksena suljettu** lomake ja Pages Function -lähdekoodi erillisellä Repo Guard -hyväksynnällä. Se ei itsessään hyväksy GDPR-säilytystä, perusta D1:tä tai ota käyttöön Turnstile-/WAF-/Cron-resursseja.
+GitHubin `main`-haaraan voidaan yhdistää **oletuksena suljettu** lomake ja Pages Function -lähdekoodi omistajan tapauskohtaisella merge-valtuudella ja nykyisten porttien läpäisyllä. Se ei itsessään hyväksy GDPR-säilytystä, perusta D1:tä tai ota käyttöön Turnstile-/WAF-/Cron-resursseja.
 
 Backendin `POST /api/feedback` vastaa 503, kun `FEEDBACK_ENABLED` ei ole täsmälleen `true` tai mikä tahansa `FEEDBACK_DB`-, `TURNSTILE_SECRET`- tai `FEEDBACK_ALLOWED_ORIGIN`-sidonta puuttuu. Myös onnistunut oikea siivous pitää varmistaa ennen vastaanottoa. Frontendin lomake on pois käytöstä, kun `VITE_RECIPAVO_FEEDBACK_ENABLED` tai julkinen `VITE_RECIPAVO_FEEDBACK_SITE_KEY` puuttuu. Koodin yhdistäminen ei ole lupa asettaa näitä arvoja.
 
@@ -49,7 +49,7 @@ V1:n oikeaa Cloudflare Pages + D1 + Turnstile + Worker Cron + WAF -ketjua **ei o
 4. Serverin tuotantoasetukset: FEEDBACK_ENABLED=true sekä FEEDBACK_ALLOWED_ORIGIN=https://www.recipavo.com **vasta todistetun siivousajon jälkeen**. Ajastetulla Workerilla FEEDBACK_RETENTION_ENABLED=true ja oikea FEEDBACK_DB-binding. Hyväksytyn frontend-buildin asetukset: VITE_RECIPAVO_FEEDBACK_ENABLED=true ja julkinen VITE_RECIPAVO_FEEDBACK_SITE_KEY. Kaikkien oletustila on pois päältä.
 5. Cloudflare Pages Functions sijaitsee Pages-projektin juuressa functions-hakemistossa (tässä site/functions), ei dist-hakemistossa. Pelkkä Dashboardin Direct Upload ei asenna Functions-koodia. Varmista että hyväksytty Wrangler- tai Git-yhdistetty Pages-build todella asentaa API-reitin. Älä ylikirjoita nykyisiä projektiasetuksia omatekoisella Wrangler-konfiguraatiolla.
 6. Ennen tuotantoa varmista synteettisillä viesteillä täsmällinen HTTPS-preview, 202 tallennus, väärän originin ja tokenin hylkäys, D1-rivi, viestin poisto ja se, ettei julkista lukureittiä synny.
-7. Erota Repo Guardin täsmä-HEAD-Ready/merge nykyisestä Cloudflare-production-promootiosta. Omistajan julkaisulupa ja erillinen release-SHA:n sekä oikean URL:n tarkistus ovat pakollisia.
+7. Erota GitHubin täsmä-HEAD/base-Ready/merge nykyisestä Cloudflare-production-promootiosta. Omistajan julkaisulupa ja erillinen release-SHA:n sekä oikean URL:n tarkistus ovat pakollisia.
 
 **Ei** oikean Cloudflare-tilin, D1:n, Turnstilen, DNS:n, nykyisen tuotannon tai käyttäjätietojen muutoksia tämän PR:n perusteella.
 

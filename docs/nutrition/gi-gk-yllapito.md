@@ -110,7 +110,7 @@ paikalliseen ylläpitohakuun.
 python -B .github/scripts/verify-pr-review.py <PR-numero> <head-sha>
 ```
 
-Aja tarkistus Ready-tilassa heti ennen Repo Guardin yhdistämisesitarkastusta.
+Aja tarkistus Ready-tilassa heti ennen GitHubin SHA-sidottua yhdistämisesitarkastusta.
 Käytä täsmä-HEADin Codex-katselmointikuittausta olemassa olevasta
 GitHub-sovelluksesta. Jos kuittaus koskee aiempaa committia, pyydä uusi
 katselmointi kommentilla `@codex review`. Tarkistus tunnistaa myös eri
@@ -127,7 +127,7 @@ BASE muuttuu, varmista katselmointi uudelle parille.
 Reseptitin main-sääntö edellyttää PR:ää ja `build`-tarkistusta.
 `ozirix-dev`-tunnuksella tehtyyn PR:ään ei tarvita muodollista
 GitHub APPROVE -hyväksyntää. Ratkaise avoimet katselmointiketjut ja
-muutospyynnöt. Varmista vaadittu CI, työnvaraus ja omistajan
-yhdistämisvaltuus Repo Guardin työnkulussa. Noudata tuotannossa erillistä
+muutospyynnöt. Varmista vaadittu CI, yksi kirjoittaja, nykyinen HEAD/base ja omistajan
+tapauskohtainen yhdistämisvaltuus. Noudata tuotannossa erillistä
 main-CI:n ja julkaisun varmennusta.
 [GitHubin ruleset-säännöt](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets)

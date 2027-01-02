@@ -37,8 +37,8 @@ perusteella, ei numerolla. Arkistoituja keskusteluja ei aktivoida.
    HEADin CI-tulos.
 
 Omistajan tai kirjoittajan siirrossa edellinen kirjoittaja lopettaa ensin.
-Kirjaa uusi vastuu ja sovittu rajaus, tarkista haara/HEAD, PR-tila ja tarvittava
-Repo Guard -varaus. Tavallinen tilannekommentti ei itsessään siirrä vastuuta.
+Kirjaa uusi vastuu ja sovittu rajaus, tarkista haara/HEAD, PR-tila ja yhden kirjoittajan
+omistajuus. Tavallinen tilannekommentti ei itsessään siirrä vastuuta.
 Yhteisiin tiedostoihin osuvat muutokset integroidaan yhden omistajan kautta.
 
 ## 3. Uusien PR:ien merkinnät

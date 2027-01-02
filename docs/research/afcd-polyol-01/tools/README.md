@@ -12,8 +12,8 @@ $dossier = Join-Path $repo 'docs/research/afcd-polyol-01'
 $scratch = 'D:/Temp/afcd-polyol-01-repro'
 $python = 'C:/Users/ossi/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe'
 $tsx = 'D:/Projects/Products/Reseptit/site/node_modules/tsx/dist/cli.mjs'
-python 'C:/Users/ossi/.codex/repo-guard/repo_guard.py' --project ozirix-dev/Reseptit --path $repo check
-# Jatka vain PASSin jälkeen.
+# Varmista ennen ajoa nykyisen AGENTS-ohjeen mukaan repo/origin, oma worktree,
+# sen tarkka HEAD ja lukupolut sekä repon ulkopuolinen scratch. Muuten STOP.
 & $python "$dossier/tools/fetch-sources.py" "$dossier/source-manifest.json" "$scratch/sources"
 node $tsx "$dossier/tools/numeric-probe.mts" $repo "$scratch/probe.json"
 & $python "$dossier/tools/audit.py" $repo "$scratch/sources" "$scratch/review" --cohort "$dossier/cohort.json" --probe "$scratch/probe.json"

@@ -1,5 +1,7 @@
 # RECIPAVO FLOW V2 – integraation läpimenoaika
 
+> **Historiallinen – ei nykyinen toimintaohje.** Aiempi suunnitelma/pilotti säilyy näyttönä; sen Repo Guard -vaiheita ei suoriteta. Nykyinen kirjoitus-, katselmointi- ja integraatiopolitiikka on repon AGENTS.md:ssä.
+
 Chat 1 omistaa kokonaisuuden ja koordinoi integraatiovuorot. Kokki-Codex 1 on tämän Draftin ainoa haarakirjoittaja. Jokainen työpaketti voidaan hyväksyä, pilotoida tai jättää HOLDiin erikseen.
 
 ## Tavoite ja lähtötaso

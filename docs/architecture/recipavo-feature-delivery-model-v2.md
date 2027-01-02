@@ -8,9 +8,8 @@ muutoksen yhdistämisellä. Ei automaattista omistajuuden siirtoa tai porttien
 keventämistä.
 
 Voimassa olevat käyttäjäpäätökset, [AGENTS.md](../../AGENTS.md) ja GitHubin
-suojaukset ohjaavat työtä. Repo Guard -viittauksiin sovelletaan nykyistä
-[projektin poikkeusta](../../AGENTS.md#temporary-repo-guard-policy) ja Masterin
-voimassa olevaa päätöstä. Malli ei käynnistä vanhoja toimeksiantoja.
+suojaukset ohjaavat työtä. Repo Guard poistettiin 17.12.2026 Masterin päätöksellä;
+[noudatetaan nykyistä kirjoituspolitiikkaa](../../AGENTS.md#repository-writes-and-retired-repo-guard). Malli ei käynnistä vanhoja toimeksiantoja.
 
 ## 1. Päivittäinen toimintamalli
 
@@ -169,7 +168,7 @@ Käyttäjän valtuutus koskee tavoitetta ja sallittuja toimia. Testi- ja katselm
 - **Sisältöä muuttamaton korjaus:** todenna ero; säilytä asianmukaiset aiemmat sisällölliset arviot. Rivinvaihtonormalisoinnissa tarkista myös syntyvä blob. Nykyisen HEADin vaadittuja CI-tuloksia ei lainata vanhalta SHA:lta.
 - **Rajattu asiamuutos:** katselmoi ja testaa delta sekä sen riippuvuudet. Linkitä aiempi kattavuus ja uusi täydennys; älä merkitse vanhaa testiä uuden koodin suoritukseksi. FI-lähteen merkitysmuutos edellyttää saman reseptin kaikkien julkaistujen käännösten uudelleenvertailua. Laskentasyötteen tai yhteisen aineistolähteen muuttuessa tarkista muuttuneista tiedoista riippuvat ravinto/GK-tulokset. Muuttumaton kohdetiedosto ei yksin osoita aiemman näytön olevan ajantasainen; uusintatarkistus rajataan todelliseen vaikutusalueeseen.
 - **Rebase, riippuvuuden tai yhteisen rajapinnan muutos:** selvitä yhteisvaikutus ja testattu base/merge-yhdistelmä; uusi tarvittava CI ja vaikutusalueen arvio. Koko suunnittelua ei aloiteta uudelleen ilman sisällöllistä syytä.
-- **Pelkkä mainin eteneminen:** tarkista konfliktit, yhteiset polut ja todelliset ajantasaisuusvaatimukset. Rebase ei ole automaattinen toimitusvaihe. GitHubin, Repo Guardin tai muun voimassa olevan portin vaatima uusi tarkistus tehdään.
+- **Pelkkä mainin eteneminen:** tarkista konfliktit, yhteiset polut ja todelliset ajantasaisuusvaatimukset. Rebase ei ole automaattinen toimitusvaihe. GitHubin tai muun voimassa olevan portin vaatima uusi tarkistus tehdään.
 - **Tuntematon tai keskeneräinen tarkistustila:** hae ajantasainen tulos. Epäselvää `mergeable`-arvoa ei julisteta todetuksi konfliktiksi, eikä vanha peruttu ajo syrjäytä samalle sisällölle varmennettua uutta onnistunutta ajoa.
 
 Katselmoinnin tekijä tai muu pätevä riippumaton arvioija vahvistaa materiaalisen deltan. ChatGPT voi tarkistaa muuttumattoman näytön kattavuuden toistamatta itse sisältökatselmointia. Ennen mergeä käytetään täsmällistä nykyistä HEADia, ajantasaista base-tilannetta ja tosiasiallisia vaadittuja tuloksia.
@@ -180,7 +179,7 @@ Katselmoinnin tekijä tai muu pätevä riippumaton arvioija vahvistaa materiaali
 | --- | --- |
 | **Käyttäjän pysyvä tai työkohtainen valtuutus** | Käytä jo annettua soveltuvaa valtuutusta. Normaali commit, PR, CI, katselmointi tai hyväksytty integraatio ei tarvitse uutta lupakysymystä. Rajattu poikkeus ei laajene muihin PR:iin tai toimintoihin. |
 | **Projektin sisältö- ja työnjakosääntö** | Tarkista soveltuva sääntö ja sen kattama vaikutus. Älä muuta suositusta, vanhaa tilanneraporttia tai käyttöönottoa odottavaa ehdotusta uudeksi pakolliseksi portiksi. |
-| **Repo Guard / GitHub / Environment** | Sovella Repo Guardiin AGENTS.md:n voimassa olevaa tilapäistä poikkeusta. GitHubin, suoritusympäristön ja Environmentin todelliset portit sekä SHA- ja omistajuusehdot säilyvät. ChatGPT kirjaa täsmärevision julkaisupäätöksen olemassa olevan valtuuden perusteella. Environmentin vaatiman hyväksynnän antaa siihen oikeutettu hyväksyjä; ChatGPT:n PR-kommentti ei korvaa teknistä hyväksyntää. Jo annettua käyttäjän valtuutusta ei kysytä uudelleen. |
+| **GitHub / Environment** | Noudata AGENTS.md:n nykyistä kirjoituspolitiikkaa ja Masterin tapauskohtaista omistajavaltuutusta. GitHubin, suoritusympäristön ja Environmentin todelliset portit sekä SHA- ja omistajuusehdot säilyvät. ChatGPT kirjaa täsmärevision julkaisupäätöksen olemassa olevan valtuuden perusteella. Environmentin vaatiman hyväksynnän antaa siihen oikeutettu hyväksyjä; ChatGPT:n PR-kommentti ei korvaa teknistä hyväksyntää. Jo annettua käyttäjän valtuutusta ei kysytä uudelleen. |
 | **Suoritusympäristön pakollinen rajoitus** | Noudata rajoitusta. Kerro estetty toimi ja syy täsmällisesti; älä kierrä kieltoa toisella työkalulla tai identiteetillä. Jatka riippumatonta sallittua työtä. |
 
 Käyttäjän uusi päätös tarvitaan [autonomiavaltuutuksen kohdan 4](https://github.com/ozirix-dev/Reseptit/issues/969#issuecomment-7212803624) mukaisesti esimerkiksi olennaiseen oikeus-, tietosuoja-, kustannus- tai laajuusmuutokseen, vaikeasti peruutettavaan toimeen, käyttäjän HOLDin poistoon tai pakolliseen järjestelmähyväksyntään. Valmistele ensin konkreettinen tarkistettava kohde ja yhdistä samaa päätöstä koskevat kysymykset.
@@ -189,10 +188,10 @@ Käyttäjän uusi päätös tarvitaan [autonomiavaltuutuksen kohdan 4](https://g
 
 1. Erota **kuljetus-/työkaluhäiriö**, **puuttuva näyttö**, **testissä todettu vika** ja **portin nimenomainen hylkäys**. Katselmointipalvelun käyttöraja ei ole koodista löytynyt vika eikä hyväksyntä.
 2. Tilapäisessä häiriössä tee korkeintaan yksi perusteltu uusintayritys, ellei palvelun ohje edellytä muuta. Tarkista epäselvän kirjoitusvastauksen jälkeen ensin etätila; älä luo toista PR:ää, mergeä tai deployta sokkona.
-3. Käytä sallittua vaihtoehtoista lukutapaa tai tavallista työkalua, kun kyseinen toimi on sen kautta valtuutettu eikä se ohita toiminnon turvaporttia. Repo Guardin ollessa käytössä sen hylkäämää Ready-/merge-operaatiota ei muuteta suoraksi API-kirjoitukseksi. Voimassa olevan käyttäjäpäätöksen mukaisen keskeytyksen aikana noudatetaan AGENTS.md:n tilapäistä poikkeusta ja GitHubin normaaleja suojauksia.
+3. Käytä sallittua vaihtoehtoista lukutapaa tai tavallista työkalua, kun kyseinen toimi on sen kautta valtuutettu eikä se ohita toiminnon turvaporttia. Nimenomaista hylkäystä ei muuteta toisen työkalun tai identiteetin kautta tehtäväksi kirjoitukseksi.
 4. Kirjaa yksi täsmällinen este ja ratkaiseva seuraava toimi. Älä siirrä käyttäjälle komentorivi-, ZIP- tai kuvakaappaustyötä, jonka käytettävissä oleva valtuutettu suorittaja voi tehdä. Jos vain käyttäjä voi suorittaa tarvittavan vaiheen, anna yksi konkreettinen tehtävä perusteluineen.
 
-Repo Guardin nykyisen keskeytyksen perusta on käyttäjän nimenomainen päätös 1.12.2026, ei työkalun virheen tulkitseminen luvaksi. [AGENTS.md:n tilapäinen poikkeus](../../AGENTS.md#temporary-repo-guard-policy) määrittelee voimassa olevan suorituspolun ja paluun normaaliin käyttöön. Sen ulkopuoliseen tulevaan saatavuusongelmaan tarvitaan tarvittaessa **nykyisen välineen korjaus tai etukäteen hyväksytty vastaavat tarkistukset säilyttävä suorituspolku**; malli ei ota käyttöön automaattista ohitusta. Codex arvioi ensin olemassa olevat tuetut toiminnot ja valtuudet; pysyvän ratkaisun pitää todentaa toimija, repo, oma haara/varaus, täsmärevisio, katselmointi, CI ja nykyiset suojaukset sekä torjua puuttuva tai vanhentunut näyttö. Se ei tarvitse uutta yleistä hallintapalvelua. Tällaisen teknisen muutoksen toteutus ja hyväksyntä käsitellään erikseen.
+Master poisti Repo Guardin 17.12.2026; sitä ei palauteta tai vaadita. Vanhat kirjaukset säilyvät historiallisena näyttönä. Uusi valtuutettu tekninen ratkaisu ei saa korvata GitHubin todellisia portteja eikä laajentaa oikeuksia. Codex arvioi ensin olemassa olevat tuetut toiminnot ja valtuudet; pysyvän ratkaisun pitää todentaa toimija, repo, oma haara, täsmärevisio, katselmointi, CI ja nykyiset suojaukset sekä torjua puuttuva tai vanhentunut näyttö. Tällaisen teknisen muutoksen toteutus ja hyväksyntä käsitellään erikseen.
 
 ## 8. Julkaisu suunnitellaan ominaisuuden mukana
 

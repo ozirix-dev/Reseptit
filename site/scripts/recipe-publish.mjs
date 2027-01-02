@@ -234,7 +234,7 @@ async function nextReleaseState(pr, snapshot, { get, live }) {
       return { code: 'HOLD_PR_CI', next: 'Inspect the non-passing required check.' };
     }
     if (pr.base.sha !== main || pr.mergeable !== true || ['behind', 'dirty', 'blocked', 'unknown'].includes(pr.mergeable_state)) {
-      return { code: 'HOLD_PR_BASE', next: 'Re-evaluate current base, mergeability and Repo Guard conditions.' };
+      return { code: 'HOLD_PR_BASE', next: 'Re-evaluate current base, mergeability, ownership and required GitHub checks.' };
     }
     const metadata = await readyMetadata(pr, get);
     if (metadata === 'missing' || active.includes(metadata)) {
@@ -244,7 +244,7 @@ async function nextReleaseState(pr, snapshot, { get, live }) {
       return { code: 'HOLD_PR_CI', next: 'Inspect the fresh Ready metadata run.' };
     }
     return { code: pr.draft ? 'DRAFT_CHECKS_PASSED' : 'READY_CHECKS_PASSED',
-      next: 'The integration owner can assess approvals and run the existing Repo Guard preflight.' };
+      next: 'The integration owner can assess approvals and run the existing GitHub exact-HEAD/base preflight.' };
   }
 
   if (!shaPattern.test(merge)) throw new Error('HOLD_MERGE: merged PR has no valid merge commit.');

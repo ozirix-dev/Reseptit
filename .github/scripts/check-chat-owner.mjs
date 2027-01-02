@@ -1,8 +1,8 @@
 /**
  * Read-only declared-owner metadata audit for pull_request events.
  *
- * This is workflow hygiene, NOT authenticated branch ownership or a Repo Guard
- * security decision. Existing PRs (#791 and earlier) are grandfathered.
+ * This is workflow hygiene, NOT authenticated branch ownership or a GitHub
+ * authorization decision. Existing PRs (#791 and earlier) are grandfathered.
  */
 import { appendFile, readFile } from "node:fs/promises";
 import { resolve } from "node:path";

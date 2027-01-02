@@ -43,7 +43,7 @@
 3. **Erota buildin `content:prepare` kahteen todistettuun vaiheeseen:** välttämättömien reitti-/GK-generointien tuotanto sekä erillinen tiukka ravinto/GK-auditointi. Ennen tätä kartoita `glycemic-load-pilot.ts`-tiedoston kaikki generoidut ulostulot ja niihin sidotut validointisäännöt. Ei välimuistiin jäävää historiallista GK:ta uuden lähteen tilalle.
 4. **Säilytä tiukka koko kannan auditointi** erillisessä pakollisessa työnkulussa, joka laukeaa laskentakoodin, skeeman, hyväksyntärekisterin ja GK-yhteislogiikan muutoksista; lisäksi ajastettu koko kannan ajo. Ei pakollisten GitHub-checkien poistamista tai uudelleennimeämistä ilman branch protection -muutoksen arviointia.
 5. **Yksi paikallinen preflight-komento**: suorittaa lähde-/katselmointi-/kuva-/käännös-/karanteeniportit, riskin mukaiset laskentatarkistukset ja buildin ennen PR:ää; generoi vain johdettavat tiedot. Ei toista laskentamoottoria eikä rinnakkaista hyväksyntäjärjestelmää.
-6. Testaa nykyinen main ja uusi haara samoilla fixtureillä ja CI-ympäristöllä. Mittaa manuaalisten tiedostojen määrä, virheellisten kierrosten määrä, CI-kesto ja läpimeno. Vasta onnistuneen regressiovertailun jälkeen Repo Guard Ready/merge/main-CI/Cloudflare.
+6. Testaa nykyinen main ja uusi haara samoilla fixtureillä ja CI-ympäristöllä. Mittaa manuaalisten tiedostojen määrä, virheellisten kierrosten määrä, CI-kesto ja läpimeno. Vasta onnistuneen regressiovertailun jälkeen nykyisen AGENTS-ohjeen ja omistajan valtuuksien mukainen Ready/merge/main-CI/Cloudflare.
 
 ## Hyväksyntämatriisi
 
