@@ -1,5 +1,7 @@
 # Päätösesitys Recipavon julkaisuvastuista ja valtuuksista
 
+> **Historiallinen – ei nykyinen toimintaohje.** Tämä on aiempi päätösesitys, ei nykyinen valtuutus tai automaatiosuunnitelma. Repo Guard poistettiin 17.12.2026. Käytä [nykyistä AGENTS-ohjetta](../../AGENTS.md#repository-writes-and-retired-repo-guard). Päätöshistoria ja alkuperäiset reunaehdot säilyvät.
+
 Ehdotus issueen [#969](https://github.com/ozirix-dev/Reseptit/issues/969). Voimassa olevat AGENTS-ohjeet, Repo Guard ja Environment-suojaukset määräävät nykyisten ajojen toiminnan.
 
 | Päätös | Nykyinen ja ehdotettu mekanismi | Vaikutus, oikeudet ja säilyvät portit | Testi, palautus ja täsmällinen hyväksyntä |

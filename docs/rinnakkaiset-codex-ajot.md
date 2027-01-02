@@ -20,8 +20,8 @@ vain nimiä ChatGPT ja Codex; vanhojen töiden tunnisteet ja omistajuus säilyv�
 Suorittajan nimi ei yksin anna integraatio- tai julkaisutoimivaltaa.
 
 Kaksi erillistä worktreetä ei yksin riitä, jos molemmat ajot lopulta
-kirjoittavat samaan PR-haaraan. Myöskään oikea repository tai repo_guardin
-PASS ei varaa haaraa yhdelle kirjoittajalle.
+kirjoittavat samaan PR-haaraan. Pelkkä oikean repositoryn varmennus ei
+varaa haaraa yhdelle kirjoittajalle.
 
 ## Roolit ja vastuut
 
@@ -76,10 +76,10 @@ Varmista työn tarvitsema runtime, riippuvuudet, asetukset ja aineistot sekä
 tarvittavan testinäytön talteenotto. Olemassa oleva kelvollinen näyttö voidaan
 käyttää uudelleen yhteisen mallin luvun 6 mukaan.
 
-Repository varmistetaan repo_guardilla ennen muutoksia ja uudelleen
-työhakemiston, repon tai tehtävärajan vaihtuessa. Repo_guardin write-,
-commit-, push- ja PR-operaatioita käytetään projektin voimassa olevien
-ohjeiden mukaan. Tämä toimintatapa ei anna poikkeusta niihin.
+Repository, origin, haara, tarkka HEAD, indeksi ja työpuu varmistetaan ennen
+muutoksia ja uudelleen työhakemiston, repon tai tehtävärajan vaihtuessa.
+Käytä valtuutettua Git-/GitHub-reittiä ja Masterin varmennettua worktree-
+menettelyä. Tämä toimintatapa ei anna poikkeusta hyväksyntä- tai CI-portteihin.
 
 Ennen muutosta omaan PR-haaraan ja ennen pushia tarkistetaan etä-HEAD sekä
 PR:n vaihe. Odottamaton muutos tai toinen kirjoittaja keskeyttää kyseiseen
@@ -201,5 +201,4 @@ CI-kierrokseen. Tutkimustyö säilytettiin omassa haarassaan.
 
 Tämä on projektiohje, ei tekninen kirjoituslukko. Ajon tunnisteen,
 worktreen, haaran ja PR-vastuullisen automaattinen tarkistus voidaan
-toteuttaa myöhemmin erillisenä työnä. Repo_guardin nykyistä
-repository-tarkistusta ei kutsuta tällaiseksi lukoksi.
+toteuttaa myöhemmin erillisenä työnä. Repositoryn identiteettitarkistus ei ole tällainen lukko.

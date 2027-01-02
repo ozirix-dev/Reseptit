@@ -237,7 +237,7 @@ asennettuun Braveen. Repon juuressa suoritetaan myös `git diff --check` ja
 `scripts/lint-markdown.ps1`. Testit eivät julkaise tuotantoon.
 GitHub Actions valitsee PR:n testit muutosriskin perusteella; pakollista
 CI:tä ei ohiteta. CI SUCCESS koskee ajettuja tarkistuksia, ei riskivalinnan
-perusteella ohitettuja testejä. Työhaarojen ja Repo Guardin säännöt ovat
+perusteella ohitettuja testejä. Työhaarojen, kirjoitusomistajuuden ja GitHub-porttien säännöt ovat
 [AGENTS.md](AGENTS.md)-tiedostossa ja
 [rinnakkaisten Codex-ajojen ohjeessa](docs/rinnakkaiset-codex-ajot.md).
 
@@ -267,7 +267,7 @@ Cloudflare Pages -esikatselu varmennetaan erikseen täsmälliseen versioon
 sidottuna. Hyväksyttävät, toisistaan riippumattomat reseptit voidaan julkaista
 mukautuvissa erissä; vaikea GK- tai turvallisuustapaus ei saa estää muita
 valmiita reseptejä. Merge tehdään voimassa olevan [AGENTS.md:n](AGENTS.md)
-menettelyllä, mukaan lukien mahdollinen dokumentoitu Repo Guard -poikkeus.
+menettelyllä, omistajan tapauskohtaisella merge-valtuudella.
 Katso [julkaisuarkkitehtuuri](docs/julkaisuarkkitehtuuri_github_pages.md),
 [SEO-seuranta ja Search Console](docs/seo-monitoring.md),
 [eräjulkaisujen toimintatapa](docs/rinnakkaiset-codex-ajot.md) ja

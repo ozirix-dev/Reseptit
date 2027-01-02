@@ -1,5 +1,7 @@
 # Repo Guard: ChatGPT-kirjoitusyhteyden koekäyttö
 
+> **Historiallinen – ei nykyinen toimintaohje.** Master poisti Repo Guardin 17.12.2026. Älä suorita alla olevia komentoja, käynnistä, asenna tai palauta välinettä. Nykyinen menettely: [AGENTS.md](../AGENTS.md#repository-writes-and-retired-repo-guard). Alkuperäinen koekuvaus jää auditointihistoriaksi.
+
 Tämä ohje kuvaa rajatun, auditoitavan kokeen, jolla varmennetaan ChatGPT:n MCP-yhteyden **kirjoitusoperaatioiden** toiminta paikalliseen Repo Guardiin. Ohje ei ole yleinen julkaisu- tai yhdistämislupa.
 
 ## Lähtötilanne

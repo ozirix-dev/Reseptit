@@ -1,5 +1,7 @@
 # Recipavon PR-läpimeno – ongelmat ja ratkaisuehdotus
 
+> **Historiallinen – ei nykyinen toimintaohje.** Aiempi suunnitelma/pilotti säilyy näyttönä; sen Repo Guard -vaiheita ei suoriteta. Nykyinen kirjoitus-, katselmointi- ja integraatiopolitiikka on repon AGENTS.md:ssä.
+
 Tila: ehdotus katselmointiin
 Tilannekuva: 27.11.2026 klo 03.52 UTC
 Tarkastettu main: `bdfaa41a434d61f7f7153d0d68546bd51f9895ff`

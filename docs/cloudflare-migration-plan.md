@@ -865,7 +865,7 @@ Jos se myöhemmin valitaan, sille tehdään erillinen laskelma.
 Lukevat apuvälineet: [main-inventaario](cloudflare-migration/inventory-images.py) ja
 [paikallinen inventaario](cloudflare-migration/inventory-local-images.py).
 Ne tarvitsevat PyYAML-/Pillow-riippuvuudet. Tuloste scratchiin; mahdollinen
-repoon tallennus repo-guardilla. Skriptit eivät siirrä tai julkaise mitään.
+repoon tallennus valtuutetussa omassa työhaarassa nykyisen AGENTS-ohjeen mukaisesti. Skriptit eivät siirrä tai julkaise mitään.
 
 [Nykyinen julkaisuarkkitehtuuri](julkaisuarkkitehtuuri_github_pages.md) kuvaa
 GitHub Pagesia. Aiemmassa lukevassa tarkistuksessa osoite oli

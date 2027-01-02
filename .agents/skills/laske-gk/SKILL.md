@@ -51,7 +51,7 @@ Jokaisesta lähteestä talleta linkki/alkuperäinen havainto, soveltuvuus valmis
 - Käytä alkuun kohdennettuja paikallisia GK-, ravinto-, lähde-/SHA-, käännös- ja julkisen näkymän testejä. Tarkista historia-/hyväksyntäsidokset *ennen* pushia. Aja lopullinen vaadittu täysi CI tarkalle PR-HEADille; tarvittaessa tarkista myös selaimessa annos- ja eräsäätimien ero.
 - Ryhmittele yhdistettävät muutokset riskin ja riippuvuuksien mukaan. Esimerkiksi 1–30 reseptin käsittely voi jakautua useaan hallittuun muutos-/CI-erään, jos turvallisuus vaatii. Älä aseta jäykkää 6–8 CI-ajon kiintiötä.
 - Älä aja samaan generoituun työpuuhun rinnakkaisia kirjoittavia build/test-komentoja. Tutki muita riippumattomia lähderyhmiä odottaessasi CI:tä, mutta säilytä työpuu- ja haaraomistajuus.
-- Pidä valmiin julkaisuehdokkaan scope suljettuna. Uudet tutkimuserät eivät kuulu jo Ready-tilassa olevaan PR:ään ilman sovittua integraatiota. Repo Guardin ja julkaisun erilliset päätösrajat säilyvät.
+- Pidä valmiin julkaisuehdokkaan scope suljettuna. Uudet tutkimuserät eivät kuulu jo Ready-tilassa olevaan PR:ään ilman sovittua integraatiota. GitHubin suojaukset ja omistajan erilliset merge-/julkaisupäätökset säilyvät.
 
 ## Keskeytyminen ja jatkaminen
 

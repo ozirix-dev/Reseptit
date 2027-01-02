@@ -25,9 +25,8 @@
 - Use GitHub-native preflight as the primary route: repository identity, current
   main, open PRs and overlapping paths, actual owner and single writer, remote
   HEAD, PR stage, required CI, reviews and applicable HOLDs. Reuse unchanged
-  evidence. Apply the current Repo Guard policy below without inventing a
-  successful guard check. Do not introduce new MCP bridges or local workaround
-  scripts. ChatGPT retains integration and release coordination.
+  evidence. Follow the repository write policy below. Do not introduce new MCP
+  bridges or local workaround scripts. ChatGPT retains integration and release coordination.
 - Apply **KMC — NO MANUAL DOWNLOAD** in all work: complete authorized work
   directly whenever possible. Do not require the user to download files in a
   browser, locate Downloads files or manually extract archives. When a genuine
@@ -55,30 +54,32 @@
   Record relevant policy revisions and material blockers in the existing task
   evidence, without adding a separate approval gate or per-task report.
 
-## Temporary Repo Guard policy
+## Repository writes and retired Repo Guard
 
-**Effective from 2026-12-01 until verified repair.**
-
-The owner has suspended Repo Guard until its repair is verified. This is the
-owner's explicit project decision, recorded in [PR #1087](https://github.com/ozirix-dev/Reseptit/pull/1087).
-While active, this section governs every Repo Guard requirement below and in
-the linked project workflow instructions.
+Repo Guard was retired on 2026-12-17 under the
+[canonical Master policy](https://github.com/ozirix-dev/Master/blob/831e23598095c784a3dadd0289ee6dff760f928e/AGENTS.md).
+Do not invoke, install, restore or require it. The earlier suspension in
+[PR #1087](https://github.com/ozirix-dev/Reseptit/pull/1087) and dated reviews,
+approval records and reports are historical evidence, not current tool prerequisites.
+This policy supersedes obsolete tool instructions in older linked plans and records.
+Do not rewrite historical PASS/HOLD evidence or infer a new approval.
+Preserve the frozen GK149 baseline verbatim, including older instructions and
+scripts pinned by that baseline; the current policy overrides their obsolete
+Repo Guard references without changing the historical files.
 
 - Use the authorized GitHub connector, CLI or API within its existing permissions.
-  Before writing, verify the repository and destination, the single branch
-  owner/writer, remote HEAD and PR stage. Use the expected HEAD for branch updates
-  and merging; read back the resulting remote state.
-- Keep required CI, revision-bound independent review, food safety,
-  nutrition/GK/F25/translation approvals, user HOLDs and production release gates.
-  A Repo Guard check or reservation is not a prerequisite during this suspension.
-  Do not report a skipped or failed Repo Guard operation as PASS.
-- An explicit denial from GitHub, the execution environment or a protected
-  production environment still stops that operation. Do not change tools or
-  identities to bypass that denial.
-- Resume normal Repo Guard use when the repair has been verified and its return
-  to service recorded in GitHub. An old successful check does not prove that the
-  current fault has been repaired. This exception does not change other tools'
-  access controls or automatically remove any user HOLD.
+  Before writing, verify the repository and destination, current main and
+  overlapping open PRs, the single branch owner/writer, remote HEAD and PR stage.
+  Use the expected HEAD for branch updates and merging; read back remote state.
+  Local changes use the verified Active/task worktree and Master worktree policy.
+- Keep required CI, exact-HEAD/base independent review, branch protection,
+  food safety, nutrition/GK/F25/translation/image approvals, user HOLD/PAUSE
+  and protected production release gates. Master requires case-specific owner
+  authorization for merge, production, publication and destructive deletion.
+  A role, tool or green CI does not itself grant authority.
+- Explicit access denial or a missing mandatory system approval stops that
+  operation. Do not change tool or identity to bypass it. A retired tool is
+  not a substitute for repository identity, one-writer coordination or CI.
 
 ## Autonomous Task Completion
 
@@ -88,31 +89,36 @@ the linked project workflow instructions.
   and integration until the delegated objective is complete. A completed PR,
   test or report may be an intermediate checkpoint.
 - Record blockers and continue independent, authorized work. Preserve the
-  approved scope, Repo Guard, required CI, branch and worktree ownership,
+  approved scope, required CI, branch and worktree ownership,
   F25/GK approvals and deployment boundaries.
 
 ## RECIPAVO-AUTONOMIA-V1
 
 - The owner has authorized routine Recipavo development within the existing
   role, scope and ownership rules. Do not ask the user again for routine
-  branch work, guarded writes, commits, pushes, PRs, tests, CI or reviews
+  branch work, authorized writes, commits, pushes, PRs, tests, CI or reviews
   covered by the [standing decision](https://github.com/ozirix-dev/Reseptit/issues/969#issuecomment-7212803624).
-- ChatGPT coordinates one main integration at a time and makes routine Ready,
-  merge and release decisions. A delegated ChatGPT or Codex operator executes the
-  delegated steps within the recorded authority and available tools.
-  Only publish an approved revision through the existing release process.
+- ChatGPT coordinates one main integration at a time and prepares routine Ready,
+  merge and release decisions. A delegated ChatGPT or Codex operator executes
+  authorized steps within the recorded authority and available tools.
+  Obtain the owner's explicit case-specific authorization for merge, production
+  and publication as required by Master; standing routine development authority
+  does not grant those decisions. Only publish an approved revision through the
+  existing release process.
   An explicit user HOLD or prohibition remains in force until its documented
   resolution. Read the current decision from the relevant PR or issue.
 - Merge PRs as soon as the required reviews and CI pass for the exact HEAD
-  and current base and all other merge gates are satisfied. Follow ChatGPT
-  coordination and Repo Guard.
+  and current base, the owner has explicitly authorized this merge, and all other
+  merge gates are satisfied. Follow ChatGPT coordination and the repository
+  write policy above.
 - Prefer smaller production release batches. ChatGPT records the release
-  decision for the exact revision under the owner's existing authorization;
-  do not ask the user to repeat an authorization already given.
+  decision for the exact revision under the owner's explicit case-specific
+  authorization; do not ask the owner to repeat authorization already given
+  for that exact action.
   Every production deployment still uses the protected release process.
   Any approval required by GitHub Environment must be granted by an authorized
   environment reviewer; a ChatGPT comment does not satisfy that technical gate.
-- Keep repository identity, one writer per branch, Repo Guard reservations,
+- Keep repository identity, one writer per branch,
   risk-based independent review, revision-bound evidence, required CI,
   food safety, publication approvals and production verification. Reuse
   evidence for unchanged content and review material deltas. Verify both
@@ -225,7 +231,7 @@ the linked project workflow instructions.
   riippumaton päätösvaatimus (#369) säilyy.
 - Kirjaa yksi päätös ja jäljellä olevat HOLDit samaan PR:ään. Rajaa
   uusintatarkistus korjaukseen ja sen vaikutuksiin. Vaadittu nykyisen HEADin
-  CI, Repo Guard ja sovellettavat julkaisuhyväksynnät säilyvät.
+  CI, GitHubin suojaukset ja sovellettavat julkaisuhyväksynnät säilyvät.
 
 ## Recipe review without an in-house test kitchen
 
@@ -242,7 +248,7 @@ the linked project workflow instructions.
 - A missing in-house test is **not by itself** a HOLD. Materially unsupported
   quantities, unsafe handling, unverified fermentation, incompatibility between
   method and source, or unsupported nutrition/GK remain HOLD; do not bypass
-  quarantine, translation, image, evidence or Repo Guard release gates.
+  quarantine, translation, image, evidence or protected release gates.
 - For issue #404's five held drafts, follow the source-evidence review and
   explicit discrepancies in
   `docs/reviews/issue404-b-five-draft-recipes/source-review-without-kitchen.md`.

@@ -52,7 +52,7 @@ Tämä **ei** lähetä palautetta, vaan lukee previewn etusivun (200, `x-robots-
 | Siivous | Oma `feedback-retention` Scheduled Worker, Cron ja oikea `FEEDBACK_DB`, ensimmäinen oikea DELETE, vasta sen jälkeen heartbeat; hälytys ja 48 h fail-closed sekä selkeä käsin tehtävä palautuminen |
 | WAF/kiintiö | Käyttöönotettu etureunan rate limit ja testattu globaali kiintiö 15/15 min sekä 100/24 h; kiintiön aiheuttama asiallisen palautteen katko hyväksytty tai korjattu |
 | Preview-järjestelmä | Ei-tuotantodomainin GET=405 ja SHA/noindex, oikean preview-D1:n 202-testi synteettisellä datalla, väärän originin 403/puuttuvan ylläpitomerkinnän 503 ja poistotestin näyttö |
-| Julkaisulupa | Repo Guard, main-CI, testatun SHA:n ja live-`www.recipavo.com`-version vertailu, julkaisijan/omistajan erillinen hyväksyntä, dokumentoitu rollback ja tarvittava ilmoitus |
+| Julkaisulupa | GitHubin suojaukset, exact main-CI, testatun SHA:n ja live-`www.recipavo.com`-version vertailu, julkaisijan/omistajan erillinen hyväksyntä, dokumentoitu rollback ja tarvittava ilmoitus |
 
 **Tuotanto-FEEDBACK_ENABLED=true ja VITE_RECIPAVO_FEEDBACK_ENABLED=true vasta kaikkien porttien PASSin jälkeen.** Silloin julkaisu-SHA ja reitin toimivuus on todennettava tuotannosta, ei pelkästä GitHub-CI:stä.
 
@@ -60,7 +60,7 @@ Tämä **ei** lähetä palautetta, vaan lukee previewn etusivun (200, `x-robots-
 
 **Aikaisempi CI-este (21.11.2026):** PR:n [Recipe site -ajo #44908139529](https://github.com/ozirix-dev/Reseptit/actions/runs/44908139529) pysähtyi vaiheeseen `Verify the tested revision` (exit 1). Työnkulku käyttää GitHubin synteettistä PR-merge-revisiota ja tarkistaa sen ensimmäisen vanhemman ajantasaisen etä-`main`-refin kanssa. Tarkistushetkellä `main` oli ehtinyt edetä PR-ajon merge-revision muodostamisen jälkeen. **Tämä on testatun pohjan vanhenemista, ei todiste Pages Functionsin käännös- tai reittivirheestä.** Samaan HEADiin sidotut [Feedback Pages readiness #44908139533](https://github.com/ozirix-dev/Reseptit/actions/runs/44908139533) ja [Chat owner metadata #44908139558](https://github.com/ozirix-dev/Reseptit/actions/runs/44908139558) olivat SUCCESS.
 
-Turvallinen jatkaminen: tarkista `main`-SHA ja PR:n HEAD uudelleen, pidä `Verify the tested revision` -portti voimassa, laukaise **uusi** täsmä-HEADin PR-CI oikeaa nyky-`main`-tilaa vasten ja odota vihreää `Recipe site / build` -tulosta ennen Repo Guardin Ready/merge-toimia. Älä korjaa tätä poistamalla vanhemman SHA:n tarkistusta, käsittelemällä vanhaa CI:tä PASSina tai muuttamalla muiden chattien haaroja.
+Turvallinen jatkaminen: tarkista `main`-SHA ja PR:n HEAD uudelleen, pidä `Verify the tested revision` -portti voimassa, laukaise **uusi** täsmä-HEADin PR-CI oikeaa nyky-`main`-tilaa vasten ja odota vihreää `Recipe site / build` -tulosta ennen valtuutettuja SHA-sidottuja Ready/merge-toimia. Älä korjaa tätä poistamalla vanhemman SHA:n tarkistusta, käsittelemällä vanhaa CI:tä PASSina tai muuttamalla muiden chattien haaroja.
 
 ## 6. Mitä ei tehdä tässä PR:ssä
 

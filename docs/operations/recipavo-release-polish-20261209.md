@@ -50,7 +50,7 @@ olemassa; hyväksyttyä ajoa ei toisteta ilman syytä.
 - [x] Varmista toteutuneen julkaisun SHA ja sen suojattu julkaisuportti.
   Nykyinen main-CI SUCCESS; julkaistun revision näyttö edellä.
 - [ ] Tarkista oikea Windowsin QA-klooni, työpuun tila, runtime ja nykyisen
-  ohjeen mukainen Repo Guard -tila. Älä koske LEGACY-klooniin.
+  ohjeen mukaiset repository-, HEAD- ja omistajuustarkistukset. Älä koske LEGACY-klooniin.
 - [ ] Tee tarvittava oikean ympäristön QA/Repair voimassa olevalla
   hyväksytyllä menettelyllä. Aloita lukutarkistuksista. Varmista
   kuvajuuri, fail-closed-käyttäytyminen ja tarvittavat hyväksyntäportit.

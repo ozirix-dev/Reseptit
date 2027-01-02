@@ -13,7 +13,6 @@ param(
 $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $false
 $project = 'ozirix-dev/Reseptit'
-$guard = Join-Path $env:USERPROFILE '.codex/repo-guard/repo_guard.py'
 $tasks = [ordered]@{
     'pages-safety' = @{ file = 'supabase/tests/recipe-book-fail-closed.test.cjs'; dependency = 'site/node_modules/esbuild' }
     'pages' = @{ file = 'recipavo-qa-pages-runtime.ps1'; runtime = 'pages-supabase-runtime'; prefix = 'pages-runtime'; passes = @('runtime','auth','isolation','noStore','requestFailClosed','failClosed','cleanup','authCleanup','proposalCleanup','workerCleanup','faultWorkerCleanup','portCleanup','varsCleanup') }
@@ -224,17 +223,15 @@ try {
     $gitRoot = [string](& git -C $root rev-parse --show-toplevel 2>$null)
     if ($LASTEXITCODE -ne 0 -or [IO.Path]::GetFullPath($gitRoot) -ne $root) { throw 'NOT_REPOSITORY_ROOT' }
     Assert-LocalOrigin
-    if ($Publish) {
-        if (-not (Test-Path -LiteralPath $guard -PathType Leaf)) { throw 'REPO_GUARD_MISSING' }
-        & python $guard --project $project --path $root check *> $null
-        if ($LASTEXITCODE -ne 0) { throw 'REPO_GUARD_CHECK_FAILED' }
-    }
     Assert-Checkout
     if ($Publish -and (!$PrNumber -or $Task -eq 'status')) { throw 'PUBLISH_REQUIRES_PR_AND_TEST' }
     if ($PrNumber) { Assert-Pr }
+    # The retired automatic publication route is intentionally fail-closed.
+    # Run QA without -Publish; an authorized operator can report the redacted
+    # receipt separately after rechecking the PR revision and permissions.
+    if ($Publish) { throw 'QA_PUBLICATION_REQUIRES_AUTHORIZED_GITHUB_HANDOFF' }
     if ($WhatIfPreference) {
         $receipt.overall = 'CHECKED'
-        if ($Publish) { $receipt.publication = 'NOT_RUN' }
         return
     }
 
@@ -405,37 +402,10 @@ try {
     Assert-Checkout
     if ($PrNumber) { Assert-Pr }
     $receipt.overall = if ($receipt.checks.Count) { 'PASS' } else { 'CHECKED' }
-    if ($Publish) {
-        $null = [IO.Directory]::CreateDirectory($directory)
-        $body = Join-Path $directory 'issue-comment.md'
-        $lines = @("Local QA PASS for PR #$PrNumber at $($receipt.expectedHead)", '')
-        $lines += $receipt.checks | ForEach-Object { '- {0} PASS ({1} ms)' -f $_.task, $_.durationMs }
-        [IO.File]::WriteAllLines($body, [string[]]$lines)
-        $guardArgs = @($guard, '--project', $project, '--path', $root, 'issue-comment',
-            '--issue-url', "https://github.com/$project/issues/1081", '--body-file', $body)
-        & python @guardArgs *> $null
-        if ($LASTEXITCODE -ne 0) { throw 'REPO_GUARD_PUBLICATION_PREFLIGHT_FAILED' }
-        if ($PSCmdlet.ShouldProcess("#1081, QA result for PR #$PrNumber", 'Publish through Repo Guard')) {
-            Assert-Checkout
-            Assert-Pr
-            $receipt.publication = 'UNCONFIRMED'
-            $publicationResult = & python @guardArgs --apply 2>$null
-            if ($LASTEXITCODE -ne 0) { throw 'REPO_GUARD_PUBLICATION_UNCONFIRMED' }
-            $publication = (($publicationResult -join [Environment]::NewLine) | ConvertFrom-Json)
-            if ($publication.status -notin @('created','exists') -or
-                $publication.url -notmatch '^https://github\.com/ozirix-dev/Reseptit/issues/1081#issuecomment-[1-9][0-9]*$') {
-                throw 'REPO_GUARD_PUBLICATION_UNCONFIRMED'
-            }
-            $receipt.publicationUrl = $publication.url
-            $receipt.publication = 'APPLIED'
-        } else {
-            $receipt.publication = 'SIMULATED'
-        }
-    }
 } catch {
     $message = $_.Exception.Message
     $receipt.reason = if ($message -cmatch '^(?:[A-Z]+_)+[A-Z0-9_]+$') { $message } else { 'UNEXPECTED_QA_ERROR' }
-    if ($receipt.overall -ne 'FAIL' -and $receipt.publication -ne 'UNCONFIRMED') { $receipt.overall = 'BLOCKED' }
+    if ($receipt.overall -ne 'FAIL') { $receipt.overall = 'BLOCKED' }
 } finally {
     $env:PROJECT_IMAGE_ROOT = $originalImageRoot
     $env:RECIPE_SOURCE_ROOT = $originalRecipeRoot

@@ -49,7 +49,7 @@ GitHubin `main`-tiedostot `reseptit/alkuruoat/hummus.md` ja `reseptit/paaruoat/k
 
 Tässä työssä ei käytetty ulkoista kielimallipalvelua, tilausta, API-avainta, Cloudflare-muutoksia eikä käyttäjien todellisia kysymyksiä. Keittiöapurin julkinen AI on **OFF**. Työ on kysymysaineiston tarkennus, ei julkaisu, ei benchmarkin tulos, ei 80 ihmisen hyväksymää lausetta eikä lupa muuttaa 5 USD/kk budjettirajaa.
 
-**Portit:** testattu PR-HEAD CI, riippumaton katselmointi ja Repo Guardin suojatut Ready/merge, sitten tuotannon erillinen julkaisuportti jos sellainen myöhemmin valtuutetaan. Issue #342 pysyy OPEN.
+**Portit:** testattu PR-HEAD CI, riippumaton katselmointi ja GitHubin suojatut, valtuutetut Ready/merge, sitten tuotannon erillinen julkaisuportti jos sellainen myöhemmin valtuutetaan. Issue #342 pysyy OPEN.
 
 ## 23.11.2026 – jatkokatselmointi, integrointi ja edelleen avoimet hyväksynnät
 
@@ -61,7 +61,7 @@ Tässä työssä ei käytetty ulkoista kielimallipalvelua, tilausta, API-avainta
 - Jo yhdistetty [#849](https://github.com/ozirix-dev/Reseptit/pull/849) tuottaa erillisen offline-julkaisuvalmiuden `HOLD`-näytön. Tämä PR ei muuta #849:n seitsemää estettä, julkista Keittiöapuri-kytkintä, 5 USD:n budjettisopimusta tai nolla-ulkoisen-mallikutsun rajaa.
 - **Merkitys:** korjatun synteettisen kysymysjoukon versionhallinta voidaan integroida teknisillä porteilla, vaikka sen myöhempi **aito FI/EN/SV/TH-ihmiskielikatselmointi pysyy 80/80 PENDING**, eikä maksullista benchmarkkia tai julkista AI-käyttöä valtuuteta. Riippumaton tuleva katselmoija tekee omat todelliset päätöksensä ja tallentaa niiden rivikohtaiset versiosidokset.
 
-**Integraatiokriteerit:** tämän PR:n täsmä-HEADin GitHub Recipe site ja Chat owner metadata PASS, Repo Guardin SHA-sidottu Ready/merge sekä merge-SHA:n main-CI. Jos mikä tahansa tarkistus epäonnistuu, STOP; tutkintamuistio ei itsessään ole julkaisu- eikä kielihyväksyntä.
+**Integraatiokriteerit:** tämän PR:n täsmä-HEADin GitHub Recipe site ja Chat owner metadata PASS, valtuutettu SHA-sidottu Ready/merge sekä merge-SHA:n main-CI. Jos mikä tahansa tarkistus epäonnistuu, STOP; tutkintamuistio ei itsessään ole julkaisu- eikä kielihyväksyntä.
 
 ## 23.11.2026 – integraatioriippuvuus #908 ratkaistu
 

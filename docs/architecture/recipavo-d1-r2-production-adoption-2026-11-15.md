@@ -94,7 +94,7 @@ Cloudflare D1 ja R2 OTETAAN KÄYTTÖÖN Recipavon tuotearkkitehtuurissa. Tämä 
 
 ## Toteutusvaiheet (saa järjestellä perustellusti, tavoite ei saa muuttua)
 
-**0. Lyhyt ajantasainen inventaario:** Cloudflare Pages/Workers/D1/R2 nykyresurssit, tokenien todelliset oikeudet, julkaistut kuvapolut, laskennan riippuvuudet, kuva- ja datamäärät, laskutuksen nykyraja, omistajuudet ja palautuspaikat. Lue Master handbook/cloudflare.md ja Repo Guard -säännöt. Älä julkaise avaimia.
+**0. Lyhyt ajantasainen inventaario:** Cloudflare Pages/Workers/D1/R2 nykyresurssit, tokenien todelliset oikeudet, julkaistut kuvapolut, laskennan riippuvuudet, kuva- ja datamäärät, laskutuksen nykyraja, omistajuudet ja palautuspaikat. Lue Master handbook/cloudflare.md ja nykyinen AGENTS-ohje. Älä julkaise avaimia.
 
 **1. Sopimus ja paikallinen testi:** D1-skeema/migraatiot, R2-avaimet/manifesti, palvelinrajapinnat, Git→D1-projektio ja käyttöturvarajat. Tee pieni versionlukittu oikeellisuuskoe sekä palautuskoe. Älä vielä koske julkiseen liikenteeseen.
 
@@ -120,7 +120,7 @@ Cloudflare D1 ja R2 OTETAAN KÄYTTÖÖN Recipavon tuotearkkitehtuurissa. Tämä 
 
 - Codex saa valita yksityiskohdat, toteuttaa rajatut turvalliset vaiheet omaan työhaaraan, testata, tehdä Draft PR:iä ja valmistella hyväksyntäkelpoisen käyttöönottoerän ilman toistuvia välikysymyksiä.
 - Älä muokkaa toisten Codex-istuntojen työpuita tai PR-haaroja. #533, #555, #560 ja #664 säilyvät niiden omistajilla.
-- Repo Guardin SHA-kohtaisia hyväksyntöjä tai Cloudflaren tuotanto-/laskutusportteja ei kierretä. Älä myöskään synkronoi Draft-PR:iä turhaan jokaiseen main-committiin.
+- GitHubin ja omistajan SHA-kohtaisia hyväksyntöjä tai Cloudflaren tuotanto-/laskutusportteja ei kierretä. Älä myöskään synkronoi Draft-PR:iä turhaan jokaiseen main-committiin.
 - Dokumentointi: yksi selkeä etenemistilanne per olennainen toteutusvaihe; ei yhtä ReportHub-PR:ää jokaisesta esitarkistuksesta.
 - Jos valmistelussa ei ole edellytyksiä tuotantocutoveriin, pysähdy siihen nimettyyn päätökseen ja toimita valmis toteutuspaketti; älä jää ikuiseen tutkimussilmukkaan.
 

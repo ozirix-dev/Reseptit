@@ -41,7 +41,7 @@ jobs:
       - name: Test build evidence and fixture recovery
         run: node --import tsx --test tests/recipe-book-qa-evidence.test.ts
         working-directory: site
-      - name: Test local receipts and simulated publication
+      - name: Test local receipts and retired publication fail-closed behavior
         run: |
           ./site/tests/recipavo-qa-launcher.test.ps1 -RepoPath (Get-Location).Path -ExpectedHead (git rev-parse HEAD)
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
