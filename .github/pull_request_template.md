@@ -1,7 +1,7 @@
 <!--
-Käytä todellista omistajaa: Chat 1–5, nimetty Codex 1–5 tai nykyinen Kokki-Codex.
-Chat: otsikko [Chat N], omistajarivi Työn omistaja: Chat N, uusi haara mieluiten chatN/.
-Codex: otsikko [Codex N] tai [Kokki-Codex], sama todellinen nimi omistajariville.
+Uusien töiden omistaja: ChatGPT tai Codex (ei numeroita).
+ChatGPT: otsikko [ChatGPT], omistajarivi Työn omistaja: ChatGPT, uusi haara mieluiten chatgpt/.
+Codex: otsikko [Codex], omistajarivi Työn omistaja: Codex, uusi haara mieluiten codex/.
 Säilytä olemassa olevat omistajat ja haarat. Eri kirjoittaja merkitään erikseen.
 API:n käyttäjä täyttää nämä tiedot itse. Päivitä samaa kuvausta työn edetessä.
 Ohjeet: docs/architecture/recipavo-feature-delivery-model-v2.md ja

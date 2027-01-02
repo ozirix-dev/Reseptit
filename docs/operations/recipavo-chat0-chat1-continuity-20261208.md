@@ -1,7 +1,7 @@
 # Recipavo: väliaikainen Chat 0–1 -jatkuvuusmalli
 
 Päivitetty: 8.12.2026
-Tila: omistajan päätös, GitHub-ohjeen ja metadata-CI:n toteutus tässä PR:ssä
+Tila: HISTORIALLINEN — 2.1.2027 omistajan uusi päätös korvaa tämän tilapäisen mallin uusissa töissä. Katso [ChatGPT/Codex-omistajuus](../rinnakkaisten-chatien-omistajuus.md). Alla säilytetään alkuperäinen päätös ja sen näyttö; ei aktiivinen työnkulku eikä uusi valtuus.
 Soveltamisala: Reseptit / Recipavo
 
 ## Päätös

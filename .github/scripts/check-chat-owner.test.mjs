@@ -44,6 +44,18 @@ test("one named owner is accepted without requiring a Chat identity", () => {
   }
 });
 
+test("unnumbered ChatGPT and Codex work uses the existing named-owner path", () => {
+  for (const [owner, prefix] of [["ChatGPT", "chatgpt"], ["Codex", "codex"]]) {
+    const value = pr(1270, "[" + owner + "] own task",
+      "Työn omistaja: " + owner + "\nTyövuoro: scoped task",
+      prefix + "/own-task-20270102");
+    assert.deepEqual(checkChatOwner(value), { status: "pass", errors: [], warnings: [] });
+    const multiple = { ...value, body: value.body + "\nTyön omistaja: Codex" };
+    assert.equal(checkChatOwner(multiple).status, "fail");
+    assert.equal(checkChatOwner({ ...value, head: { ref: "chat1/legacy" } }).status, "fail");
+  }
+});
+
 test("PR 1094's recorded Preflight metadata passes", () => {
   const result = checkChatOwner(pr(1094,
     "[Reseptit Preflight] Lisää lähdetarkistettu sardiinileivän FI-luonnos",

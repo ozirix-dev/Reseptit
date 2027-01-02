@@ -38,7 +38,7 @@ pwsh -NoProfile -File D:\Projects\Staging\KMC\Invoke-ReseptitKmcPreflight.ps1
 
 Read-only inventory of Legacy `git worktree list` (~178 entries): path, branch,
 dirty, PR linkage → `KEEP` / `REVIEW` / `CANDIDATE`. No deletions without a
-separate owner **Kyllä**. Does not block Chat 1 PR work on Active.
+separate owner **Kyllä**. Does not block ChatGPT PR work on Active.
 
 ### 2F — Master generalization
 
@@ -47,6 +47,6 @@ after the Reseptit pilot is stable. Out of scope for this phase.
 
 ## Ownership
 
-- Chat 1: PR, CI, release coordination on GitHub
+- ChatGPT: PR, CI, release coordination on GitHub
 - KMC: local Active identity, sync, and worktree helpers
 - Codex: task branches / worktrees from Active only
