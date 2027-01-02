@@ -57,12 +57,15 @@
 ## Repository writes and retired Repo Guard
 
 Repo Guard was retired on 2026-12-17 under the
-[canonical Master policy](https://github.com/ozirix-dev/Master/blob/main/AGENTS.md).
+[canonical Master policy](https://github.com/ozirix-dev/Master/blob/831e23598095c784a3dadd0289ee6dff760f928e/AGENTS.md).
 Do not invoke, install, restore or require it. The earlier suspension in
 [PR #1087](https://github.com/ozirix-dev/Reseptit/pull/1087) and dated reviews,
 approval records and reports are historical evidence, not current tool prerequisites.
 This policy supersedes obsolete tool instructions in older linked plans and records.
 Do not rewrite historical PASS/HOLD evidence or infer a new approval.
+Preserve the frozen GK149 baseline verbatim, including older instructions and
+scripts pinned by that baseline; the current policy overrides their obsolete
+Repo Guard references without changing the historical files.
 
 - Use the authorized GitHub connector, CLI or API within its existing permissions.
   Before writing, verify the repository and destination, current main and
@@ -95,18 +98,23 @@ Do not rewrite historical PASS/HOLD evidence or infer a new approval.
   role, scope and ownership rules. Do not ask the user again for routine
   branch work, authorized writes, commits, pushes, PRs, tests, CI or reviews
   covered by the [standing decision](https://github.com/ozirix-dev/Reseptit/issues/969#issuecomment-7212803624).
-- ChatGPT coordinates one main integration at a time and makes routine Ready,
-  merge and release decisions. A delegated ChatGPT or Codex operator executes the
-  delegated steps within the recorded authority and available tools.
-  Only publish an approved revision through the existing release process.
+- ChatGPT coordinates one main integration at a time and prepares routine Ready,
+  merge and release decisions. A delegated ChatGPT or Codex operator executes
+  authorized steps within the recorded authority and available tools.
+  Obtain the owner's explicit case-specific authorization for merge, production
+  and publication as required by Master; standing routine development authority
+  does not grant those decisions. Only publish an approved revision through the
+  existing release process.
   An explicit user HOLD or prohibition remains in force until its documented
   resolution. Read the current decision from the relevant PR or issue.
 - Merge PRs as soon as the required reviews and CI pass for the exact HEAD
-  and current base and all other merge gates are satisfied. Follow ChatGPT
-  coordination and the repository write policy above.
+  and current base, the owner has explicitly authorized this merge, and all other
+  merge gates are satisfied. Follow ChatGPT coordination and the repository
+  write policy above.
 - Prefer smaller production release batches. ChatGPT records the release
-  decision for the exact revision under the owner's existing authorization;
-  do not ask the user to repeat an authorization already given.
+  decision for the exact revision under the owner's explicit case-specific
+  authorization; do not ask the owner to repeat authorization already given
+  for that exact action.
   Every production deployment still uses the protected release process.
   Any approval required by GitHub Environment must be granted by an authorized
   environment reviewer; a ChatGPT comment does not satisfy that technical gate.

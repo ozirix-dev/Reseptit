@@ -151,7 +151,7 @@ Vanhentuneet esteet: 2B6D:n baselineen verrattuna taatelipuuro-tahinin nestevaih
 - Paikallinen `content:sync`, `audit:nutrition -- --strict`, `audit:glycemic-load` ja `test:glycemic`: PASS (64/64). Kokonainen sivustobuild ja selaintestit eivät ole tämän suunnitteludiffin paikallisia vaatimuksia; GitHubin riskivalitsin ratkaisee CI:n lisätarkistukset.
 - Markdown-lint ja diff-tarkistus sekä Draft-PR:n CI varmennetaan toimituksen yhteydessä. Lopullinen HEAD ja CI-linkki ovat PR:n Checks-näkymässä ja tämän ajon loppuraportissa. ReportHubia ei muuteta.
 
-Uudelleenajo oikean checkoutin `site/`-hakemistosta (tarkista repo/origin, HEAD, oma työpuu ja buildin kirjoituskohteet ensin):
+Uudelleenajo oikean checkoutin `site/`-hakemistosta (tarkista repo_guard ja buildin kirjoituskohteet ensin):
 
 ```powershell
 npm run content:sync
@@ -162,7 +162,7 @@ node --import tsx ../docs/nutrition/tools/glycemic-coverage-run-0-probe.mts .. D
 npm run test:glycemic
 ```
 
-Valmiit JSON/Markdown-tulokset tuodaan repoon vain valtuutetussa omassa työhaarassa nykyisen AGENTS-ohjeen mukaan ja olemassa olevan tiedoston nykyisellä SHA-256:lla. Älä aja tavallista `audit:glycemic-coverage`-komentoa suoraan suunnitteludiffiin: se kirjoittaa seurattuja nykyraportteja. Tässä ajossa sen sijasta verrattiin kaikki tuoreet tulosrivit, estot ja fingerprintit kumpaankin nykyinventaarioon muuttamatta niitä. Jos main muuttuu, analyysi ja valittu työjoukko on varmennettava uudelleen.
+Valmiit JSON/Markdown-tulokset tuodaan repoon vain repo_guard `write` -operaatiolla ja olemassa olevan tiedoston nykyisellä SHA-256:lla. Älä aja tavallista `audit:glycemic-coverage`-komentoa suoraan suunnitteludiffiin: se kirjoittaa seurattuja nykyraportteja. Tässä ajossa sen sijasta verrattiin kaikki tuoreet tulosrivit, estot ja fingerprintit kumpaankin nykyinventaarioon muuttamatta niitä. Jos main muuttuu, analyysi ja valittu työjoukko on varmennettava uudelleen.
 
 **Pysähdy tähän. AJO 1 edellyttää seuraavaa toimeksiantoa.**
 
@@ -307,7 +307,7 @@ Neljä laskettua mannasuurimoreseptiä säilyvät erillisessä valmistusvastaavu
 
 ### Uudelleenajo ja tarkistukset
 
-Aja oikean checkoutin `site/`-hakemistosta. Audittien tulokset menevät ohitettuun `tmp/nutrition`-hakemistoon; content/build vain tämän työpuun generoituun sivustoon. Analyysin ja probe-kokeen tuloskohteen on oltava repon ulkopuolinen scratch. Versionhallittuihin tiedostoihin siirto tehdään valtuutetussa omassa työhaarassa nykyisen AGENTS-ohjeen mukaan.
+Aja oikean checkoutin `site/`-hakemistosta. Audittien tulokset menevät ohitettuun `tmp/nutrition`-hakemistoon; content/build vain tämän työpuun generoituun sivustoon. Analyysin ja probe-kokeen tuloskohteen on oltava repon ulkopuolinen scratch. Versionhallittuihin tiedostoihin siirto tehdään repo_guardilla.
 
 ```powershell
 npm run content:sync
