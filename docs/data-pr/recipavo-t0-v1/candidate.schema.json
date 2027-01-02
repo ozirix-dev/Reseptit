@@ -1,0 +1,370 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:recipavo:bench:import-candidate:v1",
+  "title": "Recipavo ImportCandidate T0 benchmark profile (proposed, not production schema)",
+  "type": "object",
+  "properties": {
+    "input_kind": {
+      "const": "pasted_text"
+    },
+    "title": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source_span": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "start": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "end": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": [
+                "start",
+                "end"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "method": {
+          "enum": [
+            "explicit",
+            "ambiguous",
+            "missing"
+          ]
+        },
+        "issue_codes": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "GRAMS_UNKNOWN",
+              "TYPO",
+              "AMOUNT_UNKNOWN",
+              "ALTERNATIVE_UNRESOLVED",
+              "PORTIONS_MISSING",
+              "PORTIONS_RANGE",
+              "AMOUNT_RANGE",
+              "OPTIONAL",
+              "PORTIONS_CONFLICT",
+              "STEP_CONFLICT",
+              "VARIANT_UNKNOWN",
+              "AMOUNT_APPROX",
+              "EXCLUDED",
+              "GROSS_WEIGHT",
+              "UNTRUSTED_CONTENT"
+            ]
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "value",
+        "source_span",
+        "method",
+        "issue_codes"
+      ],
+      "additionalProperties": false
+    },
+    "portions": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "source_span": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "start": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "end": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": [
+                "start",
+                "end"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "method": {
+          "enum": [
+            "explicit",
+            "ambiguous",
+            "missing"
+          ]
+        },
+        "issue_codes": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "GRAMS_UNKNOWN",
+              "TYPO",
+              "AMOUNT_UNKNOWN",
+              "ALTERNATIVE_UNRESOLVED",
+              "PORTIONS_MISSING",
+              "PORTIONS_RANGE",
+              "AMOUNT_RANGE",
+              "OPTIONAL",
+              "PORTIONS_CONFLICT",
+              "STEP_CONFLICT",
+              "VARIANT_UNKNOWN",
+              "AMOUNT_APPROX",
+              "EXCLUDED",
+              "GROSS_WEIGHT",
+              "UNTRUSTED_CONTENT"
+            ]
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "value",
+        "source_span",
+        "method",
+        "issue_codes"
+      ],
+      "additionalProperties": false
+    },
+    "ingredients": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "original_line": {
+            "type": "string",
+            "minLength": 1
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "amount": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "unit": {
+            "enum": [
+              null,
+              "g",
+              "kg",
+              "ml",
+              "l",
+              "dl",
+              "cup",
+              "tbsp",
+              "tsp",
+              "piece",
+              "can",
+              "pack",
+              "handful",
+              "pinch",
+              "clove",
+              "slice",
+              "bunch",
+              "ladle"
+            ]
+          },
+          "edible_grams": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "preparation_state": {
+            "enum": [
+              null,
+              "raw",
+              "cooked",
+              "drained",
+              "dry"
+            ]
+          },
+          "source_span": {
+            "type": "object",
+            "properties": {
+              "start": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "end": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "required": [
+              "start",
+              "end"
+            ],
+            "additionalProperties": false
+          },
+          "issue_codes": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "GRAMS_UNKNOWN",
+                "TYPO",
+                "AMOUNT_UNKNOWN",
+                "ALTERNATIVE_UNRESOLVED",
+                "PORTIONS_MISSING",
+                "PORTIONS_RANGE",
+                "AMOUNT_RANGE",
+                "OPTIONAL",
+                "PORTIONS_CONFLICT",
+                "STEP_CONFLICT",
+                "VARIANT_UNKNOWN",
+                "AMOUNT_APPROX",
+                "EXCLUDED",
+                "GROSS_WEIGHT",
+                "UNTRUSTED_CONTENT"
+              ]
+            },
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "original_line",
+          "name",
+          "amount",
+          "unit",
+          "edible_grams",
+          "preparation_state",
+          "source_span",
+          "issue_codes"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "steps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_span": {
+            "type": "object",
+            "properties": {
+              "start": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "end": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "required": [
+              "start",
+              "end"
+            ],
+            "additionalProperties": false
+          },
+          "issue_codes": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "GRAMS_UNKNOWN",
+                "TYPO",
+                "AMOUNT_UNKNOWN",
+                "ALTERNATIVE_UNRESOLVED",
+                "PORTIONS_MISSING",
+                "PORTIONS_RANGE",
+                "AMOUNT_RANGE",
+                "OPTIONAL",
+                "PORTIONS_CONFLICT",
+                "STEP_CONFLICT",
+                "VARIANT_UNKNOWN",
+                "AMOUNT_APPROX",
+                "EXCLUDED",
+                "GROSS_WEIGHT",
+                "UNTRUSTED_CONTENT"
+              ]
+            },
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "text",
+          "source_span",
+          "issue_codes"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "rights_state": {
+      "const": "unknown"
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "GRAMS_UNKNOWN",
+          "TYPO",
+          "AMOUNT_UNKNOWN",
+          "ALTERNATIVE_UNRESOLVED",
+          "PORTIONS_MISSING",
+          "PORTIONS_RANGE",
+          "AMOUNT_RANGE",
+          "OPTIONAL",
+          "PORTIONS_CONFLICT",
+          "STEP_CONFLICT",
+          "VARIANT_UNKNOWN",
+          "AMOUNT_APPROX",
+          "EXCLUDED",
+          "GROSS_WEIGHT",
+          "UNTRUSTED_CONTENT"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "extraction_revision": {
+      "const": "recipavo-t0-bench-v1"
+    }
+  },
+  "required": [
+    "input_kind",
+    "title",
+    "portions",
+    "ingredients",
+    "steps",
+    "rights_state",
+    "warnings",
+    "extraction_revision"
+  ],
+  "additionalProperties": false
+}
